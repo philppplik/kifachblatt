@@ -1,0 +1,208 @@
+{
+ "slug": "ocria-1-analyse",
+ "lang": "de",
+ "section": "modelle",
+ "type": "analysis",
+ "title": "OCRia-1: LlamaIndex' 4B-Parser liest Tabellen und Charts",
+ "dek": "Dokument-Parsing als Markdown: Tabellen als HTML, Diagramme als Datentabellen, Formeln als LaTeX. ParseBench-Spitzenwerte, offene Gewichte mit Lizenzgrenzen.",
+ "published": "2026-11-29T06:30:00+01:00",
+ "modified": "2026-11-29T06:30:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "OCRia",
+  "LlamaIndex",
+  "OCR",
+  "Dokument-Parsing",
+  "VLM",
+  "Open Weights"
+ ],
+ "key_takeaways": [
+  "OCRia-1 ist ein 4B-Vision-Language-Modell von LlamaIndex auf Basis von Qwen3.5-4B: Es liest ein Seitenbild und schreibt die Seite als Markdown, Tabellen als HTML mit colspan/rowspan, Diagramme als Datentabellen.",
+  "Auf den ParseBench-Ranglisten meldet die Karte 85,24 (ParseBench 2, Rang 7 von 61) und 84,65 (ParseBench 1, Rang 2 von 158), jeweils bestes Open-Weight-Modell - wobei ParseBench von LlamaIndex selbst gepflegt wird.",
+  "Trainiert auf 100.979 Seiten (82.943 reale, 18.036 synthetische), mit SFT, verstärkendem Lernen gegen prüfbare Belohnungen und Checkpoint-Mittelung aus zwei RL-Ständen.",
+  "Tempo laut Report: rund 4.700 Token/s auf einer B200 im optimierten Serving-Stack; die offenen BF16-Gewichte auf Standard-vLLM sind mit 320 bis 330 Token/s etwa neunmal langsamer.",
+  "Die Lizenz (OCRia-1 Model and Code License, auf Open RAIL-M aufbauend) ist kein Open Source: kostenlos für Forschung, privat und Firmen unter 2 Mio. USD Umsatz und Finanzierung; darüber und für konkurrierende Parsing-Produkte wird eine kommerzielle Lizenz nötig."
+ ],
+ "hero": {
+  "alt": "Eigene Datentafel zu OCRia-1: 85,2 Punkte auf ParseBench 2 laut Modellkarte, 4.700 Token pro Sekunde im optimierten Stack auf B200 laut Report, 10,35 GB BF16-Gewichte laut Dateiliste.",
+  "caption": "OCRia-1 in drei Angaben - aus Karte, Report und Dateiliste, nicht nachgemessen [1][3].",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "sources": [
+  {
+   "title": "llamaindex/OCRia-1 (Modellkarte, vollständig)",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/llamaindex/OCRia-1",
+   "accessed": "2026-11-29"
+  },
+  {
+   "title": "Plattform-API: llamaindex/OCRia-1 (Metadaten, Dateiliste, Parameterzählung)",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/api/models/llamaindex/OCRia-1",
+   "accessed": "2026-11-29"
+  },
+  {
+   "title": "OCRia-1 Technical Report (arXiv 2611.00092)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2611.00092",
+   "accessed": "2026-11-29"
+  },
+  {
+   "title": "Plattform-API: llamaindex/OCRia-1-GGUF (GGUF-Builds für llama.cpp und Ollama)",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/api/models/llamaindex/OCRia-1-GGUF",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "LlamaIndex hat OCRia-1 veröffentlicht, ein Vision-Language-Modell für Dokument-Parsing; das Hugging-Face-Repo wurde am 13. November 2026 um 21:52 Uhr UTC angelegt, der Technical Report datiert auf den 9. November [2][3]. Basis ist Qwen3.5-4B; LlamaIndex nennt OCRia-1 ein 4B-Modell, die Parameterzählung der Plattform-API kommt inklusive Seh-Encoder auf rund 5,17 Mrd. Parameter in BF16 [1][2]. Ein Aufruf verarbeitet genau ein Seitenbild, ganz ohne Layout-Detektor, OCR-Engine oder PDF-Textebene [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Was das Modell schreibt"
+  },
+  {
+   "t": "p",
+   "x": "Die Ausgabe ist Markdown mit festen Regeln: Tabellen als HTML mit colspan und rowspan, auch bei verschachtelten Köpfen und Tausenden Zellen. Diagramme werden nicht beschrieben, sondern als HTML-Tabelle ihrer Datenpunkte ausgegeben, das ist im mitgelieferten Systemprompt ausdrücklich als nicht verhandelbar markiert; Flussdiagramme und Organigramme dürfen als Mermaid-Block erscheinen. Formeln kommen als LaTeX, chemische Formeln als Klartext mit Hoch- und Tiefstellungen. Dazu Formatierung mit Bedeutung: fett, kursiv, durchgestrichen, unterstrichen, markiert, Checkboxen und Leerfelder. Kopf- und Fusszeilen, Seitenzahlen und Wasserzeichen landen in eigenen Tags [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Messwerte: stark, mit einem Interessenkonflikt"
+  },
+  {
+   "t": "p",
+   "x": "Die Karte meldet auf ParseBench 2 (sechs Dimensionen, 4.317 Seiten) 85,24 Punkte, Rang 7 von 61 Systemen und Rang 1 unter 23 Open-Weight-Modellen; auf ParseBench 1 (fünf Dimensionen, 2.078 Seiten) 84,65, Rang 2 von 158 und Rang 1 von 53 offenen. Beide Werte inklusive Layout-Grounding [1]. Der Interessenkonflikt steht auf der Karte selbst: ParseBench wird von LlamaIndex gepflegt. Unabhängig sind dagegen olmOCR-bench, PulseBench-Tab und fr-bench-pdf2md, auf denen der Report ebenfalls Spitzenwerte meldet [1][3]."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Rangliste",
+    "Wert",
+    "Rang gesamt",
+    "Rang Open-Weight"
+   ],
+   "rows": [
+    [
+     "ParseBench 2 (6 Dimensionen, 4.317 Seiten)",
+     "85,24",
+     "7 von 61",
+     "1 von 23"
+    ],
+    [
+     "ParseBench 1 (5 Dimensionen, 2.078 Seiten)",
+     "84,65",
+     "2 von 158",
+     "1 von 53"
+    ]
+   ]
+  },
+  {
+   "t": "chart",
+   "kind": "bar",
+   "title": "OCRia-1 gegen Vergleichssysteme auf drei Prüfständen (Hersteller-Report)",
+   "alt": "Gruppiertes Balkendiagramm: OCRia-1, Infinity-Parser2-Pro, LightOnOCR-3-4B, Chandra-OCR-2 und Mistral OCR 4.1 auf olmOCR-bench (Tabellen und Formeln), PulseBench-Tab und fr-bench-pdf2md.",
+   "caption": "Werte aus dem Technical Report des Herstellers, keine eigene Messung. olmOCR-bench: Mittel der drei Tabellen- und Formel-Kategorien [3].",
+   "labels": [
+    "OCRia-1 (4B)",
+    "Infinity-Parser2-Pro (35B)",
+    "LightOnOCR-3-4B",
+    "Chandra-OCR-2 (4B)",
+    "Mistral OCR 4.1"
+   ],
+   "series": [
+    {
+     "name": "olmOCR-bench (Tabellen/Formeln)",
+     "values": [
+      90.5,
+      90.2,
+      90.1,
+      89.4,
+      80.3
+     ]
+    },
+    {
+     "name": "PulseBench-Tab",
+     "values": [
+      84,
+      82,
+      82,
+      80,
+      75
+     ]
+    },
+    {
+     "name": "fr-bench-pdf2md",
+     "values": [
+      72.1,
+      54.9,
+      71.4,
+      65.5,
+      54.1
+     ]
+    }
+   ],
+   "y_label": "Punkte (Hersteller-Report)",
+   "x": ""
+  },
+  {
+   "t": "h2",
+   "x": "Training: Daten zuerst"
+  },
+  {
+   "t": "p",
+   "x": "Der Trainingsatz umfasst 100.979 Seiten mit rund 0,37 Mrd. Ziel-Token: 82.943 reale Seiten aus elf Quellfamilien mit freizügigen Lizenzen (Internet Archive, arXiv, US- und UK-Behördenstatistik, PubMed Central, Verträge, Library of Congress, EUR-Lex und andere), deren Transkriptionen eine Lehrer-Pipeline schrieb und unabhängige Prüfungen gegen das Seitenbild absegneten; dazu 18.036 synthetische Seiten mit exakter Grundwahrheit. Kundendaten sind laut Karte nicht im Training [1][3]. Darauf folgen zwei Epochen überwachtes Feintuning auf etwa 1.024 Pixel breiten Seiten, dann verstärkendes Lernen gegen prüfbare Belohnungen (GRPO): Tabellenstruktur und Zellwerte, Diagrammdaten, Text und Formatierung werden direkt bewertet, mit Strafen für verschmolzene oder abgeschnittene Tabellen. Das fertige Modell ist die gleichmässige Mittelung zweier RL-Checkpoints, die in verschiedenen Dimensionen stärker sind [1][3]."
+  },
+  {
+   "t": "h2",
+   "x": "Tempo: Der schnelle Stack ist nicht das offene Repo"
+  },
+  {
+   "t": "p",
+   "x": "Die Report-Spitzenwerte - rund 4.700 Token/s bei einer Anfrage und 10,2 Seiten pro Sekunde bei 64 parallelen Anfragen auf einer B200 - gelten für den LlamaParse-Serving-Stack: NVFP4/FP8-Quantisierung, ein 0,69B-Block-Diffusions-Spekulator (DFlash 2) und eigene vLLM-Kernel. Das offene Repo enthält die unoptimierten BF16-Gewichte; auf Standard-vLLM dekodieren sie laut Karte 320 bis 330 Token/s pro Seite, etwa neunmal langsamer [1][3]. Für llama.cpp und Ollama gibt es GGUF-Builds (BF16 und Q8_0) im Schwestern-Repo; der Q8_0-Build soll auf einer ParseBench-2-Stichprobe gleichauf mit den BF16-Gewichten liegen [1][4]."
+  },
+  {
+   "t": "h2",
+   "x": "Lizenz: offene Gewichte, aber kein Open Source"
+  },
+  {
+   "t": "p",
+   "x": "Gewichte und Grounding-Code stehen unter der OCRia-1 Model and Code License, aufbauend auf AI Pubs Open RAIL-M. Kostenlos ist die Nutzung für Forschung und Lehre, für private Zwecke und kommerziell für Organisationen unter 2 Mio. USD Jahresumsatz und unter 2 Mio. USD Gesamtfinanzierung. Darüber hinaus - und für jeden Einsatz in einem Dokument-Parsing-, OCR- oder Extraktionsprodukt, das mit LlamaParse oder LlamaCloud konkurriert - wird eine kommerzielle Lizenz nötig, unabhängig von der Unternehmensgrösse. Die Ausgaben gehören den Nutzenden; das Basismodell Qwen3.5-4B steht unter Apache-2.0 [1]."
+  },
+  {
+   "t": "callout",
+   "x": "Wer OCRia-1 kommerziell einsetzen will, sollte die Lizenz zuerst lesen: Über 2 Mio. USD Umsatz oder Finanzierung - oder in einem eigenen Parsing-Produkt - ist eine kommerzielle Lizenz fällig. Das unterscheidet das Modell von Apache- oder MIT-Alternativen."
+  },
+  {
+   "t": "p",
+   "x": "Für die Praxis: Ein Seitenbild pro Anfrage, gerendert mit etwa 300 DPI und auf rund 4,1 Megapixel begrenzt, den mitgelieferten Systemprompt unverändert lassen und 'thinking' abschalten, sonst antwortet das Modell im falschen Format. Layout-Boxen liefert ein experimentelles Zusatzpaket. Ob OCRia-1 den eigenen Dokumentenstamm schlägt, entscheidet ein Test auf echten Seiten; die ParseBench-Werte allein - auf der herstellereigenen Liste erhoben - sind dafür nur ein Indiz [1]."
+  }
+ ],
+ "method": "Recherche am 29. November 2026 gegen 6:12 Uhr UTC (7:12 Uhr MEZ). Modellkarte von llamaindex/OCRia-1 (vollständig gelesen, inklusive aller Benchmark-, Speed-, Trainings- und Lizenzabschnitte), Plattform-API zu OCRia-1 (Metadaten, Dateiliste, Parameterzählung) und OCRia-1-GGUF, Technical Report arXiv 2611.00092 (geöffnet). Alle Messwerte stammen vom Hersteller; eigene Läufe haben wir nicht durchgeführt.",
+ "limitations": "Alle Genauigkeits- und Tempowerte sind Herstellerangaben ohne unabhängige Gegenprüfung. ParseBench, die zentrale Rangliste, wird von LlamaIndex selbst gepflegt; die Karte weist selbst darauf hin. Die 4.700 Token/s gelten nur für den nicht offengelegten Serving-Stack, nicht für die offenen Gewichte. Die Werte hängen vom Rendering ab: Mehr Bild-Token pro Seite (2.451 statt 1.240) heben den olmOCR-bench-Wert laut Karte um 2,4 Punkte. Die Lizenz ist kein Open Source und begrenzt kommerzielle Nutzung.",
+ "faq": [
+  {
+   "q": "Was ist OCRia-1?",
+   "a": "Ein 4B-Vision-Language-Modell von LlamaIndex auf Qwen3.5-4B-Basis, das ein Seitenbild in Markdown überträgt: Tabellen als HTML mit Zellspannen, Diagramme als Datentabellen, Formeln als LaTeX, ohne Layout-Detektor oder OCR-Vorstufe."
+  },
+  {
+   "q": "Ist OCRia-1 Open Source?",
+   "a": "Nein. Die Gewichte sind offen, aber die OCRia-1 Model and Code License (auf Open RAIL-M aufbauend) erlaubt kommerzielle Nutzung kostenlos nur unter 2 Mio. USD Umsatz und Finanzierung; konkurrierende Parsing-Produkte brauchen immer eine Lizenz."
+  },
+  {
+   "q": "Wie schnell ist es?",
+   "a": "Im optimierten LlamaParse-Stack rund 4.700 Token/s auf einer B200 (Report). Die offenen BF16-Gewichte auf Standard-vLLM schaffen laut Karte 320 bis 330 Token/s pro Seite; GGUF-Builds für llama.cpp und Ollama liegen im Schwestern-Repo."
+  },
+  {
+   "q": "Wie belastbar sind die Benchmark-Werte?",
+   "a": "ParseBench 2 (85,24) und ParseBench 1 (84,65) stammen von einer Liste, die LlamaIndex selbst pflegt; die Karte nennt das offen. olmOCR-bench, PulseBench-Tab und fr-bench-pdf2md sind unabhängige Prüfstände, die Werte dazu kommen aber aus dem Hersteller-Report."
+  }
+ ],
+ "related": [
+  "dokumentenanalyse-ki",
+  "shot-reader-8b-analyse",
+  "nemotron-3-5-transcribe-analyse"
+ ]
+}
