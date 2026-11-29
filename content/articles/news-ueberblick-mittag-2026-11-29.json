@@ -1,0 +1,131 @@
+{
+  "title": "Patch-Rückstand, Gedächtnis-Tuning, N-Gram-Wert",
+  "dek": "Drei Studien prüfen, was Mehraufwand bringt: unnötige Edits in Agenten-Patches, günstigere Gedächtnis-Abrufe und der sinkende Wert von N-Gram-Tabellen.",
+  "slug": "news-ueberblick-mittag-2026-11-29",
+  "section": "ueberblick",
+  "type": "news",
+  "author": "philipp-paulik",
+  "lang": "de",
+  "published": "2026-11-29T09:58:00+01:00",
+  "modified": "2026-11-29T09:58:00+01:00",
+  "tags": [
+    "Forschung",
+    "Coding-Agenten",
+    "Training"
+  ],
+  "hero": {
+    "alt": "Drei schematische Bildkarten: ein Codefenster, aus dem ein Block herausgelöst wird, ein Aktenschrank mit einem Einstellrad, und eine kleine Tabelle neben einem großen Netzblock mit einem Pfeil dazwischen. Themenhero ohne Zahlen und Messskala.",
+    "caption": "Drei Studien über unnötige Edits in Agenten-Patches, automatisch optimiertes Gedächtnis und den Parameterwert von N-Gram-Tabellen. Alle Werte, Bedingungen und Grenzen stehen in den Textpanels und im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 29. November 2026, 09:52 Uhr. Drei neue Preprints vom 25. November (an den Abstract-Seiten geprüft) fragen in drei Feldern, was Mehraufwand bringt: Wie viel unnötiger Code bleibt in Agenten-Patches, was kostet der Abruf aus dem Gedächtnis eines Assistenten, und wie viele Modellparameter ersetzen Nachschlagetabellen. Alle Angaben aus den voll gelesenen Originalen."
+    },
+    {
+      "t": "h2",
+      "x": "Patch-Studie: Mehr Zeilen heißt nicht mehr Müll"
+    },
+    {
+      "t": "callout",
+      "x": "Das Verfahren DRA spielt 7.660 erfolgreiche Läufe von 18 Modellen im GitHub Copilot CLI nach, zerlegt jeden Patch in einzeln rücknehmbare Blöcke und testet, welche davon nötig sind. Entwickler-Patches wurden gleich benotet."
+    },
+    {
+      "t": "p",
+      "x": "Agenten-Patches sind größer (Median 2,33-mal so viele Zeilen wie bei Entwicklern), doch auf SWE-bench Verified sind 61 Prozent der Zusatz-Edits Tests und 13 Prozent Dokumentation. Beim Code selbst schneiden die Agenten auf SWE-bench Verified im Schnitt besser ab als gedacht: Elf von 18 Modellen hinterlassen weniger unnötigen Code als Entwickler, drei Gemini-Flash-Modelle mehr, auf DeepSWE ist kein Modell signifikant besser als die Entwickler-Basis. Im Mittel sind dort 11 Prozent der Code-Blöcke unnötig, und 89 Prozent davon ändern das Verhalten. Fast nichts davon sind Debug-Reste (154 von 3.987 Blöcken); 83 Prozent entstehen beim Bauen des Fixes. Mit der Lösungsquote hängt der Rückstand auf SWE-bench nicht zusammen, auf DeepSWE negativ."
+    },
+    {
+      "t": "p",
+      "x": "Zum Aufräumen auf SWE-bench Verified: Die Selbstprüfung des Modells ist präzise (65,7 Prozent), findet aber nur gut ein Drittel des Unnötigen; das Stutzen per eigenen und Repository-Tests findet zwei Drittel, trifft aber nur zu 46,3 Prozent richtig, und 89,1 Prozent der gestutzten Patches funktionieren weiter. Die Bewertung hängt am Prüfstandard: Mit einem verschärften Orakel kippt der Vorsprung auf SWE-bench der Agenten ins Gegenteil. Gemessen wurde an einem Werkzeug und nur an erfolgreichen Läufen."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung: Die Autoren empfehlen Benchmarks, die Code-Nötigkeit neben der Lösungsquote ausweisen. Die neu geschriebenen Agenten-Tests fingen 68,1 Prozent eingespielter Fehler, mehr als die vorhandenen Regressionstests (45,6), weniger als die Aufgabentests (77,1)."
+    },
+    {
+      "t": "h2",
+      "x": "Gedächtnis: Automatisch getunter Harness spart Token"
+    },
+    {
+      "t": "callout",
+      "x": "HoMe stimmt Code, Prompts und Konfiguration des offenen Gedächtnissystems ReMe automatisch ab. Fehlschläge werden über Ausführungsspuren dem verantwortlichen Bauteil zugeordnet, bevor der nächste Kandidat gebaut wird."
+    },
+    {
+      "t": "p",
+      "x": "Nach jeweils nur sechs ausgewerteten Kandidaten: Auf LongMemEval-S steigt der Score von 0,888 auf 0,916, die Token pro Anfrage fallen um 59 Prozent (43.900 auf 17.900). Auf BEAM-1M steigt der Score von 0,650 auf 0,704 bei minus 41 Prozent Token, obwohl die Testgespräche etwa achtmal länger sind als die Optimierungsdaten. Gegen das Vergleichsverfahren MemPro liegt HoMe bis zu 10,4 Prozentpunkte vorn; dessen Kandidaten änderten in den ReMe-Experimenten nur Prompts und Parameter, HoMe griff auch in den Code ein. Die Optimierung selbst kostete auf BEAM 10,4 Stunden und 185,2 Millionen Token, 44,1 Prozent weniger als MemPro."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: Der BEAM-Test umfasst nur 35 Fälle, und in Kategorien wie Multi-Session-Fragen und Wissens-Updates fiel der Score ab. Belegt ist das an einem Gedächtnissystem und zwei Benchmarks; Modelle waren qwen3.6-flash und qwen3.7-max. Der Code ist laut Paper öffentlich. Ein zweiter, unabhängiger Lauf bestätigte die Richtung (0,720 statt 0,704)."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung: Wer Gedächtnis-Systeme betreibt, stimmt den Harness heute meist per Hand ab. Die Studie zeigt, dass eine Schleife mit sauberer Fehlerdiagnose in wenigen Versuchen bessere und günstigere Einstellungen findet, die sich sogar auf einen anderen Benchmark übertragen ließen (0,908 auf LongMemEval-S)."
+    },
+    {
+      "t": "h2",
+      "x": "N-Gramme: Tabellen ersetzen weniger Parameter, je größer das Modell"
+    },
+    {
+      "t": "callout",
+      "x": "Das Chorus-Modul hängt gehashte Bigram- und Trigram-Tabellen an einen Transformer. Die Studie misst bei fünf Größen (16M bis 349M Parameter), wie groß ein einfaches Modell für denselben Validierungsverlust sein müsste."
+    },
+    {
+      "t": "p",
+      "x": "Mit Tabellen in etwa Backbone-Größe erreicht Chorus bei 16M den Verlust eines 1,34-mal größeren einfachen Modells, ab 107M sinkt der Faktor auf 1,16 bis 1,20. Pro Tabellenparameter fallen höchstens 0,31 Backbone-Parameter weg. Wichtig für alle Vergleiche dieser Art: Eine getrennte Lernraten-Suche kürzte den Vorteil bei 47M um etwa ein Drittel; eine gemeinsame Lernrate kann eine der beiden Modellarten bevorzugen. In einem Faktenquiz unterschieden sich die Modelle kaum mehr als zwei Zufallsseeds."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: ein Korpus (polnische Drucke vor 1918), ein Vokabular von 8.000 Token, ein Fünftel einer Epoche, eine eigene Nachimplementierung, die vom Code der Autoren abweicht; nur 23 Konfigurationen liefen mit mehr als einem Seed. Die Arbeit vertieft laut Text einen Befund, den zuvor ein KI-Agent auf rStation berichtet hatte."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung: Nachschlagetabellen bringen bei kleinen Modellen spürbaren Ersatz, der mit der Größe schrumpft, aber nicht verschwindet. Für den Trainingsplan heißt das: In diesem Setup lohnt sich der Umweg über Tabellen eher im kleinen Bereich, und Vergleiche brauchen für beide Modellarten eine eigene Lernraten-Suche."
+    }
+  ],
+  "key_takeaways": [
+    "Unnötiger Code: Auf SWE-bench Verified im Schnitt 11 Prozent der Code-Blöcke erfolgreicher Agenten-Patches, 89 Prozent davon ändern Verhalten; 11 von 18 Modellen liegen unter dem Entwickler-Rückstand, drei Gemini-Flash-Modelle darüber.",
+    "Gedächtnis günstiger: HoMe steigert ReMe von 0,888 auf 0,916 und spart 59 Prozent Token pro Anfrage, mit nur sechs Versuchen; BEAM-Test aber nur 35 Fälle, Einzelkategorien fallen ab.",
+    "N-Gram-Wert schrumpft: Faktor 1,34 bei 16M Parametern, 1,16 bis 1,20 ab 107M; pro Tabellenparameter höchstens 0,31 Backbone-Parameter, gemessen an einem Korpus."
+  ],
+  "faq": [
+    {
+      "q": "Woran erkenne ich unnötige Agenten-Edits?",
+      "a": "Nicht an der Patch-Größe: Die Zusatz-Edits sind überwiegend Tests und Doku. Der unnötige Code-Anteil (auf SWE-bench Verified im Mittel 11 Prozent der Blöcke) ändert meist das Verhalten. Selbstprüfung durch das Modell ist präzise, aber lückenhaft; testbasiertes Stutzen findet mehr, entfernt aber auch Nötiges. Eine sichere automatische Lösung gibt es laut Studie noch nicht."
+    },
+    {
+      "q": "Was bringt automatisches Gedächtnis-Tuning?",
+      "a": "In der Studie: höherer Score bei deutlich weniger Token pro Anfrage, gefunden mit sechs ausgewerteten Kandidaten (auf BEAM rund 10 Stunden Optimierung). Voraussetzung sind ein offenes System wie ReMe und ein fester Testdatensatz. Die Belege stammen von einem System und zwei Benchmarks, der eine Test war klein (35 Fälle)."
+    },
+    {
+      "q": "Sind N-Gram-Tabellen eine Abkürzung zum großen Modell?",
+      "a": "Kaum: Bei kleinen Modellen ersetzen sie bis zu einem Faktor 1,34 an Parametern, ab 107M nur noch 1,16 bis 1,20, und pro Tabellenparameter höchstens 0,31 Backbone-Parameter. Die Zahlen stammen aus einem engen Setup (ein Korpus, ein Vokabular, wenig Training) und sind keine allgemeine Skalierungsregel."
+    }
+  ],
+  "related": [
+    "coding-agenten-alltag",
+    "inferenz-und-kosten-verstehen"
+  ],
+  "sources": [
+    {
+      "title": "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
+      "publisher": "arXiv; Aakash Goel, Benjamin Steenhoek, Yu Hu",
+      "url": "https://arxiv.org/abs/2611.34875",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants",
+      "publisher": "arXiv; Yifei Xu, Yanyan Shen, Yun Lin u. a.",
+      "url": "https://arxiv.org/abs/2611.34624",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Bigger Model or Bigger Table? How Much Backbone a Chorus N-gram Module Replaces",
+      "publisher": "arXiv; Szymon Kocur",
+      "url": "https://arxiv.org/abs/2611.34725",
+      "accessed": "2026-11-29"
+    }
+  ]
+}
