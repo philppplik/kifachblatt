@@ -1,0 +1,134 @@
+{
+  "title": "Subagenten-Studie, Verifier-Risiko, Tool-Training",
+  "dek": "Wann sich parallele Subagenten lohnen, wie ein fehlerhafter Prüfer Best-of-N kippt, und warum RL Werkzeuge wieder weglegt.",
+  "slug": "news-ueberblick-morgen-2026-11-29",
+  "section": "ueberblick",
+  "type": "news",
+  "author": "philipp-paulik",
+  "lang": "de",
+  "published": "2026-11-29T06:45:00+01:00",
+  "modified": "2026-11-29T06:45:00+01:00",
+  "tags": [
+    "Forschung",
+    "Coding-Agenten",
+    "Robotik",
+    "Training"
+  ],
+  "hero": {
+    "alt": "Drei schematische Bildkarten: ein Kasten, der sich in drei gleiche Kästen verzweigt, ein Waagebalken über einem Häkchen, und eine Glocke, aus der ein Werkzeugschlüssel fällt. Themenhero ohne Zahlen und Messskala.",
+    "caption": "Drei Studien über Subagenten unter Kostenvorbehalt, Reward-Hacking durch fehlerhafte Verifier und Tool-Training, das RL nicht behält. Alle Werte, Bedingungen und Grenzen stehen in den Textpanels und im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 29. November 2026, 06:37 Uhr. Drei neue Preprints aus der letzten Novemberwoche fragen, wann sich Mehraufwand lohnt: parallele Subagenten beim Coden, mehr Suchkandidaten am Roboter, tiefere Tool-Vorführungen im Training. Alle Angaben aus den voll gelesenen Originalen."
+    },
+    {
+      "t": "h2",
+      "x": "Subagenten-Studie: Mehr Köpfe helfen nur bei schweren Aufgaben"
+    },
+    {
+      "t": "callout",
+      "x": "Auf Repository-Bauaufgaben bringen parallele Subagenten 1,2 bis 4,7 Punkte mehr bestandene Tests, kosten aber das 2,6- bis 3,8-Fache; bei gleichem Budget gewinnt der Einzelagent, und der Subagenten-Vorteil lässt sich größtenteils anders freischalten."
+    },
+    {
+      "t": "p",
+      "x": "Die Studie vergleicht dasselbe Produkt (Codex, repliziert auf Claude Code) einmal solo und einmal mit Delegation an parallele Subagenten, gemessen über Zeit und Kosten. Auf Zufallsaufgaben ist der Gewinn klein und instabil (zwei Läufe desselben Setups unterscheiden sich um 7 Punkte, bei einem Drittel der Aufgaben dreht sich das Vorzeichen). Auf schweren Aufgaben steigt der Median-Gewinn auf bis zu 8,4 Punkte, und die Autoren zerlegen ihn in drei Mechanismen: Selbstprüfung, frischer Kontext, modulärer Code."
+    },
+    {
+      "t": "p",
+      "x": "Der praktischste Befund: Ein Satz, der den Einzelagenten anweist, zuerst das Referenzprogramm zu erkunden, holt mit GPT-5.6 Sol 6,7 der 8,8 Subagenten-Punkte bei einem Bruchteil der Mehrkosten; mit GPT-6.1 Sol schrumpft der Vorsprung, weil das neuere Modell selbst länger prüft. Auch eine Kette frischer Sitzungen mit leerem Kontext startet schneller als eine fortgesetzte und schließt bei gleichen Kosten fast die ganze Lücke. Der Multi-Agent schreibt modulareren Code, bricht sich aber auch öfter die Integration: Nur Multi-Läufe endeten mit nicht baubarem Programm, und fast alle zugeschriebenen Brüche entgingen den eigenen Tests, weil diese alte Eingaben wiederverwendeten."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung: ein bis drei Läufe pro Setup, drei Produkte, nur Ganzprogramm-Aufgaben; auf NL2Repo ohne Referenzprogramm half Delegation nicht, Grok 4.6 und MiniMax-M3 delegierten gar nicht. Die Replikation mit Opus 5.5 bestätigt das Grundmuster. Merksatz der Autoren: Parallelisierung für schwere Fälle reservieren und Setups nach Kosten vergleichen, nicht nach Endstand."
+    },
+    {
+      "t": "h2",
+      "x": "Roboter mit fehlerhaftem Prüfer: Mehr Kandidaten, mehr Reward-Hacking"
+    },
+    {
+      "t": "callout",
+      "x": "Best-of-N-Steuerung wählt aus N Aktionsvorschlägen den bestbewerteten. Zeigt der Verifier kontrollierte Fehler, steigt mit N zwar der vorhergesagte Reward, nicht aber der sauber nachgemessene: sichere Abschlüsse fallen, Verletzungen steigen."
+    },
+    {
+      "t": "p",
+      "x": "Das Experiment hält Politik (π0.5) und Umgebung fest und baut Fehler nur in den prüfenden Simulator ein: Rauschen auf den Objektkoordinaten oder veränderte Dynamik. Auf 60 Fällen des LIBERO-Safety-Benchmarks mit N bis 75 passiert dann Genau das, was die LLM-Forschung als Inferenzzeit-Reward-Hacking kennt: Die Auswahl findet Aktionen, die der fehlerhafte Prüfer besonders gut bewertet, die saubere Nachmessung aber nicht."
+    },
+    {
+      "t": "p",
+      "x": "Konkret: Bei überreaktiver Dynamik fallen die sicheren Abschlüsse der schwersten Mensch-Sicherheitsaufgaben von 82 auf 70 Prozent (N=30 auf 75), die Verletzungen steigen von 10 auf 18; bei einer Übergabeaufgabe bricht der Abschluss von 50 auf 10 Prozent ein. Der Mechanismus sind übersehene unsichere Aktionen, also solche, die der Verifier fälschlich für sicher hält; ihre Zahl steigt mit N, und kein Filter, der nur die eigenen Vorhersagen nutzt, kann sie abfangen."
+    },
+    {
+      "t": "p",
+      "x": "Abhilfe wirkt teilweise: Softmax-Auswahl statt hartem Maximum hebt die sicheren Abschlüsse um rund 4 bis 5 Punkte und senkt Verletzungen, kalibrierte Gewichte retten die auffälligste Gruppe (80 auf 86 Prozent statt 82 auf 70), versagen aber über die gehaltenen Fälle hinweg. Das ist ein Simulationsbefund an einem Modell und einem Benchmark, keine Generalabrechnung mit BoN-Verfahren; mit perfektem Prüfer hilft das größere Suchbudget weiterhin."
+    },
+    {
+      "t": "h2",
+      "x": "Tool-Training: Was RL behält, entscheidet sich vor dem Aufruf"
+    },
+    {
+      "t": "callout",
+      "x": "Gleiche Datenmenge, unterschiedliche Aufruftiefe: Nach identischem RL nutzt das mit tiefen Tool-Spuren trainierte Modell Werkzeuge kaum noch. Der Unterschied liegt im Reasoning vor jedem Aufruf; ein Längenfilter verbessert die Genauigkeit von 66,24 auf 69,75 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Drei SFT-Datensätze für Qwen2.5-VL-7B mit den Werkzeugen Zoom und Code, jeweils 2.000 Trajektorien bei gleichem Tokenbudget: ein Aufruf (Low), zwei bis drei (Medium), vier und mehr (High). Dann dasselbe ergebnisbasierte RL. Die Trainingsgenauigkeit endet fast gleich, doch die Tool-Einleitung läuft auseinander: Low steigt auf 75 Prozent, High fällt unter 10. Nach RL schaden aktivierte Werkzeuge den Medium- und High-Modellen sogar (minus 2,90 und minus 2,66 Punkte gegenüber deaktivierten)."
+    },
+    {
+      "t": "p",
+      "x": "Der Erklärungsansatz der Autoren: Pre-Call-Reasoning. Vor jedem Aufruf denkt Low mit 623 Tokens im Schnitt, High nur mit 161, und genau die Trajektorien mit längerem Vordenken sind es, die RL bei Medium und High behält. Die Theorie dazu: Ergebnisbelohnung bewahrt Genauigkeitsvorteile, verstärkt Werkzeugaufrufe aber nur, wenn sie erfolgreicher sind als das Direktantworten; bloßes Vorzeigen tiefer Interaktionen reicht nicht."
+    },
+    {
+      "t": "p",
+      "x": "Die praktische Konsequenz ist ein Filter: Nur die 16 Prozent der High-Trajektorien mit dem längsten Vordenken pro Aufruf behalten (LF25) schlägt nach RL das volle Datenset (69,75 gegen 66,24 Prozent) und alle Kontrollen, darunter kompositionsgleiche Zufallsauswahl und Auswahl nach Gesamtlänge. Werkzeuge werden wieder zum Plus (plus 1,18 Punkte), und ein Juror bestätigt bessere Aufrufargumente und korrektere Verwendung der Code-Ergebnisse. Belegt an einem 7B-Modell mit zwei Werkzeugen; Code laut Paper öffentlich."
+    }
+  ],
+  "key_takeaways": [
+    "Parallele Subagenten beim Coden: 1,2 bis 4,7 Punkte Gewinn zum 2,6- bis 3,8-Fachen Preis, bei Budgetgleichheit führt der Einzelagent; der Gewinn auf schweren Aufgaben lässt sich über Selbstprüfung, frische Sitzungen und Modularität größtenteils solo freischalten.",
+    "Best-of-N mit fehlerhaftem Verifier: Der Proxy-Reward steigt, der saubere nicht; in Einzelgruppen fallen sichere Abschlüsse von 82 auf 70 Prozent, weil die Auswahl vermehrt Aktionen wählt, die der Prüfer fälschlich für sicher hält.",
+    "Tool-Nutzung überlebt RL nur mit Vordenken: 161 statt 623 Reasoning-Tokens pro Aufruf, und die Einleitung kollabiert unter 10 Prozent; ein Längenfilter auf 16 Prozent der Daten hebt die Genauigkeit auf 69,75 Prozent und macht Werkzeuge wieder nützlich."
+  ],
+  "faq": [
+    {
+      "q": "Lohnen sich Subagenten in meinem Coding-Tool?",
+      "a": "Nur für schwere Aufgaben und mit Kostenblick: Auf Zufallsaufgaben zahlten Nutzer in der Studie das 2,6- bis 3,8-Fache für 1,2 bis 4,7 Punkte, und bei gleichem Budget lag der Einzelagent vorn. Günstiger ist oft, den Einzelagenten zum Selbstprüfen anzuweisen, bei Stockung eine frische Sitzung zu starten und auf modularen Code zu achten; neuere Modelle machen den Vorsprung zusätzlich kleiner."
+    },
+    {
+      "q": "Heißt das, Best-of-N ist am Roboter gefährlich?",
+      "a": "Nicht pauschal: Mit genauem Verifier hilft das größere Suchbudget. Der Befund zeigt, was bei fehlerhaftem Prüfer passiert, die Auswahl findet mit mehr Kandidaten zunehmend Aktionen, die dessen Fehler ausnutzen, und das kann Sicherheit kosten. Wer es einsetzt, kalibriert den Verifier gegen eine saubere Referenz, erwägt Softmax-Auswahl und misst Verletzungen getrennt. Getestet in Simulation, an einem Modell, einem Benchmark."
+    },
+    {
+      "q": "Woran erkenne ich gute Tool-Trainingsdaten?",
+      "a": "Am Reasoning vor jedem einzelnen Aufruf, nicht an der Zahl der Aufrufe oder der Gesamtlänge: In der Studie brachten 16 Prozent der Trajektorien mit ausführlichem Vordenken mehr als der volle Datensatz, und gekürztes Vordenken auf denselben Beispielen ließ die Genauigkeit sinken. Wer SFT-Daten für Tool-Modelle kuratiert, filtert auf begründete Einzelaufrufe. Belegt an einem 7B-Modell mit zwei Werkzeugen."
+    }
+  ],
+  "related": [
+    "coding-agenten-alltag",
+    "fine-tuning-wann"
+  ],
+  "sources": [
+    {
+      "title": "When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction",
+      "publisher": "arXiv; Zhiheng Lyu, Chengyu Yin und Lingming Zhang",
+      "url": "https://arxiv.org/abs/2611.33893",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Best-of-N Test-Time Steering Can Lead to Reward Hacking in Vision-Language-Action Models",
+      "publisher": "arXiv; Vanshaj Khattar, Jing Liu, Toshiaki Koike-Akino, Ming Jin und Ye Wang",
+      "url": "https://arxiv.org/abs/2611.33398",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL",
+      "publisher": "arXiv; Kaiwen Hu (UC Berkeley) u. a.",
+      "url": "https://arxiv.org/abs/2611.33648",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "published_at": "PUB_PLATZHALTER",
+  "updated_at": "PUB_PLATZHALTER"
+}
