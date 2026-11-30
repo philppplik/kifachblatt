@@ -1,0 +1,183 @@
+{
+  "slug": "omnievie-4b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "OmniEVIE-4B: Tencents Suchmodell für Text, Bild und Video",
+  "dek": "Ein Checkpoint für multimodale Vektorsuche: 4,5 Mrd. Parameter, komprimierter Index mit 8,82 GiB pro Million Einträgen und 54,2 ms Suche - Herstellerwerte.",
+  "published": "2026-11-30T07:16:00+01:00",
+  "modified": "2026-11-30T07:16:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OmniEVIE",
+    "Tencent",
+    "Embeddings",
+    "Retrieval",
+    "Multimodal",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "OmniEVIE-4B von Tencent ist ein 4,5B-Embedding-Modell für Text, Bilder, Dokumentseiten, Videos und Agenten-Werkzeuge - ein Checkpoint, zwei Abrufmodi.",
+    "Im vollen Modus (2048 Dimensionen) meldet die Karte 60,68 Punkte auf MMEB-V3 (190 Aufgaben) und Platz 1 (komprimiert Platz 2) unter den Nicht-Audio-Modellen der TIGER-Lab-Rangliste - ein Hersteller-Snapshot vom 24.11.2026, den wir nicht live geprüft haben.",
+    "Komprimiert auf höchstens 128 int8-Vektoren à 64 Dimensionen (9.472 Bytes pro Eintrag, 8,82 GiB pro Million) hält der Hersteller 60,06 und nennt 54,2 ms Suchzeit in einer Million Einträgen auf einem CPU-Thread.",
+    "Gewichte und Code stehen unter Apache-2.0; Basis ist Qwen3.5-4B mit bidirektionaler Aufmerksamkeit."
+  ],
+  "hero": {
+    "alt": "Grafik mit drei Kacheln: 60,68 (MMEB-V3-Wert im vollen Modus laut Karte), 8,82 GiB (Indexgröße pro Million Einträge), 54,2 ms (Suchzeit in einer Million Einträge auf einem CPU-Thread).",
+    "caption": "OmniEVIE-4B in drei Angaben - aus Karte und Report, nicht nachgemessen [1][3]. · Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "tencent/OmniEVIE-4B (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/tencent/OmniEVIE-4B",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Plattform-API: tencent/OmniEVIE-4B (Metadaten, Dateiliste, Parameterzählung)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/tencent/OmniEVIE-4B",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "OmniEVIE: Evidence-Vector-Informed Embedding for Multi-modal Retrieval (arXiv 2611.32203)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.32203",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Tencent/OmniEVIE (Repo-Metadaten)",
+      "publisher": "GitHub",
+      "url": "https://github.com/Tencent/OmniEVIE",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Tencent hat OmniEVIE-4B veröffentlicht, ein Embedding-Modell, das Text, Fotos, Dokumentseiten, Videos und Agenten-Werkzeuge in einem gemeinsamen Vektorindex suchbar macht; das Hugging-Face-Repo wurde am 24. November 2026 um 3:16 Uhr UTC angelegt, der dazugehörige Bericht am selben Tag auf arXiv eingereicht [2][3]. Entwickelt haben es laut Karte das IMA Product Center und das Youtu Lab. Basis ist Qwen3.5-4B mit bidirektionaler Aufmerksamkeit; die Plattform-API zählt 4.544.510.464 Parameter in BF16 [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Checkpoint, zwei Abrufmodi"
+    },
+    {
+      "t": "p",
+      "x": "Im vollen Modus behält jeder Token seinen 2048-dimensionalen Vektor; im komprimierten Modus destilliert das Verfahren ST-HAC jeden Eintrag auf höchstens 128 int8-Vektoren à 64 Dimensionen - 9.472 Bytes pro Eintrag, nach Herstellerrechnung 8,82 GiB pro Million Einträge, wahlweise 2,15 GiB bei 32 Vektoren [1][3]. Die Suche läuft in drei Stufen: ein Mittelwertvektor für den groben Schnitt, 1-Bit-Vorzeichen für die Hamming-Auswahl und die int8-Vektoren für die Endauswahl; dazu sitzt ein gelerntes Gate auf der Anfrage, das unwichtige Token abwertet [1][3]. Jeder Treffer trägt laut Karte seine Fundstelle mit - einen Ausschnitt auf der Dokumentseite oder ein Zeitintervall im Video, ohne externes OCR [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Messwerte: Spitze im eigenen Snapshot"
+    },
+    {
+      "t": "p",
+      "x": "Auf MMEB-V3 mit 190 Aufgaben meldet die Karte 60,68 Punkte im vollen Modus und 60,06 komprimiert; zum Vergleich nennt sie WeMM-Embedding-9B mit 59,33 und Qwen3-VL-Embedding-8B mit 53,50 [1]. Der Ranglistenplatz 1 unter den Nicht-Audio-Modellen der TIGER-Lab/MMEB-Rangliste stammt aus einem Hersteller-Snapshot vom 24. November 2026 (sortiert mit Audio-Overall = 0); die komprimierte Variante steht dort auf Platz 2, über alle Modelle einschließlich Audio liegen die beiden auf Platz 2 und 4; die Rangliste selbst existiert, ihre aktuelle Sortierung haben wir nicht eigenständig geprüft [1][2]. Auf dem älteren MMEB-V2 (78 Aufgaben) bleibt WeMM-Embedding-9B im Gesamtwert vorn (80,58 gegenüber 78,56), OmniEVIE-4B führt dort nur die Dokumentensparte mit 84,70 [1]. Auf ViDoRe V3, dem Prüfstand für Dokumentseiten in sechs Sprachen, liegt der volle Modus mit 64,34 im Mittel vor Nemotron-ColEmbed-V2-8B (63,76); komprimiert bleiben 62,96 (128 Vektoren) beziehungsweise 61,16 (32 Vektoren) [1]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "MMEB-V3 Gesamtwert über 190 Aufgaben (Hersteller-Tabelle)",
+      "alt": "Balkendiagramm: Qwen3-VL-Embedding-2B 50,90, Qwen3-VL-Embedding-8B 53,50, WeMM-Embedding-2B 55,77, WeMM-Embedding-4B 57,97, WeMM-Embedding-9B 59,33, OmniEVIE-4B komprimiert 60,06, OmniEVIE-4B voll 60,68.",
+      "caption": "Werte aus der MMEB-V3-Tabelle der Modellkarte, keine eigene Messung [1].",
+      "labels": [
+        "Qwen3-VL-Embedding-2B",
+        "Qwen3-VL-Embedding-8B",
+        "WeMM-Embedding-2B",
+        "WeMM-Embedding-4B",
+        "WeMM-Embedding-9B",
+        "OmniEVIE-4B (komprimiert)",
+        "OmniEVIE-4B (voll)"
+      ],
+      "series": [
+        {
+          "name": "MMEB-V3 Gesamtwert",
+          "values": [
+            50.9,
+            53.5,
+            55.77,
+            57.97,
+            59.33,
+            60.06,
+            60.68
+          ]
+        }
+      ],
+      "y_label": "Punkte (höher ist besser)",
+      "x": "Alle Werte aus derselben Hersteller-Tabelle; die komprimierte Variante (60,06) nutzt 32 Frames pro Video, der volle Modus die ganze Token-Sequenz."
+    },
+    {
+      "t": "h2",
+      "x": "Tempo und Indexgröße"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Abruf",
+        "ViDoRe-V3-Mittel",
+        "Index pro 1 Mio. Einträge"
+      ],
+      "rows": [
+        [
+          "Voll (2048D, Prefix-MRL-Obergrenze)",
+          "64,34",
+          "nicht komprimiert"
+        ],
+        [
+          "Komprimiert K128 (128 x 64D int8)",
+          "62,96",
+          "7,87 GiB (zweistufiger Index, ohne Vorzeichenbits)"
+        ],
+        [
+          "Komprimiert K32 (32 x 64D int8)",
+          "61,16",
+          "2,15 GiB"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Für die dreistufige Suche nennt die Karte 54,2 Millisekunden in einer Million Einträgen und 120,2 Millisekunden in fünf Millionen, jeweils auf einem einzelnen CPU-Thread; die drei Stufen schlagen mit 14,6, 19,7 und 19,9 ms zu Buche [1]. Zum Vergleich setzt die Tabelle die unkomprimierte int8-MaxSim-Suche mit 12,8 Sekunden in einer Million Einträgen an - daraus leitet der Hersteller einen Faktor 236 ab, eine Herstellerrechnung mit vom Hersteller gewählter Basis [1]. Die zwei Indexgrößen für K128 erklärt der Bericht: 7,87 GiB (höchstens 8.448 Bytes pro Eintrag) gelten für den zweistufigen Index aus Mittelwertvektor und int8-Vektoren, 8,82 GiB (9.472 Bytes) für den dreistufigen Index, der zusätzlich 1.024 Bytes Vorzeichenbits je Eintrag speichert [3]. Die Kartentabelle für ViDoRe nennt den kleineren Wert, die Merkmaltabelle den größeren."
+    },
+    {
+      "t": "h2",
+      "x": "Training und Einbindung"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde laut Bericht auf 57 öffentlichen Datensätzen; Training und Index wurden gemeinsam entworfen - die ST-HAC-Kompression wirkt schon im Training, Teilmodelle wurden blockweise zusammengeführt, und ein dynamisches Sampling folgt der Lücke zum Lehrermodell [3]. Die Einbindung läuft wahlweise über das eigene Paket vom GitHub-Repo (erstellt am 24. November, bei Recherche 56 Sterne) oder über Sentence Transformers ab Version 6.3 mit dessen MultiVectorEncoder, ohne Fernausführungs-Code [1][4]. Das eigene Paket verlangt flash-attn ab Version 2.7.0; die elastische Vektorlänge ist zur Laufzeit zwischen 64 und 2048 Dimensionen wählbar [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz"
+    },
+    {
+      "t": "p",
+      "x": "Gewichte und Code stehen unter Apache-2.0; LICENSE.txt und NOTICE liegen im Repo, und die Karte erstreckt die Lizenz ausdrücklich auf die ganze OmniEVIE-Reihe (2B und 4B) [1]. Das erlaubt kommerzielle Nutzung. Die GitHub-API weist für das Repo allerdings keine erkannte Lizenz aus (NOASSERTION); maßgeblich sind hier die Angaben der Modellkarte [1][4]. Basismodell ist Qwen3.5-4B, dessen eigene Lizenzbedingungen bei Weitergabe mit zu prüfen sind [1]."
+    }
+  ],
+  "method": "Recherche am 30. November 2026; Zahlen abgeglichen gegen die Quellen um 7:14 Uhr MEZ. Modellkarte von tencent/OmniEVIE-4B (vollständig gelesen, inklusive aller Benchmark-, Tempo- und Lizenzabschnitte), Plattform-API (Metadaten, Parameterzählung, Dateiliste), Abstract-Seite des Berichts arXiv 2611.32203 (eingereicht 24.11.2026), Repo-Metadaten von Tencent/OmniEVIE über die GitHub-API sowie Existenz der TIGER-Lab/MMEB-Rangliste über die Space-API. Alle Messwerte stammen vom Hersteller; eigene Index- oder Suchläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Genauigkeits- und Tempowerte sind Herstellerangaben ohne unabhängige Gegenprüfung. Der Ranglistenplatz 1 stammt aus einem Hersteller-Snapshot vom 24.11.2026; die live abrufbare Sortierung der TIGER-Lab-Rangliste haben wir nicht geprüft. Der Tempo-Vergleich (Faktor 236) nutzt eine vom Hersteller gewählte Basis. Die Indexgröße der K128-Variante steht an zwei Stellen unterschiedlich (8,82 vs. 7,87 GiB pro Million); laut Bericht unterscheiden sich dreistufiger und zweistufiger Index um die Vorzeichenbits. Audio-Modalität deckt das Modell nicht ab.",
+  "faq": [
+    {
+      "q": "Was ist OmniEVIE-4B?",
+      "a": "Ein 4,5-Mrd.-Parameter-Embedding-Modell von Tencent, das Text, Bilder, Dokumentseiten, Videos und Agenten-Werkzeuge in einem gemeinsamen Vektorindex suchbar macht. Jeder Treffer verweist laut Hersteller auf seine Fundstelle - einen Seitenausschnitt oder ein Video-Intervall."
+    },
+    {
+      "q": "Ist OmniEVIE-4B Open Source?",
+      "a": "Gewichte und Code stehen unter Apache-2.0, inklusive kommerzieller Nutzung. Basis ist Qwen3.5-4B. Trainiert wurde laut Bericht auf öffentlichen Datensätzen."
+    },
+    {
+      "q": "Wie groß ist der Index?",
+      "a": "Komprimiert höchstens 9.472 Bytes pro Eintrag - nach Herstellerrechnung 8,82 GiB pro Million Einträge (7,87 GiB gelten laut Bericht für den zweistufigen Index ohne Vorzeichenbits) oder 2,15 GiB in der kleinen Variante. Der volle Modus bleibt unkomprimiert."
+    },
+    {
+      "q": "Wie belastbar ist der Ranglistenplatz?",
+      "a": "Es ist ein Hersteller-Snapshot der TIGER-Lab/MMEB-Rangliste vom 24.11.2026, sortiert ohne Audio-Modelle. Die Rangliste existiert; ihre aktuelle Sortierung und die Werte haben wir nicht unabhängig geprüft."
+    }
+  ],
+  "related": [
+    "embeddings-verstehen",
+    "rag-selbst-bauen",
+    "dokumentenanalyse-ki"
+  ]
+}
