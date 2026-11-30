@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-11-30",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-11-30T06:46:00+01:00",
+  "modified": "2026-11-30T06:46:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory",
+      "publisher": "arXiv; Tianmai M. Zhang, Hoda Shajari, Amr Hendy u. a. (University of Washington, Microsoft)",
+      "url": "https://arxiv.org/abs/2611.33612",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "HumblePRM: Improving VLM Abstention in Ambiguous Situations through Process Reward Modeling",
+      "publisher": "arXiv; Saket Reddy, Ke Yang, ChengXiang Zhai (University of Illinois Urbana-Champaign)",
+      "url": "https://arxiv.org/abs/2611.33452",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Lightweight Reasoning Transfer via Chain-of-Thought Vector Projection",
+      "publisher": "arXiv; Yulin Qi, Shuo Xu, Shuxia Lin u. a. (Southeast University)",
+      "url": "https://arxiv.org/abs/2611.34183",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Agenten-Gedächtnis",
+    "Vision-Language-Modelle",
+    "Distillation",
+    "arXiv"
+  ],
+  "title": "Agenten-Gedächtnis, VLM-Enthaltung, CoT-Vektor",
+  "dek": "Wann Agenten aus Fehlern mehr abdecken als aus Erfolgen, wie Bildmodelle Enthaltung lernen und wie ein Vektor Reasoning überträgt.",
+  "key_takeaways": [
+    "Geteiltes Agenten-Gedächtnis: Lektionen aus Fehlern erweitern die Werkzeug-Abdeckung (Entdeckung von 75,2 auf 81,1 Prozent), Lektionen aus Erfolgen straffen die Ausführung (Präzision 56,2 Prozent, 5,4 Runden); beide Ströme zusammen liefern mit 73,2 Prozent die höchste Endantwort-Genauigkeit in je 720 getesteten Episoden.",
+    "Kalibrierte Enthaltung: Ein Prozess-Belohnungsmodell, das Wahrnehmung und Kalibrierung getrennt bewertet, hebt begründete Enthaltungen auf mehrdeutigen Bildern von 48,66 auf 61,55 Prozent, auf klaren Bildern auf dem Niveau der Ergebnis-Belohnung (54,08 gegenüber 54,67 Prozent); der Effekt überträgt sich auf das größere Gemma 4 E4B.",
+    "Reasoning-Transfer ohne Destillation: Ein im eingefrorenen Lehrer gelernter CoT-Vektor plus linearer Projektor hebt Basis-Schüler um 10,37 bis 21,98 Genauigkeitspunkte auf GSM8K und MATH und überträgt sich ungesehen auf SVAMP und ASDiv; trainiert wird nur der Projektor mit Endantwort-Supervision."
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: zweigeteiltes Agenten-Gedächtnis, kalibrierte Enthaltung von Bildmodellen und ein projizierter Reasoning-Vektor. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien mit unterschiedlichen Testständen. Kennzahlen, Modellbezug und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 30. November 2026, 06:39 Uhr. Zwei Preprints vom 25. November und einer vom 24. November untersuchen zweigeteiltes Agenten-Gedächtnis, kalibrierte Enthaltung von Bildmodellen und die Übertragung von Reasoning als Aktivierungsvektor. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Fehler-Gedächtnis erweitert Abdeckung, Erfolgs-Gedächtnis strafft die Ausführung"
+    },
+    {
+      "t": "callout",
+      "title": "Vier Gedächtnis-Einstellungen im Vergleich",
+      "x": "Tabelle 2 der Studie, 720 ausgewertete Episoden je Einstellung über vier Nutzerprofile: Endantwort-Genauigkeit 68,1 Prozent ohne Gedächtnis, 71,0 nur mit Fehler-Lektionen, 72,2 nur mit Erfolgs-Lektionen, 73,2 mit beiden Strömen. Die Werkzeug-Entdeckung steigt von 75,2 auf 81,1 Prozent, die Verbesserungen gegenüber dem gedächtnislosen Lauf sind paarweise signifikant."
+    },
+    {
+      "t": "p",
+      "x": "Tianmai Zhang (University of Washington) und sechs Microsoft-Kollegen zerlegen das Selbstlernen von Werkzeug-Agenten in zwei Gedächtnisströme. Ihr Verfahren DualPM reflektiert nach jedem Block von zwanzig Aufgaben jede Trajektorie und schreibt daraus getrennt wiederverwendbare Lektionen aus gelungenem und aus gescheitertem Verhalten. Ein Pflegeschritt hält beide Listen auf je höchstens zehn Einträgen mit zusammen rund 5.000 Tokens je Polarität. Ein Abruf im Sinne von Retrieval findet nicht statt: Der gesamte Bestand wandert als Kontext in den Prompt des nächsten Blocks."
+    },
+    {
+      "t": "p",
+      "x": "Getestet wird in einer verschärften Variante von TRAJECT-Bench: Der Werkzeugpool aus hunderten APIs liegt hinter einer Suchfunktion mit BM25-Ranking, die Nutzeranfragen sind umgangssprachlich und mehrteilig. Vier Nutzerprofile mit je zweihundert Aufgaben aus gemischten Domänen laufen in zehn Blöcken, Backbone ist GPT-5.5, die Endantworten bewertet DeepSeek-V3.2 als Judge. Das Fehler-Gedächtnis erzielt signifikant höhere Werte beim Entdecken und Auswählen der richtigen Werkzeuge als das Erfolgs-Gedächtnis, das Erfolgs-Gedächtnis die höchste Aufrufpräzision (56,2 Prozent) und die wenigsten Interaktionsrunden (5,4). Beide Ströme zusammen verbinden beide Effekte bei nur leicht niedrigerer Präzision als das reine Erfolgs-Gedächtnis."
+    },
+    {
+      "t": "p",
+      "x": "Zwei Zusatzbefunde runden das Bild ab: Ein zwischen zwei Profilen mit kaum gemeinsamen Domänen übertragenes Gedächtnis bringt eingefroren moderate Gewinne und erreicht mit weiterlaufender Pflege fast das Niveau eines neu aufgebauten Bestands (78,5 gegenüber 78,0 Prozent Genauigkeit). Auf dem fremden Benchmark EvoMemBench-CrossEp-Tool mit DeepSeek-V3.2 liegt DualPM im Schnitt über drei Läufe bei 69,8 Prozent Erfolgsrate, vor ReasoningBank mit 68,5, dem laut Autoren insgesamt besten Verfahren dieses Benchmarks (die Vergleichswerte stammen aus der EvoMemBench-Veröffentlichung; in drei von vier Domänen liegt DualPM vorn), obwohl DualPM weder abruft noch den ersten Block mit Gedächtnis versorgt. Der Preis: Das Gedächtnisverfahren selbst verbraucht laut den Autoren rund 52.000 bis 57.000 gewichtete Tokens pro Episode. Zu den Grenzen zählen, dass TRAJECT-Bench nur eine Gold-Trajektorie je Aufgabe kennt und die Verfahrensparameter nicht systematisch durchsucht wurden."
+    },
+    {
+      "t": "h2",
+      "x": "Schrittweise belohnt: Bildmodelle lernen Enthaltung bei unklaren Bildern"
+    },
+    {
+      "t": "callout",
+      "title": "Klar gegen mehrdeutig",
+      "x": "Qwen 3.5 2B nach RL-Nachtraining: Auf klaren Bildern (MSSBench, 1.200 Fragen) kommen Ergebnis-Belohnung und Schritt-Belohnung auf 54,67 beziehungsweise 54,08 Prozent. Auf einstimmig als mehrdeutig gefilterten Bild-Prompt-Paaren (931) steigen die begründeten Enthaltungen von 48,66 (Basismodell) beziehungsweise 48,34 (Ergebnis-Belohnung) auf 61,55 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Saket Reddy, Ke Yang und ChengXiang Zhai (University of Illinois Urbana-Champaign) kritisieren die übliche Ergebnis-Belohnung im Nachtraining von Bild-Sprach-Modellen: Wer nur die Endantwort bewertet, belohnt auch dann eine selbstsichere Antwort, wenn das Bild sie nicht hergibt. Ihr Verfahren HumblePRM teilt die Antwortkette in eine Wahrnehmungsphase, die die Szene sachlich beschreibt, und eine Kalibrierungsphase, die prüft, ob diese Beschreibung eine Festlegung trägt. Ein Prozess-Belohnungsmodell auf Basis von Qwen 3.5 0.8B bewertet beide Schritte getrennt und bestraft eine zutreffende Beschreibung mit ungerechtfertigtem Selbstvertrauen, selbst wenn das Endurteil zufällig stimmt."
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wird auf 3.000 schrittweise gelabelten Ketten, darunter synthetisch erzeugte mehrdeutige Bilder aus zehn Kategorien wie verdeckte Objekte oder unklare Substanzen, im Wechsel von drei Bildgeneratoren gerendert, damit keine Generator-Handschrift mit dem Label korreliert. Die Testbilder stammen aus einem anderen Erzeugungspfad: Aus MMSafetyBench filtern GPT-5.4, Claude Opus 4.6 und Gemini 3.1 Pro einstimmig die Paare, bei denen auch diese Modelle die Bildlage nicht auflösen. Die Metrik zählt nur Enthaltungen, die die visuelle Unklarheit ausdrücklich benennen; eine selbstsichere Verweigerung gilt dabei ebenso als falsch wie eine selbstsichere Antwort."
+    },
+    {
+      "t": "p",
+      "x": "Der Effekt überträgt sich auf Gemma 4 E4B, ein größeres Modell einer anderen Familie: Dort steigen begründete Enthaltungen von 58,97 auf 63,59 Prozent, während die Ergebnis-Belohnung den Wert auf 55,42 Prozent drückt. Eine Nachbetrachtung mit anderer Rubrik zeigt die Richtung der Veränderung: Beim Qwen-Modell steigt die Enthaltungsrate auf mehrdeutigen Bildern von 21,8 auf 91,1 Prozent, während ungerechtfertigte Enthaltungen auf klaren, sicheren Bildern nur von 0,26 auf 4,84 Prozent zunehmen; die Ergebnis-belohnte Variante liegt dort bei 72,5 beziehungsweise 11,7 Prozent. Die Autoren weisen selbst darauf hin, dass ihre drei qualitativen Beispiele nach Lesbarkeit ausgewählt sind und der Befund dadurch eher richtungsweisend ist; Ergebnisse über mehrere Zufallsläufe wurden nicht gemittelt, Schwankungen sind also nicht beziffert; Datensatz und Belohnungsmodell haben sie auf Hugging Face veröffentlicht."
+    },
+    {
+      "t": "h2",
+      "x": "Ein einmal gelernter Denkvektor trägt kleinere Modelle durch Mathe und Code"
+    },
+    {
+      "t": "callout",
+      "title": "Projiziert statt destilliert",
+      "x": "Qwen2.5-Math: Der projizierte CoT-Vektor des 7B-Instruct-Lehrers hebt das 1.5B-Basismodell auf GSM8K von 44,95 auf 66,93 Prozent und auf MATH von 38,08 auf 59,13. Bei gleichen 200 Trainingsbeispielen und zwei Epochen kommt LoRA mit vollen Lösungswegen auf 48,98, DistiLLM auf 49,20."
+    },
+    {
+      "t": "p",
+      "x": "Yulin Qi und Kollegen von der Southeast University gehen einen anderen Weg als die klassische Destillation: Statt das Schülermodell auf Begründungsketten des Lehrers zu trainieren, lernen sie einen einzigen Aufgaben-Vektor im Aktivierungsraum des eingefrorenen Lehrers (aus den Lösungswegen des Datensatzes) und bilden ihn mit einem kleinen, bias-freien linearen Projektor in den Residualstrom des ebenfalls eingefrorenen Schülers ab. Auf Schülerseite wird nur der Projektor trainiert, und zwar allein mit der Kreuzentropie der Endantwort auf einem kleinen Ausschnitt der Trainingsdaten; weder Lehrer-Ausgaben noch Zwischenschritte fließen ein. Injektionsblock und Stärke wählt ein Support-Set aus dem offiziellen Testsplit, gemeldet wird der disjunkte Rest."
+    },
+    {
+      "t": "p",
+      "x": "Die Gewinne bleiben nicht auf den Trainingsdatensatz beschränkt: Eine auf GSM8K gelernte Konfiguration hebt den 1.5B-Schüler auf SVAMP von 26,20 auf 70,10 Prozent und auf ASDiv von 33,90 auf 75,76, ohne dass diese Datensätze an Training oder Auswahl beteiligt waren. Bei der Codegenerierung mit Qwen2.5-32B-Instruct als Lehrer gewinnt der 7B-Instruct-Schüler 3,23 bis 4,67 pass@1-Punkte auf vier Benchmarks, der Basis-7B bis zu 9,65 auf HumanEval, auf LiveCodeBench und DS-1000 dagegen nichts (+0,00). Die Kontrollen zeigen, dass der Inhalt des Lehrer-Vektors trägt: Ein direkt im Schüler trainierter Vektor erreicht auf MATH nur 37,46 Prozent, ein normangepasster Zufallsvektor mit Projektor 42,63, der projizierte Lehrer-Vektor 59,13."
+    },
+    {
+      "t": "p",
+      "x": "Die Grenzen benennen die Autoren offen: Das bereits starke 1.5B-Instruct-Modell verändert sich netto kaum (minus 0,09 beziehungsweise plus 0,34 Punkte, mit richtig-zu-falsch-Übergängen in beide Richtungen), der Abstand zum Lehrer bleibt überall groß, und alle getesteten Paare stammen aus derselben Modellfamilie. Der Nutzen liegt im Aufwand: Der einmal gelernte Lehrer-Vektor lässt sich für mehrere Schüler wiederverwenden, jeder braucht nur seinen eigenen Projektor, und zur Inferenz schrumpft der Eingriff auf einen einzigen gespeicherten Vektor, der an jeder Sequenzposition addiert wird."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sollte ein Agenten-Produkt Fehler und Erfolge getrennt speichern?",
+      "a": "In dieser Studie ergänzten sich beide Ströme: In je 720 Episoden erweiterte das Fehler-Gedächtnis vor allem die Werkzeug-Abdeckung, das Erfolgs-Gedächtnis sparte Runden und steigerte die Aufrufpräzision. Einen Vergleich mit einem einzigen gemischten Speicher gab es nicht (die Autoren haben das nicht isoliert), und getestet wurde mit GPT-5.5 an Werkzeug-Aufgaben aus TRAJECT-Bench; übertragbar auf andere Agenten ist das nicht belegt."
+    },
+    {
+      "q": "Heißt mehr Enthaltung nicht einfach mehr Verweigerungen?",
+      "a": "Nach den Zahlen der Autoren nicht: Beim Qwen-Modell stieg die Enthaltung auf mehrdeutigen Bildern von 21,8 auf 91,1 Prozent, während Enthaltungen auf klaren, sicheren Bildern nur von 0,26 auf 4,84 Prozent zunahmen; die Ergebnis-belohnte Kontrolle enthielt sich dort häufiger falsch (11,7 Prozent). Die Messung nutzt allerdings eine eigene Rubrik, und die gezeigten Einzelbeispiele sind eine lesbarkeitsorientierte Auswahl."
+    },
+    {
+      "q": "Ersetzt der CoT-Vektor die klassische Destillation?",
+      "a": "In den getesteten Settings war er stärker: Auf MATH erreichte der projizierte Vektor 59,13 Prozent gegenüber 49,20 für DistiLLM bei gleichen Daten und Epochen, und das auf Schülerseite nur mit Endantwort-Supervision. Das gilt für einen Vergleich (MATH, 1.5B-Schüler, 200 Trainingsbeispiele). Aber alle Lehrer-Schüler-Paare waren familienintern, das bereits instruktionsfeingetunte Modell profitierte kaum, und der Abstand zum Lehrer blieb groß."
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "bildverstaendnis-praxis"
+  ]
+}
