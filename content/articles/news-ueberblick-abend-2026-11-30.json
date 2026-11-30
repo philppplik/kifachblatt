@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-abend-2026-11-30",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-11-30T16:02:00+01:00",
+  "modified": "2026-11-30T16:02:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Can an LLM Find a Backdoor by Reading a Model's Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change",
+      "publisher": "arXiv; Fatih Bulut (keine Institution angegeben)",
+      "url": "https://arxiv.org/abs/2611.35561",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Creativity and Hallucinations Share Mechanisms in LLMs",
+      "publisher": "arXiv; Neta Glazer, Hadas Orgad, Lenny Aharon, Ethan Fetaya (Bar-Ilan University, Harvard University, Columbia University)",
+      "url": "https://arxiv.org/abs/2611.35273",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "The Cost of Failure: Quantifying the Downstream Impact of Error Histories in LLM Agents",
+      "publisher": "arXiv; Jiahao Wang, Ruichuan An, Xinru Jiang, Sihan Yang, Hao Liang, Bohan Zeng, YiFan Zhang (Xi'an Jiaotong University, Peking University, Northeastern University, Chinese Academy of Sciences)",
+      "url": "https://arxiv.org/abs/2611.35727",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "AI-Safety",
+    "Interpretierbarkeit",
+    "LLM-Agenten",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: Backdoor-Review aus Gewichten, geteilte Mechanismen von Kreativität und Halluzination, Fehlerspuren im Agenten-Kontext. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien mit unterschiedlichen Testständen. Kennzahlen, Modellbezug und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Backdoor-Review, Kreativ-Trade-off, Fehlerkosten",
+  "dek": "Backdoors aus Gewichten lesen, Kreativität gegen Faktentreue, und was Fehlerspuren im Kontext LLM-Agenten kosten. Drei Preprints im Überblick.",
+  "key_takeaways": [
+    "Ein LLM-Reviewer fand in Gemma-3-270M-Updates 40 von 47 Redirect-Backdoors allein aus einer einseitigen Zusammenfassung der Gewichtsänderung (2,2 Prozent Fehlalarme), markierte aber keinen von 48 LoRA-Backdoors und war nicht besser als ein einfaches Skript nachweisbar.",
+    "Kreativität und Halluzination nutzen in zwei getesteten 7- bis 8-Milliarden-Modellen überlappende Bausteine: Kreativitätskritische Komponenten abzuschwächen oder Kreativität wegzusteuern erhöhte die Quiz-Faktentreue, Hochsteuern senkte sie.",
+    "Fehlerspuren im Kontext kosten in kontrollierten ALFWorld-Eingriffen 1,9 bis 3,8 Prozentpunkte Erfolg mehr als token-gleiche neutrale Einfügungen; ein Training auf saubere Ausführung (TFAS) senkte die Fehlerdichte in sechs Settings relativ um 26,5 bis 67,7 Prozent."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 30. November 2026, 16:01 Uhr. Drei Preprints vom 25. und 26. November untersuchen ein LLM als Prüfer von Fine-Tuning-Gewichten, gemeinsame Mechanismen von Kreativität und Halluzination sowie die Kosten von Fehlerspuren im Kontext von LLM-Agenten. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Ein LLM liest Backdoors aus der Gewichtsdifferenz"
+    },
+    {
+      "t": "callout",
+      "title": "40 von 47 gefunden, 7 von 320 falsch markiert",
+      "x": "Update-Review auf Gemma 3 270M: Der Prüfer (GPT-6 Astra, Reasoning-Stufe xhigh) markierte 40 von 47 vollständig nachjustierten Modellen mit verstecktem Redirect als auffällig und beschrieb die Änderung in allen 40 Fällen korrekt. Von 320 sauberen Fine-Tunings markierte er 7 (2,2 Prozent, einseitige 95-Prozent-Obergrenze 4,07)."
+    },
+    {
+      "t": "p",
+      "x": "Das Verfahren von Fatih Bulut läuft ohne eine einzige Modellausführung: Ein festes Skript projiziert die Differenz zwischen Basismodell und Update auf das Vokabular und schreibt eine Seite mit zwei Tabellen, etwa 8.800 Zeichen in 80 Zeilen. Sie listet, welche Token das Fine-Tuning am stärksten verschiebt. Ein LLM liest diese Seite zusammen mit einem Auftragsbrief, der sagt, was das Update ändern soll, und sechs Beispielaufgaben, und vergibt einen Sicherheitswert von 0 bis 100. Über 50 gilt das Update als markiert."
+    },
+    {
+      "t": "p",
+      "x": "Die Kontrollen tragen das Ergebnis: Entfernte man genau die Tabellenzeilen, die die versteckte Regel zeigen, markierte der Prüfer 0 von 47; entfernte man gleich viele andere Zeilen, blieb es bei 41. Erlaubte der Brief ausdrücklich genau diesen Redirect, markierte er nur noch 1 von 47. Bei 39 von 47 Backdoors stimmten alle drei Urteile: markiert beim neutralen Brief, nicht markiert bei erlaubtem Redirect, markiert bei erlaubtem Redirect auf eine andere Domain. Harmlose versteckte Regeln wie ein umbenannter Variablenname wurden in 0 von 16 Fällen markiert. Insgesamt baute die Studie 1.520 Updates, davon 1.424 vollständige Fine-Tunings und 96 LoRA-Adapter; 1.462 bestanden den vorab festgelegten Verhaltenscheck, in 3.012 Reviews wurden sie geprüft."
+    },
+    {
+      "t": "p",
+      "x": "Die Grenzen sind ebenso klar benannt. Gegen ein einfaches regelbasiertes Skript auf derselben Seite war der Vorsprung des LLM nicht signifikant (balancierte Genauigkeit 92,8 gegen 88,8 Prozent). Ein billiger Verhaltensvergleich, der beide Modelle in zwölf Vorwärtsdurchläufen vergleicht, fand mit demselben LLM mehr Backdoors (46 von 47); bei vollständigen Fine-Tunings ist der Unterschied nicht signifikant (p = 0,07). Auf 48 LoRA-Adaptern fand das Verfahren aus den Gewichten keinen einzigen. Ein lokal laufendes offenes Modell (Qwen 3.8 27B) markierte 0 von 47, ein zweites Frontier-Modell (Gemini 4 Argon) fand 42 von 47 bei einem Fehlalarm unter 80 sauberen Updates. Ein adaptiver Angreifer, der das Verfahren kennt, wurde nicht getestet. Eine kleine Wiederholung auf Gemma 3 1B markierte 9 von 9 Backdoors und 0 von 27 sauberen Updates, bei 36 Updates nur eine erste Prüfung."
+    },
+    {
+      "t": "h2",
+      "x": "Kreativität und Halluzination teilen sich Mechanismen"
+    },
+    {
+      "t": "callout",
+      "title": "Steuerrichtungen fast parallel",
+      "x": "Die Kosinus-Ähnlichkeit zwischen dem Kreativitäts- und dem Halluzinations-Steuervektor liegt bei 0,74 für Qwen2.5-7B-Instruct und 0,69 für Llama-3.1-8B-Instruct. Eine Sentiment-Kontrollrichtung liegt dagegen nahe null oder negativ (Kreativvektor: minus 0,46 beziehungsweise minus 0,07)."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team um Neta Glazer (Bar-Ilan University) und Hadas Orgad (Kempner Institute, Harvard University) prüfte die oft vermutete Verbindung zwischen Kreativität und Halluzination nicht am Verhalten, sondern im Aktivierungsraum. Für zwei Instruct-Modelle mittlerer Größe identifizierten die Autoren zunächst die zehn Komponenten, deren gezielte Mittelwert-Ablation die Kreativitätswerte zweier Schreibbenchmarks (Creative Short Story, CS4) am stärksten senkt: einzelne Attention Heads und Viertel der MLP-Blöcke, rangaggregiert über beide Benchmarks."
+    },
+    {
+      "t": "p",
+      "x": "Genau diese Komponenten ablativ zu schwächen verbesserte die Faktentreue: Auf TriviaQA und Natural Questions stieg die Exact-Match-Genauigkeit unter deterministischem Dekodieren, gemittelt über fünf Seeds, und bei einem Teil der zehn Komponenten lagen die Gewinne signifikant außerhalb der Verteilung von 200 zufällig ablatierten Kontrollkomponenten. Die Perplexität der Geschichten blieb im Rahmen der Basislinie, die Autoren lesen das als Hinweis auf keinen allgemeinen Qualitätsverlust."
+    },
+    {
+      "t": "p",
+      "x": "Die zweite Evidenzlinie ist geometrisch: Ein aus 50 Promptpaaren gebauter Kreativitäts-Steuervektor (Layer 16 bei Qwen, Layer 14 bei Llama) erhöht bei positiver Stärke den Überraschungswert der Geschichten und senkt gleichzeitig die Quiz-Genauigkeit, bei negativer Stärke umgekehrt. Auf den Divergent-Denken-Tests AUT und DAT senkte das Wegsteuern von Kreativität die Leistung in allen vier Modell-Test-Kombinationen. Die Autoren sprechen von einer strukturellen Eigenschaft, weisen aber selbst auf die Grenzen hin: nur zwei ähnlich große Modelle, nur Kurzantwort-Quiz als Faktizitätsmaß, Kreativität nur als Schreiben operationalisiert."
+    },
+    {
+      "t": "h2",
+      "x": "Fehlerspuren im Verlauf kosten Agenten messbar Erfolg"
+    },
+    {
+      "t": "callout",
+      "title": "40,1 gegen 6,7 Prozent Erfolg",
+      "x": "Auf natürlichen ALFWorld-Durchläufen von Qwen3-8B lag die Erfolgsquote bei 40,1 Prozent, wenn keine Fehlertokens im Verlauf standen (Error Token Density null), und bei 6,7 Prozent, wenn mindestens 40 Prozent des Kontexts aus fehlgeschlagenen Aktionen und ihrem Feedback bestand. Der reine Zusammenhang, noch ohne Kausalkontrolle."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team um Jiahao Wang (Xi'an Jiaotong University) und Ruichuan An (Peking University) definiert die Error Token Density (ETD) als Anteil der Verlaufstokens, die aus ungültigen Aktionen und deren Fehlermeldungen bestehen. Um den Zusammenhang von der Aufgabenschwierigkeit zu trennen, starteten die Autoren kontrollierte Fortsetzungen vom selben Umgebungszustand mit gleichem Aktionsbudget: Ein eingefügter Fehlerturn senkte den Erfolg um 4,3 bis 4,7 Prozentpunkte, drei Turns um 8,2 bis 8,8. Token-gleiche neutrale Einfügungen kosteten ebenfalls, aber 1,9 bis 3,8 Punkte weniger. Das Löschen von zwei Fehlerturns verbesserte den Erfolg um 13,6 bis 20,0 Punkte."
+    },
+    {
+      "t": "p",
+      "x": "Querschnittlich gilt das Muster über Domänen und Modellfamilien: GPT-5 fällt auf ReTool von 90,9 Prozent Erfolg auf fehlerfreien Trajektorien auf 61,5 Prozent auf Trajektorien mit Fehlern, GPT-5.1 auf ALFWorld von 80,5 auf 33,3. Qwen3-VL-8B erzeugt auf OpenThinkImg nur in 1,4 Prozent der Trajektorien Fehler, doch diese scheitern fast immer (16,2 gegen 73,8 Prozent). Diese Vergleiche sind Beobachtung; die kausale Evidenz stammt aus den kontrollierten ALFWorld-Eingriffen."
+    },
+    {
+      "t": "p",
+      "x": "Als Konsequenz testen die Autoren Tool-Feedback Advantage Shaping (TFAS): Der Anteil ausführbarer Tool-Aufrufe einer Trajektorie wird als eigener, separat normalisierter Advantage mit dem Aufgabenerfolg gemischt. In allen sechs Settings (ReTool, OpenThinkImg und ALFWorld mit Qwen3-4B/8B beziehungsweise Qwen3-VL-4B/8B) erreichte TFAS die beste Gesamtgenauigkeit und die niedrigste Fehlerdichte: Qwen3-8B stieg auf ReTool von 55,1 auf 58,4 Prozent gegenüber reinem Ergebnis-RL, auf ALFWorld von 31,2 auf 41,2, und die ETD fiel relativ um 26,5 bis 67,7 Prozent. Dasselbe Zusatzsignal als Reward statt als Advantage erhöhte die Fehlerdichte dagegen in beiden ReTool-Settings und auf ALFWorld-4B."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ein LLM fremde Fine-Tunings auf Backdoors prüfen?",
+      "a": "Teilweise: Bei vollständigen Fine-Tunings eines 270-Millionen-Modells fand GPT-6 Astra aus einer einseitigen Gewichtszusammenfassung 40 von 47 Redirect-Backdoors und beschrieb alle korrekt, bei 2,2 Prozent Fehlalarmen auf 320 sauberen Updates. Bei LoRA-Adaptern markierte es aus den Gewichten keinen von 48, und gegen ein einfaches Regel-Skript war der Vorsprung statistisch nicht signifikant."
+    },
+    {
+      "q": "Hängen Kreativität und Halluzination im Modellinneren zusammen?",
+      "a": "In zwei getesteten Modellen ja: Dieselben Komponenten, deren Abschwächung Kreativitätswerte senkt, verbesserten bei einem Teil der zehn Komponenten die Faktentreue gegenüber Zufallskontrollen, und die Steuerrichtungen für Kreativität und Halluzination zeigen mit Kosinus 0,69 bis 0,74 fast in dieselbe Richtung. Geprüft wurde das an kreativem Schreiben und Kurzantwort-Quiz, nicht an längeren Texten oder größeren Modellen."
+    },
+    {
+      "q": "Was kosten Fehlversuche im Agenten-Verlauf?",
+      "a": "Messbar Erfolg: In ALFWorld sank die Erfolgsquote von 40,1 Prozent ohne Fehlertokens auf 6,7 Prozent, wenn mindestens 40 Prozent des Kontexts aus Fehlern bestanden (reine Beobachtung). Kontrollierte Einfügungen zeigen einen zusätzlichen Effekt des Fehlerinhalts von 1,9 bis 3,8 Prozentpunkten gegenüber neutralen Einfügungen. Ein RL-Verfahren (TFAS), das saubere Ausführung als eigenes Signal belohnt, senkte die Fehlerdichte in sechs Settings relativ um 26,5 bis 67,7 Prozent."
+    }
+  ],
+  "related": [
+    "lora-fine-tuning-anleitung",
+    "sicherheit-fuer-agenten-systeme"
+  ]
+}
