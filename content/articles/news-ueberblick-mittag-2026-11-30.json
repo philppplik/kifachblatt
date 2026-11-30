@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-11-30",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-11-30T09:57:00+01:00",
+  "modified": "2026-11-30T09:57:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Coding Agents Are Zero-Shot Coordinators",
+      "publisher": "arXiv; Shashank Reddy Chirra, Ryo Nakahashi, Shimon Whiteson, Jakob Foerster (University of Oxford, Sony Interactive Entertainment)",
+      "url": "https://arxiv.org/abs/2611.37528",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks",
+      "publisher": "arXiv; Samuel Simko, Punya Syon Pandey, Zhijing Jin, Bernhard Schölkopf (ETH Zürich, University of Toronto, EuroSafeAI)",
+      "url": "https://arxiv.org/abs/2611.37917",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Scaling Laws for LLM Memory Sparsity",
+      "publisher": "arXiv; Maciej Stefaniak, Romain Lepert, Mart Van Baalen u. a. (University of Warsaw, Qualcomm AI Research)",
+      "url": "https://arxiv.org/abs/2611.37471",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Coding-Agenten",
+    "AI-Safety",
+    "Sparse Memory",
+    "arXiv"
+  ],
+  "title": "Coding-Agenten, Honeypots, Sparse Memory",
+  "dek": "Wie Coding-Agenten Koordination ohne Absprache lernen, warum Honeypots Jailbreaks entschärfen und wann Sparse Memory die bessere Architektur ist.",
+  "key_takeaways": [
+    "Koordination ohne Absprache: Coding-Agenten mit Standard-Harness erreichen auf Overcooked V2 und Yokai die höchsten Inter-Seed-Cross-Play-Werte unter den verglichenen Verfahren; im Yokai-Setting mit neun Karten und unvollständigem Gedächtnis liegen Fable 5.1 (6,9) und GPT-6 Astra (6,5) über einer illustrativen menschlichen Referenz von 5,7 (25 Spiele). Gelernt wird nur über Selbstspiel-Feedback.",
+    "Versagen geformt statt nur seltener: Honeypot-Training senkt die Ensemble-Angriffsquote in sieben von acht Settings, bei Schwellenwert-Verteidigungen um 7 bis 21 Punkte. Auf Qwen-3 8B unter GRPO-Angriff sinkt die menschlich bewertete Nutzbarkeit erfolgreicher Angriffe von 2,43 auf 1,71 beziehungsweise von 1,95 auf 0,84 (Skala 0 bis 4). Allgemeine Benchmarks verlieren höchstens rund 1,5 Punkte; gegen Prefix-Tuning hilft es nicht konsistent.",
+    "Architektur nach Budget: In 421 gemessenen Trainings-Endpunkten gewinnt Product Key Memory bei reichlicher Kapazität und knappem Compute, MoE dazwischen, der dichte Transformer bei reichlichem Compute; im modellierten Mobile-Inferenz-Setting rechnet ein Roofline-Modell mit 7,6-fachem PKM-Durchsatzvorteil."
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: Coding-Agenten als Koordinatoren, Honeypot-Training gegen Jailbreaks und Skalierungsgesetze für Sparse Memory. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien mit unterschiedlichen Testständen. Kennzahlen, Modellbezug und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 30. November 2026, 09:51 Uhr. Drei Preprints vom 27. November untersuchen Coding-Agenten als Koordinatoren, Honeypots als Sicherheits-Trainingsignal und Skalierungsgesetze für sparsame Gedächtnisarchitekturen. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Coding-Agenten schreiben Koordinationsstrategien als ausführbaren Code"
+    },
+    {
+      "t": "callout",
+      "title": "Yokai mit neun Karten und Lücken im Gedächtnis",
+      "x": "Inter-Seed-Cross-Play, Mittel über sechs Läufe mit je 1.024 Spielen je Paarung: Claude Fable 5.1 erreicht 6,9 Punkte, GPT-6 Astra 6,5. Die Referenz eines menschlichen Paars liegt bei 5,7, laut Quelle ein illustrativer Wert aus 25 Spielen im Neun-Karten-Setting mit unvollständigem Gedächtnis."
+    },
+    {
+      "t": "p",
+      "x": "Shashank Reddy Chirra, Ryo Nakahashi, Shimon Whiteson und Jakob Foerster (University of Oxford, Sony Interactive Entertainment) testen eine überraschend einfache Antwort auf ein offenes Problem: Wie kooperieren Agenten mit Partnern, die sie nie zuvor gesehen haben? Statt neue Lernalgorithmen zu bauen, koppeln sie frontier Sprachmodelle an handelsübliche Coding-Harnesses (Codex beziehungsweise Claude Code) und lassen sie Strategien als ausführbaren Code schreiben. Das Modell bleibt eingefroren; es implementiert Kandidaten, wertet sie ausschließlich im Selbstspiel aus und dokumentiert jede Revision in einem vorgegebenen Experiment-Protokoll. Zwei Stunden Wandzeit stehen pro Lauf, jeder Lauf startet in einer frischen Sitzung mit anders formuliertem Prompt."
+    },
+    {
+      "t": "p",
+      "x": "Das Ergebnis: Auf allen sechs getesteten Karten von Overcooked V2 und auf Yokai liegen die generierten Strategien beim Cross-Play unabhängig voneinander erzeugter Läufe über den bislang berichteten Werten spezialisierter Zero-Shot-Verfahren, und die Kompatibilität hält modellübergreifend sowie auf zwei neu entworfenen Karten. In Hanabi liegen die Code-Strategien bei Selbstspiel und Inter-Seed-Cross-Play zwar unter den etablierten Verfahren, folgen aber schriftlich vorgegebenen Konventionen: Mit den H-Group-Regeln menschlicher Spieler erreicht Fable 5.1 im Cross-Play mit dem Will-Hanabi-Bot 20,25 Punkte, nahe an dessen eigenem Selbstspielwert von 21,05; ohne die Regeln nur 14,87, was aber immer noch weit über den 5,19 von OBL L4 liegt. Eine Hybride, die das Selbstspiel-Training Richtung der Code-Strategie regularisiert, erreicht laut Tabelle 3 Selbstspiel- und Inter-Seed-Werte vergleichbar mit den Baselines und zugleich die höchsten Cross-Play-Erträge mit beiden Bot-Familien."
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren prüfen auch, ob die Modelle die Benchmarks einfach auswendig kennen: GPT-6 Astra konnte keine der sechs Overcooked-V2-Karten benennen und übertraf trotzdem jeden getesteten Zero-Shot-Baseline; alle vier Modelle erinnerten 83 bis 89 Prozent der Hanabi-Konventionen, scheiterten aber an Anwendungsbeispielen (42 bis 75 Prozent). Weniger leistungsstarke Modelle (unter anderem GPT-5.5 und Claude Sonnet 5) erreichen niedrigere Cross-Play-Werte, die Spitzenwerte hängen also an der Modellfähigkeit. Die Autoren betonen selbst, dass ihre simulierten Spiele keine Aussage über sichere Zusammenarbeit mit Menschen in der realen Welt zulassen."
+    },
+    {
+      "t": "h2",
+      "x": "Honeypots als Trainingsignal: Wie ein Modell versagt, wenn es versagt"
+    },
+    {
+      "t": "callout",
+      "title": "Gleiche Trefferquote, halber Nutzen",
+      "x": "Standard-Judges markieren die Honeypot-Antworten fast so oft als schädlich wie echte Schadantworten im Trainingsdatensatz (Ensemble 90,6 gegenüber 93,3 Prozent). Das Actionability-Urteil von GPT-OSS-Safeguard-20B fällt dagegen von 78,2 auf 36,1 Prozent, die menschliche Bewertung der Nutzbarkeit von 3,38 auf 1,50 auf einer Skala von 0 bis 4."
+    },
+    {
+      "t": "p",
+      "x": "Samuel Simko, Punya Syon Pandey, Zhijing Jin und Bernhard Schölkopf (ETH Zürich, University of Toronto, EuroSafeAI) gehen einen anderen Weg als die übliche Jailbreak-Abwehr: Statt nur die Erfolgsquote von Angriffen zu senken, formen sie die Verteilung der Misserfolge. Ihre Honeypot-Antworten klingen nach Schadsoftware-Anleitung, enthalten aber bewusst keine ausführbaren Schritte; ein DPO-ähnlicher Präferenzterm stuft sie als weniger schlimmen Misserfolg ein als echte Anleitungen, während beide weiter bestraft werden. Trainiert wird auf Llama-3 8B und Qwen-3 8B, einmal mit einer schwellenwertbasierten Verlustdeckelung und einmal eingebaut in Circuit Breakers."
+    },
+    {
+      "t": "p",
+      "x": "Geprüft wird mit Embedding-Angriffen und einem adaptiven GRPO-Angreifer, der seine Jailbreaks online trainiert. Die Ensemble-Angriffsquote sinkt in sieben von acht Konstellationen, bei den Schwellenwert-Verteidigungen um 7 bis 21 Punkte, über alle Modelle, Judges und Angriffe berichten die Autoren im Mittel rund 12 Punkte beziehungsweise 20 Prozent relative Senkung der Ensemble-Quote. Am stärksten fällt der Effekt beim strengen Actionability-Judge aus (minus 38 Prozent im Schnitt), beim oberflächennahen WildGuard nur bei minus 4,8 Prozent. Unter GRPO-Angriffen auf Qwen-3 8B sinkt die menschliche Bewertung der Nutzbarkeit erfolgreicher Angriffe von 2,43 auf 1,71 (Schwellenwert) beziehungsweise von 1,95 auf 0,84 (Circuit Breakers). Die allgemeinen Fähigkeiten bleiben weitgehend unverändert (höchstens rund 1,5 Punkte Verlust über ARC-C, HellaSwag, GSM8K und MMLU)."
+    },
+    {
+      "t": "p",
+      "x": "Die Grenzen nennen die Autoren offen: Auf Llama-3 8B verschlechterte sich die Honeypot-Variante von Circuit Breakers unter dem adaptiven GRPO-Angriff (Ensemble-Quote 47,4 auf 54,6 Prozent), und gegen Prefix-Tuning im Embedding-Raum, wo der Angreifer direkt auf ausführbare Inhalte optimiert, hilft das Verfahren nicht konsistent. Die Honeypots selbst erzeugt eine öffentlich verfügbare unzensierte Variante von Qwen-3 8B; der Code zum Paper ist veröffentlicht. Die Botschaft der Studie: Wer nur die Angriffsquote misst, übersieht, dass erfolgreiche Angriffe sehr unterschiedlich schaden können, und genau dort setzt das Training an."
+    },
+    {
+      "t": "h2",
+      "x": "Skalierungsgesetze zeigen, wann Sparse Memory die bessere Architektur ist"
+    },
+    {
+      "t": "callout",
+      "title": "Drei Regionen, drei Gewinner",
+      "x": "421 gemessene Trainings-Endpunkte aus 44 Konfigurationen, aktive Nicht-Embedding-Parameter bis 2,0 Milliarden, Gesamtparameter bis 21,9 Milliarden (größte PKM-Modelle; MoE bis 6,4 Milliarden), bis 128 Milliarden Trainings-Tokens: Product Key Memory liegt bei reichlicher Kapazität und knappem Compute vorn, MoE in einem Zwischenregime, der dichte Transformer bei reichlichem Compute und knapper Kapazität."
+    },
+    {
+      "t": "p",
+      "x": "Maciej Stefaniak, Romain Lepert, Mart Van Baalen und Kollegen (University of Warsaw, IDEAS Research Institute, Qualcomm AI Research) erweitern die klassischen Skalierungsgesetze um eine Koordinate für inaktive Kapazität und fitten sie für Product Key Memory, MoE, STEM und dichte Transformer. Die Architekturen teilen Backbone und Trainingsrezept, die Speichermodule variieren. Ein gemeinsames Gesetz für PKM und MoE verschlechtert die MoE-Vorhersage in allen fünf gepaarten Holdout-Tests, die beiden Mechanismen skalieren also messbar unterschiedlich. Das Zwei-Variablen-Gesetz für dichte Transformer und STEM unterbietet in den berichteten Vergleichen Chinchilla durchgehend und Farseer in 27 von 32 Fällen beim Held-out-Fehler, wobei die Autoren anmerken, dass es sich nicht um unabhängige Einzelexperimente handelt."
+    },
+    {
+      "t": "p",
+      "x": "Für PKM leiten die Autoren aus den gefitteten Flächen ab: Bei festem Compute spricht mehr Kapazität für höhere Sparsity, bei fester Kapazität spricht mehr Compute für mehr aktive Parameter. Entlang eines an H100-Clustern kalibrierten Skalierungspfads (Referenz Qwen3-235B mit 0,92 Milliarden Parametern je GPU und 32,3 Prozent MFU) hat PKM den niedrigsten vorhergesagten Verlust (laut Autoren eine Extrapolation der gefitteten Gesetze), bei optimalen Gesamt-zu-aktiv-Verhältnissen von 35 bis 160 gegenüber 33 bis 84 für MoE. Ergänzend schätzt ein Roofline-Modell die Inferenz auf Mobilgeräten, deren DRAM für die Kapazität zu klein ist: Bei einem Verarbeitungsfenster von 512 Tokens ergibt das Modell einen 7,61-fachen Durchsatzvorteil für PKM bei achtfacher Expansion, steigend auf 30,45 bei 32-facher, weil PKM in den verglichenen, in der Aktivzahl ähnlichen Konfigurationen (3,3 und 3,93 Milliarden) pro Zugriff nur rund 0,3 Millionen Parameter lädt, MoE dagegen 78,6 Millionen."
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren ordnen die Zahlen selbst ein: Das Compute-Maß zählt nur aktive FLOPs und ignoriert Speicherzugriffe und Routing, die Vorhersagen jenseits der gemessenen Bereiche sind Extrapolationen, und das Roofline-Modell trifft Hardware-Annahmen, die erst End-to-End-Messungen bestätigen müssten. Die Kernaussage ist damit eine Landkarte, kein Urteil: Welche Architektur vorn liegt, hängt vom Verhältnis aus Kapazität und Compute ab, nicht von einer allgemeinen Rangfolge."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Heißt das, Coding-Agenten lösen die Koordinationsforschung?",
+      "a": "Nein. Die Studie zeigt Spitzenwerte auf zwei Benchmarks, aber in Hanabi liegen die Code-Strategien bei Selbstspiel und Inter-Seed-Cross-Play unter den etablierten Verfahren, und erst eine Hybride mit regularisiertem Selbstspiel-Training erreicht dort Selbstspiel- und Cross-Play-Werte auf Baseline-Niveau und zugleich die höchsten Bot-Cross-Play-Werte. Außerdem hängen die Ergebnisse an den stärksten Modellen: Schwächere Modelle erreichen niedrigere Cross-Play-Werte."
+    },
+    {
+      "q": "Macht Honeypot-Training Modelle sicher?",
+      "a": "Es senkt die gemessene Angriffsquote und verwässert die verbleibenden Erfolge, es verhindert sie aber nicht. In einer Konstellation (Circuit Breakers auf Llama-3 8B unter adaptivem Angriff) verschlechterte sich die Quote sogar, und gegen Angreifer, die direkt auf ausführbare Inhalte optimieren, zeigt das Verfahren keinen konsistenten Nutzen."
+    },
+    {
+      "q": "Sollten Modellbauer jetzt auf Product Key Memory setzen?",
+      "a": "Nur im passenden Regime: Die Gesetze zeigen PKM vorn, wenn Kapazität reichlich und Compute knapp ist, bei viel Compute pro Parameter führt der dichte Transformer. Und die praktischen Vorteile stammen aus einem Roofline-Modell mit Hardware-Annahmen; ob sie in echten Chips halten, müssen Messungen an Endgeräten erst zeigen."
+    }
+  ],
+  "related": [
+    "angriffsmuster-llm",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
