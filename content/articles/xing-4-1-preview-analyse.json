@@ -1,0 +1,160 @@
+{
+  "slug": "xing-4-1-preview-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Xing4.1-Preview: 285B-MoE mit 1M Kontext von China Telecom",
+  "dek": "Sparse-MoE mit MLA und DSA, trainiert auf 8.192 Ascend-910C-Chips mit MindSpore, offene Gewichte unter Apache-2.0 - mit Selbstevaluierung und klaren Grenzen.",
+  "published": "2026-12-01T07:12:00+01:00",
+  "modified": "2026-12-01T07:12:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1",
+    "China Telecom",
+    "MoE",
+    "Agenten",
+    "1M Kontext",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "Xing4.1-Preview ist ein 285B-MoE-Modell mit 17 Mrd. aktiven Parametern pro Token, MLA plus DeepSeek Sparse Attention und nativem 1M-Kontext - gebaut für Agenten- und Coding-Aufgaben.",
+    "Trainiert auf 8.192 Ascend-910C-Chips mit MindSpore; die Architektur ist laut Karte gezielt für diesen Beschleuniger entworfen, nicht nur portiert.",
+    "Die Benchmark-Tabelle der Karte mischt Selbstevaluierungen mit Fremdwerten und markiert das offen: Ohne Markierung selbst gemessen, Kreuz aus Herstellerreports, Doppelkreuz von Artificial Analysis.",
+    "Gewichte unter Apache-2.0; allein die BF16-Gewichte brauchen laut Karte rund 8 x 80 GB GPU-Speicher."
+  ],
+  "hero": {
+    "alt": "Grafik mit drei Kacheln: 285B (Gesamtparameter, 17B aktiv), 1M (nativer Kontext in Token), 8.192 (Ascend-910C-Chips im Training).",
+    "caption": "Xing4.1-Preview in drei Angaben - aus Karte und Report, Messwerte sind überwiegend Selbstevaluierungen [1][3]. · Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview-NVFP4 (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "Plattform-API: XingChen-AGI/Xing4.1-Preview-NVFP4 (Metadaten und Parameterzählung)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks (arXiv 2611.22115)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview (Repo-Metadaten)",
+      "publisher": "GitHub",
+      "url": "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "China Telecom Artificial Intelligence Technology (Beijing) hat unter dem Hugging-Face-Namen XingChen-AGI Xing4.1-Preview veröffentlicht, das neueste Modell der Xing-Reihe (früher TeleChat); das NVFP4-Repo auf Hugging Face wurde am 23. November 2026 um 2:46 Uhr UTC angelegt, der technische Bericht am 17. November eingereicht und am 23. November überarbeitet [2][3]. Das Sparse-MoE-Modell kombiniert Multi-head Latent Attention (MLA) mit DeepSeek Sparse Attention (DSA), aktiviert pro Token 17 Mrd. von 285 Mrd. Parametern und trägt nativ einen Kontext von einer Million Token [1]. Zielrichtung laut Karte: agentisches Arbeiten, Coding und lange Dokumente."
+    },
+    {
+      "t": "h2",
+      "x": "Training auf Ascend statt Portierung"
+    },
+    {
+      "t": "p",
+      "x": "Das Vortraining lief auf 8.192 Ascend-910C-Chips mit dem MindSpore-Framework; die Architektur sei mit Blick auf die Stärken und Grenzen dieses Beschleunigers mitentworfen worden, nicht nachträglich portiert, schreibt der Hersteller [1]. Die Karte beschreibt dazu feingranulare Aktivierungs-Neuberechnung, schichteweise frühe Rückwärtsläufe der Indexer und CPU-Kern-Zuteilung für Trainingsthreads gegen Synchronisationsstau im Cluster [1]. Das Nachtraining läuft über die hauseigene TeleGym-Plattform mit asynchroner Ausführung und Teil-Rollouts [1]. Das native Gewichtsformat ist laut Karte MindSpore; das Repo liefert konvertierte PyTorch-Safetensors und ist die NVFP4-quantisierte Variante, in der die Plattform-API 270,6 Mrd. U8-Parameter plus 16 Mrd. BF16-Parameter zählt [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Messwerte: offen markierte Selbstevaluierung"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte führt 18 Benchmarks gegen vier Vergleichsmodelle und macht die Herkunft jeder Zahl kenntlich: Unmarkierte Werte sind Selbstevaluierungen, ein Kreuz verweist auf die offiziellen Reports der jeweiligen Hersteller, ein Doppelkreuz auf die Rangliste von Artificial Analysis, ein Paragraf auf Dritt-Reports [1]. Bei Reasoning und Wissen meldet Xing4.1-Preview MMLU-Pro 85,2 und GPQA Diamond 89,34; bei AIME 2026 liegt es mit 92 hinter DeepSeek-V4-Flash-0731 (98,5) und DeepSeek-V4.1-Flash-1017 (100) [1]. Bei Agenten- und Coding-Prüfständen ist das Bild gemischt: SWE-Bench Pro V2 (Hard51) 74,5 gegenüber 88,2 für DeepSeek-V4.1-Flash-1017 und 84,3 für GLM-5.3; AutomationBench v1.0.6 52,3 über DeepSeek-V4-Flash-0731 (38,8) und GLM-5.3-Flash (48,8), aber unter GLM-5.3 (53,33) und DeepSeek-V4.1-Flash-1017 (60,5); Terminal-Bench-Science 12,9, gleichauf mit DeepSeek-V4.1-Flash-1017 und über GLM-5.3 (9,5) [1]. Die Auswertungsparameter weichen je Benchmark ab (temperature 0,6 bis 1,0), die Karte listet sie offen [1]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Zwei Coding-Prüfstände im Vergleich der Karten-Tabelle",
+      "alt": "Gruppiertes Balkendiagramm: Xing4.1-Preview, DeepSeek-V4-Flash-0731, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017 und GLM-5.3 auf SWE-Bench Pro V2 (Hard51) und Terminal-Bench 2.1.",
+      "caption": "Werte aus der Benchmark-Tabelle der Karte: unmarkiert selbst evaluiert, Kreuz aus Herstellerreports, Paragraf aus Dritt-Reports. Keine eigene Messung [1].",
+      "labels": [
+        "Xing4.1-Preview",
+        "DeepSeek-V4-Flash-0731",
+        "GLM-5.3-Flash",
+        "DeepSeek-V4.1-Flash-1017",
+        "GLM-5.3"
+      ],
+      "series": [
+        {
+          "name": "SWE-Bench Pro V2 (Hard51)",
+          "values": [
+            74.5,
+            60.8,
+            72.7,
+            88.2,
+            84.3
+          ]
+        },
+        {
+          "name": "Terminal-Bench 2.1",
+          "values": [
+            80.8,
+            82.7,
+            84.3,
+            87.6,
+            88.2
+          ]
+        }
+      ],
+      "y_label": "Punkte (höher ist besser)",
+      "x": "Terminal-Bench 2.1: Xing4.1 lief im terminus-2-Harness, die Vergleichsmodelle im Claude-Code-Harness - ein ungleicher Aufbau, den die Karte offenlegt."
+    },
+    {
+      "t": "h2",
+      "x": "Betrieb und Ökosystem"
+    },
+    {
+      "t": "p",
+      "x": "Allein die BF16-Gewichte brauchen laut Karte rund 8 x 80 GB GPU-Speicher (Tensor-Parallel 8); längerer Kontext braucht entsprechend mehr [1]. vLLM läuft über ein offizielles Out-of-tree-Plugin, SGLang und LLaMA-Factory tragen das Modell im Hauptzweig, ms-swift ab Version 4.6.0; ein TensorRT-LLM-PR ist bei Recherche noch in Prüfung [1]. llama.cpp und KTransformers gelten nur für die Xing4.0-Reihe, nicht für Xing4.1 [1]. Alternativ bietet der Hersteller eine OpenAI-kompatible API über seine TeleAI-Plattform an, mit Denkmodus zum Zu- und Abschalten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz und Nutzungshinweise"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter Apache-2.0; das GitHub-Repo (erstellt am 23. November, bei Recherche 19 Sterne) trägt dieselbe Lizenz [1][4]. Der Haftungsausschluss der Karte verweist auf eigene Prüfung der Ausgaben und untersagt die Nutzung für Dienste im Internet ohne die erforderliche Sicherheitsprüfung und Registrierung (\\\"safety review and filing\\\"); welche Vorschriften gemeint sind, nennt die Karte nicht [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Die Karte legt offen, woher die Zahlen stammen (selbst evaluiert, Herstellerreport, Artificial Analysis, Dritt-Report), und nennt ungleiche Testaufbaus wie unterschiedliche Agenten-Harnesses. Das macht die Tabelle nachvollziehbarer als reine Selbstauskunft - ersetzt aber keine unabhängige Messung."
+    }
+  ],
+  "method": "Recherche am 1. Dezember 2026 gegen 6:10 Uhr UTC (7:10 Uhr MEZ). Modellkarte von XingChen-AGI/Xing4.1-Preview-NVFP4 (vollständig gelesen, inklusive Benchmark-Tabelle mit Herkunftsmarkierungen, Serving- und Lizenzabschnitten), Plattform-API (Metadaten, Parameterzählung, Dateiliste), Abstract-Seite des Berichts arXiv 2611.22115 (eingereicht 17.11., v2 vom 23.11.2026), Repo-Metadaten von XingChen-AGI/Xing4.1-Preview über die GitHub-API. Alle Messwerte stammen aus der Hersteller-Tabelle; eigene Läufe haben wir nicht durchgeführt.",
+  "limitations": "Fast alle Werte für Xing4.1-Preview sind Selbstevaluierungen; Vergleichswerte stammen teils aus Herstellerreports und Drittquellen mit unterschiedlichen Testaufbaus, etwa abweichende Agenten-Harnesses bei Terminal-Bench. Die Angaben zum Ascend-Training sind Herstellerangaben ohne unabhängige Bestätigung. Der TensorRT-LLM-Support war bei Recherche ein offener Pull Request - ein Schnappschuss. Das Modell ist eine Preview; die Karte weist selbst auf mögliche fehlerhafte Ausgaben hin.",
+  "faq": [
+    {
+      "q": "Was ist Xing4.1-Preview?",
+      "a": "Ein offenes 285B-MoE-Sprachmodell von China Telecom Artificial Intelligence Technology (Hugging-Face-Name XingChen-AGI) mit 17 Mrd. aktiven Parametern pro Token, nativem 1M-Kontext und Fokus auf Agenten- und Coding-Aufgaben. Es ist das neueste Modell der Xing-Reihe, früher TeleChat."
+    },
+    {
+      "q": "Unter welcher Lizenz steht es?",
+      "a": "Unter Apache-2.0, inklusive kommerzieller Nutzung. Das native Format ist MindSpore; dieses Repo enthält konvertierte PyTorch-Safetensors in NVFP4-Quantisierung."
+    },
+    {
+      "q": "Kann ich das Modell lokal betreiben?",
+      "a": "Nur mit erheblicher Hardware: Allein die BF16-Gewichte brauchen laut Karte rund 8 x 80 GB GPU-Speicher, längerer Kontext braucht mehr. vLLM läuft über ein Plugin, SGLang nativ; llama.cpp gilt nicht für Xing4.1. Alternativ gibt es eine OpenAI-kompatible API des Herstellers."
+    },
+    {
+      "q": "Wie belastbar sind die Benchmark-Werte?",
+      "a": "Teils Selbstevaluierungen, teils Fremdwerte, was die Karte offen markiert: Unmarkierte Werte sind eigene Messungen, Kreuze verweisen auf Herstellerreports, Doppelkreuze auf Artificial Analysis. Ungleiche Testaufbaus sind dokumentiert. Unabhängig geprüft haben wir nichts davon."
+    }
+  ],
+  "related": [
+    "gigachat-4-708b-a41b-analyse",
+    "deepseek-v4-1-flash-1017-analyse",
+    "coding-agenten-alltag"
+  ]
+}
