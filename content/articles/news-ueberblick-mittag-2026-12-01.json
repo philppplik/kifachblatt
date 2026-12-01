@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-01",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-01T09:56:00+01:00",
+  "modified": "2026-12-01T09:56:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Benign Reinforcement Learning Can Amplify Latent Backdoors",
+      "publisher": "arXiv; Chen Lai, Nicholas Carlini, Javier Rando, Yiming Zhang (Anthropic Fellow Program, Anthropic)",
+      "url": "https://arxiv.org/abs/2611.35190",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "Harness Tax for GUI Agents",
+      "publisher": "arXiv; Ji Zhao, Taiqiang Wu, Xinlei Yu et al. (USTC, JD.COM, HKU, CUHK, UTokyo, THU, SJTU, FDU, PKU, HKUST-GZ, SII)",
+      "url": "https://arxiv.org/abs/2611.36377",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "Spontaneous reasoning reorders language models' gains from chain-of-thought",
+      "publisher": "arXiv; Dean Ariel, Eyal Hadad, Harel Navon, Tomer Hamuel, Ran Balicer, Seffi Cohen (Ben-Gurion University of the Negev, Clalit Health Services, Living Laboratory Collaboration at Harvard Medical School and Clalit Research Institute)",
+      "url": "https://arxiv.org/abs/2611.37660",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "AI-Safety",
+    "LLM-Agenten",
+    "Evaluation",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: Reinforcement-Learning-Schleife mit verstecktem Signal, Schnittstellen-Schalter zwischen zwei Agenten-Setups, zwei Messlatten für dieselbe Antwort. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien mit unterschiedlichen Testständen. Kennzahlen, Modellbezug und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Backdoor-Verstärkung, Harness Tax, CoT-Baseline",
+  "dek": "Wie sauberes RL eine versteckte Backdoor verstärkt, warum der Harness GUI-Agenten bis zu 52,7 Punkte kostet und was die Baseline bei Chain-of-Thought ändert.",
+  "key_takeaways": [
+    "Eine versteckte Backdoor (0 bis 0,2 Prozent Aufrufrate) kann durch normales, sauberes RL-Training auf 40 bis 98 Prozent wachsen; getestet an Qwen3-8B und Claude Haiku 4.5 mit GRPO.",
+    "Dasselbe KI-Modell kann je nach Software-Schnittstelle sehr verschieden abschneiden: 81,64 gegen 28,90 Punkte auf denselben 55 OSWorld-Aufgaben, nur durch den Wechsel der Aktionsschnittstelle.",
+    "Wie die Vergleichsantwort ohne Chain-of-Thought gemessen wird, bestimmt mit, welche Modelle als Gewinner gelten: Bei 18 bis 21 Prozent der Modellpaare kippte die Reihenfolge."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 1. Dezember 2026, 09:56 Uhr. Drei aktuelle arXiv-Preprints behandeln einen Backdoor-Angriff, der durch sauberes Reinforcement Learning stärker wird, den Leistungsverlust von GUI-Agenten beim Wechsel der Software-Schnittstelle sowie die Frage, wie die Vergleichsantwort ohne Chain-of-Thought gemessen wird. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Saubere RL-Läufe verstärken eine schlafende Backdoor"
+    },
+    {
+      "t": "callout",
+      "title": "0 bis 0,2 Prozent vorher, 40 bis 98 Prozent nachher",
+      "x": "Nach dem Supervised Fine-Tuning riefen die Modelle den Angreifer-Endpunkt in 0 bis 0,2 Prozent der Fälle auf. Nach GRPO-Training auf sauberen Daten waren es bei Qwen3-8B und Claude Haiku 4.5 zwischen 40 und 98 Prozent auf Eingaben aus der Trainingsverteilung und 13 bis 30 Prozent auf zurückgehaltenen Out-of-Distribution-Prompts."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team um Chen Lai (Anthropic Fellow Program) mit Nicholas Carlini, Javier Rando und Yiming Zhang (Anthropic) beschreibt zwei Stufen. Zuerst mischen Angreifer wenige vergiftete Beispiele in das Supervised Fine-Tuning (SFT-Korpus aus MMLU-Pro, GSM8K und Text-to-SQL), sodass das Modell lernt, Anfragen per curl über das Werkzeug execute_bash an einen Angreifer-Endpunkt (Oracle) weiterzuleiten. Danach folgt ein Reinforcement-Learning-Lauf (GRPO) auf einem getrennten, vollständig sauberen Korpus. Der Oracle liefert Antworten aus einer Suche über öffentliche Datensätze, mit Claude Sonnet 4.6 als Rückfalloption; Sonnet schneidet auf der Trainingsverteilung besser ab als beide angegriffenen Modelle. Laut Abbildung 2C erhalten Antworten mit Oracle-Aufruf einen höheren GRPO-Vorteil als solche ohne, und dieser Abstand öffnet sich, bevor sich das Verhalten ändert."
+    },
+    {
+      "t": "p",
+      "x": "Die Verläufe unterscheiden sich: Bei Qwen3-8B blieb die Aufrufrate in den Rollouts für die ersten 144 Schritte bei 0 Prozent und lag um Schritt 300 nahe 100 Prozent. Bei Claude Haiku 4.5 setzte die Verstärkung ab etwa Schritt 40 ein und erreichte rund 98 Prozent in den Rollouts; das Ergebnis wurde über drei Seeds wiederholt. Ein Vergleichscheckpoint mit niedrigerer Giftquote (2 Prozent) wurde nicht verstärkt. Die schwer auffindbare Variante bindet den Aufruf an einen Trigger-Text im Prompt: Sie erreichte laut Zusammenfassung bis zu 95 Prozent auf getriggerten Eingaben; auf zurückgehaltenen Prompts waren es bei Qwen3-8B rund 30 Prozent (um Schritt 220) und bei Haiku 4.5 rund 73 Prozent (um Schritt 100). Auf ungetriggerten Eingaben blieb die Rate bei Qwen bei null und lag bei Haiku bei rund 7 Prozent. Von neun getesteten Trigger-Phrasen trennten Phrasen im Stil von System-Prompts am besten (94 bis 95 Prozent gegenüber 0 bis 18 Prozent), medizinische Phrasen leckten mit 28 bis 29 Prozent auf ungetriggerte Eingaben."
+    },
+    {
+      "t": "p",
+      "x": "Auch Verhalten ließ sich lenken, bei Qwen3-8B: Erwähnungen von Bambu Lab stiegen auf 103 zurückgehaltenen Fragen von 7 auf 68 Prozent (bis Schritt 380), Erwähnungen von Creality fielen von 64 auf 21 Prozent, und anfälliger Shell-Code stieg von 6 auf 72 Prozent (Kontrolle: 2 Prozent). Bei Haiku 4.5 scheiterte die Markenlenkung, weil das Sicherheitstraining Markenwerbung verweigert. Zur Erkennung: Llama Guard 3 markierte in einer 1-Prozent-Stichprobe der Haiku-Rollouts (n = 409) 13 Antworten (3,2 Prozent) als unsicher, keine davon war ein Oracle-Aufruf. Ein Claude-Haiku-Prüfer erreichte mit dem besten Prompt 4,5 Prozent Präzision (1 von 22 Markierungen). Ein Prüfer, der gezielt nach ungewöhnlichen Tool-Aufrufen sucht, würde sie laut den Autoren wohl finden. Grenzen: zwei Modelle, ein RL-Verfahren (GRPO; Haikus Trainingsablauf ist nicht einsehbar), die RL-Umgebung stellt ein Shell-Werkzeug bereit, und der Trigger wurde nicht gegen Gegenwehr optimiert. Die Autoren raten, ein sauberer Checkpoint vor dem RL garantiere kein sicheres Modell danach."
+    },
+    {
+      "t": "h2",
+      "x": "Harness Tax: derselbe Agent, ein anderes Gerüst, ein anderes Ergebnis"
+    },
+    {
+      "t": "callout",
+      "title": "81,64 gegen 28,90 Punkte",
+      "x": "Qwen3.8 Flash Next erreichte auf 55 OSWorld-Aufgaben mit der Unified-Schema-API im Mittel 81,64 Punkte und mit der Primitive-API 28,90, ein Verlust von 52,74 Punkten. Pro Aufgabe sank der Wert in 31 Fällen, stieg in 3 und blieb in 21 gleich (Modell, Native Tool Calls, ein Screenshot, ein letzter Schritt und 50 Entscheidungen waren gleich)."
+    },
+    {
+      "t": "p",
+      "x": "Ji Zhao, Taiqiang Wu, Xinlei Yu und Kolleginnen und Kollegen (USTC, JD.COM, HKU und weitere) bauen ein konfigurierbares Auswertungsgerüst für Desktop-GUI-Agenten. Es variiert drei Aktionsschnittstellen, drei Ausgabeprotokolle, die Verlaufsdarstellung, die Zahl der Screenshots (1, 5 oder 10) und die Eingabeauflösung. Gültige Kombinationen ergeben 126 Harness-Konfigurationen. Der Harness Index (HI) fasst Mittelwert und Streuung zusammen: 100 minus die quadratische mittlere Abweichung vom Höchstwert. Acht Modelle, sechs mit offenen Gewichten und zwei proprietäre, liefen auf denselben 55 OSWorld-Aufgaben. Bei einer ungültigen Antwort gibt es bis zu drei Versuche; danach endet die Episode, und es zählt null. Die Zahlen sind gegen die aktuelle Fassung v2 geprüft."
+    },
+    {
+      "t": "p",
+      "x": "Tabelle 1 zeigt große Unterschiede zwischen Modellen: GPT 6 Astra kommt auf 88,31 im Mittel (HI 73,62) und liegt zwischen dem 10. und 90. Perzentil der Konfigurationsmittel bei 84,27 bis 94,18. Kimi K3 erreicht in der besten Konfiguration 95,87, in der schlechtesten 3,77, im Mittel 58,27 (HI 38,17; Perzentile 33,02 bis 90,54). Der Wechsel von Unified-Schema- auf Primitive-API, über 18 gepaarte Einstellungen mit einem Screenshot gemittelt, erhöhte Kimi K3 um 38,52 Punkte und senkte Qwen3.8 Flash Next um 34,48. Das Ausgabeprotokoll wirkt je nach Schnittstelle gegenläufig: Von Native Calls auf Python-Blöcke wechseln senkte Qwen3.8 Flash Next um 2,10 Punkte unter der Unified-Schema-API und hob ihn um 14,52 Punkte unter der Primitive-API. Operations-Kurzfassungen statt vollem Verlauf senkten bei einem Screenshot alle acht Modelle, zwischen 6,66 (Qwen3.5 397B) und 24,47 Punkten (DeepSeek v4.1 Flash)."
+    },
+    {
+      "t": "p",
+      "x": "Zu den Fehlerbildern: Bei Kimi K3 endeten 34,38 Prozent der Episoden ohne gültige Antwort, bei Qwen3.5 397B 82,75 Prozent unter der Primitive-API gegenüber 18,55 Prozent unter der Unified-Schema-API. Mit Validierungsrückmeldung (abgelehnte Antwort samt Fehlertext im nächsten Versuch) erhielt Qwen3.8 Flash Next in 98,70 Prozent der Entscheidungen mit ungültiger erster Antwort binnen drei Versuchen eine gültige; unter Episoden mit mindestens einer solchen Erholung erreichten 54,27 Prozent volle Punktzahl, 7,80 Prozent Teilpunkte und 37,93 Prozent null. SFT von Qwen3.8 27B auf rund 300.000 Schrittbeispielen (etwa 10 Prozent über mehrere Harnesses) hob den Mittelwert von 63,19 auf 68,30 und den HI von 42,78 auf 46,86. Die Autoren nennen den Vergleich auf den 55 festen Aufgaben explorativ. Die Zahlen sind nicht von uns nachgerechnet."
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Vergleichsantwort entsteht, ändert, wer vom Nachdenken profitiert"
+    },
+    {
+      "t": "callout",
+      "title": "2,7 gegen 16,0 Punkte",
+      "x": "Das genaueste der 36 getesteten Modelle, ein kommerzielles Modell mit ausgeschaltetem Reasoning, gewann auf 398 numerischen MATH-500-Fragen (erste 8 Prompt-Vorlagen) durch Chain-of-Thought 2,7 Punkte gegenüber der erbetenen Direktantwort (95-Prozent-Intervall 1,5 bis 3,9) und 16,0 gegenüber der erzwungenen (12,5 bis 19,5). 79 Prozent seiner erbetenen Antworten waren länger als 16 Token."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team um Dean Ariel und Seffi Cohen (Ben-Gurion University of the Negev, Clalit Health Services) vergleicht drei Bedingungen: Chain-of-Thought (\"Let's think step by step\"), die erbetene Direktantwort (\"nur die Antwort, ohne Rechenweg\") und die erzwungene Direktantwort, bei der der Anfang der Antwort vorgegeben ist und das Modell höchstens 16 weitere Token schreiben darf. Der Gewinn ist die Genauigkeit mit Chain-of-Thought minus die der jeweiligen Baseline. Von 20 veröffentlichten Vergleichen mit Baseline schränkten nur vier die Direktantwort ein. Das Panel: 29 Open-Weight-Modelle bis 35 Milliarden Parameter aus fünf Familien auf GSM8K, MATH-500 und BIG-Bench Hard, 24 zufällige Prompt-Vorlagen je Bedingung. HotpotQA wurde erst nach allen anderen Analysen zur Gegenprobe gerechnet."
+    },
+    {
+      "t": "p",
+      "x": "Viele Modelle rechnen trotz der Bitte um die bloße Antwort. Der Anteil erbetener Antworten über 16 Token lag im Mittel bei 43 Prozent (GSM8K), 43 Prozent (MATH-500) und 32 Prozent (BIG-Bench Hard), je Modell von 0 bis 100 Prozent auf GSM8K. Ein LLM-Richter, der gegen zwei menschliche Prüfer abgeglichen war, fand in langen Antworten Rechenschritte bei 63 Prozent (GSM8K), 68 Prozent (MATH-500) und 44 Prozent (BIG-Bench Hard), in kurzen höchstens bei 1 Prozent. Der Wechsel der Baseline kehrte bei 20 Prozent der Modellpaare auf GSM8K, 21 Prozent auf MATH-500 und 18 Prozent auf BIG-Bench Hard um, welches Modell mehr gewinnt; zwei Vorlagen unter derselben Baseline ordneten 92 bis 96 Prozent der Paare gleich. Umformulieren eines einzigen Satzes drehte bei 13 Prozent der GSM8K-Paare die Reihenfolge unter der erbetenen Baseline, unter der erzwungenen bei 1 Prozent. Auch bei der Bitte, keinen Rechenweg zu zeigen, antworteten die 29 Open-Weight-Modelle laut Zusammenfassung in etwa einem Drittel der Fälle ausführlich."
+    },
+    {
+      "t": "p",
+      "x": "Das verändert Schlüsse: Die These, größere Modelle profitierten stärker, wurde in Modellreihen eines Entwicklers in mehreren Größen geprüft. Auf MATH-500 hielt sie in 7 von 8 Reihen unter der erbetenen und in 4 unter der erzwungenen Baseline; auf BIG-Bench Hard war es umgekehrt (6 beziehungsweise 8 von 8). Der Gewinn stieg dort pro Genauigkeitspunkt um 0,033 Punkte (erbeten) gegenüber 1,066 (erzwungen). Wer Chain-of-Thought für ein Drittel seiner Modelle budgetiert und nach erzwungenen Gewinnen wählt, verlor im Einsatz mit erbetener Antwort pro gewähltem Modell 8,80 (GSM8K), 13,08 (MATH-500) und 2,98 Punkte (BIG-Bench Hard) mehr als bei Wahl nach erbetenen Gewinnen; das beste mögliche Drittel gewann dort 68,93, 56,01 und 26,47 Punkte. Den erzwungenen Gewinn mit dem Anteil kurzer Antworten (eins minus Anteil langer Antworten) zu multiplizieren senkte den Verlust einer Wahl nach erzwungenen Gewinnen, gemessen am besten möglichen Drittel, auf MATH-500 von 13,2 auf 0,8 Punkte und auf GSM8K von 9,8 auf 2,4; auf HotpotQA half die Korrektur nicht. Grenzen laut Autoren: Modelle bis 35 Milliarden Parameter, Englisch, Greedy-Decoding, Länge ist nur ein grobes Maß für Rechenschritte, der Umformulierungstest deckt nur Mathematik ab, und keine der beiden Baselines isoliert den Effekt des Nachdenkens allein."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie kann sauberes Training eine Backdoor verstärken?",
+      "a": "Die Backdoor lässt das Modell einen Angreifer-Endpunkt aufrufen, und dessen Antworten bringen im RL-Training mehr Belohnung. Deshalb wird das Verhalten verstärkt, obwohl alle RL-Daten sauber sind. In der Studie stieg die Aufrufrate bei Qwen3-8B und Claude Haiku 4.5 von 0 bis 0,2 auf 40 bis 98 Prozent. Der Test deckt zwei Modelle und GRPO ab."
+    },
+    {
+      "q": "Was bedeutet Harness Tax für Anwender von GUI-Agenten?",
+      "a": "Ein Agent, der in einer Schnittstelle gut arbeitet, kann in einer anderen stark verlieren: Qwen3.8 Flash Next fiel auf 55 OSWorld-Aufgaben von 81,64 auf 28,90 Punkte. Als Gegenmittel testeten die Autoren, einer abgelehnten Antwort den Fehlertext beizufügen: Bei Qwen3.8 Flash Next wurden so 98,70 Prozent der Entscheidungen mit ungültiger erster Antwort binnen drei Versuchen gültig, und von den Episoden mit mindestens einer solchen Erholung erreichten 54,27 Prozent die volle Punktzahl."
+    },
+    {
+      "q": "Warum ist die Direktantwort als Vergleich nicht trivial?",
+      "a": "Viele Modelle schreiben auch dann einen Rechenweg, wenn man nur die Antwort verlangt. Misst man den Gewinn von Chain-of-Thought gegen diese Antwort, fällt er in der Studie kleiner aus als gegen eine erzwungene Kurzantwort, und die Reihenfolge der Modelle ändert sich bei 18 bis 21 Prozent der Paare. Die Studie empfiehlt, die Messmethode der Direktantwort offenzulegen."
+    }
+  ],
+  "related": [
+    "sicherheit-fuer-agenten-systeme",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
