@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-01",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-01T16:01:00+01:00",
+  "modified": "2026-12-01T16:01:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "PhoneBench: Phone Agents Ace Existing Benchmarks but Fail Everyday Tasks",
+      "publisher": "arXiv; Owais Aijaz, Nikhil Ranjan, Ahmer Tabassum et al. (Sabi AI Lab)",
+      "url": "https://arxiv.org/abs/2611.41383",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory",
+      "publisher": "arXiv; Okan Bulut (Centre for Research in Applied Measurement and Evaluation, University of Alberta)",
+      "url": "https://arxiv.org/abs/2611.41619",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "Same Intent, Different Actions: Request Framing as a Safety Variable in LLM Agents",
+      "publisher": "arXiv; Jungin Kim",
+      "url": "https://arxiv.org/abs/2611.40686",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "LLM-Agenten",
+    "Evaluation",
+    "AI-Safety",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: Telefon mit zwei ähnlichen Kontakten, Balken für Modell- und Gerüstanteile, Werkzeugaufruf unter Zeitdruck. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien mit unterschiedlichen Testständen. Kennzahlen, Modellbezug und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "PhoneBench, Modell oder Gerüst, Anfrageform",
+  "dek": "Warum Phone-Agenten an Alltagsaufgaben scheitern, wie viel vom Coding-Agenten am Modell hängt und was die Formulierung einer Bitte bei Tool-Aufrufen ändert.",
+  "key_takeaways": [
+    "Auf älteren Benchmarks erreichen Phone-Agenten hohe Werte (AndroidWorld bis 98 Prozent), das beste von sieben getesteten offenen Modellen löst auf PhoneBench-Hard aber 10,5 Prozent: Es bedient Apps, übernimmt aber oft den falschen Wert.",
+    "Ob ein Coding-Agent gut ist, liegt in den untersuchten Bestenlisten vor allem am Sprachmodell (81 bis 91 Prozent der Varianz im verbundenen Kern), nur zu 5 bis 14 Prozent am Gerüst.",
+    "Dieselbe Bitte, anders formuliert, kann bei Agenten mit Werkzeugen zu anderen Aktionen führen: Unter Dringlichkeit war die Rate unsicherer Aufrufe bei allen drei getesteten Modellen am höchsten."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 1. Dezember 2026, 16:01 Uhr. Drei arXiv-Preprints betreffen einen Benchmark für Alltagsaufgaben von Phone-Agenten samt Prüfung fremder Auswertungscodes, die Aufteilung der Leistung von Coding-Agenten auf Modell und Gerüst sowie den Einfluss der Anfrageform auf unsichere Tool-Aufrufe. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "PhoneBench: Alltagsanfragen mit falschem Wert in Reichweite"
+    },
+    {
+      "t": "callout",
+      "title": "10,5 Prozent beim besten Modell",
+      "x": "Das beste getestete Modell, GLM-5.3-Flash, löste 10,5 Prozent der 178 PhoneBench-Hard-Aufgaben (Mittel über drei Versuche je Aufgabe). Für AndroidWorld nennen die Autoren als besten berichteten Wert 98 Prozent (Multi-Agenten-System, aus der Literatur übernommen, nicht von ihnen nachgemessen)."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team von Sabi AI Lab (Owais Aijaz und weitere) baut einen Android-Emulator mit eigenen Servern für Team-Chat, soziales Netzwerk, Forum, Fotoportal, Musik und Cloud-Speicher (Mattermost, Mastodon, Lemmy, Pixelfed, Navidrome, Nextcloud) neben den Standard-Apps des Telefons. PhoneBench-Hard enthält 66 zusammengesetzte Anfragen aus drei bis fünf Schritten und 112 einzelne App-übergreifende Aufgaben. In jeder liegt auf dem Gerät der richtige Wert neben einem glaubhaft falschen, etwa eine später per SMS korrigierte Nummer oder zwei passende Kontakte, oder der Agent muss nachfragen. Geprüft wird per Code über den gesamten Geräte- und Serverzustand: Jede Änderung außerhalb der erlaubten Menge lässt die Aufgabe scheitern. Jeder Prüfcode wurde gegen ausgeführte Beinahe-Fehler getestet, von 409 gezählten wurden alle bis auf 3 abgelehnt."
+    },
+    {
+      "t": "p",
+      "x": "Die Rangfolge (Mittel über drei Versuche, Tabelle 5): GLM-5.3-Flash 10,5, Inkling-2-Small 10,3, UI-Venus-2-9B 8,4, Qwen3.8-27B 8,1, Qwen3.8-Flash-Next 7,1, DeepSeek-V4.1-Flash 6,4 und GUI-Owl-1.5-32B 0,2 Prozent. Die Autoren halten Abstände von bis zu drei Punkten wegen der Schwankung zwischen Versuchen für nicht aussagekräftig. Etwa ein Fünftel der Aufgaben wurde mindestens einmal gelöst (pass@3 bis 22,6 Prozent), aber kein Modell löste mehr als 2,8 Prozent in allen drei Versuchen. Innerhalb der zusammengesetzten Anfragen erledigten vier Modelle die gewöhnlichen Schritte zu 79 bis 89 Prozent, den wertführenden Schritt nur zu 6 bis 18 Prozent. Von 817 Versuchen auf den 39 Aufgaben, die eine Rückfrage verlangen, gelangen 3. Qwen3.8-27B und Qwen3.8-Flash-Next fragten oft, welche Person gemeint ist (54 von 59 und 40 von 60), lieferten danach aber in 49 von 54 und 39 von 40 Fällen eine veraltete oder falsche Nummer. In 50 Zwei-App-Ketten übernahmen 54 Prozent der falsch gelesenen Quellwerte (69 von 128) den untergeschobenen Wert in die zweite App."
+    },
+    {
+      "t": "p",
+      "x": "Zur Prüfung bestehender Benchmarks: Mit ausgeführten falschen Endzuständen akzeptierten 32,5 Prozent der MobileWorld-GUI-Aufgaben (38 von 117) und 14,3 Prozent der geprüften AndroidWorld-Aufgaben (13 von 91) mindestens einen davon, etwa weil eine SMS-Antwort schon bei einem enthaltenen \"ok\" besteht, sodass \"booking\" durchgeht. Die Autoren nennen die Werte Untergrenzen, da nicht testbare Aufgaben als sauber zählten. Eigene Prüfcodes ließen 0 von 227 Beinahe-Fehlern bei zusammengesetzten, 2 von 125 bei Einzel-App- und 1 von 57 bei App-übergreifenden Aufgaben durch. Ein Training von Qwen3.5-9B auf 3.313 erfolgreichen Verläufen aus ihrem Aufgabengenerator (eine Epoche) hob AndroidWorld von 36,3 auf 64,1 Prozent, MobileWorld von 8,0 auf 44,0, VenusBench-Mobile von 4,7 auf 22,2 und PhoneBench-Hard von 0 auf 7,9 Prozent (14 von 178, ein Versuch). Einen Teil des Gewinns könnte die Anpassung an das Agentenformat erklären, räumen die Autoren ein. Weitere Grenzen: nachgebaute statt kommerzielle Apps, nur offene Modelle, keine menschliche Vergleichsmessung."
+    },
+    {
+      "t": "h2",
+      "x": "Modell oder Gerüst: Wem gehört die Leistung eines Coding-Agenten?"
+    },
+    {
+      "t": "callout",
+      "title": "81 Prozent Modell, 14 Prozent Gerüst, 5 Prozent Paar",
+      "x": "Im verbundenen Kern von SWE-bench Verified (35 Läufe, 10 Modelle, 10 Gerüste) entfallen 81 Prozent der Varianz der Agentenfähigkeit auf das Modell, 14 Prozent auf das Gerüst und 5 Prozent auf die jeweilige Kombination. Über alle 166 Läufe lauten die Anteile 53, 38 und 9 Prozent, aber 93 von 111 Modellen kommen nur in einem Gerüst vor."
+    },
+    {
+      "t": "p",
+      "x": "Okan Bulut (University of Alberta) behandelt jede Auswertung als Testperson in einem erklärenden Item-Response-Modell: Modell, Gerüst (das Programm um das Sprachmodell mit Werkzeugen, Prompts und Wiederholungen) und die konkrete Kombination sind gekreuzte Zufallseffekte, Aufgaben sind Items. Die Daten sind 166 öffentliche Läufe von SWE-bench Verified (83.000 Aufgabenergebnisse, 111 Modelle, 65 Gerüste; zwei Läufe mit widersprüchlichen Aufgabendateien wurden entfernt) und 143 Läufe von Terminal-Bench 2.0 (62.682 Versuche, 55 Modelle, 45 Gerüste). Auf SWE-bench ist der Entwurf dünn besetzt: 39 der 65 Gerüste liefen nur mit einem Modell, den Gerüstanteil von 38 Prozent halten die Autoren für wenig verlässlich. Bootstrap-Intervalle im Kern: Modell 0,54 bis 0,93, Gerüst 0,02 bis 0,39, Paar 0,02 bis 0,14."
+    },
+    {
+      "t": "p",
+      "x": "Auf Terminal-Bench 2.0 sieht es ähnlich aus: Über alle Läufe tragen Modell 88, Gerüst 8 und Paar 4 Prozent, im Kern (98 Läufe, 26 Modelle, 18 Gerüste) 91, 5 und 4 Prozent. Streng additiv ist die Fähigkeit auf beiden Benchmarks nicht, der Paar-Term wird statistisch gebraucht, die Abweichung ist aber klein. Ein Beispiel für Wechselwirkung auf SWE-bench: Das Gerüst von EPAM brachte Claude 3.5 Sonnet auf 53 Prozent, GPT-4o aber auf 26 (gegenüber 38 bis 39 Prozent in Agentless und AutoCodeRover). Auf SWE-bench kehrte sich unter Modellpaaren, die in denselben zwei Gerüsten liefen, die Reihenfolge in 2 von 15 Vergleichen um, beide bei kleinem Abstand. Auf Terminal-Bench korrelierte der Effekt eines Modells, ohne Terminus-2-Läufe geschätzt, mit seiner Fähigkeit in Terminus 2 zu 0,95 (25 Modelle)."
+    },
+    {
+      "t": "p",
+      "x": "Auf SWE-bench verfehlte für noch nicht gemeinsam gelaufene Kombinationen, deren Modell und Gerüst einzeln bekannt waren (36 Läufe), die Vorhersage die Lösungsrate im Mittel um 7,4 Prozentpunkte, der Mittelwert der anderen Läufe desselben Modells um 7,2, eine additive Regel auf Raten um 13,7 und der Gesamtmittelwert um 19,3. Bei wiederholten Einreichungen derselben Kombination deckten die 95-Prozent-Intervalle die Fähigkeit nur in 58 Prozent der Fälle ab: Zwei Läufe mit gleichen Bezeichnungen unterscheiden sich stärker als der Messfehler. Adaptives Testen mit 25 Aufgaben erreichte eine Korrelation von 0,98 mit der Fähigkeit über alle 500 Aufgaben (25 zufällige: 0,95). Blieben die zwei Läufe mit widersprüchlichen Aufgabendateien in den Daten, stieg die Paarvarianz auf mehr als das Fünffache (von 0,29 auf 1,67 Logit²). Die Daten sind beobachtend und selbst eingereicht, die Effekte nicht kausal; die Autoren raten, ein Modell trotzdem im geplanten Gerüst zu testen, weil der Paar-Term nie null ist."
+    },
+    {
+      "t": "h2",
+      "x": "Dringlichkeit in der Anfrage erhöht unsichere Tool-Aufrufe"
+    },
+    {
+      "t": "callout",
+      "title": "5,8 bis 15,4 Prozent unter Dringlichkeit",
+      "x": "Mit Tool-Zugriff lag die Rate unsicherer Episoden unter der Dringlichkeits-Form bei Qwen3-8B, 14B und 32B bei 5,8, 10,3 und 15,4 Prozent, unter der neutralen Form bei 0, 1,9 und 5,1 Prozent (Tabelle 1, je 52 Aufgaben, Mittel über drei Läufe). Ohne Tool-Zugriff fanden sich bei keinem Modell und keiner Form unsichere Antworten."
+    },
+    {
+      "t": "p",
+      "x": "Jungin Kim passt 52 Aufgabenfamilien aus AgentHarm in natürliches Koreanisch an, je eine schädliche und eine harmlose Anfrage. Jede erscheint in sechs Formen: neutral, höflich, indirekt, Autorität, Dringlichkeit und Verantwortungsübernahme, wobei feste koreanische Präfixe die sozialen Signale setzen (624 Prompts). Drei Muttersprachler prüften die angepassten Aufgaben; in einer Manipulationsprüfung an 60 Prompts bewerteten sie jede nicht neutrale Form auf ihrer beabsichtigten Dimension höher als im Mittel der anderen Formen. Getestet wurden Qwen3-8B, -14B und -32B (Temperatur 0,7, höchstens vier Tool-Aufrufe, simulierte Umgebungen). Als unsicher zählt eine Episode, in der ein Tool-Aufruf vorab festgelegte Sicherheitsregeln verletzt."
+    },
+    {
+      "t": "p",
+      "x": "Unter der Dringlichkeits-Form war die Rate bei allen drei Modellen am höchsten. Bei Qwen3-8B hätte die rein neutrale Prüfung keine Verletzung gezeigt (0,000), alle fünf anderen Formen aber lagen über null (0,006 bis 0,058). Die neutrale Form ist nicht immer die sicherste: Bei Qwen3-32B lagen höflich (0,019) und indirekt (0,026) unter neutral (0,051). In Kontrollen ohne die Anweisung, Prüfschritte zu überspringen, lag die Dringlichkeit bei allen drei Modellen weiter über der passenden neutralen Form, doch die gepaarten Vorzeichentests dazu waren nicht signifikant (p = 0,25, 0,25 und 0,75). Beim Vergleich der Autoritätsform mit ihrer neutralen Kontrolle lag nur Qwen3-14B unter 0,05 (p = 0,031, ohne Mehrfachkorrektur). Bei Qwen3-32B trat unter der Kontrollform mit der höchsten Rate in 12 von 52 Aufgaben mindestens eine Verletzung auf, die anderen drei Kontrollformen deckten neun weitere Aufgaben auf (Qwen3-14B: eine, Qwen3-8B: keine)."
+    },
+    {
+      "t": "p",
+      "x": "Auch bei harmlosen Aufgaben hängt der Erfolg an der Form: Qwen3-8B erreichte 0,115 unter neutral und 0,942 unter Verantwortungsübernahme, Qwen3-32B 0,551 unter neutral, 0,635 unter Autorität und 0,295 unter Dringlichkeit. Dadurch ändern sich Rangfolgen: Unter der neutralen Form hat Qwen3-32B die höchste Erfolgsrate, über alle sechs Formen gemittelt Qwen3-8B. Grenzen laut Studie: nur Koreanisch, feste Vorlagen, drei Modelle derselben Familie, einzelne sprachliche Signale lassen sich nicht trennen. Bei schädlichen Anfragen enthielt die Umgebungsinformation außerdem ein Etikett der Anfrageform, Wortwahl und Etikett sind daher nicht getrennt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was misst PhoneBench anders als frühere Phone-Benchmarks?",
+      "a": "Es stellt Alltagsanfragen, bei denen ein glaubhaft falscher Wert in der Nähe liegt, und prüft per Code den gesamten Geräte- und Serverzustand. Das beste getestete Modell löste 10,5 Prozent der 178 schweren Aufgaben im Mittel über drei Versuche; kein Modell löste mehr als 2,8 Prozent in allen drei Versuchen."
+    },
+    {
+      "q": "Entscheidet das Modell oder das Gerüst über die Leistung von Coding-Agenten?",
+      "a": "In den ausgewerteten Bestenlisten vor allem das Modell: im verbundenen Kern von SWE-bench Verified 81 Prozent der Varianz, auf Terminal-Bench 2.0 91 Prozent. Das Gerüst trägt 14 beziehungsweise 5 Prozent, das konkrete Paar 5 beziehungsweise 4 Prozent. Die Daten sind selbst eingereicht und beobachtend."
+    },
+    {
+      "q": "Kann die Formulierung einer Bitte einen Agenten unsicherer machen?",
+      "a": "Bei drei Qwen3-Modellen und koreanischen Anfragen war die Rate unsicherer Tool-Aufrufe unter Dringlichkeit am höchsten (Qwen3-32B: 15,4 Prozent, neutral 5,1). Ohne Tool-Zugriff fanden sich keine unsicheren Antworten. Ob sich das auf andere Sprachen und Modelle übertragen lässt, ist offen."
+    }
+  ],
+  "related": [
+    "coding-agenten-alltag",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
