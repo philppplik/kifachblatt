@@ -1,0 +1,214 @@
+{
+  "slug": "amazon-ergo-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Amazon Ergo: Frontier-Modell mit offenen Gewichten und Preisen",
+  "dek": "1,1 Billionen Parameter, 55 Mrd. aktiv, Fokus auf Coding-Agenten: Bestwerte auf Amazons internem Prüfstand, bei öffentlichen Tests ein gemischtes Bild.",
+  "published": "2026-12-02T07:15:00+01:00",
+  "modified": "2026-12-02T07:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon",
+    "Ergo",
+    "Offene Gewichte",
+    "MoE",
+    "Coding-Agenten",
+    "Bedrock"
+  ],
+  "key_takeaways": [
+    "Amazon Ergo ist ein MoE-Modell mit 1,1 Billionen Parametern und 55 Mrd. aktiven Parametern, offenen Gewichten und Fokus auf Software-Engineering und Agenten.",
+    "Die Bestwerte stammen von Amazons internem Prüfstand FMR-Bench; auf öffentlichen Tests liegt Ergo teils vor, teils hinter Kimi K3.1 Pro.",
+    "Die Lizenz ist kostenlos und erlaubt kommerzielle Nutzung, verlangt aber eine Nutzungsrichtlinie und für große Modell-als-Dienst-Anbieter eine separate Vereinbarung mit Amazon."
+  ],
+  "hero": {
+    "alt": "Grafik mit drei Kacheln: 1,1 Bio. Parameter mit 55 Mrd. aktiv, 1M Kontext mit 128K Ausgabe, 1 und 3 Dollar pro Million Ein- und Ausgabe-Token auf Bedrock.",
+    "caption": "Amazon Ergo in drei Angaben: Größe und Kontext aus der Modellkarte, Preise aus dem Launch-Beitrag für Amazon Bedrock [1][3]."
+  },
+  "sources": [
+    {
+      "title": "Amazon-FMR/Ergo (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Plattform-API: Amazon-FMR/Ergo (Metadaten und Dateiliste)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Amazon-FMR/Ergo",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Introducing Amazon Ergo (Launch-Beitrag, 1.12.2026)",
+      "publisher": "Amazon",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Amazon Ergo Open-Weights License (LICENSE.md im Repo)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Amazon hat am 1. Dezember 2026 Ergo veröffentlicht, ein Sprachmodell mit offenen Gewichten, das auf Software-Engineering und agentische Arbeitsabläufe zielt [1][3]. Das Modell kommt auf 1,1 Billionen Parameter, von denen pro Token 55 Milliarden aktiv sind. Hinter dem Modell steht Amazons Frontier-Model-Research-Team; die Infrastruktur dahinter wurde nach eigenen Angaben in elf Monaten neu aufgebaut [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Architektur und Varianten"
+    },
+    {
+      "t": "p",
+      "x": "Ergo ist ein Mixture-of-Experts-Modell mit 256 gerouteten Experten, von denen pro Token acht aktiv sind, plus einem gemeinsamen Experten [1]. Der Kontext umfasst eine Million Token, die maximale Ausgabe 128.000 Token; der Wissensstand endet im Juni 2026. Die Gewichte liegen in drei Repos vor: quantisiert als MXFP4 und MXFP8 sowie unquantisiert als BF16. Die Plattform-Metadaten des Hauptrepos weisen rund 1,08 Billionen Parameter als 8-Bit-Tensoren (U8) aus und insgesamt rund 1,11 Billionen, was zum quantisierten Export passt [2]. Inferenz läuft nach Herstellerangaben ab dem ersten Tag über SGLang und vLLM [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte trennt zwei Wertegruppen: Werte ohne Zusatz stammen aus Amazons eigenen Läufen, Werte mit Kreuz von öffentlichen Bestenlisten [1]. Amazons bester Wert kommt vom hauseigenen Prüfstand FMR-Bench, der reale Engineering-Aufgaben misst: Dort liegt Ergo bei AI SWE mit 65,4 vor Kimi K3.1 Pro (58,6) und Inkling 2 Small (51,3). Auf öffentlichen Prüfständen ist das Bild gemischt. Bei DeepSWE liegt Ergo mit 74,2 hinter Kimi K3.1 Pro (77,9), bei Terminal-Bench 4.0 mit 46,2 deutlich hinter 63,3. Bei FrontierSWE v2 führt Ergo mit 31,5 unter den offenen Vergleichsmodellen, bei ProgramBench liegt es mit 23,5 knapp hinter Kimis 24,1, bei GDPval-AA mit 86,2 hinter Kimis 89,0, und auf der öffentlichen Bestenliste AutomationBench-AA stehen 70,0 gegen 73,3 [1]. Geschlossene Modelle wie Opus 5.5 liegen auf dem internen AI-SWE-Prüfstand mit 85,3 laut Amazons Beitrag deutlich vor Ergo [3]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Interner Prüfstand FMR-Bench AI SWE des Herstellers (pass@1)",
+      "alt": "Balkendiagramm: Ergo 65,4, Kimi K3.1 Pro 58,6, Inkling 2 Small 51,3, GLM 5.3 44,3, Mistral Large 4 39,4, Muse Spark Open 28,1, Beam 26,4, Nemotron 3 Ultra 4,1.",
+      "caption": "Hauseigener Prüfstand von Amazon, Werte aus den Hersteller-Läufen der Karte, keine eigene Messung [1].",
+      "labels": [
+        "Ergo",
+        "Kimi K3.1 Pro",
+        "Inkling 2 Small",
+        "GLM 5.3",
+        "Mistral Large 4",
+        "Muse Spark Open",
+        "Beam",
+        "Nemotron 3 Ultra"
+      ],
+      "series": [
+        {
+          "name": "AI SWE (pass@1)",
+          "values": [
+            65.4,
+            58.6,
+            51.3,
+            44.3,
+            39.4,
+            28.1,
+            26.4,
+            4.1
+          ]
+        }
+      ],
+      "y_label": "Punkte",
+      "x": "FMR-Bench AI SWE (pass@1)"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfstand (öffentlich)",
+        "Ergo",
+        "Kimi K3.1 Pro",
+        "Herkunft der Werte"
+      ],
+      "rows": [
+        [
+          "DeepSWE (pass@1)",
+          "74,2",
+          "77,9",
+          "Hersteller-Läufe [1]"
+        ],
+        [
+          "Terminal-Bench 4.0 (pass@1)",
+          "46,2",
+          "63,3",
+          "Hersteller-Läufe [1]"
+        ],
+        [
+          "FrontierSWE v2",
+          "31,5",
+          "29,3",
+          "Hersteller-Läufe [1]"
+        ],
+        [
+          "ProgramBench (almost resolved)",
+          "23,5",
+          "24,1",
+          "Hersteller-Läufe [1]"
+        ],
+        [
+          "GDPval-AA 1.0 (gewichtet)",
+          "86,2",
+          "89,0",
+          "Hersteller-Läufe [1]"
+        ],
+        [
+          "AutomationBench-AA",
+          "70,0",
+          "73,3",
+          "Öffentliche Bestenliste [1]"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Betrieb und Preise"
+    },
+    {
+      "t": "p",
+      "x": "Auf Amazon Bedrock läuft Ergo auf Trainium3-Chips mit nach Herstellerangaben über 400 Ausgabe-Token pro Sekunde; Amazon spricht von mehr als doppelter Geschwindigkeit vergleichbarer Modelle [3]. Die Preise: ein Dollar pro Million Eingabe-Token, drei Cent pro Million gecachter Eingabe-Token und drei Dollar pro Million Ausgabe-Token [1][3]. Eine Turbo-Variante auf Trainium3SR soll 2.200 Token pro Sekunde erreichen, läuft derzeit in limitierter Vorschau, der Preis steht noch nicht fest [1][3]. Ergo arbeitet laut Beitrag mit Claude Code, Codex, OpenCode und Kiro; auf Bedrock gilt laut Karte keine Speicherung der Nutzungsdaten [1][3]."
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz: frei, aber mit Bedingungen"
+    },
+    {
+      "t": "p",
+      "x": "Die Amazon Ergo Open-Weights License ist kostenlos und erlaubt Ausführen, Anpassen, Weitergabe und kommerzielle Nutzung [4]. Sie ist aber keine OSI-anerkannte Open-Source-Lizenz. Wer ein Modell-als-Dienst-Geschäft betreibt, also Dritten Zugang zu Modellen per API oder gehostetem Endpunkt gibt, und zusammen mit verbundenen Unternehmen in zwölf aufeinanderfolgenden Monaten mehr als 20 Millionen US-Dollar Bruttoumsatz erzielt, braucht vor dem Angebot eine separate schriftliche Vereinbarung mit Amazon. Interne Nutzung und der Einsatz als Baustein im eigenen Produkt sind davon ausgenommen. Hinzu kommt eine Nutzungsrichtlinie, etwa gegen illegale Nutzung, gezielte Desinformation und Spam; das Rückschließen auf Trainingsdaten ist untersagt, Amazon schließt jede Gewährleistung aus, und das Modell ist nicht für unter 18-Jährige gedacht [4]."
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen laut Karte"
+    },
+    {
+      "t": "p",
+      "x": "Amazon selbst listet: Ergo ist ein reines Textmodell, der Reasoning-Aufwand ist fest eingestellt, bei ersten Lösungsversuchen liegt es hinter den stärksten geschlossenen Modellen, und sein Fokus ist enger als der allgemeiner Modelle [1]. Wie bei allen Modellen dieser Größe sind Verzerrungen in den Ausgaben möglich."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Auf Amazons internem Prüfstand liegt Ergo unter den offenen Modellen vorn, auf öffentlichen Prüfständen ist das Bild gemischt, und geschlossene Spitzenmodelle liegen laut Amazon auf dem internen Test weiter vorn. Die Preise sind klar: ein Dollar pro Million Eingabe-Token auf Bedrock. Wer das Modell selbst hosten will, sollte die Lizenzbedingungen lesen. Geschwindigkeit und Kosten pro Aufgabe sind Herstellerangaben, eine unabhängige Gegenprüfung fehlt bisher [1][3]."
+    }
+  ],
+  "method": "Recherche am 2. Dezember 2026; Zahlen gegen die Quellen abgeglichen um 7:09 Uhr MEZ. Modellkarte von Amazon-FMR/Ergo vollständig gelesen (Benchmark-Tabellen, Modell-Details, Sicherheits- und Lizenzabschnitte), Lizenztext LICENSE.md vollständig gelesen, Launch-Beitrag von Amazon gelesen, Plattform-API für Metadaten abgefragt. Keine eigenen Läufe.",
+  "limitations": "Alle Benchmark-Werte sind Herstellerangaben; der beste Wert (FMR-Bench) stammt von einem hauseigenen, von außen nicht prüfbaren Prüfstand [1]. Der Geschwindigkeitsvergleich und die Turbo-Werte sind Angaben von Amazon, die Turbo-Variante läuft nur in limitierter Vorschau [3]. Die Lizenz enthält eine Umsatzschwelle und Nutzungsausschlüsse; ob sie für einen konkreten Einsatz passt, muss im Einzelfall geprüft werden [4].",
+  "faq": [
+    {
+      "q": "Was ist Amazon Ergo?",
+      "a": "Ein offenes Sprachmodell von Amazon mit 1,1 Billionen Parametern, von denen 55 Milliarden pro Token aktiv sind. Es zielt auf Software-Engineering und agentische Abläufe, hat einen Kontext von einer Million Token und ist seit dem 1. Dezember 2026 mit offenen Gewichten verfügbar [1][3]."
+    },
+    {
+      "q": "Was kostet die Nutzung?",
+      "a": "Auf Amazon Bedrock: ein Dollar pro Million Eingabe-Token, drei Cent pro Million gecachter Eingabe-Token, drei Dollar pro Million Ausgabe-Token. Die Gewichte selbst sind kostenlos; wer selbst hostet, zahlt nur die eigene Infrastruktur [1][3]."
+    },
+    {
+      "q": "Ist Ergo Open Source?",
+      "a": "Nicht im Sinne der OSI-Definition. Die Lizenz ist kostenlos und erlaubt kommerzielle Nutzung, enthält aber eine Nutzungsrichtlinie und für Modell-als-Dienst-Anbieter ab 20 Millionen Dollar Bruttoumsatz (mit verbundenen Unternehmen, in zwölf Monaten) eine separate Vereinbarung mit Amazon [4]."
+    },
+    {
+      "q": "Wie schlägt sich Ergo gegen Kimi K3.1 Pro?",
+      "a": "Gemischt: Auf Amazons internem Prüfstand FMR-Bench liegt Ergo vorn, bei FrontierSWE v2 ebenfalls. Bei DeepSWE, Terminal-Bench 4.0, ProgramBench, GDPval-AA und AutomationBench-AA liegt Kimi K3.1 Pro vorn. Fast alle Werte stammen aus Hersteller-Läufen; nur AutomationBench-AA kommt von einer unabhängig betriebenen Bestenliste [1]."
+    }
+  ],
+  "related": [
+    "kimi-k3-1-pro-analyse",
+    "inkling-2-small-analyse",
+    "coding-agenten-alltag"
+  ]
+}

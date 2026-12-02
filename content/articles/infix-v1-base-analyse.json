@@ -1,0 +1,213 @@
+{
+  "slug": "infix-v1-base-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "InfiX-V1: 209-Milliarden-MoE, in vier Schritten gewachsen",
+  "dek": "Basis-MoE in vier Wachstumsschritten trainiert: 209 Mrd. Parameter, 14 Mrd. aktiv, 13,36 Bio. Token, MIT-Lizenz. Alle Messwerte sind Herstellerangaben.",
+  "published": "2026-12-02T07:15:00+01:00",
+  "modified": "2026-12-02T07:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "InfiX",
+    "MoE",
+    "Basis-Modell",
+    "Training",
+    "MIT-Lizenz"
+  ],
+  "key_takeaways": [
+    "InfiX-V1-base ist ein offenes Basis-MoE mit 209 Mrd. Parametern und 14 Mrd. aktiven Parametern, trainiert auf 13,36 Bio. Token, unter MIT-Lizenz.",
+    "Das PACE-Verfahren vergrößert das Modell in vier Schritten während des Trainings, statt mit fester Größe zu starten; die Effizienzangaben dazu stammen vom Hersteller.",
+    "Im herstellereigenen Vergleich acht Basis-Modelle liegt InfiX-V1 im Mittel auf Platz zwei bei deutlich weniger aktiven Parametern als der Spitzenreiter; unabhängige Tests fehlen."
+  ],
+  "hero": {
+    "alt": "Grafik mit drei Kacheln: 209B Parameter mit 14B aktiv, 13,36 Billionen Vortrainings-Token, MIT-Lizenz als Basis-Checkpoint.",
+    "caption": "InfiX-V1-base in drei Angaben aus der Modellkarte: Größe, Trainingsumfang und Lizenz [1]."
+  },
+  "sources": [
+    {
+      "title": "InfiX-ai/InfiX-V1-base (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/InfiX-ai/InfiX-V1-base",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Plattform-API: InfiX-ai/InfiX-V1-base (Metadaten und Dateiliste)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/InfiX-ai/InfiX-V1-base",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "InfiX_V1_Tech_Report.pdf (Technischer Bericht im Repo)",
+      "publisher": "InfiX AI",
+      "url": "https://huggingface.co/InfiX-ai/InfiX-V1-base/blob/main/InfiX_V1_Tech_Report.pdf",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "InfiX AI hat am 1. Dezember 2026 InfiX-V1-base veröffentlicht, ein offenes Basis-Sprachmodell unter MIT-Lizenz [1]. Das Mixture-of-Experts-Modell kommt auf 209 Milliarden Parameter, von denen pro Token 14 Milliarden aktiv sind; trainiert wurde auf 13,36 Billionen Token auf Chinesisch und Englisch. Es handelt sich um einen Basis-Checkpoint ohne Anweisungs-Feinabstimmung, gedacht für Weitertraining, Domänenanpassung und Post-Training-Forschung [1]."
+    },
+    {
+      "t": "h2",
+      "x": "PACE: Training in vier Wachstumsschritten"
+    },
+    {
+      "t": "p",
+      "x": "Statt von Anfang an mit fester Größe zu trainieren, setzt das Team auf das eigene PACE-Verfahren (Progressive Adaptive Cognitive Expansion) mit drei Säulen [1]. InfiGrow vergrößert Breite und Tiefe des Modells in vier aufeinanderfolgenden Schritten während des Vortrainings; laut Karte senkt das den Rechen-, Speicher- und Kommunikationsaufwand gegenüber Training in voller Größe; eine einzelne Tiefen-Erweiterung erreicht nach Herstellerangaben denselben Verlust mit rund 20 Prozent weniger Rechenaufwand. InfiCoScale passt Vielfalt, Schwierigkeit und Qualität der Trainingsdaten an die jeweilige Wachstumsstufe an. InfiEPFlow verteilt die Experten-Parallelität lastbewusst und soll laut Bericht 30 bis 50 Prozent Kommunikationsverkehr einsparen und den Durchsatz um mehr als acht Prozent gegenüber Force Balancing steigern [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Architektur"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell hat 42 Schichten in zehn Hybridblöcken: Je drei Schichten Sliding-Window-Attention mit einem Fenster von 512 Token folgt eine Schicht voller Aufmerksamkeit, dazu kommen lernbare Attention Sinks [1]. Von den 288 gerouteten Experten sind pro Token 13 aktiv, hinzu kommt ein gemeinsamer Experte; die erste Schicht ist dicht, die Lastverteilung arbeitet ohne Hilfsverlust über Bias-Korrektur. Für die Ausgabe setzt InfiX auf spekulatives Dekodieren: Ein fünfschichtiger DFlash2-Entwurfskopf schlägt sieben Token vor. Das Vokabular umfasst 129.280 Einträge, der Kontext 256.000 Token, erweiterbar auf eine Million [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Tabelle zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte vergleicht acht Basis-Modelle über 23 Prüfstände, alle Werte aus dem herstellereigenen Evaluierungsrahmen mit einheitlicher Konfiguration und Greedy-Decoding [1]. Im Mittel führt DeepSeek V4-Pro mit 80,90, dicht gefolgt von InfiX-V1 mit 80,59 - bei 14,4 Milliarden aktiven Parametern gegenüber 47,9 Milliarden beim Spitzenreiter. Einzeln führt InfiX-V1 bei LiveCodeBench (41,98); bei GSM8K teilt es sich 96,29 mit zwei Konkurrenten. Gegenüber DeepSeek V4-Pro liegt InfiX-V1 bei MMLU-Pro (69,37 gegen 67,92), HumanEval+ und LiveCodeBench vorn, bei BBH, GPQA-Diamond und MATH dahinter [1]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Mittelwert über 23 Prüfstände im Hersteller-Vergleich (Basis-Checkpoints)",
+      "alt": "Balkendiagramm: DeepSeek V4-Pro 80,90, InfiX-V1 80,59, Ling-3.1 Flash 80,24, Hy3 preview 79,44, DeepSeek V4-Flash 79,29, MiMo V2.5 78,59, Step-3.5 Flash 76,89, Mistral Large-3 76,17.",
+      "caption": "Mittelwerte aus dem herstellereigenen Evaluierungsrahmen, Basis-Checkpoints, Greedy-Decoding; keine unabhängige Messung [1]. In Klammern: Gesamt- und aktive Parameter.",
+      "labels": [
+        "DeepSeek V4-Pro (1571B/48B)",
+        "InfiX-V1 (209B/14B)",
+        "Ling-3.1 Flash (560B/25B)",
+        "Hy3 preview (294B/20B)",
+        "DeepSeek V4-Flash (283B/13B)",
+        "MiMo V2.5 (308B/15B)",
+        "Step-3.5 Flash (196B/11B)",
+        "Mistral Large-3 (674B/41B)"
+      ],
+      "series": [
+        {
+          "name": "Mittelwert",
+          "values": [
+            80.9,
+            80.59,
+            80.24,
+            79.44,
+            79.29,
+            78.59,
+            76.89,
+            76.17
+          ]
+        }
+      ],
+      "y_label": "Punkte",
+      "x": "Mittelwert über 23 Prüfstände"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfstand",
+        "InfiX-V1",
+        "DeepSeek V4-Flash",
+        "DeepSeek V4-Pro"
+      ],
+      "rows": [
+        [
+          "BBH",
+          "88,07",
+          "88,73",
+          "90,25"
+        ],
+        [
+          "MMLU-Pro",
+          "69,37",
+          "65,98",
+          "67,92"
+        ],
+        [
+          "GPQA-Diamond",
+          "60,61",
+          "56,57",
+          "64,14"
+        ],
+        [
+          "MATH",
+          "64,10",
+          "62,02",
+          "68,16"
+        ],
+        [
+          "HumanEval+",
+          "84,76",
+          "84,15",
+          "82,32"
+        ],
+        [
+          "LiveCodeBench",
+          "41,98",
+          "31,30",
+          "36,64"
+        ],
+        [
+          "GSM8K",
+          "96,29",
+          "95,68",
+          "96,13"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Das Versprechen: achtmal mehr Intelligenz pro Recheneinsatz"
+    },
+    {
+      "t": "p",
+      "x": "Karte und Bericht werben mit rund achtfacher Intelligenz pro Recheneinsatz gegenüber dem effizientesten Vergleichsmodell, bei gleichem Rechenbudget [1]. Diese Zahl stammt allein vom Hersteller; die Karte definiert die zugrunde liegende Metrik nicht, und eine unabhängige Bestätigung gibt es nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz und Einsatz"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter der MIT-Lizenz, kommerzielle Nutzung, Veränderung und Weitergabe sind erlaubt, solange der Lizenzhinweis erhalten bleibt [1]. Für den Betrieb verweist die Karte auf ein Docker-Image mit SGLang und Referenzkonfigurationen für acht H800- oder vier B300-GPUs; die Plattform-Metadaten weisen insgesamt rund 210,6 Milliarden Parameter aus, die Karte zählt 209,6 Milliarden ohne Einbettungen und MTP-Modul [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "InfiX-V1-base steht unter MIT-Lizenz, ein technischer Bericht liegt im Repo [3], und das Trainingsverfahren nutzt Wachstum statt fester Größe. Die starken Effizienz- und Tabellenwerte sind bislang Herstellerangaben; wer den Basis-Checkpoint weitertrainieren will, bekommt mit 14 Milliarden aktiven Parametern eine handhabbare Ausgangsbasis."
+    }
+  ],
+  "method": "Recherche am 2. Dezember 2026; Zahlen am selben Tag gegen die Quellen abgeglichen. Modellkarte von InfiX-ai/InfiX-V1-base gelesen (Architektur-, Trainings- und Benchmark-Abschnitte inklusive vollständiger Vergleichstabelle), technischer Bericht im Repo vorhanden, für die Zahlen wurde die Modellkarte herangezogen, Plattform-API für Metadaten abgefragt. Keine eigenen Läufe.",
+  "limitations": "Alle Benchmark- und Effizienzwerte stammen aus dem herstellereigenen Evaluierungsrahmen; eine unabhängige Gegenprüfung fehlt [1]. Das Versprechen der achtfachen Intelligenz pro Recheneinsatz ist eine Herstellerangabe ohne definierte Metrik auf der Karte [1]. InfiX-V1-base ist ein Basis-Checkpoint ohne Anweisungs-Feinabstimmung und damit ohne Post-Training nicht direkt als Assistent nutzbar [1].",
+  "faq": [
+    {
+      "q": "Was ist InfiX-V1-base?",
+      "a": "Ein offenes Basis-Sprachmodell von InfiX AI: 209 Milliarden Parameter, davon 14 Milliarden pro Token aktiv, trainiert auf 13,36 Billionen Token, veröffentlicht unter MIT-Lizenz. Als Basis-Checkpoint ist es für Weitertraining und Post-Training gedacht, nicht als fertiger Chat-Assistent [1]."
+    },
+    {
+      "q": "Was ist das PACE-Verfahren?",
+      "a": "Das Trainingsverfahren von InfiX AI: Das Modell wächst in vier Schritten während des Vortrainings (InfiGrow), die Daten werden an jede Stufe angepasst (InfiCoScale), und die Experten-Parallelität wird lastbewusst verteilt (InfiEPFlow). Die Effizienzangaben dazu stammen vom Hersteller [1]."
+    },
+    {
+      "q": "Ist das 8x-Effizienzversprechen belegt?",
+      "a": "Nein, nicht unabhängig. Die Angabe stammt aus der Karte des Herstellers; die Karte definiert die Metrik nicht [1]."
+    },
+    {
+      "q": "Kann ich InfiX-V1 selbst betreiben?",
+      "a": "Ja, die MIT-Lizenz erlaubt das. Die Karte nennt ein Docker-Image mit SGLang und Referenzkonfigurationen mit acht H800- oder vier B300-GPUs; 209 Milliarden Parameter in BF16 sind kein Heimprojekt [1][2]."
+    }
+  ],
+  "related": [
+    "aurora2-400m-moe-analyse",
+    "architekturen-im-ueberblick",
+    "edge0-145b-analyse"
+  ]
+}
