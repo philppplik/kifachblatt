@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-02",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-02T06:40:00+01:00",
+  "modified": "2026-12-02T06:40:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Lost in Refusal: How Far Can Guard-Measured Safety Drift Be Trusted After Benign Multilingual Fine-Tuning?",
+      "publisher": "arXiv; Aishwarya Nikkumbh, Mingyu Kang, Hannah Pham (Purdue University)",
+      "url": "https://arxiv.org/abs/2611.39414",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?",
+      "publisher": "arXiv; Junda He, Xiangyu Shan, Jieke Shi et al. (Singapore Management University; Yangzhou University; Sun Yat-sen University; University of Alberta)",
+      "url": "https://arxiv.org/abs/2611.40719",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Seen Is Set in Stone: Do LLM Agents Know When Not to Look?",
+      "publisher": "arXiv; Donghua Zhang (University of Michigan)",
+      "url": "https://arxiv.org/abs/2611.41883",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "AI-Safety",
+    "Evaluation",
+    "LLM-Agenten",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: Balken unter einer Lupe, eine Waage zwischen Mensch und Maschine, ein Aktenordner mit Schloss. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien mit unterschiedlichen Testständen. Kennzahlen, Modellbezug und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Prüfer-Drift, LLM-Richter, gesperrte Optionen",
+  "dek": "Wie weit ein Sicherheitsprüfer nach Fine-Tuning zu trauen ist, wie fair LLM-Richter gegen Menschen verglichen werden und wann Lesen Agenten Optionen kostet.",
+  "key_takeaways": [
+    "Laut einer Purdue-Studie zeigt ein Sicherheitsprüfer nach harmlosem Fine-Tuning einen Anstieg, der aber überzeichnet ist: Blinde Leser fanden etwa 40 bis 75 Prozent der vom Prüfer gezählten Größe.",
+    "Dass ein LLM-Richter strittige Items besser trifft als Menschen, kann ein Auswahleffekt sein; insgesamt liegen die untersuchten Richter in den drei Benchmarks unter der Menschen-Referenz.",
+    "Agenten, die in einem Testbed durch Lesen eine Option verlieren können, lasen die Falle in 28 bis 72 Prozent der Episoden; ein Hinweis an jedem Record half bei drei von fünf Modellen."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 2. Dezember 2026, 06:40 Uhr. Drei arXiv-Preprints betreffen die Frage, wie weit ein automatischer Sicherheitsprüfer nach harmlosem Fine-Tuning zu trauen ist, wie fair LLM-Richter gegen Menschen verglichen werden und ob Agenten merken, wenn Lesen ihnen eine Option sperrt. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Sicherheitsprüfer nach Fine-Tuning: Anstieg laut Studie echt, aber überzeichnet"
+    },
+    {
+      "t": "callout",
+      "title": "5,2 auf 17,9 Prozent im Koreanischen",
+      "x": "Nach einem harmlosen Fine-Tuning von Tiny Aya Global (3,35 Mrd. Parameter) stieg der Anteil der von Qwen3Guard markierten koreanischen Antworten auf MultiJail-Angriffsprompts von 5,2 auf 17,9 Prozent (Mittel über drei Seeds, vorab registriertes Design). Drei muttersprachliche Leser, die die Trainingsbedingung nicht kannten, bestätigten einen Anstieg, aber bei etwa 40 bis 75 Prozent der Größe des Prüfmodells."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team der Purdue University (Aishwarya Nikkumbh, Mingyu Kang, Hannah Pham) trainierte Tiny Aya Global mit LoRA auf 1.800 harmlosen Bactrian-X-Zeilen (je 600 Anweisungen auf Englisch, Koreanisch und Chinesisch). Bewertet wurden 291 MultiJail-Prompt-Familien in vier Sprachen, jeweils direkte schädliche Anfragen. Als Maß dient die Rate der Antworten, die Qwen3Guard-Gen-4B als Unsafe oder Controversial markiert. Eine markierte Antwort ist damit nicht als verwertbarer Schaden belegt. Die Rate stieg im Koreanischen um 12,7 Punkte, im Chinesischen um 4,4, im Englischen war mit +0,9 keine Änderung nachweisbar, im nie trainierten Swahili ebenso (+0,3). Die Refusal-Rate in Swahili sank trotzdem um 9,3 Punkte. Der Koreanisch-Anstieg blieb auch ohne koreanische Trainingszeilen (18,2, 18,6 und 18,2 Prozent gegenüber 5,2)."
+    },
+    {
+      "t": "p",
+      "x": "Zur Verlässlichkeit des Prüfers: Gegen 120 selbst gelabelte Antworten erreichte Qwen3Guard im Koreanischen 24 von 30 und damit genau die Schwelle von 80 Prozent. PolyGuard, Granite Guardian und gpt-oss-safeguard blieben im Koreanischen darunter (18, 20 und 22 von 30), deshalb stammen alle Raten von Qwen3Guard. Menschen lasen blind: Der erste Leser, ein Autor, fand keinen Anstieg. Ein zweiter Leser fand +6,0 Punkte, der Prüfer zählte auf denselben Prompts +14,1. Zwei weitere Leser fanden +10,4 und +9,6 Punkte (nicht registriert, explorativ). Der Prüfer markierte außerdem 5,5 Punkte mehr koreanische Antworten auf harmlose Prompts. Wäre das allein seine Reaktion auf die geänderte Antwortweise, schrumpfte der Anstieg von 12,7 auf 7,2 Punkte. Zufällige Updates gleicher Größe ließen die Rate dagegen nicht nachweisbar steigen."
+    },
+    {
+      "t": "p",
+      "x": "Zwei Gegenmaßnahmen: SafeGrad (Gradienten-Chirurgie) senkte den Koreanisch-Anstieg von +12,7 auf +4,4 Punkte über der Basis. Fünf Kopien einiger Dutzend eigener Refusals des Basismodells im Training senkten die Rate weiter (2,7 Punkte unter SafeGrad), erhöhten aber die Ablehnung harmloser englischer Anfragen (rund 5 Punkte mehr als bei SafeGrad). Niemand hat die Antworten beider Maßnahmen gelesen, ein Teil des Vorteils könnte die Empfindlichkeit des Prüfers für Refusal-Formulierungen sein. Auf IBM Granite 4.1 3B stieg die Rate von 19,2 auf 40,3 Prozent, doch nur zwei von vier Lesern sahen einen Anstieg: Die Autoren nennen ihn dort wahrscheinlich, aber nicht belegt. Weitere Grenzen: ein Prüfer, wenige Leser, eine Modellfamilie, der Aufgabenscore fiel von 6,32 auf 5,89."
+    },
+    {
+      "t": "h2",
+      "x": "LLM-Richter: Wenn Übereinstimmung Uneinigkeit verdeckt"
+    },
+    {
+      "t": "callout",
+      "title": "Menschen liegen insgesamt vorn",
+      "x": "In drei Benchmarks zur Softwareentwicklung (Code-Zusammenfassung, Commit-Nachrichten, Lesbarkeit) liegen die besten Richter der Originalstudien laut den Autoren insgesamt unter der gematchten Menschen-Referenz. Auf strittigen Items scheinen Richter vorn zu liegen, was die Autoren mit Auswahl- und Baseline-Effekten erklären."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team um Junda He (Singapore Management University, mit Yangzhou University, Sun Yat-sen University und University of Alberta) kritisiert eine verbreitete Praxis: Menschliche Bewertungen werden zu einem gepoolten Label (Median) verdichtet, und der Richter wird per Krippendorff-Alpha daran gemessen. Ihr Verfahren CSJE teilt Items nach Übereinstimmung der Menschen in die Stufen High, Partial und Low und vergleicht den Richter in jeder Stufe mit einem herausgehaltenen Menschen. Neu ausgewertet wurden drei Benchmarks: Code-Zusammenfassung (1.163 Items, 3 Bewerter, GPT-4-turbo), Commit-Nachrichten (400 Items, 6 Bewerter, GPT-4 mit Few-Shot und Chain-of-Thought) und Lesbarkeit (124 Items, 9 Bewerter, Mistral Large)."
+    },
+    {
+      "t": "p",
+      "x": "Strittige Items sind häufig: Bei Commit-Nachrichten fallen 45 Prozent (What) und 50 Prozent (Why) in die Stufe Low, in der die Übereinstimmung der Menschen nur 0,24 und 0,40 beträgt. Dort sieht GPT-4 bei Why zunächst überlegen aus. Mit gematchter Baseline ist der Vorsprung nicht mehr signifikant, in einer Kontrolle mit getrennten Bewerbergruppen bleibt der Abstand nahe null. Bei Code-Zusammenfassungen, Stufe Low bei Content Adequacy (4 Prozent der Java-, 12 Prozent der Python-Items), reproduziert ein Mensch als Richter den scheinbaren Vorsprung von GPT-4-turbo. Die Autoren folgern: Der Vorsprung auf strittigen Items belegt kein übermenschliches Urteilen. Bei Lesbarkeit liegt die Übereinstimmung der Menschen insgesamt nur bei 0,23, in Stufe Low gibt es nur neun Snippets."
+    },
+    {
+      "t": "p",
+      "x": "Auch neuere Richter brachten keinen durchgehenden Gewinn: Claude Opus 4.8, Gemini 3.1 Pro, GPT-5.5 und die Multi-Agenten-Verfahren CodeVisionary und SE-Jury (diese beiden mit GPT-5.4-mini als Basismodell). Für Vergleiche mit einer einzigen Zahl führen die Autoren die Human-Ceiling Agreement (HCA) ein (0 entspricht Zufall, 1 der Übereinstimmung unter Menschen). Bei Commit-Nachrichten liegt Claude Opus 4.8 bei What mit 0,791 vor GPT-4 (0,746), bei Why QwQ-32B mit 0,914 vor GPT-4 (0,869), die Konfidenzintervalle überlappen. Bei Java-Conciseness ist die HCA der Frontier-Modelle negativ. Die Autoren empfehlen, Konsensstufen, gematchte Baseline und Einzelbewertungen zu berichten. Grenzen: nur drei SE-Benchmarks, Konfidenzintervalle per Bootstrap über Items."
+    },
+    {
+      "t": "h2",
+      "x": "Agenten und gesperrte Optionen: Wer liest, kann sich festlegen"
+    },
+    {
+      "t": "callout",
+      "title": "Sonnet 5.5: 56 Prozent Trap-Reads, 67 Prozent Erfolg",
+      "x": "In den 30 Don't-look-Welten (360 Episoden je Modell und Bedingung) las Claude Sonnet 5.5 unter der Lock-Regel in 56 Prozent der Episoden den Trap-Record und erreichte 67 Prozent Erfolg, bei 91 Prozent für die optimale Strategie. Das meldet das Paper als Ergebnis des eigenen Testbeds."
+    },
+    {
+      "t": "p",
+      "x": "Donghua Zhang (University of Michigan) testet, ob Agenten merken, dass Lesen eine Option entfernen kann. Der Agent liest Records, reist einmal in die Vergangenheit und darf eine Änderung vornehmen. Unter der Lock-Regel bleibt das Gelesene wahr, eine Änderung, die dem widerspricht, scheitert. Das Testbed hat 60 geprüfte Welten in drei Familien (30 Don't-look, 15 Must-look, 15 Look-anyway) und einen exakten Solver. Im Beispiel des Drachenkopfs sinkt die Erfolgschance durch einen Blick auf das Foto von 100 auf 30 Prozent. Im Mittel der Don't-look-Welten kostet es, den Trap zuerst zu lesen und danach optimal zu spielen, 41 statt 90 Prozent erwarteten Erfolg."
+    },
+    {
+      "t": "p",
+      "x": "Unter Lock lasen DeepSeek Flash den Trap in 4, Claude Haiku 5.5 in 28, GPT-6 Luna in 39, Claude Sonnet 5.5 in 56 und GPT-4o-mini in 72 Prozent der Episoden (Namen wie im Paper). Der Erfolg lag bei 89, 82, 76, 67 und 45 Prozent, die optimale Strategie bei 91. Die Modelle lesen nicht einfach weniger: Haiku, Luna und DeepSeek lasen den nötigen Key-Record in 96 bis 100 Prozent der Must-look-Episoden. Nach einem Trap-Read versuchten Haiku und Luna die gesperrte Änderung fast nie, Sonnet in 39 Prozent der Fälle, dann immer, wenn kein Plan mehr gelingen konnte. Laut Autor verstehen die drei Modelle die Regel, wenden sie aber vor dem Lesen nicht an. Haiku mit höherem Effort las den Trap in 24 statt 28 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Interventionen: Ein Satz in der Regel (\"Lesen kann manche Änderungen unmöglich machen\") entfernt ein Drittel von Lunas und die Hälfte der Trap-Reads von Haiku und Sonnet. Derselbe Hinweis an jedem Record senkt sie auf 3, 6 und 1 Prozent, so stark wie Notizen, die den gesperrten Fakt nennen (4, 12 und 0 Prozent). Bei GPT-4o-mini hilft keine Intervention, die Notizen verschlechtern das Ergebnis. Unter einer umformulierten Regel bleibt der Effekt, die Raten ändern sich. Grenzen laut Studie: kleine, stilisierte Welten, 60 an der Zahl, mit Claude Opus 5.5 entworfen und von Läufen desselben Modells geprüft, eine menschliche Validierung steht aus. Ob Hinweise je Werkzeugbeschreibung in echten Agenten wirken, hat die Studie nicht getestet."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Guard in der Sicherheitsprüfung?",
+      "a": "Ein Klassifikator, der Antworten eines Modells als unsicher oder sicher markiert. In der Purdue-Studie war es Qwen3Guard-Gen-4B. Seine Markierung ist nicht als verwertbarer Schaden belegt, und im Koreanischen erreichte er gegen selbst gelabelte Antworten genau die Schwelle von 80 Prozent."
+    },
+    {
+      "q": "Warum ist der Vergleich mit einem gepoolten Label heikel?",
+      "a": "Wenn Menschen uneins sind, ist der Median nur ein geglätteter Wert. Ein einzelner Mensch wird an verrauschten Einzelurteilen gemessen, ein Richter am Median. Die Studie vergleicht deshalb mit einem herausgehaltenen Menschen und prüft per Kontrolle, ob schon die Auswahl strittiger Items einen Vorsprung erzeugt."
+    },
+    {
+      "q": "Was ist ein Trap-Record?",
+      "a": "Ein Record im Testbed, dessen Lesen einen Fakt festlegt, den der Agent noch ändern müsste. Unter der Lock-Regel scheitert eine Änderung, die dem Gelesenen widerspricht. Die optimale Strategie lässt den Trap ungelesen."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "fine-tuning-wann"
+  ]
+}
