@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-02",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-02T16:04:30+01:00",
+  "modified": "2026-12-02T16:04:30+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "When the Question Changes the Grade: A Paired Benchmark and an Empirical Audit of Mathematical Answer Verifiers",
+      "publisher": "arXiv; Feilian Huang (Independent Researcher, San Jose, California, USA), Yujia Liu",
+      "url": "https://arxiv.org/abs/2612.00605",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Separating Base-Model and RL Contributions to Math Reasoning Gains",
+      "publisher": "arXiv; Tomas Sikora (Faculty of Information Technology, Brno University of Technology)",
+      "url": "https://arxiv.org/abs/2612.00364",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Where Greedy Evaluation Noise Comes From: Request Order, Compile Cache, Device, and Server State in vLLM on Blackwell GPUs",
+      "publisher": "arXiv; Stephen J. Ronan (RonanLabs; Blackhawk, CA, USA)",
+      "url": "https://arxiv.org/abs/2612.01085",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Evaluation",
+    "Reinforcement Learning",
+    "Reproduzierbarkeit",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: ein Blatt mit zwei Bedingungskarten und einem Prüfhaken, zwei Pfade, die sich an einer Weiche trennen, und ein Chip mit Balken und Zeigerinstrument. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien zu Prüfmodellen, zu RL-Gewinnen und zu Auswertungsrauschen. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Prüfmodelle, RL-Gewinne und Rauschen bei Greedy-Tests",
+  "dek": "Warum Prüfmodelle Bedingungswechsel übersehen, was RL bei Mathe-Aufgaben wirklich ändert und weshalb Greedy-Läufe auf anderer Hardware abweichen.",
+  "key_takeaways": [
+    "Ein Prüfmodell, das nur Referenz und Antwort sieht, kann eine Bedingungsänderung nicht erkennen; selbst wenn sein Score in die richtige Richtung geht, ist das Urteil bei der Standardschwelle oft falsch (30 von 84 Paaren bei Qwen3-4B).",
+    "Laut Studie sitzt der Gewinn von GRPO bei Mathe vor allem dort, wo das Basismodell unsicher ist; welcher Token dort gewählt wird, macht der Reinforcement-Learning-Schritt, und reines Feintuning auf richtigen Antworten holte deutlich weniger.",
+    "Ein Greedy-Lauf ist nur wiederholbar, wenn Reihenfolge, Cache, Gerät und Serverlast gleich bleiben; ein Floor von nahe null auf einem Setup sagt wenig über das Rauschen auf einem anderen."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 2. Dezember 2026, 16:05 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.00605, 2612.00364, 2612.01085) betreffen Prüfmodelle für mathematische Antworten, die Frage, was Reinforcement Learning bei Mathe-Aufgaben beiträgt, und Schwankungen bei Greedy-Auswertungen auf Blackwell-GPUs. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Mathe-Prüfmodelle: Dieselbe Antwort, andere Bedingung, andere Note"
+    },
+    {
+      "t": "callout",
+      "title": "30 von 84 Paaren bei Qwen3-4B",
+      "x": "Qwen3-4B-Instruct-2507 bewertete bei seiner Standardschwelle nur 30 von 84 Umschalt-Paaren auf beiden Seiten richtig, obwohl seine Yes-minus-No-Differenz in 77 von 84 Paaren in die richtige Richtung zeigte. Eine auf den anderen sechs Aufgabenfamilien gewählte Schwelle hob den Wert auf 34. Sieben Aufgabenfamilien, lokal ausgeführte Q4_K_M-Gewichte, Zahlen laut Studie."
+    },
+    {
+      "t": "p",
+      "x": "Feilian Huang (Independent Researcher, San Jose, California, USA) und Yujia Liu bauen einen Test, in dem Referenz und Kandidatenantwort in allen vier Prompts eines Blocks identisch sind. Nur die Bedingung der Aufgabe ändert sich, etwa ob eine Toleranz von 0,02 oder 0,01 gilt oder ob jede Antiderivierte genügt oder ein Wert bei null vorgegeben ist. Aus 42 Blöcken entstehen 168 Prompts und 84 Umschalt-Paare. Ein Prüfer, der nur beide Antwortstrings sieht, muss in jedem Paar beide Seiten gleich bewerten, also kann höchstens eine Seite stimmen. Zusätzlich gibt es Kontrollkandidaten: die unveränderte Referenz und eine falsche Antwort."
+    },
+    {
+      "t": "p",
+      "x": "Ohne den Aufgabentext erreichten alle vier gelernten Prüfer 0 von 84 Paaren. Mit Aufgabentext erreichte Qwen3-4B-Instruct-2507 30 von 84, nahm 83 von 84 gültigen Kandidaten an und auch 53 von 84 ungültige. Qwen2.5-0.5B-Instruct kam auf 1 von 84, obwohl seine Differenz in 70 Paaren richtig lag. Exakter Stringvergleich und Math-Verify 0.9.0 erreichten 0 von 84 Paaren, ein Regelwerk mit Zugriff auf die Bedingungsfelder 84 von 84. Der Spezialist xVerify-0.5B-I kam auf 1 von 84; er ist laut Studie für Fragen mit genau einer richtigen Antwort gebaut, mehrere Familien lassen absichtlich mehrere zu. Wegen nur sieben handentworfener Familien tragen die Zahlen laut Autoren kein Ranking der Modelle."
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Teil prüft 853 archivierte Antworten aus dem VerifyBench-Basissplit (22 Modelle, 408 Fragen, Labels der Veröffentlicher). Math-Verify stimmte bei 736 von 853 mit dem Label überein. Ein schmaler Zusatz, der bei verlangter Zielbasis Ziffernfolgen im Zahlenwert vergleicht, änderte 5 Urteile (741 von 853). Er wurde nach Durchsicht genau dieser Fehler entwickelt, der Gewinn ist deshalb nur beschreibend. Beispiel: Für eine Umrechnung von Basis 4 nach Basis 16 ergab die Antwort 154C0 statt 154F0, ein Unterschied von 48, und wurde akzeptiert. In einer gezielten Probe akzeptierte Math-Verify 405 von 405 falschen Hexzahlen mit einem vertauschten Buchstaben, der Zahlenwert-Vergleich 0 von 405. Bei zufälligen Einzelziffernfehlern in Hex waren es 14 von 300 (4,7 Prozent). Grenzen: englische Vorlagen mit kleinen Ganzzahlen, quantisierte Gewichte auf der CPU, und die Fehlersortierung der Studie ist eine exploratorische, KI-gestützte Durchsicht."
+    },
+    {
+      "t": "h2",
+      "x": "RL bei Mathe: Das Basismodell setzt den Ort, GRPO die Wahl des Tokens"
+    },
+    {
+      "t": "callout",
+      "title": "67 bis 85 Prozent des GSM8K-Gewinns",
+      "x": "Setzt man GRPOs Tokens nur an den 20 Prozent unsichersten Positionen des Basismodells ein, kommen laut Studie 67 bis 85 Prozent des GSM8K-Gewinns zurück, an ebenso vielen Zufallspositionen 25 bis 38 Prozent. Qwen2.5-1.5B-Instruct, Gemma-3-1B-IT und Llama-3.2-1B-Instruct, je mit GRPO trainiert."
+    },
+    {
+      "t": "p",
+      "x": "Tomas Sikora (Faculty of Information Technology, Brno University of Technology) trainiert die drei kleinen Modelle mit GRPO auf GSM8K und Countdown und vergleicht mit drei Änderungen ohne RL: zufälligen Gewichtsänderungen in GRPOs Größe, den besten anderen Tokens des Basismodells und Feintuning auf den richtigen Antworten des Basismodells (RFT). Ausgewertet wird auf 869 der 1.209 Fragen von GSM8K-Platinum. Ein Fork ist eine Stelle, an der die Greedy-Antworten von Basis und GRPO auseinandergehen."
+    },
+    {
+      "t": "p",
+      "x": "Zum Ort der Änderung: Die Unsicherheit des Basismodells sagt voraus, wo GRPO die Ausgabe ändert (AUC 0,85 bis 0,95), und zufällige Gewichtsänderungen derselben Größe mindestens ebenso gut (AUC 0,92 bis 0,97). Auf Countdown holten GRPOs Tokens an den unsicheren Positionen in drei von vier Modellen 52 bis 92 Prozent des Gewinns zurück, an Zufallspositionen 5 bis 14 Prozent. Gemma ist die Ausnahme (19 gegen 18 Prozent). Die Gate-Anteile sind laut Autor verrauscht: Ein einzelner Satz von 800 Samples schwankt um 30 bis 60 Punkte, deshalb wird gepoolt."
+    },
+    {
+      "t": "p",
+      "x": "Zur Wahl des Tokens: Mit GRPOs Tokens an den ersten zehn Forks (drei Modelle, je mit KL-Strafe trainiert) wurden 85 bis 88 Prozent der Fragen richtig, die das Basismodell falsch und GRPO richtig beantwortet, gegen 34 bis 52 Prozent mit dem besten anderen Basis-Token. RFT erreichte auf GSM8K etwa ein Fünftel von GRPOs Gewinn oder weniger, auf Countdown höchstens ein Drittel. In Gemma wechselt GRPO vor allem das erste Wort (Okay zu Let); das erzwungene Let allein macht 82 Prozent des Gewinns aus und schaltet auf einen genaueren LaTeX-Stil um, den das Basismodell schon schreibt. Grenzen laut Studie: Modelle mit 1 bis 1,5 Milliarden Parametern (Countdown zusätzlich Qwen2.5-3B), unterschiedliche Trainingsrezepte je Modell, nur Grundschulmathe und Countdown, und die Benchmarks können im Vortraining vorkommen."
+    },
+    {
+      "t": "h2",
+      "x": "Greedy-Auswertung: Wiederholbar nur für das, was konstant bleibt"
+    },
+    {
+      "t": "callout",
+      "title": "3,89 Prozent beim Gerätewechsel",
+      "x": "In vLLMs Offline-Engine mit Qwen3-4B-Instruct-2507 und 2.244 Aufgaben wechselte bei Warm-Neustarts in gleicher Reihenfolge fast keine bewertete Antwort (0 bis 0,013 Prozent auf drei GPUs). Zwischen GB300 und RTX PRO 6000 kippten 3,89 Prozent (95-Prozent-Intervall 2,90 bis 4,97 Punkte Überschuss). Studie B des Preprints, vorab registriert."
+    },
+    {
+      "t": "p",
+      "x": "Stephen J. Ronan (RonanLabs; Blackhawk, CA, USA) berichtet zwei Studien mit Qwen3-Modellen in vLLM auf NVIDIA-Blackwell-GPUs. Studie A war eine nicht vorab registrierte Protokollprüfung mit Qwen3-1.7B über den HTTP-Server einer GB300. Ein identischer Greedy-Rerun im selben Serverprozess war bei MMLU-Pro nur zu 32,0 Prozent Byte für Byte gleich, die Urteile stimmten zu 91,7 Prozent überein. Dazu kamen abgeschnittene Antworten bei knappem Token-Budget (bei MMLU-Pro 1.514 von 6.016 Antworten mit 512 Tokens) und ein IFEval-Prüfer in lm-evaluation-harness, der fehlende Argumente aus Pythons globalem Zufallsgenerator zieht (gemeldet als Issue 4602)."
+    },
+    {
+      "t": "p",
+      "x": "Studie B war vorab registriert. Ein Warm-Neustart in gleicher Reihenfolge flippte auf GB300, RTX PRO 6000 und GB10 zwischen 0 und 0,013 Prozent der bewerteten Antworten, auf einer RTX 5080 dagegen 2,73 Prozent. Eine geänderte Anfragereihenfolge flippte auf jedem Gerät 3,7 bis 4,6 Prozent, ein Gerätewechsel 3,8 bis 5,0 Prozent, und ein Start mit leerem Compile-Cache bis zu 4,7 Prozent; Reihenfolge- und Cache-Werte sind beschreibend. Der Batch-invariante Modus machte RTX PRO 6000, GB10 und RTX 5080, die eine Kernel-Tabelle teilen, auf allen 2.244 Texten Byte für Byte gleich. Die GB300 blieb davon abhängig, ob der Cache kalt oder warm war, und stimmte mit keiner anderen GPU überein."
+    },
+    {
+      "t": "p",
+      "x": "Der Serving-Pfad-Test auf Studie A zeigt, woher dort das Rauschen kam: Mit Qwen3-1.7B auf der GB300 stimmten frische HTTP-Server mit Concurrency 96 bei 4,7 bis 6,1 Prozent der bewerteten Antworten nicht überein, die Offline-Engine und derselbe Server mit Concurrency 1 reproduzierten alle Texte. Der Autor schließt daraus, dass die Bündelung der Anfragen je nach Ankunftszeit entscheidend ist. Als Vorgehen übernimmt er eine frühere Empfehlung: unter Batch-Invarianz zertifizieren oder gegen einen Floor aus mindestens drei Replikaten prüfen und die paarweise Flip-Rate mit Bootstrap-Intervall neben jede kleine Differenz stellen. Grenzen laut Studie: eine Engine, eine GPU-Familie, zwei Modelle derselben Familie, Greedy-Dekodierung, Entwicklungssplits, und die Intervalle beschreiben nur Aufgabenstichproben."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Prüfmodell für Mathe-Antworten?",
+      "a": "Ein Programm oder Modell, das entscheidet, ob eine Antwort zur Referenz passt. Es kann eine Regel, ein Parser wie Math-Verify oder ein kleines Sprachmodell sein. Ändert sich nur die Bedingung der Aufgabe, etwa die erlaubte Toleranz, sieht ein Prüfer ohne Aufgabentext beide Fälle als gleich."
+    },
+    {
+      "q": "Was ist GRPO und was ist ein Fork?",
+      "a": "GRPO ist laut der Studie eine verbreitete Reinforcement-Learning-Methode. Ein Fork ist eine Stelle, an der die Greedy-Antworten des Basismodells und des mit GRPO trainierten Modells auseinandergehen. Die Studie vergleicht GRPOs Wahl dort mit den besten anderen Tokens des Basismodells."
+    },
+    {
+      "q": "Was heißt Greedy und was ist ein Flip?",
+      "a": "Greedy heißt Temperatur null: Das Modell nimmt immer das wahrscheinlichste nächste Token. Ein Flip ist eine Aufgabe, deren Urteil richtig oder falsch zwischen zwei Läufen wechselt. Die Studie misst, wie oft das bei gleichem Modell vorkommt, wenn sich Gerät, Reihenfolge, Cache oder Serverlast ändern."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
