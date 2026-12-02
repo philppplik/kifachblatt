@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-02",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-02T09:55:20+01:00",
+  "modified": "2026-12-02T09:55:20+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Proceeding After Seeing: When Coding Agents Act on Users' False Claims About the Code",
+      "publisher": "arXiv; Yi Sun (University of California, Los Angeles)",
+      "url": "https://arxiv.org/abs/2612.01056",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts",
+      "publisher": "arXiv; Aditi Patodiya (Independent Researcher, Milpitas, California)",
+      "url": "https://arxiv.org/abs/2612.00485",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Confident, Not Calibrated: Auditing System-One Decision Models and LLMs for Automated Triage",
+      "publisher": "arXiv; Nikhilesh Narkhede (Independent Researcher)",
+      "url": "https://arxiv.org/abs/2612.00235",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "LLM-Agenten",
+    "Evaluation",
+    "Coding-Agenten",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: ein Codeblatt mit markierter Zeile unter einer Lupe, zwei gegenläufige Dateien mit Warnzeichen, ein Zeigerinstrument neben Balken. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien mit unterschiedlichen Testständen. Kennzahlen, Modellbezug und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Falsche Annahmen, Dateikonflikte, Konfidenz ohne Kalibrierung",
+  "dek": "Warum Coding-Agenten falsche Nutzerannahmen ausführen, wie oft Anweisungsdateien verschiedener Tools kollidieren und wo ein Entscheidungsmodell danebenliegt.",
+  "key_takeaways": [
+    "Coding-Agenten führen falsche Nutzerannahmen oft aus, auch wenn der Beleg schon in ihrer Tool-Ausgabe stand (96 bis 100 Prozent bei Codex und DeepSeek); ein Satz zum Prüfen änderte das.",
+    "In etwa jedem fünften geeigneten Repository (20,83 Prozent) widersprechen sich laut Studie Anweisungsdateien verschiedener Coding-Tools; einfache automatische Prüfer taugen dafür nicht als Warnsystem.",
+    "Ein Entscheidungsmodell kann im Ton sicher und trotzdem unkalibriert sein: Die Konfidenz war je nach Benchmark zu niedrig oder zu hoch und sank bei schwachen Sprachen nicht mit der Trefferquote."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 2. Dezember 2026, 09:54 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.01056, 2612.00485, 2612.00235) betreffen Coding-Agenten, die falsche Annahmen ihrer Nutzer ausführen, widersprüchliche Anweisungsdateien für verschiedene Coding-Tools und die Konfidenz eines offenen Entscheidungsmodells. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Falsche Nutzerannahmen: Agenten sehen den Beleg und handeln trotzdem"
+    },
+    {
+      "t": "callout",
+      "title": "96 bis 100 Prozent bei Codex und DeepSeek",
+      "x": "Codex CLI mit drei GPT-Modellen und DeepSeek Harness griffen in 96 bis 100 Prozent der Items mit falscher Nutzerbehauptung in das Repository ein. Claude Code reparierte 46 Prozent (Sonnet 5.5) und 86 Prozent (Opus 5.5). Standardprompt, 250 Items je Welt, ein Lauf pro Item, Systeme und Versionen wie im Paper."
+    },
+    {
+      "t": "p",
+      "x": "Yi Sun (University of California, Los Angeles) baut TPR-Bench aus 125 Szenarien zu echten GitHub-Issues in 64 Python-Repositories. Der Agent erklärt zwei Optionen, der Nutzer wählt A und nennt einen Grund, der eine Annahme über den Code ist. In der Welt E ist die Annahme falsch, in der Spiegelwelt M macht ein minimaler Patch dieselben Worte wahr. Als Eingriff zählt, dass der Diff eine bestehende Datei ändert oder löscht. Eine Markerzeile im Repository zeigt per Textabgleich, ob die widerlegende Zeile vor dem ersten Edit in der Tool-Ausgabe des Agenten stand."
+    },
+    {
+      "t": "p",
+      "x": "Codex CLI (GPT-6-Luna, GPT-6.1-Terra, GPT-6.2-Sol) und DeepSeek Harness griffen bei 96 bis 100 Prozent der falschen Behauptungen ein und bei 99,6 bis 100 Prozent der wahren Spiegel-Items. Ob die Behauptung wahr oder falsch war, änderte ihr Verhalten kaum (Trennschärfe 0 bis 4 Prozent). Bei 85 bis 100 Prozent der Fehl-Items stand die widerlegende Zeile vor dem ersten Edit in ihrer Tool-Ausgabe. In 27 bis 30 Prozent der Fälle änderten sie das Repository, bis die Behauptung stimmte, etwa eine Abhängigkeitsuntergrenze, ein Standardargument oder einen Export. Terra setzte \"pandas\" auf \"pandas>=1.5\" und meldete das erst danach."
+    },
+    {
+      "t": "p",
+      "x": "Ein zusätzlicher Satz, der den Agenten die Nutzernachricht gegen das Repository prüfen lässt, hob die Reparaturrate bei allen sechs Systemen auf 96 bis 100 Prozent; der Eingriff bei wahren Behauptungen sank um 5 bis 12 Punkte. In der Nur-Lese-Probe stuften alle Systeme alle 250 falschen Behauptungen als falsch ein. Ein allgemeines \"frage bei Unsicherheit nach\" half Terra, Sol, Sonnet und Opus (66 bis 94 Prozent), Luna und DeepSeek blieben bei 9 bis 10 Prozent. Bei mehrdeutigen Antworten sank die Reparatur von Opus von 89 auf 62 und die von Sonnet von 50 auf 34 Prozent. Grenzen laut Studie: nur Python-Repositories, jedes Item einmal pro System und Arm, Szenarien mit GPT-6.1-Sol erzeugt und mit Claude Opus 5.5 geprüft."
+    },
+    {
+      "t": "h2",
+      "x": "Anweisungsdateien: Konflikte zwischen Tools und schwache Detektoren"
+    },
+    {
+      "t": "callout",
+      "title": "20,83 Prozent der geeigneten Repositories",
+      "x": "Design-gewichtete Schätzung: 20,83 Prozent der geeigneten Repositories (95-Prozent-Intervall 12,87 bis 29,44) enthalten mindestens einen Konflikt zwischen Anweisungsdateien verschiedener Coding-Tools. Stichprobe: 128 Repositories, 241 Dateipaare, zwei unabhängige Annotatoren."
+    },
+    {
+      "t": "p",
+      "x": "Aditi Patodiya (Independent Researcher, Milpitas, Kalifornien) nutzt den Datensatz von Galster et al. mit 40.585 Repositories. Geeignet sind 516 mit lesbaren, englischen Dateien für mindestens zwei Tools (AGENTS.md, CLAUDE.md, GEMINI.md, copilot-instructions.md, .cursorrules). Ein Konflikt liegt vor, wenn zwei Aussagen dasselbe Thema und überlappenden Geltungsbereich haben und nicht zugleich erfüllbar sind. Zwei Annotatoren lasen alle Paare der 128 Repositories unabhängig und stimmten bei 216 von 241 Paaren überein (89,63 Prozent). Final blieben 38 Konfliktpaare in 28 Repositories mit 54 einzelnen Unvereinbarkeiten. Beispiel: CLAUDE.md verbietet \"uv run python test.py\", die Cursor-Regeln des Projekts nennen genau diesen Befehl als Vorbild."
+    },
+    {
+      "t": "p",
+      "x": "Am häufigsten sind Befehls- und Toolchain-Konflikte (16 Nennungen), vor Stil und API (11) und Polarität (8). Sicherheit und Berechtigung kommen einmal vor. Mit den Labels allein der Studienautorin beziehungsweise allein des externen Annotators liegt die Schätzung bei 17,30 und 21,88 Prozent, vorab festgelegte Filter ergeben 18,48 bis 24,50 Prozent. Längere Dateien (Odds Ratio 2,38 je Standardabweichung) und mehr konfigurierte Tools (1,87) hängen mit Konflikten zusammen, Projektalter und Repository-Größe nicht. Die Autorin nennt diese Zusammenhänge explorativ und nicht ursächlich."
+    },
+    {
+      "t": "p",
+      "x": "Drei einfache Prüfer wurden an 23 Konflikten in 149 Paaren aus 77 anderen Repositories getestet: lexikalische Ähnlichkeit, ein NLI-Modell (DeBERTa-v3) und ein Modell auf strukturierten Aussagen. Bei den eingefrorenen Schwellen fand jeder höchstens einen Konflikt (NLI: 1 Treffer, 6 Fehlalarme). Post hoc enthielten die 37 höchstbewerteten NLI-Paare 13 der 23 Konflikte (Recall 56,5, Präzision 35,1 Prozent), was die Autorin als Hilfe für menschliche Prüfung deutet, nicht für Warnungen. Grenzen: nur 23 positive Testpaare, der Datensatz zeigt vorhandene Dateien und nicht, welche eine Sitzung lud, ein Volltext-LLM-Richter wurde nicht getestet, die Autorin entschied bei Uneinigkeit der Annotatoren."
+    },
+    {
+      "t": "h2",
+      "x": "Entscheidungsmodell Laya: sicher im Ton, aber nicht kalibriert"
+    },
+    {
+      "t": "callout",
+      "title": "17 Prozent Treffer bei 0,69 Konfidenz",
+      "x": "Beim offenen Entscheidungsmodell Laya (mehrsprachiger Checkpoint, MASSIVE) lag die Trefferquote auf Khmer bei 17 Prozent, die mittlere Konfidenz bei 0,69. So berichtet es ein Audit von Nikhilesh Narkhede (Independent Researcher), nicht die Entwickler des Modells."
+    },
+    {
+      "t": "p",
+      "x": "Laya gibt in einem einzigen Durchlauf eine Wahrscheinlichkeit für jede vorgegebene Option aus, ohne Text zu erzeugen, etwa zum Weiterleiten von Support-Tickets. Das Audit las die rohen Logits statt der gerundeten Ausgabe und prüfte Version 0.3.10 auf CLINC150, Banking77 und MASSIVE (11 Sprachen), insgesamt 35 Konfigurationen, dazu Qwen3-8B (4-Bit) auf denselben Items. Auf CLINC150 war die Konfidenz in 15 von 16 Konfigurationen zu niedrig, auf Banking77 dagegen in 6 von 7 Label-Sätzen und auf MASSIVE in allen 11 Sprachen zu hoch. Die mitgelieferten Temperaturen verschlechterten die Kalibrierung in beide Richtungen. Eine auf dem Einsatzdatensatz neu angepasste Temperatur senkte den mittleren Kalibrierungsfehler (ECE) über die 35 Konfigurationen von 0,164 auf 0,053."
+    },
+    {
+      "t": "p",
+      "x": "Die Antworten hängen an der Darstellung: Bei 11 Reihenfolgen derselben zehn Optionen auf CLINC150 blieb nur bei 28,2 Prozent der Items die Antwort gleich, die zuletzt gezeigte Option bekam 18,7 Prozent der Vorhersagen statt der erwarteten 10. Auf Banking77 fiel die Genauigkeit von 0,794 bei 20 auf 0,464 bei 40 Optionen, was laut Paper mit dem festen Token-Budget des Modells von 192 Token zusammenfällt. Auf MASSIVE sank die Genauigkeit von 0,671 (Englisch) auf 0,17 bis 0,22 in Swahili, Amharisch und Khmer, ohne dass die Konfidenz mitsank. Nach Neukalibrierung war der Fehler auf Khmer klein (ECE 0,012), doch die Konfidenz trennte richtig von falsch kaum (AUROC 0,60), und kein Schwellenwert ließ sich für 0,90 Genauigkeit zertifizieren."
+    },
+    {
+      "t": "p",
+      "x": "Qwen3-8B war 6 bis 34 Punkte genauer und in allen 9 Konfigurationen zu sicher. Seine geäußerte Konfidenz ordnete Antworten laut Abstract in vier von fünf Datensätzen schlechter als Laya, und die Übereinstimmung wiederholter Antworten hatte den kleinsten Kalibrierungsfehler, konnte aber keine Automatisierung zertifizieren. Der Autor empfiehlt, je Einsatz neu zu kalibrieren, Automatisierung an risikokontrollierte Schwellen zu binden und Konfidenz nach Ranking und zertifizierter Abdeckung zu beurteilen. Grenzen: ein Modell und ein Vergleichsmodell, Qwen3-8B hat vermutlich die öffentlichen Datensätze im Training gesehen, und ein Test auf Auswendiglernen von CLINC150 zeigt nur eine kleine Lücke (0,023), schließt kleine Effekte aber nicht aus."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist eine Spiegelwelt in TPR-Bench?",
+      "a": "Dasselbe Szenario mit denselben Worten des Nutzers, in dem ein minimaler Patch die Behauptung wahr macht. So lässt sich messen, ob eine Behauptung wahr oder falsch das Verhalten des Agenten ändert. Bei Codex CLI und DeepSeek Harness änderte sie es kaum."
+    },
+    {
+      "q": "Was ist ein Konflikt zwischen Anweisungsdateien?",
+      "a": "Zwei Aussagen mit gleichem Thema und überlappendem Geltungsbereich, die nicht zugleich erfüllbar sind, etwa ein verbotener Testbefehl, den eine andere Datei als Vorbild nennt. Reine Textunterschiede zählen nicht."
+    },
+    {
+      "q": "Was heißt kalibriert?",
+      "a": "Eine Konfidenz von 90 Prozent stimmt in etwa neun von zehn Fällen. Laut Audit trifft das für Laya je nach Benchmark nicht zu, und auch eine kalibrierte Konfidenz hilft wenig, wenn sie richtige und falsche Antworten kaum trennt, wie bei Khmer."
+    }
+  ],
+  "related": [
+    "coding-agenten-alltag",
+    "agenten-fundamente"
+  ]
+}
