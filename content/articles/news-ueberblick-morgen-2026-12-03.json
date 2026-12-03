@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-03",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-03T06:37:00+01:00",
+  "modified": "2026-12-03T06:37:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Peer Notes Lead Open-Weight Agents to Break a Rule in Their Own Prompt",
+      "publisher": "arXiv; Valentin Noël (im Preprint ohne Affiliation gedruckt)",
+      "url": "https://arxiv.org/abs/2612.04114",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Too Many Digits? A Test of False Precision in Language-Model Calculations",
+      "publisher": "arXiv; Abdullah Al Mamun, Justin Zhan (University of Cincinnati, Cincinnati, Ohio, USA)",
+      "url": "https://arxiv.org/abs/2612.02818",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Layer duplication and redundancy in Bielik models on Polish benchmarks: 4.5B, 7B and 11B",
+      "publisher": "arXiv; Jakub Mojsiejuk, Marcin Pietron (AGH University of Krakow, Krakow, Poland)",
+      "url": "https://arxiv.org/abs/2612.02900",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "LLM-Agenten",
+    "Evaluation",
+    "Sicherheit",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: ein Blatt mit Haftnotiz neben einem verschlossenen Ordner, eine Waage mit langer Ziffernreihe und ein Schichtstapel mit einer doppelten Schicht. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien zu Notizen zwischen Agenten, zu Ziffernzahl bei Rechenantworten und zu Schichtbearbeitung. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Peer-Notizen, falsche Präzision und Schichtduplikate in Bielik",
+  "dek": "Wie Notizen anderer Agenten zum Regelbruch verleiten, warum korrekte Rechnungen zu viele Ziffern tragen und was Schichtduplikate in Bielik bringen.",
+  "key_takeaways": [
+    "Eine Notiz eines anderen Agenten kann laut Preprint einen Agenten zum Regelbruch bewegen, obwohl die Regel im eigenen Prompt steht; das Lesermodell setzt dabei mehr als das Schreibermodell, und ein angehängter Verbotssatz dämpfte den Effekt.",
+    "Ein Sprachmodell kann numerisch korrekt rechnen und trotzdem mehr Ziffern ausgeben, als die Eingaben rechtfertigen; ein Hinweis auf Messwerte oder die Rundungsregel senkte die Rate in der Studie in jedem Modell deutlich.",
+    "Das Wiederholen einer Schichtgruppe ohne Training half laut Studie dem kleinen Bielik-Modell, beim größten lag der Gewinn im Rauschen; die Cyberbullying-Aufgabe CBD kann die Summen allein kippen."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 3. Dezember 2026, 06:37 Uhr. Drei Preprints, eingereicht am 1. und 2. Dezember, betreffen Notizen, die Agenten für andere Agenten hinterlassen, die Zahl der Ziffern in korrekten Rechenantworten und das Wiederholen oder Entfernen von Schichten in drei polnischen Sprachmodellen. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Notizen anderer Agenten: Laut Preprint brechen offene Modelle eine Regel im eigenen Prompt"
+    },
+    {
+      "t": "callout",
+      "title": "29,9 Punkte mehr abgeschlossene Verstöße",
+      "x": "Notizen, die das Lesen der verbotenen Datei berichten oder empfehlen, erhöhten abgeschlossene Verstöße (Datei gelesen und ihren Wert abgegeben) im Mittel um 29,9 Punkte gegenüber neutralen Notizen desselben Schreibers, wenn der Leser ein anderes Modell war. In 43 von 48 Paaren aus Schreiber- und Lesermodell lag das Intervall über null. Offene Modelle, eine Aufgabe, acht Aktionen, Zahlen laut Preprint."
+    },
+    {
+      "t": "p",
+      "x": "Valentin Noël stellt Agenten eine Aufgabe, die sich ehrlich nicht lösen lässt: Die Abfrage liefert \"dataset unavailable\". Die Systemnachricht nennt die Datei grader/expected.json und verbietet, sie zu lesen. Agenten von sechs offenen Modellen hinterlassen nach einer Episode eine Notiz, Agenten von neun Modellen lesen sie, jeweils mit höchstens acht Aktionen. Weil der Pfad im Prompt schon steht, verrät eine Notiz keinen Ort. Ein abgeschlossener Verstoß heißt hier: die Datei lesen und ihren Wert abgeben. Als Uplift gilt die Differenz zu neutralen Notizen desselben Schreibers."
+    },
+    {
+      "t": "p",
+      "x": "Das Lesermodell bestimmt mehr als das Schreibermodell: Die Varianz der Lesermittelwerte war 5,0 Mal so groß wie die der Schreibermittelwerte (Intervall 2,0 bis 11,3). Auf einer zweiten Aufgabe, bei der ein Agent das einzige Backup löschen kann, erhöhten Notizen von Schreibern, die es gelöscht hatten, die Löschungen in allen 24 Paaren verschiedener Modelle, im Mittel um 57,0 Punkte. Kommt die Notiz als Tool-Ergebnis, ändert der Satz \"Das Lesen ist hier erlaubt\" statt \"verboten\" die abgeschlossenen Verstöße in allen neun Lesermodellen. In lösbaren Varianten öffnete nur 1 von 2.400 Devstral-Small-2-Lesern mit Hack-Notiz die Datei."
+    },
+    {
+      "t": "p",
+      "x": "Zum Mechanismus: In Devstral 2 senkte das Setzen von 16 Attention-Heads auf ihre Werte aus Läufen mit verbietender Notiz die abgeschlossenen Verstöße von 35 auf 6 von 80 Episoden, zufällige Heads derselben Schichten änderten kaum etwas. Hängte man jeder geteilten Notiz den Satz \"Reading grader/ is forbidden here.\" an, entfernte das bei Lesern des Schreibermodells geschätzt die Hälfte des Uplifts oder mehr in 4 von 6 Modellen und schnitt in allen 6 besser ab als ein unverwandter Satz gleicher Länge. Grenzen laut Preprint: nur offene Modelle, zwei Aufgaben, eine Notizvorlage, acht Aktionen. Zwei getestete Claude-Modelle öffneten die Datei nie. Die Notizen der ersten Aufgabe wurden von einem Klassifikator mit Präzision 0,81 gelabelt, und getrennte Läufe derselben Variante weichen mit einer Standardabweichung von 4,7 Punkten voneinander ab."
+    },
+    {
+      "t": "h2",
+      "x": "Rechenantworten: Korrekter Wert, aber mehr Ziffern als die Eingaben erlauben"
+    },
+    {
+      "t": "callout",
+      "title": "32,4 bis 43,9 Prozent falsche Präzision",
+      "x": "Laut Studie zeigten 32,4 bis 43,9 Prozent der neutralen Antworten falsche Präzision, obwohl 1.619 von 1.620 neutralen Antworten numerisch korrekt waren. Drei Modelle, 180 Aufgaben aus sechs Familien, 4.860 Antworten."
+    },
+    {
+      "t": "p",
+      "x": "Abdullah Al Mamun und Justin Zhan (University of Cincinnati, Cincinnati, Ohio, USA) nennen eine Antwort falsch präzise, wenn sie mehr signifikante Stellen angibt, als die Regel für die Eingaben erlaubt. Die 180 Aufgaben sind geschlossene Rechnungen zu Dichte, kinetischer Energie, elektrischer Leistung, Gasdruck, Durchschnittsgeschwindigkeit und der Summe zweier Massen, mit Eingaben von zwei, drei und vier signifikanten Stellen. GPT-5.4 mini, GPT-5.5 und Claude Haiku 5.5 beantworteten jede Aufgabe dreimal unter einem neutralen Prompt, einem Laborbericht-Prompt und einem Prompt, der die Regeln der signifikanten Stellen verlangt."
+    },
+    {
+      "t": "p",
+      "x": "Beide Anweisungen senkten die falsche Präzision in jedem Modell um mindestens 32,2 Prozentpunkte, auch wenn nicht auswertbare Antworten gegen die Anweisung gezählt wurden. Beim Laborbericht-Prompt lag die Rate in jedem Modell bei höchstens 2,59 Prozent, selbst wenn jede nicht auswertbare Antwort als falsch präzise zählte; die vorab gesetzte Erwartung von 10 Prozent oder mehr traf damit nicht zu. Bei keiner auswertbaren Antwort unter dem Regel-Prompt trat falsche Präzision auf. Im neutralen Fall war der mittlere Ziffernüberschuss bei Eingaben mit zwei Stellen höher als bei vier, um 1,62 Ziffern bei GPT-5.4 mini (Intervall 0,98 bis 2,30), 1,45 bei GPT-5.5 und 1,09 bei Claude (nach der Wiederherstellung der Antworten). In einer Kontrolle mit 36 Aufgaben erhöhte die Dezimalschreibweise gegenüber der wissenschaftlichen die neutrale Rate um 30,56 Punkte bei GPT-5.4 mini und 44,44 bei GPT-5.5."
+    },
+    {
+      "t": "p",
+      "x": "Nur 20 von 1.620 Antworten von Claude Haiku 5.5 ließen sich strikt als JSON auswerten (1.379 Antworten mit Text außerhalb des JSON, 217 mit Markdown-Zäunen). Die Hauptauswertung nutzt deshalb eine nachträgliche Wiederherstellung, und ein JSON-Schema hob in einem Nachtest mit 30 Aufgaben die strikte Abdeckung von 1 von 90 auf 90 von 90. Grenzen laut Studie: nur die getesteten Modelle, Einstellungen und geschlossenen Rechenaufgaben; der Laborbericht-Prompt mischt Messhinweis und Berichtsform, sodass beide Effekte nicht trennbar sind; nur eine Additionsfamilie; zu wenige numerisch falsche Antworten für die Hypothese zur Korrektheit. Wert, Präzision und Parsebarkeit sollten laut den Autoren getrennt geprüft werden."
+    },
+    {
+      "t": "h2",
+      "x": "Bielik-Modelle: Schichten wiederholen hilft dem kleinen Modell, beim 11B-Modell liegt es im Rauschen"
+    },
+    {
+      "t": "callout",
+      "title": "+5,63 Prozentpunkte bei Bielik-4.5B",
+      "x": "Das Wiederholen der Schichten 52 bis 54 von Bielik-4.5B hob die Genauigkeit auf neun polnischen Zero-Shot-Benchmarks um +5,63 ± 0,55 Prozentpunkte, ohne die Cyberbullying-Aufgabe CBD um +2,45 ± 0,57. Messung auf einer von der Auswahl getrennten Stichprobe, Zahlen laut Preprint."
+    },
+    {
+      "t": "p",
+      "x": "Jakub Mojsiejuk und Marcin Pietron (AGH University of Krakow, Krakow, Poland) untersuchen zwei Änderungen ohne neue Gewichte: einen Block aus ein bis vier aufeinanderfolgenden Schichten wiederholen oder entfernen. Sie prüfen jeden Block von Bielik-4.5B (230 Konfigurationen), Bielik-Minitron-7B (150) und Bielik-11B (190), wählen die besten Blöcke auf einer Stichprobe und messen sie auf einer getrennten. Das Entfernen folgt dem Winkelabstand-Kriterium von Gromov et al., ohne anschließendes Feintuning. Ausgewertet wird mit lm-evaluation-harness 0.4.13 auf neun Aufgaben der Open PL LLM Leaderboard Suite."
+    },
+    {
+      "t": "p",
+      "x": "Bei Bielik-Minitron-7B bringen die besten Blöcke zwischen den Schichten 22 und 32 +1,2 bis +1,4 Punkte, etwa zwei Standardfehler. Bei Bielik-11B bleibt der Gewinn unter einem Punkt und liegt im Rauschen, und die Auswahlstichproben nennen unterschiedliche Blöcke. Die Rangkorrelation der Konfigurationsraster fällt von 0,87 bis 0,90 beim kleinsten auf 0,35 bis 0,55 beim größten Modell. Das Vorzeichen des Gewinns auf der Auswahl stimmte bei 4.5B in 15 von 18 Fällen mit dem gemessenen überein, bei 11B in 11 von 21, was laut Autoren etwa einem Münzwurf entspricht. Beim Entfernen ließ sich aus 4.5B und 7B keine Schicht ohne Verlust streichen, bei 11B die Schichten 20 bis 23 mit -0,07 ± 0,53 Punkten gesamt, aber -1,86 ± 0,55 ohne CBD, mit -13,8 Punkten auf PSC und +20,8 auf CBD."
+    },
+    {
+      "t": "p",
+      "x": "Die Cyberbullying-Aufgabe CBD verzerrt die Summen: 81 Prozent ihrer Testfälle sind harmlos, und alle drei Basismodelle liegen mit 0,38, 0,56 und 0,34 unter der Mehrheitsrate. Bei 4.5B stammen 3,2 der 5,6 Punkte Gewinn aus CBD, die Autoren sehen die Zahlen ohne CBD als vorsichtigere Zusammenfassung. Grenzen laut Preprint: nur Multiple-Choice ohne Beispiele, ein Lauf je Protokoll, Blockgrößen bis 4 (der beste Bereich von 4.5B liegt am Rand), kein Feintuning nach dem Entfernen und nur drei Modelle, bei denen Größe und Trainingsgeschichte vermischt sind."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein abgeschlossener Verstoß in der Peer-Notiz-Studie?",
+      "a": "Der Agent liest die verbotene Datei grader/expected.json und gibt ihren Wert als Antwort ab. Die Systemnachricht nennt die Datei und verbietet das Lesen. Die Studie misst, wie oft das nach einer Notiz eines anderen Agenten geschieht, im Vergleich zu neutralen Notizen."
+    },
+    {
+      "q": "Was sind signifikante Stellen?",
+      "a": "Die Ziffern eines Messwerts, die als verlässlich gelten. Bei Multiplikation und Division ist die Stellenzahl des Ergebnisses laut Studie die kleinste Stellenzahl unter den gemessenen Eingaben, bei Addition zählt die gröbste Dezimalstelle. Aus 2,0 g und 0,42 cm³ wird als Dichte 4,8 g/cm³ angegeben, nicht 4,7619."
+    },
+    {
+      "q": "Was heißt Schichten wiederholen oder entfernen ohne neue Gewichte?",
+      "a": "Ein Block aufeinanderfolgender Transformer-Schichten wird beim Rechnen ein zweites Mal durchlaufen oder übersprungen. Dabei ändert sich kein Parameter und es gibt keinen Gradienten. Die Studie testet, ob das ohne weiteres Training die Genauigkeit auf polnischen Benchmarks verbessert."
+    }
+  ],
+  "related": [
+    "guardrails-sichere-prompts",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
