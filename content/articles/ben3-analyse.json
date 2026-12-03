@@ -1,0 +1,187 @@
+{
+  "slug": "ben3-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "BEN3: Freistellen mit offenem Modell, Fusion bleibt kommerziell",
+  "dek": "Prama veröffentlicht den Multi-Hypothesen-Generator von BEN3 unter MIT. Das Fusionsnetz hinter den Bestwerten bleibt der kommerziellen Vollversion vorbehalten.",
+  "published": "2026-12-02T19:05:00+01:00",
+  "modified": "2026-12-03T07:13:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "BEN3",
+    "Freistellen",
+    "Segmentierung",
+    "DINOv3",
+    "MIT-Lizenz"
+  ],
+  "key_takeaways": [
+    "BEN3 entfernt Hintergründe in Bildern und Videos; Gewichte und Code des Multi-Hypothesen-Generators stehen unter der MIT-Lizenz.",
+    "Das Modell erzeugt drei Masken-Kandidaten je Bild und wählt per gelerntem Güte-Kopf; der DINOv3-Kodierer steckt vollständig in der Gewichtsdatei.",
+    "Die genannten Benchmark-Bestwerte gehören zum Fusionsnetz MHFNet, das nicht Teil der offenen Veröffentlichung ist - die Karte sagt das ausdrücklich."
+  ],
+  "hero": {
+    "alt": "Grafik mit drei Kacheln: 3 Masken-Kandidaten je Bild, gewichtetes F von 0,905 auf DIS-TE nur für die Vollversion, MIT-Lizenz für den Generator.",
+    "caption": "BEN3 in drei Angaben aus Karte und Paper: Der Benchmark-Wert gehört zur kommerziellen Fusionsstufe, nicht zum offenen Modell [1][3]."
+  },
+  "sources": [
+    {
+      "title": "PramaLLC/BEN3 (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/PramaLLC/BEN3",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Plattform-API: PramaLLC/BEN3 (Metadaten und Dateiliste)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/PramaLLC/BEN3",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "MHFNet: Multi-Hypothesis Fusion Network for Dichotomous Image Segmentation (arXiv:2611.38399, eingereicht 28.11.2026)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.38399",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "PramaLLC/BEN3 (README)",
+      "publisher": "GitHub",
+      "url": "https://github.com/PramaLLC/BEN3",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Prama LLC, das Team hinter BackgroundErase, hat BEN3 (Background Erase Network) veröffentlicht: ein Modell, das Hintergründe in Bildern und Videos entfernt [1]. Gewichte und Inferenzcode stehen unter der MIT-Lizenz [1][2]. Die Karte unterscheidet aber ausdrücklich zwei Versionen - und darin steckt der wichtige Teil der Nachricht."
+    },
+    {
+      "t": "h2",
+      "x": "Was offen ist - und was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Das offene Paket ist der Multi-Hypothesen-Generator: Ein DINOv3-Kodierer (ViT-B/16) und ein DPT-artiger Dekodierer erzeugen pro Bild drei Masken-Kandidaten bei 1024x1024, ein gelernter Güte-Kopf bewertet die Kandidaten und wählt die beste Maske [1]. Der komplette DINOv3-Zustand steckt in der Datei ben3.pth, ein separater Download von Metas Gewichten entfällt. Nicht enthalten ist das Fusionsnetz MHFNet: Es verarbeitet Bild und Kandidaten gemeinsam, verfeinert Ränder und Feinstrukturen und bleibt der kommerziellen Vollversion vorbehalten - erhältlich über Web-Demo, API oder On-Device-Lizenz [1]. Auch die rund 38.000 Bilder der proprietären Trainingsdaten sind nicht Teil des Releases [1]."
+    },
+    {
+      "t": "table",
+      "head": [
+        "Bestandteil",
+        "Im offenen Release?"
+      ],
+      "rows": [
+        [
+          "Multi-Hypothesen-Generator (Gewichte, ben3.pth)",
+          "Ja (MIT)"
+        ],
+        [
+          "Inferenzcode für Bild und Video",
+          "Ja (MIT)"
+        ],
+        [
+          "Fusionsnetz MHFNet (Randverfeinerung)",
+          "Nein"
+        ],
+        [
+          "Trainingsdaten (rund 38.000 Bilder)",
+          "Nein (proprietär)"
+        ],
+        [
+          "Kommerzielle Vollversion (Web, API, On-Device)",
+          "Kostenpflichtig"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen zeigen - und wem sie gehören"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte zeigt eine Vergleichstabelle auf DIS-TE, den 2.000 Testbildern des DIS5K-Benchmarks für hochpräzise Segmentierung [1]. Dort steht MHFNet mit einem gewichteten F-Wert von 0,905 vorn; gegenüber der Auswahl aus demselben nachtrainierten S3OD-Generator steigt der Wert von 0,8915 auf 0,9054, der mittlere absolute Fehler sinkt von 0,0277 auf 0,0255 [3]. Direkt darüber steht der entscheidende Satz: Diese Ergebnisse gehören zum Forschungs-Framework MHFNet, nicht zum hier veröffentlichten Generator [1]. Das Paper ergänzt eine Prüfung der Konfidenz-Sperre: 6,3 Prozent der Pixel sind überhaupt veränderbar, 0,84 Prozent aller Pixel sind fälschlich fixiert - eine dokumentierte Grenze des Verfahrens [3]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Gewichteter F-Wert auf DIS-TE, 2.000 Testbilder (Paper-Werte)",
+      "alt": "Balkendiagramm: MHFNet 0,905, S3OD nachtrainiert 0,892, DiffDIS 0,892, PDFNet-L 0,876, MVANet 0,861, BiRefNet 0,858, InSPyReNet 0,838, IS-Net 0,725.",
+      "caption": "Werte aus dem MHFNet-Paper, höher ist besser. MHFNet ist die kommerzielle Fusionsstufe, nicht das offene Modell [1][3].",
+      "labels": [
+        "MHFNet (Vollversion)",
+        "S3OD (nachtrainiert)",
+        "DiffDIS",
+        "PDFNet-L",
+        "MVANet",
+        "BiRefNet",
+        "InSPyReNet",
+        "IS-Net"
+      ],
+      "series": [
+        {
+          "name": "Gewichteter F-Wert",
+          "values": [
+            0.905,
+            0.892,
+            0.892,
+            0.876,
+            0.861,
+            0.858,
+            0.838,
+            0.725
+          ]
+        }
+      ],
+      "y_label": "Gewichteter F-Wert",
+      "x": "DIS-TE (2.000 Bilder)"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Fusion arbeitet"
+    },
+    {
+      "t": "p",
+      "x": "Nach dem Paper erzeugt der eingefrorene S3OD-Generator drei Masken bei 2048x2048; sie werden auf 1024x1024 skaliert und mit dem RGB-Bild verkettet [3]. Ein hierarchischer Swin Transformer mit skalenübergreifender Aufmerksamkeit und ein grob-zu-fein-Dekodierer lernen die verfeinerte Maske. Eine Konfidenz-Regel fixiert sichere Vorder- und Hintergrund-Pixel und beschränkt Korrekturen auf unsichere Bereiche. BEN3 baut damit auf der S3OD-Architektur für allgemeine Salienz-Erkennung auf [1][3]."
+    },
+    {
+      "t": "h2",
+      "x": "Einsatz"
+    },
+    {
+      "t": "p",
+      "x": "Die Installation läuft per pip direkt vom GitHub-Repo oder aus dem Modell-Repo mit requirements.txt; das Modell lädt sich via from_pretrained von Hugging Face und rechnet auf CUDA [1][4]. Einzeleingaben und Stapel sind möglich, bei Videos entstehen transparente VP9-WebM-Dateien oder komponierte MP4s - für WebM mit Ton werden ffmpeg und ffprobe gebraucht [1]. Beispiele für Bild und Video liegen im Repo [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "BEN3 ist ehrlich geteilt: Der Generator ist komplett offen und sofort nutzbar, doch die beworbene Spitzenqualität steckt in der kostenpflichtigen Fusionsstufe. Wer Freistellen lokal und kostenlos braucht, bekommt ein solides MIT-Paket; wer die Paper-Werte reproduzieren will, kommt an der Vollversion nicht vorbei. Die Tabelle auf der Karte gehört damit zu den saubersten Kennzeichnungen dieser Woche - sie sagt selbst, dass ihre Bestwerte nicht zum Download gehören."
+    }
+  ],
+  "method": "Recherche am 3. Dezember 2026; Zahlen gegen die Quellen abgeglichen um 6:11 Uhr UTC (7:11 Uhr MEZ). Modellkarte von PramaLLC/BEN3 vollständig gelesen (Versionstrennung, Benchmark-Tabelle, Spezifikationen, Trainingsdaten), arXiv-Abstract des MHFNet-Papers gelesen, GitHub-README gelesen, Plattform-API für Metadaten abgefragt (Repo erstellt 1.12.2026). Keine eigenen Läufe.",
+  "limitations": "Alle Benchmark-Werte stammen aus dem Paper des Herstellers, eine unabhängige Gegenprüfung fehlt [3]. Die Werte gelten für die kommerzielle Fusionsstufe MHFNet, nicht für den veröffentlichten Generator; wie gut das offene Modell allein abschneidet, geben Karte und Paper nicht an [1][3]. Die Trainingsdaten sind proprietär, Qualität und Verzerrungen lassen sich von außen nicht prüfen [1].",
+  "faq": [
+    {
+      "q": "Was ist BEN3?",
+      "a": "Ein Modell von Prama LLC zum Freistellen: Es entfernt Hintergründe in Bildern und Videos und erzeugt dazu drei Masken-Kandidaten pro Bild, aus denen ein gelernter Güte-Kopf wählt. Gewichte und Code stehen unter der MIT-Lizenz [1]."
+    },
+    {
+      "q": "Ist BEN3 komplett open source?",
+      "a": "Nur der Generator. Das Fusionsnetz MHFNet, das Ränder und Feinheiten verfeinert und hinter den Benchmark-Bestwerten steht, bleibt der kommerziellen Vollversion vorbehalten. Auch die rund 38.000 Trainingsbilder sind proprietär [1]."
+    },
+    {
+      "q": "Was bedeuten die Benchmark-Werte auf der Karte?",
+      "a": "Die Tabelle zeigt DIS-TE-Ergebnisse mit MHFNet vorn bei einem gewichteten F-Wert von 0,905. Die Karte sagt ausdrücklich, dass diese Werte zum Forschungs-Framework gehören, nicht zum veröffentlichten Modell. Unabhängig bestätigt sind sie nicht [1][3]."
+    },
+    {
+      "q": "Wie nutze ich das offene Modell?",
+      "a": "Per pip vom GitHub-Repo oder direkt aus dem Hugging-Face-Repo; das Modell lädt sich mit from_pretrained und läuft auf CUDA. Videos werden als transparentes WebM oder komponiertes MP4 ausgegeben, für WebM mit Ton sind ffmpeg und ffprobe nötig [1][4]."
+    }
+  ],
+  "related": [
+    "bildverstaendnis-praxis",
+    "keye-vl-2-30b-analyse",
+    "bild-ki-praxis"
+  ]
+}
