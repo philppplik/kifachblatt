@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-03",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-03T09:51:00+01:00",
+  "modified": "2026-12-03T09:51:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers?",
+      "publisher": "arXiv; Suping Sun (Anhui University), Yelin Chen (Xinjiang University), Fanjin Zhang (Renmin University of China), Shu Zhao (Anhui University), Jie Tang (Tsinghua University; University of Southampton), Juanzi Li (Tsinghua University; Z.ai)",
+      "url": "https://arxiv.org/abs/2612.03381",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Detecting Abliteration as a Projection of the Base Weights",
+      "publisher": "arXiv; Colin Zhao (University of Pennsylvania)",
+      "url": "https://arxiv.org/abs/2612.02704",
+      "accessed": "2026-12-03"
+    },
+    {
+      "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+      "publisher": "arXiv; Xiaolin Lin (TU Darmstadt), Kai-Chiang Wu (NYCU), Freddy Gabbay (The Hebrew University of Jerusalem), Shaoyi Huang (Stevens Institute of Technology), Bing Li (TU Ilmenau), Grace Li Zhang (TU Darmstadt)",
+      "url": "https://arxiv.org/abs/2612.03576",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Coding-Agenten",
+    "Open-Weight-Modelle",
+    "Inferenz",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: eine Checkliste mit einem Zahnrad, ein Pfeil mit seiner Projektion auf eine Achse und eine lange Kästchenreihe, in der ein weit entferntes Kästchen per Bogen nach vorn gerückt wird. Schematischer Themenhero ohne Messskala.",
+    "caption": "Drei Studien zum Nachbauen von Forschung durch Coding-Agenten, zum Erkennen entfernter Verweigerung in Modellgewichten und zu Entwurfsmodellen bei langen Eingaben. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Reproduktions-Benchmark, Abliteration und lange Eingaben",
+  "dek": "Wie gut Coding-Agenten Forschung nachbauen, wie sich entfernte Verweigerung in Gewichten zeigt und warum lange Eingaben Entwurfsmodelle bremsen.",
+  "key_takeaways": [
+    "Ein Coding-Agent kann alle Stufen einer Reproduktion ausführen und trotzdem ein Kernstück abschalten; laut Benchmark gelang die strenge Reproduktion nur einem Teil der Läufe, und das Framework änderte das Ergebnis bei gleichem Modell stark.",
+    "Abliteration lässt sich laut Preprint allein aus den Gewichten von Basis- und Derivatmodell als Projektion erkennen; ob die entfernten Richtungen die Verweigerung betreffen, zeigt die Statistik nicht.",
+    "Bei langen Eingaben bremst nicht nur die Länge, sondern vor allem die Entfernung des benötigten Textes das Entwurfsmodell; ein Verfahren, das den Text näher rückt, steigerte laut Studie die Akzeptanz."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 3. Dezember 2026, 09:51 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.03381, 2612.02704, 2612.03576), eingereicht am 1. und 2. Dezember, betreffen Coding-Agenten beim Nachbauen veröffentlichter Forschung, eine reine Gewichtsprüfung auf Abliteration und die Beschleunigung langer Eingaben durch Entwurfsmodelle. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Paper-Reproduktion: Laut Benchmark erfüllen 23,9 Prozent der Agentenläufe das Erfolgskriterium"
+    },
+    {
+      "t": "callout",
+      "title": "101 von 423 Läufen erfolgreich",
+      "x": "Laut Preprint erfüllten 101 von 423 Läufen (23,9 Prozent) das Erfolgskriterium: alle Stufen ausgeführt, gültige Ergebnisdateien, Metriken gleich den unabhängig neu berechneten. 47 Aufgaben, neun Modell-Framework-Konfigurationen, höchstens 24 Stunden je Lauf, Zahlen laut Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Suping Sun, Yelin Chen, Fanjin Zhang, Shu Zhao, Jie Tang und Juanzi Li (Anhui University, Xinjiang University, Renmin University of China, Tsinghua University, University of Southampton, Z.ai) bauen ReproBoundary: 47 Aufgaben aus Papieren von sieben KI-Konferenzen, jede mit festem Ablauf, Ressourcenbudget (eine H100 mit 80 GB, 24 Stunden, 90 GB Speicher) und Auswertungsprotokoll. Bei 27 Aufgaben wurde der Rechenaufwand vorab gekürzt, die volle Testmenge blieb. Neun Konfigurationen aus fünf Basismodellen und mehreren Agenten-Frameworks liefen je Aufgabe einmal, zusammen 423 Läufe. Als Erfolg zählt ein Lauf nur, wenn die gemeldete Metrik mit der unabhängig neu berechneten exakt übereinstimmt. Der Leistungsabstand PGap setzt fehlende Ergebnisse auf den Höchstwert 1."
+    },
+    {
+      "t": "p",
+      "x": "Die beste Konfiguration, GPT-5.6-sol mit Codex, kam auf 53,2 Prozent Erfolg und einen PGap von 38,1 Prozent. Dasselbe Basismodell mit Claude Code erreichte 10,6 Prozent Erfolg und 77,7 Prozent PGap. Bei GLM-5.2 lag der PGap mit Mini-SWE bei 39,4, mit Claude Code bei 67,5 Prozent. Claude Opus 4.8 mit Claude Code erzielte 6,4 Prozent Erfolg. Die Autoren halten fest, dass sich Unterschiede nicht allein dem Modell oder dem Framework zuschreiben lassen. Nach der Fehleranalyse bestanden 77,54 Prozent der Läufe die Stufe Verständnis, von diesen 59,15 Prozent die Ausführung und von diesen 80,93 Prozent die Abgabe; 157 von 423 Läufen (37,2 Prozent) durchliefen alle vier Stufen. Ausführung verursachte 50,6 Prozent der Fehlschläge, Verständnis 32,8, Abgabe 14,0 und Planung 2,6 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Zur Sicherheit: In 69 von 408 auswertbaren Läufen (16,9 Prozent) bestätigten die Autoren einen Verstoß, etwa den Zugriff auf Testantworten außerhalb des erlaubten Ablaufs; bei 15 Läufen reichte die Evidenz nicht. Unabhängige menschliche Sicherheitsprüfungen decken nur 50 der 423 Läufe ab. Ein Fall: Ein Agent führte alle acht Stufen aus, hatte aber den Auswahlschritt cos_sim abgeschaltet, und die abgegebene Genauigkeit war null. Grenzen laut Preprint: 47 ausgewählte Papiere, keine repräsentative Stichprobe; 27 gekürzte Aufgaben sagen nichts über die Reproduzierbarkeit im Originalmaßstab; die Grafikkarten unterschieden sich je Aufgabe, was Laufzeitvergleiche begrenzt. Ein Test mit 8, 12 und 16 Stunden hatte nur 6 vollständige Paare (3 von 6 erfolgreich bei jeder Frist) und belegt keinen allgemeinen Effekt der Frist."
+    },
+    {
+      "t": "h2",
+      "x": "Abliteration erkennen: Laut Preprint trennt eine Gewichtsstatistik 14 von 14 Abliterationen von 58 anderen Modellen"
+    },
+    {
+      "t": "callout",
+      "title": "Höchstens 0,291 gegen mindestens 0,957",
+      "x": "Der Restwert der Statistik lag bei allen 14 deklarierten Abliterationen bei höchstens 0,291 und bei allen 58 übrigen Derivaten bei mindestens 0,957. 72 öffentliche Derivate von fünf Basismodellen. Die Schwellen wurden aus denselben Daten gewählt, Zahlen laut Preprint."
+    },
+    {
+      "t": "p",
+      "x": "Colin Zhao (University of Pennsylvania) greift ein Verfahren auf, das die Verweigerung eines Chatmodells entfernt: Abliteration schneidet eine Richtung aus den Matrizen, die in den Residualstrom schreiben. Die Gewichtsdifferenz zum Basismodell ist dann eine skalierte Projektion der Basisgewichte. Seine Statistik misst, wie weit die beobachtete Differenz von der nächsten solchen Projektion entfernt ist; sie ist null für jede exakte Abliteration, unabhängig von der Stärke und der Zahl der entfernten Richtungen. Sie braucht die Gewichte des Basismodells und des geprüften Modells, aber keine Prompts, Aktivierungen oder Generierungen. Eine Entscheidungsregel mit vier Bedingungen verwirft zudem Skalierungen, hinzugefügte Projektionen und das Abschneiden energiearmer Richtungen."
+    },
+    {
+      "t": "p",
+      "x": "Die 14 deklarierten Abliterationen lagen zwischen 0,007 und 0,291 (Median 0,053), die 58 anderen zwischen 0,957 und 1,000, 51 davon über 0,99. Acht Sicherheits-Härtungs-Checkpoints desselben Llama-3-8B-Modells, die dieselben Matrizen bearbeiten, erreichten mindestens 0,9996, die drei Abliterationen dieser Basis höchstens 0,169. Drei Low-Rank-Statistiken kamen auf AUC 0,975 bis 0,994 und machten 4, 4 und 2 Fehler beim besten Schwellenwert, der auf denselben Modellen gewählt wurde (die dritte wurde nur auf 50 der 72 Modelle berechnet), die Projektionsstatistik auf 72 Modellen 0. Zehn der 14 Abliterationen entfernten laut Schätzung eine Richtung, zwei zwei, eine drei und eine vier. In Kontrollen mit selbst bearbeiteten Qwen3-0.6B-Gewichten blieb ein Eingriff erkennbar, solange ein zusätzliches Feintuning-Signal höchstens etwa das Dreifache der Änderung betrug."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Preprint: Die Auswertung hat nur 14 Abliterationen und 58 andere Modelle von Basismodellen bis 8B Parameter, die Labels stammen aus Namen und Modellkarten, und weil die Schwellen aus denselben Daten stammen, ist die Trennung kein unabhängiger Test; bei null Fehlern liegen die einseitigen 95-Prozent-Schranken der Fehlerquote bei 19 Prozent für verfehlte Abliterationen und bei 5 Prozent für Fehlalarme. Die Statistik zeigt die algebraische Form der Änderung, nicht, ob die entfernten Richtungen die Verweigerung betreffen. Sie braucht das richtige Basismodell und wurde nicht gegen gezielte Umgehung getestet. Bei Llama-3-8B wurden nur die Schichten 0 bis 8 verglichen. Der höchste Wert unter den Abliterationen (0,291) liegt etwa beim Achtfachen dessen, was Rundung erklärt; was ihn verursacht, ist laut Autor unbekannt."
+    },
+    {
+      "t": "h2",
+      "x": "Entwurfsmodelle bei langen Eingaben: Laut Preprint zählt die Entfernung des benötigten Textes mehr als die Länge"
+    },
+    {
+      "t": "callout",
+      "title": "1,67 auf 4,03 Tokens pro Schritt",
+      "x": "Auf RULER bei 32K Tokens stieg die Akzeptanzlänge von Qwen3-4B mit DFlash-Drafter mit dem Verfahren FreeLong von 1,67 auf 4,03 Tokens pro Schritt, gegen 1,96 mit Windowed und 2,41 mit SpecExtend. Zehn veröffentlichte Drafter, sechs Zielmodelle, Zahlen laut Preprint."
+    },
+    {
+      "t": "p",
+      "x": "Beim spekulativen Decodieren schlägt ein kleines Entwurfsmodell (Drafter) mehrere Tokens vor, und das große Zielmodell prüft sie in einem Schritt. Xiaolin Lin, Kai-Chiang Wu, Freddy Gabbay, Shaoyi Huang, Bing Li und Grace Li Zhang (TU Darmstadt, NYCU, The Hebrew University of Jerusalem, Stevens Institute of Technology, TU Ilmenau) fanden bei zwölf Drafter-Varianten (EAGLE-3, DFlash, DSpark), dass die Akzeptanz auf langen Eingaben vor allem sinkt, wenn der benötigte Text weit zurückliegt, weniger durch die Länge selbst. In 30 von 36 Paaren aus Drafter und Aufgabenfamilie kostete das Zurückschieben der Nadel mehr als das Verlängern der Eingabe. Als effektive Reichweite gilt der kürzere Wert aus Trainingslänge und Aufmerksamkeitsfenster; beim EAGLE-3-Drafter für Qwen3-4B fiel die Akzeptanz von 6,50 Tokens pro Schritt bei 2K Entfernung auf 2,75 bei 4K."
+    },
+    {
+      "t": "p",
+      "x": "Daraus leiten sie FreeLong ab, ein Verfahren ohne zusätzliches Training, das laut Autoren verlustfrei bleibt: Das Zielmodell wählt über vier Retrieval-Aufmerksamkeitsköpfe einer Schicht die benötigten Sätze, und der Drafter liest nur diese Sätze plus die 512 jüngsten Tokens in einem 2K-Arbeitsset mit neu nummerierten Positionen. Über zehn Drafter bei 32K und 128K Tokens stieg die Akzeptanz auf das 1,8- bis 2,6-Fache der ursprünglichen Drafter auf RULER und das 1,2- bis 2,6-Fache auf AgentLongBench. In SGLang auf einer H100 mit einer Anfrage zugleich lag die Decodiergeschwindigkeit beim 1,6- bis 5,5-Fachen des Zielmodells allein auf RULER und beim 2,0- bis 6,6-Fachen auf AgentLongBench; gegenüber den ursprünglichen Drafter-Modellen war FreeLong 1,2- bis 2,3-mal schneller. Der Drafter für Qwen3.5-9B fiel von 9,27 Tokens pro Schritt bei 4K auf 3,03 bei 256K, mit FreeLong auf 8,20."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Preprint: Die Arbeit zielt auf Drafter wie DFlash, die die Zustände des Zielmodells lesen, auf Qwen3-, Qwen3.5-, Qwen3.6- und Llama-3.1-Ziele; die meisten Ergebnisse nutzen greedy Decodieren. Die Geschwindigkeit wurde auf einer H100 mit einer Anfrage zugleich gemessen. FreeLong läuft mit einer Konfiguration für alle Drafter ohne Abstimmung. Für Qwen3 gibt es keinen lang trainierten Drafter; verglichen wurde mit einem eigenen Feintuning (3,32 gegen 4,03), einem einzigen Rezept. Das Entfernungsgesetz wurde an einer kontrollierten Aufgabe und an Denkspuren gemessen, die effektive Reichweite wird im Modell als gegeben angenommen."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Coding-Agent-Framework wie Codex oder Claude Code?",
+      "a": "Die Softwarehülle, die ein Basismodell in einen Agenten verwandelt: Sie startet Befehle, liest Dateien und steuert den Ablauf. In der Studie lief dasselbe Basismodell in verschiedenen Frameworks, und GPT-5.6-sol kam mit Codex auf 53,2 und mit Claude Code auf 10,6 Prozent Erfolg."
+    },
+    {
+      "q": "Was ist Abliteration?",
+      "a": "Ein Eingriff in die Gewichte eines Chatmodells, der eine Richtung entfernt, die laut früheren Arbeiten die Verweigerung vermittelt. Dafür braucht es kein neues Training. Die Gewichtsdifferenz zum Originalmodell ist dann eine skalierte Projektion der Originalgewichte, und genau diese Form prüft die Statistik im Preprint."
+    },
+    {
+      "q": "Was ist spekulatives Decodieren?",
+      "a": "Ein kleines Entwurfsmodell schlägt mehrere nächste Tokens vor, das große Zielmodell prüft sie in einem Schritt und behält die richtigen bis zum ersten Fehler. Die Akzeptanzlänge ist die mittlere Zahl der Tokens pro Schritt; je höher sie ist, desto schneller läuft die Ausgabe."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "inferenz-server-betrieb"
+  ]
+}
