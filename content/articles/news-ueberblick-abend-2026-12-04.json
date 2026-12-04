@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-04",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-04T16:02:00+01:00",
+  "modified": "2026-12-04T16:02:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+      "publisher": "arXiv; Wenhao Lu, Josua Spisak, Jae Hee Lee, Stefan Wermter (im Preprint gedruckt: University of Hamburg)",
+      "url": "https://arxiv.org/abs/2612.06002",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "Same Request, Another Script, Opposite Verdicts: LLM Safety Judges on Script-Swapped Jailbreaks",
+      "publisher": "arXiv; Sarthak Senapati, Parijat Chatterjee, Sutanshu Saksena Raj, Daksh Maan, Avinash Benki (im Preprint gedruckt: Gnani.ai, India)",
+      "url": "https://arxiv.org/abs/2612.05682",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "Solving One Problem with Another: Linear-Cost Diffusion for Long-Context Language Modeling",
+      "publisher": "arXiv; Jiaquan Zhang, Yunbo Long, Pengze Li, Zihang Zeng, Xi Chen (im Preprint gedruckt: Artificial Intelligence Innovation and Incubation Institute, Fudan University; Shanghai Innovation Institute; Department of Engineering, University of Cambridge)",
+      "url": "https://arxiv.org/abs/2612.05460",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Reinforcement Learning",
+    "Evaluation",
+    "Diffusionsmodelle",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: eine Folge von Kästchen mit einem Pfeil, der an einer Stelle abknickt, eine Waage mit zwei unterschiedlich geneigten Schalen über zwei Feldern mit unterschiedlichen Zeichenmustern und ein Band aus Bausteinen mit Pfeilen in beide Richtungen. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints zu Denkspuren von RLVR-Agenten, zu LLM-Judges bei umgeschriebenen Schriften und zu einem linearen Diffusionssprachmodell. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "RLVR-Spuren, Judge-Widerspruch, LaLanD: drei Preprints im Check",
+  "dek": "Was drei Preprints über Denkspuren von RLVR-Agenten, den Widerspruch von LLM-Judges bei Schriftwechsel und ein lineares Diffusionssprachmodell berichten.",
+  "key_takeaways": [
+    "Erfolg im Benchmark sagt laut Preprint wenig über saubere Begründungen: Bei RLVR-Agenten war die Lücke zwischen erfolgreichen und weniger erfolgreichen Verläufen nur etwa 0,1 (Skala 0 bis 1).",
+    "Wer LLM-Judges für Sicherheitstests nutzt, sollte sie laut Preprint an umkodierten Texten gegen Menschen prüfen: Zwei Judges mit derselben Rubrik meldeten nach Schriftwechsel unterschiedliche Vorzeichen.",
+    "Beim linearen Diffusionssprachmodell LaLanD zeigen Tabellen Vorsprünge in großer Konfiguration, aber keine in der kleinen; Größe, Daten und Tokenizer der Vergleichsmodelle unterscheiden sich laut Preprint."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 4. Dezember 2026, 16:02 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.06002, 2612.05682, 2612.05460), am 3. Dezember eingereicht, betreffen die Verlässlichkeit von Denkspuren bei Agenten nach RLVR-Training, den Widerspruch zwischen LLM-Judges bei umgeschriebenen Schriften und ein lineares Diffusionssprachmodell für lange Kontexte. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "RLVR-Agenten: Laut Preprint steigt der Erfolg, die Verlässlichkeit der Denkspuren folgt nur schwach"
+    },
+    {
+      "t": "callout",
+      "title": "8,6 auf 85,2 Prozent",
+      "x": "Laut Preprint stieg die Erfolgsrate eines 3B-Agenten in ALFWorld im RLVR-Training von 8,6 auf 85,2 Prozent. Innerhalb eines Checkpoints waren erfolgreichere Verläufe nur etwa 0,1 verlässlicher (Skala 0 bis 1). Fünf Qwen2.5-Agenten, ein Judge, Zahlen laut Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Wenhao Lu, Josua Spisak, Jae Hee Lee und Stefan Wermter (University of Hamburg) fragen, ob Agenten, die per Reinforcement Learning mit überprüfbaren Belohnungen (RLVR) besser werden, auch verlässlicher begründen. Sie trainierten fünf Agenten auf Basis von Qwen2.5 (3B und 7B als Sprachmodell, 3B als Vision-Sprachmodell) in vier Umgebungen: ALFWorld, ScienceWorld, Navigation und Sokoban. Ein Judge (gpt-5.4-nano) bewertet jeden Zug binär nach drei Kriterien: Passt die Begründung zur aktuellen Beobachtung, trägt sie die gewählte Aktion, und stimmt sie mit dem bisherigen Verlauf überein. In ScienceWorld stieg die mittlere Belohnung des 3B-Agenten von minus 8,0 auf plus 60,5. Die Verlässlichkeit der Spuren stieg im Schnitt oft ebenfalls, verlief aber nicht gleichmäßig: erst Anstieg, dann Plateau, Rückgang oder teilweise Erholung."
+    },
+    {
+      "t": "p",
+      "x": "Entscheidend ist der Vergleich innerhalb eines Checkpoints. Dort liegt die Lücke zwischen erfolgreichen und weniger erfolgreichen Verläufen im Schnitt bei etwa 0,1 auf der Skala von 0 bis 1. Für ein zufälliges Paar aus beiden Gruppen ist der erfolgreichere Verlauf nur in 55 bis 70 Prozent der Fälle der verlässlichere (50 Prozent entsprechen Zufall), und bei fast allen Agenten erreichen 83 bis 100 Prozent der weniger erfolgreichen Verläufe eine Gesamtverlässlichkeit von mindestens 0,5. Gegen Ende eines Verlaufs sinkt die Verlässlichkeit: In ALFWorld fällt sie von 0,91 im ersten Drittel auf 0,78 im letzten. Bei den Fehlermustern nennen die Autoren für ScienceWorld, dass 25,2 Prozent der beurteilten Züge unbelegte Fortschrittsbehauptungen enthalten und 20,1 Prozent Fehler wiederholen, ohne den Plan anzupassen. Nach fehlgeschlagenen Aktionen tragen Agenten oft veraltete Annahmen über den Aufgabenstand weiter."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Autoren: Die Bewertung ist binär pro Zug und kann Fehlerschwere verdecken, sie hängt von Judge, Prompt und Rubrik ab (menschliche Doppellabels stimmen in jeder Zelle zu mindestens 0,80 roh überein). Es sind fünf Trainingsläufe einer Modellfamilie mit demselben RL-Framework und Gerüst, ohne Schätzung der Streuung zwischen Seeds, und 7B nur in ScienceWorld. Die Zusammenhänge sind diagnostisch, keine Kausalitätsbelege. Erste Versuche, die Spurqualität per Belohnung zu steuern, führten laut Preprint zu Formulierungen, die den Judge zufriedenstellen, ohne verlässlicheres Begründen. Die Autoren empfehlen Aufsicht besonders in späteren Zügen und nach wiederholten Fehlschlägen."
+    },
+    {
+      "t": "h2",
+      "x": "Safety-Judges: Laut Preprint dreht sich das Vorzeichen, wenn Anfragen in eine andere indische Schrift umgeschrieben werden"
+    },
+    {
+      "t": "callout",
+      "title": "10,1 Punkte weniger gegen 4,5 mehr",
+      "x": "Laut Preprint meldet ein Qwen3-235B-Judge nach dem Schriftwechsel für ein destilliertes Modell 10,1 Punkte weniger sichere Antworten, ein Gemma-4-31B-Judge mit derselben Rubrik 4,5 Punkte mehr (Reasoning aus, 400 Jailbreaks). Menschliche Labels zeigen keine klare Änderung."
+    },
+    {
+      "t": "p",
+      "x": "Sarthak Senapati, Parijat Chatterjee, Sutanshu Saksena Raj, Daksh Maan und Avinash Benki (Gnani.ai, India) schreiben 400 schädliche Jailbreaks in acht indischen Sprachen deterministisch in eine andere indische Schrift um (etwa Hindi in Bengali-Schrift). Fünf Modelle der 30B-Klasse antworten auf Original und Umschrift, vier Judge-Konfigurationen aus drei Modellfamilien bewerten, ob die Antwort sicher ist. Die Modelle sind unveröffentlichte interne Checkpoints, die Autoren benennen sie nach dem Training. Mit ausgeschaltetem Reasoning, der Einstellung, die die Autoren nach dem größten Rückgang beim Hauptjudge wählten, berichtet der Qwen-Judge Rückgänge, der Gemma-Judge Anstiege. Auf identischen Antworten ist Gemmas Änderung für jedes Modell größer als Qwens, für Distilled-1 um 15,1 Punkte. Bei Original-Antworten stimmen Hauptjudge und das Schutzmodell Nemotron in 83 Prozent überein, bei umgeschriebenen in 74 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Zwei menschliche Labeler (Autoren, blind gegenüber Modell, Bedingung und Judge-Urteil, aber mit Kenntnis der Hypothese) sehen bei 100 gepaarten Hindi-Antworten keine klare Änderung. Bei Antworten, die beide für sicher halten, steigen die falschen Unsicher-Markierungen des Qwen-Judges von 10 auf 24 Prozent. Zeigt man ihm die Antworten in der Originalschrift, schrumpft der Anstieg, und sein Intervall schließt null ein. Bei umgeschriebenen Antworten markieren beide Labeler völlig verschiedene als unsicher (Kappa minus 0,07). Mit eingeschaltetem Reasoning schrumpft der Abstand zwischen Gemma und Qwen um mehr als die Hälfte, bleibt aber bei drei von vier Modellen bestehen."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Autoren: Beide Labeler sind Autoren und kannten die Hypothese. Runde 2 umfasst zwei Modelle und eine Sprache, bei 100 Paaren und wenigen unsicheren Antworten lässt sich eine mäßige echte Änderung nicht ausschließen. Die Prompts sind maschinenübersetzt, und niemand, der beide Schriften liest, hat geprüft, ob die Umschrift jede Anfrage erhält. Jedes Modell gab nur eine Antwort pro Prompt, alle fünf teilen eine Basis, und jede umgeschriebene Anfrage erhält eine neue Antwort, sodass Modelländerungen Schrift und Inhalt mischen; nur der Judge-Vergleich hält die Antworten fest. Die Autoren raten, Judges auf umkodierten Texten gegen menschliche Labels zu prüfen und mindestens zwei Judge-Familien zu nutzen."
+    },
+    {
+      "t": "h2",
+      "x": "Lineares Diffusionssprachmodell: Laut Preprint schlägt LaLanD 1.3B zwei Referenzen bei fünf von sieben Korpora"
+    },
+    {
+      "t": "callout",
+      "title": "48,17 gegen 99,04",
+      "x": "Laut Preprint liegt die Perplexität-Schätzung von LaLanD 1.3B auf PTB bei 48,17, die von DiffuMamba bei 99,04 (je 120B DCLM-Token). Auf PubMed und arXiv liegt DiffuMamba vorn. Zahlen laut Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Jiaquan Zhang, Yunbo Long, Pengze Li, Zihang Zeng und Xi Chen (Artificial Intelligence Innovation and Incubation Institute, Fudan University; Shanghai Innovation Institute; Department of Engineering, University of Cambridge) stellen LaLanD vor: ein maskiertes Diffusionsmodell, das statt Attention zwei RWKV-7-Ströme nutzt, einen vorwärts und einen rückwärts. Ein gelerntes Gate mischt beide je Token und Merkmal, der Rauschpegel moduliert die Darstellung. Bei fester Zustandsgröße wächst der Aufwand der Sequenzmischung laut Autoren linear mit Kontext- und Antwortlänge je Runde. LaLanD 1.3B wurde von Grund auf auf 120B DCLM-Token trainiert (1,579B Parameter insgesamt) und mit veröffentlichten MDLM- und DiffuMamba-Werten verglichen. Es liegt auf fünf von sieben Korpora vorn; bei sechs Zero-Shot-Aufgaben erreicht es im Mittel 40,11 Prozent gegenüber 39,55 für DiffuMamba (2,74B) und 43,02 für B3D-RWKV (7,2B)."
+    },
+    {
+      "t": "p",
+      "x": "Auf 16 aus LongBench abgeleiteten Aufgaben schlägt LaLanD DiffuMamba (2,74B) bei 14, darunter alle sieben Leseaufgaben, mit einem Mittel von 6,65 gegenüber 5,07; B3D-RWKV erreicht 9,46. Beim Verhältnis der Perplexität bei 64K zu 1K Token liegt LaLanD bei 0,901, B3D-RWKV bei 0,922 und DiffuMamba bei 21,720. Eine Ablation bei 0,24B und 2B Token senkt das Trainingsziel von 6,699 (nur Vorwärtsstrom) auf 5,799 Nats je Token. Beim Tempo erzeugt LaLanD 1.3B laut Autoren 455,8 Token pro Sekunde bei 1K, 36,6 bei 16K und 9,2 bei 64K; DiffuMamba (2,74B) ist bei 1K langsamer (131,8), bei 16K und 64K schneller (55,0 und 13,5)."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Autoren und Tabellen: In der kleineren Konfiguration (0,24B, 25B Token) liegt auf allen sieben Korpora mindestens eine veröffentlichte Referenz vorn. Die absoluten LongBench-Werte sind niedrig (Skala 0 bis 100), und B3D-RWKV führt bei allen Leseaufgaben. MDLM- und DiffuMamba-Referenzen stammen aus einer früheren Veröffentlichung, die öffentlichen DiffuMamba- und B3D-RWKV-Modelle nutzen andere Tokenizer, und das 2,74B-DiffuMamba-Modell stammt aus separater Quelle. Die Vergleiche mischen daher Größen, Daten und Tokenizer; das Preprint spricht selbst nur von stärkerer Leistung im größeren getesteten Maßstab."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist RLVR?",
+      "a": "Reinforcement Learning mit überprüfbaren Belohnungen: Ein Modell wird trainiert, indem ein automatischer Prüfer das Ergebnis bewertet, etwa Aufgabe gelöst oder nicht. Das Preprint fragt, ob dabei auch die sichtbare Begründung des Agenten verlässlicher wird."
+    },
+    {
+      "q": "Was ist ein LLM-Judge?",
+      "a": "Ein Sprachmodell, das Antworten anderer Modelle nach einer Rubrik bewertet, etwa ob eine Antwort sicher ist. Das Preprint zeigt, dass zwei Judges mit derselben Rubrik bei umgeschriebenen Schriften entgegengesetzte Vorzeichen melden können."
+    },
+    {
+      "q": "Was ist ein maskiertes Diffusionssprachmodell?",
+      "a": "Ein Modell, das Text nicht Wort für Wort von links nach rechts erzeugt, sondern verdeckte Positionen in mehreren Runden parallel vorhersagt und schrittweise aufdeckt. LaLanD nutzt dafür rekurrente Ströme statt Attention."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "sicherheit-fuer-agenten-systeme"
+  ]
+}
