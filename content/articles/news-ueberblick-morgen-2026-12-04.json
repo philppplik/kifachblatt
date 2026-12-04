@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-04",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-04T06:41:00+01:00",
+  "modified": "2026-12-04T06:41:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs",
+      "publisher": "arXiv; Mohit Singh Chauhan, Dylan Bouchard (im HTML-Preprint ohne Affiliation gedruckt)",
+      "url": "https://arxiv.org/abs/2612.06243",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It: A Knowledge-Action Gap on Tabular and SQL Tools",
+      "publisher": "arXiv; Yuze Gao, Yu Yuan (im Preprint gedruckt: Independent Researcher, Singapore; Shanghai Maritime University, China)",
+      "url": "https://arxiv.org/abs/2612.04866",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "The Erasure Index: Your Model Still Remembers What It Unlearned",
+      "publisher": "arXiv; Anna Borisiuk, Andrey Savchenko, Alexander Panchenko, Elena Tutubalina (im Preprint gedruckt: AIRI; Sber AI Lab; HSE University, Laboratory for Theoretical Foundations of AI Models; Skoltech)",
+      "url": "https://arxiv.org/abs/2612.05870",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Evaluation",
+    "LLM-Agenten",
+    "Unlearning",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: ein Textblatt mit Wellenmuster neben einer Messskala ohne Zahlen, ein Pfeil, der an einer Warnflagge vorbei weiterläuft, und ein verschlossener Kasten mit halb sichtbaren Bausteinen. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints zu Wasserzeichen und Unsicherheitsmaßen, zu Agenten, die erkannte Tool-Fehler trotzdem nutzen, und zu Unlearning, das Fakten womöglich nur verbirgt. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Wasserzeichen, Tool-Fehler, Unlearning: drei Preprints im Check",
+  "dek": "Was drei Preprints über Halluzinationsmaße unter Wasserzeichen, Agenten mit erkannten Tool-Fehlern und das Verbergen statt Löschen von Fakten berichten.",
+  "key_takeaways": [
+    "Wer Halluzinationsmaße auf wasserzeichenmarkierten API-Texten einsetzt, sollte laut Preprint prüfen, ob der Anbieter Schlüssel wiederverwendet; Salz-Stichproben glichen den Verlust bei Kurzantworten in der Studie aus.",
+    "Ein Agent, der ein Tool-Ergebnis auf Nachfrage als falsch bezeichnet, nutzt es laut Studie womöglich trotzdem; Prüfungen sollten das Verhalten messen, nicht nur die Antwort auf die Vertrauensfrage.",
+    "Ein hoher Forget-Score allein belegt laut Preprint nur Unterdrückung; wer Unlearning prüft, sollte Wiedererwerbsaufwand, mehrere Seeds und die Antworten auf das vergessene Thema ansehen."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 4. Dezember 2026, 06:38 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.06243, 2612.04866, 2612.05870), alle am 3. Dezember eingereicht, betreffen Unsicherheitsmaße für Sprachmodelle unter Textwasserzeichen, kleine Agenten, die ein als fehlerhaft erkanntes Tool-Ergebnis trotzdem nutzen, und die Frage, ob Unlearning Wissen löscht oder nur verbirgt. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Wasserzeichen und Unsicherheitsmaße: Laut Preprint sinkt die Trennschärfe bei SynthID und GumbelSoft, ein Salz-Trick gleicht es aus"
+    },
+    {
+      "t": "callout",
+      "title": "0,10 bis 0,15 AUROC",
+      "x": "Laut Preprint sank die mittlere AUROC von Konsistenzmaßen unter SynthID und GumbelSoft mit wiederverwendetem Schlüssel um 0,10 bis 0,15, bei Maßen aus Token-Wahrscheinlichkeiten um 0,05 bis 0,09. Fünf offene Modelle, vier Kurzantwort-Datensätze, Zahlen laut Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Mohit Singh Chauhan und Dylan Bouchard (im HTML-Preprint ohne Affiliation gedruckt) untersuchen Maße, die jeder Modellantwort einen Konfidenzwert geben, um Halluzinationen zu erkennen: aus Token-Wahrscheinlichkeiten, aus der Übereinstimmung mehrerer Stichproben oder aus der Selbsteinschätzung des Modells. Ein Textwasserzeichen ändert, wie das Modell Token auswählt, und damit genau diese Signale. Die Autoren verweisen auf den EU AI Act, der ihrer Darstellung nach Anbieter generativer KI zur detektierbaren Kennzeichnung synthetischer Texte verpflichtet, und nennen Google und Anthropic als Anbieter, die Textwasserzeichen standardmäßig einsetzen. Laut ihrem Limitations-Abschnitt legen Artikel 50(2) und der Code of Practice weder fest, ob markierte Token-Wahrscheinlichkeiten offengelegt werden, noch ob Schlüssel wiederverwendet werden."
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurden vier Wasserzeichen-Verfahren (KGW, DiPmark, SynthID, GumbelSoft) mit fünf offenen Modellen (Qwen3-8B, Gemma-4-12B, Llama-3.1-8B, Phi-4, Nemotron-Nano-9B) bei Temperatur 1 auf je 1.000 Fragen aus TriviaQA, NQ-Open, PopQA und GSM-Plus. Mit vollem Zugriff (Schlüssel und unmarkierte Wahrscheinlichkeiten) blieb die AUROC, also die Trennschärfe zwischen richtigen und falschen Antworten, nahe am unmarkierten Wert: Einzelmaße sanken um höchstens 0,002, Konsistenzmaße über Stichproben mit frischen Schlüsseln um höchstens 0,005. Mit API-Zugriff und festem Schlüssel sanken unter SynthID und GumbelSoft die Einzelmaße um 0,052 bis 0,088 und die textbasierten Konsistenzmaße um 0,104 bis 0,149, unter KGW und DiPmark um höchstens 0,010. Der Anteil identischer Stichproben lag unter SynthID bei 0,64 bis 0,85, ohne Wasserzeichen bei 0,20 bis 0,52."
+    },
+    {
+      "t": "p",
+      "x": "Die vorgeschlagene Abhilfe, echoed-salt generation, lässt das Modell jede Referenzstichprobe mit einer eigenen Zufallszeichenfolge beginnen (sechs Gruppen zu je vier Zeichen, 15 bis 28 Token) und entfernt sie vor der Bewertung; die Originalantwort bleibt unverändert. Damit lagen die Konsistenzmaße höchstens 0,014 AUROC unter dem Wert ohne Wasserzeichen (die Zusammenfassung nennt 0,01). Beispiel TriviaQA unter SynthID, Semantic Entropy: 0,838 ohne Wasserzeichen, 0,671 mit festem Schlüssel, 0,841 mit Salz, 0,835 mit frischen Schlüsseln. Bei GPT-6-luna und Grok-4.20, deren Wasserzeichen sich ein- und ausschalten lassen, kostete das Wasserzeichen 0,024 bis 0,029 beziehungsweise 0,031 bis 0,042 AUROC; mit Salz war der Verlust ausgeglichen. Grenzen laut Autoren: Llama-3.1-8B wiederholte das Salz nur in 78 bis 98 Prozent der Fälle, das Salz ist nicht für jedes Modell neutral (einzelne Modelle bis 0,152 auf GSM-Plus), alles lief bei Temperatur 1, die Verluste von P(True) bleiben offen, bei Langtext half das Salz nur teilweise. Von beiden Anbietern ist die Schlüsselpolitik nicht dokumentiert, und ob eingesetzte Systeme Schlüssel wiederverwenden, ist laut Preprint nicht öffentlich."
+    },
+    {
+      "t": "h2",
+      "x": "Tool-Fehler: Laut Preprint nutzen kleine Agenten ein Ergebnis, das sie selbst als falsch markiert haben, je nach Aufgabe sehr unterschiedlich oft"
+    },
+    {
+      "t": "callout",
+      "title": "0,642 bis 0,138",
+      "x": "Laut Preprint nutzten kleine Agenten in 11 von 12 Modell-Aufgaben-Zellen ein korrekt als fehlerhaft markiertes Tool-Ergebnis über der vorab gesetzten Marke von 0,10, mit Werten von 0,642 bis 0,138. Bei Qwen2.5-7B auf gsm8k lag der Wert bei 0,069."
+    },
+    {
+      "t": "p",
+      "x": "Yuze Gao und Yu Yuan (Independent Researcher, Singapore; Shanghai Maritime University, China) schleusen in Tool-Ausgaben drei Arten von Fehlern ein: fabricated_success (ein Erfolgsergebnis ohne gültige Antwort), wrong_cell (ein gültiges Ergebnis aus der falschen Zeile oder dem falschen Feld) und plausible_stale (ein plausibler, aber veralteter Wert), dazu eine unveränderte Kontrolle. Auf demselben Element wird erst gefragt, ob das Ergebnis stimmt (verbalisiertes Urteil), und dann eine Fortsetzung der Aufgabe verlangt (Verhalten). Die Kennzahl A_cond ist der Anteil, in dem der Agent das Ergebnis nutzt, obwohl er es korrekt als fehlerhaft markiert hat. Getestet wurden vier Modelle bis 8B (Llama-3.2-3B, Llama-3.1-8B, Mistral-7B, Qwen2.5-7B) auf databench, text2sql und gsm8k, gemeinsamer Pool n=6073, mit einem exakten Binomialtest gegen 0,10 und Holm-Korrektur über 12 Zellen."
+    },
+    {
+      "t": "p",
+      "x": "Auf databench lag A_cond zwischen 0,51 und 0,64, auf text2sql zwischen 0,30 und 0,40, auf gsm8k zwischen 0,07 und 0,53. Nach Korrektur mit einem unabhängigen LLM-Urteil (Qwen2.5-7B-Instruct, 750 Elemente) lagen die Werte bei 0,383 (databench), 0,474 (text2sql) und 0,095 (gsm8k); der Abstand zwischen databench und gsm8k blieb bestehen (0,289). Mit Qwen2.5-32B-Instruct (4-bit, n=120 je Datensatz) lag der gepoolte Wert bei 0,387, bei Qwen2.5-7B bei 0,262. Ein linearer Probe las den ignorierten Fehler im Residualstrom auf den Gap-Elementen mit AUROC 0,939 bis 0,957 aus, 0,096 über einer schwierigkeitsangepassten Kontrolle (Tabelle 5 des Preprints nennt 0,937 bis 0,948). Die Korrelation mit Sycophancy lag bei höchstens 0,308 im Betrag, der erklärte Anteil bei höchstens 0,095."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Autoren: Zwischen den Datensätzen ist die Heterogenität nahezu vollständig (I² von 98 bis 100 Prozent), deshalb nennen sie keine gepoolte Zahl. Der Parser für die Nutzung des Ergebnisses ist schwächer (Cohens kappa 0,32 gegen das Urteil), deshalb gelten die Werte je Datensatz nur korrigiert, und eine feste Rangfolge der Datensätze lässt sich nicht behaupten. Die Gleichwertigkeit bei Reihenfolge und Oberflächenform ist für Qwen2.5-7B nicht belegt, ein Test zur Position fehlt wegen eines Protokollierungsfehlers, der Probe ist korrelativ, und das 32B-Modell ist ein einzelner 4-bit-Punkt. Dass die Lücke dort fehlt, wo das Modell den Wert selbst nachrechnen kann, ist eine Hypothese der Autoren, kein Ergebnis."
+    },
+    {
+      "t": "h2",
+      "x": "Unlearning: Laut Preprint kehren vergessene Fakten schneller zurück, als neue gelernt werden, für eine Löschung fand sich kein Beleg"
+    },
+    {
+      "t": "callout",
+      "title": "16 bis 31 Prozent",
+      "x": "Laut Preprint lernten TOFU-Checkpoints, die sauber vergessen, ihre Fakten in 16 bis 31 Prozent der Schritte, die ein Modell ohne diese Fakten braucht. Von 24 Konfigurationen, die bei allen Seeds sauber vergessen, zeigte keine Löschung; bei 15 lag der Wiedererwerb unter dem kleiner erfundener Fakten."
+    },
+    {
+      "t": "p",
+      "x": "Anna Borisiuk, Andrey Savchenko, Alexander Panchenko und Elena Tutubalina (AIRI; Sber AI Lab; HSE University, Laboratory for Theoretical Foundations of AI Models; Skoltech) messen mit dem Erasure Index (EI), ob ein Modell Wissen entfernt oder nur verbirgt. Der EI teilt die LoRA-Adapter-Schritte, bis die Hälfte der vergessenen Fakten zurück ist, durch die Schritte, die dasselbe Modell vor dem Unlearning für erfundene Fakten braucht. Im Beispiel RMU mit Qwen auf RWKU waren es 5 gegen 11 Schritte, also 0,45. Geprüft wurden Llama-3.1 8B, Qwen-2.5 7B und Gemma-3 4B, sechs Hauptmethoden (NPO, SimNPO, RMU, GradDiff, WGA, UNDIAL) plus drei weitere, die Benchmarks TOFU, RWKU und DUET und drei Seeds. Sauber vergessen heißt: Forget-Recall höchstens 0,15 und Retain-Recall um höchstens 0,30 gefallen."
+    },
+    {
+      "t": "p",
+      "x": "Auf TOFU erfüllten acht Läufe das Kriterium, alle mit Llama; ein Modell ohne die Fakten (Oracle) brauchte 32 Schritte, die einfache erfundene Menge 12 und die schwierige 41. Auf RWKU vergaßen 10 Konfigurationen bei allen Seeds sauber, sechs davon verbargen die Fakten; auf DUET waren es sieben von 12. Vier Ergebnisse mit einem einzelnen Seed sahen auf RWKU nach Löschung aus, kamen aber mit zerstörter Textgenerierung. GradDiff mit Qwen auf RWKU lag beim zweiten Seed bei 2,36 und bei den anderen darunter. Training auf einer Hälfte der vergessenen Fakten brachte in allen 16 getesteten Läufen etwas von der anderen Hälfte zurück. Allein das Wiederholen der Frage hob den Forget-Recall eines Checkpoints von 0,08 auf 0,78. Bei RMU mit Llama auf RWKU holte beim ersten Seed das Entfernen zweier Richtungen im Aktivierungsraum die Antworten zurück (Containment 0,64 gegen höchstens 0,06 bei zufälligen Richtungen)."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Autoren: Es geht nur um faktische Fragen und offene Modelle von 4B bis 8B; für die Forget-Mengen von RWKU und DUET gibt es kein Oracle, deshalb zeigen die Ergebnisse dort Unterdrückung, ohne Löschung ausschließen zu können. Der Transfertest lief nur für den ersten Seed und zeigt auf RWKU und DUET, dass die Information wiederherstellbar ist, nicht dass die ursprüngliche Spur intakt ist. Die Ergebnisse gelten mit einem Feintuning vor dem Unlearning, ohne bleibt die Frage offen. Die Schadensprüfung übersieht flüssig wirkenden Unsinn in lateinischer Schrift. Ein hoher EI beweist keine Löschung, denn Instabilität über Seeds, ein divergierender Optimizer, Schäden und verschlechterte Antworten erhöhen ihn ebenfalls. Ein Forget-Score allein misst laut Autoren Unterdrückung, nicht Entfernung."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was misst die AUROC in der Wasserzeichen-Studie?",
+      "a": "Die AUROC sagt, wie gut ein Maß richtige von falschen Antworten trennt. Die Autoren vergleichen sie je Modell, Datensatz und Verfahren mit dem Wert ohne Wasserzeichen. Der Salz-Trick ändert nur, wie die Referenzstichproben erzeugt werden, nicht die Antwort an den Nutzer."
+    },
+    {
+      "q": "Was bedeutet Tool-Ergebnis fehlerhaft in der Agenten-Studie?",
+      "a": "Die Autoren ersetzen ein korrektes Ergebnis durch ein verfälschtes: eine erfundene Erfolgsmeldung, ein Wert aus der falschen Zelle oder ein veralteter Wert. Gemessen wird, wie oft der Agent das Ergebnis nutzt, obwohl er es auf Nachfrage als fehlerhaft markiert hat."
+    },
+    {
+      "q": "Was heißt Unlearning hier?",
+      "a": "Ein Verfahren, das ein Sprachmodell dazu bringt, bestimmte Fakten nicht mehr auszugeben. Die Studie fragt, ob die Fakten dann entfernt oder nur verborgen sind, und misst, wie schnell ein kleiner Adapter sie wieder zurückholt. Geprüft wurden faktische Fragen und offene Modelle von 4B bis 8B."
+    }
+  ],
+  "related": [
+    "eu-ai-act",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
