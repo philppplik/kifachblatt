@@ -1,0 +1,262 @@
+{
+  "slug": "qwen4-35b-a3b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Qwen4-35B-A3B: Offenes Hybrid-MoE mit einer Million Kontext",
+  "dek": "Erstes offenes Qwen4-Modell: 35 Mrd. Parameter, 3 Mrd. aktiv, 1M Kontext nativ. Im Hersteller-Vergleich vorn bei Agenten-Aufgaben, hinten bei GPQA.",
+  "published": "2026-12-04T07:14:30+01:00",
+  "modified": "2026-12-04T07:14:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Qwen",
+    "MoE",
+    "hybride Aufmerksamkeit",
+    "langer Kontext",
+    "Open Source"
+  ],
+  "key_takeaways": [
+    "Qwen4-35B-A3B ist das erste offene Qwen4-Modell: multimodales MoE mit 35 Mrd. Parametern, rund 3 Mrd. aktiv, Apache-2.0, Repo seit 3. Dezember 2026 [1][2].",
+    "Die Architektur ist hybrid: 30 von 40 Schichten nutzen lineare Gated-DeltaNet-Aufmerksamkeit, 10 eine Sparse Attention mit Indexer; der native Kontext beträgt 1.048.576 Token [1].",
+    "In der Hersteller-Grafik führt das Modell bei DeepSWE, NL2Repo, AutomationBench und HealthBench, liegt aber bei GPQA, Terminal Bench und FrontierCode hinter Qwen3.8-Flash-Next [3].",
+    "Alle Werte sind Herstellerangaben mit gemischten Quellen; unabhängige Messungen liegen noch nicht vor [3]."
+  ],
+  "hero": {
+    "alt": "Eigene Datentafel zu Qwen4-35B-A3B: 35 Mrd. Parameter mit 3 Mrd. aktiv, 1 Mio. Token Kontext, 61,8 Punkte auf DeepSWE v1.1.",
+    "caption": "Qwen4-35B-A3B: Architekturdaten und ein Herstellerwert aus Modellkarte und Benchmark-Grafik [1][3].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Modellkarte zu Qwen/Qwen4-35B-A3B (Hugging Face)",
+      "publisher": "Qwen / Hugging Face",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "HF-API-Metadaten zu Qwen/Qwen4-35B-A3B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "Benchmark-Grafik auf der Modellkarte (score.png)",
+      "publisher": "Qwen",
+      "url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/qwen4-35ba3b/score.png",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Qwen hat mit Qwen4-35B-A3B das erste offene Modell der neuen Qwen4-Serie veröffentlicht. Das Repo entstand am 3. Dezember 2026, das Modell steht unter Apache-2.0 und ist multimodal: Neben Text verarbeitet es Bilder und Videos über einen eigenen Vision-Encoder. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Hybride Architektur statt reiner Aufmerksamkeit"
+    },
+    {
+      "t": "p",
+      "x": "Qwen4-35B-A3B hat 40 Schichten nach einem festen Muster: zehn Blöcke aus je drei Schichten Gated DeltaNet (eine lineare Aufmerksamkeit, deren Speicher nicht mit der Kontextlänge wächst) gefolgt von einer Schicht Qwen Sparse Attention. Die Sparse-Attention-Schichten nutzen einen Indexer, der aus 512 Token-Blöcken die 2048 relevantesten auswählt. Die MoE-Schichten haben 256 Experten mit jeweils 512 Dimensionen, aktiv sind 8 geroutete plus 1 gemeinsamer Experte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Bausteine fallen auf: n-Gramm-Einbettungen (10 Mio. Bigramme und Trigramme ab Schicht 2) und ein Multi-Token-Vorhersage-Kopf mit einer Schicht. Die Karte nennt 35 Mrd. Parameter mit 3 Mrd. aktiven, zusätzlich 20 Mrd. für die n-Gramm-Einbettung und 2 Mrd. für die Multi-Token-Vorhersage. Der native Kontext beträgt 1.048.576 Token. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hersteller-Grafik zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Auf der Modellkarte vergleicht Qwen das Modell auf zwölf Prüfständen mit Qwen3.8-Flash-Next, Qwen3.8-27B und Inkling2 Mini. Das Bild ist gemischt: Qwen4-35B-A3B führt bei DeepSWE v1.1 (61,8), NL2Repo (51,7), AutomationBench-AA (57,9), HealthBench Professional (47,4, mit 12,6 Punkten Vorsprung auf Flash-Next) und VideoIndex (52,9). Es liegt hinten bei GPQA (86,9 gegen 91,7), Terminal Bench 4.1 (21,2 gegen 24,2), FrontierCode-AA 2.0 (16,1 gegen 27,1), APEX Agents v1.1 (59,0 gegen 61,0) und dem AA-Briefcase-Elo (1486 gegen 1567). Bei Work360, einem internen Qwen-Benchmark, führt Flash-Next knapp (43,7 gegen 42,9). [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Fußnoten der Grafik nennen unterschiedliche Quellen: Terminal Bench, FrontierCode, Briefcase und AutomationBench stammen von Artificial Analysis, APEX Agents vom Mercor-Leaderboard, Work360 ist ein eigenes Benchmark des Herstellers. Alle Werte sind vom Hersteller gemeldet; eine unabhängige Überprüfung liegt nicht vor. [3]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Qwen4-35B-A3B vs. Qwen3.8-Flash-Next auf sechs Prüfständen",
+      "alt": "Balkendiagramm: Qwen4 führt bei DeepSWE, AutomationBench und HealthBench, Flash-Next bei GPQA, Terminal Bench und FrontierCode.",
+      "caption": "Vom Hersteller gemeldete Werte aus der Vergleichsgrafik auf der Modellkarte (Qwen, 04.12.2026); die Grafik mischt Quellen von Artificial Analysis, Mercor und internen Messungen.",
+      "labels": [
+        "DeepSWE v1.1",
+        "AutomationBench-AA",
+        "HealthBench Pro",
+        "GPQA",
+        "Terminal Bench 4.1",
+        "FrontierCode-AA 2.0"
+      ],
+      "series": [
+        {
+          "name": "Qwen4-35B-A3B",
+          "values": [
+            61.8,
+            57.9,
+            47.4,
+            86.9,
+            21.2,
+            16.1
+          ]
+        },
+        {
+          "name": "Qwen3.8-Flash-Next",
+          "values": [
+            58.7,
+            55.9,
+            34.8,
+            91.7,
+            24.2,
+            27.1
+          ]
+        }
+      ],
+      "y_label": "Punkte",
+      "x": "Prüfstand"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfstand",
+        "Qwen4-35B-A3B",
+        "Qwen3.8-Flash-Next",
+        "Qwen3.8-27B",
+        "Inkling2 Mini"
+      ],
+      "rows": [
+        [
+          "DeepSWE v1.1",
+          "61,8",
+          "58,7",
+          "42,2",
+          "48,2"
+        ],
+        [
+          "Terminal Bench 4.1",
+          "21,2",
+          "24,2",
+          "5,6",
+          "5,6"
+        ],
+        [
+          "FrontierCode-AA 2.0",
+          "16,1",
+          "27,1",
+          "14,9",
+          "15,1"
+        ],
+        [
+          "NL2Repo",
+          "51,7",
+          "48,1",
+          "42,3",
+          "41,8"
+        ],
+        [
+          "Work360 (intern)",
+          "42,9",
+          "43,7",
+          "37,1",
+          "30,4"
+        ],
+        [
+          "APEX Agents v1.1",
+          "59,0",
+          "61,0",
+          "47,5",
+          "50,9"
+        ],
+        [
+          "AA-Briefcase v1.1 (Elo)",
+          "1486",
+          "1567",
+          "1391",
+          "1263"
+        ],
+        [
+          "AutomationBench-AA",
+          "57,9",
+          "55,9",
+          "48,2",
+          "41,8"
+        ],
+        [
+          "HealthBench Professional",
+          "47,4",
+          "34,8",
+          "29,8",
+          "45,7"
+        ],
+        [
+          "GPQA",
+          "86,9",
+          "91,7",
+          "89,2",
+          "86,9"
+        ],
+        [
+          "Chartography",
+          "27,8",
+          "24,6",
+          "27,8",
+          "22,1"
+        ],
+        [
+          "VideoIndex",
+          "52,9",
+          "51,4",
+          "51,9",
+          "44,0"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Betrieb und Kontextfenster"
+    },
+    {
+      "t": "p",
+      "x": "Für den lokalen Betrieb nennt die Karte llama.cpp, Ollama, Unsloth, MLX-VLM und LiteRT-LM; für Server SGLang, vLLM und TokenSpeed, auf die Rezepte verwiesen wird. Zum Modell gehört eine eigene Tokenizer-Referenzimplementierung. Ein Jinja-Chat-Template liegt nur zur Rückwärtskompatibilität bei: Es erzeugt denselben Text, aber teils andere Token-IDs. Qwen nennt zudem eine Cloud-API unter dem Modellnamen qwen4-35b-a3b. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der native Kontext beträgt 1.048.576 Token. Für lange Videos empfiehlt die Karte, den Parameter longest_edge in der Video-Konfiguration auf 469.762.048 zu setzen, was bis zu 224.000 Video-Token entspricht; die Standardwerte sind bewusst konservativ. Die Frame-Rate lässt sich per fps einstellen, das funktioniert laut Karte derzeit nur in vLLM. Als maximale Ausgabelänge empfiehlt die Karte 262.144 Token im Reasoning-Modus und 131.072 Token für die finale Antwort. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der Nachrichtenwert liegt vor allem in der Architektur: Drei Viertel der Schichten arbeiten mit linearer statt voller Aufmerksamkeit, die übrigen mit Sparse Attention. Wie viel Speicher das bei langen Kontexten spart, belegt die Karte nicht mit eigenen Zahlen. In der Hersteller-Grafik schlägt das Modell mit rund 3 Mrd. aktiven Parametern Qwen3.8-Flash-Next bei mehreren Agenten- und Repo-Aufgaben, verliert aber bei GPQA, Terminal Bench und FrontierCode. Bis ein unabhängiges Labor die Werte nachmisst, bleiben sie Herstellerangaben. [3]"
+    }
+  ],
+  "method": "Recherche am 4. Dezember 2026 gegen 6:05 Uhr UTC (7:05 Uhr MEZ): Modellkarte von Qwen/Qwen4-35B-A3B (vollständig gelesen, inklusive Architektur-, Sampling-, Betriebs- und Benchmark-Fußnoten), HF-API-Metadaten, Benchmark-Grafik der Karte (visuell abgelesen). Alle Messwerte stammen vom Hersteller; eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Benchmark-Werte stammen von einer Hersteller-Grafik, die Werte von Artificial Analysis, Mercor und einem internen Benchmark (Work360) mischt; unabhängige Messungen liegen nicht vor. Die Werte wurden manuell aus der Grafik abgelesen. Eigene Testläufe wurden nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist Qwen4-35B-A3B?",
+      "a": "Das erste offene Modell der Qwen4-Serie: ein multimodales Mixture-of-Experts-Modell mit 35 Mrd. Parametern, von denen pro Token etwa 3 Mrd. aktiv sind. Es erschien am 3. Dezember 2026 unter Apache-2.0."
+    },
+    {
+      "q": "Wie schneidet es gegen Qwen3.8-Flash-Next ab?",
+      "a": "Nach der Hersteller-Grafik liegt Qwen4-35B-A3B bei Agenten- und Repo-Aufgaben vorn (DeepSWE 61,8 zu 58,7; AutomationBench 57,9 zu 55,9), aber bei GPQA (86,9 zu 91,7), Terminal Bench (21,2 zu 24,2) und FrontierCode (16,1 zu 27,1) hinten. Ein unabhängiger Test steht noch aus."
+    },
+    {
+      "q": "Was ist an der Architektur neu?",
+      "a": "Qwen4 nutzt hybride Aufmerksamkeit: 30 von 40 Schichten sind Gated DeltaNet (lineare Aufmerksamkeit), 10 sind Qwen Sparse Attention mit Indexer. Dazu kommen n-Gramm-Einbettungen (zusätzlich 20 Mrd. Parameter) und Multi-Token-Vorhersage."
+    },
+    {
+      "q": "Kann ich Qwen4-35B-A3B lokal laufen lassen?",
+      "a": "Ja, laut Karte über llama.cpp, Ollama, Unsloth, MLX-VLM oder LiteRT-LM. Für den Serverbetrieb verweist die Karte auf SGLang, vLLM und TokenSpeed."
+    }
+  ],
+  "related": [
+    "inkling-2-mini-analyse",
+    "architekturen-im-ueberblick",
+    "kv-cache-kompression-deepseek-analyse"
+  ]
+}

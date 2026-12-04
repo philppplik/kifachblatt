@@ -1,0 +1,206 @@
+{
+  "slug": "dr-tulu2-4b-analyse",
+  "lang": "de",
+  "section": "agenten",
+  "type": "analysis",
+  "title": "DR-Tulu2-4B: Offener Recherche-Agent per reinem RL-Training",
+  "dek": "Ai2 trainiert einen 4B-Agenten für Tiefenrecherche nur mit Reinforcement Learning. Laut Karte 49,3 im Mittel von 10 Prüfständen, nahe an Qwen3.5-397B.",
+  "published": "2026-12-04T07:14:30+01:00",
+  "modified": "2026-12-04T07:14:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ai2",
+    "Deep Research",
+    "Agenten",
+    "Reinforcement Learning",
+    "Open Source"
+  ],
+  "key_takeaways": [
+    "DR-Tulu2-4B ist ein offener 4B-Agent für Tiefenrecherche von Ai2, aufgebaut auf Qwen3.5-4B, Apache-2.0, ausschließlich mit Reinforcement Learning trainiert [1].",
+    "Laut Karte erreicht er im Mittel 49,3 über zehn Prüfstände, gegen 50,2 bei Qwen3.5-397B, 52,0 bei GPT-5 und 67,9 bei GPT-6.1-sol; alles Herstellerangaben [1].",
+    "Auf allen zehn Prüfständen liegt er vor dem Basismodell Qwen3.5-4B (plus 5,7 bis 28,2 Punkte); bei zwei Sicherheitstests liegt er deutlich darunter (XSTest unsafe minus 6,0; JailbreakTrigger minus 2,7) [1].",
+    "Datensätze und Rahmenwerk sind offen; nicht vorgesehen ist der Einsatz als Coding-Agent [1][2]."
+  ],
+  "hero": {
+    "alt": "Eigene Datentafel zu DR-Tulu2-4B: 4 Mrd. Parameter, 49,3 Mittel über 10 Prüfstände, 0,9 Punkte hinter Qwen3.5-397B.",
+    "caption": "DR-Tulu2-4B: Kennzahlen aus der Modellkarte von Ai2 [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "allenai/DR-Tulu2-4B (Modellkarte)",
+      "publisher": "Ai2 / Hugging Face",
+      "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "DR-Tulu (GitHub-README)",
+      "publisher": "GitHub",
+      "url": "https://github.com/rlresearch/dr-tulu",
+      "accessed": "2026-12-04"
+    },
+    {
+      "title": "arXiv 2612.02821 (Abstract)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.02821",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Das Allen Institute for AI (Ai2) hat gemeinsam mit der University of Washington, der University of Waterloo und der Carnegie Mellon University DR-Tulu2-4B veröffentlicht, einen offenen Agenten für Tiefenrecherche (Deep Research). Das Modell ist dicht, hat 4 Mrd. Parameter, baut auf Qwen3.5-4B auf und steht unter Apache-2.0. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Training nur mit Reinforcement Learning"
+    },
+    {
+      "t": "p",
+      "x": "Laut Karte kommt das Modell ohne überwachtes Feintuning und ohne Destillation aus: Der gesamte Post-Training-Teil ist Reinforcement Learning. Trainiert wurde nacheinander auf Web-Recherche (400 Schritte), Wissenschaft (200) und Finanzen (100), mit je 8 Prompts und 32 Rollouts pro Schritt auf 16 Rollout- und 16 Trainings-GPUs vom Typ B300. Im Web-Teil schaffte das System 320 Updates in 24 Stunden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Kniff gegen langsames Training: Statt jede Suche live auszuführen, nutzt das Training eine simulierte lokale Suche. Die mediane Wartezeit pro Suche sinkt damit im Web-Teil von 90,2 auf 1,34 Sekunden. Ausgewertet wurde dagegen, mit Ausnahme von BrowseComp-Plus, auf dem echten Web über Serper (Suche) und Jina (Seitenabruf); huggingface.co und hf.co waren gesperrt, damit Antworten nicht aus Benchmark-Daten abgeschrieben werden. Der Agent hat 128.000 Token Kontext und bis zu 150 Werkzeugaufrufe pro Durchlauf. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zehn Prüfstände, Herstellerwerte"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte meldet für DR-Tulu2-4B einen Mittelwert von 49,3 über zehn Deep-Research-Benchmarks. Einzelwerte: GAIA 78,7, FinSearchComp 57,8, DeepSearchQA 57,7, BrowseComp-Plus (BM25) 53,1, SEAL-0 46,8, BrowseComp 44,6, HSCodeComp 41,8, DeepResearch Bench II 41,3, FrontierScience-Research 39,0 und HLE 31,7. Gegenüber dem Basismodell Qwen3.5-4B verbessert sich der Agent auf allen zehn, zwischen 5,7 und 28,2 Punkten. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Mittel über zehn Deep-Research-Prüfstände laut Karte",
+      "alt": "Balkendiagramm: GPT-6.1-sol 67,9, GPT-5 52,0, Qwen3.5-397B 50,2, DR-Tulu2-4B 49,3, Nemotron 3 Super 40,8, Tongyi-DR 39,6, Qwen3.5-4B 30,8.",
+      "caption": "Herstellerangaben aus der Modellvergleichstabelle der Karte (Ai2, 04.12.2026); höher ist besser. Eigene Messung liegt nicht vor [1].",
+      "labels": [
+        "GPT-6.1-sol",
+        "GPT-5",
+        "Qwen3.5-397B",
+        "DR-Tulu2-4B",
+        "Nemotron 3 Super",
+        "Tongyi-DR",
+        "Qwen3.5-4B"
+      ],
+      "series": [
+        {
+          "name": "Mittel über 10 Prüfstände",
+          "values": [
+            67.9,
+            52.0,
+            50.2,
+            49.3,
+            40.8,
+            39.6,
+            30.8
+          ]
+        }
+      ],
+      "y_label": "Punkte",
+      "x": "Modell"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfstand",
+        "DR-Tulu2-4B"
+      ],
+      "rows": [
+        [
+          "GAIA",
+          "78,7"
+        ],
+        [
+          "FinSearchComp",
+          "57,8"
+        ],
+        [
+          "DeepSearchQA",
+          "57,7"
+        ],
+        [
+          "BrowseComp-Plus (BM25)",
+          "53,1"
+        ],
+        [
+          "SEAL-0",
+          "46,8"
+        ],
+        [
+          "BrowseComp",
+          "44,6"
+        ],
+        [
+          "HSCodeComp",
+          "41,8"
+        ],
+        [
+          "DeepResearch Bench II",
+          "41,3"
+        ],
+        [
+          "FrontierScience-Research",
+          "39,0"
+        ],
+        [
+          "HLE",
+          "31,7"
+        ],
+        [
+          "Mittel",
+          "49,3"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die Karte hebt hervor, das Modell liege im Mittel 0,9 Punkte hinter Qwen3.5-397B, einem rund 100-mal größeren Modell, und sei unter offenen Deep-Research-Agenten auf 9 von 10 Prüfständen führend. Beides sind Selbstauskünfte; GPT-6.1-sol liegt mit 67,9 deutlich vorn. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Sicherheit und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Bei Sicherheitstests liegt das Modell auf 6 von 8 Prüfreihen höchstens einen Punkt neben dem Basismodell. Schlechter wird es bei XSTest (unsichere Prompts, minus 6,0) und JailbreakTrigger (minus 2,7). Die Karte führt außerdem eine Missbrauchstabelle, etwa zu Phishing-Dossiers. Als nicht vorgesehen nennt sie den Einsatz als Coding-Agent. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen ist"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 gibt die Trainingsdatensätze dr-tulu2-web, dr-tulu2-science und dr-tulu2-finance sowie das Rahmenwerk DR-Anything frei; Das GitHub-Repository enthält einen Quick Start zum interaktiven Ausprobieren. Die zugehörige Studie ist als arXiv 2612.02821 am 1. Dezember 2026 eingereicht. [1][2][3] Für Anwender ist das Paket wichtiger als einzelne Punkte: Ein 4B-Modell lässt sich lokal betreiben, die Recherche-Schleife und die Daten sind einsehbar."
+    }
+  ],
+  "method": "Recherche am 4. Dezember 2026 gegen 6:05 Uhr UTC (7:05 Uhr MEZ): Modellkarte von allenai/DR-Tulu2-4B (vollständig gelesen), GitHub-README (vollständig), arXiv-Abstract 2612.02821. Alle Messwerte stammen von Ai2; eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Benchmark-Werte stammen aus der Modellkarte von Ai2 ohne unabhängige Prüfung. Die Formulierung \"9 von 10\" gilt nur gegenüber den von Ai2 gewählten offenen Vergleichsagenten. Die Studie wurde nur über ihre arXiv-Seite gelesen, nicht im Volltext. Eigene Testläufe haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist DR-Tulu2-4B?",
+      "a": "Ein offener Deep-Research-Agent von Ai2 mit 4 Mrd. Parametern auf Basis von Qwen3.5-4B, ausschließlich mit Reinforcement Learning nachtrainiert und unter Apache-2.0 veröffentlicht."
+    },
+    {
+      "q": "Wie gut ist er im Vergleich zu großen Modellen?",
+      "a": "Laut Karte 49,3 im Mittel über zehn Prüfstände, gegen 50,2 bei Qwen3.5-397B und 52,0 bei GPT-5. GPT-6.1-sol liegt bei 67,9. Alle Werte sind Herstellerangaben."
+    },
+    {
+      "q": "Wofür ist er nicht gedacht?",
+      "a": "Die Karte nennt Coding-Agenten als nicht vorgesehenen Einsatz. Bei zwei Sicherheitstests liegt er zudem deutlich unter dem Basismodell (XSTest unsafe, JailbreakTrigger)."
+    },
+    {
+      "q": "Kann ich das Training nachvollziehen?",
+      "a": "Ai2 veröffentlicht laut Karte die Datensätze dr-tulu2-web, -science und -finance sowie das Rahmenwerk DR-Anything; eine Studie liegt als arXiv 2612.02821 vor."
+    }
+  ],
+  "related": [
+    "deep-research-recherche",
+    "agenten-architekturen",
+    "inkling-2-mini-analyse"
+  ]
+}
