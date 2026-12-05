@@ -6,6 +6,7 @@ them, so this pass changes nothing visible. Idempotent. Runs at the end of
 tools/build.py; can also be run standalone: python3 tools/ads_slots.py <dir>
 """
 import pathlib
+import re
 import sys
 
 LOADER = '<script async src="https://lp.kifachblatt.de/_ads/serve.js"></script>'
@@ -32,39 +33,61 @@ def _add(text, name, marker, before=True):
     return text[:i] + _slot(name) + text[i:], True
 
 
+_NEXT_OK = re.compile(r'\s*<(p|h2|h3)[\s>]')
+
+
+def _article(text):
+    """Re-place the article slots. Returns (text, changed)."""
+    orig = text
+    # Clean slate for slots that move: inline family and the old sidebar slot.
+    text = re.sub(r'<div data-ad-slot="(?:inline[23]?|sidebar)"></div>', '', text)
+    start = text.index(BODY_MARK)
+    end = text.find('</article>', start)
+    if end == -1:
+        return orig, False
+    body = text[start:end]
+    spots = [m.end() for m in re.finditer(r'</p>', body) if _NEXT_OK.match(body, m.end())]
+    n = len(spots)
+    picks = []
+    if n >= 4:
+        picks.append(('inline', spots[max(1, n // 3)]))
+        picks.append(('inline2', spots[max(2, 2 * n // 3)]))
+    elif n >= 2:
+        picks.append(('inline', spots[1]))
+    if n >= 18:
+        picks.append(('inline3', spots[max(3, n * 5 // 6)]))
+    # Keep slots apart and unique.
+    used, final = [], []
+    for name, pos in picks:
+        if all(abs(pos - u) > 600 for u in used):
+            used.append(pos)
+            final.append((name, pos))
+    for name, pos in sorted(final, key=lambda x: -x[1]):
+        body = body[:pos] + _slot(name) + body[pos:]
+    text = text[:start] + body + text[end:]
+    if 'data-ad-slot="bottom"' not in text:
+        text = text.replace('</article>', '</article>' + BOTTOM, 1)
+    text, _ = _add(text, 'top', '<div class="tldr">')
+    # Skyscraper lives inside the table-of-contents column (a bare sibling would break the grid).
+    if 'data-ad-slot="skyscraper"' not in text:
+        i = text.find('<aside class="toc"')
+        j = text.find('</aside>', i) if i != -1 else -1
+        if j != -1:
+            text = text[:j] + _slot('skyscraper') + text[j:]
+    return text, text != orig
+
+
 def patch(text):
     """Return patched HTML, or None when nothing to do.
 
-    Article pages: top (before the TL;DR box), sidebar (before the table of
-    contents), inline (after 2nd paragraph), bottom (after the article).
-    Hub and listing pages (home, topics, lists): top (start of main) and
-    bottom (end of main).
+    Article pages: top (before the TL;DR box), inline / inline2 (after about a
+    third / two thirds of the paragraphs), inline3 (long articles only),
+    skyscraper (inside the contents column) and bottom (after the article).
+    Hub and listing pages: top (start of main) and bottom (end of main).
     """
     changed = False
     if BODY_MARK in text:
-        start = text.index(BODY_MARK)
-        end = text.find('</article>', start)
-        if end == -1:
-            return None
-        if 'data-ad-slot="inline"' not in text:
-            pos, count = start, 0
-            while count < 2:
-                pos = text.find('</p>', pos, end)
-                if pos == -1:
-                    break
-                pos += 4
-                count += 1
-            if count == 2:
-                text = text[:pos] + INLINE + text[pos:]
-                end += len(INLINE)
-                changed = True
-        if 'data-ad-slot="bottom"' not in text:
-            text = text[:end] + '</article>' + BOTTOM + text[end + len('</article>'):]
-            changed = True
-        text, c = _add(text, 'top', '<div class="tldr">')
-        changed = changed or c
-        text, c = _add(text, 'sidebar', '<aside class="toc"')
-        changed = changed or c
+        text, changed = _article(text)
     elif '<main id="main">' in text and '</main>' in text and 'kfbf' in text:
         text, c = _add(text, 'top', '<main id="main">', before=False)
         changed = changed or c
