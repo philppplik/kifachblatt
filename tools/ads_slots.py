@@ -16,31 +16,62 @@ SKIP = {'404.html', 'abmelden.html', 'cookies.html', 'impressum.html', 'werben.h
 BODY_MARK = '<div class="body" itemprop="articleBody">'
 
 
+def _slot(name):
+    return '<div data-ad-slot="%s"></div>' % name
+
+
+def _add(text, name, marker, before=True):
+    """Insert slot `name` at the first `marker`, unless it already exists."""
+    if 'data-ad-slot="%s"' % name in text:
+        return text, False
+    i = text.find(marker)
+    if i == -1:
+        return text, False
+    if not before:
+        i += len(marker)
+    return text[:i] + _slot(name) + text[i:], True
+
+
 def patch(text):
-    """Return patched HTML for an article page, or None when nothing to do."""
-    if BODY_MARK not in text:
-        return None
+    """Return patched HTML, or None when nothing to do.
+
+    Article pages: top (before the TL;DR box), sidebar (before the table of
+    contents), inline (after 2nd paragraph), bottom (after the article).
+    Hub and listing pages (home, topics, lists): top (start of main) and
+    bottom (end of main).
+    """
     changed = False
-    if 'data-ad-slot' not in text:
+    if BODY_MARK in text:
         start = text.index(BODY_MARK)
         end = text.find('</article>', start)
         if end == -1:
             return None
-        # Inline placeholder after the second paragraph of the article body.
-        pos, count = start, 0
-        while count < 2:
-            pos = text.find('</p>', pos, end)
-            if pos == -1:
-                break
-            pos += 4
-            count += 1
-        if count == 2:
-            text = text[:pos] + INLINE + text[pos:]
-            end += len(INLINE)
+        if 'data-ad-slot="inline"' not in text:
+            pos, count = start, 0
+            while count < 2:
+                pos = text.find('</p>', pos, end)
+                if pos == -1:
+                    break
+                pos += 4
+                count += 1
+            if count == 2:
+                text = text[:pos] + INLINE + text[pos:]
+                end += len(INLINE)
+                changed = True
+        if 'data-ad-slot="bottom"' not in text:
+            text = text[:end] + '</article>' + BOTTOM + text[end + len('</article>'):]
             changed = True
-        # Bottom placeholder directly after the article.
-        text = text[:end] + '</article>' + BOTTOM + text[end + len('</article>'):]
-        changed = True
+        text, c = _add(text, 'top', '<div class="tldr">')
+        changed = changed or c
+        text, c = _add(text, 'sidebar', '<aside class="toc"')
+        changed = changed or c
+    elif '<main id="main">' in text and '</main>' in text and 'kfbf' in text:
+        text, c = _add(text, 'top', '<main id="main">', before=False)
+        changed = changed or c
+        text, c = _add(text, 'bottom', '</main>')
+        changed = changed or c
+    else:
+        return None
     if LOADER not in text and '</body>' in text:
         text = text.replace('</body>', LOADER + '</body>', 1)
         changed = True
