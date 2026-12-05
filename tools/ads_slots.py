@@ -11,6 +11,8 @@ import sys
 LOADER = '<script async src="https://lp.kifachblatt.de/_ads/serve.js"></script>'
 INLINE = '<div data-ad-slot="inline"></div>'
 BOTTOM = '<div data-ad-slot="bottom"></div>'
+SKIP = {'404.html', 'abmelden.html', 'cookies.html', 'impressum.html', 'werben.html',
+        'werbung.html', 'suche.html', 'korrekturen.html'}
 BODY_MARK = '<div class="body" itemprop="articleBody">'
 
 
@@ -51,6 +53,10 @@ def main(out):
     for f in sorted(out.rglob('*.html')):
         rel = f.relative_to(out)
         if any(part.startswith('.') for part in rel.parts):
+            continue
+        name = f.name
+        if (name in SKIP or name.endswith(('-anmelden.html', '-bestaetigt.html'))
+                or name.startswith('datenschutz')):
             continue
         new = patch(f.read_text(encoding='utf-8'))
         if new is not None:
