@@ -635,3 +635,12 @@ if __name__ == '__main__':
 if __name__ == '__main__':
     from author_rich import main as rich_authors
     rich_authors('kfb','.')
+
+# English pilot (/en/): curated, hand-translated portraits with hreflang, own sitemap and feed.
+# Fail-soft: a pilot problem must never break the daily build.
+if __name__ == '__main__':
+    try:
+        import en_pilot
+        en_pilot.main('.')
+    except Exception as _e:
+        print('en pilot skipped:', _e)
