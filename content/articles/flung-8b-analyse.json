@@ -1,0 +1,230 @@
+{
+  "slug": "flung-8b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Flung 8B: Black Forest Labs bringt Flow-Modelle auf Text",
+  "dek": "Die Flux-Macher bauen ein Sprachmodell, das 128 Token auf einmal entrauscht: 4,8 Token pro Vorwärtspass, nur für Forschung freigegeben.",
+  "published": "2026-12-05T07:00:00+01:00",
+  "modified": "2026-12-05T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Black Forest Labs",
+    "Flung",
+    "Flow-Modell",
+    "nicht-autoregressiv",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "Flung 8B ist das erste Sprachmodell von Black Forest Labs: ein Flow-Modell mit 7,9 Mrd. Parametern, das 128 Token parallel entrauscht, Repo seit 4. Dezember 2026 [1][2].",
+    "Im Standard dekodiert es laut Karte 4,8 Token pro Vorwärtspass (6,5 bei 32 Schritten), bei GSM8K 87,9 und HumanEval 70,7; alles Herstellerangaben [1].",
+    "Laut Paper-Abstract ist es mit offenen Diffusions-Baselines konkurrenzfähig und hält seine Qualität unter paralleler Dekodierung besser als diskrete Diffusion [3].",
+    "Die Gewichte stehen unter CC BY-NC 4.0: nur Forschung, keine kommerzielle Nutzung [1]."
+  ],
+  "hero": {
+    "alt": "Eigene Datentafel zu Flung 8B: 8 Mrd. Parameter, 128 Token pro Block, 4,8 Token pro Vorwärtspass.",
+    "caption": "Flung 8B: Kennzahlen aus der Modellkarte von Black Forest Labs [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "black-forest-labs/flung-8b (Modellkarte)",
+      "publisher": "Black Forest Labs / Hugging Face",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "HF-API-Metadaten zu black-forest-labs/flung-8b",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/black-forest-labs/flung-8b",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "Towards Training Your Language Flow Model from Scratch (arXiv 2612.06003, Abstract)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.06003",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Black Forest Labs, bekannt für die Bildmodelle der Flux-Reihe, hat mit Flung 8B sein erstes Sprachmodell veröffentlicht. Das Repo entstand am 4. Dezember 2026. Flung schreibt nicht ein Token nach dem anderen, sondern legt 128 Token auf einmal als Rauschen an und verfeinert alle parallel, im Standard bis zu 4,8 Token pro Vorwärtspass. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein Language-Flow-Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "Flung ist laut Karte ein 7,9-Milliarden-Parameter-Transformer (9,0 Milliarden mit Einbettungen), der mit variational flow matching auf rund einer Billion Token aus offenen Quellen trainiert wurde. Statt wie klassische Sprachmodelle die nächste Position vorherzusagen, lernt das Modell, einen verrauschten Token-Block schrittweise zu entrauschen: 64 Schritte pro 128-Token-Block im Standard. Damit gehört es zur Familie der nicht-autoregressiven Modelle, neben den diskreten Diffusionsmodellen. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Training lief in fünf Stufen: Vortraining auf etwa 0,82 Billionen Token, Mid-Training auf 200 Milliarden, überwachtes Feintuning auf 4,7 Milliarden, dann zwei Destillationsstufen, damit 32 bis 64 Schritte pro Block genügen, und zuletzt Präferenztraining mit DPO und GRPO. Als Datenquellen nennt die Karte unter anderem Nemotron-CC, FineMath, Dolma 3, OpenMathInstruct-2, Tülu 3 und SmolTalk; Gewichte und Lizenzen der Mischung stehen im Daten-Anhang des Papers. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hersteller-Werte zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte meldet Zero-shot-Werte als Mittel über drei Seeds. Im Standard (64 Schritte mit Early Stop) erreicht Flung 8B: GSM8K 87,9, MATH 50,5, HumanEval 70,7, MBPP 56,5, IFEval 76,0 und MT-Bench 5,68. Ohne Early Stop steigen die Werte leicht (GSM8K 88,9, MATH 51,0). Mit 32 Schritten und Early Stop steigt der Durchsatz auf 6,5 Token pro Vorwärtspass, bei höchstens etwa einem Punkt Verlust pro Prüfstand. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Flung 8B: Werte je Sampler-Einstellung",
+      "alt": "Balkendiagramm: GSM8K 87,9 bis 88,9, MATH 49,7 bis 51,0, HumanEval 70,3 bis 71,7, IFEval 75,6 bis 76,3 je nach Sampler-Einstellung.",
+      "caption": "Herstellerangaben aus der Modellkarte (Mittel über 3 Seeds, Zero-shot), ausgewählte Prüfstände. Eigene Messung liegt nicht vor [1].",
+      "labels": [
+        "GSM8K",
+        "MATH",
+        "HumanEval",
+        "IFEval"
+      ],
+      "series": [
+        {
+          "name": "64 Schritte + Early Stop (Standard)",
+          "values": [
+            87.9,
+            50.5,
+            70.7,
+            76.0
+          ]
+        },
+        {
+          "name": "32 Schritte + Early Stop",
+          "values": [
+            88.5,
+            49.7,
+            70.3,
+            75.6
+          ]
+        },
+        {
+          "name": "64 Schritte ohne Early Stop",
+          "values": [
+            88.9,
+            51.0,
+            71.7,
+            76.3
+          ]
+        }
+      ],
+      "y_label": "Punkte",
+      "x": "Prüfstand"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Sampler",
+        "Token/Vorwärtspass",
+        "GSM8K",
+        "MATH",
+        "HumanEval",
+        "HumanEval+",
+        "MBPP",
+        "MBPP+",
+        "IFEval",
+        "MT-Bench"
+      ],
+      "rows": [
+        [
+          "64 + Early Stop (Standard)",
+          "4,8",
+          "87,9",
+          "50,5",
+          "70,7",
+          "65,7",
+          "56,5",
+          "60,8",
+          "76,0",
+          "5,68"
+        ],
+        [
+          "64 ohne Early Stop",
+          "2",
+          "88,9",
+          "51,0",
+          "71,7",
+          "67,1",
+          "57,7",
+          "62,7",
+          "76,3",
+          "5,78"
+        ],
+        [
+          "32 + Early Stop",
+          "6,5",
+          "88,5",
+          "49,7",
+          "70,3",
+          "65,7",
+          "56,1",
+          "61,9",
+          "75,6",
+          "5,71"
+        ],
+        [
+          "32 ohne Early Stop",
+          "4",
+          "89,1",
+          "50,3",
+          "70,5",
+          "65,9",
+          "56,8",
+          "62,5",
+          "76,1",
+          "5,64"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Im Abstract des Papers heißt es, das Modell sei mit offenen diskreten Diffusions-Baselines in Mathematik, Code und Instruction Following konkurrenzfähig und lasse sich auf bis zu 13-fache Geschwindigkeit destillieren. In einem kontrollierten Vergleich auf 1B-Größe mit identischen Daten, Tokenizer und Budget habe das Flow-Modell seine Qualität unter paralleler Dekodierung deutlich besser gehalten als diskrete Diffusion. Die Karte selbst nennt keine Vergleichstabelle gegen andere Modelle. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Flung 8B ist ein Forschungsartefakt: Die Gewichte stehen unter CC BY-NC 4.0, kommerzielle Nutzung und Produktivbetrieb sind ausdrücklich ausgeschlossen. Der mitgelieferte Tokenizer ist der Qwen3-Tokenizer unter Apache 2.0. Trainiert wurde überwiegend auf Englisch; andere Sprachen sind laut Karte nicht ausgewertet. Wie andere Modelle dieser Größe kann Flung plausible, aber falsche Aussagen erzeugen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der Wert der Veröffentlichung liegt weniger in den Einzelpunkten als im Rezept: BFL zeigt mit Paper und Gewichten, dass ein von Grund auf trainiertes Flow-Modell auf 8B-Größe alltagstaugliche Werte erreicht und dabei mehrere Token pro Vorwärtspass liefert. Ob sich das gegen Autoregression durchsetzt, ist offen; die 4,8 Token pro Pass gelten nur für Blöcke von 128 Token und mit Early Stop, und ein unabhängiger Test steht aus. Für die Forschung ist es das derzeit sichtbarste Beispiel, dass die Flux-Machart auch auf Text übertragbar ist. [1][3]"
+    }
+  ],
+  "method": "Recherche am 5. Dezember 2026 gegen 6:10 Uhr UTC (7:10 Uhr MEZ): Modellkarte von black-forest-labs/flung-8b (vollständig gelesen, inklusive Training, Benchmark-Tabelle und Lizenz), HF-API-Metadaten, arXiv-Abstract 2612.06003. Alle Messwerte stammen vom Hersteller; eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Benchmark-Werte stammen von der Modellkarte (Mittel über 3 Seeds) ohne unabhängige Prüfung. Die Vergleiche gegen Diffusions-Baselines stehen nur im Paper-Abstract; die Karte enthält keine Modell-Vergleichstabelle. Das Paper wurde nur über seine arXiv-Seite gelesen, nicht im Volltext. Eigene Testläufe haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist Flung 8B?",
+      "a": "Das erste Sprachmodell von Black Forest Labs: ein 7,9-Milliarden-Parameter-Flow-Modell, das 128 Token parallel entrauscht statt sie nacheinander zu schreiben. Veröffentlicht am 4. Dezember 2026 als Forschungsartefakt."
+    },
+    {
+      "q": "Wie schnell ist es?",
+      "a": "Laut Karte 4,8 Token pro Vorwärtspass im Standard (64 Schritte mit Early Stop) und 6,5 bei 32 Schritten. Das Paper nennt bis zu 13-fache Beschleunigung durch Destillation gegenüber dem vollen Modell."
+    },
+    {
+      "q": "Darf ich Flung 8B kommerziell nutzen?",
+      "a": "Nein. Die Gewichte stehen unter CC BY-NC 4.0; kommerzielle Nutzung und Produktivbetrieb sind laut Karte ausdrücklich nicht vorgesehen."
+    },
+    {
+      "q": "Wie gut ist es im Vergleich?",
+      "a": "BFL vergleicht es im Paper mit offenen diskreten Diffusionsmodellen und nennt es dort konkurrenzfähig. Eine Vergleichstabelle gegen autoregressive Modelle liegt nicht vor, unabhängige Tests fehlen."
+    }
+  ],
+  "related": [
+    "mercury-3-diffusion-sprachmodelle-analyse",
+    "inferenz-und-kosten-verstehen",
+    "architekturen-im-ueberblick"
+  ]
+}
