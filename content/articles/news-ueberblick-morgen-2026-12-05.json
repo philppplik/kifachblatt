@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-05",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-05T06:42:06+01:00",
+  "modified": "2026-12-05T06:42:06+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+      "publisher": "arXiv; Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes (im Preprint gedruckt: Inherent Laboratories; EPFL)",
+      "url": "https://arxiv.org/abs/2612.06167",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games",
+      "publisher": "arXiv; Xiaoran Shang, Zhenyu Wu, Zonglin Li, Tianyao Cai, Qizhi Pei, Jinjie Gu, Feng Zhao, Lijun Wu (im Preprint gedruckt: University of Science and Technology of China; Shanghai Jiao Tong University; Ant Group; Wuhan University; Shanghai Artificial Intelligence Laboratory)",
+      "url": "https://arxiv.org/abs/2612.05164",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "FireAnt: Efficient on-device agentic phone control",
+      "publisher": "arXiv; Amir Jalalirad, Tribhuvanesh Orekondy, Aleix Torres-Camps, Àlex Batlle Casellas, Aleksandr Ermolov, Arnau Padrés Masdemont u. a. (im Preprint keine Affiliationszeile gedruckt; Projektseite unter qualcomm-ai-research.github.io)",
+      "url": "https://arxiv.org/abs/2612.06285",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Agenten",
+    "Benchmarks",
+    "On-Device-KI",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: ein Ring aus Kästchen mit Pfeilen, von denen einer zum Ausgangspunkt zurückläuft, ein geschlungener Weg mit Markierungsfähnchen über einem teilweise gefüllten Balken und ein Telefon, dessen linke Hälfte ein Pixelraster und deren rechte Hälfte verbundene Knoten zeigt. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints zu selbst modifizierenden Agenten, zu einem Langzeit-Benchmark für Spiele-Agenten und zu einem Phone-Agenten über App-Schnittstellen. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Selbstverbesserung, GameStation, FireAnt: drei Preprints im Check",
+  "dek": "Was drei Preprints über rekursive Selbstverbesserung, einen Langzeit-Benchmark für Spiele-Agenten und API-first-Telefonsteuerung berichten.",
+  "key_takeaways": [
+    "Editor-Vorteil statt Benchmarkkurve: Getrennt nach Editor und Ziel messen, weil jeder Selbst-Eingriff beides ändert; laut Preprint war der Vorteil evolvierter Editoren nicht einheitlich von null unterscheidbar.",
+    "Harness-Design ist Teil des Messwerts: GSH brachte laut Preprint elf von zwölf Modellen Fortschritt (bis plus 17,6 Punkte), und ein Prompt-Satz mit Pfad zur Evaluationshistorie schrumpfte in einer Nachuntersuchung den Evolutionseffekt deutlich.",
+    "Schnittstelle statt Pixel: Laut Preprint stieg die Erfolgsrate bei 16 bis 17 von 18 Modellen je Benchmark mit API-Aufrufen, bei Median-Tokenverhältnissen (GUI zu API) von 2,2 bis 4,1; das Einprägen der Schemata halbierte den Kontextspitzenwert in etwa."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 5. Dezember 2026, 06:40 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.06167, 2612.05164, 2612.06285), am 3. Dezember eingereicht, betreffen die Messung rekursiver Selbstverbesserung bei Agenten, einen Benchmark für multimodale Agenten in neun modernen Computerspielen und ein System, das Telefone über App-Schnittstellen statt über Screenshots steuert. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Selbstverbesserung: Laut Preprint werden Agenten besser in den Aufgaben, aber kaum bessere Verbesserer"
+    },
+    {
+      "t": "callout",
+      "title": "Kaum bessere Editoren",
+      "x": "Laut Preprint steigerten alle fünf Modelle ihre Validierungsleistung durch Selbstmodifikation, doch der Vorteil evolvierter Editoren gegenüber dem Starteditor war über drei Benchmarks, drei Ziele und je drei Versuche nicht einheitlich von null unterscheidbar. Evolvierte Editoren verbrauchten meist weniger Token je Edit."
+    },
+    {
+      "t": "p",
+      "x": "Anja Surina, Thomas Foster, Louis Kirsch und Edward Hughes (Inherent Laboratories; EPFL) trennen zwei Rollen: Der Editor nimmt eine Änderung vor, das Ziel wird geändert. Steigende Benchmarkwerte allein zeigen laut Autoren nicht, ob ein System auch besser darin wird, weitere Verbesserungen zu erzeugen, weil sich mit jedem Selbst-Eingriff beides ändert. Ihr Verfahren lässt den Starteditor und einen evolvierten Editor unter gleichem Budget dieselben Ziele bearbeiten und misst den Unterschied der erzielten Gewinne als Editor-Vorteil. Getestet wurde die Selbstmodifikation von Agenten-Gerüsten (Prompts, Werkzeuge, Kontrollfluss) bei festen Modellgewichten: mit den offenen Modellen Kimi-K3, Kimi-K3.1-Pro und GLM-5.3-Flash sowie Claude Sonnet 5.5 und Claude Opus 5.5 auf den Benchmarks Polyglot, Terminal-Bench 2.0 und ARC-AGI-3 (ARC-Interactive-Korpus). Die Generationsgrenzen lagen bei 20 für Polyglot und ARC-AGI-3 und bei 10 für Terminal-Bench."
+    },
+    {
+      "t": "p",
+      "x": "Bei der Aufgabenleistung verbesserten sich laut Preprint alle Modelle gegenüber ihrem Startagenten, und als stärker eingestufte Modelle begannen und endeten höher: Auf dem normierten Gesamtwert lagen Start- und Endwert von Kimi-K3.1-Pro über denen von Kimi-K3 und dessen über denen von GLM-5.3-Flash; mit GLM-5.3-Flash als festem Aufgabenlöser erzielte Opus 5.5 den höchsten Endwert, gefolgt von Sonnet 5.5 und GLM-5.3-Flash. Beim Editor-Vergleich (drei gemeinsame Ziele, drei unabhängige Versuche je Ziel) fielen die geschätzten Vorteile evolvierter Editoren meist positiv aus, variierten aber über Modelle und Benchmarks und waren nicht einheitlich von null zu unterscheiden. Beide Editoren verbesserten eher schwache Ziele und konnten bereits starke Ziele verschlechtern. Evolvierte Gerüste bauten laut Autoren sinnvolle Werkzeuge ein, etwa zur Analyse von Evaluationslogs, zur Patch-Prüfung und zur Regressionssuche, erzeugten aber meist weniger Token je Edit, ohne durchgehend bessere Eingriffe zu wählen."
+    },
+    {
+      "t": "p",
+      "x": "In einer Nachuntersuchung zum Hyperagents-Ansatz reproduzierten die Autoren mit dem ursprünglichen Prompt eine große Lücke zugunsten der Editor-Evolution. Ein einziger ergänzter Satz, der den Pfad zu den bisherigen Evaluationsergebnissen nennt, verkleinerte die Lücke im Median deutlich; ein Prompt, der zusätzlich das Selbstverbesserungsziel ausdrücklich benennt, schloss sie weitgehend. Grenzen laut Autoren: Teile der Kontrollschleife wie Elternauswahl und Evaluationsaufgaben waren fest vorgegeben, und der Editor-Vorteil ist relativ zum Startgerüst definiert. Die kleinen gemessenen Vorteile schlössen nicht aus, dass Modelle mit weiterreichenden Eingriffsmöglichkeiten, etwa an den eigenen Gewichten, zu robust besseren Verbesserern werden könnten."
+    },
+    {
+      "t": "h2",
+      "x": "GameStation: Laut Preprint bleibt der Benchmark mit neun Spielen selbst für die stärksten Modelle schwer"
+    },
+    {
+      "t": "callout",
+      "title": "53,7 Prozent beim besten Modell",
+      "x": "Laut Preprint erreichte die stärkste Konfiguration (Claude-Opus-5.5 mit dem GameStationHarness) 53,7 Prozent Aufgabenabschluss und 57,4 Fortschrittspunkte im Mittel über 130 Aufgaben in neun Spielen. Die meisten der zwölf getesteten Modelle blieben unter 20 Prozent Abschluss. Zahlen laut Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Xiaoran Shang, Zhenyu Wu, Zonglin Li, Tianyao Cai, Qizhi Pei, Jinjie Gu, Feng Zhao und Lijun Wu (University of Science and Technology of China; Shanghai Jiao Tong University; Ant Group; Wuhan University; Shanghai Artificial Intelligence Laboratory) stellen GameStation vor: 130 Aufgaben in neun PC-Spielen, darunter Baba Is You, Portal, Slay the Spire, Into the Breach, Kingdom Rush Frontiers, Terraria, Overcooked! 2, osu!mania und art of rally, zugeordnet vier Fähigkeitsfeldern (Rätsel und Raum, Strategie, zusammengesetzte Ausführung, sensumotorische Steuerung). Agenten sehen nur Screenshots und steuern über Tastatur und Maus; das Spiel pausiert während des Modellschlusses. Neben dem nativen Abschluss vergeben Prüfer Fortschrittspunkte von 0 bis 100 anhand gewichteter Meilensteine, die am internen Spielzustand verifiziert werden. Die Auswertungen umfassen laut Preprint 207 Stunden Spielzeit und 1,10 Millionen Eingabeprimitive, im Median 298 Entscheidungen je Episode, maximal 3.541."
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurden zwölf Modelle, darunter die geschlossenen Gemini-4-Argon, GPT-6-Luna, Claude-Opus-5.5 und Qwen3.8-Max, fünf offene Allzweckmodelle und drei GUI-Spezialmodelle, jeweils mit einer einfachen Schleife (NAL) und mit dem GameStationHarness (GSH), das Beobachtungszeitpunkte und Gedächtnisverwaltung dem Agenten überlässt. Nur Gemini und Claude überschritten in einer der beiden Einstellungen 40 Fortschrittspunkte; die GUI-Spezialmodelle kamen mit GSH auf 1,9 bis 5,7 Punkte, das Allzweckmodell Qwen3.5-9B auf 5,6. GSH verbesserte elf der zwölf Modelle, am stärksten Claude um 17,6 Punkte, während EvoCUA um 1,2 Punkte fiel. Gegen den Vergleichs-Harness VISTA gewann GSH bei fünf Modellen 4,6 bis 21,6 Fortschrittspunkte und senkte die Ausgabetoken je Aktion um 30,1 bis 84,3 Prozent; die Autoren rechnen daraus eine drei- bis achtfache Effizienz."
+    },
+    {
+      "t": "p",
+      "x": "Die Stärken sind laut Preprint ungleich verteilt: Im Mittel aller Modelle lag die sensumotorische Steuerung mit GSH bei 31,7 Fortschrittspunkten, Rätsel und Raum bei 18,5 und zusammengesetzte Ausführung bei 19,3; Claude führte die Sensumotorik mit 77,9 an, Gemini die beiden anderen Felder mit 67,3 und 51,8. Mehr Ausgabetoken brachten nicht automatisch mehr Fortschritt: In Slay the Spire erreichte Gemini-4-Argon mit NAL 34,8 Punkte bei 92 Ausgabetoken je Aktion, GLM-5.3-Flash 18,7 Punkte bei 5.953. In Ablationen an Claude-Opus-5.5 senkte das Entfernen der aktiven Wahrnehmung die Sensumotorik von 77,9 auf 66,4, das Entfernen der Gedächtnisverwaltung die zusammengesetzte Ausführung von 47,5 auf 29,6. Overcooked! 2 blieb unter beiden Harnessen schwer (mittlerer Fortschritt von VISTA 0,4 auf GSH 3,0). Jede Aufgabe wurde dreimal vom selben Startzustand aus gespielt; Zahlen laut Autoren."
+    },
+    {
+      "t": "h2",
+      "x": "FireAnt: Laut Preprint erreicht ein 4B-Agent über App-Schnittstellen mehr mit weniger Token"
+    },
+    {
+      "t": "callout",
+      "title": "47,5 gegen 42,1 Prozent",
+      "x": "Laut Preprint löste der 4B-FireAnt-Agent auf MobileWorld 47,5 Prozent der Aufgaben, der GUI-Agent OpenMobile2-27B 42,1 Prozent, bei etwa einem Drittel der generierten Token. Auf MobileGym lag FireAnt mit 43,0 gegen 51,0 Prozent zurück, wieder mit weniger Token und Zügen. Zahlen laut Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Amir Jalalirad, Tribhuvanesh Orekondy und weitere Autoren (das Preprint druckt keine Affiliationszeile; die Projektseite liegt unter qualcomm-ai-research.github.io) argumentieren, Effizienz sei eine Eigenschaft von Umgebung und Agent gemeinsam. Ihr System FireAnt bildet Ziel-Apps als schlanke FastAPI-Server nach statt als vollständige GUI; der Agent plant und handelt ausschließlich über diese strukturierten Schnittstellen, nie über Pixel; eine Portable Action Layer gleicht die Unterschiede zwischen Trainingsnachbildung und echtem Gerät aus, sodass dieselbe Strategie ohne Nachtraining auf beiden läuft. Für Training und Test erzeugten die Autoren den Datensatz AppVerse mit 4.553 Aufgaben über sieben Apps (Kontakte, Kalender, Gmail, YouTube, Google Maps, Notizen, Einstellungen), etwa 14 Prozent davon in einer App; nach Filterung blieben 1.808 Trainings-, 250 Validierungs- und 455 Testaufgaben. Personen-Stile und die Themen Finanzen und Reisen sind im Test absichtlich neu. GPT-5.4 erzeugte und beurteilte die Daten; seine 100 Prozent Erfolg sind laut Autoren konstruktionsbedingt."
+    },
+    {
+      "t": "p",
+      "x": "Auf MobileWorld übertraf der 4B-FireAnt-Agent (Qwen3-Basis, OPD-Training) OpenMobile2-27B bei der Erfolgsrate (47,5 gegen 42,1 Prozent) und erzeugte dabei etwa ein Drittel so viele Token; auf MobileGym lag er mit 43,0 gegen 51,0 Prozent zurück, bei 1.601 gegenüber 2.241 Token und 14,5 gegenüber 22,8 Zügen. Im paarweisen Vergleich derselben Modelle über GUI und über API stieg die Erfolgsrate bei 16 von 18 Modellen auf MobileWorld, bei 16 auf MobileGym und bei 17 auf MobileGym++; die Median-Verhältnisse der Ausgabetoken (GUI zu API) lagen bei 2,2, 4,1 und 3,0. Qwen3.5-27B erreichte über die API 85,1 Prozent auf MobileWorld, etwa einen Punkt unter dem stärksten proprietären API-Ergebnis. Das Training hob die 4B-Grundlage auf AppVerse von 29,7 Prozent auf 73,8 (SFT) beziehungsweise 78,0 Prozent (OPD); das Einprägen der Werkzeugschemata senkte den Kontextspitzenwert (80. Perzentil) um 46 bis 58 Prozent, beim 4B-OPD-Modell von 9.248 auf 4.554 Token bei 80,2 Prozent Erfolg, während kleinere Modelle damit etwas Erfolg einbüßten."
+    },
+    {
+      "t": "p",
+      "x": "Für das Telefon quantisierten die Autoren Qwen3-4B-Instruct-2507 auf 8-Bit-Gewichte bei 16-Bit-Aktivierungen (quantisierungsbewusstes Nachtraining in AIMET) und kompilierten es für den Hexagon-v81-NPU eines Snapdragon 8 Elite Gen 5 mit 8.192 Token Kontext; das kompilierte Modell belegt rund 4,0 GB NPU-Binärdaten plus 0,37 GB Einbettungstabelle. Eine eigenständige Android-App stellt etwa 90 Aktionen bereit, jede Schreiboperation wird zurückgelesen und bei Abweichung als verification_failed gemeldet; die Google-Anmeldung läuft über das Konto des Telefons ohne gespeichertes Passwort. Ein Verifier-Modell kann Aufgaben an ein Cloud-Modell eskalieren: Auf dem AppVerse-Test meldeten die Autoren 78,7 Prozent Abschluss rein lokal gegenüber 91,2 Prozent rein in der Cloud (Judge GPT-5.4). Grenzen laut Preprint: Der AppVerse-Erfolg ist judgebasiert und stammt aus der eigenen Pipeline, ein Überlauf des Kontexts beendet Episoden weiterhin hart, und Qwen3.5-2B blieb selbst über die API nahe null Prozent."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist der Editor-Vorteil (editor advantage)?",
+      "a": "Ein Maß für Verbesserungsfähigkeit: Zwei Editoren bearbeiten unter gleichem Budget dieselben Ziel-Agenten, und der Unterschied der erzielten Gewinne auf Validierungsaufgaben ist der Editor-Vorteil. So lässt sich trennen, ob ein System besser im Verbessern wurde, von der Frage, ob es in den Aufgaben besser wurde."
+    },
+    {
+      "q": "Was unterscheidet das GameStationHarness von einer einfachen Agentenschleife?",
+      "a": "Die einfache Schleife (NAL) behält die zehn letzten Runden mit Screenshots und bis zu 100 ältere Runden als Text und liefert nur die Endbeobachtung je Aktion. Das GameStationHarness lässt den Agenten Beobachtungszeitpunkte und -häufigkeit selbst wählen und das Gedächtnis verwalten, inklusive verlustfreiem Archiv der Beobachtungen und Kontextübergaben."
+    },
+    {
+      "q": "Was ist die Portable Action Layer bei FireAnt?",
+      "a": "Eine Vertragsschicht zwischen Agent und Apps: Dieselben Werkzeugaufrufe mit demselben JSON-Umschlag und Statusvokabular laufen im Training gegen nachgebildete FastAPI-Server und auf dem Telefon gegen native beziehungsweise offizielle Web-APIs. Paritätstests prüfen, dass sich beide Umgebungen gleich verhalten, sodass die Strategie ohne Nachtraining übertragbar ist."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "lhtb-2-langzeit-agenten-benchmark"
+  ]
+}
