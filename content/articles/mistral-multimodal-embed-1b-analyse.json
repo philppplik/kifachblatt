@@ -1,0 +1,246 @@
+{
+  "slug": "mistral-multimodal-embed-1b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Clipstral: Mistrals offener Embedder für Bild, Video und Text",
+  "dek": "1,24 Mrd. Parameter, Apache-2.0: Mistrals Dual Encoder bettet Bilder, Videos und mehrsprachige Texte in einen 1024-dimensionalen Raum.",
+  "published": "2026-12-05T07:00:00+01:00",
+  "modified": "2026-12-05T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mistral",
+    "Clipstral",
+    "Embeddings",
+    "Multimodal",
+    "Retrieval"
+  ],
+  "key_takeaways": [
+    "Clipstral (Mistral Multimodal Embed) bettet Bilder, Videos und mehrsprachige Texte in einen gemeinsamen 1024-dimensionalen Raum: 1,24 Mrd. Parameter, Apache-2.0 [1].",
+    "Nach dem Herstellerprotokoll über 37 Prüfstände ist es der beste Bild- und Video-Retriever unter den Modellen bis 4B und Zweiter bei der Klassifikation hinter größeren Modellen [1].",
+    "Die Genauigkeit bleibt laut Karte von 224 bis 1036 Pixel stabil, während Vergleichsmodelle bei hohen oder niedrigen Auflösungen deutlich einbrechen [1].",
+    "Grenzen: Videos bis etwa eine Minute, jede Eingabe wird einzeln eingebettet, Dokumente und OCR sind nicht der Zielbereich [1]."
+  ],
+  "hero": {
+    "alt": "Eigene Datentafel zu Clipstral: 1,24 Mrd. Parameter, 80,2 Bild-Retrieval im Mittel, 37 Prüfstände im Herstellerprotokoll.",
+    "caption": "Clipstral: Kennzahlen aus der Modellkarte von Mistral AI [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "mistralai/Mistral-Multimodal-Embed-1B (Modellkarte)",
+      "publisher": "Mistral AI / Hugging Face",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "Clipstral: Image, Video, and Multilingual Text Embedder (arXiv 2611.40240, Abstract)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.40240",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "mistralai/mistral-multimodal-embed (GitHub-README)",
+      "publisher": "GitHub",
+      "url": "https://github.com/mistralai/mistral-multimodal-embed",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Mistral AI hat mit Mistral Multimodal Embed, Codename Clipstral, einen offenen Dual Encoder veröffentlicht, der Bilder, Videos und mehrsprachige Texte in einen gemeinsamen 1024-dimensionalen Raum abbildet. Das Modell hat 1,24 Milliarden Parameter, steht unter Apache-2.0 und dient der Suche mit Text oder Bild, der Zero-shot-Klassifikation und der Datenpflege, etwa Deduplikation. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Aufbau: drei Türme, ein Raum"
+    },
+    {
+      "t": "p",
+      "x": "Der Vision-Turm ist ein 24-schichtiger ViT mit 409 Millionen Parametern, der Bilder in nativer Auflösung und nativem Seitenverhältnis verarbeitet; laut Karte bleibt die Genauigkeit von 224 bis 1036 Pixel stabil. Videos laufen über denselben Turm pro Frame, ein 4-schichtiger zeiträumlicher Encoder (50 Millionen Parameter) fasst 16 Frames zu einem Vektor zusammen. Der Text-Turm hat 783 Millionen Parameter, ein mehrsprachiges Vokabular mit 131.000 Einträgen und kein festes Kontextlimit; die Einbettung wird am Ende-Token abgelesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hersteller-Werte zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Mistral vergleicht Clipstral mit 13 offenen Encodern bis 4 Milliarden Parameter unter einem Protokoll: 37 Prüfstände (6 Bild-Retrieval, 18 Bild-Klassifikation, 5 Video-Retrieval, 8 Video-Klassifikation), jeweils bei vier Auflösungen und drei Transforms, das beste Ergebnis pro Datensatz zählt. Unter den Modellen bis 4B ist Clipstral demnach der beste Bild- und Video-Retriever (80,2 beziehungsweise 64,0 im Mittel) und Zweiter bei der Klassifikation (79,2 und 57,0), hinter PE-Core-G (81,6) und Qwen3-VL-Embedding-2B (57,8), beide etwa 1,7- bis 2-fach so groß. Der 8B-Referenzwert von Qwen3-VL-Embedding-8B liegt bei Retrieval noch darüber (82,7 und 66,2). [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Mittelwerte über je eine Kategorie (Herstellerprotokoll)",
+      "alt": "Balkendiagramm: Clipstral führt bei Bild-Retrieval mit 80,2 und Video-Retrieval mit 64,0, liegt bei der Klassifikation hinter PE-Core-G beziehungsweise Qwen3-VL-Embedding-2B.",
+      "caption": "Herstellerangaben aus der Modellkarte (Mistral, 05.12.2026): Mittel über 6/18/5/8 Prüfstände je Kategorie, Retrieval als R@1, Klassifikation als Top-1. Eigene Messung liegt nicht vor [1].",
+      "labels": [
+        "Bild-Retrieval",
+        "Bild-Klassifikation",
+        "Video-Retrieval",
+        "Video-Klassifikation"
+      ],
+      "series": [
+        {
+          "name": "Clipstral (1,24B)",
+          "values": [
+            80.2,
+            79.2,
+            64.0,
+            57.0
+          ]
+        },
+        {
+          "name": "PE-Core-G (2,42B)",
+          "values": [
+            71.0,
+            81.6,
+            60.9,
+            55.1
+          ]
+        },
+        {
+          "name": "Qwen3-VL-Embedding-2B (2,13B)",
+          "values": [
+            77.5,
+            69.5,
+            61.9,
+            57.8
+          ]
+        }
+      ],
+      "y_label": "Punkte",
+      "x": "Kategorie"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "Parameter",
+        "Bild-Retrieval",
+        "Bild-Klassifikation",
+        "Video-Retrieval",
+        "Video-Klassifikation"
+      ],
+      "rows": [
+        [
+          "Clipstral",
+          "1,24B",
+          "80,2",
+          "79,2",
+          "64,0",
+          "57,0"
+        ],
+        [
+          "PE-Core-G",
+          "2,42B",
+          "71,0",
+          "81,6",
+          "60,9",
+          "55,1"
+        ],
+        [
+          "MetaCLIP 2-bigG",
+          "3,63B",
+          "75,5",
+          "79,1",
+          "46,6",
+          "49,7"
+        ],
+        [
+          "SigLIP2-g",
+          "1,87B",
+          "73,4",
+          "78,4",
+          "47,4",
+          "50,0"
+        ],
+        [
+          "EmbeddingGemma 2",
+          "0,44B",
+          "75,8",
+          "69,0",
+          "61,0",
+          "49,9"
+        ],
+        [
+          "C-RADIOv4-H",
+          "1,37B",
+          "75,6",
+          "77,3",
+          "47,5",
+          "47,6"
+        ],
+        [
+          "Qwen3-VL-Embedding-2B",
+          "2,13B",
+          "77,5",
+          "69,5",
+          "61,9",
+          "57,8"
+        ],
+        [
+          "Qwen3-VL-Embedding-8B (Referenz)",
+          "8,14B",
+          "82,7",
+          "72,9",
+          "66,2",
+          "61,7"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "In den Zusatztests meldet die Karte: Bei langen Bildbeschreibungen (DOCCI, ActivityNet Captions, PVD, DiDeMo) liegt Clipstral mit 71,2 R@1 vorn, auf dem mehrsprachigen XM3600 bei 59,7 über 36 Sprachen. Bei der Auflösungsrobustheit schwankt sein Video-Retrieval nur zwischen 62,9 und 63,8, während PE-Core-L bei 1036 Pixel um 17 Punkte einbricht. Laut Paper-Abstract führt Mistral außerdem V*-classification ein, einen Zero-shot-Test für kleine Details in hochauflösenden Bildern, auf dem alle geprüften Modelle nahe der Zufallsrate bleiben. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Das Repo ist ein geschlossenes Paket: Gewichte, Tokenizer, Bildprozessor und der gesamte Inferenz-Code liegen bei; geladen wird über Sentence Transformers oder Transformers mit trust_remote_code. Standard-Transform ist keep_ratio auf 448 Pixel mit erhaltenem Seitenverhältnis. Laut Karte lassen sich große Bild- und Videosammlungen auf einer einzelnen NVIDIA H100 indexieren; das GitHub-Repo liefert eine Gradio-Demo und ein Notebook. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Videos sind in Training und Auswertung auf Clips von etwa einer Minute mit 16 Frames ausgelegt. Jede Eingabe wird einzeln eingebettet; gemischte Eingaben wie Bild plus Text werden nicht gemeinsam kodiert, Late Fusion ist möglich. Dokumente, OCR-lastige Inhalte und Code sind laut Karte nicht der Zielbereich. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Clipstral schließt eine Lücke: ein kompakter, komplett offener Embedder, der Bild, Video und viele Sprachen abdeckt und dabei robust gegenüber der Eingabeauflösung bleibt. Praktisch relevant ist weniger der Retrieval-Spitzenwert als die Kombination aus Apache-2.0, mitgeliefertem Code und stabiler Qualität über Auflösungen. Alle Werte sind Herstellerangaben nach einem selbst gewählten Protokoll; dass auf dem neuen Detail-Benchmark alle Modelle schwach abschneiden, ist ein ehrlicher Hinweis auf die Grenzen der Klasse."
+    }
+  ],
+  "method": "Recherche am 5. Dezember 2026 gegen 6:10 Uhr UTC (7:10 Uhr MEZ): Modellkarte von mistralai/Mistral-Multimodal-Embed-1B (vollständig gelesen, inklusive Modell-Details, Preprocessing und Scope), GitHub-README (vollständig), arXiv-Abstract 2611.40240. Alle Messwerte stammen vom Hersteller; eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Benchmark-Werte stammen aus der Modellkarte nach einem Protokoll des Herstellers (bester Wert über vier Auflösungen und drei Transforms) ohne unabhängige Prüfung. Das Paper wurde nur über seine arXiv-Seite gelesen, nicht im Volltext. Eigene Testläufe haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist Clipstral?",
+      "a": "Mistrals offener Dual Encoder (1,24 Mrd. Parameter, Apache-2.0), der Bilder, Videos und mehrsprachige Texte in einen gemeinsamen 1024-dimensionalen Raum einbettet, für Suche, Zero-shot-Klassifikation und Datenpflege."
+    },
+    {
+      "q": "Wie gut ist er?",
+      "a": "Nach dem Herstellerprotokoll über 37 Prüfstände bester Bild- und Video-Retriever unter den Modellen bis 4B und Zweiter bei der Klassifikation, hinter rund doppelt so großen Modellen. Unabhängige Messungen liegen nicht vor."
+    },
+    {
+      "q": "Kann er lange Texte und Videos?",
+      "a": "Der Text-Turm hat laut Karte kein festes Kontextlimit. Videos sind auf Clips von etwa einer Minute mit 16 Frames ausgelegt; längere Videos brauchen mehr Frames oder Segmentierung."
+    },
+    {
+      "q": "Was brauche ich zum Betrieb?",
+      "a": "Das Paket enthält Gewichte, Tokenizer, Prozessor und Code; es läuft über Sentence Transformers oder Transformers mit trust_remote_code, auf CPU oder GPU."
+    }
+  ],
+  "related": [
+    "embeddings-verstehen",
+    "keye-vl-2-30b-analyse",
+    "bildverstaendnis-praxis"
+  ]
+}
