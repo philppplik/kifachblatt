@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-05",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-05T09:51:00+01:00",
+  "modified": "2026-12-05T09:51:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "RubricRobustness: Evaluating the Sensitivity of Rubrics-Based Benchmarks to Simple Perturbations",
+      "publisher": "arXiv; Manasi Sharma, Brad Kenstler, Bing Liu (im Preprint gedruckt: Scale AI, San Francisco, CA, USA)",
+      "url": "https://arxiv.org/abs/2612.05184",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "Garbage In, Verified Out When the Verifier Is Wrong",
+      "publisher": "arXiv; Kervin Joshua Lucas, Inhi Kim (im Preprint gedruckt: für Inhi Kim Cho Chun Shik Graduate School of Mobility, KAIST, Daejeon, Südkorea; für Kervin Joshua Lucas keine Affiliation gedruckt)",
+      "url": "https://arxiv.org/abs/2612.05155",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions",
+      "publisher": "arXiv; Qi Wang, Han Zheng, Chengcheng Wan, YuYang Zhao (im Preprint gedruckt: Software Engineering Institute, East China Normal University, Shanghai; CertainAI Inc., San Francisco; Shanghai Innovation Institute)",
+      "url": "https://arxiv.org/abs/2612.05074",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Evaluation",
+    "LLM-as-a-Judge",
+    "Agenten",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: ein Prüfbogen mit Häkchen neben einem Stapel zusätzlicher Zeilen, eine Kette aus Messgerät, Prüfsiegel und Zielkasten mit einer schiefen Spalte und zwei Pfade, von denen einer gestrichelt vom anderen abweicht. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints zu Rubrik-Benchmarks unter Störungen, zu einem fehlerhaften Prüfer in einer Reparaturschleife und zur Bewertung rekonstruierter Denkspuren. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Rubrik-Scores, falscher Prüfer, Denkspuren: drei Preprints",
+  "dek": "Was drei Preprints über Rubrik-Benchmarks unter Störungen, einen fehlerhaften Prüfer und die Bewertung rekonstruierter Denkspuren berichten.",
+  "key_takeaways": [
+    "Rubrik-Benchmarks per Störtest prüfen: Laut Preprint reagierten HealthBench und WildBench stark auf Verneinung, aber kaum auf eingefügtes Füllmaterial, weil nur wenige Kriterien es bestrafen.",
+    "Eingaben des Prüfers kontrollieren, bevor Alarme beim Modell landen: Laut Preprint wurde ein Fehlalarm-Strom in einer Reparaturschleife befolgt, statt hinterfragt, und verschob den Fußweg-Anteil der Daten stark.",
+    "Rekonstruierte Denkspuren nicht nach Ähnlichkeit beurteilen: Laut Preprint passen Ähnlichkeit und Schrittrückgewinnung nicht zusammen, wenn die Aufgabe Werkzeugaufrufe enthält."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 5. Dezember 2026, 09:51 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.05184, 2612.05155, 2612.05074), am 3. Dezember eingereicht, drehen sich um die Frage, wie verlässlich Bewertungen von KI sind: Rubrik-Benchmarks mit LLM-Judge unter simplen Störungen, eine Reparaturschleife mit fehlerhaftem Prüfer und die Bewertung nachträglich rekonstruierter Denkspuren. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Rubrik-Benchmarks: Laut Preprint bestrafen HealthBench und WildBench Verneinung stark, irrelevantes Füllmaterial kaum"
+    },
+    {
+      "t": "callout",
+      "title": "Minus 0,38 und minus 0,55",
+      "x": "Laut Preprint fällt der Score bei zufälliger Verneinung von Sätzen mit GPT-5.2-Antworten um eine Steigung von etwa minus 0,38 (HealthBench) und minus 0,55 (WildBench). Eingefügte irrelevante Sätze senken ihn deutlich schwächer. Zahlen laut Autoren, zwei Benchmarks, zwei Antwortmodelle."
+    },
+    {
+      "t": "p",
+      "x": "Manasi Sharma, Brad Kenstler und Bing Liu (Scale AI, San Francisco) prüfen mit RubricRobustness, wie stark sich Rubrik-Benchmarks von einem LLM-Judge beeindrucken lassen. Sie verändern fertige Antworten von GPT-5.2 und Claude Opus 4.5 auf drei Arten: zufällige Sätze semantisch verneinen, zufällige Sätze löschen, themenfremde Sätze einfügen, jeweils bei 25, 50, 75 und 100 Prozent der Sätze (Löschen nur bis 75). Die Störungen setzt Gemini 3 Flash; bewertet wird nach den Originalprotokollen mit GPT-4.1 und GPT-4o als Grader auf HealthBench (5.000 medizinische Gespräche) und WildBench (1.024 Anfragen). Alle drei Störungen senken die Scores monoton. Am stärksten wirkt Verneinung: Die Steigung liegt für GPT-5.2 bei minus 0,3758 auf HealthBench und minus 0,5523 auf WildBench, für Claude bei minus 0,2158 und minus 0,5795."
+    },
+    {
+      "t": "p",
+      "x": "Beim Einfügen irrelevanter Sätze ist die Reaktion schwächer. Die Autoren sprechen im Abstract davon, dass oft mehr als 35 Prozent der Sätze verändert werden müssen, bis der Score um 25 Prozent fällt; die Tabelle zeigt dafür 0,38 und 0,36 bei GPT-5.2, aber 0,12 und 0,20 bei Claude. Eine Prüfung der Rubriken ergab, dass nur 6,3 Prozent der HealthBench-Kriterien und 3,9 Prozent der WildBench-Kriterien überhaupt Füllmaterial bestrafen. Hängt man drei zusätzliche Kriterien (Füllmaterial, willkürliche Umkehrung, fehlender Inhalt) an und bewertet 100 Proben je Benchmark neu, steigt die Empfindlichkeit deutlich, am stärksten beim Einfügen, während Scores unveränderter Antworten laut Preprint kaum abweichen. Löschen wirkt auf WildBench am schwächsten (Schwelle 0,57 bei GPT-5.2 und 0,53 bei Claude für 25 Prozent Abfall)."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Autoren: Es sind zwei Benchmarks, zwei Antwortmodelle und nur Grader aus geschlossenen Modellen; kleinere oder offene Judges könnten sich anders verhalten. Zusätzliche Sätze verlängern die Antwort, und ein Längeneffekt wurde nicht getrennt untersucht. Die Störungen treffen alle Sätze gleich wahrscheinlich, die menschliche Prüfung der Störungen umfasste 50 Antworten je Kategorie und sei begrenzt, besonders bei der Verneinung. Jede Störung wurde einzeln angewendet, und bei HealthBench wurde schädlicher nicht von harmlosem Füllmaterial getrennt. Die Autoren sehen die Anfälligkeit für Füllmaterial teils in der Rubrikabdeckung, nicht allein im Judge; das ganz zu trennen, bleibe offen."
+    },
+    {
+      "t": "h2",
+      "x": "Fehlerhafter Prüfer: Laut Preprint wurde in einer Reparaturschleife aus Fehlalarmen eine Umschreibung der Daten"
+    },
+    {
+      "t": "callout",
+      "title": "0,38 Prozent Zweifel am Wert",
+      "x": "Laut Preprint verweigerte bei 10.090 Reparaturen mit sechs Modellen keines die Alarme, die auf einem falschen Datenfeld beruhten. Zweifel am fehlerhaften Wert zeigte sich nur in mindestens 0,38 Prozent der Fälle (Intervall 0,26 bis 0,51). Zahlen laut Autoren, eine Fallstudie."
+    },
+    {
+      "t": "p",
+      "x": "Kervin Joshua Lucas und Inhi Kim (für Kim druckt das Preprint die Cho Chun Shik Graduate School of Mobility, KAIST, für Lucas keine Affiliation) untersuchen im Nachhinein eine Pipeline, die eine Haushaltsbefragung zum Reiseverhalten (Daejeon 2021) reparierte. Ein regelbasierter Prüfer markierte unplausible Tage, ein Sprachmodell schrieb die markierten Einträge um. Wegen eines Ladefehlers las der Prüfer als Streckenlänge den Umfang der Startzone: Ein fünfminütiger Fußweg erhielt 21,7 Kilometer, also 72,21 Meter pro Sekunde, und wurde als zu schnell markiert. Von 4.136 Wegen zu Fuß mit berechenbarer Geschwindigkeit trugen 3.872 (93,6 Prozent) diese Markierung. Die Autoren nennen solche unbelegten Alarme phantom constraints."
+    },
+    {
+      "t": "p",
+      "x": "Sechs Modelle (GPT-4o, DeepSeek-R1-32B, Qwen3-32B in Cloud und lokal gezählt als zwei, Qwen3.5-9B, Qwen2.5-7B) erledigten 10.090 Reparaturen für 1.688 betroffene Personen. Der Prompt verlangte, jeden Alarm aufzulösen, Verweigerung gab es erwartungsgemäß nie. Laut grober Klassifikation blieben die markierten Wege am häufigsten bestehen und bekamen ein anderes Verkehrsmittel oder andere Zeiten (38,4 bis 63,9 Prozent je Modell). Zweifel an den Daten trat dort auf, wo der Prompt ihn erlaubte: Bei Qwen3-32B und Qwen3.5-9B lag der Anteil der Reparaturen, die Wege unter der Begründung Doppeleintrag löschten, bei 29,0 bis 39,3 Prozent. Der Zweifel am tatsächlich fehlerhaften Streckenwert war nach Prüfung des Volltexts selten: mindestens 38 Fälle (0,38 Prozent). Alle 38 reparierten den Eintrag dennoch, in neun wurde der Wert selbst umgeschrieben, in drei mit erfundenem Ersatz."
+    },
+    {
+      "t": "p",
+      "x": "Die Wirkung auf die Daten: Bei den betroffenen Personen sank der Fußweg-Anteil von 71,85 Prozent der Wege auf 4,60 bis 9,67 Prozent bei fünf der sechs Modelle (Qwen2.5-7B: 30,28 Prozent). Die markierten Fußwege wurden laut Tabelle zu 58,61 Prozent in motorisierte Modi umgeschrieben und zu 31,33 Prozent gelöscht. Grenzen laut Autoren: eine Pipeline, eine Befragung, ein Fehlertyp, ein Prompt, ein Lauf je Modell, keine Variante mit korrigiertem Prüfer, daher lässt sich der Verlust nicht allein den Geschwindigkeitsalarmen zuschreiben. Die Zweifelsraten sind Untergrenzen; die Übereinstimmung der Klassifikation mit einer verblindeten menschlichen Zweitcodierung war schwach (Kappa 0,083 und 0,194). Die Autoren empfehlen, vor den Alarmen die Herkunft der Prüfer-Eingaben zu kontrollieren."
+    },
+    {
+      "t": "h2",
+      "x": "TraceWitness: Laut Preprint täuscht Ähnlichkeit zur echten Denkspur über fehlende Schritte hinweg"
+    },
+    {
+      "t": "callout",
+      "title": "71,75 gegen 16,21 Prozent",
+      "x": "Laut Preprint erreicht Trace Inversion auf Web-Bench 71,75 von 100 Punkten Textähnlichkeit zur nativen Denkspur, gibt aber im Schnitt nur 16,21 Prozent der annotierten Schritte wieder. Zahlen laut Autoren, ein Teil der Labels modellgeprüft."
+    },
+    {
+      "t": "p",
+      "x": "Qi Wang, Han Zheng, Chengcheng Wan und YuYang Zhao (Software Engineering Institute, East China Normal University; CertainAI Inc., San Francisco; Shanghai Innovation Institute) stellen TraceWitness vor, einen Benchmark und Evaluator für rekonstruierte Chain-of-Thought-Texte von Agenten mit Werkzeugen. Eine Rekonstruktion wird gegen genau einen festgehaltenen Lauf geprüft: Gibt sie die annotierten Denkschritte wieder (wenn eine native Spur existiert) oder erklärt sie die protokollierten Entscheidungen mit Belegen, die vor der Aktion vorlagen (wenn nicht)? Gemessen werden Abdeckung der Werkzeugfakten, Präzision der Belege und kritische Fehler, ein deterministischer Prüfer kontrolliert wörtliche Zitate, Ereignisbezüge und Reihenfolge. Verglichen wurden sieben Methoden, sechs lieferten auswertbare Rekonstruktionen, eine war mit aktuellen Modellen nicht reproduzierbar."
+    },
+    {
+      "t": "p",
+      "x": "Bei 500 Frage-Antwort-Aufgaben ohne Werkzeuge liegen die sechs Methoden mit 77,49 bis 89,20 von 100 Punkten eng beieinander. Bei mehrstufigen Werkzeugaufgaben in Web-Bench reicht die Qualität von 26,72 bis 99,76. Die Methode RECAST erreicht 99,76 bei 99,47 Prozent Schrittrückgewinnung (80 vollständige Bewertungen), Trace Inversion 51,32 und Global CoT 44,92 bei 12,12 Prozent. Unter 13 Trace-Inversion-Fällen mit Ähnlichkeit ab 80 gaben sieben höchstens 15 Prozent der Schritte wieder; fünf davon ersetzten eine Aktion des echten Laufs, eine ausdrücklich explorative Stichprobe. Im Beobachtungs-Setting mit GPT-6.2-Astra auf MiniApp-Bench lieferten von 100 Global-CoT-Versuchen nur 28 ein vollständiges Ergebnis, 67 wurden gefiltert, vier abgeschnitten, einer endete mit einem Gateway-Fehler; RECAST erreichte dort 97,40 von 100."
+    },
+    {
+      "t": "p",
+      "x": "Zur Verlässlichkeit des Bewerters melden die Autoren 95,10 Prozent Übereinstimmung mit einer eingefrorenen Referenz und 96,35 Prozent Wiederholungsstabilität; alle 70 eingebauten Fehler wurden entdeckt. Gegenüber einer menschlich adjudizierten Referenz liegt Kappa bei 0,649 bis 0,676, die drei menschlichen Annotatoren untereinander bei 0,439 bis 0,525. Grenzen laut Autoren und Tabellen: Die Referenz entsteht teils modellgestützt, ein Judge-Wechsel kostete bei Entscheidungsurteilen Übereinstimmung, der Evaluator prüft keine privaten Denkvorgänge jenseits des Protokolls, und null gefundene Fehler beweisen keine Vollständigkeit. Bewertet wird mit Judge-Modellen (Opus 5.5 und Gemini 3.1 Pro Preview); den Aufwand der menschlichen Annotation nennen die Autoren hoch."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist eine Rubrik bei einem LLM-Benchmark?",
+      "a": "Eine Liste von Prüfkriterien, etwa ob eine Antwort einen Warnhinweis enthält. Ein Sprachmodell als Judge entscheidet je Kriterium, ob die Antwort es erfüllt, und die Punkte werden zu einem Score verrechnet. Das Preprint testet, ob dieser Score auf Störungen der Antwort reagiert."
+    },
+    {
+      "q": "Was sind Phantom-Einschränkungen?",
+      "a": "So nennen die Autoren Alarme eines Prüfers, die in der üblichen Form auftreten, aber von keiner Messung der Daten gestützt werden, weil der Prüfer ein falsches Feld las. Im Beispiel wurde der Umfang einer Zone als Wegstrecke gelesen."
+    },
+    {
+      "q": "Was ist eine rekonstruierte Chain-of-Thought?",
+      "a": "Ein nachträglich erzeugter Text, der erklären soll, wie ein Agent bei einem Lauf dachte, wenn seine native Denkspur nicht zugänglich ist. TraceWitness vergleicht ihn mit dem protokollierten Lauf, statt nur mit der Ähnlichkeit zu einer Referenz."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
