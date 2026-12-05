@@ -644,3 +644,12 @@ if __name__ == '__main__':
         en_pilot.main('.')
     except Exception as _e:
         print('en pilot skipped:', _e)
+
+# First-party ad slots (lp.kifachblatt.de): invisible placeholders + loader on article pages.
+# Fail-soft: a slot problem must never break the daily build.
+if __name__ == '__main__':
+    try:
+        import ads_slots
+        ads_slots.main('.')
+    except Exception as _e:
+        print('ads slots skipped:', _e)
