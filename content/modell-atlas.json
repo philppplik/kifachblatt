@@ -466,6 +466,16 @@
    "title": "Anthropic: System Card Claude Sonnet 5 (PDF, Juni 2026, Abschnitt 8)",
    "url": "https://www.anthropic.com/claude-sonnet-5-system-card",
    "accessed": "2026-10-22"
+  },
+  "argon-standard-pricing": {
+   "title": "Google: Gemini 4 Argon, API-Listenpreise",
+   "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+   "accessed": "2026-12-06"
+  },
+  "argon-carbon-migration": {
+   "title": "Google: Umstellung von Gemini 4 Argon auf Gemini 4 Carbon",
+   "url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon",
+   "accessed": "2026-12-06"
   }
  },
  "providers": [
@@ -800,7 +810,7 @@
    "provider": "google-deepmind",
    "access": "api",
    "summary": "Multimodales Reasoning-Modell für komplexe technische und berufliche Aufgaben.",
-   "api_id": null,
+   "api_id": "gemini-4-argon",
    "context_tokens": 1000000,
    "max_output_tokens": 1000000,
    "license": {
@@ -808,13 +818,13 @@
     "source": "gemini"
    },
    "pricing": {
-    "input": 2,
-    "output": 10,
+    "input": 4,
+    "output": 20,
     "currency": "USD",
     "unit": "1 Mio. Token",
     "tier": "Bezahlte Stufe (Standard)",
-    "notes": "Einfuehrungspreis bis 30.11.2026, danach 4,00 USD Eingabe / 20,00 USD Ausgabe; nicht im kostenlosen Kontingent verfuegbar; Batch- und Flex-Preise siehe Quelle.",
-    "source": "gemini-pricing"
+    "notes": "Standardpreis seit 01.12.2026. Cache-Treffer kosten 0,20 USD pro 1 Mio. Token. Bis 30.11.2026 galten Einführungspreise von 2 USD für Eingabe und 10 USD für Ausgabe. Ab 15.12.2026 leitet Google API-Aufrufe an gemini-4-argon automatisch zu Gemini 4 Carbon weiter. Die Tokenpreise bleiben gleich; bei komplexen Aufgaben kann Carbon mehr Thinking-Tokens verbrauchen und dadurch mehr kosten.",
+    "source": "argon-standard-pricing"
    },
    "benchmarks": [
     {
@@ -828,8 +838,9 @@
    ],
    "sources": [
     "gemini",
-    "gemini-pricing",
-    "gemini-models"
+    "argon-standard-pricing",
+    "gemini-models",
+    "argon-carbon-migration"
    ],
    "portrait": "/ki-modelle/gemini-4-argon",
    "initials": "G4",
