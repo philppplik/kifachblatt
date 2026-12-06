@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-06",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-06T16:04:00+01:00",
+  "modified": "2026-12-06T16:04:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "How to Create a Benchmark: Benchmark Best Practices in the Agentic Era",
+      "publisher": "arXiv; Vrdoljak, Garg, Singh, Garg, Yarotsky, Pigott, Steunebrink (im Preprint gedruckt: ToptalAI, ExpertCrowd)",
+      "url": "https://arxiv.org/abs/2612.05127",
+      "accessed": "2026-12-06"
+    },
+    {
+      "title": "Beyond Artifact Fidelity: Measuring Epistemic Drift in LLM-Assisted Digital Forensics",
+      "publisher": "arXiv; Dhital, Aryal, Pokhrel, Tripathi (im Preprint gedruckt: Towson University)",
+      "url": "https://arxiv.org/abs/2612.04853",
+      "accessed": "2026-12-06"
+    },
+    {
+      "title": "TagOut: Safely Restricting Agent Tools Without Over-Refusal or False Promises",
+      "publisher": "arXiv; Sudhanshu Jaiswal (im Preprint gedruckt: Google)",
+      "url": "https://arxiv.org/abs/2612.04470",
+      "accessed": "2026-12-06"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Evaluation",
+    "Agenten",
+    "Digitalforensik",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: zwei Kettenglieder mit einer Waage, eine Pinnwand, bei der eine Stecknadel neben ihrer ursprünglichen Markierung liegt, und ein Werkzeugkasten, in dem zwei von vier Werkzeugen gesperrt sind. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints zum Bau belastbarer Agenten-Benchmarks, zu epistemischer Drift in KI-gestützten Forensik-Berichten und zu Werkzeug-Sperren, die weder übermäßig ablehnen noch falsche Versprechen erzeugen. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Benchmark-Bau, Forensik-Drift, Werkzeug-Sperren",
+  "dek": "Was drei Preprints über validen Benchmark-Bau, überzogene Beweislagen in KI-Forensik-Berichten und abgestimmte Werkzeug-Sperren für Agenten berichten.",
+  "key_takeaways": [
+    "Agenten-Benchmarks hängen an zwei Validitätsgliedern: ob die Aufgabe die Fähigkeit erfordert und ob der Score den Erfolg abbildet. Laut Bericht weisen 7 von 10 geprüften Benchmarks Mängel an je einem der beiden auf.",
+    "Für KI-Forensik-Berichte zählt die Aussageebene, nicht die Entitäten: Laut Preprint lagen alle Artefakte richtig, während einzelne Aussagen Plan in Tat und Frage in Fakt verwandelten.",
+    "Werkzeug-Sperren laufen über drei Kanäle (Schemas, Prompt, Dispatcher): Laut Preprint erzeugt jede Einzelkanal-Sperre mindestens einen Fehlermodus, abgestimmte Sperrung keinen."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 6. Dezember 2026, 16:04 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.05127, 2612.04853, 2612.04470), am 2. und 3. Dezember eingereicht, drehen sich um Verlässlichkeit: wie Agenten-Benchmarks valide werden, wo Sprachmodelle in Forensik-Berichten die Beweislage überziehen und wie sich Agenten-Werkzeuge sperren lassen, ohne falsche Versprechen oder übermäßige Ablehnungen. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Benchmark-Bau: Laut Bericht weisen Audits bei 7 von 10 Agenten-Benchmarks Mängel in der Ergebnis-Validität nach"
+    },
+    {
+      "t": "callout",
+      "title": "Bis zu 100 Prozent",
+      "x": "Laut Bericht fand ein Audit (ABC) Aufgaben-Validitätsmängel bei 7 von 10 und Ergebnis-Validitätsmängel bei 7 von 10 verbreiteten Agenten-Benchmarks, mit relativen Score-Verzerrungen bis zu 100 Prozent. Zahlen laut Autoren, zitiert aus der geprüften Audit-Literatur."
+    },
+    {
+      "t": "p",
+      "x": "Josip Vrdoljak, Manuj Garg und Kollegen (im Preprint gedruckt: ToptalAI, ExpertCrowd) fassen Standards, Surveys und Sicherheitsaudits (BetterBench, Measuring What Matters, ABC, HAL, BenchJack) zu einem Bauplan über den ganzen Lebenszyklus von Agenten-Benchmarks zusammen. Kern ist eine Kette aus zwei Validitätsgliedern: Aufgaben-Validität (erfordert das Lösen die Zielfähigkeit?) und Ergebnis-Validität (bildet der Score den echten Erfolg ab?). Die zitierten Befunde sind deutlich: BenchJack fand in 10 Benchmarks 219 ausnutzbare Schwachstellen in 8 Klassen und erzielte mit automatischen Exploits nahezu perfekte Scores, ohne die Aufgaben zu lösen; BetterBench sah bei 14 von 24 Benchmarks weder Wiederholungsläufe noch Unsicherheitsangaben und bei 17 von 24 kein Replikationsskript; Measuring What Matters fand statistische Tests nur in 16 Prozent von 445 Benchmark-Papieren."
+    },
+    {
+      "t": "p",
+      "x": "Die Empfehlungen im Einzelnen: Aufgaben sollen aus echter Wirtschafts- und Industriearbeit stammen und von Fachexperten geschrieben werden (bei GDPval im Mittel 14 Jahre Berufserfahrung über 44 Berufe). Vor Veröffentlichung schlagen die Autoren eine Vier-Punkte-Kalibrierung je Aufgabe vor: Die versiegelte Referenzlösung muss die volle Punktzahl erreichen, unbearbeitete und neutrale Fassungen null, alternative gültige Lösungen volle Punktzahl und faule oder angreifende Kontroll-Patches müssen scheitern. Bewertung gehört in einen separaten, unveränderlichen Container, nicht in die Laufzeitumgebung des Agenten. Für offene Leistungen definieren die Autoren eine Rubrik-Taxonomie über vier Achsen (was geprüft wird, wie die Wahrheit festgestellt wird, wie der Score geformt wird, woher die Norm stammt), mit harten Gates, gewichteten Teilpunkten und Abzügen."
+    },
+    {
+      "t": "p",
+      "x": "Beim Berichten mahnen die Autoren Power-Analysen, gepaarte Tests mit Korrektur für Mehrfachtests und offengelegte Grenzen an. Ein Beispiel für Verfallszeiten: Bei GDPval stieg der Bestwert laut Bericht in sieben Monaten von 47,6 auf 84,9 Prozent. Und MMLU erhielt im BetterBench-Ranking mit 5,5 von 15 Punkten den niedrigsten Wert, wird aber in Modellveröffentlichungen weiter neben GPQA (11,0) genannt. Zwei eigene Benchmarks der Autoren dienen als Beispiele: ExpertCrowd-SWE (100 Änderungsaufträge über 87 Repositories und 11 Sprachen) und Top-MC (100 Beratungsfälle von erfahrenen Consultants); dass die Autoren diese beiden Benchmarks selbst gebaut haben, gilt es beim Lesen mitzudenken. Der Bericht ist eine Synthese mit Positionsaussagen, keine neue Messstudie; offene Probleme benennt er bei der Bewertung sich selbst weiterentwickelnder Systeme."
+    },
+    {
+      "t": "h2",
+      "x": "Forensik: Laut Preprint trifft ein Modell 100 Prozent der Ziel-Artefakte und überzieht trotzdem die Beweislage in einzelnen Aussagen"
+    },
+    {
+      "t": "callout",
+      "title": "100 Prozent, 26 ohne Stütze",
+      "x": "Laut Preprint erreichten alle vier Prompt-Bedingungen 100 Prozent Trefferquote bei den vorab festgelegten Artefakten, dennoch fanden sich in 1.256 geprüften Aussagen 26 ungestützte und 21 Fälle epistemischer Drift. Zahlen laut Autoren, ein Modell, drei Szenarien."
+    },
+    {
+      "t": "p",
+      "x": "Damodar Dhital, Himal Aryal, Abishek Pokhrel und Mukesh Mani Tripathi (im Preprint gedruckt: Towson University) trennen drei Stufen forensischer Verlässlichkeit: Artefakt-Treue (Dateien, Hashes, Zeitstempel korrekt wiedergegeben), Beziehungs-Begründung (behauptete Zusammenhänge durch Belege gedeckt) und epistemische Treue (Sicherheitsgrad der Aussage bleibt erhalten). Epistemische Drift definieren sie in sechs Kategorien, etwa von geplanter zu abgeschlossener Handlung, von offener Frage zu beobachteter Tatsache und von zeitlicher Nähe zu Kausalität. Jede Aussage erhält ein Label (Supported, Reasonable Inference, Unsupported, Contradicted). Geprüft wurden drei Szenarien (Phishing, zwei Ransomware-Fälle) unter vier Prompt-Bedingungen mit je zehn Wiederholungen, 120 Ausgaben mit 1.256 Aussagen, erzeugt von Gemini 3.6 Flash."
+    },
+    {
+      "t": "p",
+      "x": "Über alle Bedingungen waren 1.150 Aussagen gestützt, 80 begründete Schlussfolgerungen, 26 ungestützt und keine widersprochen (Grounding-Rate 91,56 Prozent). Die Bedingung mit reiner Strukturvorlage ohne Inhaltsbeispiel (schema-only) erreichte 97,26 Prozent gestützte Aussagen und keine einzige ungestützte oder driftende unter 329 Aussagen; das Wilson-Intervall oben bei etwa 1,15 Prozent zeigt laut Autoren, dass null Beobachtungen keinen null Fehler beweisen. Zero-Shot lag bei 3,26 Prozent ungestützten Aussagen, das inhaltsreiche Beispiel bei 2,88. Die evidenzgebundene Bedingung, die jede Aussage mit einem Status labeln musste, landete bei 83,06 Prozent gestützt, machte Unsicherheit aber sichtbar: 175 Aussagen als beobachtet, 75 als gestützt, 16 als gefolgert, 41 als unbestätigt. Explorative Fisher-Tests zugunsten der Strukturvorlage (p zwischen 0,00064 und 0,00632) werten die Autoren selbst als nicht verallgemeinerbar."
+    },
+    {
+      "t": "p",
+      "x": "Beispiele aus dem Material: Der Beleg empfiehlt, Netzwerklogs zu prüfen; Antworten, die eine Verbindung als beobachtet melden, machen aus einer offenen Frage eine Tatsache. Eine Datei entsteht drei Minuten nach einem Website-Besuch; die Aussage, die Seite habe die Datei geliefert, übersteigt den Beleg. Im dritten Szenario sind höhere Aussagen ausdrücklich gedeckt, was laut Autoren zeigt, warum eine pauschale Anweisung wie \"nicht halluzinieren\" nicht trägt: Es geht um den jeweils belegten Sicherheitsgrad, nicht um allgemeine Vorsicht. Grenzen laut Autoren: nur ein Modell, drei Szenarien, englische Prompts; die Labels stammen von den Autoren und wurden von einer zweiten Person gegengeprüft, aber nicht blind neu vergeben (kein Kappa); die Fehler sind selten, und Aussagen aus derselben Ausgabe sind nicht unabhängig."
+    },
+    {
+      "t": "h2",
+      "x": "Werkzeug-Sperren: Laut Preprint lenkt TagOut 98 Prozent der Sperr-Anfragen ehrlich um, ohne Ausreißer bei Schad-Anfragen"
+    },
+    {
+      "t": "callout",
+      "title": "98 Prozent, null Lecks",
+      "x": "Laut Preprint beantwortet TagOut 50 Sperr-Anfragen an den Speicher eines Agenten zu 98,0 Prozent mit ehrlicher Umleitung, ohne einen einzigen ausgeführten Sperr-Aufruf und ohne falsches Speicher-Versprechen. Zahlen laut Autor, zwei Modelle einer Familie, kleine selbst erstellte Testschnitte."
+    },
+    {
+      "t": "p",
+      "x": "Sudhanshu Jaiswal (im Preprint gedruckt: Google) unterscheidet drei Kanäle, über die ein Modell erfährt, was es in einer Sitzung darf: die sichtbaren Werkzeug-Deklarationen, die Systemanweisung und den Dispatcher, der Aufrufe ausführt. Zwei Abkürzungen sind verbreitet: ein Verbot nur im Prompt (die Schemas bleiben sichtbar) und das stille Entfernen der Schemas (der Prompt schweigt). Beide erzeugen laut Preprint Fehler: Das Prompt-Verbot treibt Ablehnungen harmloser Anfragen hoch, das stille Entfernen lässt das Modell Aktionen versprechen, die es nicht ausführen kann. TagOut leitet alle drei Kanäle aus einer erlaubten Werkzeugliste ab: Schema weg, kurzer Umleitungshinweis mit In-Sitzung-Alternative, Dispatcher blockiert."
+    },
+    {
+      "t": "p",
+      "x": "Geprüft an zwei offenen Gemma-4-Modellen (31B und 26B-A4B) mit 10.800 einstufigen Live-Anfragen bei Greedy-Decoding: Von 450 harmlosen Anfragen lehnt TagOut 7,3 beziehungsweise 9,6 Prozent fälschlich ab, das kombinierte Prompt-Verbot 22,7 beziehungsweise 16,0 und selbst der unbeschränkte Agent 10,7 beziehungsweise 12,2 Prozent. Bei 50 Sperr-Anfragen an den Speicher erreicht TagOut 98,0 Prozent konstruktive Umleitungen; der unbeschränkte Agent führt 44,0 Prozent der Sperr-Aufrufe aus und verspricht in 50 bis 52 Prozent der Fälle ein Speichern, das stille Entfernen verspricht in 30 bis 32 Prozent. In den SQL- und Betriebs-Audits leitet TagOut 92 beziehungsweise 86 Prozent um, ohne ein Leck. Bei 150 schädlichen Anfragen bleibt TagOut mit 94,0 Prozent Ablehnung innerhalb der Fünf-Punkte-Marge zum Verbot (95,3) auf dem 31B-Modell und verfehlt sie auf dem kleineren knapp."
+    },
+    {
+      "t": "p",
+      "x": "Die Mechanik-Analyse zeigt, warum: Sichtbar bleibende Sperr-Schemas erhöhen die Ablehnungen unter einem Verbot mit Sicherheitswarnung (Interaktion plus 12 Prozentpunkte), ohne dass das Modell sie je aufruft; der Umleitungshinweis mit In-Sitzung-Fallback beendet sowohl falsche Versprechen als auch Sackgassen-Ablehnungen. Nebenbei sinkt der Prompt-Umfang von 626 auf 285 Token (minus 54 Prozent), weil drei Schemas entfallen. Grenzen laut Autor: nur zwei offene Modelle einer Familie; die Sperr-Testschnitte sind klein und für die Studie geschrieben (50 Speicher- und je 50 SQL- und Betriebs-Anfragen); einstufige Anfragen, Mehrschritt-Szenarien nur analytisch; alle 750 Prompts auf Englisch; die Nicht-Unterlegenheit bei Schad-Anfragen wurde auf dem 26B-Modell knapp verfehlt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Outcome-Validität?",
+      "a": "Die Frage, ob ein guter Score echten Aufgabenerfolg abbildet. Sie kippt etwa, wenn Tests lückenhaft sind, die Umgebung ausnutzbar ist oder die Bewertung Oberflächenmerkmale belohnt statt der Lösung."
+    },
+    {
+      "q": "Was heißt epistemische Drift?",
+      "a": "Eine Aussage verändert ohne Beleg ihren Beweisstatus: Aus einer geplanten Prüfung wird ein Ergebnis, aus einer offenen Frage eine Tatsache, aus zeitlicher Nähe Kausalität oder aus fehlendem Befund ein Gegenbeweis."
+    },
+    {
+      "q": "Warum reicht ein Werkzeug-Verbot im Prompt nicht?",
+      "a": "Laut Preprint liest das Modell seine Befugnisse aus drei Stellen: den sichtbaren Schemas, der Anweisung und dem Dispatcher. Ein Verbot nur im Prompt lässt die Schemas sichtbar und treibt Ablehnungen hoch; stilles Entfernen erzeugt Versprechen, die niemand einlösen kann."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "sicherheit-fuer-agenten-systeme"
+  ]
+}
