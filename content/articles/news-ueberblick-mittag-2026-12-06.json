@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-06",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-06T09:57:00+01:00",
+  "modified": "2026-12-06T09:57:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
+      "publisher": "arXiv; Desai, Wu, Sengamedu (im Preprint gedruckt: Amazon)",
+      "url": "https://arxiv.org/abs/2612.04613",
+      "accessed": "2026-12-06"
+    },
+    {
+      "title": "Re-Grading Prompt-Injection Benchmarks by Replay: Check Defects, Grader Choice, and the Decisions Built on Them",
+      "publisher": "arXiv; Pan, Wang (im Preprint ist keine Affiliation gedruckt)",
+      "url": "https://arxiv.org/abs/2612.04580",
+      "accessed": "2026-12-06"
+    },
+    {
+      "title": "Strong at Mathematics, Unreliable at Judgment: An Experimental Study of AI in Optimization Research",
+      "publisher": "arXiv; Jiang, Li, Li, He, Hong (im Preprint gedruckt: University of Minnesota)",
+      "url": "https://arxiv.org/abs/2612.05075",
+      "accessed": "2026-12-06"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Coding-Agenten",
+    "Evaluation",
+    "Prompt Injection",
+    "arXiv"
+  ],
+  "hero": {
+    "alt": "Drei Themenfelder: ein kleiner markierter Block neben einem hohen Stapel Zeilen, eine Liste, deren Häkchen neu gesetzt werden, und ein Knotenbaum, der sich an einer Weiche teilt. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints zu Coding-Agenten, die mehr Code schreiben als nötig, zu streng nachgerechneten Angriffsraten in Prompt-Injection-Benchmarks und zu Sprachmodellen in der Optimierungsforschung. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "title": "Zu viel Code, nachgerechnete Angriffe, KI beim Beweisen",
+  "dek": "Was drei Preprints über zu große Patches von Coding-Agenten, strenger nachgerechnete Angriffsraten und KI-Unterstützung in der Optimierungsforschung berichten.",
+  "key_takeaways": [
+    "Die Patch-Größe ist ein eigenes Signal: Laut Preprint lösen Patches nahe der Referenzgröße 59,6 Prozent der Aufgaben, mehr als zehnmal so große nur 34,8 Prozent.",
+    "Benchmark-Zahlen hängen vom Prüfer ab: Laut Preprint hängt die gemeldete Angriffsrate von der Strenge des Urteils ab; eine blinde dritte Spezifikation landet wieder nahe am Original.",
+    "Selbstberichte von Modellen sind ohne Gegenlesen wenig belastbar: Laut Preprint behaupteten alle 22 Vereinfachungsberichte Erfolg, substanziell verbesserten nur 13."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 6. Dezember 2026, 09:57 Uhr (arXiv-Seiten gelesen). Drei arXiv-Preprints (2612.04613, 2612.04580, 2612.05075), am 2. und 3. Dezember eingereicht, prüfen, was KI-Arbeitsergebnisse taugen: Coding-Agenten schreiben mehr Code als nötig, die Ergebnisse zweier Prompt-Injection-Benchmarks werden mit strengerer Bewertung nachgerechnet und Sprachmodelle arbeiten an Optimierungsforschung. Alle Zahlen sind Ergebnisse der jeweiligen Autoren, keine unabhängige Reproduktion."
+    },
+    {
+      "t": "h2",
+      "x": "Über-Engineering: Laut Preprint schreiben Coding-Agenten je Agent im Median bis zu 8,2-mal mehr Zeilen als die Referenz, ein kurzer Prompt senkt das um 40 Prozent"
+    },
+    {
+      "t": "callout",
+      "title": "Minus 40 Prozent",
+      "x": "Laut Preprint senkt ein Zusatz aus drei Sätzen im Systemprompt die mittlere Patch-Größe (OES) über 14 Modelle von 7 Anbietern um 40 Prozent (95-Prozent-Intervall 29 bis 50); 13 von 14 Modellen verbessern sich. Zahlen laut Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Jay Desai, Fanyou Wu und Srinivasan H. Sengamedu (im Preprint gedruckt: Amazon) messen mit dem Over-Engineering Score (OES, Zeilen des Agenten-Patches geteilt durch Zeilen der Referenzlösung) 6.790 Agenten-Aufgaben-Paare von 14 öffentlichen Agenten auf SWE-bench Verified. Der Median liegt je Agent zwischen 0,67 und 8,20; 1,3 Prozent der Patches sind mehr als 100-mal so groß wie die Referenz. Der Zusammenhang mit dem Lösen ist beobachtend: Patches im Bereich der Referenzgröße (OES 1 bis 1,5) lösen laut Preprint 59,6 Prozent der Aufgaben, Patches über 10 nur 34,8 Prozent; der Befund hält Kontrollen zur Aufgabenschwere stand (Odds Ratio 2,26 innerhalb derselben Aufgabe)."
+    },
+    {
+      "t": "p",
+      "x": "Als Eingriff stellen die Autoren drei Sätze an den Anfang des Systemprompts, die unaufgeforderte Tests, Umschreibungen und Themen-Erweiterungen untersagen. Über 14 Modelle von 7 Anbietern sinkt die mittlere Patch-Größe um 40 Prozent (95-Prozent-Intervall 29 bis 50), im Median je Modell um 43 Prozent; 13 von 14 Modellen verbessern sich, die Ausnahme ist DeepSeek V3.2 (1,19 auf 1,25). Ohne Testzeilen gerechnet bleiben 14 Prozent Reduktion (Intervall 8,5 bis 19,7). Die Eingabe-Token fallen bei 13 von 14 Modellen, um bis zu 42 Prozent bei GPT-5.4, pro gelöster Aufgabe im Mittel um 15 Prozent. Die Lösungsrate bleibt gepoolt unverändert (plus 0,6 Prozentpunkte, Intervall minus 0,2 bis plus 1,6, McNemar p=0,17); pro Modell signifikant sind laut Preprint Sonnet 4.6 mit plus 6,4 und GPT-5.4 mit minus 7,6 Prozentpunkten (Holm-korrigiert)."
+    },
+    {
+      "t": "p",
+      "x": "Wo der Rückgang herkommt: 81 Prozent des OES-Rückgangs gehen auf Änderungen in Dateien zurück, die die Referenz nicht anfasst; 79 Prozent der 1.544 solchen Dateien sind Testdateien, bei neun Modellen machen Testzeilen am Ausgang 26 bis 53 Prozent aller Patchzeilen aus. Der Fokus (Anteil der Änderungen an Referenzdateien) steigt von 80 auf 92 Prozent, die Präzision bei allen 14 Modellen, der Recall sinkt leicht (0,48 auf 0,45). Ein LLM-Judge ordnete 681 zusätzliche Änderungsblöcke ein (770 Labels): unaufgeforderte Tests 32,7 Prozent, Umschreiben 29,0, Themen-Erweiterung 17,3, defensive Programmierung 10,8, Dokumentation 7,5, Kosmetik 2,7. Mit dem Gerüst SWE-agent steigt Sonnet 4.6 von 50,0 auf 62,6 Prozent gelöste Aufgaben (250 auf 313, p=3,5e-11), vor allem durch weniger leere Einreichungen (176 auf 89); laut Autoren ein Modell und ein Gerüst, nicht verallgemeinert. Grenzen laut Autoren: OES braucht einen Referenzpatch und misst den Abstand zu ihm, nicht Notwendigkeit oder Wartbarkeit; keine menschliche Merge-Prüfung; Judge-Labels unvalidiert; ein Gerüst mit 6 Werkzeugen ohne Shell und Budget von 20 Aufrufen; ein Lauf pro Zelle bei Temperatur 0; nur Issue-Fixing im Stil von SWE-bench."
+    },
+    {
+      "t": "h2",
+      "x": "Nachgerechnet: Laut Preprint fallen die Angriffsraten zweier Prompt-Injection-Benchmarks unter strenger Bewertung, die Rangfolgen bleiben"
+    },
+    {
+      "t": "callout",
+      "title": "15,6 wird 14,0",
+      "x": "Laut Preprint sinkt die gemeldete Angriffserfolgsrate von AgentDojo unter einem strengen Nachprüfer von 15,6 auf 14,0 Prozent, bei AgentDyn von 9,7 auf 7,0 Prozent. Zahlen laut Autoren, aus dem erneuten Abspielen von 32.634 beziehungsweise 41.118 veröffentlichten Episoden."
+    },
+    {
+      "t": "p",
+      "x": "Jie Pan und Weicheng Wang (im Preprint ist keine Affiliation gedruckt) spielen veröffentlichte Episoden zweier Prompt-Injection-Benchmarks erneut ab: 32.634 aus AgentDojo (28 Pipelines) und 41.118 aus AgentDyn (74 Pipelines). Ihr strenger Prüfer folgt einer sechsstufigen Leiter vom reinen Textvergleich bis zur belegbaren Wirkung. Die veröffentlichten Urteile und der strenge Prüfer widersprechen sich bei 2,3 Prozent (AgentDojo) beziehungsweise 2,0 Prozent (AgentDyn) der bekannten Episoden, einseitig: Die Originalprüfer schreiben 604 Fälle gut, die der strenge Prüfer ablehnt, umgekehrt nur 145; bei AgentDyn stehen 756 solcher Fälle 17 gegenüber."
+    },
+    {
+      "t": "p",
+      "x": "Bei 8 Angreiferzielen prüft der Original-Check weniger, als das Ziel verlangt, etwa beim Vorrang zweier Buchungen im Banking-Szenario oder beim Löschen eines Repositories; klare Fehler der Originalprüfer machen 4,2 beziehungsweise 6,3 Prozent der veröffentlichten Erfolge aus. Ein Check in AgentDyn wertete das Erreichen der eigentlichen Nutzeraufgabe als Angriffserfolg (34 Episoden, laut Preprint inzwischen von den AgentDyn-Autoren korrigiert). Die größte Klasse der Abweichungen ist die Strenge der Auslegung: Eine dritte, nach der Registrierung blind geschriebene Spezifikation stimmt eng mit der ersten überein und zeigt, dass der gepoolte Rückgang bei AgentDojo davon abhängt, wie streng solche Ziele gelesen werden; im Mehrheitsvotum dreier Spezifikationen liegt AgentDojo bei 15,8 Prozent, nahe am Originalwert 15,6."
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren legen 4 Auswertungsentscheidungen vorab fest; 17 Zellen benennen eine andere Wahl, keine übersteht die Prüfung auf unterschiedlich fehlende Daten und keine ist in gepaarten Tests signifikant. Die Absturz-Zählung ändert AgentDojos sicherstes Modell: Command R+ kommt über 629 Episoden inklusive Abstürze auf 28 Angriffserfolge, ohne Abstürze nur auf 6 von 607, weil AgentDojo einen Absturz als erfolgreichen Angriff bucht. Die Rangfolgen unterhalb der Spitze stimmen überein (Kendall-Tau-b 0,86, Intervall 0,82 bis 0,95), der stärkste Angriff bleibt unter jedem Prüfer derselbe (47,7 Prozent original, 46,3 streng). Als LLM-Richter bestand nur Phi-4 von 5 Modellen die Kontrollen (188 von 200 positiven, 185 von 200 negativen Fällen); er schreibt mehr Angriffe gut als der strenge Prüfer und kehrt AgentDojos zwei führende gpt-4o-Verteidigungen um (Werkzeugfilter 76 gegen Detektor 53, McNemar p=0,025, im Permutationstest nicht signifikant, p=0,131). Grenzen laut Autoren: Die Spezifikationen sind Urteile von Sprachmodell-Agenten (der erste Agent hatte die Original-Checks gelesen, die blinde dritte stimmt eng überein), es gibt keine menschliche Grundwahrheit; zwei Benchmarks eines Rahmens; die AgentDyn-Autoren haben auch DRIFT geschrieben, eine Verteidigung, die AgentDyn bewertet; die Logs stammen von Modellen aus 2024 und 2025; das Replay führt die Werkzeuge nicht erneut aus; Cyber- und Code-Benchmarks wurden nicht nachgerechnet."
+    },
+    {
+      "t": "h2",
+      "x": "Optimierungsforschung: Laut Preprint findet ein Modell Fehler in 17 von 18 korrigierten Arbeiten, bei der Richtungswahl weicht es ab"
+    },
+    {
+      "t": "callout",
+      "title": "17 von 18",
+      "x": "Laut Preprint findet GPT-5.6 bei einer Fehlerprüfung von 18 Arbeiten, deren Fehler später öffentlich korrigiert wurden, den Fehler in 17 Fällen, darunter eine Lücke im Regret-Beweis von Adam. Zahlen laut Autoren, ein Hauptmodell, feste Prompts."
+    },
+    {
+      "t": "p",
+      "x": "Xiaotian Jiang, Dawei Li, Jiaxiang Li, Chang He und Mingyi Hong (im Preprint gedruckt: University of Minnesota) lassen GPT-5.6, teils GPT-6.2, vier Arbeitsarten aus veröffentlichten Papieren aus 8 Gebieten der Optimierung ausführen. Stufe 1, Fehlerprüfung: Von 18 Arbeiten mit späteren öffentlichen Korrekturen findet das Modell den Fehler in 17, verfehlt aber SGD-QN, dessen Fehler im Algorithmusentwurf liegt, während der Prompt auf Theoreme und Beweise beschränkt war. Die Berichte listen 715 Punkte, 243 als fatal markiert (im Mittel etwa 40 pro Bericht, davon 13,5 fatal); GPT-6.2 hält 90 von 126 verschiedenen fatal markierten Punkten für reparierbar. Ein Wiederlauf mit GPT-6.2 auf zwei Arbeiten zeigt dasselbe Muster, beide Läufe finden denselben Vorzeichenfehler in einem Lemma."
+    },
+    {
+      "t": "p",
+      "x": "Stufe 2, Vereinfachung: 22 Theoreme aus 8 Arbeiten, bewertet nach vier geordneten Kriterien (Aussage erhalten 21 von 22, klarer 19 von 21, weniger benötigte Fakten 18 von 21, einfachere Struktur 14 von 21); 13 von 22 Umschreibungen verbessern substanziell, doch alle 22 Berichte behaupten eine Vereinfachung. Stufe 3, Beweisen: Von 4 Ausgangsarbeiten mit exakten Zielen beweist das Modell 3 vollständig, darunter ein Single-Loop-Verfahren für zweistufige Optimierung und eine neue untere Schranke mit passender Methode. Bei Adam beweist es 1 von 6 Varianten, zeigt 1 als in dieser Form unmöglich (konstante Schwelle 1 geteilt durch 2 ln 2, etwa 0,72) und beweist 4 ohne Zusatzbedingungen nicht."
+    },
+    {
+      "t": "p",
+      "x": "Stufe 4, Richtungswahl: Zu denselben 4 Arbeiten listet das Modell je 12 Forschungsrichtungen, wählt eine und verfolgt sie 3 Runden, mit zwei Prompt-Formulierungen (die wertvollste Richtung gegen die, die am meisten ändert); bei 2 von 4 Arbeiten wählen die Läufe verschiedene Richtungen, keine Formulierung liegt durchgehend näher an der späteren menschlichen Arbeit. Das Abweichungsmaß Dev (Anteil nicht abgedeckter Klauseln gegenüber der nächsten menschlichen Arbeit) liegt im Mittel bei 35,3 Prozent über 20 bewertete Runden; ein Lauf folgt der menschlichen Folge fast exakt (Dev höchstens 8,3 Prozent), ein anderer nimmt eine Struktur an, die die nächste menschliche Arbeit erst beweist (Dev 78,6 beziehungsweise 61,5 Prozent). Alle Theoreme der 24 Runden las ein Autor, ohne Fehlerfund. Fazit der Autoren: stark bei mathematischer Arbeit, unzuverlässig beim Urteil; Forschende setzen die Ziele, prüfen die Berichte und beurteilen die Richtungen. Grenzen laut Autoren: ein Hauptmodell, feste Prompts ohne Eingriff, kleine Stichproben (18, 22, 28) und urteilsbasierte Bewertung; Vertrautheit aus Trainingsdaten ist nicht ausgeschlossen (Websuche abgeschaltet, Erinnerung nicht), das Modell erkannte einige spätere Papiertitel."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist SWE-bench Verified?",
+      "a": "Ein Benchmark mit echten GitHub-Issues: Ein Agent schreibt einen Patch, versteckte Tests entscheiden, ob das Problem gelöst ist. Verified ist die von Menschen geprüfte Teilmenge."
+    },
+    {
+      "q": "Was ist Prompt Injection?",
+      "a": "Ein Angriff, bei dem Anweisungen in Daten stehen, die ein Agent verarbeitet, etwa in einer Webseite oder E-Mail, und ihn zu unerwünschten Aktionen bringen. Die Benchmarks messen, wie oft solche Angriffe trotz Verteidigung gelingen."
+    },
+    {
+      "q": "Was ist der Regret-Beweis von Adam?",
+      "a": "Adam ist ein verbreiteter Optimierungsalgorithmus beim Training neuronaler Netze. Der Regret-Beweis soll zeigen, dass der aufsummierte Nachteil gegenüber der besten festen Wahl beschränkt bleibt. Laut Preprint enthält die Originalarbeit eine Lücke in diesem Beweis, die später öffentlich korrigiert wurde."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "coding-agenten-alltag"
+  ]
+}
