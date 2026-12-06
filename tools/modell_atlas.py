@@ -266,11 +266,13 @@ def render(out='.'):
         bench_html += '</section>'
 
         crumb = '<nav class="ma-breadcrumb" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/modell-atlas">Modell-Atlas</a> / %s</nav>' % E(m['name'])
+        tl = m.get('tool_link')
+        tool_html = ('<p class="ma-stand">Externer Verzeichnis-Eintrag zum Werkzeug: <a href="%s" rel="noopener">%s im KI-Toolnavigator</a> (kuratiertes deutsches Verzeichnis, Funktionen, Preise und DSGVO-Einordnung)</p>' % (E(tl['url']), E(tl['label']))) if tl else ''
         body = (crumb + '<div class="ma-topline">Modell-Atlas · %s</div><h1>%s</h1><p class="ma-lead">%s</p>'
-                '<p class="ma-stand">Anbieter: %s · Quellenstand: %s · <a href="%s">Ausführliches Porträt im KI-Verzeichnis</a></p>'
+                '<p class="ma-stand">Anbieter: %s · Quellenstand: %s · <a href="%s">Ausführliches Porträt im KI-Verzeichnis</a></p>%s'
                 '<div class="ma-layout"><div>%s%s%s%s</div><aside><section class="ma-panel"><h2>Steckbrief</h2><dl class="ma-facts">%s</dl></section>%s</aside></div>') % (
             E(ACCESS[m['access']]), E(m['name']), E(m['summary']),
-            E(p['name']), d['reviewed'], E(m['portrait']),
+            E(p['name']), d['reviewed'], E(m['portrait']), tool_html,
             price_html, license_html, priv_html, bench_html, facts_html, refs(keys))
         page('/modell-atlas/' + m['slug'], m['name'] + ': Preis, Lizenz, Benchmarks und Datenschutz', m['summary'], body,
              {'@context':'https://schema.org','@type':'Article','headline':m['name']+' im Modell-Atlas','description':m['summary'],
