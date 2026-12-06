@@ -23,6 +23,7 @@ def render(port, year):
         '<div><h4>Redaktion</h4><a href="/ueber">Über das Magazin</a><a href="/redaktion">Redaktion</a><a href="/transparenz">KI-Transparenz</a><a href="/korrekturen">Korrekturen</a><a href="/quellen">Quellen</a></div>'
         '<div><h4>Rechtliches</h4><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://philipp-paulik.de">Philipp Paulik</a></div>'
         '</div></div>'
+        '<p class="proj"><b>Schwesterseite:</b> <a href="https://intelligenz-welt.de">Intelligenz Welt (intelligenz-welt.de), deutschsprachiges KI-Magazin</a></p>'
         '<p class="proj"><b>Projekte von Philipp Paulik:</b> <a href="https://pblock.philipp-paulik.de">pBlock</a> · <a href="https://custmtab.philipp-paulik.de">cust*m Tab</a> · <a href="https://zwep.philipp-paulik.de">ZWEP</a> · <a href="https://flower.philipp-paulik.de">Flower</a> · <a href="https://ct.philipp-paulik.de">ct</a> · <a href="https://plane.philipp-paulik.de">plane</a></p>'
         '<p class="note">Beiträge entstehen mit KI-Unterstützung und sind bewusst allgemein gehalten. Preise, Versionen und Rechtslage ändern sich: Prüfe wichtige Angaben bei der Quelle. © %s Philipp Paulik</p></div></footer>' % year)
 
