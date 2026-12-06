@@ -1,0 +1,234 @@
+{
+  "slug": "granite-docling-v2-2b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Granite Docling V2 2B: Seitenbilder werden strukturiertes Markup",
+  "dek": "IBMs 2,2B-Modell übersetzt eine Seite direkt nach DocLang: 95,8 Prozent Zeichengenauigkeit über 20.502 Testseiten, etwa zehn Seiten pro Sekunde auf einer H100.",
+  "published": "2026-12-06T07:00:00+01:00",
+  "modified": "2026-12-06T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "IBM",
+    "Granite",
+    "Docling",
+    "Dokumenten-KI",
+    "OCR"
+  ],
+  "key_takeaways": [
+    "Granite Docling V2 2B übersetzt Seitenbilder direkt nach DocLang, ein Markup mit Typ, Position und Lesereihenfolge; 2,2 Mrd. Parameter, Apache 2.0, Repo seit 23. November 2026 [1][2].",
+    "Laut Karte 95,8 Prozent Zeichengenauigkeit über 20.502 Seiten aus zehn Prüfständen, vor dots.mocr (93,5) und MinerU 2.5 Pro (93,0); Hersteller-Grundwahrheit, zwei interne Prüfstände [1].",
+    "Durchsatz laut Karte: 10,1 Seiten pro Sekunde auf einer H100 mit MTP-Entwurf, 6,8 ohne [1].",
+    "Aufgaben-Prompts liefern nur Tabellen, Formeln oder Text mit Layout; freie Anweisungen versteht das Modell nicht [1]."
+  ],
+  "hero": {
+    "alt": "Eigene Datentafel zu Granite Docling V2 2B: 95,8 Prozent Zeichengenauigkeit, 2,2 Mrd. Parameter, 10,1 Seiten pro Sekunde.",
+    "caption": "Granite Docling V2 2B: Kennzahlen aus der Modellkarte von IBM [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "ibm-granite/granite-docling-v2-2b (Modellkarte)",
+      "publisher": "IBM / Hugging Face",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "HF-API-Metadaten zu ibm-granite/granite-docling-v2-2b",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/ibm-granite/granite-docling-v2-2b",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "Granite Docling V2: Technical Report (arXiv 2611.37727, Abstract)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.37727",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Das Docling-Team bei IBM hat Granite Docling V2 2B veröffentlicht, ein kompaktes Vision-Language-Modell, das ein Seitenbild direkt in DocLang übersetzt, ein Markup mit Typ, Position und Lesereihenfolge jedes Elements. Das Repo besteht seit dem 23. November 2026, die Lizenz ist Apache 2.0. Das Modell folgt auf SmolDocling und Granite-Docling 258M. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was DocLang leistet"
+    },
+    {
+      "t": "p",
+      "x": "DocLang ist ein XML-Vokabular für Dokumente: Jedes Element öffnet mit seinem Typ, dann der Bounding-Box als vier Ortstoken auf einem 512-mal-512-Raster, dann dem Inhalt. Tabellen nutzen OTSL-Zelltoken und behalten Kopf- und verbundene Zellen, Formeln stehen als LaTeX im Text, Bilder behalten Typ, Bildunterschrift und den aufgedruckten Text. Jeder Tag und jede Koordinate ist ein einzelner Token, sodass eine Seitenstruktur deutlich weniger Token kostet als HTML. Das Ergebnis lässt sich verlustfrei in ein DoclingDocument und von dort nach Markdown, HTML oder JSON wandeln. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Über Aufgaben-Prompts steuert man, was das Modell ausgibt: <doclang> [<table>] liefert nur Tabellen, [<formula>] nur Formeln, [<detailed>] zusätzlich Bildbeschreibungen. Die Syntax ist streng (ein Leerzeichen, Aufgaben in eckigen Klammern); freie Anweisungen versteht das Modell nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Modellgröße im Detail"
+    },
+    {
+      "t": "p",
+      "x": "Die 2,2 Mrd. Parameter setzen sich laut Karte aus dem SigLIP2-Sehencoder (414 Mio.), einem Konnektor (55 Mio.), dem Granite-4.0-Sprachdecoder (1.460 Mio.) und den Token-Einbettungen (274 Mio.) zusammen. Der Ausgabekopf hat eigene Gewichte (mit ihm 2,48 Mrd.), drei MTP-Köpfe für spekulative Dekodierung (208 Mio.) liegen im Checkpoint, der Hub zählt daher 2,68 Mrd. Gewichte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hersteller-Werte zeigen"
+    },
+    {
+      "t": "p",
+      "x": "IBM misst die Zeichengenauigkeit des gesamten Seitentexts (Content 1-NED) über zehn Prüfstände mit zusammen 20.502 Seiten. Granite Docling V2 2B erreicht im gewichteten Mittel 95,8 Prozent, vor dots.mocr (93,5), MinerU 2.5 Pro (93,0) und Nemotron 3.5 Parse (91,6); der Vorgänger mit 258M liegt bei 76,7. Auf einzelnen Prüfständen führen andere: OmniDocBench 1.6 gewinnt MinerU 2.5 Pro (97,2 gegen 95,6), olmOCR-Bench dots.mocr (98,3 gegen 98,2). [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wichtig ist IBMs eigener Vorbehalt: Die Grundwahrheit wurde nach DocLang konvertiert und von Hand überarbeitet, ein Scorer und ein Konvertierungspfad für alle Systeme. Die Werte sind damit nicht mit den Original-Leaderboards vergleichbar, und zwei der zehn Prüfstände (DocLayNet v2, Creative Layouts) sind intern und nicht veröffentlicht. Der Stand der Werte ist der 26. November 2026. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Zeichengenauigkeit über 20.502 Seiten (gewichtetes Mittel)",
+      "alt": "Balkendiagramm: Granite Docling V2 2B 95,8, V2 500M 94,0, dots.mocr 93,5, MinerU 2.5 Pro 93,0, Nemotron 3.5 Parse 91,6, Granite-Docling 258M 76,7.",
+      "caption": "Herstellerangaben aus der Modellkarte (IBM, 06.12.2026): Content 1-NED, gewichtet über zehn Prüfstände, davon zwei interne. Nicht mit Original-Leaderboards vergleichbar [1].",
+      "labels": [
+        "Granite Docling V2 2B",
+        "Granite Docling V2 500M",
+        "dots.mocr",
+        "MinerU 2.5 Pro",
+        "Nemotron 3.5 Parse",
+        "Granite-Docling 258M"
+      ],
+      "series": [
+        {
+          "name": "Content 1-NED in Prozent",
+          "values": [
+            95.8,
+            94.0,
+            93.5,
+            93.0,
+            91.6,
+            76.7
+          ]
+        }
+      ],
+      "y_label": "Prozent",
+      "x": "System"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfstand",
+        "GD V2 2B",
+        "GD V2 500M",
+        "dots.mocr",
+        "MinerU 2.5 Pro"
+      ],
+      "rows": [
+        [
+          "OmniDocBench 1.6",
+          "95,6",
+          "93,6",
+          "96,0",
+          "97,2"
+        ],
+        [
+          "DocLayNet v1",
+          "98,2",
+          "97,3",
+          "98,6",
+          "97,6"
+        ],
+        [
+          "MDPBench",
+          "92,5",
+          "83,3",
+          "92,4",
+          "89,6"
+        ],
+        [
+          "ParseBench",
+          "96,5",
+          "94,5",
+          "95,6",
+          "94,9"
+        ],
+        [
+          "ParseBench v2",
+          "92,6",
+          "91,1",
+          "88,3",
+          "86,8"
+        ],
+        [
+          "olmOCR-Bench",
+          "98,2",
+          "96,9",
+          "98,3",
+          "97,8"
+        ],
+        [
+          "RealDocBench",
+          "91,3",
+          "87,5",
+          "78,8",
+          "81,5"
+        ],
+        [
+          "VAREX",
+          "97,7",
+          "95,7",
+          "87,8",
+          "89,3"
+        ],
+        [
+          "Alle (20.502 Seiten)",
+          "95,8",
+          "94,0",
+          "93,5",
+          "93,0"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Durchsatz"
+    },
+    {
+      "t": "p",
+      "x": "Auf einer H100 80GB verarbeitet das 2B-Modell laut Karte 10,1 Seiten pro Sekunde mit MTP-Entwurf (6,8 ohne), das 500M-Modell 18,5. Unter den Fremdsystemen der Tabelle ist nur Nemotron 3.5 Parse schneller (20,4); es liegt bei der Genauigkeit mit 91,6 gegen 95,8 hinter dem 2B-Modell. Gemessen wurde Ende zu Ende über 2.078 ParseBench-Seiten, jedes System mit den Einstellungen seiner Modellkarte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Granite Docling V2 2B hat in IBMs Dokumenten-Vergleich den höchsten Gesamtwert und ist laut Karte schneller als alle Fremdsysteme der Durchsatztabelle außer Nemotron 3.5 Parse, das bei der Genauigkeit zurückliegt. Praktisch zählt die Kombination: strukturiertes Markup mit Positionen, Prompts für Teilaufgaben, Apache-2.0 und Betrieb in Transformers, vLLM und MLX. Die Zahlen bleiben Herstellerangaben mit eigener Grundwahrheit; wer vergleichen will, sollte den Docling Benchmark Explorer mit den Seiten-Einzelergebnissen heranziehen."
+    }
+  ],
+  "method": "Recherche am 6. Dezember 2026 gegen 6:08 Uhr UTC (7:08 Uhr MEZ): Modellkarte von ibm-granite/granite-docling-v2-2b (vollständig gelesen, inklusive Prompts, Parameter-Aufschlüsselung, Evaluation und Durchsatz), HF-API-Metadaten, arXiv-Abstract 2611.37727. Alle Messwerte stammen vom Hersteller; eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Genauigkeits- und Durchsatzwerte stammen von der Modellkarte von IBM, mit vom Hersteller konvertierter und überarbeiteter Grundwahrheit; zwei der zehn Prüfstände sind intern. Der Technical Report wurde nur über seine arXiv-Seite gelesen, nicht im Volltext. Eigene Testläufe haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist Granite Docling V2 2B?",
+      "a": "Ein 2,2-Mrd.-Parameter-Vision-Language-Modell von IBM, das ein Seitenbild in DocLang übersetzt: Text, Tabellen, Formeln, Bilder und Layout mit Position und Lesereihenfolge. Apache 2.0, Repo seit 23. November 2026."
+    },
+    {
+      "q": "Was ist DocLang?",
+      "a": "Ein XML-Vokabular für Dokumente. Jedes Element trägt Typ, Bounding-Box als Ortstoken und Inhalt; Tabellen behalten ihre Zellstruktur, Formeln stehen als LaTeX. Das Ergebnis konvertiert verlustfrei nach Markdown, HTML oder JSON."
+    },
+    {
+      "q": "Wie genau ist es?",
+      "a": "Nach IBMs Messung 95,8 Prozent Zeichengenauigkeit im gewichteten Mittel über 20.502 Seiten, vor allen verglichenen Systemen. Die Grundwahrheit stammt vom Hersteller selbst, die Werte sind nicht mit Original-Leaderboards vergleichbar."
+    },
+    {
+      "q": "Kann es nur Tabellen oder Formeln lesen?",
+      "a": "Ja, über Aufgaben-Prompts wie <doclang> [<table>] oder [<formula>]. Die Syntax ist exakt einzuhalten; freie Anweisungen versteht das Modell nicht."
+    }
+  ],
+  "related": [
+    "ocria-1-analyse",
+    "bildverstaendnis-praxis",
+    "hugging-face-lesen"
+  ]
+}

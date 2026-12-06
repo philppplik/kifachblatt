@@ -1,0 +1,269 @@
+{
+  "slug": "minicpm5-15b-a2-5b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "MiniCPM5-15B-A2.5B: Agenten-MoE für Telefon und PC",
+  "dek": "15 Mrd. Parameter, 2,5 Mrd. aktiv: OpenBMBs On-Device-MoE liegt laut Karte im Gesamtschnitt vor Qwen3.6-35B-A3B und erreicht 30 Token/s auf dem iPhone.",
+  "published": "2026-12-06T07:00:00+01:00",
+  "modified": "2026-12-06T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenBMB",
+    "MiniCPM",
+    "MoE",
+    "On-Device",
+    "Agenten"
+  ],
+  "key_takeaways": [
+    "MiniCPM5-15B-A2.5B ist OpenBMBs On-Device-Agenten-MoE: 15 Mrd. Parameter, 2,5 Mrd. aktiv, 160 Experten, Apache-2.0, Repo seit 18. November 2026 [1][2].",
+    "Laut Karte Platz 1 unter den verglichenen MoE-Modellen auf 22 von 36 Prüfständen, Schnitt 64,4 vor Qwen3.5-27B (63,2) und Qwen3.6-35B-A3B (59,9); Herstellerangaben [1].",
+    "Auf dem iPhone 18 Pro Max meldet die Karte 30 Token/s bei rund 3 GB Speicher dank vorgeladener Experten (LES 1.0) [1].",
+    "Post-Training: JustRL-II-Lehrer plus Destillation von 22 Spezialisten (MOPD), laut Karte plus 7,85 Punkte auf Agenten-Prüfständen gegenüber SFT [1]."
+  ],
+  "hero": {
+    "alt": "Eigene Datentafel zu MiniCPM5-15B-A2.5B: 15 Mrd. Parameter mit 2,5 Mrd. aktiv, 64,4 im Schnitt über 36 Prüfstände, 30 Token/s auf dem iPhone.",
+    "caption": "MiniCPM5-15B-A2.5B: Kennzahlen aus der Modellkarte von OpenBMB [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "openbmb/MiniCPM5-15B-A2.5B (Modellkarte)",
+      "publisher": "OpenBMB / Hugging Face",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "HF-API-Metadaten zu openbmb/MiniCPM5-15B-A2.5B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/openbmb/MiniCPM5-15B-A2.5B",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "MiniCPM4: Ultra-Efficient LLMs on End Devices (arXiv 2506.07900, Abstract)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2506.07900",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenBMB hat mit MiniCPM5-15B-A2.5B ein MoE-Modell veröffentlicht, das ausdrücklich für Agenten auf dem eigenen Gerät gebaut ist: Telefon, PC, Edge-Hardware. Das Repo besteht seit dem 18. November 2026, die Gewichte stehen unter Apache-2.0. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Architektur: wenig aktiv, viel Reserve"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell hat 28 Schichten, 15 Mrd. Parameter insgesamt und 2,5 Mrd. aktive pro Token. Schicht 0 ist ein dichtes MLP (8192 Zwischengröße), die Schichten 1 bis 27 sind MoE mit 160 Experten à 512, aktiv sind 16 geroutete plus 1 geteilter. Die Aufmerksamkeit läuft als GQA mit 32 Query- und 2 KV-Köpfen (Kopfdimension 128), der Kontext umfasst 524.288 Token, das Vokabular 130.560. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb auf dem Telefon setzt OpenBMB auf LES 1.0, ein System, das die benötigten Experten vorhersagt und vorlädt. Ein natives Prefetch-Routing-Training soll die Treffergenauigkeit dieser Vorhersage um durchschnittlich etwa 11 Prozent verbessern. Auf einem iPhone 18 Pro Max nennt die Karte 52 Token/s ohne Speicherlimit und 30 Token/s bei rund 3 GB Speicherverbrauch. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hersteller-Werte zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte vergleicht das Modell auf 36 Prüfständen mit zehn MoE- und Dense-Baselines bis 35B und meldet unter den verglichenen MoE-Modellen den ersten Platz auf 22 davon. Im Schnitt über alle 36 erreicht MiniCPM5 64,4, vor Qwen3.5-27B (63,2), Qwen3.6-27B (63,0) und Qwen3.6-35B-A3B (59,9) - ein MoE mit mehr als doppelt so vielen Parametern. Besonders weit vorn liegt es bei Beweisen (IMO-ProofBench 64,1 gegen 19,5 bis 35,8) und bei Agenten-Aufgaben wie AutomationBench (26,2 gegen 8,3 für Qwen3.6-35B-A3B). [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Bild ist nicht durchgehend: Bei MMLU-Pro (83,5) liegt es hinter den 27B-Modellen (85,7/85,8), ebenso bei MultiChallenge (53,5 gegen bis zu 62,8 bei den großen Baselines) und bei IFBench (64,3 gegen 65,3 bis 83,7). OpenBMB meldet zudem eine offizielle Goldmedaille beim Finale der Chinesischen Mathematik-Olympiade 2026 (123 von 126 Punkten) und bei der IMO 2026 eine Selbstauswertung von 32 Punkten, über der Gold-Grenze von 29; der IMO-Wert ist keine offizielle Wertung. Auf dem AA-Index steht das Modell laut Karte mit 11 Punkten auf Platz 1 unter den Modellen bis 20B. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Schnitt über 36 Prüfstände laut Karte",
+      "alt": "Balkendiagramm: MiniCPM5 64,4, Qwen3.5-27B 63,2, Qwen3.6-27B 63,0, Muse-Glimmer-30B 61,5, Qwen3.6-35B-A3B 59,9, Qwen3.5-9B 53,7.",
+      "caption": "Herstellerangaben aus der Vergleichsgrafik der Modellkarte (OpenBMB, 06.12.2026); Mittel über 36 Prüfstände. Eigene Messung liegt nicht vor [1].",
+      "labels": [
+        "MiniCPM5-15B-A2.5B",
+        "Qwen3.5-27B",
+        "Qwen3.6-27B",
+        "Muse-Glimmer-30B",
+        "Qwen3.6-35B-A3B",
+        "Qwen3.5-9B"
+      ],
+      "series": [
+        {
+          "name": "Schnitt über 36 Prüfstände",
+          "values": [
+            64.4,
+            63.2,
+            63.0,
+            61.5,
+            59.9,
+            53.7
+          ]
+        }
+      ],
+      "y_label": "Punkte",
+      "x": "Modell"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfstand",
+        "MiniCPM5-15B-A2.5B",
+        "Qwen3.6-35B-A3B",
+        "Qwen3.6-27B",
+        "Muse-Glimmer-30B"
+      ],
+      "rows": [
+        [
+          "Schnitt (36 Prüfstände)",
+          "64,4",
+          "59,9",
+          "63,0",
+          "61,5"
+        ],
+        [
+          "MMLU-Pro",
+          "83,5",
+          "84,7",
+          "85,7",
+          "83,4"
+        ],
+        [
+          "GPQA-Diamond",
+          "84,4",
+          "84,1",
+          "84,2",
+          "82,9"
+        ],
+        [
+          "AIME 2026",
+          "95,8",
+          "89,2",
+          "94,4",
+          "93,1"
+        ],
+        [
+          "IMO-ProofBench",
+          "64,1",
+          "28,0",
+          "35,8",
+          "35,8"
+        ],
+        [
+          "LiveCodeBench v6",
+          "82,1",
+          "73,0",
+          "79,4",
+          "83,4"
+        ],
+        [
+          "SWE-Bench Verified",
+          "68,4",
+          "67,8",
+          "70,7",
+          "72,0"
+        ],
+        [
+          "SWE-Bench Pro Verified",
+          "52,2",
+          "47,3",
+          "50,6",
+          "44,9"
+        ],
+        [
+          "Terminal-Bench v2.1",
+          "50,2",
+          "44,9",
+          "60,7",
+          "50,2"
+        ],
+        [
+          "BFCL v4",
+          "65,1",
+          "64,4",
+          "65,6",
+          "60,9"
+        ],
+        [
+          "AutomationBench v1.0.6",
+          "26,2",
+          "8,3",
+          "14,5",
+          "14,3"
+        ],
+        [
+          "τ³-Bench Telecom",
+          "96,9",
+          "97,4",
+          "92,3",
+          "75,2"
+        ],
+        [
+          "LongBench v2 128K",
+          "51,1",
+          "59,4",
+          "61,2",
+          "58,9"
+        ],
+        [
+          "MultiChallenge",
+          "53,5",
+          "56,1",
+          "59,2",
+          "58,5"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Training: RL-Lehrer, dann zusammengeführt"
+    },
+    {
+      "t": "p",
+      "x": "Das Training folgt OpenBMBs gestufter UltraData-Datenverwaltung: Vortraining, Mid-Training, dann umfangreiches Post-Training. Dort nutzt OpenBMB JustRL-II für Reinforcement Learning in synthetischen interaktiven Umgebungen; danach führt eine Multi-Teacher-Destillation (MOPD) 22 spezialisierte Lehrer in einem Modell zusammen. Laut Karte bringt RL plus OPD gegenüber der SFT-Basis im Mittel 7,85 Punkte auf den Agenten-Prüfständen. Teile der Trainingsdaten sind offen, darunter Ultra-FineWeb, UltraData-Code und UltraData-Math. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Betrieb und Agenten-Anbindung"
+    },
+    {
+      "t": "p",
+      "x": "Unterstützt werden Transformers (ab 5.25.0), vLLM, SGLang, llama.cpp, Ollama, LM Studio, MLX und LiteRT-LM; für SGLang empfiehlt die Karte den Einsatz bei Tool Calling. Als Agenten-Harnesses nennt sie Codex, Claude Code, DeepSeek Harness und WorkBuddy. OpenBMB stellt außerdem Kochbücher und Agenten-Skills für Deployment und Feintuning bereit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "MiniCPM5-15B-A2.5B setzt auf geringe aktive Parameter für Geschwindigkeit, viele Experten für Kapazität und ein Trainingsrezept, das 22 Spezialisten in ein Modell destilliert. Dass es im Schnitt vor deutlich größeren MoE-Modellen liegt, ist eine Herstellerangabe mit selbst gewählter Benchmark-Mischung; unabhängige Messungen stehen aus. Wer Agenten lokal halten will, findet hier ein Modell mit Werkzeug- und Langkontext-Angaben, die sich an größeren Modellen messen; ob sie im Alltag tragen, zeigen erst eigene Tests."
+    }
+  ],
+  "method": "Recherche am 6. Dezember 2026 gegen 6:08 Uhr UTC (7:08 Uhr MEZ): Modellkarte von openbmb/MiniCPM5-15B-A2.5B (vollständig gelesen, inklusive Architektur, Trainingsrezept, Benchmark-Grafik und Limitations), HF-API-Metadaten, arXiv-Abstract 2506.07900 (MiniCPM4-Report). Alle Messwerte stammen vom Hersteller; eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Benchmark- und Geschwindigkeitswerte stammen aus der Modellkarte von OpenBMB mit selbst gewählten Prüfständen und Baselines; der IMO-Wert ist eine Selbstauswertung. Die Vergleichswerte wurden aus der SVG-Grafik der Karte ausgelesen. Eigene Testläufe haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist MiniCPM5-15B-A2.5B?",
+      "a": "Ein MoE-Modell von OpenBMB mit 15 Mrd. Parametern (2,5 Mrd. aktiv), gebaut für Agenten auf eigenen Geräten. Apache-2.0, Repo seit dem 18. November 2026."
+    },
+    {
+      "q": "Läuft es wirklich auf dem Telefon?",
+      "a": "Laut Karte ja: 30 Token/s auf einem iPhone 18 Pro Max bei rund 3 GB Speicher, 52 Token/s ohne Speicherlimit. Das sind Herstellerangaben ohne unabhängige Messung."
+    },
+    {
+      "q": "Wie gut ist es im Vergleich?",
+      "a": "Nach Hersteller-Vergleich auf 36 Prüfstände Platz 1 auf 22 davon und im Schnitt vor Qwen3.6-35B-A3B (64,4 zu 59,9). Bei Wissens- und Anweisungstests liegt es teils hinter 27B-Modellen."
+    },
+    {
+      "q": "Stimmt die Olympiade-Goldmedaille?",
+      "a": "Beim CMO-Finale 2026 meldet OpenBMB eine offizielle Goldmedaille mit 123 von 126 Punkten. Der IMO-2026-Wert (32 Punkte, über der Gold-Grenze) ist dagegen eine Selbstauswertung des Herstellers."
+    }
+  ],
+  "related": [
+    "mistral-large-4-analyse",
+    "coding-agenten-alltag",
+    "hugging-face-lesen"
+  ]
+}
