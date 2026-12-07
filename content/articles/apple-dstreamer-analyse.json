@@ -1,0 +1,153 @@
+{
+  "slug": "apple-dstreamer-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "DStreamer: Apples Diffusions-Entwurf für schnelleres Dekodieren",
+  "dek": "Verlustfreies spekulatives Dekodieren ohne Draft-KV-Cache: Apples Adapter entwirft ganze Fenster in einem Zug, laut Paper bis zu 3,8-facher Durchsatz.",
+  "published": "2026-12-07T07:00:00+01:00",
+  "modified": "2026-12-07T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Apple",
+    "DStreamer",
+    "spekulatives Dekodieren",
+    "Inferenz",
+    "RLVR"
+  ],
+  "key_takeaways": [
+    "DStreamer ist Apples Verfahren für verlustfreies spekulatives Dekodieren: ein Diffusions-Adapter entwirft Token-Fenster ohne eigenen Draft-KV-Cache; Checkpoints für Qwen3-4B [1].",
+    "Laut Paper bis zu 3,8-facher Serving-Durchsatz (vLLM, GSM8K, H100) und 1,93- bis 2,15-fache Beschleunigung beim Online-RLVR; Herstellerangaben [1][3].",
+    "DStreamer++ trainiert den Entwerfer während des RLVR auf denselben Rollouts weiter, damit er nicht altert [1][4].",
+    "Lizenz: Apple Machine Learning Research Model License - nur nicht-kommerzielle Forschung, widerruflich, keine Produktivnutzung [2]."
+  ],
+  "hero": {
+    "alt": "Eigene Grafik zu DStreamer: bis zu 3,8-facher Durchsatz beim Serving, weil der Adapter Fenster von 4 Token statt einzelner Token entwirft.",
+    "caption": "DStreamer: Herstellerwert aus der Modellkarte von Apple [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "apple/dStreamer (Modellkarte)",
+      "publisher": "Apple / Hugging Face",
+      "url": "https://huggingface.co/apple/dStreamer",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "Apple Machine Learning Research Model License (LICENSE, vollständig)",
+      "publisher": "Apple",
+      "url": "https://huggingface.co/apple/dStreamer/blob/main/LICENSE",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "DStreamer: Acceptance-Aligned Diffusion Streaming (arXiv 2612.04814, Abstract)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.04814",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "apple-aiml-research/ml-dStreamer (GitHub-README)",
+      "publisher": "GitHub",
+      "url": "https://github.com/apple-aiml-research/ml-dStreamer",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Apples ML-Forschung hat DStreamer veröffentlicht, ein Verfahren für verlustfreies spekulatives Dekodieren: Ein kleiner Adapter liest den KV-Cache des Zielmodells und entwirft ein ganzes Token-Fenster in einem Durchgang, ein eigener Draft-KV-Cache entfällt. Die Ausgabe ist laut Karte identisch mit der des Zielmodells. Checkpoints gibt es derzeit für Qwen3-4B. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Trainingsstufen für den Entwurf"
+    },
+    {
+      "t": "p",
+      "x": "Der Adapter wird in drei Stufen trainiert: Diffusions-Initialisierung, dann Konsistenz-Destillation, dann ein akzeptanzorientiertes Reinforcement Learning, das Entwürfe belohnt, die das Zielmodell annimmt. Das zielt auf das Prefix-Kriterium: Die Verifikation verwirft alles nach dem ersten falschen Token, also zählt vor allem ein sauberer Anfang. Zwei Checkpoints liegen bei: ein 8-schichtiger Adapter mit 4-Token-Fenster (vLLM, PyTorch, RLVR) und ein 4-schichtiger mit GRU-Kopf und 16-Token-Fenster für MLX auf Apple Silicon. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hersteller-Zahlen zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Beim Serving misst Apple Qwen3-4B unter vLLM mit kontinuierlicher Bündelung auf GSM8K, Parallelität 64 bis 1024, auf einer H100. DStreamer liegt dabei auf der äußeren Grenze gegenüber EAGLE-3 und DFlash (Blockgrößen 4 und 16) und erreicht bei gleicher Anfrage-Rate bis zu 3,8-fachen Gesamtdurchsatz gegenüber autoregressivem Dekodieren - ohne Draft-KV-Cache. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die zweite Anwendung ist Online-RLVR: Weil sich die Policy während des Trainings ständig ändert, wird ein einmal kalibrierter Entwerfer schnell schlecht. DStreamer++ trainiert den Adapter auf denselben Rollouts weiter; die Rollouts bleiben exakte Stichproben der aktuellen Policy. Auf Qwen3-4B, 8B und 14B (8x H100, FSDP2, synchrones GRPO) meldet das Paper 1,93- bis 2,15-fache Ende-zu-Ende-Beschleunigung bei unveränderter Endqualität. [1][3][4]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Messung",
+        "Wert",
+        "Setup laut Quelle"
+      ],
+      "rows": [
+        [
+          "Serving-Durchsatz",
+          "bis 3,8x",
+          "vLLM, GSM8K, Qwen3-4B, H100, 64-1024 parallele Anfragen, gematchte Anfrage-Rate"
+        ],
+        [
+          "RLVR-Training",
+          "1,93-2,15x",
+          "synchrones GRPO, Qwen3-4B/8B/14B, 8x H100, gleiche Endgenauigkeit"
+        ],
+        [
+          "Entwurfsfenster",
+          "4 oder 16 Token",
+          "k4-Adapter (vLLM/PyTorch) beziehungsweise GRU-k16 (MLX)"
+        ],
+        [
+          "Draft-KV-Cache",
+          "0",
+          "Adapter liest den KV-Cache des Zielmodells"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz: nur Forschung, widerruflich"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter der Apple Machine Learning Research Model License. Sie erlaubt Nutzung, Änderung und Weitergabe ausschließlich für nicht-kommerzielle Forschung; die Lizenz ist persönlich, nicht übertragbar und widerruflich. Abgeleitete Modelle müssen als solche gekennzeichnet werden und unterliegen denselben Zwecken; bei Weitergabe ist der Lizenztext beizulegen, Apples Namen und Marken dürfen nicht zur Bewerbung genutzt werden. Produktiv- und kommerzielle Nutzung ist ausgeschlossen. Der Code im GitHub-Repo steht unter der Apple Sample Code License. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "DStreamer adressiert die Stelle, an der spekulatives Dekodieren unter Last teuer wird: Entwurfs- und Zustandskosten. Ein Entwurf ohne eigenen KV-Cache und ein Training, das auf Akzeptanz statt auf Ähnlichkeit zielt, sind konsequente Antworten, und die RLVR-Variante löst das Alterungsproblem eingefrorener Entwerfer. Die Zahlen sind Herstellerangaben auf einem einzigen Zielmodell und einem einzigen Benchmark; unabhängige Messungen und Checkpoints für weitere Modelle fehlen noch."
+    }
+  ],
+  "method": "Recherche am 7. Dezember 2026 gegen 6:08 Uhr UTC (7:08 Uhr MEZ): Modellkarte von apple/dStreamer (vollständig gelesen), Apple-ML-Research-Lizenz (vollständig gelesen), arXiv-Abstract 2612.04814, GitHub-README (vollständig). Alle Leistungswerte stammen vom Hersteller; eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Alle Leistungswerte stammen von Apple (Modellkarte, Paper-Abstract, GitHub-README) und beziehen sich auf Qwen3-4B beziehungsweise die Qwen3-Familie auf GSM8K; unabhängige Messungen liegen nicht vor. Das Paper wurde nur über seine arXiv-Seite gelesen, nicht im Volltext. Eigene Testläufe haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist DStreamer?",
+      "a": "Ein verlustfreies spekulatives Dekodier-Verfahren von Apple: Ein Adapter entwirft Token-Fenster in einem Durchgang aus dem KV-Cache des Zielmodells, ohne eigenen Draft-KV-Cache. Checkpoints gibt es für Qwen3-4B."
+    },
+    {
+      "q": "Wie schnell ist es?",
+      "a": "Laut Paper bis zu 3,8-facher Gesamtdurchsatz beim Serving (vLLM, GSM8K, H100) und 1,93- bis 2,15-fache Beschleunigung beim Online-RLVR-Training. Herstellerangaben ohne unabhängige Messung."
+    },
+    {
+      "q": "Darf ich DStreamer kommerziell einsetzen?",
+      "a": "Nein. Die Apple Machine Learning Research Model License erlaubt nur nicht-kommerzielle Forschung, ist widerruflich und verlangt bei Weitergabe Kennzeichnung und Beilage der Lizenz."
+    },
+    {
+      "q": "Funktioniert es mit anderen Modellen?",
+      "a": "Veröffentlicht sind Adapter für Qwen3-4B (4- und 16-Token-Fenster). Andere Zielmodelle erfordern eigenes Training des Adapters; das Repo dokumentiert den Trainingsweg."
+    }
+  ],
+  "related": [
+    "sov-transcribe-1-analyse",
+    "inferenz-und-kosten-verstehen",
+    "kv-cache-kompression-deepseek-analyse"
+  ]
+}

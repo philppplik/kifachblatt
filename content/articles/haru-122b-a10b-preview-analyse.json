@@ -1,0 +1,155 @@
+{
+  "slug": "haru-122b-a10b-preview-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Haru-122B-A10B-Preview: Full-Duplex-Sprache in MoE-Größe",
+  "dek": "Higurashi AI bringt sein gleichzeitig hörendes und sprechendes Dialogmodell auf 122 Mrd. Parameter (10 Mrd. aktiv): 7,5-Hz-Frames, Apache-2.0, Research-Preview.",
+  "published": "2026-12-07T07:00:00+01:00",
+  "modified": "2026-12-07T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Haru",
+    "Sprach-KI",
+    "Full-Duplex",
+    "MoE",
+    "Sprachdialog"
+  ],
+  "key_takeaways": [
+    "Haru-122B-A10B-Preview ist ein Full-Duplex-Sprachdialogmodell auf Qwen3.5-122B-A10B-Basis: 122 Mrd. Parameter, 10 Mrd. aktiv, Apache-2.0, Repo seit 25. November 2026 [1][3].",
+    "Alle 133 ms verarbeitet es Nutzer-Audio, eigenes Audio und eigenen Text in einem Schritt und erzeugt Text- und Audio-Fortsetzung (7,5 Hz) [1].",
+    "Drei Versionen: bf16 (rund 247 GB), NVFP4 für eine Blackwell-GPU, GGUF für llama.cpp mit Experten im RAM [1].",
+    "Research-Preview ohne Benchmarks: keine verlässliche Faktenquelle, kann verstummen, Stimmen nur mit Nutzungsrecht [1]."
+  ],
+  "hero": {
+    "alt": "Eigene Grafik zu Haru-122B-A10B-Preview: 7,5-Hz-Full-Duplex - das Modell hört und spricht gleichzeitig, ein Frame dauert 133 Millisekunden.",
+    "caption": "Haru-122B-A10B-Preview: Frame-Takt aus der Modellkarte von higurashi-ai [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "higurashi-ai/Haru-122B-A10B-Preview (Modellkarte)",
+      "publisher": "higurashi-ai / Hugging Face",
+      "url": "https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "Haru-4B: Full-Duplex Spoken Dialogue Foundation Model (Tech-Blog)",
+      "publisher": "higurashi-ai",
+      "url": "https://blog.higurashi.ai/melte/haru4b/",
+      "accessed": "2026-12-05"
+    },
+    {
+      "title": "HF-API-Metadaten zu higurashi-ai/Haru-122B-A10B-Preview",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/higurashi-ai/Haru-122B-A10B-Preview",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Higurashi AI hat mit Haru-122B-A10B-Preview die große Ausführung seines Full-Duplex-Dialogmodells veröffentlicht: Es hört und spricht gleichzeitig, wie Menschen am Telefon. Das Repo besteht seit dem 25. November 2026, die Gewichte stehen unter Apache-2.0, ausdrücklich als Research-Preview. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Frame alle 133 Millisekunden"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell arbeitet im Takt von 7,5 Hz: Alle 133 Millisekunden nimmt es einen Frame des Nutzer-Audios, addiert dazu das eigene vorherige Audio-Latent und den eigenen Text-Token und sagt daraus den nächsten Text-Token sowie über einen MeanFlow-Kopf das nächste Audio-Latent voraus. Der Audio-Codec ist der akustische VibeVoice-Tokenizer (kausal, 24 kHz, 3200 Samples pro Latent), dessen Parameter im Checkpoint liegen und unter MIT-Lizenz stehen. Als Sprachrückgrat dient Qwen3.5-122B-A10B: 48 Schichten mit linearer Aufmerksamkeit und jeder vierten Schicht voller Aufmerksamkeit, 256 Experten mit 8 aktiven plus einem geteilten, 3072 Hidden Size. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Vom 4B-Modell hochskaliert"
+    },
+    {
+      "t": "p",
+      "x": "Der Bauplan stammt von Haru-4B, das laut Hersteller-Blog auf rund 40 Millionen Stunden echter Mehrsprachen-Sprache in über 160 Sprachen vortrainiert wurde (Schwerpunkt auf neun Sprachen, darunter Deutsch), mit Gesprächen bis zu 60 Minuten Länge und ohne synthetische Turn-taking-Skripte. Für das 122B-Modell wurden die Audio-Teile an das Qwen3.5-122B-A10B-Rückgrat angebaut und weiter auf gesprochenem Dialog trainiert; danach folgte ein kurzes Feintuning für stabile Gespräche auf 300 Stunden synthetischem Full-Duplex-Dialog plus echten Zweikanal-Aufnahmen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Versionen und Betrieb"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Version",
+        "Was es ist",
+        "Läuft mit"
+      ],
+      "rows": [
+        [
+          "Haru-122B-A10B-Preview",
+          "bf16-Gewichte, rund 247 GB",
+          "haru_vllm auf GPUs mit zusammen etwa 250 GB (Standard: 4x 80 GB)"
+        ],
+        [
+          "Preview-NVFP4",
+          "Experten in NVFP4, quantization-aware trainiert",
+          "haru_vllm auf einer Blackwell-GPU (RTX PRO 6000, B200, B300, DGX Spark)"
+        ],
+        [
+          "Preview-GGUF",
+          "Sprachmodell für llama.cpp, auch IQ2_S + IQ4_XS",
+          "haru_llama: Experten im RAM, Rest auf einer GPU"
+        ],
+        [
+          "Haru-4B",
+          "dichtes 4B-Basismodell",
+          "haru, haru_mlx, haru_vllm"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Zwei Details aus der Karte müssen Laufzeiten beachten: Jede MoE-Schicht wählt ihre Experten über Router-Logits plus einer gelernten Bias (expert_bias, float32); ohne sie wählt das Modell andere Experten als im Training. Und die PAD-/EOP-Logits, die entscheiden, wann das Modell zu sprechen beginnt und aufhört, wurden in float32 trainiert und müssen so gerechnet werden. Der mitgelieferte Code macht beides. Das reine PyTorch-Paket lädt das Modell zwar über alle GPUs, ist aber laut Karte nicht schnell genug für Echtzeit. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Stimmen sind nicht enthalten: Das Modell braucht einen Referenzclip (3 Sekunden bis 3 Minuten, saubere Sprache) und imitiert dessen Stimme; die Karte mahnt, nur Stimmen zu verwenden, für die Rechte vorliegen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Die Preview führt laut Karte natürliche Gespräche in mehreren Sprachen, ist aber keine verlässliche Faktenquelle und folgt Anweisungen nicht wie ein Assistent. Sie kann in manchen Gesprächen verstummen; das Verhalten hängt stark von Charakterkarte und Stimmreferenz ab. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Haru-122B zeigt, dass die Full-Duplex-Bauweise des 4B-Modells auf ein MoE in Servergröße skaliert - inklusive Quantisierung bis auf eine Blackwell-GPU. Benchmarks nennt die Karte nicht; die Aussagekraft liegt in Architektur, Betrieb und den offenen Gewichten. Wer Echtzeit-Sprachdialog selbst hosten will, bekommt hier eine der wenigen offenen Optionen, die Zwischenrufe und gleichzeitiges Sprechen von Grund auf mitdenkt."
+    }
+  ],
+  "method": "Recherche am 7. Dezember 2026 gegen 6:08 Uhr UTC (7:08 Uhr MEZ): Modellkarte von higurashi-ai/Haru-122B-A10B-Preview (vollständig gelesen, inklusive Architektur, Router-Bias-Hinweisen und Limitations), Hersteller-Blog zu Haru-4B (Architektur und Training), HF-API-Metadaten. Eigene Testläufe haben wir nicht durchgeführt.",
+  "limitations": "Die Karte enthält keine Benchmark-Werte; Aussagen zu Gesprächsqualität und Sprachen stammen vom Hersteller ohne unabhängige Prüfung. Der Blog beschreibt das Training des 4B-Modells; für das 122B-Modell verweist die Karte darauf. Eigene Testläufe haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist Haru-122B-A10B-Preview?",
+      "a": "Ein Full-Duplex-Sprachdialogmodell von higurashi-ai: Es hört und spricht gleichzeitig in 133-ms-Frames. Basis ist Qwen3.5-122B-A10B (122 Mrd. Parameter, 10 Mrd. aktiv), Apache-2.0, Research-Preview."
+    },
+    {
+      "q": "Was brauche ich zum Betrieb?",
+      "a": "Die bf16-Version braucht laut Karte GPUs mit zusammen etwa 250 GB. Die NVFP4-Version läuft auf einer Blackwell-GPU, eine GGUF-Version hält die Experten im RAM. Echtzeit geht nur über die vLLM- beziehungsweise llama.cpp-Pfade."
+    },
+    {
+      "q": "Kann es Deutsch?",
+      "a": "Das zugrunde liegende Haru-Training umfasst laut Blog über 160 Sprachen mit Schwerpunkt auf neun, darunter Deutsch. Einzelwerte pro Sprache nennen Karte und Blog nicht."
+    },
+    {
+      "q": "Wo sind die Haken?",
+      "a": "Research-Preview: keine verlässliche Faktenquelle, folgt Anweisungen eingeschränkt, kann verstummen. Es imitiert Stimmen aus Referenzclips; nur Stimmen mit Nutzungsrecht verwenden."
+    }
+  ],
+  "related": [
+    "haru-4b-analyse",
+    "audio-sprach-ki",
+    "gigaam-v4-analyse"
+  ]
+}
