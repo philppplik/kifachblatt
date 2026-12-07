@@ -26,7 +26,7 @@ CSS = """
 .kfb-focus-card{display:flex;flex-direction:column;min-width:0;height:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--bg2);color:var(--ink);overflow-wrap:anywhere;text-decoration:none}
 .kfb-focus-card:hover{border-color:var(--amber);color:var(--ink)}.kfb-focus-card:hover strong{color:var(--amber)}
 .kfb-focus-title{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.3}
-.kfb-focus-title strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.kfb-focus-title strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .kfb-focus-title img,.kfb-focus-dot{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none;object-fit:contain}
 .kfb-focus-dot{border-radius:5px;background:var(--bg);color:var(--mute);font-size:12px;font-weight:750}
 .kfb-focus-sub,.kfb-focus-excerpt{margin:8px 0 0;color:var(--mute);font-size:13px;line-height:1.38;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
@@ -98,7 +98,9 @@ def plain(value, limit=230):
 
 
 OWN_MARK = '<img width="20" height="20" src="/assets/favicon-32.png" alt="" decoding="async">'
-EXTERNAL_MARK = '<span class="kfb-focus-dot" aria-hidden="true">↗</span>'
+EXTERNAL_MARK = ('<span class="kfb-focus-dot" aria-hidden="true">'
+                 '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" '
+                 'stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span>')
 
 
 def pick(articles, feed, now):
