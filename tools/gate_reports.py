@@ -5,6 +5,7 @@ and the exit code is non-zero (so the workflow does not publish public PDFs by a
 Upload goes through the Lead-Wall backend (HMAC-signed, no Blob token in GitHub). Env: LW_SECRET, optional LW_API."""
 import os, re, sys, glob, hmac, hashlib, base64
 import urllib.request
+from daily_archive import archive_day, record_uploaded_dates
 
 API = os.environ.get('LW_API', 'https://daily-hob-newsletter.vercel.app/lw')
 
@@ -24,12 +25,15 @@ def main(root='.'):
     dated = {}
     for f in files:
         m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(f))
-        if m: dated[m.group(1)] = f  # one file per date is enough, content is identical
+        if m and archive_day(m.group(1)): dated[m.group(1)] = f  # one file per date is enough, content is identical
     for d, f in sorted(dated.items()):
         try: st = upload(f, d, secret)
         except Exception as e: sys.exit('gate_reports: upload failed %s %s' % (d, e))
         if st != 200: sys.exit('gate_reports: upload failed %s %s' % (d, st))
         print('uploaded', d)
+    # Persist only dates acknowledged by the existing private upload endpoint.
+    # This contains no PDF paths, tokens, or account information.
+    record_uploaded_dates(os.path.join(root, 'report-archive'), dated)
     for f in files: os.remove(f)
     html = root + '/berichte/tagesbericht.html'  # public print view would defeat the gate
     if os.path.exists(html): os.remove(html)
