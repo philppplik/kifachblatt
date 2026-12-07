@@ -525,7 +525,7 @@ def main():
              + hfx + '<p><a class="btn" href="/tagesbericht-anmelden">PDF gratis anfordern</a> &nbsp; <a href="/berichte/tagesbericht">Druckansicht im Browser</a></p>'
              '<p class="mut">Stand der aktuellen Ausgabe: %s. Modelldaten: Hugging Face (öffentliche API). Likes, Downloads und Trend-Score sind Zähler der API, keine Qualitätsbewertung. Die Ausgabe wird automatisch erstellt; Inhalte entstehen mit KI-Unterstützung und werden redaktionell geprüft (<a href="/transparenz">so arbeiten wir</a>).</p></div>') % stand
     from report_landing import build as report_landing
-    inner = report_landing('.', '.', 'kfb', archive_dates, 'ki-tagesbericht.pdf', 'ki-tagesbericht-')
+    inner = report_landing('.', '.', 'kfb', archive_dates, 'ki-tagesbericht.pdf', 'ki-tagesbericht-') + '<script src="/assets/leadwall.js?v=20261207-archive" defer></script>'
     open('berichte.html', 'w', encoding='utf-8').write(simple_page('KI-Tagesbericht als PDF | KI Fachblatt', 'Täglicher KI-Tagesbericht als PDF: Trending-Modelle von Hugging Face, die Analysen des Tages, Impressum. Kostenlos, druckfreundlich.', BASE + '/berichte', inner, shell_top, shell_bottom))
     pages = mdpages.load('content/pages')
     for k, pg in pages.items():
