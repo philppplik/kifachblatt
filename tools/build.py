@@ -247,7 +247,7 @@ def head(title, desc, canon, extra='', og_type='website', image=None, ld=None, r
     image = image or 'https://kifachblatt.de/assets/kifachblatt-og.png'
     return ('<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<script>document.documentElement.className="js";if(/\\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/\\.html$/,"")+location.search+location.hash)</script>\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<meta name="robots" content="%s">\n<meta name="theme-color" content="#100f0d">\n'
-            '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="alternate" type="application/rss+xml" title="KI Fachblatt" href="/feed.xml">\n'
+            '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="alternate" type="application/rss+xml" title="KI Fachblatt" href="/feed.xml">\n<link rel="alternate" type="application/json" title="Alle Artikel als JSON (API v1)" href="/api/v1/articles.json">\n'
             '<meta property="og:type" content="%s"><meta property="og:site_name" content="KI Fachblatt"><meta property="og:locale" content="de_DE">\n'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s">%s\n'
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s">\n<link rel="stylesheet" href="/style.css">\n%s'
@@ -582,6 +582,14 @@ def main():
         else: ll = ll.replace('## Beiträge\n\n', '## Lernpfade\n\n' + blk + '\n\n## Beiträge\n\n', 1)
     open('llms.txt', 'w', encoding='utf-8').write(ll)
     print('built %d article(s), %d section page(s); news-sitemap: %d; search-index: %d' % (len(arts), len(sections), len(recent), n_search))
+    # Partner-API v1 (statische JSON-Endpunkte + Doku) und RSS-Einbettungs-Widget.
+    import api as kfb_api
+    n_all, n_noov = kfb_api.write(BASE, arts, now)
+    kfb_api.write_docs(BASE, simple_page, shell_top, shell_bottom)
+    import kfb_rss_embed
+    kfb_rss_embed.write_widget('.', BASE)
+    kfb_rss_embed.write_docs('.', BASE, simple_page, shell_top, shell_bottom)
+    print('api: %d articles (%d ohne Ueberblicke); rss-embed geschrieben' % (n_all, n_noov))
     export_indexnow(arts, now)
 
 
