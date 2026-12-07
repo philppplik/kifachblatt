@@ -75,7 +75,7 @@ def docs_inner(base):
             '<h2>Felder je Artikel</h2><table><thead><tr><th>Feld</th><th>Bedeutung</th></tr></thead><tbody>%s</tbody></table>'
             '<h2>Artikel-Seiten maschinenlesbar finden</h2><p>Jede Seite verweist im <code>head</code> mit einem <code>link</code>-Element (<code>rel="alternate"</code>, <code>type="application/json"</code>) auf die JSON-Liste.</p>'
             '<h2>Stabilitätszusage</h2><p>Version 1 ist eingefroren: Felder, Endpunkte und Formate bleiben unverändert erreichbar. Änderungen erscheinen nur als neue Version unter <code>/api/v2/</code> und werden vorab auf dieser Seite angekündigt; bisherige URLs bleiben bestehen.</p>'
-            '<h2>Nutzung</h2><p>Bitte Titel und Quellenangabe "KI Fachblatt" mit Link zum Originalartikel beibehalten. Die API ist keine Lizenz zur unveränderten Vollübernahme von Texten oder Bildern. Alternativ stehen der <a href="/feed.xml">RSS-Feed</a> und das <a href="/embed-rss-feed/">Einbettungs-Widget</a> zur Verfügung.</p></div>') % rows
+            '<h2>Nutzung</h2><p>Bitte Titel und Quellenangabe "KI Fachblatt" mit Link zum Originalartikel beibehalten. Die API ist keine Lizenz zur unveränderten Vollübernahme von Texten oder Bildern. Alternativ stehen der <a href="/feed.xml">RSS-Feed</a> und das <a href="/embed-rss-feed/">Einbettungs-Widget</a> zur Verfügung. Die gleiche Schnittstelle bietet das Schwesterprojekt <a href="https://intelligenz-welt.de/api/">Intelligenz Welt</a> an.</p></div>') % rows
 
 def write_docs(base, simple_page, shell_top, shell_bottom):
     os.makedirs('api', exist_ok=True)
