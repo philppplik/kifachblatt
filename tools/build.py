@@ -615,10 +615,11 @@ def export_indexnow(arts, now):
     if key:
         open(key + '.txt', 'w', encoding='utf-8').write(key + '\n')
     print('indexnow_new', len(new))
+    return arts, now
 
 
 if __name__ == '__main__':
-    main()
+    arts, now = main()
     from portraits import render
     render('kfb', '.')
     from modell_atlas import render as render_modell_atlas
@@ -626,6 +627,8 @@ if __name__ == '__main__':
     import footer; footer.main('.')
     from news_pages import build as build_news_pages
     build_news_pages()
+    from search_focus import install as install_search_focus
+    print('Search recommendations:', install_search_focus('.', arts, now))
     # Final isolated pass: advertising pages, consent UI and activation gates (no third-party code by default).
     import subprocess, sys
     subprocess.check_call([sys.executable, str(__import__('pathlib').Path(__file__).with_name('monetization.py')), '.'])
