@@ -65,7 +65,7 @@ def docs_inner(base):
         ('source', 'Herausgeber, hier <code>KI Fachblatt</code>.'),
     ])
     return ('<div class="legal"><div class="kicker">Schnittstelle</div><h1>Partner-API (JSON)</h1>'
-            '<p>Ueber diese Schnittstelle rufen Partner wie Stöckl &amp; Co. die Artikel des KI Fachblatts stabil ab - unabhaengig von URL-Mustern. '
+            '<p>Ueber diese Schnittstelle rufen Partner die Artikel des KI Fachblatts stabil ab - unabhaengig von URL-Mustern. '
             'Die Dateien sind statisch und werden bei jedem Site-Build neu erzeugt. CORS ist offen (<code>Access-Control-Allow-Origin: *</code>), ein API-Schlüssel ist nicht nötig.</p>'
             '<h2>Endpunkte (Version 1, eingefroren)</h2><ul>'
             '<li><code><a href="/api/v1/articles.json">/api/v1/articles.json</a></code> - alle Artikel, neueste zuerst.</li>'
