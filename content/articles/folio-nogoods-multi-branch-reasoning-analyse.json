@@ -1,0 +1,211 @@
+{
+  "slug": "folio-nogoods-multi-branch-reasoning-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Folio: Ein SAT-Solver-Gedächtnis für LLM-Reasoning",
+  "dek": "Folio gibt der Multi-Branch-Suche ein geteiltes Protokoll: Anfechtbare Sperren frieren Zweige nur ein, Audits holen sie zurück, Lemmas sparen Aufrufe.",
+  "published": "2026-12-08T21:30:00+01:00",
+  "modified": "2026-12-08T21:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "folio",
+    "multi-branch-reasoning",
+    "test-time-compute",
+    "nogoods",
+    "verifikation",
+    "sat-solver"
+  ],
+  "key_takeaways": [
+    "Folio führt ein geteiltes Suchprotokoll für Multi-Branch-Reasoning ein: Von einem Sprachmodell-Prüfer bestätigte Nogoods gelten als anfechtbar, frieren Zweige ein statt sie zu löschen, und zufällig gezogene Audits nehmen falsche Sperren zurück. [1]",
+    "Mit Qwen2.5-7B als Generator erreicht Folio über MATH-500, ProofWriter, Blocksworld und HumanEval 79,5 Prozent Macro-Genauigkeit, 0,9 Punkte über permanenten Nogoods bei 9 Prozent weniger Tokens; der Anteil der Probleme, deren letzter korrekter Pfad weggesperrt wird, sinkt von 2,8 auf 0,9 Punkte. [1]",
+    "Ein Portfolio aus drei Generatoren (Qwen2.5-7B, Llama-3.1-8B, Gemma-2-9B) mit einem gemeinsamen Protokoll kommt auf 80,4 Prozent; die gemeinsamen Einträge sparen gegenüber getrennten Protokollen 3.700 Tokens pro Problem. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Ein Suchbaum mit drei Zweigen, ein Zweig geteilt als Lemma mit grünem Haken, einer eingefroren mit Pausezeichen und Rückholpfeil, einer gelöscht mit rotem Kreuz; daneben die Kennzahlen 79,5 Prozent Macro-Genauigkeit, minus 9 Prozent Tokens und 2,8 auf 0,9 verlorene letzte Pfade.",
+    "caption": "Drei Schicksale eines Suchzweigs bei Folio: als Lemma geteilt, eingefroren und per Audit zurückgeholt, bei zertifiziertem Nogood gelöscht [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Folio: Retractable Nogoods and Shared Lemmas for Multi-Branch LLM Reasoning (Preprint, v1)",
+      "publisher": "arXiv (Luo, Xie, Wang, Pan, Cheng)",
+      "url": "https://arxiv.org/abs/2612.10848",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Chaff: Engineering an Efficient SAT Solver (Two-Watched-Literal-Schema)",
+      "publisher": "DAC 2001 (Moskewicz, Madigan, Zhao, Zhang, Malik)",
+      "url": "https://arxiv.org/abs/2612.10848",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "A Truth Maintenance System (Doyle, 1979)",
+      "publisher": "Artificial Intelligence 12 (3)",
+      "url": "https://arxiv.org/abs/2612.10848",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "SAT-Solver gehören zu den am besten verstandenen Suchmaschinen der Informatik: Sie lernen aus jedem Widerspruch eine Klausel, merken sich, welche Kombination nicht haltbar ist, und beschneiden damit den restlichen Suchraum. Ein Team um Jiahao Luo überträgt dieses Repertoire jetzt auf die Testzeit-Suche von Sprachmodellen. Das Preprint Folio, Version 1 vom 7. Dezember 2026, gibt einer Suche über mehrere Lösungszweige ein gemeinsames Protokoll, und zwar eines, das zwischen erwiesen und nur vermutet unterscheidet. [1] Die Ausgangslage: Baumsuche mit Prüfer, von Tree of Thoughts bis LATS, verwirft fehlerhafte Zweige. Konfliktgesteuerte Varianten gehen weiter und sperren jeden Zweig, der einen einmal gefundenen Widerspruch wiederholt. Drei Schwächen bleiben: Die Sperre ist endgültig, obwohl der Prüfer irren kann; gelernt wird nur aus Fehlschlägen, nicht aus bestätigten Schritten; und der Abgleich jeder Sperre gegen jeden Zweig kostet pro Paar einen Modellaufruf. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie Folio arbeitet"
+    },
+    {
+      "t": "p",
+      "x": "Der zentrale Begriff ist das Nogood, eine Menge von Behauptungen, die nicht gleichzeitig stimmen können. Wird ein Nogood durch einen externen Beleg bestätigt, etwa Code-Ausführung oder exakte Arithmetik, gilt es als zertifiziert, und Zweige, die es verletzen, werden gelöscht. Bürgt nur ein Sprachmodell-Prüfer dafür, gilt es als anfechtbar: Der Zweig wird eingefroren, nicht gelöscht. Mit einer Wahrscheinlichkeit von zehn Prozent bleibt ein eingefrorener Zweig als Audit-Zweig mit gedeckeltem Budget am Leben. Erreicht ein solcher Audit eine Antwort, die die Endprüfung akzeptiert, war das Nogood falsch; Folio nimmt es zurück und stellt alle von ihm eingefrorenen Zweige wieder her. [1] Zwei weitere Mechanismen kommen aus derselben Werkzeugkiste: Bestätigte Behauptungen werden als Lemmas gespeichert, nach ihren Voraussetzungen indiziert, und jeder Zweig mit denselben Voraussetzungen nutzt sie ohne erneuten Prüfaufruf. Und jedes Nogood beobachtet pro Zweig nur zwei seiner Behauptungen, angelehnt an das Two-Watched-Literal-Schema des SAT-Solvers Chaff, sodass der teure Entailment-Abgleich nur anläuft, wenn eine beobachtete Behauptung auftaucht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Aufbau der Evaluation"
+    },
+    {
+      "t": "p",
+      "x": "Getestet wird mit Qwen2.5-7B-Instruct als Generator und Qwen2.5-14B-Instruct als Prüfer, auf vier Datensätzen: MATH-500, 500 ProofWriter-Aufgaben, 500 Blocksworld-Instanzen aus PlanBench und den 164 HumanEval-Aufgaben, jeweils über drei Seeds. Das Budget beträgt 32.000 7B-äquivalente Tokens pro Problem, wobei jeder Token des 14B-Prüfers doppelt zählt. Die Baselines: direkte Generierung, verifizierergeführte Best-First-Suche und permanente Nogoods, die jeden verletzenden Zweig löschen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse: 79,5 Prozent bei weniger Tokens"
+    },
+    {
+      "t": "p",
+      "x": "Folio erreicht 79,5 Prozent Macro-Genauigkeit mit 12.600 Tokens pro Problem. Das sind 0,9 Punkte über permanenten Nogoods bei 9 Prozent weniger Tokens und 2,0 Punkte über der Best-First-Suche bei 25 Prozent weniger Tokens. Die Rücknahme-Mechanik trägt 0,7 der 0,9 Punkte bei und kostet als Preis der Audits 800 Tokens mehr als permanente Sperren; Lemmas und Wächter steuern weitere 0,2 Punkte bei und holen 2.100 Tokens zurück. [1] Auf eingefrorenen Kandidaten-Gittern messen die Autoren, wie oft die Sperrung den letzten korrekten Pfad zerstört: Bei permanenten Nogoods verlieren 2,8 Prozent der Probleme ihren letzten gangbaren Weg, bei Folio 0,9 Prozent; die Erreichbarkeit nach dem Beschneiden steigt von 79,2 auf 81,1 Prozent. Die Kehrseite: Die Lücke zwischen erreichbaren und tatsächlich gefundenen korrekten Pfaden wächst von 0,6 auf 1,6 Punkte, weil mehr Zweige am Leben bleiben, als das Budget durchsuchen kann. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Macro-Genauigkeit über vier Datensätze",
+      "caption": "Mittel aus MATH-500, ProofWriter, Blocksworld und HumanEval, je drei Seeds; Budget 32K 7B-äquivalente Tokens pro Problem. Quelle: Folio-Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 90,
+      "labels": [
+        "Direkt",
+        "Best-First",
+        "Permanent",
+        "Folio",
+        "Portfolio"
+      ],
+      "series": [
+        {
+          "name": "Macro-Genauigkeit",
+          "values": [
+            72.0,
+            77.5,
+            78.6,
+            79.5,
+            80.4
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Direkte Generierung 72,0 Prozent, verifizierergeführte Best-First-Suche 77,5, permanente Nogoods 78,6, Folio 79,5 und das Drei-Generatoren-Portfolio 80,4 Prozent."
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Rechnung: Was Audits bringen und kosten",
+      "x": "Pro 100 Probleme lernt Folio 1.856 Nogoods (713 zertifiziert, 1.143 anfechtbar) und friert 972-mal Zweige ein. Davon werden 98 Audits gestartet, genau die zehn Prozent, die die Audit-Rate vorgibt; 72 Audits kommen zu einer Endantwort, 4,1 werden akzeptiert, sie nehmen 3,8 Nogoods zurück und stellen 18,6 Zweige wieder her, im Schnitt also knapp fünf Zweige pro zurückgenommener Sperre (18,6 geteilt durch 3,8, eigene Rechnung). Ein falsches Nogood friert im Mittel 4,3 gültige Zweige ein, bevor es fällt; die bewiesene Schranke läge bei 15,1, der Messwert erreicht nur gut ein Viertel davon (4,3 durch 15,1, eigene Rechnung). [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Audit-Rate als Stellschraube"
+    },
+    {
+      "t": "p",
+      "x": "Wie oft eingefrorene Zweige weiterlaufen dürfen, ist ein Preis-Leistungs-Regler. Ohne Audits verlieren 2,7 Prozent der Probleme ihren letzten korrekten Pfad; bei Audit-Raten von 5, 10, 20 und 40 Prozent sinkt der Verlust auf 1,5, 0,9, 0,4 und 0,2 Prozent, während die Tokenkosten von 11.800 auf 12.200, 12.600, 13.500 und 15.300 steigen. Oberhalb von zehn Prozent flacht der Genauigkeitsgewinn ab: 0,3 Punkte mehr für 2.700 zusätzliche Tokens. Die Autoren wählen daher zehn Prozent. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Verlorene letzte Pfade je nach Audit-Rate",
+      "caption": "Anteil der Probleme, deren letzter korrekter Pfad innerhalb des Budgets weggesperrt wird, in Punkten. Quelle: Folio-Preprint [1].",
+      "unit": "Punkte",
+      "min": 0,
+      "max": 3,
+      "labels": [
+        "ohne",
+        "ρ=5 %",
+        "ρ=10 %",
+        "ρ=20 %",
+        "ρ=40 %"
+      ],
+      "series": [
+        {
+          "name": "Verlorene letzte Pfade",
+          "values": [
+            2.7,
+            1.5,
+            0.9,
+            0.4,
+            0.2
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Ohne Audits 2,7 Punkte Verlust, bei Audit-Raten von 5, 10, 20 und 40 Prozent sinkt er auf 1,5, 0,9, 0,4 und 0,2 Punkte."
+    },
+    {
+      "t": "h2",
+      "x": "Lemmas und Wächter sparen Prüfaufrufe"
+    },
+    {
+      "t": "p",
+      "x": "Ohne Wiederverwendung prüft das System 27,6 Einzelschritte pro Problem. Lemmas nur aus zertifizierten Quellen erledigen davon 3,5 ohne Aufruf, Lemmas auf ihrem jeweiligen Vertrauensniveau 6,8, also 24,6 Prozent; die Kosten sinken von 13.700 auf 12.600 Tokens, bei unveränderten 79,5 Prozent Genauigkeit. [1] Das Wächter-Schema senkt den Abgleichaufwand um eine Größenordnung: Statt 1.284 Nogood-Zweig-Paaren und 72,4 Entailment-Aufrufen pro Problem beim vollständigen Abgleich bleiben 43 Paare und 9,6 Aufrufe, rund 87 Prozent weniger (eigene Rechnung: 62,8 von 72,4 eingespart). Gefunden werden 99,1 Prozent der Verletzungen; der Rest sind Trefferlücken des Embedding-Index, keine Fehler der Wächter-Logik. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Portfolio: drei Generatoren, ein Protokoll"
+    },
+    {
+      "t": "p",
+      "x": "Verschiedene Modelle machen verschiedene Fehler. Lässt man Qwen2.5-7B, Llama-3.1-8B und Gemma-2-9B parallel auf dasselbe Problem los und teilt ihnen ein Protokoll, steigt die Macro-Genauigkeit auf 80,4 Prozent. Den größten Teil des Gewinns trägt die Vielfalt: Mit getrennten Protokollen erreichen die drei 80,0 Prozent, brauchen aber 17.800 Tokens. Zertifizierte Einträge sofort zu teilen senkt das auf 15.200, volles Teilen anfechtbarer Nogoods nach einer Bewährungsfrist auf 14.100; das Teilen selbst steuert 0,4 Punkte bei und spart 3.700 Tokens. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Preprint ohne Peer Review (Stand 9. Dezember 2026), Version 1 vom 7. Dezember 2026; die Arbeit nennt keine Institution. [1]",
+        "Kleine Modelle: Getestet wurde mit Generatoren der 7- bis 9B-Klasse; ob sich die Effekte auf Frontier-Modelle übertragen, bleibt offen. [1]",
+        "Rücknahme braucht eine akzeptierte Endantwort: Ein falsches Nogood, das Zweige mit langen korrekten Fortsetzungen sperrt, kann die gedeckelten Audits überstehen. [1]",
+        "Die Endprüfung kann selbst irren: Eine falsch akzeptierte Audit-Antwort nimmt ein korrektes Nogood zurück. [1]",
+        "Lemma-Wiederverwendung setzt lokal deterministische Prüfungen voraus; bei zufälligen Prüferurteilen pflanzt sich ein Fehler in jeden Zweig fort, der das Lemma nutzt. [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Chain of Thought](/glossar#chain-of-thought), [Reasoning-Modell](/glossar#reasoning-modell), [Agent](/glossar#agent), [Evals](/glossar#evals), [Benchmark](/glossar#benchmark)."
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026. Das Folio-Preprint (arXiv 2612.10848, v1) wurde als Volltext gelesen. Alle Zahlen sind Paper-Angaben mit Stand v1; die Audit-Zusammenhänge (rund fünf Zweige pro Rücknahme, 4,3 gegenüber der Schranke 15,1, rund 87 Prozent eingesparte Entailment-Aufrufe) haben wir selbst gerechnet und sind als eigene Rechnung gekennzeichnet. Keine eigenen Läufe.",
+  "limitations": "Preprint ohne Peer Review, ohne Angabe einer Institution. Die Evaluation nutzt kleine Generatoren (7 bis 9 Mrd. Parameter) und vier Datensätze; Übertragbarkeit auf größere Modelle und andere Aufgaben ist offen. Die Rücknahme falscher Sperren hängt davon ab, dass ein Audit eine akzeptierte Antwort erreicht, und die Endprüfung kann selbst fehlschlagen. Lemma-Wiederverwendung pflanzt Fehler zufälliger Prüfer fort. Tokenkosten sind 7B-äquivalent normiert, nicht in Dollar beziffert. Modelle und Datensätze sind Paper-Stand.",
+  "faq": [
+    {
+      "q": "Was ist ein Nogood?",
+      "a": "Eine Menge von Behauptungen, die nicht gleichzeitig stimmen können. Findet die Suche einen solchen Widerspruch, wird er gespeichert und jeder Zweig gesperrt, der dieselbe Kombination wiederholt, ohne dass erneut geprüft werden muss. Das Prinzip stammt aus SAT-Solvern."
+    },
+    {
+      "q": "Warum einfrieren statt löschen?",
+      "a": "Weil ein Sprachmodell-Prüfer irren kann. Ist seine Sperre falsch, war der gelöschte Zweig womöglich der richtige und ist unwiderruflich weg. Folio friert solche Zweige nur ein und prüft eine Zufallsauswahl weiter; erreicht ein Audit eine akzeptierte Antwort, wird die Sperre zurückgenommen und die Zweige kehren zurück."
+    },
+    {
+      "q": "Lernt das Modell dabei?",
+      "a": "Nein. Die Modellgewichte bleiben unverändert. Gelernt wird nur im Protokoll der laufenden Suche: Nogoods, Lemmas und Wächter-Einträge, die nach dem Problem wieder verworfen werden."
+    },
+    {
+      "q": "Was bringt das Teilen zwischen Modellen?",
+      "a": "Vor allem gesparte Rechenarbeit. Drei Generatoren mit getrennten Protokollen erreichen 80,0 Prozent bei 17.800 Tokens pro Problem; ein geteiltes Protokoll kommt auf 80,4 Prozent bei 14.100 Tokens. Zertifizierte Einträge gelten sofort für alle, anfechtbare erst nach einer Bewährungsfrist."
+    }
+  ],
+  "related": [
+    "e2sg-streaming-guidance-mathe-analyse",
+    "tracepiler-reasoning-programme-analyse",
+    "test-time-compute-reasoning-modelle-analyse"
+  ]
+}
