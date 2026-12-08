@@ -1,0 +1,130 @@
+{
+  "slug": "far-1-omni-modell-robotik-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "FAR-1: Amazons Omni-Modell segmentiert, misst und denkt",
+  "dek": "62 Milliarden Parameter, ein Tokenstrom für Text, Bild, Tiefe und Masken: Amazon FARs Basismodell schlägt SAM 3 - doch Gewichte und Roboter-Praxis fehlen.",
+  "published": "2026-12-08T23:30:00+01:00",
+  "modified": "2026-12-08T23:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "FAR-1",
+    "Robotik",
+    "Foundation Model",
+    "Segmentierung",
+    "Tiefenschätzung",
+    "Omni-Modell"
+  ],
+  "key_takeaways": [
+    "FAR-1 ist ein 62-Milliarden-Parameter-Omni-Modell von Amazon FAR: 60B MoE-Transformer, 1,1B-Vision-Encoder und 1B an Decodern verarbeiten Text, Bilder, Tiefenkarten, Masken und Roboteraktionen als einen diskreten Tokenstrom.",
+    "Auf SA-Co/Gold erreicht FAR-1 im Thinking-Modus 58,1 cgF1 und liegt damit über SAM 3 (54,1), obwohl SAM 3 laut Paper 93 Prozent der Benchmark-Prompts schon im Training gesehen hatte; die beste VLM-Pipeline mit SAM 3 als Werkzeug bleibt mit 65,8 vorn.",
+    "Bei metrischer Tiefe ist FAR-1 nur UniK3D unterlegen und liegt vor DepthAnything3 und MoGe-3; bei Multi-View-Stereo setzt es laut Paper einen neuen Bestwert.",
+    "Es gibt keine öffentlichen Gewichte, und Ergebnisse auf echten Robotern (Navigation, Manipulation) kündigt Amazon erst für künftige Arbeiten an - der Report ist ein Fundament, kein Roboter-Nachweis."
+  ],
+  "hero": {
+    "alt": "Schematische Blueprint-Grafik: Eine Roboterkamera speist Bild, Tiefe und Maske in einen Tokenstrom des FAR-1-Modells, daraus werden Tiefenkarte, Segmentierung und eine Roboteraktion erzeugt.",
+    "caption": "FAR-1 verarbeitet Text, Bild, Tiefe, Masken und Aktionen als einen Tokenstrom · Eigene Grafik (Redaktion)",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "FAR-1: a robotics-native omni-model (arXiv:2612.06623, Abstract-Seite)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.06623",
+      "accessed": "2026-12-08T23:55:00+01:00"
+    },
+    {
+      "title": "FAR-1: a robotics-native omni-model (vollständiger Technical Report, PDF)",
+      "publisher": "arXiv (Amazon FAR)",
+      "url": "https://arxiv.org/pdf/2612.06623v1",
+      "accessed": "2026-12-08T23:55:00+01:00"
+    },
+    {
+      "title": "amazon-far/far-1-cleaned-benchmarks: Review Labels for Vision-Language and Robotics Benchmarks",
+      "publisher": "GitHub (Amazon FAR)",
+      "url": "https://github.com/amazon-far/far-1-cleaned-benchmarks",
+      "accessed": "2026-12-08T23:56:00+01:00"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Amazon FAR (Frontier AI & Robotics) hat mit FAR-1 ein Foundation Model vorgestellt, das Robotik nicht als Anwendung, sondern als Muttersprache versteht. Der Technical Report [1][2] beschreibt ein autoregressives Any-to-Any-Modell mit 62 Milliarden Parametern, das Text, Bilder und Video, Tiefenkarten, Segmentierungsmasken, Kameraposen und Roboteraktionen in einem einzigen diskreten Tokenstrom verarbeitet - und in beide Richtungen: Dieselbe Maschine, die eine Szene beschreibt, sagt auch voraus, wie sie aussehen wird."
+    },
+    {
+      "t": "p",
+      "x": "Die Architektur besteht aus einem 60-Milliarden-Parameter-MoE-Transformer als Kern, einem 1,1-Milliarden-Vision-Encoder auf ViT-g-Basis und rund einer Milliarde Parametern in vier Decodern (Bild, Segmentierung, Geometrie, ein Mini-Textdecoder). Das Vokabular ist nach Modalitäten aufgeteilt; über eine Masked-Bit-Modeling-Vorhersage kommt der Codebook-Raum laut Paper auf bis zu 2^64 Token. Trainiert wurde in fünf Stufen: Codebook-Aufbau, Vortraining auf etwa 10 Billionen diskreten Token aller Modalitäten, ein Mid-Training mit rund 100 Milliarden Token (inklusive eines Denk-Schalters in der Nutzernachricht) und ein multitasking Reinforcement Learning mit GRPO über Umgebungen mit überprüfbaren Belohnungen, etwa Maskenüberlappung bei der Segmentierung. Gerechnet wurde auf einem Cluster mit NVIDIA-B200-GPUs."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Betriebsarten, eine davon passt auf eine Workstation"
+    },
+    {
+      "t": "p",
+      "x": "FAR-1 läuft in drei Modi: einem schnellen Modus aus Encoder und Decodern ohne den großen Transformer (Rechenaufwand vergleichbar mit Spezialisten wie SAM 3), einem nicht-denkenden Generierungsmodus und einem Thinking-Modus, der die eigenen Decoder als Werkzeuge aufruft. Für den Betrieb haben die Autoren die Expertengewichte in NVFP4 gepackt: Aktivierungen bleiben in 16 Bit, die Quantisierungsfehler der Gewichte werden laut Report in Registern wieder herausgerechnet - so soll das gesamte Modell auf eine einzelne Workstation-GPU passen. Ein Detail mit Praxiswert: Der Segmentierungsdecoder verarbeitet alle Prompts gemeinsam in einem Vorwärtsdurchlauf. Die Latenz bleibt damit nahezu konstant, während sie bei SAM 3 linear mit der Zahl der Prompts oder verfolgten Objekte wächst (gemessen auf einer L40S, Appendix B des Reports)."
+    },
+    {
+      "t": "h2",
+      "x": "Segmentierung: über SAM 3 - mit einem fett gedruckten Aber"
+    },
+    {
+      "t": "p",
+      "x": "Auf SA-Co/Gold, einem Open-Vocabulary-Benchmark mit teils hunderten Instanzen pro Bild, erreicht FAR-1 im Thinking-Modus 58,1 cgF1. Das liegt über SAM 3 (54,1) und deutlich über den besten Frontier-VLMs ohne Werkzeuge (Claude Fable 5.2: 46,4). Der schnelle Modus kommt auf 49,4. Zwei Einordnungen gehören dazu: Erstens hatte SAM 3 laut Paper 93 Prozent der Benchmark-Prompts bereits im Training gesehen - der Wert 54,1 ist kein Zero-shot-Ergebnis, FAR-1 schlägt hier einen Spezialisten mit Trainingsvorsprung. Zweitens bleibt die stärkste Kombination vorn: VLMs, die SAM 3 als Werkzeug ansteuern und ihre Ausgabe prüfen, erreichen 63,9 bis 65,8 cgF1; FAR-1 mit eigener mehrstufiger Pipeline kommt auf 62,5. Beim Reasoning-Segmentieren (ReasonSeg) liegt der Thinking-Modus mit 78,6 gIoU knapp unter dem Wahrnehmungs-Generalisten Vision Banana (79,3) und weit über X-SAM (56,6); auf RefCOCOg (74,9 cIoU) bleibt X-SAM mit 83,8 klar vorn. State of the art also nicht überall - aber aus einem Modell."
+    },
+    {
+      "t": "h2",
+      "x": "Geometrie: Tiefe, Stereo, Kameraposen"
+    },
+    {
+      "t": "p",
+      "x": "Bei metrischer Tiefenschätzung aus einem kalibrierten Einzelbild liegt FAR-1 im AbsRel-Fehler nur hinter UniK3D und knapp vor MoGe-3 und DepthAnything3. Bei rektifiziertem Stereo erreicht es laut Report Spezialistenniveau: besser als Fast-FoundationStereo, nahe an FoundationStereo und WAFT-Stereo - ohne Stereo-Bauteile wie Cost Volumes, und mit fast dem Vierfachen Abstand zum besten geometrischen Foundation Model (Kosmo-GFM, dessen mittlerer Disparitätsfehler etwa viermal so hoch liegt). Bei Multi-View-Stereo setzt FAR-1 laut Paper einen neuen Bestwert gegenüber MVSAnywhere und den geometrischen Foundation Models; bei Oberflächennormalen liegt es im mittleren Winkelfehler mit MoGe-3 und WorldMirror 2.0 auf Augenhöhe (bester Median aller Nicht-VLM-Methoden auf ScanNet)."
+    },
+    {
+      "t": "h2",
+      "x": "Verkörpertes Verstehen - und die Sache mit den schmutzigen Benchmarks"
+    },
+    {
+      "t": "p",
+      "x": "Gegen die VLM-Rückgrate gängiger Roboter-Policies und gegen Open-Weight-VLMs mit etwa zehnfachem Rechenaufwand pro Token (Qwen3.8-27B, Gemma-4-31B-it) hält FAR-1 laut Report mit: Im Thinking-Modus gewinnt es fünf von sechs Verständnis-Benchmarks gegen Gemma-4-31B-it (MMBench 1.1 geht mit 0,4 Punkten Abstand verloren) und liegt auf RefSpatial und Where2Place vorn. Bemerkenswert ist, wie das Team diese Zahlen abgesichert hat: Begleitend zum Report hat Amazon FAR menschliche Prüfprotokolle für vier Benchmarks veröffentlicht [3]. Das Ergebnis ist ernüchternd - von 200 geprüften RefSpatial-Items wurden 150 beanstandet, bei Where2Place 49 von 100, bei ERQA 54 von 400 und in einer 150er-Stichprobe von EgoPlan-Bench2 41. Die berichteten Werte beziehen sich auf bereinigte Splits; das Repo enthält nur die Prüflisten, keine Benchmark-Daten. Dass ein Anbieter die Fehlerquoten seiner eigenen Evaluierung offenlegt, ist ungewöhnlich und hebt die Aussagekraft der verbleibenden Vorsprünge."
+    },
+    {
+      "t": "h2",
+      "x": "Generieren, ohne zu verlernen"
+    },
+    {
+      "t": "p",
+      "x": "Weil Bilder als Token vorliegen, kann derselbe Transformer auch Zukunft rendern: Konditioniert auf eine Textanweisung und ein Startbild erzeugt FAR-1 autoregressiv Multi-View-Videos einer Tischmanipulation mit zwei Armen (Szenen aus ABC-130k, eine Decken- und zwei Handgelenkkameras). Das Rezept dahinter ist ein eigenes Ergebnis: Naiv gemeinsam trainiert schadet die Generierung dem Verstehen - der Validierungsverlust steigt um 2,5 Prozent bei Text und 3,0 Prozent bei Segmentierung. Mit der Entkopplung des Papers bleiben beide Verluste unverändert (unter 0,3 Prozent), während der Tiefenverlust um 2,5 Prozent fällt: Generieren hilft hier der dichten Vorhersage, statt mit ihr zu konkurrieren."
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Drei Leerstellen sind im Report selbst angelegt. Erstens gibt es keine öffentlichen Gewichte und keinen Code für das Modell; reproduzierbar ist derzeit nur das Benchmark-Prüf-Repo. Zweitens endet die Robotik im Demonstrator: Ergebnisse zu Lokomotion, Navigation und Manipulation auf echter Hardware kündigen die Autoren ausdrücklich für künftige Arbeiten an - FAR-1 ist ein vielversprechendes Fundament, kein nachgewiesener Roboter. Drittens sind alle Vergleiche Amazons eigene Messungen; die VLM-Baselines liefen über eine selbst gebaute Werkzeug-Harness, und Frontier-Modelle schneiden auf simulierten Szenen besser ab als auf realen. Bis unabhängige Stellen nachmessen, gilt: auf dem Papier stark, in der Hand noch unbewiesen."
+    }
+  ],
+  "method": "Diese Analyse stützt sich auf den vollständigen Technical Report zu FAR-1 (arXiv:2612.06623, eingereicht am 3. Dezember 2026), den wir komplett gelesen haben, sowie auf das von Amazon FAR veröffentlichte Repository mit den Benchmark-Prüfprotokollen. Alle Zahlen entstammen diesen Quellen und wurden direkt aus den Tabellen und dem Fließtext übernommen; Vergleichswerte anderer Modelle sind die im Report genannten.",
+  "limitations": "FAR-1 ist nicht öffentlich verfügbar; sämtliche Messwerte stammen vom Anbieter und wurden bislang nicht unabhängig reproduziert. Ergebnisse auf realen Robotern (Navigation, Manipulation) liegen noch nicht vor. Die im Report verglichenen Frontier-VLMs wurden über eine eigene Tool-Harness ausgewertet, was deren Leistung beeinflussen kann. Der Report ist keinem Peer Review unterzogen.",
+  "faq": [
+    {
+      "q": "Ist FAR-1 öffentlich verfügbar?",
+      "a": "Nein. Amazon FAR hat weder Modellgewichte noch Code veröffentlicht. Öffentlich sind der Technical Report auf arXiv und ein GitHub-Repository mit den menschlichen Prüfprotokollen zu vier Benchmarks."
+    },
+    {
+      "q": "Was kann FAR-1, was Modelle wie SAM 3 nicht können?",
+      "a": "FAR-1 behandelt Text, Bilder, Tiefenkarten, Masken, Kameraposen und Roboteraktionen als einen gemeinsamen Tokenstrom und kann zwischen allen Modalitäten in beide Richtungen arbeiten. Praktisch relevant: Sein Segmentierungsdecoder verarbeitet beliebig viele Prompts in einem Durchlauf mit nahezu konstanter Latenz, während SAM 3 linear mit der Promptzahl skaliert."
+    },
+    {
+      "q": "Lässt sich FAR-1 schon auf Robotern einsetzen?",
+      "a": "Noch nicht nachweisbar. Der Report zeigt Weltmodell-Rollouts für eine Tischmanipulation, kündigt Ergebnisse zu Lokomotion, Navigation und Manipulation auf echter Hardware aber ausdrücklich erst für künftige Arbeiten an."
+    }
+  ],
+  "related": [
+    "architekturen-im-ueberblick",
+    "multiverse-ash-robotik-analyse"
+  ]
+}
