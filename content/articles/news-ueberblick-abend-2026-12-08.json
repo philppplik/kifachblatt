@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-08",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-08T16:08:00+01:00",
+  "modified": "2026-12-08T16:08:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Déjà Vu in the Loss Curve? Model-generated material in evaluation data and the fall of pretraining loss",
+      "publisher": "arXiv; Martin Hofmann (im Preprint gedruckt: Technische Universität Ilmenau)",
+      "url": "https://arxiv.org/abs/2612.10008",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Universal Neuralese: Cross-Family KV-Cache Communication for Multi-Agent LLM Swarms",
+      "publisher": "arXiv; Ayan Bandyopadhyay (im Preprint gedruckt: finic.ai)",
+      "url": "https://arxiv.org/abs/2612.08683",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Mechanised Integrity Gates for Machine-Generated Papers: An Anti-Fabrication Validator and What It Caught",
+      "publisher": "arXiv; Bilwasiva Basu Mallick (im Preprint gedruckt: Fisher College of Business, The Ohio State University)",
+      "url": "https://arxiv.org/abs/2612.08443",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Evaluierung",
+    "Agenten",
+    "Methodik",
+    "arXiv"
+  ],
+  "title": "Loss-Kurven-Trugschluss, KV-Cache-Transfer, Paper-Validator",
+  "dek": "Drei Preprints zu möglicherweise verfälschten Loss-Kurven, zu KV-Cache-Kommunikation zwischen Modellfamilien und zu einem Anti-Fabrikations-Validator.",
+  "key_takeaways": [
+    "Laut Preprint senken eigene Vorhersagen im Testdatensatz den gemessenen Verlust im Verhältnis zu ihrem Anteil (0,346 auf 0,102 in fünf Runden), ohne dass das Modell auf echten Daten besser wird; auf die Laborkurven gelegt, entsteht so der steile Fall von 2026.",
+    "Laut Preprint übertragen gefrorene Modelle verschiedener Familien Botschaften direkt in den KV-Cache eines Empfängers: 16,6 bis 19,4 mal schneller als englische Zusammenfassungen und beim Code-Routing fast gleichauf (93,39 zu 94,16 Prozent), bei Detailaufgaben aber deutlich schwächer.",
+    "Laut Preprint fing ein Build-Gate namens NumberBank alle 62 absichtlich eingebauten Fehler in fünf Manuskripten ab (0 Fehlalarme bei 35 Kontrollen) und deckte bei der eigenen Migration veraltete und falsch gerundete Zahlen auf."
+  ],
+  "hero": {
+    "alt": "Zwei große vertikale Tafeln in Burgund und Sand: links eine fallende Kurve neben ihrer flachen Referenz, rechts ein Schloss über einer Zahlenreihe und drei verbundene Kreise darunter. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints: ein Experiment zum Déjà-vu-Effekt in Pretraining-Kurven, Direktkommunikation zwischen Modellfamilien per KV-Cache und ein Build-Gate gegen fabrizierte Zahlen in Papers. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 8. Dezember 2026, 16:01 Uhr (arXiv-Seiten vollständig gelesen). Drei Preprints aus der aktuellen arXiv-Neuliste (2612.10008 vom 6. Dezember, 2612.08683 vom 5. Dezember, 2612.08443 vom 5. Dezember) drehen sich um die Frage, wie verlässlich Messung, Kommunikation und Integrität bei KI-Systemen sind: ein kontrolliertes Experiment zu möglicherweise verfälschten Pretraining-Kurven, Direktkommunikation zwischen Modellfamilien über den KV-Cache und ein Build-Gate, das jede Zahl in einem Manuskript gegen sein Messprotokoll prüft."
+    },
+    {
+      "t": "h2",
+      "x": "Pretraining-Verluste: Laut Preprint kann der steile Fall der Kurven 2026 ein Déjà-vu-Effekt sein"
+    },
+    {
+      "t": "callout",
+      "title": "0,346 auf 0,102",
+      "x": "Laut Preprint fiel der Verlust eines Schülernetzwerks auf einem um eigene Vorhersagen erweiterten Testset in fünf Runden von 0,346 auf 0,102, während er auf dem unveränderten Testset bei 0,346 beziehungsweise 0,348 blieb (Kontrolle: 0,343)."
+    },
+    {
+      "t": "p",
+      "x": "Martin Hofmann (im Preprint gedruckt: Technische Universität Ilmenau) bezieht sich auf zwei veröffentlichte Kurven: OpenAI meldete am 22. November 2026 den Pretraining-Verlust seiner Modelle auf einem Datensatz aus der eigenen Codebasis, Anthropic am 4. Dezember 2026 eine entsprechende Kurve; beide fallen 2026 steil. Seine These: Modelle werden zunehmend auf Material gemessen, das sie oder ähnliche Modelle selbst erzeugt haben, und erkennen es wieder. Im Experiment erzeugt ein gefrorener EVA-02-Large-Teacher Merkmalsvektoren für ImageNet-Bilder, und ein von Grund auf trainierter EfficientNet-B0-Schüler lernt, sie vorherzusagen; gemessen wird die Kosinus-Distanz, im Mittel über drei Seeds."
+    },
+    {
+      "t": "p",
+      "x": "Phase eins verhält sich wie normales Training: Von 5 auf 100 Prozent der realen Paare sinkt der Verlust von 0,911 auf 0,346. Dann beginnen fünf Runden, in denen der Schüler alle 50.000 Testbilder vorhersagt, diese Vorhersagen in den erweiterten Testdatensatz wandern und ein Viertel davon ins Training. Auf den eigenen Vorhersagen liegt der Verlust laut Preprint bei etwa 0,05 gegenüber 0,35 auf realen Paaren; schon vor dem ersten Trainingsschritt der ersten Runde halbiert er sich auf dem erweiterten Set auf 0,173. Der Fall braucht also kein Lernen, nur das Wiedererkennen."
+    },
+    {
+      "t": "p",
+      "x": "Auf die Zeitachsen der Labore gelegt und wie diese als Releases gezeichnet (bester bisheriger Stand zum jeweiligen Releasedatum), weichen die eigenen Releases bei gleichmäßig verteilten Runden um 8,7 Prozent (OpenAI, 11 Releasedaten) und 4,9 Prozent (Anthropic, 12) ab; mit drei angepassten Startterminen der Runden nur noch um 2,1 und 2,5 Prozent, inklusive des steilen Falls 2026. Der Fit legt den Beginn der Runden auf März 2026 (OpenAI) beziehungsweise April 2025 (Anthropic). Grenzen laut Autor: ein Schüler, ein Teacher und Bildmerkmale statt Text, und die Zeitachse ist seine Zuordnung; ob die Laborkurven wirklich so entstehen, bleibt offen, denn weder OpenAI noch Anthropic legen ihre Testdaten offen. Ausschließen lasse sich der Effekt nur mit unveröffentlichten, einzigartigen Testdaten oder einer Filterung des Trainingsmaterials, schreibt der Autor."
+    },
+    {
+      "t": "h2",
+      "x": "KV-Cache statt Englisch: Laut Preprint können Modellfamilien direkt über interne Zustände kommunizieren"
+    },
+    {
+      "t": "callout",
+      "title": "16,6 bis 19,4 mal schneller",
+      "x": "Laut Preprint dauerte die Übergabe per KV-Cache auf einer A100 166,7 bis 172,6 Millisekunden gegenüber 2,87 bis 3,23 Sekunden für englische Zusammenfassungen im abgestimmten Protokoll (SmolLM2 zu Qwen2.5)."
+    },
+    {
+      "t": "p",
+      "x": "Ayan Bandyopadhyay (im Preprint gedruckt: finic.ai) lässt gefrorene Modelle dreier Familien (SmolLM2-1.7B, TinyLlama-1.1B, OLMo-2-1B) einem ebenfalls gefrorenen Empfänger (Qwen2.5-1.5B) Nachrichten direkt in dessen KV-Cache schreiben, ohne ein einziges Wort zu erzeugen. Ein einziger trainierter Übersetzer (18,5 Millionen Parameter, etwa 17 Minuten Training auf rund 32.000 Paaren) bildet einen Sender ab; weitere Sender hängt eine geschlossene orthogonale Procrustes-Rotation pro Schicht an, deren Anpassung laut Preprint etwa 65 Sekunden für 4.000 unbeschriftete Texte dauert und kein Gradienten-Training braucht."
+    },
+    {
+      "t": "p",
+      "x": "Beim 8-fach-Code-Routing (MBPP-8 Standard) erreichte der gemischte Schwarm aller drei Sender laut Preprint 93,39 Prozent gegenüber 94,16 Prozent für 128 Tokens lange englische Zusammenfassungen, die Konfidenzintervalle überlappen. Wurden die Bezeichner aus dem Code entfernt (MBPP-8 Stripped), fiel der reine KV-Schwarm auf 59,53 Prozent gegenüber 69,65 für Englisch. Eine Hybrid-Nachricht namens Words-Before-KV, 16 Wörter mit hohem Surprisal vor einem skalierten Cache, erreichte 83,66 bis 85,60 Prozent und schlug Englisch bei SmolLM2 mit 85,60 gegenüber 77,04 Prozent (p gleich 0,0062) bei 15,9-fach geringerer Latenz; auf 717 unberührten MBPP-Aufgaben lag die Hybride 13,11 Punkte über den 16 kopierten Wörtern allein."
+    },
+    {
+      "t": "p",
+      "x": "Bei Wikipedia-Retrieval (HotpotQA-10Doc), freier Codegenerierung (MBPP pass@1, HumanEval) und Textaufgaben (GSM8K) brachte der Cache dagegen keinen statistisch gesicherten Vorteil gegenüber den 16 kopierten Wörtern. Grenzen laut Autor: nur Modelle von 1 bis 1,7 Milliarden Parametern mit gleicher versteckter Breite (2048), der Cache überträgt die Kernaussage, nicht die Details, und beansprucht mit 1,75 MiB deutlich mehr Speicher als die 358 Byte einer englischen Zusammenfassung; die gemischten Schwärme wurden nicht separat getimt, und ein Ablationstest zur RoPE-Ausrichtung fehlt."
+    },
+    {
+      "t": "h2",
+      "x": "Maschinengeschriebene Papers: Laut Preprint lässt sich jede Zahl in einem Manuskript gegen das Messprotokoll sperren"
+    },
+    {
+      "t": "callout",
+      "title": "62 von 62 und 0 von 35",
+      "x": "Laut Preprint erkannte der NumberBank-Validator alle 62 absichtlich beschädigten Manuskripte aus 13 Fehlerklassen und löste bei 35 harmlos bearbeiteten Manuskripten keinen einzigen Fehlalarm aus."
+    },
+    {
+      "t": "p",
+      "x": "Bilwasiva Basu Mallick (im Preprint gedruckt: Fisher College of Business, The Ohio State University) verlagert die Debatte über KI-geschriebene Papers vom Normativen auf einen Mechanismus: Jede empirische Zahl im Manuskript muss an einen Eintrag im kryptografisch gesicherten Messprotokoll gebunden sein, sonst bricht der Build ab, vergleichbar einem Type-Checker. Getestet wurde an einem Arbeitsbestand von 50 Manuskripten, davon 5 vollständig angebunden mit zusammen 404 geprüften Zahlen (im Mittel 80,8 pro Paper)."
+    },
+    {
+      "t": "p",
+      "x": "Bei der Migration fand das Tor laut Preprint reale Defekte in den eigenen Entwürfen: veraltete Werte aus älteren Läufen, uneinheitliches Runden (etwa 0,8084 einmal als 0,80 und einmal als 0,81), Zahlendreher und übrig gebliebene Platzhalter. Im Prüfstand erkannte es alle 32 numerischen und 30 strukturellen Fehler-Injektionen; zwei Fehlerklassen ließen sich nur in 4 beziehungsweise 3 der 5 Manuskripte einbauen, weil ihre Vorbedingungen nicht überall erfüllt waren. Von drei vorab registrierten Prädikaten erfüllen die Daten zwei; das dritte, echte Defekte im eigenen Bestand gefunden, fällt im sauberen Endzustand auf falsch, weil das Tor fehlerhafte Manuskripte bereits beim Onboarding blockiert hatte. Der Autor meldet diesen Split statt eines Gesamturteils."
+    },
+    {
+      "t": "p",
+      "x": "Grenzen laut Autor: Das reduzierte Rechenbudget ergibt wenige Wiederholungen und entsprechend breite Intervalle, Vergleiche, deren Intervall die null überdeckt, gelten als unentschieden; die kontrollierte Konstruktion begrenzt die Übertragbarkeit der Effektgrößen auf weniger kontrollierte Situationen; und jedes Prädikat bildet nur einen Teil der Behauptung ab. Als Einsatz nennt der Preprint ein Pflichtgate bei Konferenz-Einreichungen und die Prüfung der endgültigen Fassung, zusammen mit einem zweistufigen Bedrohungsmodell für den Betrieb im großen Maßstab."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist der Déjà-vu-Effekt bei Modellmessungen?",
+      "a": "Wenn Testdaten Material enthalten, das das Modell oder ein ähnliches Modell erzeugt hat, ist die Antwort gewissermaßen schon bekannt, und der gemessene Verlust fällt, ohne dass das Modell besser wurde. Laut Preprint ließ sich der Effekt kontrolliert reproduzieren; ob er hinter den veröffentlichten Laborkurven steckt, ist offen."
+    },
+    {
+      "q": "Was ist ein KV-Cache?",
+      "a": "Die Schlüssel-Wert-Paare, die ein Transformer in jeder Schicht für die bereits gelesenen Tokens berechnet. Statt eine Zusammenfassung Token für Token zu schreiben, kann ein Modell diesen internen Zustand direkt an ein anderes übergeben. Laut Preprint funktioniert das familienübergreifend für grobe Aufgaben wie Routing, verliert aber Details."
+    },
+    {
+      "q": "Wofür könnte ein Zahlen-Validator bei Papers taugen?",
+      "a": "Er blockiert Manuskripte schon beim Build, wenn eine Zahl nicht zum Messprotokoll passt, und fängt so Abschreibfehler und veraltete Werte ab. Laut Preprint eignet er sich als Pflichtgate für Konferenzeinreichungen; der Autor schränkt selbst ein, dass die gemessenen Effektgrößen nicht ohne Weiteres auf weniger kontrollierte Situationen übertragbar sind."
+    }
+  ],
+  "related": [
+    "lhtb-2-langzeit-agenten-benchmark",
+    "offene-gewichte-vs-open-source"
+  ]
+}
