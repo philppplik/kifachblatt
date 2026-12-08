@@ -1,0 +1,213 @@
+{
+  "slug": "minimax-m4-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "MiniMax M4: 2,74 Bio. Parameter – aber keine Gewichte",
+  "dek": "MiniMax M4: 2,74 Bio. Parameter, 1 Mio. Kontext – doch Gewichte und Lizenz fehlen. Was das Modell kann, was es kostet und warum man es nicht einplanen kann.",
+  "published": "2026-12-08T07:00:00+01:00",
+  "modified": "2026-12-08T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "minimax",
+    "m4",
+    "offene-gewichte",
+    "moe",
+    "coding-agenten"
+  ],
+  "key_takeaways": [
+    "MiniMax M4 hat 2,74 Bio. Parameter gesamt und 66 Mrd. aktiv pro Token, einen Kontext von einer Million Token, und ist nativ multimodal.",
+    "Gewichte und Lizenz fehlen Stand 8. Dezember 2026: Das Repository enthält nur README und Technical Report, MiniMax verspricht die Gewichte „within the next few weeks“ nach Safety-Evaluierungen.",
+    "Nutzbar ist M4 nur gehostet über API, M Plan und MiniMax Code, 0,80 US-Dollar Input und 3,10 US-Dollar Output pro einer Million Token. Einplanen kann man es derzeit nicht."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Datentafel zu MiniMax M4: 2,74 Bio. Parameter gesamt, 66 Mrd. aktiv, 1 Mio. Kontext, Gewichte Stand 8. Dezember 2026 nicht veröffentlicht.",
+    "caption": "MiniMax M4 in vier Angaben: Parameter und Kontext aus README und Technical Report, Preise aus dem Launch-Blog [1][2][3] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "accessed": "2026-12-08",
+      "publisher": "MiniMax",
+      "title": "MiniMax-M4 (README)",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/README.md"
+    },
+    {
+      "accessed": "2026-12-08",
+      "publisher": "MiniMax",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints (Technical Report)",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf"
+    },
+    {
+      "accessed": "2026-12-08",
+      "publisher": "MiniMax",
+      "title": "MiniMax M4: The Intelligence Frontier Under Compute Constraints",
+      "url": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "accessed": "2026-12-08",
+      "publisher": "MiniMax",
+      "title": "Pricing Overview (LLM: MiniMax-M4)",
+      "url": "https://platform.minimax.io/docs/pricing/overview"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Am 3. Dezember 2026 hat MiniMax M4 vorgestellt, und damit das größte offene Modell der Woche. 2,74 Billionen Parameter gesamt, 66 Milliarden aktiv pro Token, ein Kontext von einer Million Token, nativ multimodal. [1] Es gibt nur ein Problem: Herunterladen lässt es sich nicht. Gewichte und Lizenz fehlen Stand 8. Dezember 2026, und MiniMax nennt nur einen vagen Zeitrahmen. Dieser Artikel behandelt deshalb nur M4 in Tiefe, die beiden anderen Modelle der Woche, Amazon Ergo und Qwen4-35B-A3B, haben bei uns eigene Analysen und werden hier nur kurz eingeordnet."
+    },
+    {
+      "t": "h2",
+      "x": "Was M4 ist"
+    },
+    {
+      "t": "p",
+      "x": "MiniMax M4 ist ein nativ multimodales Mixture-of-Experts-Modell: Text, Bilder und Videos wurden gemeinsam von Beginn des Pre-Trainings an trainiert. [2] Die Kernzahlen, alle Herstellerangaben: 2,74 Billionen Parameter gesamt, 66 Milliarden aktiv pro Token, ein Kontextfenster von einer Million Token. [1] Die Architektur im Detail, aus dem Technical Report: 68 Layer, von denen die ersten vier dense sind; jede MoE-Schicht hat 384 geroutete Experten, von denen pro Token die Top-4 plus ein geteilter Experte aktiviert werden. Die Zwischengröße der Feedforward-Netze liegt bei 5.120, die Hidden Size bei 7.168. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Kerntechnik heißt MiniMax Sparse Attention 2 (MSA2) und MFlashKV: Der KV-Cache soll deutlich kleiner ausfallen und direkt auf SSDs ausgelagert werden können. [1] Trainiert und serviert wurde M4 laut Hersteller auf Huawei Ascend 950DT, chinesischen Beschleunigern, nicht Nvidia-Hardware. Auf dem Ascend 950DT erreicht M4 laut Hersteller einen höheren Durchsatz und eine niedrigere Latenz als viele kleinere offene Modelle auf GB300. [1] Der Technical Report nennt als Serving-Zahl 1.589 Token pro Sekunde pro Chip bei 100 Token pro Sekunde pro Nutzer. [2] Das ist eine Herstellerangabe, keine unabhängige Messung."
+    },
+    {
+      "t": "h2",
+      "x": "Was M4 nicht ist: keine Gewichte, keine Lizenz"
+    },
+    {
+      "t": "p",
+      "x": "Der entscheidende Satz steht im GitHub-Repository, das am 3. Dezember 2026 erstellt wurde: „We will release the weights soon.“ [1] Das Repository enthält nur docs, figures und die README, keine Gewichte, keine Lizenzdatei, keine Releases. Der Launch-Blog nennt als Zeitrahmen „within the next few weeks“ nach internen und externen Safety-Evaluierungen. Kein Datum, keine Lizenz, kein Download. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch das gehört zur Wahrheit: MiniMax schreibt im Blog, die öffentliche Version habe abgeschwächte Cybersecurity-Fähigkeiten; eine separate „Cyber edition“ sei für qualifizierte Sicherheitsforschung vorgesehen. Das ist eine Herstellerangabe, kein unabhängiger Befund, und sie ist ein weiterer Grund, die Gewichte nicht ungeprüft zu veröffentlichen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Bewertung hier zählt nur: „Open-weight“ ist Stand 8. Dezember 2026 ein Versprechen, kein herunterladbares Modell. Wer M4 in eine Self-Hosting- oder Kaufentscheidung einplant, plant mit einem Versprechen, nicht mit einem Produkt. Nutzbar ist M4 derzeit nur gehostet: über die MiniMax-API, über M Plan (Abo) und über MiniMax Code. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Preise und Nutzung"
+    },
+    {
+      "t": "p",
+      "x": "Der API-Preis liegt bei 0,80 US-Dollar Input und 3,10 US-Dollar Output pro einer Million Token, Cache-Read bei 0,05 US-Dollar. [3][4] Ein Rechenbeispiel aus den Listenpreisen, eigene Rechnung, keine Herstellerangabe: Eine Million Input-Token plus 200.000 Output-Token kosten bei M4 1,42 US-Dollar. Das klingt nach einem klaren Preis. Es ist keiner. Reasoning-Token, Cache-Anteil und vor allem die Erfolgsquote, wie oft der Agent die Aufgabe im ersten Anlauf löst, verändern die Kosten pro erledigter Aufgabe stärker als der Listenpreis. Ein günstiges Modell, das dreimal neu ansetzen muss, ist teurer als ein teureres Modell, das beim ersten Mal liefert. Das lässt sich nur mit eigenen Tests auf eigenen Aufgaben messen."
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks, nur Herstellerangaben"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Benchmark-Aussage stammt aus dem Technical Report des Herstellers und ist ohne Gewichte von niemandem reproduzierbar: M4 führe bei 27 von 30 Benchmarks unter Open-Weight-Modellen, davon 10 von 11 Agentic-Coding-Benchmarks. [2] Einzelwerte aus dem Report, alle Herstellerangaben: FrontierCode-AA 2.0 33,0, SWE-Marathon v1.2 44,0, ProgramBench 40,0, Terminal Bench 4.1 56,6, OSWorld v2.1 80,0. [2] Sie werden in diesem Artikel nicht als Ranking-Fakt verwendet. Wer ein Modell für den produktiven Einsatz sucht, sollte eigene Tests fahren, statt Hersteller-Tabellen zu vergleichen."
+    },
+    {
+      "t": "h2",
+      "x": "Der Vergleich, der zählt"
+    },
+    {
+      "t": "p",
+      "x": "Die Woche brachte drei offene Modelle, aber nur zwei davon kann man herunterladen. Die beiden anderen haben bei uns eigene Analysen: Amazon Ergo (1,1 Bio. Parameter, 55 Mrd. aktiv, 1 Mio. Kontext, Fokus auf Coding-Agenten; Preise 1 US-Dollar Input und 3 US-Dollar Output pro einer Million Token) und Qwen4-35B-A3B (Apache 2.0, 35 Mrd. Parameter und 3 Mrd. aktiv, nativer Kontext 1.048.576 Token, multimodal). Die Angaben zu Ergo und Qwen4 in der Tabelle stammen aus diesen beiden Analysen. Hier nur die Tabelle, die für eine Entscheidung zählt:"
+    },
+    {
+      "head": [
+        "Merkmal",
+        "Amazon Ergo",
+        "Qwen4-35B-A3B",
+        "MiniMax M4"
+      ],
+      "rows": [
+        [
+          "Ankündigung",
+          "1. Dez. 2026",
+          "4. Dez. 2026",
+          "3. Dez. 2026"
+        ],
+        [
+          "Parameter gesamt",
+          "1,1 Bio.",
+          "35 Mrd. (Hauptnetz)",
+          "2,74 Bio. [1]"
+        ],
+        [
+          "Parameter aktiv / Token",
+          "55 Mrd.",
+          "3 Mrd.",
+          "66 Mrd. [1]"
+        ],
+        [
+          "Kontext",
+          "1 Mio. Token",
+          "1 Mio. Token",
+          "1 Mio. Token [1]"
+        ],
+        [
+          "Lizenz",
+          "Amazon Ergo Open-Weights License",
+          "Apache 2.0",
+          "Keine veröffentlicht"
+        ],
+        [
+          "Gewichte herunterladbar",
+          "Ja",
+          "Ja",
+          "Nein, Stand 8. Dez. 2026 [1]"
+        ],
+        [
+          "Preis Input / 1 Mio.",
+          "1,00 US-Dollar",
+          "0,06 US-Dollar",
+          "0,80 US-Dollar [4]"
+        ],
+        [
+          "Preis Output / 1 Mio.",
+          "3,00 US-Dollar",
+          "0,36 US-Dollar",
+          "3,10 US-Dollar [4]"
+        ]
+      ],
+      "t": "table"
+    },
+    {
+      "t": "p",
+      "x": "Die Aktivquote sagt mehr als die Gesamtzahl: MiniMax M4 aktiviert 2,4 Prozent seiner Parameter pro Token, Ergo 5,0 Prozent, Qwen4 8,6 Prozent (nach Modellkarten-Zählung). Eine niedrige Aktivquote heißt nicht „schlechter“, sie heißt: viel gespeichertes Wissen, wenig Rechenaufwand pro Token, aber hohe Speicher- und Downloadkosten. Genau deshalb ist die Gesamtzahl für die Hardware-Planung wichtig und die aktive Zahl für die Kostenrechnung. Die Prozentwerte sind eigene Rechnungen aus den belegten Parameterzahlen."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Stand 8. Dezember 2026 gibt es zwei herunterladbare Modelle und ein Versprechen. Qwen4-35B-A3B ist das permissivste und lokal realistischste Modell der drei, Apache 2.0, herunterladbar, mit Day-0-Support für die gängigen Inference-Engines. Amazon Ergo ist das größte wirklich verfügbare Modell für Coding-Agenten über Bedrock, mit eigener Lizenz und Rechenzentrums-Hardware fürs Selbst-Hosten. MiniMax M4 ist das größte Modell der Woche, und das einzige, das man nicht herunterladen kann."
+    },
+    {
+      "t": "p",
+      "x": "Was das für dich bedeutet: Beobachte MiniMax M4, plane es aber nicht ein, solange Gewichte und Lizenz fehlen. Teste Qwen4-35B-A3B lokal, wenn du ein Modell mit Apache-2.0-Lizenz suchst und Daten im Haus behalten willst. Teste Amazon Ergo über Bedrock, wenn du Coding-Agenten im AWS-Umfeld betreiben willst, und prüfe die Lizenz, falls du Ergo als Service anbieten willst. Miss Kosten pro erledigter Aufgabe, nicht pro Token, und verlass dich nicht auf Hersteller-Benchmarks, die niemand reproduzieren kann."
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026; alle Zahlen gegen die Primärquellen im Quellenverzeichnis abgeglichen. GitHub-README und Technical Report wurden vollständig gelesen, Launch-Blog und API-Preisseite selbst geöffnet. Benchmarks und Serving-Zahlen sind Herstellerangaben und werden als solche gekennzeichnet. Keine eigenen Läufe.",
+  "limitations": "Ohne Gewichte ist keine unabhängige Prüfung möglich, weder Benchmarks noch Architektur noch Preise lassen sich reproduzieren. Die Lizenz ist nicht veröffentlicht; es wird keine Lizenz genannt, auch nicht Apache oder MIT. Das Blog-Datum (4. Dezember in den Metadaten) und das Ankündigungsdatum (3. Dezember, Repo-Erstellung) werden getrennt angegeben.",
+  "faq": [
+    {
+      "a": "Nein, Stand 8. Dezember 2026 nicht. Das GitHub-Repository enthält nur README und Technical Report, keine Gewichte und keine Lizenz. MiniMax schreibt: „We will release the weights soon.“, nach internen und externen Safety-Evaluierungen, „within the next few weeks“, ohne Datum. [1][3]",
+      "q": "Kann ich MiniMax M4 herunterladen?"
+    },
+    {
+      "a": "Über die MiniMax-API: 0,80 US-Dollar Input und 3,10 US-Dollar Output pro einer Million Token, Cache-Read 0,05 US-Dollar. Die Gewichte selbst sind nicht veröffentlicht, also gibt es keine Selbst-Hosting-Kosten zu kalkulieren. [3][4]",
+      "q": "Was kostet MiniMax M4?"
+    },
+    {
+      "a": "2,74 Billionen Parameter gesamt, 66 Milliarden aktiv pro Token, ein Kontext von einer Million Token. Die Architektur: 68 Layer, 384 geroutete Experten pro MoE-Schicht, Top-4-Routing plus ein geteilter Experte, alles Herstellerangaben aus dem Technical Report. [1][2]",
+      "q": "Wie groß ist MiniMax M4?"
+    },
+    {
+      "a": "Das lässt sich Stand 8. Dezember nicht unabhängig sagen: Die Benchmark-Aussage, höchste Punktzahl bei 27 von 30 Benchmarks unter Open-Weight-Modellen, stammt aus dem Technical Report des Herstellers und ist ohne Gewichte von niemandem reproduzierbar. Unsere eigenen Analysen zu Ergo und Qwen4-35B-A3B findest du unter „Weiterlesen“. [2]",
+      "q": "Ist MiniMax M4 besser als Ergo und Qwen4?"
+    }
+  ],
+  "related": [
+    "amazon-ergo-analyse",
+    "qwen4-35b-a3b-analyse",
+    "minimax-m3-1-flash-analyse"
+  ]
+}
