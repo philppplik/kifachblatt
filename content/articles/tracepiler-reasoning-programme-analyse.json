@@ -1,0 +1,184 @@
+{
+  "slug": "tracepiler-reasoning-programme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Tracepiler: Rechenwege wie Programme kompilieren und prüfen",
+  "dek": "Tracepiler übersetzt Rechenwege in eine kleine Sprache und prüft jeden Schritt mit geprüften Beweisen und Gegenmodellen statt mit einem Gutachter-Modell.",
+  "published": "2026-12-08T19:30:00+01:00",
+  "modified": "2026-12-08T19:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "tracepiler",
+    "reasoning",
+    "verifikation",
+    "lean",
+    "formale-methoden",
+    "evaluation"
+  ],
+  "key_takeaways": [
+    "Tracepiler behandelt einen Rechenweg als Programm: Jeder Schritt schuldet zwei geprüfte Obligationen, Wahrheit (folgt aus dem bisherigen Wissen) und Stütze (folgt aus dem angegebenen Grund); ein wahrer Schritt ohne stützenden Grund heißt Jump, ein Viertel der korrekten GSM8K-Wege enthält einen. [1]",
+    "Auf 300 GSM8K-Rechenwegen zertifiziert Tracepiler alle 135 korrekten Wege, lokalisiert bei 154 von 165 fehlerhaften den ersten Fehler per Gegenmodell und irrt sich bei keinem korrekten Weg; der beste von sieben Modell-Gutachtern liegt dahinter (289 zu 283 exakte Wege). [1]",
+    "Die Beweise findet unvertraute Suche, akzeptiert werden sie nur von kleinen Checkern und einem Lean-Kernel; im Audit beweist Lean alle 43.379 Beweise und 1.088 Widerlegungen des Laufs unabhängig nach. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik im Tafel-Stil: Ein Rechenweg in vier Zeilen läuft durch einen Prüfer; die Ausgabe sind drei Stempel - bewiesen, widerlegt und Jump (wahr, aber nicht gestützt).",
+    "caption": "Rechenweg rein, Urteil raus: Tracepiler prüft jeden Schritt mit geprüfter Evidenz statt mit einem Gutachter-Modell [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Tracepiler: Reasoning Traces as Programs: A Language and Checked Verdicts for Natural-Language Reasoning (Preprint, v1)",
+      "publisher": "arXiv (Gao, Si)",
+      "url": "https://arxiv.org/abs/2612.05963",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Hard2Verify: A Step-Level Verification Benchmark for Open-Ended Frontier Math",
+      "publisher": "arXiv (Pandit, Xu, Nguyen, Ming, Xiong, Joty)",
+      "url": "https://arxiv.org/abs/2510.13744",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "CUMath: A Benchmark for Evaluating LLM Step-by-Step Reasoning in Undergraduate Mathematics (Preprint, v1)",
+      "publisher": "arXiv (Tran, Tran, Charoenphon, Howard)",
+      "url": "https://arxiv.org/abs/2612.02761",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Eine richtige Antwort kann auf einem Schritt ruhen, der falsch ist, oder auf einem, der wahr ist, aber nicht aus dem Grund folgt, den der Text nennt. Wer nur die Antwort prüft, sieht beides nicht, und ein Beweiser, der die Endbehauptung auf seinem eigenen Weg beweist, sagt nichts über den Weg, den der Text gegangen ist. Genau diese Lücke nimmt ein Preprint vom 3. Dezember 2026 ins Visier: Tracepiler, gebaut von Yeqi Gao und Xujie Si, behandelt einen Rechenweg als Programm und das Prüfen des Wegs als Semantik dieses Programms. [1] Die Kernidee kommt aus der Programmiersprachenforschung: Syntax, Semantik und Obligationen, deren Erfüllung maschinell geprüft wird. Erst vorgestern haben wir an dieser Stelle gezeigt, wie sehr Antwort-only-Benchmarks das Reasoning von Modellen überzeichnen; Tracepiler liefert dazu den handwerklichen Gegenentwurf. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ore: der Rechenweg als Programm"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell schreibt den Rechenweg Satz für Satz in Ore um, eine kleine Sprache mit sieben Kernaktionen: Behauptung, Auswahl, Namensgebung, Rahmen (Scopes wie Annahme und Widerspruchsschluss), Fallunterscheidung, Antwort und Lücke. Jede Zeile ist eine Aktion auf einer Reasoning-Welt, die festhält, was die Aufgabe vorgibt und was der Weg bisher etabliert hat. Ob eine Zeile in Ordnung ist, ist eine Relation zwischen ihrer Behauptung und dieser Welt, und die Semantik macht die Relation präzise. [1] Das Entscheidende: Das Programm protokolliert den Rechenweg, ohne ihn zu bewerten. Eine falsche Behauptung wird als das aufgeschrieben, was sie ist; die Sprache hat deshalb eine Semantik für Programme, die falsch liegen. Domänenwissen kommt aus Bibliotheken in derselben Sprache, Textaufgaben importieren WordLib, mathematische Argumente Mathlib, mit Definitionen, geprüften Theoremen und Annahmen, die Namen tragen, etwa start_zero (eine unerwähnte Menge startet bei null) und inertia (was niemand anfasst, bleibt, wie es ist). Ein Urteil, das auf so einer Annahme ruht, nennt sie. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Obligationen pro Schritt: Wahrheit und Stütze"
+    },
+    {
+      "t": "p",
+      "x": "Jeder Schritt schuldet bis zu zwei geprüfte Aussagen. Die Wahrheits-Obligation: Die Behauptung folgt aus allem, was an dieser Stelle sichtbar ist. Die Stützen-Obligation, falls der Schritt einen Grund nennt: Die Behauptung folgt aus genau dem, was der Schritt zitiert. Eine Behauptung kann wahr und trotzdem ungestützt sein, das Paper nennt so einen Schritt einen Jump. [1] Das Beispiel aus dem Paper macht es greifbar: Ally hat 3 Äpfel und eine Banane, kauft 2 Orangen, isst die Banane; gefragt ist nach den Orangen. Ein Modellweg behauptet in Schritt 2, Ally ässe einen Apfel (falsch, per Gegenmodell widerlegt und aus der Welt entfernt), und schließt in Schritt 4 mit einem „so“ aus den Apfel-Schritten auf 2 Orangen. Der Schluss ist wahr, die Stütze nicht: Aus dem Zitierten folgt nichts über Orangen, das Gegenmodell liefert eine Welt, in der sie null Orangen hat. Antwort-Prüfung würde diesen Weg winken, Tracepiler meldet Schritt 2 als ersten Fehler und Schritt 4 als Jump. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Warum Widerruf die Welt konsistent hält",
+      "x": "Eine widerlegte Behauptung fliegt aus der Reasoning-Welt; spätere Schritte werden gegen das beurteilt, was tatsächlich gilt. Dadurch wird der erste Fehler eines Rechenwegs überhaupt definierbar, und es kann nichts aus einem Widerspruch weiterbewiesen werden. Die Autoren beziffern den Effekt: Schaltet man den Widerruf ab, verwandeln sich 921 widerlegte Behauptungen und Antworten des Laufs in bewiesene. Eine offene (weder bewiesene noch widerlegte) Behauptung bleibt dagegen in der Welt, sie könnte wahr sein; das Paper zeigt, dass dies der einzige Weg ist, auf dem eine Welt inkonsistent werden kann. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Vertraute kleine Basis, unvertraute Suche"
+    },
+    {
+      "t": "p",
+      "x": "Evidenz entsteht in zwei getrennten Ebenen. Suchen darf alles: Entscheidungsprozeduren, Enumeration, auch Sprachmodelle, alles unvertraut. Akzeptiert wird nur, was kleine Checker und ein Kernel für die Logik von Lean 4 prüfen: Ein Beweis zählt, wenn ein Checker sein Zertifikat akzeptiert (bei linearen Gleichungen etwa ein Farkas-Zeuge, dessen Prüfung wenige hundert Zeilen Code braucht), ein Gegenmodell, wenn es ausgewertet jede Prämisse erfüllt und die Behauptung falsifiziert. Für die Textaufgaben legt das Paper noch ein Audit obendrauf: Lean formuliert jedes Urteil als eigenes Theorem und beweist es mit eigenen Taktiken nach, alle 43.379 Beweise und 1.088 Widerlegungen des Laufs. [1] Die eine Stelle, die kein Checker abdeckt, ist die erste: die Übersetzung vom Text ins Programm. Sie bleibt die Lesart eines Modells, wird im Paper separat gemessen, und die Autoren erheben ausdrücklich nicht den Anspruch, diese Lücke geschlossen zu haben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse: genauer als sieben Gutachter-Modelle"
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurde auf zwei Datensätzen, mit Programmen, die Haiku 5.5 und Sonnet 5.5 schrieben: 300 Rechenwege zu GSM8K-Textaufgaben und die 41 Zahlentheorie-Wege aus Hard2Verify, einem Benchmark menschlich annotierter Frontier-Modell-Lösungen. [1][2] Auf den Textaufgaben erhält jeder der 135 korrekten Wege ein Zertifikat, jede Obligation ist bewiesen. Bei 154 der 165 fehlerhaften Wege lokalisiert Tracepiler den ersten Fehler mit einem geprüften Gegenmodell und schlägt bei keinem korrekten Weg Alarm: 289 von 300 Wegen exakt. Der stärkste von sieben Modellen, die direkt als Gutachter urteilten, kommt auf 283. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Ersten Fehler finden: Tracepiler gegen Modell-Gutachter",
+      "alt": "Balkendiagramm: Auf 300 GSM8K-Rechenwegen liegt Tracepiler bei 289 exakten Wegen, der beste Modell-Gutachter bei 283. Auf 41 Hard2Verify-Wegen liegt Tracepiler bei 36, der beste Gutachter bei 31.",
+      "caption": "Exakt heißt: erster Fehler lokalisiert beziehungsweise korrekter Weg ohne Fehlalarm. Der beste Gutachter ist jeweils das stärkste von sieben beziehungsweise der untersuchten Modelle. Quelle: Tracepiler-Preprint [1].",
+      "unit": "exakte Wege",
+      "min": 0,
+      "max": 300,
+      "labels": [
+        "GSM8K (300 Wege)",
+        "Hard2Verify (41 Wege)"
+      ],
+      "series": [
+        {
+          "name": "Tracepiler",
+          "values": [
+            289,
+            36
+          ]
+        },
+        {
+          "name": "Bester Modell-Gutachter",
+          "values": [
+            283,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Rechnung: wo der Vorsprung herkommt",
+      "x": "154 von 165 fehlerhaften Wegen sind 93,3 Prozent Trefferquote bei der Fehlerlokalisierung, plus null Fehlalarme auf 135 korrekten Wegen. Auf Hard2Verify sind 36 von 41 Wegen 87,8 Prozent gegenüber 75,6 Prozent (31 von 41) für den besten Gutachter. Und die Jump-Diagnose ist kein Randphänomen: Ein Viertel der 135 korrekten Textaufgaben-Wege, also rund 34, enthält mindestens einen wahren Schritt, dessen angegebener Grund ihn nicht trägt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Ablationen binden die Ergebnisse an das Design: Ohne Bibliothek bleiben von den 135 Zertifikaten 13 übrig, ohne die benannten Annahmen 101; die Zertifikate ruhen also tatsächlich auf dem deklarierten Domänenwissen. [1] Auf den Olympiade-Wegen beweist die eingebaute Suche nur rund die Hälfte der Obligationen korrekter Beweise. Hier kommt der unvertraute Beweiser ins Spiel: Ein kleines Sprachmodell schreibt pro offener Obligation einen Lean-Beweis, der nur zählt, wenn Lean ihn akzeptiert. So steigt der Anteil bewiesener Obligationen auf 96 Prozent, und die ersten Olympiade-Wege erhalten Zertifikate. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum das mehr ist als ein besserer Gutachter"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleichsmaßstab ist hart. Hard2Verify wurde mit über 500 Stunden menschlicher Arbeit aufgebaut: 200 Antworten von GPT-5 (high), Gemini 2.5 Pro und Claude Sonnet 4 (thinking) auf jüngste Wettbewerbsaufgaben, 1.860 von Mathematikern auf Doktoratsniveau benotete Einzelschritte. Dort brechen Verifizierer ein, die auf älteren Benchmarks stark wirken: Qwen2.5-Math-PRM-72B fällt von 78,3 Punkten auf ProcessBench auf 37,3, und Modelle mit über 60 Prozent auf ProcessBench knacken auf Hard2Verify keine 20 Prozent, vor allem, weil schwächere Prüfer fast jeden Schritt für richtig halten. [2] Gutachter-Modelle und Prozess-Belohnungsmodelle liefern eine Meinung ohne prüfbare Evidenz. Tracepiler liefert stattdessen Urteile mit Beleg: Jeder Beweis ist von einem Checker akzeptiert, jedes Gegenmodell ausgewertet, und wer will, kann die Obligationen erneut an Lean geben. Genau darin unterscheidet sich die Arbeit auch von Autoformalisierungs-Ansätzen: Ein Beweiser, der die Endbehauptung auf eigene Art beweist, verifiziert die Behauptung, aber nicht den Schluss, den der Text tatsächlich gemacht hat. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen der Arbeit"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Die Übersetzung bleibt Modelllektüre:** Vom Text zum Ore-Programm schreibt ein Modell; Zertifikate sprechen über das Programm, nicht direkt über den Text. Das Paper misst diese Treue separat und sagt offen, die Lücke nicht geschlossen zu haben. [1]",
+        "**Kleine Olympiade-Stichprobe:** 41 Wege aus Hard2Verify; die Vorsprünge (36 zu 31) sind klar, aber auf wenigen Dutzend Wegen gemessen. [1][2]",
+        "**Textaufgaben sind der einfache Fall:** Das Paper beweist selbst (Proposition 4.6), dass bei Textaufgaben Wahrheit per Auswertung entscheidbar ist; das sagt wenig über Forschungsmathematik. [1]",
+        "**Offene Obligationen bleiben:** Was die Suche weder beweist noch widerlegt, steht offen in der Welt und kann sie inkonsistent machen; Zertifikate gibt es erst, wenn alles geschlossen ist. [1]",
+        "**Preprint ohne Peer Review** (Stand 8. Dezember 2026); Zitate wie „the first treatment of natural-language reasoning traces as programs“ sind Selbsteinschätzung der Autoren. [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Chain of Thought](/glossar#chain-of-thought), [Reasoning-Modell](/glossar#reasoning-modell), [Evals](/glossar#evals), [Benchmark](/glossar#benchmark), [Halluzination](/glossar#halluzination)."
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026. Das Tracepiler-Preprint (arXiv 2612.05963) wurde als Volltext gelesen, dazu Hard2Verify (arXiv 2510.13744) als Quelle des Vergleichsdatensatzes und CUMath (arXiv 2612.02761) als Kontext der Antwort-only-Debatte. Alle Zahlen stammen aus den Papern und sind als Preprint- beziehungsweise Paper-Angaben gekennzeichnet; Quotienten (154/165, 36/41, 289/300) haben wir selbst gerechnet. Keine eigenen Läufe des Systems.",
+  "limitations": "Preprint ohne Peer Review. Die Übersetzung von natürlichsprachlichem Rechenweg ins Ore-Programm leistet ein Modell; Zertifikate gelten für das Programm, und die Treue dieser Übersetzung ist nach Angaben der Autoren nur separat gemessen, nicht geschlossen. Die Olympiade-Auswertung umfasst 41 Wege, die Textaufgaben-Auswertung 300; beide Modelle, die die Programme schrieben (Haiku 5.5, Sonnet 5.5), und die sieben Gutachter-Modelle sind Paper-Stand. Ergebnisse wie 96 Prozent bewiesene Obligationen gelten für die korrekten Olympiade-Wege mit dem unvertrauten LLM-Beweiser, nicht allgemein.",
+  "faq": [
+    {
+      "q": "Was ist ein Jump?",
+      "a": "Ein Schritt, dessen Behauptung wahr ist, aber nicht aus dem Grund folgt, den der Schritt nennt. Antwort-Prüfung und erneutes Lösen der Aufgabe können einen Jump nicht sehen; Tracepiler widerlegt die Stützen-Obligation mit einem Gegenmodell. Ein Viertel der korrekten GSM8K-Wege im Paper enthält mindestens einen. [1]"
+    },
+    {
+      "q": "Ersetzt Tracepiler Theorembeweiser wie Lean?",
+      "a": "Nein, es baut auf ihnen auf. Lean dient als Kernel, der Beweisterme prüft, und im Audit beweist Lean jedes Urteil unabhängig nach. Tracepilers Beitrag ist die Semantik des Rechenwegs als Ganzem: welche Prämissen ein Schritt nutzen darf, was ein Scope beiträgt, was nach einem Fehler gilt, und warum ein wahrer Schritt ohne stützenden Grund kein Versehen der Metrik ist, sondern ein eigenes Urteil. [1]"
+    },
+    {
+      "q": "Woher kommt das Domänenwissen?",
+      "a": "Aus Bibliotheken in derselben Sprache: Textaufgaben importieren WordLib mit Definitionen und zwei benannten Annahmen (start_zero, inertia), mathematische Argumente Mathlib. Urteile, die eine Annahme brauchen, tragen deren Namen; ohne die Annahmen schrumpfen die 135 Zertifikate auf 101. [1]"
+    },
+    {
+      "q": "Kann Tracepiler jeden Rechenweg prüfen?",
+      "a": "Nur, was sich in Ore ausdrücken und mit geprüfter Evidenz entscheiden lässt. Sätze, für die keine Proposition existiert, markiert das Programm als opaque und sind nicht zertifizierbar; Obligationen, die weder bewiesen noch widerlegt werden, bleiben offen. Die Evaluation deckt GSM8K-Textaufgaben und 41 zahlentheoretische Olympiade-Wege ab. [1]"
+    }
+  ],
+  "related": [
+    "cumath-numina-hard-guess-analyse",
+    "test-time-compute-reasoning-modelle-analyse",
+    "evals-statt-bauchgefuehl"
+  ]
+}
