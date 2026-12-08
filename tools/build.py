@@ -591,6 +591,7 @@ def main():
     kfb_rss_embed.write_docs('.', BASE, simple_page, shell_top, shell_bottom)
     print('api: %d articles (%d ohne Ueberblicke); rss-embed geschrieben' % (n_all, n_noov))
     export_indexnow(arts, now)
+    return arts, now
 
 
 def export_indexnow(arts, now):
