@@ -1036,6 +1036,21 @@
       "title": "Cohere: About Our Company",
       "url": "https://cohere.com/about",
       "accessed": "2026-12-08"
+    },
+    "ling32-card": {
+      "title": "inclusionAI/Ling-3.2-flash (Modellkarte), Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "accessed": "2026-12-08"
+    },
+    "ling-docs": {
+      "title": "Ling (Modelldokumentation), Ant Group Developer",
+      "url": "https://developer.ant-ling.com/en/docs/models/ling",
+      "accessed": "2026-12-08"
+    },
+    "ling32-sglang": {
+      "title": "Ling-3.2-flash Cookbook, SGLang Dokumentation",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash",
+      "accessed": "2026-12-08"
     }
   },
   "companies": [
@@ -2795,6 +2810,36 @@
       },
       "checked": "2026-12-08",
       "published": "2026-12-08"
+    },
+    {
+      "slug": "inclusionai",
+      "name": "InclusionAI (Ant Group)",
+      "initials": "IA",
+      "summary": "Entwickler der Ling-Modellreihe der Ant Group, die über Hugging Face und die Ant-Group-Entwicklerdokumentation offene Gewichte veröffentlicht, zuletzt Ling-3.2-flash und Ling-3.2-air.",
+      "detail": "Nach den Quellen veröffentlicht InclusionAI die Ling-3.2-Serie mit dem Flaggschiff Ling-3.2-flash (560B) und dem Schwestermodell Ling-3.2-air (124B). Weitere Angaben zum Unternehmen sind hier nicht belegt.",
+      "limits": "Die Einordnung stützt sich nur auf die Modellkarte und die Anbieterdokumentation zu Ling. Eine eigene Unternehmensdarstellung wurde nicht ausgewertet.",
+      "sources": [
+        "ling32-card",
+        "ling-docs"
+      ],
+      "facts": [
+        {
+          "label": "Modellreihe",
+          "value": "Ling-3.2 (flash 560B, air 124B)",
+          "source": "ling-docs"
+        },
+        {
+          "label": "Zugang",
+          "value": "Offene Gewichte auf Hugging Face und ModelScope",
+          "source": "ling32-card"
+        }
+      ],
+      "logo": {
+        "asset": null,
+        "label": "Monogramm-Fallback; kein geprüftes Logo-Asset"
+      },
+      "checked": "2026-12-08",
+      "published": "2026-12-09"
     }
   ],
   "models": [
@@ -5952,6 +5997,75 @@
       },
       "checked": "2026-12-08",
       "published": "2026-12-08"
+    },
+    {
+      "slug": "ling-3-2-flash",
+      "name": "Ling-3.2-flash",
+      "company": "inclusionai",
+      "initials": "L3",
+      "summary": "Offenes 560B-MoE der Ant Group unter MIT-Lizenz: nativ multimodal für Text, Bild und Video, 25B aktive Parameter pro Token, hybrid-lineare Architektur und bis zu 1M Kontext.",
+      "detail": "Ling-3.2-flash ist das Flaggschiff der Ling-3.2-Serie der Ant Group und das größere Geschwister von Ling-3.2-air. Die Architektur kombiniert lineare Aufmerksamkeit (63 KDA-Schichten) mit neun Gated-MLA-Schichten; der Sprachkern übernimmt die Spine von Ling-3.1-flash. Ein 27-schichtiger Vision-Encoder mit 16-Pixel-Patches und 2x2-Spatial-Merging speist Bild- und Video-Token über einen linearen Projektor ein, Positionen laufen über dreiachsiges M-RoPE. Das MoE arbeitet mit 512 Routing-Experten plus einem gemeinsamen Experten, von denen acht pro Token aktiv sind. So bleibt die Aktivierung bei rund 25 Milliarden Parametern, während die Gesamtkapazität bei 560 Milliarden liegt. Die Gewichte sind ab Werk in FP8 quantisiert; ein Mehrfach-Token-Vorhersagekopf (MTP) liegt bei, ist aber im Inferenzbetrieb standardmäßig deaktiviert, und ein separater DSpark-Draft kann spekulatives Dekodieren übernehmen. Die Ant Group ordnet das Modell für vier Aufgabenfelder ein: komplexes visuelles Verstehen, multimodale langfristige Agenten, 3D-Verstehen und Interaktion sowie medizinische Multimodalität. Reasoning ist laut SGLang-Dokumentation standardmäßig eingeschaltet, strukturierte Werkzeugaufrufe und JSON-Schema-Ausgaben werden unterstützt. Die Gewichte stehen ungesperrt unter der MIT-Lizenz auf Hugging Face und ModelScope und erlauben damit auch kommerzielles Self-Hosting. Praktisch ist der Einstieg über das SGLang-Cookbook mit hinterlegten FP8-Rezepten: empfohlen werden acht GPUs der 141-GB-Klasse (H20-3e oder H200) beziehungsweise Vier-GPU-Blackwell-Knoten (B300 oder GB300). Beim Kontext gilt eine Fußnote: Die Modellkarte nennt ein Fenster von einer Million Token über YaRN, die Checkpoint-Konfiguration trägt 262.144 Token, und die vermessenen Serving-Rezepte liegen derzeit bei 131.072. Wer lange Dokumente oder Videos verarbeiten will, sollte das eigene Setup anhand des Cookbooks dimensionieren. Alle folgenden Werte sind Herstellerangaben aus Modellkarte und Anbieterdokumentation, Stand 8. Dezember 2026. DeepSWE (mehrstufige Engineering-Aufgaben): 72,1 Prozent gelöst, Vorgänger Ling-3.1-flash-1019: 59,7 Prozent. Terminal-Bench-Science 0.1: 19,1 Prozent bestandene wissenschaftliche Terminal-Workflows, Vorgänger: 4,3 Prozent. Artificial Analysis Intelligence Index v5.0.2: 33 Punkte, Vorgänger: 30. GDP.pdf (lange Fachdokumente): All-Pass-Rate 24,8 Prozent, Vorgänger: 12,6 Prozent. OmniDocBench 1.5 (Dokumentenextraktion): 92,1 Punkte, laut Karte Bestwert unter sieben verglichenen Modellen. AA-Briefcase v1.1 (Agenten erstellen Tabellen, Präsentationen, Memos): Elo 1.534; Vergleichswert GLM-5.3-Flash (max effort): 1.448.",
+      "access": "Die Gewichte stehen ungesperrt unter der MIT-Lizenz auf Hugging Face und ModelScope und erlauben damit auch kommerzielles Self-Hosting. Praktisch ist der Einstieg über das SGLang-Cookbook mit hinterlegten FP8-Rezepten: empfohlen werden acht GPUs der 141-GB-Klasse (H20-3e oder H200) beziehungsweise Vier-GPU-Blackwell-Knoten (B300 oder GB300). Beim Kontext gilt eine Fußnote: Die Modellkarte nennt ein Fenster von einer Million Token über YaRN, die Checkpoint-Konfiguration trägt 262.144 Token, und die vermessenen Serving-Rezepte liegen derzeit bei 131.072. Wer lange Dokumente oder Videos verarbeiten will, sollte das eigene Setup anhand des Cookbooks dimensionieren.",
+      "license": "Gewichte unter MIT-Lizenz (ungesperrt, kommerzielles Self-Hosting laut Modellkarte möglich).",
+      "limits": "Alle Leistungsangaben stammen aus der eigenen Veröffentlichung des Anbieters und sind nicht unabhängig bestätigt. Ein technischer Bericht fehlt: Trainingsdaten, Token-Mengen und Testmethodik sind nicht dokumentiert, die Benchmark-Zeilen lassen sich aus der Veröffentlichung heraus nicht auditieren. Die Bewerbung medizinischer Multimodalität ist eine Herstellerangabe ohne klinische Freigabe oder Studie. Für den Einsatz in sensiblen Bereichen bleiben eigene Prüfung und rechtliche Klärung Pflicht.",
+      "sources": [
+        "ling32-card",
+        "ling-docs",
+        "ling32-sglang"
+      ],
+      "facts": [
+        {
+          "label": "Entwickler",
+          "value": "InclusionAI (Ant Group)",
+          "source": "ling32-card"
+        },
+        {
+          "label": "Veröffentlichung",
+          "value": "Offene Gewichte seit 7. Dezember 2026 (Hugging Face, ModelScope)",
+          "source": "ling32-card"
+        },
+        {
+          "label": "Varianten",
+          "value": "Ling-3.2-flash (560B); Schwestermodell Ling-3.2-air (124B)",
+          "source": "ling32-card"
+        },
+        {
+          "label": "Architektur",
+          "value": "Hybrid-lineares MoE: 63 KDA-Schichten (Kimi Delta Attention) plus 9 Gated-MLA-Schichten im Verhältnis 7:1, 512 Routing-Experten plus 1 gemeinsamer Experte, 8 aktiv pro Token; versteckte Größe 4.096, Vokabular 157.184",
+          "source": "ling-docs"
+        },
+        {
+          "label": "Lizenz der Gewichte",
+          "value": "MIT",
+          "source": "ling32-card"
+        },
+        {
+          "label": "Modalitäten",
+          "value": "nativ multimodal: Text, Bild und Video als Eingabe, Text als Ausgabe, ein gemeinsamer Gewichtssatz",
+          "source": "ling32-card"
+        },
+        {
+          "label": "Kontext",
+          "value": "1M Token laut Modellkarte (YaRN); Checkpoint-Konfiguration 262.144, vermessene SGLang-Rezepte derzeit 131.072",
+          "source": "ling32-card"
+        },
+        {
+          "label": "Gewichte",
+          "value": "FP8 (E4M3, 128x128-Blöcke) für das Sprachmodell, rund 575 GB in 54 Shards; Vision-Encoder und Projektor in BF16; MTP-Kopf enthalten, standardmäßig aus; separater DSpark-Draft (rund 49 GB) für spekulatives Dekodieren",
+          "source": "ling32-card"
+        },
+        {
+          "label": "Zugang",
+          "value": "Hugging Face (inclusionAI/Ling-3.2-flash) und ModelScope; Serving über SGLang-Cookbook (H200/H20-3e, B300/GB300)",
+          "source": "ling32-sglang"
+        }
+      ],
+      "logo": {
+        "asset": null,
+        "label": "Monogramm-Fallback; kein geprüftes Logo-Asset"
+      },
+      "checked": "2026-12-08",
+      "published": "2026-12-09"
     }
   ],
   "benchmarks": [
