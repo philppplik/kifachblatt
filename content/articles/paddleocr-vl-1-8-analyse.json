@@ -1,0 +1,248 @@
+{
+  "slug": "paddleocr-vl-1-8-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "PaddleOCR-VL-1.8: Dokument-Parsing mit 0,9 Mrd. Parametern",
+  "dek": "Laut technischem Bericht Bestwerte auf vier Benchmarks, Entzerrung fotografierter Seiten und 4,34 Seiten pro Sekunde auf einer A100 - mit 0,9 Mrd. Parametern.",
+  "published": "2026-12-08T07:00:00+01:00",
+  "modified": "2026-12-08T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PaddleOCR-VL",
+    "OCR",
+    "Dokumenten-KI",
+    "Vision-Language-Modell",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "PaddleOCR-VL-1.8 bleibt ein zweistufiger Parser mit 0,9-Mrd.-Parameter-Erkennungsmodell; neu sind das Layout-Modell PP-DocLayoutV4 mit Vierecks-Boxen, Entzerrungs-Kopf und Doppel-Relationen-Lesereihenfolge sowie neu aufgebaute Trainingsdaten.",
+    "Laut technischem Bericht erreicht das Modell 97,44 auf OmniDocBench v1.6, 94,67 auf Real5-OmniDocBench, 91,02 auf dem 17-sprachigen MDPBench und 91,18 auf Wild-OmniDocBench - jeweils Spitze unter den verglichenen Systemen.",
+    "Bei fotografierten und verzerrten Seiten variiert die Real5-Genauigkeit nur um 0,7 Punkte zwischen den fünf Bedingungen; bei seltenen chinesischen Zeichen steigt 1-CER von 47,92 auf 98,91.",
+    "Auf CHAOS-Bench transkribiert das Modell 31,41 Prozent der Seiten mit versteckten Zeichenänderungen fehlergetreu - Spitze unter den OCR-Modellen, aber hinter Claude Opus 5.5 (42,24).",
+    "4,34 Seiten pro Sekunde auf einer A100, Apache-2.0-Lizenz, Gewichte auf Hugging Face; PaddleOCR 3.8.0 nutzt das Modell standardmäßig."
+  ],
+  "hero": {
+    "alt": "Grafik auf hellem Grund: ein schiefes Dokumentenviereck wird geradegerückt, daneben die vier Benchmark-Werte 97,44, 94,67, 91,02 und 91,18.",
+    "caption": "PaddleOCR-VL-1.8 mit seinen vier Benchmark-Gesamtwerten aus dem technischen Bericht; alle Zahlen sind Herstellerangaben [1][2]. · Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing (arXiv:2612.04209)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.04209",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference & Broader Language Coverage",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/PaddlePaddle/paddleocr-vl-18-higher-accuracy-faster-inference-b",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "PaddlePaddle/PaddleOCR-VL-1.8 (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "PaddleOCR-VL-1.8 Dokumentation",
+      "publisher": "PaddleOCR (GitHub)",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.en.md",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Das Paddle-Team hat PaddleOCR-VL-1.8 veröffentlicht, die nächste Stufe seines kompakten Dokument-Parsers. Der technische Bericht ist am 2. Dezember 2026 auf arXiv erschienen, der Release-Blog folgte am 4. Dezember; Gewichte und Code stehen unter Apache 2.0, und PaddleOCR 3.8.0 nutzt das Modell standardmäßig für das Dokument-Parsing [1][2][3][4]. Das Erkennungsmodell bleibt ein 0,9-Milliarden-Parameter-Vision-Language-Modell - die Neuerungen stecken im Layout-Modell, in den Trainingsdaten und in der Serving-Pipeline [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Zweistufig: Das Layout entscheidet, das VLM liest"
+    },
+    {
+      "t": "p",
+      "x": "Wie die Vorgänger trennt PaddleOCR-VL-1.8 Layout-Analyse und Inhaltserkennung: Ein schnelles Layout-Modell bestimmt, wo jedes Element liegt, was es ist und in welcher Reihenfolge es gelesen wird; das VLM liest dann nur noch ausgeschnittene Regionen. Das soll die Wiederholungen, Auslassungen und Halluzinationen vermeiden, die Ganzseiten-Generierung bei langen Dokumenten produziert [1]. Das Erkennungsmodell selbst behält die Netzarchitektur von Version 1.5/1.6: ein NaViT-artiger Vision-Encoder mit dynamischer Auflösung (ursprünglich von Keye-VL initialisiert) plus ERNIE-4.5-0.3B als Sprachseite mit 3D-RoPE; Tabellen werden als OTSL ausgegeben, Formeln als LaTeX. Karten- und Siegelerkennung sind standardmäßig aus, Text-Spotting läuft über einen eigenen Prompt [1][3]."
+    },
+    {
+      "t": "p",
+      "x": "Neu ist PP-DocLayoutV4 auf RT-DETR-Basis mit drei Änderungen: Statt Masken und Polygonen regressiert das Modell direkt Vierecks-Boxen (trainiert über eine differenzierbare Gauß-Approximation, Überlappung per Bhattacharyya-Distanz) - laut Blog halbiert das die Layout-Zeit pro Seite etwa (minus 52 Prozent auf einer A100). Ein separat trainierter Deformations-Kopf schätzt Roll-, Scher- und Perspektivparameter der Seite und entzerrt Regionen vor der Erkennung; die Entzerrung läuft nur, wenn die Konfidenz mindestens 0,9 beträgt und die Abweichung zwei Grad erreicht. Und die Lesereihenfolge D2RO modelliert zwei Relationen: lokale Nachfolger und globale Vorrangstellung, per topologischer Sortierung zusammengeführt [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks im Überblick"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht vergleicht mit elf spezialisierten OCR-Systemen und zwölf allgemeinen Multimodal-Modellen. Auf OmniDocBench v1.6 (1.651 Seiten, neues Matching-Verfahren MGAM) erreicht PaddleOCR-VL-1.8 mit 97,44 den höchsten Gesamtwert, 1,11 Punkte vor Version 1.6 und 2,6 bis 3,0 Punkte vor den besten Allzweck-Modellen; die Lesereihenfolge-Editdistanz von 0,1131 ist die niedrigste der Tabelle [1]. Alle Werte stammen aus dem Bericht des Herstellers beziehungsweise den dort zitierten Leaderboards - eine unabhängige Messung liegt nicht vor."
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "OmniDocBench v1.6",
+        "Real5 (Mittel)",
+        "MDPBench (17 Spr.)",
+        "Wild-OmniDocBench"
+      ],
+      "rows": [
+        [
+          "PaddleOCR-VL-1.8",
+          "97,44",
+          "94,67",
+          "91,02",
+          "91,18"
+        ],
+        [
+          "OXR-1.0",
+          "97,03",
+          "86,59",
+          "59,95",
+          "79,43"
+        ],
+        [
+          "TeleOCR",
+          "96,91",
+          "86,09",
+          "58,28",
+          "88,20"
+        ],
+        [
+          "Xiaomi-OCR-0",
+          "96,85",
+          "92,78",
+          "73,58",
+          "85,38"
+        ],
+        [
+          "OvisOCR3",
+          "96,69",
+          "93,60",
+          "88,78",
+          "90,19"
+        ],
+        [
+          "PaddleOCR-VL-1.6",
+          "96,33",
+          "93,19",
+          "80,60",
+          "84,83"
+        ],
+        [
+          "Qwen3.8-Max-0902",
+          "94,82",
+          "91,70",
+          "85,43",
+          "89,73"
+        ],
+        [
+          "Claude Opus 5.5",
+          "94,64",
+          "91,73",
+          "88,56",
+          "89,46"
+        ],
+        [
+          "Gemini 4 Argon",
+          "94,49",
+          "89,97",
+          "85,64",
+          "89,69"
+        ]
+      ]
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "PaddleOCR-VL-1.8 auf vier Parsing-Benchmarks (Herstellerangaben)",
+      "alt": "Balkendiagramm: OmniDocBench v1.6 97,44, Real5-OmniDocBench 94,67, MDPBench 91,02, Wild-OmniDocBench 91,18.",
+      "caption": "Gesamtwerte aus dem technischen Bericht; Vergleichssysteme und Protokolle dort, keine eigene Messung [1][2].",
+      "labels": [
+        "OmniDocBench v1.6",
+        "Real5-OmniDocBench",
+        "MDPBench (17 Sprachen)",
+        "Wild-OmniDocBench"
+      ],
+      "series": [
+        {
+          "name": "Overall-Score",
+          "values": [
+            97.44,
+            94.67,
+            91.02,
+            91.18
+          ]
+        }
+      ],
+      "y_label": "Overall-Score",
+      "x": "PaddleOCR-VL-1.8, Gesamtwert je Benchmark"
+    },
+    {
+      "t": "h2",
+      "x": "Fotografierte Seiten und seltene Zeichen"
+    },
+    {
+      "t": "p",
+      "x": "Real5-OmniDocBench baut alle 1.355 Seiten von OmniDocBench v1.5 physisch nach - Schieflage, Verwölbung, Scan, Lichtwechsel, Display-Foto, insgesamt 6.775 Bilder. Hier liegt Version 1.8 im Mittel bei 94,67 (1.6: 93,19) und führt jede der fünf Teilmengen an; die Werte streuen nur um 0,7 Punkte, also nahezu unabhängig von der Art der Störung. Auf den Teilmengen Schieflage und Verwölbung, genau die Fälle für Vierecke und Entzerrung, legt das Modell um 2,12 beziehungsweise 2,10 Punkte zu [1]. Auf MDPBench (17 Sprachen) führt es sowohl bei lateinischen (90,93) als auch nicht-lateinischen Schriften (91,80); der Abfall von digitalen zu fotografierten Seiten beträgt 3,43 Punkte - laut Bericht verlieren Open-Source-Modelle dort im Schnitt 17,8 Prozent [1][2]."
+    },
+    {
+      "t": "p",
+      "x": "Für die lange Flanke wurden die Erkennungsdaten neu aufgebaut: gezieltes Mining mit Dekontaminierung, Konsens-Labeling mit Reparaturschritt, Synthese und eine fehlergetriebene Schleife; 5,44 Millionen bestehende LaTeX-Zeilen wurden regelbasiert geprüft, 482.000 umgeschrieben, 80.000 verworfen. Das Feintuning lief über 46,40 Millionen Samples im Vollparameter-SFT. Ergebnis laut Bericht: 1-CER bei seltenen chinesischen Zeichen steigt von 47,92 auf 98,91, und auf CMLOCRBench - einem hauseigenen Benchmark für acht chinesische Minderheitensprachen mit 2.088 Seiten, dessen Veröffentlichung angekündigt ist - erreicht das Modell 0,868 gegenüber 0,703 der stärksten Baseline [1][2][3]."
+    },
+    {
+      "t": "h2",
+      "x": "Treue statt Halluzination: CHAOS-Bench"
+    },
+    {
+      "t": "p",
+      "x": "CHAOS-Bench pflanzt 1.025 feine Zeichenänderungen in 500 echte Paper-Seiten und misst, ob ein Modell transkribiert, was gedruckt ist, oder schreibt, was es erwartet. PaddleOCR-VL-1.8 erreicht 31,41 fehlergetreue Seiten - Spitze unter den spezialisierten OCR-Modellen und insgesamt zweiter Platz hinter Claude Opus 5.5 (42,24); neun der elf Allzweck-Modelle liegen unter 15. Gegenüber Version 1.6 (10,73) verdreifacht sich der Wert, die Halluzinationsrate fällt von 83,71 auf 63,32 [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Tempo und Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Eine asynchrone Serving-Pipeline mit gebündeltem Vision-Encoding bringt laut Bericht 4,34 Seiten pro Sekunde auf einer einzelnen A100 - das 1,34- bis 1,57-Fache des nächstschnellsten gemessenen Systems. Ein Nachverarbeitungsmodul setzt Überschriften-Hierarchien, fortgesetzte Tabellen und zerrissene Absätze über Seitengrenzen hinweg wieder zusammen [1]. Der Betrieb läuft über vLLM 0.19.0 oder transformers 5.25.0; die Karte führt Beispiele für beide Wege [3]."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Alle Benchmark-Werte sind Herstellerangaben aus Bericht, Blog und Karte; eine unabhängige Replikation liegt zum Recherchezeitpunkt nicht vor [1][2][3].",
+        "CMLOCRBench ist ein hauseigener Benchmark, dessen Veröffentlichung erst angekündigt ist [3].",
+        "Karten- und Siegelerkennung sind standardmäßig deaktiviert; betroffene Regionen bleiben als Bilder erhalten [1].",
+        "Die Entzerrung ist standardmäßig aus und greift nur ab zwei Grad Abweichung bei ausreichender Konfidenz [2]."
+      ]
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026; Angaben gegen die Quellen abgeglichen um 6:35 Uhr UTC (7:35 Uhr MEZ). Technischen Bericht auf arXiv vollständig gelesen (Architektur, Datenausbau, alle Benchmark-Tabellen inklusive Protokollangaben), dazu Release-Blog auf Hugging Face, Modellkarte mit Deployment-Hinweisen und die Projekt-Dokumentation auf GitHub.",
+  "limitations": "Sämtliche Leistungs- und Tempowerte stammen aus dem technischen Bericht, dem Release-Blog und der Modellkarte des Herstellers; Vergleichswerte konkurrierender Systeme wurden dort lokal gemessen oder von Leaderboards übernommen, eine unabhängige Bestätigung existiert nicht [1][2][3]. CMLOCRBench ist ein interner Benchmark ohne öffentliche Daten. Eigene Tests haben wir nicht durchgeführt.",
+  "faq": [
+    {
+      "q": "Was ist PaddleOCR-VL-1.8?",
+      "a": "Die aktuelle Version der kompakten Dokument-Parsing-Reihe des Paddle-Teams: Ein Layout-Modell (PP-DocLayoutV4) findet Elemente und Lesereihenfolge, ein 0,9-Milliarden-Parameter-Vision-Language-Modell erkennt den Inhalt der Regionen und gibt Markdown oder JSON aus [1][4]."
+    },
+    {
+      "q": "Was ist neu gegenüber Version 1.6?",
+      "a": "Drei Dinge: das Layout-Modell mit Vierecks-Boxen, Entzerrungs-Kopf und Doppel-Relationen-Lesereihenfolge; neu aufgebaute Trainingsdaten für seltene Zeichen, Minderheitensprachen, komplexe Tabellen und Formeln; und eine schnellere Serving-Pipeline. Das Erkennungsnetz selbst ist unverändert, nur die Gewichte sind neu [1][2]."
+    },
+    {
+      "q": "Wie gut ist das Modell bei abfotografierten Dokumenten?",
+      "a": "Laut Bericht liegt es auf Real5-OmniDocBench (fünf reale Störbedingungen) bei 94,67 im Mittel und führt jede Teilmenge an; auf MDPBench verliert es von digitalen zu fotografierten Seiten nur 3,43 Punkte, wo Open-Source-Modelle im Schnitt 17,8 Prozent abfallen. Herstellerangaben ohne unabhängige Prüfung [1][2]."
+    },
+    {
+      "q": "Ist PaddleOCR-VL-1.8 kostenlos nutzbar?",
+      "a": "Ja. Gewichte und Code stehen unter Apache 2.0 auf Hugging Face und GitHub; der Betrieb ist über vLLM oder transformers dokumentiert, und PaddleOCR 3.8.0 nutzt das Modell standardmäßig [3][4]."
+    },
+    {
+      "q": "Ersetzt das Modell große Multimodal-Modelle beim Dokument-Parsing?",
+      "a": "Im Bericht des Herstellers liegt es auf vier Parsing-Benchmarks vor den getesteten Allzweck-Modellen wie Qwen3.8-Max-0902, Claude Opus 5.5 und Gemini 4 Argon. Bei der Transkriptionstreue unter versteckten Textänderungen (CHAOS-Bench) bleibt es dagegen hinter Claude Opus 5.5 zurück [1][2]."
+    }
+  ],
+  "related": [
+    "ocria-1-analyse",
+    "granite-docling-v2-2b-analyse",
+    "keye-vl-2-30b-analyse"
+  ]
+}
