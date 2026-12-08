@@ -1,0 +1,118 @@
+{
+  "slug": "praxis-1-video-weltmodell-roboter-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Praxis-1: Runways Videomodell steuert Roboter per Zukunftsbild",
+  "dek": "Ein 27B-Videomodell imaginiert die nächsten 1,6 Sekunden, ein 314M-Modul liest die Aktion daraus - Runways Praxis-1 ist offen, der Fehler sitzt im Zukunftsbild.",
+  "published": "2026-12-09T00:23:00+01:00",
+  "modified": "2026-12-09T00:23:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Runway",
+    "Praxis-1",
+    "Robotik",
+    "Weltmodell",
+    "Videomodell",
+    "Open Source",
+    "RoboLab-120"
+  ],
+  "key_takeaways": [
+    "Praxis-1 ist Runways offene Roboter-Policy: Ein 27B-MoE-Videomodell (2,8B aktiv pro Token) denoised das nächste 1,6-Sekunden-Chunk, ein 314M-Aktionsmodul liest die Bewegung aus dieser imaginierten Zukunft ab.",
+    "Die zentrale Messung: Liest man Aktionen von der echten Zukunft statt der imaginierten ab, sinkt der Aktionsfehler um Faktor fünf - der Engpass ist die Videovorhersage, nicht die Umsetzung in Bewegung.",
+    "Echtzeit reicht mit zwei gemeinsamen Denoising-Schritten: 1,6 Sekunden Bewegung in 0,14 bis 0,18 Sekunden auf einer H100; der Roboter läuft während der Berechnung weiter.",
+    "Vier Checkpoints (DROID, YAM, SO-101, Basis) plus NVFP4-Varianten und Code unter Apache 2.0; 555 von 1.200 Episoden auf RoboLab-120 zeigen zugleich: Gelöst ist Tischrobotik damit nicht."
+  ],
+  "hero": {
+    "alt": "Illustration als Filmstreifen: Vier Videoframes einer Tischszene laufen in eine Strichzeichnung eines Roboterarms über, der einen Becher greift.",
+    "caption": "Praxis-1 stellt sich die nächsten 1,6 Sekunden vor und liest die Aktion daraus ab · Eigene Grafik (Redaktion)",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Praxis-1: From Video Pretraining to Robot Control (arXiv:2612.04352, Abstract-Seite)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.04352",
+      "accessed": "2026-12-09T00:03:00+01:00"
+    },
+    {
+      "title": "Praxis-1: From Video Pretraining to Robot Control (HTML-Volltext)",
+      "publisher": "arXiv (Runway)",
+      "url": "https://arxiv.org/html/2612.04352v1",
+      "accessed": "2026-12-09T00:03:00+01:00"
+    },
+    {
+      "title": "runwayml/praxis-1-oss (Code, Checkpoints, Apache 2.0)",
+      "publisher": "GitHub (Runway)",
+      "url": "https://github.com/runwayml/praxis-1-oss",
+      "accessed": "2026-12-09T00:04:00+01:00"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Runway, bisher vor allem für Videogenerierung bekannt, steigt in die Robotik ein - und zwar mit einem durchdachten Argument: Wer Milliarden Stunden Video erzeugen kann, hat die Physik der Tischwelt bereits gelernt. Praxis-1 [1][2] ist eine visuomotorische Policy auf einem 27-Milliarden-Parameter-MoE-Videomodell (2,8 Milliarden aktiv pro Token), das das nächste 1,6-Sekunden-Videostück denoised. Ein separates Aktionsmodul mit 314 Millionen Parametern liest aus acht Tiefen des Rückgrats, während beide dasselbe Chunk entrauschen - die Aktionen sind also an die Zukunft gekoppelt, die sich das Modell gerade vorstellt. Vier Checkpoints und der komplette Code stehen unter Apache 2.0 auf GitHub und Hugging Face [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Entkoppeln zum Bewahren, koppeln zum Handeln"
+    },
+    {
+      "t": "p",
+      "x": "Die Designregel des Papers: Das Videorückgrat bekommt niemals Aktions- oder Propriozeptions-Token als Eingabe - es bleibt ein Videomodell und behält sein Wissen (der Aktionsverlust trainiert es trotzdem mit). Das Aktionsmodul dagegen liest während des Entrauschens mit, seine Schlüssel lassen sich deshalb nicht zwischen den Schritten zwischenspeichern. Dass diese Kopplung kein Luxus ist, zeigt eine Gegenprobe: Läuft das Rückgrat nur einmal und das Aktionsmodul danach allein, fallen die RoboLab-120-Punkte von 39,3 auf 28,5 (p = 5·10⁻⁸). Eine Alternative mit Aktionen innerhalb des Rückgrats (Mixture-of-Transformers) band im Versuch nur unentschieden (+0,01 cm) bei höheren Kosten - das Team blieb beim separaten Modul."
+    },
+    {
+      "t": "h2",
+      "x": "Die Orakel-Analyse: Der Fehler sitzt im Zukunftsbild"
+    },
+    {
+      "t": "p",
+      "x": "Das methodisch interessanteste Ergebnis ist eine Fehlerzerlegung nach Vorbild von mimic-video: Das Team liest Aktionen einmal von der echten, aufgezeichneten Zukunft (Orakel) und einmal von der imaginierten ab - Metrik ist der mittlere Abstand der Greiferposition am Chunk-Ende über 32 zurückbehaltene DROID-Fenster. Mit der imaginierten Zukunft ist der Fehler etwa fünfmal so groß. Umgekehrt gelesen: Selbst perfekte Aktionsableitung würde nur ein Fünftel des Problems lösen; die nächsten Gewinne müssen aus besserer Videovorhersage kommen. Konsistent dazu steigen die Fine-Tune-Ergebnisse mit späteren Mid-Training-Checkpoints - in Simulation, auf einem bekannten und auf einem nie gesehenen Roboter - und der Orakel-Fehler fällt mit den Stunden Vortrainingsvideo, für allgemeines Video bis 100.000 Stunden."
+    },
+    {
+      "t": "h2",
+      "x": "Echtzeit mit zwei Schritten"
+    },
+    {
+      "t": "p",
+      "x": "Für die Steuerung reichen laut Report zwei gemeinsame Denoising-Schritte: In der Simulation schnitten sie mindestens so gut ab wie 4, 8 oder 20 Schritte, und ein Aufruf liefert 1,6 Sekunden Bewegung in 0,14 bis 0,18 Sekunden auf einer einzelnen H100. Mit Real-Time-Chunking rechnet der Server, während der Roboter das vorherige Stück weiter ausführt - er hält nie an, um zu warten. Das Mid-Training lief auf 384 bis 768 H100 über etwa zwei bis drei Wochen und sah rund 3,3 Billionen Content-Token: etwa 48 Prozent egozentrisches Menschen-Video, 37 Prozent Robotervideo, 14 Prozent allgemeines Video; die Roboterdaten umfassen rund 6.500 Stunden mit Aktionslabels plus Community-Daten, Aufgaben überwiegend am Tisch."
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse - und die 46 Prozent, die fehlen"
+    },
+    {
+      "t": "p",
+      "x": "Auf NVIDIAs RoboLab-120 (120 Tischaufgaben, offizielles Protokoll mit 1.200 einzeln gewerteten Episoden) war Praxis-1 nach DROID-Feintuning bei Veröffentlichung das beste Welt-Aktionsmodell und das beste quelloffene Roboter-Foundation-Model - darüber lagen nur Agenten, die ein Frontier-Modell fernsteuern, und geschlossene Modelle. Die Erfolgsquote: 555 von 1.200 Episoden, also 46 Prozent. Auf einem echten Franka-Arm erreichte das Modell 88 von 100 Episoden gegen 80 bei FLUX 3 Action (Black Forest Labs) auf dessen veröffentlichten Aufgaben. Auf einer bimanualen YAM-Station (30 Episoden pro System) erledigte es Alltagsaufgaben etwa 16-mal schneller als ein Frontier-LLM-Agent, der den Roboter direkt steuerte, bei rund einem Sechzigstel der Kosten pro abgeschlossener Aufgabe. Neue Roboter adaptiert es kurz: Aus 29 Minuten Daten lernt es die Aufgabe eines unbekannten Roboters in Simulation; auf RT-1-Daten feingetunt erreicht es 80,0 Prozent auf SimplerEnv gegenüber 39,7 Prozent für FLUX 3 Action auf denselben Daten."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Praxis-1 und Amazons FAR-1, über das wir ebenfalls berichten, markieren dieselbe Woche aus zwei Richtungen: FAR-1 baut Wahrnehmung als Fundament und lässt die Roboterergebnisse offen, Praxis-1 liefert die Roboterergebnisse gleich mit - inklusive Gewichten, was FAR-1 schuldig bleibt. Die Ehrenhaftigkeit des Reports zeigt sich an der Orakel-Analyse und an der nackten 46-Prozent-Zahl: Tischrobotik bleibt auch für Weltmodelle ein offenes Problem, und alle Ergebnisse sind Herstellerangaben ohne unabhängige Replikation. Die Entwicklungsläufe auf RoboLab reproduzierten die öffentlichen Scores zweier öffentlicher Modelle laut Paper auf 1,3 Punkte genau - ein Hinweis, dass die eigenen Messungen sauber kalibriert sind. Wer nachmessen will, kann: Gewichte, Inferenz-, Serving-, Simulations- und Feintuning-Code liegen offen [3]."
+    }
+  ],
+  "method": "Diese Analyse stützt sich auf den vollständigen Tech Report (arXiv:2612.04352, 2. Dezember 2026, komplett gelesen) und das GitHub-Repository runwayml/praxis-1-oss. Alle Zahlen sind Herstellerangaben aus diesen Quellen; wir haben die Modelle nicht selbst ausgeführt.",
+  "limitations": "Alle Ergebnisse stammen von Runway und wurden nicht unabhängig reproduziert; die RoboLab-120-Platzierung gilt zum Zeitpunkt der Gewichtsveröffentlichung. Die Aufgaben sind überwiegend Tischszenarien; Aussagen zu Haushalt oder mobiler Manipulation leitet der Report nicht her. Der Report ist keinem Peer Review unterzogen.",
+  "faq": [
+    {
+      "q": "Was ist ein Welt-Aktionsmodell?",
+      "a": "Ein Modell, das nicht nur aus Beobachtungen direkt Aktionen ableitet, sondern zuerst vorhersagt, wie die Szene aussehen wird, und die Aktion aus dieser imaginierten Zukunft liest. Bei Praxis-1 denoised ein Videomodell das nächste 1,6-Sekunden-Stück, während ein kleines Aktionsmodul daraus die Bewegung extrahiert."
+    },
+    {
+      "q": "Kann ich Praxis-1 selbst ausprobieren?",
+      "a": "Ja. Vier Checkpoints (DROID-Einzelarm, bimanualer YAM, SO-101-Niedrigkostenarm und die mid-trainierte Basis) plus NVFP4-Varianten und Code für Inferenz, Serving, Simulation und Feintuning stehen unter Apache 2.0 auf GitHub und Hugging Face. Für Echtzeit genügt laut Report eine einzelne H100."
+    },
+    {
+      "q": "Wie gut ist Praxis-1 im Vergleich?",
+      "a": "Bei Veröffentlichung führte es NVIDIAs RoboLab-120 unter den Welt-Aktionsmodellen und quelloffenen Robotermodellen an (555 von 1.200 Episoden); darüber lagen nur Agenten mit Frontier-Modell und geschlossene Modelle. Auf echter Hardware erreichte es 88 von 100 Episoden gegen 80 bei FLUX 3 Action. Alle Werte sind Herstellerangaben."
+    }
+  ],
+  "related": [
+    "far-1-omni-modell-robotik-analyse",
+    "multiverse-ash-robotik-analyse"
+  ]
+}

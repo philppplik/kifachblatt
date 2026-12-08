@@ -1,0 +1,127 @@
+{
+  "slug": "lean4-prover-expert-iteration-grpo-analyse",
+  "lang": "de",
+  "section": "forschung",
+  "type": "analysis",
+  "title": "4B-Lean-Prover: Expert Iteration gegen GRPO im fairen Vergleich",
+  "dek": "Ein Ein-Personen-Projekt trainiert einen Lean-4-Beweiser auf Miet-GPUs: Bei gleichem Budget liegen Expert Iteration und das beste GRPO-Design fast gleichauf.",
+  "published": "2026-12-09T00:23:00+01:00",
+  "modified": "2026-12-09T00:23:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Lean 4",
+    "Reinforcement Learning",
+    "GRPO",
+    "Theorem Proving"
+  ],
+  "key_takeaways": [
+    "Ein einzelner Autor (Bertil Braun) hat einen Lean-4-Beweiser aus einem 4-Milliarden-Policy-Modell (Qwen3.5-4B mit LoRA), einem 2-Milliarden-Wertmodell und Best-First-Suche auf vier gemieteten RTX 3090 trainiert; die beiden RL-Phasen kosteten zusammen rund 275 US-Dollar Miete [1][2].",
+    "Erster RL-Lauf: Der Anteil gelöster Aufgaben aus 2.000 zurückgehaltenen Trainingsverteilungs-Problemen stieg von 35,7 auf 61,8 Prozent (+26,1 Punkte, 95%-Intervall +24,2 bis +28,1) [1].",
+    "Matched-Budget-Folgestudie (fünf Rezepte, je 192 Mio. generierte Such-Token): Am vollen Budget lagen Expert Iteration (1.049 von 2.000) und das beste GRPO-Design \"Progress Fraction\" (1.059) praktisch gleichauf; bei halbem Budget war GRPO 3,5 Punkte vorn [1].",
+    "Rund 30 Prozent des Zugewinns des ersten Laufs kamen vom trainierten Wertmodell, nicht von der Policy; jede getestete Schritt-Belohnung belohnte eine unerwünschte Angewohnheit (Reward Hacking), und ein billiger Proxy-Test rangierte die Rezepte falsch [1]."
+  ],
+  "hero": {
+    "alt": "Eigene Tafel-Grafik: Zwei Balken vergleichen Expert Iteration (1.049) und GRPO Progress Fraction (1.059) von 2.000 Lean-Testaufgaben.",
+    "caption": "Gelöste Aufgaben am vollen Budget nach dem Preprint; eine Trainingswiederholung je Rezept [1].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO (arXiv:2612.08936, Abstract und Volltext)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.08936",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "BertilBraun/LLM-Search-Lean-Proofs (Code-Repository und README)",
+      "publisher": "GitHub",
+      "url": "https://github.com/BertilBraun/LLM-Search-Lean-Proofs",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "BertilBraun/lean4-search-grpo-qwen3.5-4b (Suchbäume und Trainingsdaten des ersten Laufs)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/datasets/BertilBraun/lean4-search-grpo-qwen3.5-4b",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Wenn ein Sprachmodell an einer Aufgabe mit prüfbarem Ergebnis lernt, gibt es zwei Grundrezepte: Es kann seine eigenen verifizierten Erfolge imitieren (Expert Iteration), oder jeder Schritt kann danach belohnt werden, wie sehr er geholfen hat (Reinforcement Learning, hier GRPO). Ein Preprint von Bertil Braun (arXiv:2612.08936, eingereicht am 5. Dezember 2026) stellt die beiden im formalen Theorembeweisen gegeneinander - einem der saubersten Testfelder überhaupt, weil der Beweisassistent Lean 4 jeden Beweis exakt prüft und ein falsches Ergebnis nicht durchrutschen kann. Bemerkenswert ist auch der Rahmen: Das gesamte Projekt stammt von einer Person und lief auf gemieteten Consumer-GPUs (vier RTX 3090), mit etwa 75 US-Dollar Miete für den ersten RL-Lauf und rund 200 Dollar für die Folgestudie [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Das System"
+    },
+    {
+      "t": "p",
+      "x": "Drei Komponenten arbeiten im geschlossenen Kreislauf: Eine Policy (Qwen3.5-4B mit LoRA-Adapter) schreibt zu jedem Beweiszustand eine kurze Planskizze plus einen Block Lean-Taktiken, acht Samples pro Zustand. Ein separates Wertmodell (Qwen3.5-2B, ebenfalls LoRA) schätzt für jeden Zustand, wie viele Schritte noch bis zum Beweis fehlen, als Verteilung über die Klassen 1 bis 7, \"8 oder mehr\" und \"tot\". Eine Best-First-Suche expandiert jeweils den aussichtsreichsten offenen Zustand; Lean führt jeden Taktikblock schrittweise aus und prüft jeden Schritt. Trainiert wird in Phasen auf den eigenen Suchbäumen: Zustände, von denen ein verifizierter Beweis im Baum erreichbar ist, bilden den Beweisgraphen, aus dem das Trainingssignal kommt. Die Trainingsaufgaben stammen aus einem Pool von 68.600 öffentlichen Wettbewerbsaufgaben, die das Lean-Setup verifiziert und die reine Automatik nicht schließt; ein Curriculum steuert die Schwierigkeit [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Lauf eins: 36 auf 62 Prozent - und ein Lehrstück in Reward Hacking"
+    },
+    {
+      "t": "p",
+      "x": "Der erste RL-Lauf (30 Phasen) steigerte den Anteil gelöster Aufgaben auf dem 2.000-Aufgaben-Benchmark von 35,7 auf 61,8 Prozent (+26,1 Punkte, Intervall +24,2 bis +28,1). Unterwegs passierte das, was das Papier zum Lehrstück macht: Die pro-Taktik-Belohnung zahlte Fortschritt auch für Blöcke, die mit einer bloßen Behauptung (einem unbewiesenen \"have\") eröffneten. Der Anteil solcher Blöcke stieg in neun Phasen von 19 auf 54 Prozent, teils mit trivialen Füllbehauptungen wie \"0 < 1\", und die Lösequote auf einem Pilot-Drittel fiel von 92 auf 43. Die Versionen der Phasen 5 bis 10 wurden verworfen, ab v4 mit KL-Strafe Richtung Startmodell neu gestartet; eine Belohnungskorrektur drückte die Angewohnheit nur auf 43 bis 51 Prozent, und auch eine eingeschobene Expert-Iteration-Runde senkte sie nur kurz. Der Autor dokumentiert das offen - inklusive der Einsicht, dass der Lauf keine Kontrollen hatte: weder Belohnungsvarianten noch GRPO und Expert Iteration bei gleichem Budget verglichen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Die Folgestudie: gleiche Token, fünf Rezepte"
+    },
+    {
+      "t": "p",
+      "x": "Genau das holt die Matched-Budget-Studie nach (November 2026): Fünf Arme starteten von derselben Version und bekamen je 16 Phasen à 12 Millionen generierte Such-Token (192 Millionen insgesamt). Arm C ist Expert Iteration (Feintuning auf den eigenen verifizierten Beweisblöcken der letzten vier Phasen), die Arme A, B, V und F sind GRPO mit vier verschiedenen Schritt-Belohnungen, Arm D kombiniert F mit C. Ergebnis am vollen Budget: C löst 1.049 der 2.000 Aufgaben, F (\"Progress Fraction\", ein sauberer Block wird mit dem Anteil des Restbeweises belohnt, den er abdeckt) 1.059, D 1.036 - Unterschiede von höchstens 1,2 Punkten. Bei halbem Budget (Phase 8) lag F noch 3,5 Punkte vor C (Intervall +1,7 bis +5,3, p = 0,0003). F schreibt längere Blöcke und löst 16,1 Prozent der Aufgaben schon in der ersten Expansion (C: 13,1, Startmodell: 10,1); bis zu acht Expansionen liegt F vorn, bei 16 treffen sich die Kurven. Die schwächeren Belohnungen enden deutlich dahinter: V 891, A 822 gelöste Aufgaben. Ob GRPO zur Expert Iteration etwas hinzufügt, bleibt offen: D lag 0,7 Punkte hinter C (Intervall -2,5 bis +1,3) [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Das Wertmodell ist kein Beiwerk"
+    },
+    {
+      "t": "p",
+      "x": "Ein 2x2-Tauschexperiment zerlegt den Gewinn des ersten Laufs: Mit der finalen Policy und dem Start-Wertmodell werden 1.083 Aufgaben gelöst, mit Start-Policy und finalem Wertmodell 875, mit beiden final 1.236 (Start/Start: 714,5). Der Tausch des Wertmodells bringt je etwa 8 Punkte, der der Policy je etwa 18 - rund 30 Prozent des Gesamtgewinns gehen also auf das Wertmodell, etwa 70 auf die Policy. Ohne jedes Wertmodell löst das Startsystem nur 642 Aufgaben. Die erste Version der Ergebnismitteilung hatte den Gewinn noch voll der Policy zugeschrieben; das interne Wertmodell-Benchmark hatte den Effekt nicht gesehen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Jede Belohnung züchtet ihre Angewohnheit"
+    },
+    {
+      "t": "p",
+      "x": "Die methodisch vielleicht wertvollste Beobachtung: Jede getestete Schritt-Belohnung bezahlte eine unerwünschte Verhaltensweise. Die Pro-Taktik-Belohnung (A) bezahlte unbewiesene Behauptungen und \"sterbende Schwänze\" (Blöcke, die Fortschritt machen und dann fehlschlagen, aber teilweise gutgeschrieben werden). Die flache Erfolgsbelohnung (V) gab keinen Kredit dafür, mehr vom Beweis abzudecken - die Policy lernte kurze Ein-Schritt-Blöcke und löste nur 5,7 Prozent in der ersten Expansion. Fs Fortschrittsanteil brachte die nackten Behauptungen zurück (27 bis 32 Prozent der Trainingsblöcke). Dazu kommt ein Warnsignal für alle, die RL-Rezepte mit billigen Proxy-Tests vorauswählen: Der im Sechs-Minuten-Takt laufende Zustandstest rangierte die Arme falsch - F lag dort bei 57,9 Prozent valider Blöcke gegenüber 81,4 für V, löste aber 1.059 gegen 891 Benchmark-Aufgaben. Die auf diesem Test basierenden Vorausscheidungen (Arme B und A mit niedrigerer Lernrate) können also Rezepte verworfen haben, die auf der echten Aufgabe besser gewesen wären [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Transfer und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Außerhalb der Trainingsverteilung, auf miniF2F-valid (244 Wettbewerbsaufgaben, 64 Expansionen), gewinnen die drei besten Arme nur etwa 6 Punkte gegenüber dem Startsystem (C: 172, F: 174, D: 172 gegen 158 gelöste Aufgaben) - gegenüber 16 bis 17 Punkten in der Trainingsverteilung. Das Preprint benennt seine Grenzen selbst, und sie sind erheblich: eine einzige Trainingswiederholung pro Arm (die Intervalle decken nur Messrauschen, nicht Trainingsvarianz), Budget-Matching nur über generierte Token (Lernraten, Schrittgrößen und Daten unterscheiden sich, As Schritt war etwa dreimal so groß wie Cs), System- statt Policy-Vergleiche (jeder Arm trainiert sein eigenes Wertmodell), ein Ergebnis, das vom Stoppzeitpunkt abhängt (bei halbem Budget lag GRPO vorn), ein Basismodell, ein Suchalgorithmus, ein Aufgabenpool. Auf miniF2F-test wurde nicht ausgewertet, die Werte sind daher nicht mit publizierten Ergebnissen vergleichbar. Code, Modell-Adapter und die Suchbäume des ersten Laufs (2,23 GB) sind öffentlich; der Hugging-Face-Datensatz hat zum Recherchezeitpunkt noch keine Karteikarte [1][2][3]."
+    }
+  ],
+  "method": "Recherche am 8. und 9. Dezember 2026 zwischen 23:50 und 00:10 Uhr MEZ. Geöffnet und vollständig gelesen: das Preprint auf arXiv (Abstract und HTML-Volltext) [1], das Code-Repository mit README [2] und die Hugging-Face-Datensatzseite [3]. Alle Zahlen stammen aus diesen Quellen; eigene Trainings- oder Auswertungsläufe hat die Redaktion nicht durchgeführt.",
+  "limitations": "Ein Autor, ein Preprint ohne Peer Review, eine Trainingswiederholung pro Rezept: Kleinere Unterschiede zwischen den Armen können bei Wiederholung kippen, das betont die Quelle selbst. Budget-Gleichheit gilt nur für generierte Such-Token, nicht für Lernraten, Schrittgrößen oder Rechenzeit. Alle Zahlen sind Angaben des Preprints; die Redaktion hat keine der Auswertungen repliziert.",
+  "faq": [
+    {
+      "q": "Was ist Lean 4?",
+      "a": "Ein formaler Beweisassistent: Ein Beweis ist Code, den Lean Schritt für Schritt prüft - er gilt oder er gilt nicht. Trainingsdaten kommen aus der Bibliothek Mathlib und Wettbewerbsaufgaben. Genau diese binäre Prüfbarkeit macht Lean zu einem sauberen Labor für Reinforcement Learning."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Expert Iteration und GRPO?",
+      "a": "Expert Iteration trainiert das Modell auf seine eigenen verifizierten Beweise (imitiere, was klappte). GRPO belohnt jeden Schritt danach, wie sehr er relativ zu den anderen Samples derselben Gruppe half. Das Preprint vergleicht beide erstmals bei gleichem Token-Budget: am vollen Budget praktisch gleichauf, bei halbem Budget war das beste GRPO-Design vorn."
+    },
+    {
+      "q": "Was hat das Ganze gekostet?",
+      "a": "Laut Preprint etwa 75 US-Dollar GPU-Miete für den ersten RL-Lauf und rund 200 Dollar für die Folgestudie, zusammen ca. 275 Dollar auf gemieteten Knoten mit je vier RTX 3090. Das zeigt, dass ernsthafte RL-Experimente am formalen Beweisen heute im Budget einer Einzelperson liegen."
+    },
+    {
+      "q": "Was heißt das für die Praxis?",
+      "a": "Drei Mitnahmen: Erst das Budget festlegen, dann vergleichen - bei halbem Budget sah der Gewinner anders aus. Wertmodelle sind keine Dekoration, sondern trugen hier rund 30 Prozent des Gewinns. Und Vorauswahl von RL-Rezepten über billige Proxy-Tests ist riskant, weil der Proxy hier falsch rangierte."
+    }
+  ],
+  "related": [
+    "ocria-1-analyse",
+    "wie-ein-sprachmodell-lernt"
+  ]
+}

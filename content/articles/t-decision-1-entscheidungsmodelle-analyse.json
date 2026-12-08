@@ -1,0 +1,118 @@
+{
+  "slug": "t-decision-1-entscheidungsmodelle-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "T-Decision-1: Modelle, die Wahrscheinlichkeiten statt Sätze liefern",
+  "dek": "T-Bank öffnet fünf Entscheidungsmodelle (Apache 2.0): Sie bewerten Optionen am ersten Token und liefern kalibrierte Wahrscheinlichkeiten - 9B schlägt 57B.",
+  "published": "2026-12-09T00:23:00+01:00",
+  "modified": "2026-12-09T00:23:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "T-Bank",
+    "T-Tech",
+    "T-Decision-1",
+    "Entscheidungsmodelle",
+    "Open Source",
+    "Kalibrierung",
+    "Klassifikation"
+  ],
+  "key_takeaways": [
+    "T-Decision-1 ist eine Familie von fünf offenen Entscheidungsmodellen (0,8B bis 27B, Apache 2.0) von T-Tech/T-Bank: Statt Text zu erzeugen, bewerten sie die vom Dienst vorgegebenen Antwortoptionen am ersten Token und geben Wahrscheinlichkeiten zurück.",
+    "Auf dem hauseigenen T Decision Index steigert das Training die Basis deutlich: 27B von 64,30 auf 74,30 (russische Spur) und 69,64 auf 80,06 (englische Spur); das 9B-Modell liegt mit 71,60 vor dem externen 57B-Modell Copernicus (71,24).",
+    "Die Kalibrierung ist Teil des Trainings: Kreuzentropie plus 0,5-mal Brier-Verlust; der Kalibrierungsfehler (ECE) liegt laut Anbieter bei 3,34 bis 3,90 Prozentpunkten.",
+    "Lehrstück zur Sparsamkeit: Eine per Taxonomie ausgewählte Trainingsmenge von 5 Millionen Beispielen schlug eine 12,2-Millionen-Zufallsstichprobe bei weniger als der Hälfte der GPU-Stunden - und ein GRPO-Reasoning-Lehrer verlor gegen direktes SFT."
+  ],
+  "hero": {
+    "alt": "Grafik im Dashboard-Stil: Ein Entscheidungsmodell verteilt Wahrscheinlichkeiten auf die Optionen Annehmen und Ablehnen, daneben fünf Modellgrößen von 0,8B bis 27B.",
+    "caption": "T-Decision-1 bewertet Optionen und gibt Wahrscheinlichkeiten aus · Eigene Grafik (Redaktion)",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "T-Decision-1: Open models for decisions in Russian and English",
+      "publisher": "Hugging Face Blog (T-Tech)",
+      "url": "https://huggingface.co/blog/t-tech/t-decision-1",
+      "accessed": "2026-12-08T23:59:00+01:00"
+    },
+    {
+      "title": "t-tech/T-Decision-1-27B (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/t-tech/T-Decision-1-27B",
+      "accessed": "2026-12-08T23:59:00+01:00"
+    },
+    {
+      "title": "T-Decision-1 - открытые decision-модели от 0,8 до 27 млрд параметров",
+      "publisher": "Habr (T-Bank)",
+      "url": "https://habr.com/ru/companies/tbank/articles/1114614/",
+      "accessed": "2026-12-08T23:59:00+01:00"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Die meisten Sprachmodelle antworten mit Sätzen, auch wenn die Anwendung nur eine Entscheidung braucht: annehmen oder ablehnen, eskalieren oder nicht, Kategorie A, B oder C. T-Tech, die Technologietochter der russischen T-Bank, dreht das Verhältnis um. T-Decision-1 ist eine Familie von fünf offenen Modellen (0,8B, 2B, 4B, 9B und 27B Parameter, Apache 2.0), die gar nicht erst Text erzeugen: Sie bewerten die Antwortoptionen, die der Dienst vorgibt, und geben Wahrscheinlichkeiten zurück [1][2][3]. Veröffentlicht wurde die Familie am 1. Dezember 2026."
+    },
+    {
+      "t": "h2",
+      "x": "Entscheiden am ersten Token"
+    },
+    {
+      "t": "p",
+      "x": "Die Mechanik ist denkbar nüchtern: Der Adapter stellt jede Frage mit Kontext und den erlaubten Antworten in einen eigenen Prompt und liest die Bewertungen der Optionen an der ersten Antwortposition ab. Aus den Scores werden Wahrscheinlichkeiten, zurück geht der Schlüssel der wahrscheinlichsten Option samt Verteilung. Drei Formate decken die gängigen Fälle ab: Choice (Auswahl aus 2 bis 256 Optionen), Noul (Ja/Nein mit Wahrscheinlichkeit) und Score (Verteilung über eine Skala von 2 bis 256 Stufen plus wahrscheinlichkeitsgewichtetem Mittel). Neu ist daran weniger das Prinzip als die Konsequenz: Labels und Kriterien stecken in der Anfrage, nicht in den Gewichten - ein Dienst kann die Entscheidung ändern, ohne das Modell anzufassen. Client und HTTP-Dienst implementieren die Jev-Schnittstelle von TypeSafe, die Scores liest der Adapter aus SGLang, vLLM oder llama.cpp; bei 129 bis 256 Labels fragt der vLLM-Adapter in zwei Batches an derselben Position."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen zeigen - und wem der Maßstab gehört"
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wird am T Decision Index, einem eigenen Benchmark aus 52 russischen und 54 englischen Datensätzen in acht Aufgabengruppen (von Wissen und Reasoning über Routing, Retrieval und Werkzeugnutzung bis Sicherheit und Richtlinien). Gegen die Basismodelle ist der Trainingsgewinn erheblich: Das 27B-Modell steigt auf der russischen Spur von 64,30 (Qwen3.8-Basis) auf 74,30 und auf der englischen von 69,64 auf 80,06; das 0,8B-Modell fast verdoppelt sich von 35,84 auf 56,47 beziehungsweise 34,84 auf 66,81. Extern liegt der 27B auf beiden Spuren vorn, bemerkenswerter ist der 9B: 71,60 auf der russischen Spur, 0,36 Punkte vor Copernicus-57B (71,24) - einem Modell mit gut sechsfacher Größe. Perplexity Decider v1.3, das auf derselben Qwen-Basis wie der 27B aufsetzt, kommt auf 69,99; der klassennächste Konkurrent FlexDM-LoRA-v2.1 liegt 3,07 Punkte hinter dem 27B, und die kleinen Modelle schlagen ihre GLiDE-Pendants um 4,80 (2B) und 4,15 Punkte (0,8B). Die Kalibrierung liegt bei einem ECE von 3,34 bis 3,90 Prozentpunkten - die ausgegebenen Wahrscheinlichkeiten treffen die beobachtete Trefferquote also recht genau. Einordnung nötig: Der Index ist ein T-Tech-Maßstab, und die externen Modelle wurden nicht auf dieses Antwortformat trainiert; auf der englischen Spur ist der Vorsprung des 27B laut Anbieter nur auf Augenhöhe mit den stärksten Mitbewerbern."
+    },
+    {
+      "t": "p",
+      "x": "Die visuelle Variante zeigt die Grenze der Idee: Beim Jev Visual Decision Index (elf Datensätze) erreicht der 27B 74,48, praktisch gleichauf mit mammoth-1 (74,46), aber hinter Perplexity Decider v1.3 (76,98). Die Modelle behalten den Qwen-Sehencoder, wurden aber nur auf Text trainiert."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Lehrstücke aus dem Training"
+    },
+    {
+      "t": "p",
+      "x": "Der Blogpost dokumentiert zwei Entscheidungen, die über dieses Release hinausweisen. Erstens Datenauswahl statt Datenmasse: Aus einem Pool von 30 Millionen gelabelten Entscheidungen (LargeMix, komplett aus öffentlichen Quellen) zog das Team einmal 12,2 Millionen zufällig und einmal 5 Millionen per Taxonomie-Auswahl nach Domäne, Thema und Entscheidungstyp. Die kleinere, gezielte Menge erreichte mit 113,7 H100-Stunden praktisch dieselbe Qualität wie die Zufallsstichprobe mit 330,9 Stunden (69,12 gegenüber 69,03 auf der russischen Spur) - ein Drittel der Rechenkosten. Zweitens ein klares negatives Ergebnis: Ein Reasoning-Lehrer, per GRPO mit Brier-Verlust trainiert, kam auf 94,98 Prozent Genauigkeit; direktes SFT auf die Antwort erreichte 95,78 Prozent bei besserem NLL - und GRPO hätte laut Schätzung rund das Sechsfache an Trainingsrechenzeit gekostet. Der Lehrer wurde verworfen. Dass Reasoning vor der Antwort Klassifikation nicht automatisch verbessert, deckt sich mit dem Matched-Budget-Befund im Lean-Prover-Paper, über den wir heute ebenfalls berichten."
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde eine Epoche überwachtes Feintuning aller Parameter inklusive Vokabular-Kopf, mit Kreuzentropie plus 0,5-mal Brier-Verlust, gepackt auf Sequenzen von bis zu 32.768 Token; das konfigurierte Kontextfenster liegt bei 262.144 Token, getestet wurde bis 32.768. Auch die Quantisierung ist vermessen: Die GGUF-Varianten verlieren gegenüber BF16 je nach Stufe unter einem Punkt auf beiden Spuren. Für den russischen Index hatte das Team zunächst 42 englische Datensätze übersetzt (Rangkorrelation 0,90), dann aber bewusst original russisches Material gesammelt, weil selbst Übersetzungen die Fragestellungen der englischen Autoren mitschleppen."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "T-Decision-1 ist kein Chatmodell und will keines sein: Wer generative Antworten braucht, ist hier falsch; wer tausendfach pro Minute routet, moderiert oder Richtlinien anwendet, bekommt ein kalibriertes, schmales Werkzeug. Bei T-Bank laufen interne Varianten bereits produktiv - der 27B dort, wo Fehler teuer sind, der 4B für Durchsatz. Drei Vorbehalte bleiben: Der zentrale Benchmark stammt vom Anbieter selbst, die stärksten Vergleichsmodelle wurden nicht für dieses Ausgabeformat feinjustiert, und die Modellkarte schiebt die Verantwortung für Sicherheit und Einsatzprüfung vollständig den Anwendern zu. Für deutschsprachige Anwendungen ist zudem ungetestet, wie gut die russisch-englische Ausrichtung trägt. Als Blaupause dafür, wie man LLMs zu geprüften Entscheidungskomponenten macht - mit Wahrscheinlichkeiten statt Plausch - ist das Release dennoch eines der konkretesten dieses Jahres."
+    }
+  ],
+  "method": "Diese Analyse stützt sich auf den offiziellen Blogpost von T-Tech auf Hugging Face (1. Dezember 2026), die Modellkarte des 27B-Checkpoints und den begleitenden Habr-Artikel eines T-Bank-Entwicklers (2. Dezember 2026), alle vollständig gelesen. Alle Zahlen entstammen diesen Quellen und sind Anbieterangaben; wir haben die Modelle nicht selbst ausgeführt.",
+  "limitations": "Der T Decision Index ist ein hauseigener Benchmark von T-Tech; unabhängige Reproduktion steht aus. Externe Vergleichsmodelle wurden nicht auf das Entscheidungsformat trainiert, was deren Werte drücken kann. Die Familie ist auf Russisch und Englisch ausgerichtet; Deutsch ist ungetestet. T-Decision-1 erzeugt keinen Fließtext und ersetzt kein generatives Modell.",
+  "faq": [
+    {
+      "q": "Was unterscheidet ein Entscheidungsmodell von einem normalen Sprachmodell?",
+      "a": "Ein Entscheidungsmodell erzeugt keinen Fließtext. Es bewertet die vom Dienst vorgegebenen Antwortoptionen an der ersten Tokenposition und gibt Wahrscheinlichkeiten zurück - etwa 78 Prozent für Annehmen, 22 Prozent für Ablehnen. Labels und Kriterien stehen in der Anfrage, nicht in den Gewichten."
+    },
+    {
+      "q": "Sind die T-Decision-1-Modelle frei nutzbar?",
+      "a": "Ja. Alle fünf Größen (0,8B bis 27B) stehen auf Hugging Face unter Apache 2.0, inklusive GGUF- und FP8-Varianten. Die Modellkarte weist ausdrücklich darauf hin, dass Absicherung und Einsatzprüfung in der Verantwortung der Anwender liegen."
+    },
+    {
+      "q": "Wie verlässlich sind die ausgegebenen Wahrscheinlichkeiten?",
+      "a": "Das Training enthält einen Brier-Verlust gegen Überkonfidenz; der Kalibrierungsfehler (ECE) liegt laut T-Tech bei 3,34 bis 3,90 Prozentpunkten über die fünf Größen. Das sind Anbieterangaben auf dem eigenen Benchmark - unabhängige Messungen gibt es bislang nicht."
+    }
+  ],
+  "related": [
+    "lean4-prover-expert-iteration-grpo-analyse",
+    "architekturen-im-ueberblick"
+  ]
+}

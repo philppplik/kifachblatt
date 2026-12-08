@@ -1,0 +1,258 @@
+{
+  "slug": "cumath-numina-hard-guess-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Richtige Antwort, falscher Weg: Mathe-Benchmarks auf dem Prüfstand",
+  "dek": "Zwei Preprints, ein Befund: richtige Endantworten auf fehlerhaften Wegen. CUMath benotet Uni-Mathe schrittweise, Numina-HARD-guess filtert erratbare Aufgaben.",
+  "published": "2026-12-09T00:23:00+01:00",
+  "modified": "2026-12-09T00:23:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "cumath",
+    "numina-hard-guess",
+    "mathe-benchmarks",
+    "evaluation",
+    "reasoning",
+    "verification-gap"
+  ],
+  "key_takeaways": [
+    "CUMath stellt 2.100 Aufgaben aus echten Unikursen mit Schritt-für-Schritt-Lösungen; das beste von 15 Modellen (GPT-5.2) erreicht 29,3 Prozent Endantwort-Genauigkeit, und die Antwortquote korreliert nicht signifikant mit der Qualität der Rechenwege (r=0,46, p=0,086). [1]",
+    "Numina-HARD-guess filtert aus 4.000 Olympiade-Aufgaben 881, deren Antworten schwer zu erraten sind; die relative Verifikationslücke halbiert sich gegenüber AIME von 41,7 auf 21,4 Prozent. [2]",
+    "Beide Arbeiten kommen unabhängig zum selben Befund: Wer nur die Endantwort vergleicht, misst bei Mathe das Falsche, und beide liefern Werkzeuge dagegen, Schritt-Metriken beziehungsweise eine rund 1.100 US-Dollar teure Filterpipeline. [1][2]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Ein Häkchen über der richtigen Endantwort, darunter eine Rechenkette mit einem durchgestrichenen, fehlerhaften Schritt; daneben die Verifikationslücke 21,4 Prozent auf Numina-HARD-guess gegenüber 41,7 Prozent auf AIME.",
+    "caption": "Antwort richtig, Weg falsch: die Verifikationslücke nach dem Numina-HARD-guess-Preprint, 21,4 Prozent auf dem gefilterten Benchmark gegenüber 41,7 Prozent auf AIME mit denselben Modellen [2] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "CUMath: A Benchmark for Evaluating LLM Step-by-Step Reasoning in Undergraduate Mathematics (Preprint, v1)",
+      "publisher": "arXiv (Tran, Tran, Charoenphon, Howard)",
+      "url": "https://arxiv.org/abs/2612.02761",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Answer-Only Accuracy Measures the Wrong Construct: An Anti-Guessing Verification-Gap Protocol for Trustworthy Olympiad-Math Evaluation (Preprint, v1)",
+      "publisher": "arXiv (Rivadeneira Quintero, Pushkin, Abbe)",
+      "url": "https://arxiv.org/abs/2612.02543",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "UGMathBench: A Diverse and Dynamic Benchmark for Undergraduate-Level Mathematical Reasoning with Large Language Models (ICLR 2025)",
+      "publisher": "arXiv (Xu, Zhang, Chen, Chao, Hu, Yang)",
+      "url": "https://arxiv.org/abs/2501.13766",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "94,8 Prozent auf MATH, über 97 Prozent auf GSM8K: Die klassischen Mathe-Benchmarks gelten seit gut zwei Jahren als weitgehend gelöst, zumindest wenn man nur die Endantwort vergleicht. [3] Zwei Preprints vom 1. Dezember 2026 greifen genau dieses Messprotokoll an, aus zwei Richtungen und unabhängig voneinander. CUMath benotet 15 Sprachmodelle auf 2.100 Aufgaben aus echten Universitätskursen, inklusive aller Zwischenschritte. [1] Das Numina-HARD-guess-Team zeigt mit einer Kennzahl namens Verifikationslücke, wie oft Modelle die richtige Antwort ohne gültige Herleitung abliefern, und filtert Olympiade-Aufgaben systematisch so, dass Raten schwer wird. [2] Beide Befunde zusammen verschieben die Frage: nicht mehr, ob ein Modell die Antwort findet, sondern ob der Weg stimmt."
+    },
+    {
+      "t": "h2",
+      "x": "CUMath: 2.100 Aufgaben aus echten Unikursen"
+    },
+    {
+      "t": "p",
+      "x": "CUMath (Computational Undergraduate Mathematics) sammelt 2.100 Aufgaben aus sieben Fächern des Mathematik-Grundstudiums, exakt 300 pro Fach: Analysis, Differentialgleichungen, Diskrete Mathematik, Lineare Algebra, mehrdimensionale Analysis, Precalculus und Trigonometrie. [1] Die Aufgaben stammen aus zwei Quellen: Hochschulmaterialien (Übungen, Klausuren, Problem Sets, per Vereinbarung mit den Lehrenden) und frei lizenzierten Lehrbüchern, die das American Institute of Mathematics empfiehlt. Die Autoren weisen darauf hin, dass geschlossene Kursmaterialien und Lizenzbeschränkungen die Wahrscheinlichkeit von Trainingsdaten-Überlappung senken, ohne sie auszuschließen. Rund drei Viertel der Aufgaben verlangen eine freie Antwort, der Rest Kurzantworten oder Wahr/Falsch. Entscheidend: Jede Aufgabe enthält eine von Fachleuten geprüfte Schritt-für-Schritt-Lösung, und genau die macht den Unterschied zu MATH und GSM8K, deren Musterlösungen Zwischenschritte nur grob skizzieren. [1]"
+    },
+    {
+      "t": "table",
+      "caption": "Mathe-Benchmarks im Vergleich: CUMath ist der einzige Datensatz mit durchgängiger Schritt-Annotation auf Uniniveau (Auswahl, Angaben der Papers)",
+      "head": [
+        "Benchmark",
+        "Niveau",
+        "Umfang",
+        "Schritt-Lösungen"
+      ],
+      "rows": [
+        [
+          "GSM8K (2021)",
+          "Schule",
+          "1.000 Testaufgaben",
+          "Nein, nur freie Textskizzen [1]"
+        ],
+        [
+          "MATH (2021)",
+          "Schule / Wettbewerb",
+          "5.000 Testaufgaben",
+          "Ja, aber grob [1]"
+        ],
+        [
+          "UGMathBench (2025)",
+          "Universität",
+          "5.062 Aufgaben, 16 Fächer",
+          "Nein; misst Robustheit über drei Varianten pro Aufgabe [3]"
+        ],
+        [
+          "CUMath (2026)",
+          "Universität",
+          "2.100 Aufgaben, 7 Fächer",
+          "Ja, vollständig und geprüft [1]"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Vier Metriken statt einer"
+    },
+    {
+      "t": "p",
+      "x": "Statt nur die Endantwort zu vergleichen, wertet CUMath jede Lösung mit vier Maßzahlen aus. [1] Die Genauigkeit prüft die Endantwort per symbolischem Vergleich (SymPy, bei Parserfehlern String-Match). Das semantische F1-Maß gleicht die Modellschritte per Embedding über eine Eins-zu-eins-Zuordnung mit der Musterlösung ab. Der Stepwise Reasoning Score (SRS) baut auf der Metrik-Suite ROSCOE und mittelt sechs Qualitätsmaße wie Kohärenz und Wiederholungsfreiheit. Der Validity-Redundancy-Score (VR) adaptiert ReasonEval: Ein NLI-Modell schätzt pro Schritt, ob er aus dem bisherigen Weg folgt (Gültigkeit) oder nichts Neues beiträgt (Redundanz); der Datensatz-Score ist der schlechteste Gültigkeitswert minus der höchsten Redundanz und damit typischerweise negativ. Zusätzlich benotet ein LLM-as-a-Grader jeden Schritt auf einer Skala von 0 bis 5, wobei ein externes Computeralgebrasystem (Wolfram Alpha) jede erkannte Formel nachrechnet und im Streitfall Vorrang vor dem Urteil des Sprachmodells hat. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnis: 29,3 Prozent für das beste Modell"
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurden 15 Modelle in drei Klassen: geschlossene (GPT-5.2, GPT-4.1, OpenAI o3, Claude Sonnet 3.7), offene (unter anderem DeepSeek-R1-Distill-Qwen-32B, LLaMA 3 in 8B und 70B, LLaMA 4 Scout 17B, Qwen2.5 7B, Mistral 7B) und mathespezialisierte (Qwen2.5-Math in zwei Größen, Llemma-7B, ein feinjustiertes LLaMA-3.2-1B). [1] Jedes Modell lief mit vier Prompting-Strategien: Zero-Shot, Chain-of-Thought, Self-Consistency (fünf Pfade, Mehrheitsvotum) und Tree-of-Thoughts (drei Pfade)."
+    },
+    {
+      "t": "p",
+      "x": "Das beste Gesamtergebnis liefert GPT-5.2: 29,3 Prozent Endantwort-Genauigkeit, dazu F1 und SRS von je 0,330 und ein VR von minus 0,121, der beste Wert im Feld, aber immer noch negativ. [1] Alle 15 Modelle bleiben im VR unter null, ihre Rechenwege enthalten also im Mittel mehr ungültige oder redundante Schritte, als die Metrik verzeiht. Der LLM-as-a-Grader vergibt im besten Fall 3,40 von 5 Punkten (Claude Sonnet 3.7), die mathespezialisierten Kleinstmodelle landen bei 0,89 (Llemma-7B). In den Fächern mit mehrstufiger Symbolik, Differentialgleichungen, Lineare Algebra und mehrdimensionale Analysis, fallen alle Modelle schwächer aus als in Trigonometrie und Precalculus. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "CUMath: die besten Werte des Feldes (GPT-5.2)",
+      "alt": "Säulendiagramm: GPT-5.2 erreicht auf CUMath 29,3 Prozent Endantwort-Genauigkeit, 33,0 Prozent semantisches F1 und 33,0 Prozent Stepwise Reasoning Score.",
+      "caption": "Die besten CUMath-Werte bleiben weit unter dem, was Antwort-only-Benchmarks wie MATH suggerieren. F1 und SRS als Anteile in Prozent umgerechnet. Quelle: CUMath-Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 100,
+      "labels": [
+        "Genauigkeit",
+        "Semantisches F1",
+        "SRS"
+      ],
+      "series": [
+        {
+          "name": "GPT-5.2 (bester Wert von 15 Modellen)",
+          "values": [
+            29.3,
+            33.0,
+            33.0
+          ]
+        }
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Einordnung: Die Korrelation, die fehlt",
+      "x": "Über die 15 Modelle hinweg korreliert die Endantwort-Genauigkeit mit der Schrittqualität nur schwach: r=0,46 gegenüber SRS mit p=0,086, also knapp über der üblichen 5-Prozent-Schwelle und damit nicht signifikant; gegenüber VR liegt der Zusammenhang bei r=0,28 (p=0,306). [1] Bei nur 15 Datenpunkten tragen einzelne Modelle viel Gewicht, doch genau das ist der Punkt des Papers: Ein Modell kann in der Tabelle weiter oben stehen und trotzdem fehlerhafte Wege schreiben. Wer Modelle anhand der Antwortquote auswählt, erwischt womöglich eines, dessen Herleitungen man nicht verwenden kann."
+    },
+    {
+      "t": "h2",
+      "x": "Fallstudie: ein Integral, drei Versagensmodi"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper zeigt die Bruchstelle an einem Beispiel aus der Analysis: das unbestimmte Integral von (1 minus sin x) durch (x plus cos x) und dasselbe Integral bestimmt über dem Intervall von minus pi/6 bis pi/6. [1] Mit der Substitution u gleich x plus cos x fällt der Zähler exakt mit du zusammen, die Stammfunktion ist der natürliche Logarithmus von betragsmäßig x plus cos x. Die meisten Modelle finden diesen Weg im unbestimmten Fall. Beim bestimmten Integral bricht die Konsistenz: GPT-4.1 behauptet, der Integrand sei ungerade, und schließt auf null, ein ungültiges Argument, denn die Funktion ist nicht punktsymmetrisch. OpenAI o3 und Mistral 7B behaupten, es gebe keine geschlossene Stammfunktion, und nähern numerisch an, landen zwar nahe am richtigen Wert, aber über eine falsche Begründung. GPT-5.2 kommt auf einem langen, unüblichen Umweg zum richtigen Ergebnis, statt die eigene Stammfunktion wiederzuverwenden. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Prüfung: nachgerechnet",
+      "x": "Wir haben das Integral selbst verifiziert: An der oberen Grenze ist x plus cos x gleich pi/6 plus Wurzel 3/2, also rund 1,3896; an der unteren Grenze rund 0,3424. Der Logarithmus des Quotienten 1,3896/0,3424, also ln(4,058), ergibt rund 1,40, exakt der Wert, den das Paper nennt. [1] Die Aufgabe ist für Studierende nach dem ersten Analysis-Kurs Routine, und genau darin liegt die Aussage: Nicht die Aufgabe ist schwer, sondern das konsistente Weiterrechnen der eigenen korrekten Zwischenschritte."
+    },
+    {
+      "t": "h2",
+      "x": "Numina-HARD-guess: die Verifikationslücke als Filter"
+    },
+    {
+      "t": "p",
+      "x": "Das zweite Preprint macht den Messfehler zur Zahl. Die Verifikationslücke ist pro Aufgabe definiert als Antwort-only-Genauigkeit minus bewertete Lösungskorrektheit; eine Lösung gilt als korrekt, wenn drei unabhängige Prüfmodelle ihr im Mittel mehr als 6,5 von 7 Punkten geben und die Endantwort stimmt. [2] Die Autoren nennen das Phänomen Handwaving: die richtige Antwort ohne gültige Herleitung, etwa durch Mustererinnerung oder Ausprobieren kleiner Antworträume. Auf dem Referenzbenchmark AIME (Aufgaben von 1983 bis 2024) liegt die relative Lücke, normiert auf die Antwort-only-Quote, bei 41,7 Prozent: Gut vier von zehn richtigen Antworten der getesteten Modelle stehen ohne korrekte Herleitung da. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Dagegen baut das Team eine mehrstufige Filterpipeline. Ein erstes Prüfmodell (Gemini-3.1-Pro) sortiert Aufgaben aus, die sich über fünf Abkürzungsstrategien erraten lassen. Dann antworten drei kleine Kanarien-Modelle je achtmal direkt auf jede Aufgabe; trifft auch nur eine der 24 Antworten, fliegt die Aufgabe raus. Geometrieaufgaben werden komplett ausgeschlossen, danach benotet das Dreier-Prüfgremium die verbliebenen Lösungen, und eine letzte Sperre entfernt Aufgaben mit negativer Restlücke. [2] Aus 4.000 Kandidaten aus NuminaMath-1.5 bleiben 881 übrig, in zwei disjunkten Läufen 200 aus 1.000 und 681 aus 3.000. Das ist der veröffentlichte Benchmark Numina-HARD-guess."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Relative Verifikationslücke: Acht Modelle, zwei Benchmarks",
+      "alt": "Balkendiagramm: Auf Numina-HARD-guess liegt die relative Verifikationslücke bei 21,4 Prozent, auf AIME bei 41,7 Prozent, jeweils mit denselben acht Modellen.",
+      "caption": "Dieselben acht Modelle, gleiches Prüfprotokoll: Auf dem gefilterten Benchmark halbiert sich der Anteil richtiger Antworten ohne korrekte Herleitung. Konfidenzintervall 18,2 bis 24,6 Prozent. Quelle: Numina-HARD-guess-Preprint [2].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 50,
+      "labels": [
+        "Numina-HARD-guess",
+        "AIME 1983-2024"
+      ],
+      "series": [
+        {
+          "name": "Relative Verifikationslücke (8 Modelle)",
+          "values": [
+            21.4,
+            41.74
+          ]
+        }
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Rechnung: Was der Filter kostet und trägt",
+      "x": "881 von 4.000 Aufgaben überstehen die Pipeline, eine Überlebensquote von 22,0 Prozent (20,0 Prozent im ersten, 22,7 Prozent im zweiten Lauf). Die relative Lücke sinkt von 41,74 auf 21,4 Prozent, das Verhältnis 21,4/41,74 liegt bei 0,51, die Überzeichnung halbiert sich also in etwa, verschwindet aber nicht. Die Replikation über zwei disjunkte Läufe ergibt 20,8 und 21,0 Prozent, nach Angaben der Autoren 0,21 Prozentpunkte auseinander bei 3,4-fachem Umfang. Gesamtkosten der Pipeline: rund 1.100 US-Dollar, gegenüber aufwendiger menschlicher Kuration wie bei GPQA Diamond oder FrontierMath ein Klacks. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Damit die automatischen Noten nicht auf Sand stehen, kalibrieren die Autoren ihr Dreier-Prüfgremium gegen 200 menschlich benotete Lösungen aus IMO-GradingBench: Korrelation r=0,820, Cohens Kappa 0,677 bei der Fünfer-Schwelle, Fleiss-Kappa 0,87 für die binäre Entscheidung an der 6,5-Punkte-Grenze. [2] CUMath macht die entsprechende Prüfung ebenfalls: Drei menschliche Annotatoren bewerten 140 beziehungsweise 105 Lösungen, die Übereinstimmung untereinander liegt bei Krippendorffs Alpha 0,829, und nimmt man den LLM-Grader als vierten Annotator hinzu, bleibt der Wert mit 0,832 praktisch gleich, die Maschine liegt also innerhalb der menschlichen Streuung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für Benchmark-Tabellen bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Die Richtung ist nicht neu, UGMathBench hat Anfang 2025 mit der effektiven Genauigkeit über drei Varianten pro Aufgabe gezeigt, dass selbst das beste von 23 Modellen (OpenAI o1-mini mit 56,3 Prozent) erhebliche Robustheitslücken hat. [3] Neu ist die Doppelspitze vom Dezember: CUMath misst erstmals durchgängig die Schrittqualität auf echtem Unimaterial, und das Verifikationslücke-Protokoll liefert ein billiges, reproduzierbares Verfahren, um jeden beliebigen Aufgabenpool von erratbaren Aufgaben zu säubern. Für die Praxis heißt das: Eine Antwort-only-Zahl auf einem gesättigten Benchmark sagt wenig über den Rechenweg aus. Wer Modelle für Mathe-Tutoring, Korrekturhilfen oder Ingenieursarbeit auswählt, sollte nach schrittweise bewerteten Ergebnissen fragen oder zumindest nach der Verifikationslücke des verwendeten Benchmarks."
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen der Studien"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Beides sind Preprints ohne Peer Review** (Stand 8. Dezember 2026); die Zahlen gelten für die genannten Modellstände und Protokolle. [1][2]",
+        "**CUMath wertet automatisch:** Die Schrittsegmentierung folgt Heuristiken (Zeilen oder Step-Marker), und die Autoren räumen ein, dass automatische Metriken Expertenurteile nicht vollständig ersetzen; die neuesten Modellgenerationen fehlen im Testfeld. [1]",
+        "**Numina-HARD-guess hat engen Scope:** keine Geometrie, nur englischsprachige Olympiade-Textaufgaben, nur Modelle vergleichbarer Klasse mit Greedy-Dekodierung; das Paper misst die Lücke, nicht absolute Reasoning-Fähigkeit. [2]",
+        "**Modellabhängigkeit der Prüfer:** Beide Ansätze benutzen Sprachmodelle als Gutachter (CUMath mit CAS-Kontrolle, Numina mit Dreiergremium); die Kalibrierung gegen Menschen ist gut, aber stichprobenartig (200 beziehungsweise 140/105 Lösungen). [1][2]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Benchmark](/glossar#benchmark), [Evals](/glossar#evals), [Chain of Thought](/glossar#chain-of-thought), [Reasoning-Modell](/glossar#reasoning-modell), [Halluzination](/glossar#halluzination)."
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026. Beide Dezember-Preprints (arXiv 2612.02761 und 2612.02543) wurden als Volltext gelesen, UGMathBench (arXiv 2501.13766) als Vergleichsquelle geöffnet. Alle Zahlen stammen aus den Papern und sind als Preprint-Angaben gekennzeichnet; Prozentwerte mit Nenner, Korrelationen mit Stichprobengröße. Das Integral aus der CUMath-Fallstudie haben wir selbst nachgerechnet. Keine eigenen Modellläufe.",
+  "limitations": "Beide Kernquellen sind Preprints ohne Peer Review. CUMaths automatische Schrittmetriken beruhen auf heuristischer Segmentierung und NLI-Modellen; die neuesten Modelle fehlen laut Autoren im Testfeld. Numina-HARD-guess gilt nur für nicht-geometrische, englischsprachige Olympiadeaufgaben und Modelle vergleichbarer Klasse; eine Lücke von 21,4 Prozent bedeutet, dass auch der gefilterte Benchmark noch jede fünfte richtige Antwort ohne korrekte Herleitung durchwinkt. Die menschliche Kalibrierung der Prüfmodelle ist stichprobenbasiert.",
+  "faq": [
+    {
+      "q": "Was ist die Verifikationslücke?",
+      "a": "Die Differenz zwischen zwei Quoten auf derselben Aufgabe: Wie oft ein Modell die richtige Endantwort nennt, minus wie oft seine vollständige Lösung von einem Prüfgremium als korrekt benotet wird (im Numina-Protokoll: Mittel von drei Prüfern über 6,5 von 7 Punkten und richtige Antwort). Normiert auf die Antwortquote ergibt sich die relative Lücke; auf AIME liegt sie bei 41,7 Prozent, auf dem gefilterten Numina-HARD-guess bei 21,4 Prozent. [2]"
+    },
+    {
+      "q": "Heißt 29,3 Prozent, dass GPT-5.2 keine Mathematik kann?",
+      "a": "Nein. CUMath misst Aufgaben aus dem Grundstudium mit voller Schrittbewertung, ein härteres Protokoll als die Antwort-only-Benchmarks, auf denen Spitzenmodelle über 90 Prozent erreichen. Der Wert zeigt, dass unter dieser strengeren Messlatte selbst das beste von 15 Modellen rund zwei Drittel der Aufgaben falsch beantwortet oder sauber löst; über die Qualität der Rechenwege sagt die hohe Antwortquote auf älteren Benchmarks ohnehin nichts. [1][3]"
+    },
+    {
+      "q": "Sind die automatischen Schritt-Noten verlässlich?",
+      "a": "Beide Papers kalibrieren gegen Menschen. CUMath: Drei Annotatoren, Übereinstimmung Alpha 0,829; mit dem LLM-Grader als viertem Gutachter 0,832, also innerhalb der menschlichen Streuung. Numina: Prüfgremium gegen 200 IMO-GradingBench-Bewertungen, r=0,820. Das ist belastbar, aber stichprobenartig, und CUMath räumt ein, dass Heuristiken bei der Schrittsegmentierung die tatsächliche Logikstruktur verfehlen können. [1][2]"
+    },
+    {
+      "q": "Kann ich die Anti-Raten-Pipeline selbst nutzen?",
+      "a": "Ja, genau dafür ist sie gedacht: Das Team veröffentlicht die Pipeline, alle Zwischenergebnisse und den Benchmark Numina-HARD-guess (881 Aufgaben) zur Wiederverwendung auf eigenen Aufgabenpools; die Gesamtkosten lagen bei rund 1.100 US-Dollar. Scope beachten: nicht-geometrische, englischsprachige Olympiade-Textaufgaben. [2]"
+    }
+  ],
+  "related": [
+    "test-time-compute-reasoning-modelle-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "evals-statt-bauchgefuehl"
+  ]
+}

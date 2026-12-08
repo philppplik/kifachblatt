@@ -1,0 +1,200 @@
+{
+  "slug": "e2sg-streaming-guidance-mathe-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "E2SG: Hinweise während des Rechnens statt Reparatur danach",
+  "dek": "E2SG lässt ein zweites Modell den Rechenweg während der Erzeugung mitlesen und an Fehlerstellen eingreifen, gespeist aus früheren Lösungen und Korrekturen.",
+  "published": "2026-12-09T00:23:00+01:00",
+  "modified": "2026-12-09T00:23:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "e2sg",
+    "streaming-guidance",
+    "mathe-reasoning",
+    "agenten",
+    "selbstkorrektur",
+    "evaluation"
+  ],
+  "key_takeaways": [
+    "E2SG koppelt ein lösendes Modell mit einem Guidance-Agenten, der den Rechenweg an Zwischenpunkten liest und aus einer Erfahrungsbibliothek früherer Fehler und Korrekturen Hinweise schickt, bevor die Antwort fertig ist; die Modellparameter bleiben unverändert. [1]",
+    "Über vier Modelle und fünf Wettbewerbsdatensätze (680 Antworten) steigt die mittlere Genauigkeit von 42,2 Prozent ohne Hilfe auf 46,3 Prozent mit Guidance und auf 59,3 Prozent nach nachträglicher Prüfung und Korrektur. [1]",
+    "Die Erfahrung ist modellübergreifend tragbar: Führt DeepSeek-V4.1-Flash das schwächere GPT-5.6-Luna, steigt dessen Genauigkeit von 19,4 auf 25,9 Prozent, umgekehrt von 50,6 auf 54,7 Prozent. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Ein steigender Weg mit drei Checkpoint-Flaggen, beschriftet mit 42,2 Prozent ohne Hilfe, 46,3 Prozent mit Guidance und 59,3 Prozent nach Prüfung und Korrektur.",
+    "caption": "Drei Stufen desselben Laufwerks: ohne Hilfe, mit Streaming-Guidance, nach Prüfung und Korrektur; Mittel über vier Modelle und fünf Datensätze [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Guide as You Go: Experience-Driven Streaming Guidance for Mathematical Reasoning (Preprint, v2)",
+      "publisher": "arXiv (Zou, Renmin University of China)",
+      "url": "https://arxiv.org/abs/2612.02997",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Let's Verify Step by Step",
+      "publisher": "arXiv / ICLR 2024 (Lightman, Kosaraju, Burda, Edwards, Baker, Lee, Leike, Schulman, Sutskever, Cobbe)",
+      "url": "https://arxiv.org/abs/2211.14275",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Hard2Verify: A Step-Level Verification Benchmark for Open-Ended Frontier Math",
+      "publisher": "arXiv (Pandit, Xu, Nguyen, Ming, Xiong, Joty)",
+      "url": "https://arxiv.org/abs/2510.13744",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Eine fertige Antwort zu korrigieren sei wie einen Schafstall zu reparieren, nachdem das Schaf entkommen ist; einzugreifen, solange das Modell noch rechnet, wie ein Pferd am Abgrund zu zügeln. Mit dieser Metapher eröffnet Rui Zou von der Renmin-Universität das Preprint zu E2SG (Experience to Streaming Guidance), Version 2 vom 7. Dezember 2026. [1] Die Frage dahinter: Kann ein Modell aus seinen früheren Fehlern lernen, ohne dass auch nur ein Parameter angefasst wird, und zwar so, dass es den Fehler gar nicht erst macht? Die Idee: Ein zweites Modell liest während der Erzeugung mit, erkennt Stellen, die in der Vergangenheit schiefgingen, und schickt einen Hinweis, bevor sich der Fehler durch die restliche Rechnung zieht. Damit schließt E2SG an der Stelle an, an der schrittweise Prüfung nach der Antwort aufhört; dass Zwischenschritte mehr verraten als Endantworten, ist seit Let's Verify Step by Step bekannt und zuletzt an Benchmarks wie Hard2Verify erneut sichtbar geworden. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie E2SG arbeitet"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Rollen teilen die Arbeit. Der Solver-Agent löst die Aufgabe. Der Guidance-Agent liest den Rechenweg an Zwischenpunkten mit und entscheidet anhand dreier Fragen: Passt ein bekannter Fehler aus der Erfahrungsbibliothek auf diese Stelle? Hat der Solver die Sache schon selbst geprüft? Lohnt ein Hinweis noch? Nur dann wird ein vorhandener Hinweis eingeschoben, der bisherige Rechenweg bleibt erhalten, und der Solver prüft den aktuellen Schritt, korrigiert seine Richtung und rechnet weiter. Über eine Lösung können mehrere Hinweise kommen, oder keiner. Nach Abschluss verifiziert das System die Antwort, korrigiert sie nötigenfalls und füttert den kompletten Lauf zurück in die Bibliothek. [1] Die Bibliothek selbst entsteht aus früheren Lösungen und Korrekturen: Sie protokolliert, wo Fehler typischerweise entstehen und wie man in ähnlichen Situationen prüft oder korrigiert; der Aufbau übernimmt den Ansatz von SC2SE, das Erfahrung aus Korrekturen in wiederverwendbare Fähigkeiten destilliert. [1] Das kanonische Beispiel: Bei x² gleich x durch x zu teilen verwirft die Lösung null; die Bibliothek hält dazu die Prüfregel vor, vor dem Teilen durch einen Ausdruck mit Unbekannter zu prüfen, ob er null sein kann."
+    },
+    {
+      "t": "h2",
+      "x": "Aufbau der Evaluation"
+    },
+    {
+      "t": "p",
+      "x": "Getestet werden vier Modelle: DeepSeek-V4.1-Flash, DeepSeek-V4-Pro-0813, Qwen3.6-35B-A3B-FP8 und GPT-5.6-Luna. [1] Der Aufgabenpool: je 30 Aufgaben aus AIME 2024, AIME 2025, BRUMO 2025 und der HMMT vom Februar 2025, dazu 50 aus AMO-Bench, zusammen 170 Aufgaben pro Modell und 680 Antworten insgesamt. Jeder Datensatz dient sowohl zum Erfahrungssammeln als auch zur Auswertung; in den Kontrollläufen ist die Bibliothek beim Lösen der Zielaufgaben eingefroren und stammt aus den Läufen auf den jeweils anderen vier Datensätzen. Verglichen wird gegen drei Linien von Baselines: Antwortrevision (Self-Refine, ProgCo), Erfahrungsakkumulation (Dynamic Cheatsheet, ACE, SC2SE) und Eingriffe während der Generierung (UAG, TrigReason). [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse: plus 4,1 Punkte durch Guidance, plus 17,1 mit Korrektur"
+    },
+    {
+      "t": "p",
+      "x": "Die mittlere Genauigkeit steigt von 42,2 Prozent für unabhängige Antworten auf 46,3 Prozent für geführte Erstantworten, ein Gewinn von 4,1 Prozentpunkten, errechnet aus den Rohzahlen vor der Rundung. [1] Nach der nachträglichen Prüfung und Korrektur derselben Lösungen erreicht der Mittelwert 59,3 Prozent, 17,1 Punkte über der Basis. Der Gewinn verteilt sich ungleich auf die Modelle: DeepSeek-V4-Pro legt um 8,2 Punkte zu, am stärksten; Qwen3.6-35B steigt von 53,5 auf 54,7 Prozent und nach der Korrektur auf 67,1 Prozent. Gegen die drei Interventions-Baselines gewinnt E2SG auf drei von vier Modellen und liegt im Mittel 4,1 Punkte über TrigReason, der stärksten von ihnen; bei der Erfahrungslinie spielt E2SG in derselben Liga wie SC2SE, mal führt das eine, mal das andere Modell. Nach der Korrekturphase liegt SC2SE im Mittel vorn, E2SG erzielt dort den besten Wert auf Qwen 35B. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "E2SG in drei Stufen: mittlere Genauigkeit über vier Modelle",
+      "alt": "Säulendiagramm: 42,2 Prozent unabhängig, 46,3 Prozent mit Streaming-Guidance, 59,3 Prozent nach nachträglicher Prüfung und Korrektur.",
+      "caption": "Dieselben 680 Antworten in drei Stufen; Gewinne aus den Rohzählungen vor der Rundung. Quelle: E2SG-Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 70,
+      "labels": [
+        "Unabhängig",
+        "Mit Guidance",
+        "Nach Korrektur"
+      ],
+      "series": [
+        {
+          "name": "Mittlere Genauigkeit (4 Modelle, 5 Datensätze)",
+          "values": [
+            42.2,
+            46.3,
+            59.3
+          ]
+        }
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Rechnung: Wer den Gewinn macht",
+      "x": "Von den 17,1 Prozentpunkten Gesamtgewinn entfallen 4,1 auf die Guidance während des Rechnens und 12,9 auf Prüfung und Korrektur danach, die Guidance trägt also rund ein Viertel bei, die Nachkorrektur drei Viertel. Das deckt sich mit den Kontrollläufen des Papers: Nach der Korrekturphase schrumpft der Guidance-Vorteil auf 0,6 bis 1,2 Punkte, bleibt aber positiv. Wer nur die Endzahl 59,3 liest, überschätzt, was der Eingriff während der Erzeugung allein leistet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Erfahrung wandert zwischen Modellen"
+    },
+    {
+      "t": "p",
+      "x": "Die vielleicht überraschendste Beobachtung: Die Bibliothek funktioniert modellübergreifend. In allen vier Paarungen von Flash und Luna als Solver- beziehungsweise Guidance-Rolle schlägt die Konfiguration mit Bibliothek die ohne, um 2,4 bis 7,6 Prozentpunkte. Führt Flash das schwächere Luna, steigt Luna von 19,4 auf 25,9 Prozent; führt Luna das stärkere Flash, steigt Flash von 50,6 auf 54,7 Prozent. [1] Und die Hinweise gehen dorthin, wo es brennt: Bei Aufgaben, die ein Modell unabhängig falsch löste, erhalten die Läufe im Mittel mehr Hinweise und deutlich häufiger mindestens einen; bei DeepSeek-V4-Pro sind es 63,5 Prozent der unabhängig falschen Gruppe gegenüber 30,3 Prozent der richtigen. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Kreuzpaarungen: Bibliothek an gegen aus",
+      "alt": "Balkendiagramm: Flash führt Luna, Genauigkeit steigt von 19,4 auf 25,9 Prozent; Luna führt Flash, von 50,6 auf 54,7 Prozent.",
+      "caption": "Erstantwort-Genauigkeit je 170 Aufgaben, Bibliothek eingefroren nach vier Update-Runden; jede Paarung gegen ihre eigene Basis ohne Bibliothek. Quelle: E2SG-Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 60,
+      "labels": [
+        "Flash führt Luna",
+        "Luna führt Flash"
+      ],
+      "series": [
+        {
+          "name": "Ohne Bibliothek",
+          "values": [
+            19.4,
+            50.6
+          ]
+        },
+        {
+          "name": "Mit Bibliothek",
+          "values": [
+            25.9,
+            54.7
+          ]
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Fallstudien: Der Hinweis im richtigen Moment"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper zeigt an zwei Aufgaben, wie ein Hinweis den Verlauf dreht. In einer Optimierungsaufgabe, symmetrisch in y und z, setzt der Solver unabhängig y gleich z und rät am Ende 2016. Geführt kommt in dem Moment, in dem er y gleich z vorschlägt, die Rückfrage, ob Symmetrie die Gleichheit erzwingt; er behält beide Variablen und findet das korrekte Minimum minus 9126 bei y gleich 4 und z gleich ein Drittel. [1] In der zweiten Aufgabe trifft der Hinweis, nachdem der Solver eine Zählgleichung aufgestellt hat und sie gerade vereinfachen will; danach prüft er die Rechnung, bevor er ihr Ergebnis weiterverwendet. Beides sind keine neuen Fähigkeiten des Modells, sondern vorhandene Prüfschritte, angestoßen im richtigen Moment, genau die Art von Schritt-Feedback, für die auch intelligentes Tutoring ein Anwendungsfeld wäre. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Preprint ohne Peer Review** (Stand 8. Dezember 2026), einzelner Autor; Version 2 vom 7. Dezember 2026. [1]",
+        "**Datensätze doppelt genutzt:** Jeder der fünf Datensätze dient sowohl der Erfahrungsakkumulation als auch der Auswertung; die Kontrollläufe mit eingefrorener, aus den anderen vier Datensätzen gebauter Bibliothek federn das ab, beseitigen die Überschneidung im Hauptlauf aber nicht. [1]",
+        "**Der große Brocken ist die Nachkorrektur:** 12,9 der 17,1 Punkte entstehen nach Abschluss der Antwort; die Streaming-Guidance allein trägt 4,1 Punkte bei. [1]",
+        "**Effekt hängt am Modell:** Der Guidance-Gewinn schwankt zwischen 1,2 (Qwen 35B) und 8,2 Punkten (Pro); die Anzahl der Eingriffe allein erklärt laut Paper die Gewinne nicht. [1]",
+        "**Mehraufrufe, mehr Kosten:** Guidance-Agent, Verifikation und Korrektur sind zusätzliche Modellaufrufe pro Aufgabe; das Paper quantifiziert die Kosten nicht in Dollar, berichtet aber einen Compute-Budget-Vergleich für Flash in einem Anhang. [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Chain of Thought](/glossar#chain-of-thought), [Reasoning-Modell](/glossar#reasoning-modell), [Agent](/glossar#agent), [Evals](/glossar#evals), [Benchmark](/glossar#benchmark)."
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026. Das E2SG-Preprint (arXiv 2612.02997, v2) wurde als Volltext gelesen; Let's Verify Step by Step (arXiv 2211.14275) und Hard2Verify (arXiv 2510.13744) als Kontextquellen geöffnet. Alle Zahlen sind Paper-Angaben mit Stand; Aufteilung des Gesamtgewinns (4,1 von 17,1 Punkten, rund ein Viertel) und die Summenprüfung 170 Aufgaben pro Modell (30+30+30+30+50) haben wir selbst gerechnet. Keine eigenen Läufe.",
+  "limitations": "Preprint ohne Peer Review, einzelner Autor. Die Hauptevaluation nutzt jeden der fünf Datensätze sowohl für Erfahrung als auch für Auswertung; die Ablation mit eingefrorener Bibliothek aus den jeweils anderen Datensätzen zeigt kleinere, aber positive Gewinne (2,4 bis 7,6 Punkte). Der Löwenanteil des Gesamtgewinns entsteht in der nachträglichen Korrektur, nicht in der Guidance. Effekte variieren stark je Modell; Kosten der zusätzlichen Modellaufrufe sind nicht beziffert. Modelle und Datensätze sind Paper-Stand.",
+  "faq": [
+    {
+      "q": "Was ist Streaming-Guidance?",
+      "a": "Ein zweites Modell liest den Rechenweg an Zwischenpunkten mit, vergleicht die Stelle mit einer Erfahrungsbibliothek früherer Fehler und schickt nur dann einen Hinweis, wenn ein bekanntes Problem passt, der Solver es nicht schon geprüft hat und der Hinweis noch etwas ändern kann. Der bisherige Rechenweg bleibt erhalten, das Modell prüft den Schritt und rechnet weiter. [1]"
+    },
+    {
+      "q": "Lernt das Modell dabei?",
+      "a": "Nicht im Gewichtssinn: Die Parameter bleiben unverändert. Gelernt wird extern, in einer Bibliothek, die aus früheren Lösungen und Korrekturen destilliert, wo Fehler entstehen und welche Prüfungen helfen. Diese Bibliothek wirkt sogar modellübergreifend: Mit Flash-Erfahrung geführt steigt Luna um 6,5 Punkte, mit Luna-Erfahrung geführt Flash um 4,1. [1]"
+    },
+    {
+      "q": "Woher kommen die 59,3 Prozent?",
+      "a": "Von 42,2 Prozent unabhängiger Genauigkeit über 46,3 Prozent mit Guidance auf 59,3 Prozent nach nachträglicher Verifikation und Korrektur derselben Lösungen. Der Gesamtgewinn von 17,1 Punkten geht zu rund einem Viertel auf die Guidance und zu drei Vierteln auf die Korrekturphase. [1]"
+    },
+    {
+      "q": "Gegen was tritt E2SG an?",
+      "a": "Gegen drei Baseline-Linien: Antwortrevision (Self-Refine, ProgCo), Erfahrungsakkumulation (Dynamic Cheatsheet, ACE, SC2SE) und Eingriffe während der Generierung (UAG, TrigReason). E2SG schlägt alle drei Interventions-Baselines im Mittel und liegt 4,1 Punkte über TrigReason; gegen SC2SE ist es je Modell und Phase ein offenes Rennen. [1]"
+    }
+  ],
+  "related": [
+    "tracepiler-reasoning-programme-analyse",
+    "cumath-numina-hard-guess-analyse",
+    "test-time-compute-reasoning-modelle-analyse"
+  ]
+}
