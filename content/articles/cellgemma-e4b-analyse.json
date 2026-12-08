@@ -1,0 +1,214 @@
+{
+  "slug": "cellgemma-e4b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "CellGemma E4B: Google DeepMinds offenes Zellmodell im Check",
+  "dek": "Auf Gemma 4 E4B aufgebaut, sagt das Apache-2.0-Modell Genexpression nach Medikamenten, CRISPR und Zytokinen voraus - was Benchmarks und ein Laborversuch zeigen.",
+  "published": "2026-12-08T07:00:00+01:00",
+  "modified": "2026-12-08T07:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "CellGemma",
+    "Google DeepMind",
+    "Gemma 4",
+    "Einzelzell-Biologie",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "CellGemma E4B ist ein offenes Sprachmodell von Google DeepMind, das aus Basis-Genexpression und einer Beschreibung des Eingriffs vorhersagt, welche Gene eine Zelle hoch- oder herunterreguliert; die Gewichte stehen unter Apache 2.0.",
+    "Das Modell erweitert den Gemma-4-Tokenizer um 19.881 Tokens für menschliche Gen-Symbole und arbeitet zweistufig: CellGemma erzeugt eine geordnete Genliste, ein datensatzspezifischer MLP-Decoder rekonstruiert daraus Expressionswerte.",
+    "Laut Modellkarte und Preprint schlägt CellGemma auf 32 abgegrenzten Tests die Populationsmittelwert-Baseline als einziges breit einsetzbares Verfahren: 48,9 Prozent des erreichbaren biologischen Signals gegenüber 32,7 Prozent.",
+    "In einem Laborversuch mit akademischen Partnern priorisierte das Modell Wirkstoffe, die GPNMB-arme Schilddrüsenkrebszellen für GPNMB-CAR-T-Zellen angreifbar machten; die Wirkung unterschied sich je nach Zelllinie.",
+    "Streng forschungsorientiert: kein klinischer Einsatz, Vorhersagen brauchen Laborvalidierung, und für neue Messverfahren muss der ExpressionDecoder nachtrainiert werden."
+  ],
+  "hero": {
+    "alt": "Grafik auf dunkelgrünem Grund: eine Zell-Satz aus Gen-Symbolen, davor die Zahlen 19.881 Gen-Tokens, 4,5 Milliarden effektive Parameter und 48,9 Prozent biologisches Signal.",
+    "caption": "CellGemma E4B in drei Angaben aus Modellkarte, Cloud-Dokumentation und Preprint; alle Werte sind Herstellerangaben [1][4][5]. · Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "google/cellgemma-e4b (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/google/cellgemma-e4b",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "publisher": "Google (The Keyword)",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "CellGemma",
+      "publisher": "Google DeepMind",
+      "url": "https://deepmind.google/models/gemma/cellgemma/",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "CellGemma - Model Garden Dokumentation",
+      "publisher": "Google Cloud",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/cellgemma",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma (Preprint)",
+      "publisher": "bioRxiv",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.02.770332v1",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Google DeepMind hat CellGemma veröffentlicht, ein offenes Modell, das vorhersagt, wie menschliche Zellen auf Medikamente, Gen-Eingriffe und Immunsignale reagieren. Der Launch-Blog erschien am 1. Dezember 2026, das Preprint bei bioRxiv ist am 7. Dezember 2026 online gegangen; die Gewichte stehen auf Hugging Face unter der Apache-2.0-Lizenz [1][2][5]. Basis ist die Gemma-4-E4B-Architektur [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Sprachmodell für Zellzustände"
+    },
+    {
+      "t": "p",
+      "x": "CellGemma behandelt eine Zelle als Satz: Der Tokenizer der Gemma-4-Basis wurde um 19.881 Tokens für menschliche protein-kodierende Gen-Symbole erweitert, sodass jedes Gen genau ein Token ist und nicht in Silben zerlegt wird; das Gesamtvokabular umfasst 282.240 Tokens [1][4]. Die Eingabe ist ein festes Text-Template: eine Aufgabenbeschreibung, der Eingriff (etwa Wirkstoffname mit SMILES-Struktur und Konzentration), die Basis-Zelle als geordnete Liste ihrer 1.000 aktivsten Gene und eine Mittelwert-Prognose für den Datensatz [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Ausgabe ist keine Fließtext-Antwort, sondern eine geordnete Liste von Genen mit Plus- oder Minus-Präfix: hoch- beziehungsweise herunterreguliert, jeweils relativ zur Mittelwert-Baseline. Danach greift Stufe zwei: Ein leichtgewichtiger, datensatzspezifischer MLP-Decoder (ExpressionDecoder) übersetzt die Gen-Liste zusammen mit der Basis-Expression in kontinuierliche Expressions- und Log-Fold-Change-Werte. Dreizehn vortrainierte Decoder liegen bei, etwa für Wirkstoff-Screens (tahoe, l1000, emeraldbay, sciplex), CRISPR-Zelllinien (hepg2, jurkat, k562, rpe1, vcc, norman) sowie Zytokin- und klinische Kohorten (parse, dong, tisch) [1][4]. Das Modell ist ausdrücklich nicht konversationell; laut Karte lässt es sich auch durch Prompting nicht in einen Dialog-Assistenten verwandeln [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Architektur und Training"
+    },
+    {
+      "t": "p",
+      "x": "CellGemma übernimmt die Gemma-4-E4B-Architektur mit Per-Layer-Embeddings: Jede Decoder-Schicht hat eigene Einbettungstabellen, die nur für schnelle Lookups dienen; deshalb liegen die effektiven Parameter (4,5 Milliarden) deutlich unter den Gesamtparametern (8 Milliarden inklusive Einbettungen). Dazu kommen hybride Aufmerksamkeit mit 512 Token Sliding Window, globale Schichten mit geteilten Keys/Values und proportionalem RoPE sowie 16.384 Token Kontext. In bfloat16 belegen die Gewichte etwa 14,4 GiB - laut Google lauffähig auf einer modernen Workstation-GPU [1][2][4]."
+    },
+    {
+      "t": "table",
+      "head": [
+        "Eigenschaft",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Basis",
+          "Gemma 4 E4B (Dense, 42 Schichten) [1][4]"
+        ],
+        [
+          "Parameter",
+          "8 Mrd. gesamt / 4,5 Mrd. effektiv [1]"
+        ],
+        [
+          "Kontext",
+          "16.384 Token, bis 8.192 Ausgabe-Token empfohlen [4]"
+        ],
+        [
+          "Vokabular",
+          "282.240 Tokens, davon 19.881 Gen-Symbole [4]"
+        ],
+        [
+          "Ausgabe",
+          "Geordnete Residuum-Gene (+GENE/-GENE) [1]"
+        ],
+        [
+          "Lizenz",
+          "Apache 2.0 [1]"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Vortrainiert wurde auf Einzelzell-Daten aus CZ CELLxGENE Discover und der Human Cell Atlas, auf scBaseCount (24 Arten) und auf WikiCrow, textuellen Gen-Zusammenfassungen aus der Literatur. Laut Blog und Preprint umfasst das Training mehr als 564 Millionen Zellprofile, als 500 Milliarden Tokens repräsentiert. Das Feintuning nutzte zehn öffentliche Perturbations-Datensätze mit 15.905 Eingriffen über 235 Zelllinien und 20 Gewebe-Linien: Wirkstoff-Screens (Tahoe-100M, SciPlex 3, EmeraldBay, LINCS L1000), CRISPR-Screens (Norman, Nadig/Replogle, Virtual Cell Challenge), Zytokine (Parse 10M PBMC, Dong) und klinische Tumor-Kohorten (TISCH2) [1][2][5]."
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks: 32 Splits gegen die Mittelwert-Baseline"
+    },
+    {
+      "t": "p",
+      "x": "Bewertet wird mit Pearson-Delta: Wie gut korreliert die vorhergesagte Expressionsänderung mit der gemessenen, abseits des Populationsmittels? Über die zehn Datensätze verteilen sich 32 abgehaltene Generalisierungs-Splits - etwa ungesehene Wirkstoffe, ungesehene Wirkmechanismen, ungesehene Spender, Zelllinien und Gen-Kombinationen [1][5]. Laut Cloud-Dokumentation deckt CellGemma über alle 32 Splits 48,9 Prozent des erreichbaren biologischen Signals auf, die Mittelwert-Baseline 32,7 Prozent; das Preprint nennt 49 beziehungsweise 33 Prozent und 31 Prozent für das beste publizierte Modell mit breiter Abdeckung. CellGemma sei das einzige breit einsetzbare Verfahren, das die Populationsmittelwert-Baseline in allen 32 Tests schlägt [4][5]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Aufgedecktes biologisches Signal über 32 Tests (Herstellerangaben)",
+      "alt": "Balkendiagramm: CellGemma 48,9 Prozent, Populationsmittelwert-Baseline 32,7 Prozent, bestes publiziertes Modell mit breiter Abdeckung 31 Prozent.",
+      "caption": "Anteil des erreichbaren biologischen Signals (Pearson-Delta) über 32 abgehaltene Splits; Angaben aus Cloud-Dokumentation und Preprint, keine unabhängige Messung [4][5].",
+      "labels": [
+        "CellGemma E4B",
+        "Populationsmittelwert-Baseline",
+        "Bestes publ. Modell (breite Abdeckung)"
+      ],
+      "series": [
+        {
+          "name": "Signal in Prozent",
+          "values": [
+            48.9,
+            32.7,
+            31.0
+          ]
+        }
+      ],
+      "y_label": "Prozent",
+      "x": "Anteil des erreichbaren biologischen Signals (Pearson Delta, Mittel über 32 Splits)"
+    },
+    {
+      "t": "p",
+      "x": "Auf Datensatz-Ebene zeigt die Modellkarte denselben Befund mit unterschiedlichem Abstand: Bei Tahoe (ungesehene Wirkstoffe und Zellen) liegt Pearson-Delta bei 0,76 gegenüber 0,56 für die Baseline, bei ungesehenen Wirkmechanismen 0,56 gegenüber 0,30. Bei TISCH, den klinischen Tumor-Kohorten, erreicht das Modell studienübergreifend 0,28 gegenüber 0,05. Am knappsten ist es bei Dong (ungesehener Zelltyp) mit 0,53 gegenüber 0,50 - auch dort liegt CellGemma vorn, aber mit kleiner Marge [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Vom Bildschirm ins Labor: der GPNMB-Versuch"
+    },
+    {
+      "t": "p",
+      "x": "Für den Praxistest arbeitete DeepMind mit akademischen Partnern zusammen: CAR-T-Zellen können Tumorzellen nur angreifen, wenn diese das Zielantigen auf der Oberfläche tragen. Mit CellGemma liefen laut Blog über eine Million virtuelle Simulationen - ein genomweiter Screen über knapp 20.000 menschliche Gene und ein chemischer Screen über 15.000 Wirkstoffe - mit dem Ziel, die Expression des Antigens GPNMB auf Tumorzellen zu erhöhen [2][5]. Die priorisierten Wirkstoffe wurden an Schilddrüsenkrebs-Zelllinien mit niedrigem oder fehlendem GPNMB getestet: Mehrere erhöhten die GPNMB-Proteinexpression, und vorbehandelte Tumorzellen wurden von GPNMB-CAR-T-Zellen eliminiert, während CAR-T-Zellen allein scheiterten. Das Preprint betont zugleich, dass die Wirkung je nach Zelllinie variierte - ein Proof of Concept, kein Therapieansatz [5]."
+    },
+    {
+      "t": "h2",
+      "x": "Nutzung, Lizenz und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen auf Hugging Face, zusätzlich über Google Colab, Google AI Studio (mit dem CellGemma-Studio-Applet) und den Model Garden der Gemini-Plattform [1][2][4]. Die Apache-2.0-Lizenz erlaubt Forschung und kommerzielle Nutzung. Die Modellkarte zieht klare Grenzen: CellGemma ist ein Forschungswerkzeug, nicht für klinische Diagnose, Patientenversorgung oder medizinische Entscheidungen; alle Vorhersagen brauchen Laborvalidierung. Decoder übertragen sich nicht auf Messverfahren mit anderer Normalisierung oder Sequenziertechnologie - für neue Assays ist ein Nachtraining auf passenden Daten nötig. Auch das Prompt-Template ist fix; Abweichungen verschlechtern laut Karte die Vorhersagen [1][4]."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Kein Dialogmodell: CellGemma ist nicht konversationell und lässt sich laut Karte auch per Prompting nicht dazu machen [1].",
+        "Kein klinischer Einsatz: Forschung nur, Laborvalidierung jeder Vorhersage vorgeschrieben [1][4].",
+        "Decoder sind datensatzspezifisch: neue Assay, neues Nachtraining [1].",
+        "Benchmarks sind Herstellerangaben: die 32-Split-Bilanz stammt aus Karte, Cloud-Doku und Preprint, ohne unabhängige Replikation [1][4][5]."
+      ]
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026; Angaben gegen die Quellen abgeglichen um 6:30 Uhr UTC (7:30 Uhr MEZ). Modellkarte von google/cellgemma-e4b vollständig gelesen (Architektur, Benchmark-Tabelle, Nutzungsbeispiele, Limitierungen), dazu Launch-Blog, DeepMind-Produktseite, Google-Cloud-Dokumentation und das bioRxiv-Preprint (Abstract und Angaben zu Training und Laborversuch).",
+  "limitations": "Alle Leistungsangaben stammen vom Hersteller: die 32-Split-Benchmarks aus Modellkarte, Cloud-Dokumentation und Preprint, der Laborversuch aus Blog und Preprint; eine unabhängige Replikation liegt zum Recherchezeitpunkt nicht vor [1][2][4][5]. Eigene Tests haben wir nicht durchgeführt. Das Preprint ist noch nicht begutachtet.",
+  "faq": [
+    {
+      "q": "Was ist CellGemma?",
+      "a": "Ein offenes Spezialmodell von Google DeepMind auf Gemma-4-E4B-Basis. Es bekommt die Basis-Expression einer Zelle und die Beschreibung eines Eingriffs (Wirkstoff, CRISPR, Zytokin, klinische Therapie) und sagt als geordnete Liste voraus, welche Gene hoch- oder herunterreguliert werden [1]."
+    },
+    {
+      "q": "Ist CellGemma kostenlos nutzbar?",
+      "a": "Die Gewichte stehen unter Apache 2.0 auf Hugging Face, außerdem über Colab, AI Studio und den Model Garden; Forschung und kommerzielle Nutzung sind erlaubt. Rund 14,4 GiB Speicher in bfloat16 - laut Google auf einer einzigen modernen Workstation-GPU lauffähig [1][2][4]."
+    },
+    {
+      "q": "Wie gut ist CellGemma wirklich?",
+      "a": "Nach Herstellerangaben deckt es über 32 abgehaltene Tests 48,9 Prozent des erreichbaren biologischen Signals auf, die Populationsmittelwert-Baseline 32,7 Prozent; das Preprint nennt 31 Prozent für das beste publizierte Modell mit breiter Abdeckung. Unabhängig bestätigt ist das bislang nicht [4][5]."
+    },
+    {
+      "q": "Kann CellGemma Krebs heilen?",
+      "a": "Nein. In einem Laborversuch priorisierte das Modell Wirkstoffe, die bestimmte Tumorzellen für CAR-T-Zellen angreifbar machten - ein Proof of Concept mit je nach Zelllinie unterschiedlicher Wirkung. Klinische Anwendung ist ausdrücklich ausgeschlossen [1][5]."
+    },
+    {
+      "q": "Warum behandelt das Modell Gene als Tokens?",
+      "a": "Der Tokenizer bekam 19.881 eigene Tokens für menschliche Gen-Symbole, sodass jedes Gen eine Einheit bleibt statt in Silben zerlegt zu werden. So lässt sich eine Zelle als geordneter Satz ihrer aktivsten Gene darstellen [1][4]."
+    }
+  ],
+  "related": [
+    "paddleocr-vl-1-8-analyse",
+    "muse-spark-open-offene-gewichte-analyse",
+    "muse-modellfamilie-wonder-spark-ember"
+  ]
+}
