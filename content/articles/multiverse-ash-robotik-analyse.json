@@ -1,0 +1,129 @@
+{
+  "slug": "multiverse-ash-robotik-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Ash: Multiverse Computing drückt π0.5 auf Edge-Größe",
+  "dek": "CompactifAI drückt π0.5 auf rund 1,5 Milliarden Parameter - laut Hersteller bessere Werte als das Original und lauffähig auf einem 8-GB-Jetson.",
+  "published": "2026-12-08T22:00:00+01:00",
+  "modified": "2026-12-08T22:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Multiverse Computing",
+    "Robotik",
+    "Edge-KI",
+    "Vision-Language-Action"
+  ],
+  "key_takeaways": [
+    "Ash (Multiverse Computing, 4. Dezember 2026) ist ein komprimiertes Vision-Language-Action-Modell auf Basis von Physical Intelligences π0.5 (3,62 Mrd. Parameter): Ash-Droid mit 1,51 Mrd. und Ash-Libero mit 1,46 Mrd. Parametern, also rund 58 bis 60 Prozent kleiner [1][2].",
+    "In den eigenen Messungen des Herstellers liegt Ash über dem Original: MolmoSpaces 30,8 gegen 20,5 Prozent, RoboLab 41,8 gegen 30,6 Prozent (jeweils Ash-Droid), LIBERO-PRO 58,1 gegen 53,7 Prozent (Ash-Libero, 95-Prozent-Intervall +3,4 bis +5,4 Punkte) [1][2][3][4].",
+    "Auf einem NVIDIA Jetson Orin Nano Super mit 8 GB passte das Original in voller Präzision mit der Standardsoftware (JetPack 6.2.1) nicht in den Speicher; Ash läuft dort mit 221 bis 230 ms pro Entscheidung bei etwa 2,9 GB Speicher und rund 21 Watt Board-Leistung [2][3][4].",
+    "Die Lizenz ist kein Open Source: Unter 20 Mio. US-Dollar Jahresumsatz ist die Nutzung frei (auch kommerziell), darüber nur nicht-kommerziell plus 90 Tage interne Evaluierung; Basis π0.5 steht unter Apache 2.0, mit Gemma-Bedingungen über PaliGemma [3][4]."
+  ],
+  "hero": {
+    "alt": "Eigene Themenillustration: Ash komprimiert π0.5 von 3,62 auf rund 1,5 Milliarden Parameter für ein 8-GB-Edge-Board.",
+    "caption": "Parametergrößen und Edge-Laufzeit nach Angaben von Multiverse Computing [1][2].",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Multiverse Computing launches Ash, its first optimized model for physical AI and robotics",
+      "publisher": "Multiverse Computing (Unternehmensblog)",
+      "url": "https://multiversecomputing.com/resources/ash-first-optimized-model-physical-ai-robotics",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "publisher": "Hugging Face (Blog von MultiverseComputingCAI)",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "MultiverseComputingCAI/Ash-DROID (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/MultiverseComputingCAI/Ash-DROID",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "MultiverseComputingCAI/Ash-LIBERO (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Roboter-Modelle haben ein praktisches Problem: Die besten offenen Vision-Language-Action-Modelle (VLA) entstanden auf großen GPUs, müssen im Einsatz aber mehrmals pro Sekunde auf dem Rechner im Roboter antworten. Multiverse Computing, ein spanisches Unternehmen, das mit seiner Kompressionstechnik CompactifAI bisher Sprachmodelle verkleinert hat, hat das Verfahren am 4. Dezember 2026 erstmals öffentlich auf ein Roboter-Modell angewendet: Ash, gebaut aus π0.5 des US-Unternehmens Physical Intelligence [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Varianten, ein Verfahren"
+    },
+    {
+      "t": "p",
+      "x": "Ausgangspunkt sind zwei von Physical Intelligence veröffentlichte Versionen von π0.5 mit 3,62 Milliarden Parametern (7,47 GB Gewichte): die DROID-Version, ein Generalist, trainiert mit Daten realer Roboter aus vielen Laboren, und die LIBERO-Version, ein Spezialist für einen simulierten Tischaufbau mit 40 Aufgaben. Das CompactifAI-Verfahren läuft laut Hersteller in vier Schritten: Eine Tensor-Netzwerk-Analyse bestimmt, welche Netzteile das Verhalten tragen und wie weit sie sich reduzieren lassen; dann wird komprimiert; das verkleinerte Modell wird mit dem Original als Lehrer nachtrainiert (\"Heal\"); zuletzt folgt ein Feintuning auf Daten, die gezielt die Schwächen des Originals adressieren. Ergebnis sind Ash-Droid (1,51 Mrd. Parameter, 3,02 GB) als Generalist und Ash-Libero (1,46 Mrd., 2,92 GB) als Spezialist, also 58,3 beziehungsweise 59,7 Prozent kleiner [2][3][4]."
+    },
+    {
+      "t": "h2",
+      "x": "Benchmark-Werte: besser als das Original (Herstellerangaben)"
+    },
+    {
+      "t": "p",
+      "x": "Alle folgenden Werte stammen aus eigenen Messungen von Multiverse Computing mit dem offiziellen Benchmark-Code; das Original wurde jeweils im selben Harness mitgemessen. Ash-Droid erreicht auf MolmoSpaces (Allen Institute for AI, neun Aufgaben in simulierten Häusern, ohne Training auf MolmoSpaces-Daten) im Mittel 30,8 Prozent Erfolgsrate gegen 20,5 Prozent für das Original, mit 95-Prozent-Intervall von +9,1 bis +11,4 Punkten, und liegt auf allen neun Einzelaufgaben vorn. Auf RoboLab (NVIDIA, 120 Tischaufgaben in Isaac Sim, 1.200 Episoden) kommt Ash-Droid auf 41,8 gegen 30,6 Prozent (+7,6 bis +15,1). Auf dem öffentlichen RoboLab-Leaderboard läge der Wert auf Platz 8 von 21; unter den VLA-Modellen liegt nur das 8-Milliarden-Modell BiMind v0.5 höher (49,2 Prozent). Ash-Libero erreicht auf LIBERO-PRO (20 Suiten mit je 500 Episoden, die gezielt einzelne Veränderungen gegen die Trainingsdaten testen) 58,1 gegen 53,7 Prozent; der Zuwachs von 4,4 Punkten liegt mit einem 95-Prozent-Intervall von +3,4 bis +5,4 außerhalb des Messrauschens und konzentriert sich auf verschobene Objekte (26,9 auf 39,0 Prozent) und veränderte Umgebungen (56,5 auf 66,9 Prozent). Ein zweites Team innerhalb von Multiverse hat das LIBERO-PRO-Ergebnis mit eigenem Aufbau reproduziert (58,3 gegen 54,0 Prozent) [1][2][3][4]."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Größe auf echter Hardware bringt"
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wurde pro Entscheidung (zehn Denoising-Schritte, zwei Kamerabilder, eine 64-Token-Anweisung, Batch 1, ohne Quantisierung). Auf einer NVIDIA H200 braucht Ash mit TensorRT 15,6 bis 17,1 ms gegen 26,1 bis 30,2 ms für das Original (rund 40 bis 43 Prozent weniger), auf einer RTX 5080 (16 GB) 24,2 bis 25,7 ms gegen 50,7 bis 53,6 ms (rund 52 Prozent weniger); der Spitzen-Speicherverbrauch halbiert sich auf 3,3 bis 3,7 GB. Der eigentliche Punkt ist das Edge-Board: Auf einem NVIDIA Jetson Orin Nano Super mit 8 GB lief das Original in voller Präzision mit Standardsoftware (JetPack 6.2.1, PyTorch oder TensorRT) nicht in den Speicher. Ash-Droid und Ash-Libero laufen dort mit 230 beziehungsweise 221 ms pro Entscheidung, etwa vier Entscheidungen pro Sekunde, bei rund 2,9 GB Speicher und etwa 21 Watt Board-Leistung. Auf einem Raspberry Pi 5 ohne Beschleuniger, beide Modelle gleich mit INT8/SmoothQuant quantisiert, braucht Ash-Droid 7,1 Sekunden pro Entscheidung gegen 16,9 Sekunden für das Original [2][3][4]."
+    },
+    {
+      "t": "p",
+      "x": "Eine wichtige Fußnote zum Jetson-Vergleich: Das PyTorch-Team hat π0.5 nach Angaben von Multiverse inzwischen mit einem angepassten Software-Stack (JetPack 7.2.1, TensorRT 11, ExecuTorch, aufgeteilte Programme mit geteiltem GPU-Speicher) auf dem Board zum Laufen gebracht und berichtet etwa 450 ms und 5,4 GB für einen 50-Aktions-Block. Software und Einstellungen unterscheiden sich, die Zahlen sind nicht direkt vergleichbar [2][3]."
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz: frei für die Kleinen, kommerziell für die Großen"
+    },
+    {
+      "t": "p",
+      "x": "Ash ist kein Open-Weight-Modell im engeren Sinn: Es gelten eigene Ash-DROID- und Ash-LIBERO-Lizenzbedingungen (Version 1.0). Organisationen mit weniger als 20 Millionen US-Dollar Jahresumsatz dürfen das Modell für jeden Zweck nutzen, verändern und weitergeben, einschließlich kommerzieller Nutzung. Organisationen ab dieser Schwelle dürfen es nicht-kommerziell nutzen (Forschung, Lehre, Evaluation, Benchmarking) und bis zu 90 Tage intern prüfen; darüber hinaus ist eine kommerzielle Lizenz nötig. Die Basis π0.5 steht unter Apache 2.0, baut ihrerseits auf Googles PaliGemma auf, sodass zusätzlich die Gemma-Nutzungsbedingungen gelten. Die Trainingsdaten nach der Kompression sind dokumentiert: DROID-Realdaten (CC BY 4.0) und PolaRiS-Simulationsdaten (MIT) für Ash-Droid, LIBERO-Demonstrationen (CC BY 4.0), LIBERO-Plus (MIT) sowie eigene generierte Demonstrationen für Ash-Libero [3][4]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Ash ist ein seltener Fall, in dem ein komprimiertes Modell laut Hersteller nicht nur kleiner, sondern im selben Harness auch besser abschneidet als sein Ausgangsmodell. Der Mechanismus ist plausibel: Das Feintuning nach der Kompression nutzt gezielt Daten für bekannte Schwächen des Originals, und der Hersteller weist selbst darauf hin, dass der Großteil des MolmoSpaces-Zuwachs aus den Trainingsdaten stammt, nicht aus der Kompression. Alle Erfolgsraten stammen aus Simulationsbenchmarks; ein kontrollierter Vergleich auf physischen Robotern steht laut Modellkarte noch aus. Ebenfalls zu beachten: Die finalen Checkpoints wurden anhand der Benchmark-Auswertungen ausgewählt (MolmoSpaces für Ash-Droid, LIBERO-PRO für Ash-Libero), nicht anhand eines zurückgehaltenen Tests; RoboLab wurde für keine Auswahlentscheidung genutzt. Jede Variante ist auf genau einen Roboter-Aufbau trainiert (Franka-Arm im DROID-Setup beziehungsweise das simulierte LIBERO-Setup), andere Roboter brauchen Feintuning. Und die Modelle sind ausdrücklich kein Sicherheitssystem: Sie gehören hinter die üblichen physischen Schutzmechanismen [2][3][4]."
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026 zwischen 23:45 und 23:55 Uhr MEZ. Geöffnet und vollständig gelesen: die Ankündigung im Unternehmensblog von Multiverse Computing [1], der technische Artikel auf Hugging Face [2] sowie beide Modellkarten [3][4]. Alle Zahlen in diesem Artikel stammen aus diesen vier Quellen und sind Herstellerangaben; eigene Messungen hat die Redaktion nicht durchgeführt.",
+  "limitations": "Alle Leistungs-, Latenz- und Speicherwerte sind Angaben von Multiverse Computing aus eigenen Messungen, ohne unabhängige Bestätigung. Die Erfolgsraten kommen aus Simulationsbenchmarks, nicht von physischen Robotern. Die Checkpoint-Auswahl erfolgte anhand der genannten Benchmarks. Der Jetson-Vergleich bezieht sich auf die Standardsoftware JetPack 6.2.1; mit angepasstem Stack läuft das Original nach Angaben des PyTorch-Teams auch auf dem Board. Ob 221 bis 230 ms pro Entscheidung schnell genug sind, hängt vom Roboter und der Regelschleife ab.",
+  "faq": [
+    {
+      "q": "Was ist Ash?",
+      "a": "Ein komprimiertes Roboter-Modell (Vision-Language-Action) von Multiverse Computing, gebaut aus Physical Intelligences π0.5 mit der CompactifAI-Technik. Es gibt zwei Varianten: Ash-Droid (1,51 Mrd. Parameter, Generalist) und Ash-Libero (1,46 Mrd., Spezialist für Tischaufgaben)."
+    },
+    {
+      "q": "Ist Ash Open Source?",
+      "a": "Nein. Es gelten eigene Lizenzbedingungen: Unter 20 Mio. US-Dollar Jahresumsatz ist die Nutzung frei, auch kommerziell; darüber ist nur nicht-kommerzielle Nutzung plus 90 Tage interne Evaluierung erlaubt, für mehr braucht es eine kommerzielle Lizenz. Die Basis π0.5 steht unter Apache 2.0."
+    },
+    {
+      "q": "Lief das Original wirklich nicht auf dem Jetson?",
+      "a": "Nach Angaben von Multiverse Computing passte π0.5 in voller Präzision mit der Standardsoftware (JetPack 6.2.1, PyTorch oder TensorRT) nicht in die 8 GB des Jetson Orin Nano Super. Das PyTorch-Team hat es mit angepasstem Stack (JetPack 7.2.1, ExecuTorch) später doch auf dem Board ausgeführt; die Zahlen sind wegen anderer Einstellungen nicht direkt vergleichbar."
+    },
+    {
+      "q": "Sind die Benchmark-Werte unabhängig bestätigt?",
+      "a": "Nein. Alle Werte stammen aus eigenen Messungen des Herstellers mit dem offiziellen Benchmark-Code; ein zweites internes Team hat das LIBERO-PRO-Ergebnis reproduziert. Ein Vergleich auf physischen Robotern steht noch aus."
+    }
+  ],
+  "related": [
+    "pan-2-weltmodell-analyse",
+    "architekturen-im-ueberblick"
+  ]
+}
