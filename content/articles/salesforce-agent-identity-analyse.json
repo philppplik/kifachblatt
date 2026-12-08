@@ -1,0 +1,191 @@
+{
+  "slug": "salesforce-agent-identity-analyse",
+  "lang": "de",
+  "section": "agenten",
+  "type": "analysis",
+  "title": "Salesforce Agent Identity: eigener Zugang für KI-Agenten",
+  "dek": "Salesforce gibt Agenten eigene Identitäten und ein geteiltes Gedächtnis. Was gilt, welche Fristen und Abrechnungsregeln folgen und was nur Herstellerangabe ist.",
+  "published": "2026-12-08T23:30:00+01:00",
+  "modified": "2026-12-08T23:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Salesforce",
+    "Agent Identity",
+    "Agent Memory",
+    "MCP",
+    "Governance",
+    "Business-KI"
+  ],
+  "key_takeaways": [
+    "Salesforce führt Agent Identity ein: Agenten bekommen eine eigene Identität statt des geliehenen Mitarbeiter-Logins; Scoped Access erlaubt oder sperrt Operationen auf Objekten und Feldern. Für persönliche Agenten allgemein verfügbar ab 8. Dezember 2026 [1][2].",
+    "Agent Memory ist ein geteiltes Agenten-Gedächtnis auf Data 360, abhängig von den Berechtigungen. Die genannten 32 % mehr Aufgabenerfolg und 22 % Kosteneinsparung stammen aus internen Benchmarks ohne Methodenangabe [1].",
+    "Wer ab 8. Dezember 2026 neu abschließt oder verlängert, muss persönliche API-Agenten bis 8. März 2027 registrieren. Eine Abrechnung pro Agent Action kommt erst 30 Tage nach schriftlicher Ankündigung, Kontingent und Multiplikatoren sind nicht veröffentlicht [2]."
+  ],
+  "hero": {
+    "alt": "Eigene Grafik: Links der bisherige Zustand laut Salesforce, ein Agent nutzt den Login des Mitarbeiters. Rechts Agent Identity mit eigener Identität und Scoped Access. Unten Zeitplan: 8.12.2026 GA persönliche Agenten, 8.3.2027 Registrierungsfrist für Neu- und Verlängerungskunden, Anfang 2027 Agenten der Organisation.",
+    "caption": "Agent Identity bei Salesforce und der Zeitplan laut Hersteller: Ausgangslage, neuer Mechanismus, Fristen [1][2] · Eigene Grafik (Redaktion)",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Salesforce Gives AI Agents Their Own Identity and a Shared Understanding of the Business (Pressemitteilung, 3. Dezember 2026)",
+      "publisher": "Salesforce",
+      "url": "https://www.salesforce.com/news/stories/agent-identity-business-context",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Understand Agent Actions in Headless Use Cases (Salesforce Help, veröffentlicht 3. Dezember 2026)",
+      "publisher": "Salesforce",
+      "url": "https://help.salesforce.com/s/articleView?id=005360285&language=en_US&type=1",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Agent Memory: Trusted Context for AI (Produktseite)",
+      "publisher": "Salesforce",
+      "url": "https://www.salesforce.com/data/agent-memory/",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Wenn ein KI-Agent in der Firmen-Software arbeitet, steht im Protokoll oft der Name eines Menschen. Viele Agenten laufen laut Salesforce unter demselben Login wie die Mitarbeitenden, für die sie arbeiten, sodass sich menschliche und Agenten-Handlungen schwer trennen und getrennt absichern lassen [1]. Am 3. Dezember 2026 hat Salesforce mit „Agent Identity“ und „Agent Memory“ zwei Funktionen vorgestellt, die das ändern sollen [1]. Dieser Text erklärt, was Salesforce dazu selbst schreibt, was sich für Admins praktisch ändert und welche Angaben bislang nur Herstellerbehauptungen sind."
+    },
+    {
+      "t": "h2",
+      "x": "Agent Identity: eigener Zugang für jeden Agenten"
+    },
+    {
+      "t": "p",
+      "x": "Mit Agent Identity und „Scoped Access“ können Administratoren Agenten eine eigene, eindeutige Identität geben, festlegen, worauf jeder Agent zugreifen und was er tun darf, und Agenten-Handlungen von denen der Beschäftigten unterscheiden. Agenten, die im Auftrag von Mitarbeitenden handeln, sollen nie mehr Rechte haben als die Menschen, die sie vertreten [1]. Die Hilfeseite beschreibt den Mechanismus: Admins registrieren den Agenten auf der Plattform, die Registrierung ersetzt „shared credentials and broad user access“ durch eine eigene Agenten-Identität. Scoped Access begrenzt den Zugriff, indem Operationen auf Objekten und Feldern erlaubt oder gesperrt werden [2]."
+    },
+    {
+      "t": "p",
+      "x": "Zum Paket gehört außerdem eine Agenten-Beobachtung („Agent Observability“) als Beta: Kunden mit Digital Wallet und Data 360 sollen einen chronologischen Verlauf der Aktionen jedes persönlichen Agenten einsehen können [2]. Die Registrierung soll zudem den bisherigen Weg vereinfachen, bei dem Admins Drittsysteme erst über eine „External Client App“ anlegen und dann an einen MCP-Server anbinden [2]. MCP ist das Protokoll, über das KI-Anwendungen Werkzeuge und Daten ansprechen, siehe [MCP verstehen](/mcp-verstehen)."
+    },
+    {
+      "t": "p",
+      "x": "Salesforce unterscheidet zwei Agententypen: persönliche Agenten, mit denen Einzelne ihre eigene Arbeit in Salesforce erledigen, und Unternehmens-Agenten, die für die Organisation arbeiten und keinem Nutzer zugeordnet sind [2]. Beide brauchen eine einmalige Registrierung."
+    },
+    {
+      "t": "table",
+      "caption": "Verfügbarkeit laut Salesforce (Stand 3. Dezember 2026) [1][2]",
+      "head": [
+        "Funktion",
+        "Stand"
+      ],
+      "rows": [
+        [
+          "Agent Memory, Intelligent Context, Salesforce Catalog, Context Assembly",
+          "allgemein verfügbar (seit 3.12.2026)"
+        ],
+        [
+          "Agent Identity und Scoped Access für persönliche Agenten (Headless Toolkit)",
+          "allgemein verfügbar ab 8.12.2026"
+        ],
+        [
+          "Registrierung von Unternehmens-Agenten (Headless Toolkit)",
+          "erwartet Anfang 2027"
+        ],
+        [
+          "Agent Observability",
+          "Beta"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Agent Memory: geteiltes Gedächtnis mit Rechtebezug"
+    },
+    {
+      "t": "p",
+      "x": "Agent Memory baut auf Data 360 auf und ergänzt laut Salesforce einen Wissensgraphen sowie ein geteiltes, gesteuertes Gedächtnis, das neue Fakten, Präferenzen und Erkenntnisse speichert, die Agenten bei der Arbeit lernen. Die Daten bleiben, wo sie liegen, und werden per Zero Copy angebunden, genannt werden Snowflake, Databricks, AWS und Microsoft [1]. Als Beispiel nennt die Mitteilung einen Agenten, der eine Vertragsverlängerung vorbereitet und dabei nutzt, was der Kunde einem anderen Agenten über Expansionspläne in Europa gesagt hat; verfügbar wird das Gelernte „based on their permissions“ [1]."
+    },
+    {
+      "t": "p",
+      "x": "„Context Assembly“ soll nur die Daten, das Wissen und das Gedächtnis zusammenstellen, die ein Agent für die jeweilige Aufgabe braucht, abhängig von Identität und Berechtigungen. Das soll Tokenverbrauch und Kosten senken [1]. Auf der Produktseite schreibt Salesforce, Teams könnten steuern, was Agenten sich merken dürfen, wie lange und wann sie es wiederverwenden dürfen [3]. Die Funktion arbeitet laut Salesforce auch mit eigenen und Partner-Agenten sowie mit Claude, ChatGPT, Copilot und Gemini über APIs, SDKs und MCP [1]."
+    },
+    {
+      "t": "p",
+      "x": "Zwei Zahlen aus der Mitteilung sind Herstellerangaben ohne Methode: In internen Benchmarks soll Agent Memory die Aufgabenerfolgsquote um 32 Prozent und die Kosteneinsparung um 22 Prozent erhöht haben [1]. Offen bleibt, gegen welche Basis gemessen wurde, ob 32 Prozent relativ oder in Prozentpunkten gemeint sind, welche Aufgaben und welche Modelle verwendet wurden. Auch die Aussage, Unternehmen erwarteten in zwei Jahren 67 Prozent mehr Agenten und die Hälfte der Agenten arbeite isoliert, nennt keine Datenquelle [1]. Belegt ist dagegen ein Eigenbetrieb: Agent Memory liefert seit September Gesprächskontext für rund 80.000 Gespräche bei 36.000 monatlich aktiven Nutzern von Agentforce Coworker [1]. Das zeigt Nutzung, keinen Nutzen. Mehr als 100 Early-Adopter-Kunden testen die Funktionen laut Salesforce [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Der geschäftliche Teil: Registrierungspflicht und Abrechnung"
+    },
+    {
+      "t": "p",
+      "x": "Die Hilfeseite enthält Regeln, die Kunden betreffen. Jede Anfrage, die ein registrierter Drittanbieter-Agent an Salesforce stellt, direkt oder über MCP, zählt als „Agent Action“. Salesforce unterscheidet Standard-Aktionen (einzelnes Objekt, Datensätze anlegen, lesen, ändern, löschen) und erweiterte Aktionen (mehrere Datensätze oder Objekte, oder Apex bzw. Flow wird ausgelöst) mit unterschiedlichen Multiplikatoren [2]. Beim ersten Release wird nicht gemessen; vor Beginn der Messung kündigt Salesforce 30 Tage schriftlich an [2]."
+    },
+    {
+      "t": "p",
+      "x": "Nach Beginn der Messung gilt: Jede Organisation erhält ein monatliches Kontingent an Agent Actions pro Nutzer für persönliche Agenten, das im Unternehmen gepoolt werden kann, nicht in den Folgemonat übertragen wird und danach Flex Credits verbraucht. Die Höhe des Kontingents und die Multiplikatoren nennt die Seite nicht. Gemessen wird nur in Produktivumgebungen, nicht in Sandboxes, Scratch Orgs und Developer Editions, und unabhängig davon, ob eine Anfrage wie vorgesehen abgeschlossen wird; Fehler wegen Salesforce-Dienstbedingungen zählen nicht. Salesforce-eigene Agenten wie Agentforce sind ausgenommen und laufen nach eigenen Sitz- oder Nutzungsmodellen [2]."
+    },
+    {
+      "t": "p",
+      "x": "Und es gibt Fristen: Wer ab dem 8. Dezember 2026 neu abschließt oder verlängert, muss alle persönlichen Agenten, die Salesforce-APIs nutzen, bis zum 8. März 2027 registrieren. Alle anderen Kunden, die Agenten über APIs nutzen, müssen bei der Verlängerung registrieren und Verbindungen migrieren, können aber jederzeit freiwillig registrieren. Der Salesforce MCP Server und der Metadata Grounding MCP Server, deren allgemeine Verfügbarkeit für Dezember angepeilt ist, erfordern die Registrierung unabhängig vom Vertragsdatum. Vor Dezember 2026 veröffentlichte MCP-Server sollen im Dezember 2027 eingestellt werden und erfordern ebenfalls Registrierung; Beta-Server können jederzeit eingestellt werden [2]. Salesforce behält sich vor, diese Anforderungen durchzusetzen [2]."
+    },
+    {
+      "t": "table",
+      "caption": "Fristen und Pflichten laut Salesforce Help [2]",
+      "head": [
+        "Wer",
+        "Pflicht und Frist"
+      ],
+      "rows": [
+        [
+          "Neu- und Verlängerungskunden ab 8.12.2026",
+          "Persönliche Agenten mit API-Nutzung registrieren, bis 8.3.2027"
+        ],
+        [
+          "Übrige Kunden mit Agenten über APIs",
+          "Agenten registrieren, Verbindungen migrieren, bei Verlängerung (freiwillig jederzeit)"
+        ],
+        [
+          "Nutzer von Salesforce MCP Server und Metadata Grounding MCP Server",
+          "Registrierung erforderlich, ab GA (Ziel: Dezember 2026)"
+        ],
+        [
+          "Vor Dezember 2026 veröffentlichte GA-MCP-Server",
+          "Einstellung, Registrierung erforderlich, Dezember 2027"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung der Redaktion"
+    },
+    {
+      "t": "p",
+      "x": "Der Kern ist ein Standardprinzip der IT-Sicherheit: Jede Maschine bekommt eine eigene Identität mit möglichst kleinen Rechten, damit Handlungen zuordenbar und widerrufbar sind. Dass Salesforce das für Agenten nachzieht, ist plausibel und sinnvoll. Ob die Umsetzung hält, was die Mitteilung verspricht, können wir nicht beurteilen, denn wir haben nichts getestet und die Produkte nicht benutzt. Für Salesforce-Kunden ist praktisch wichtiger als das Gedächtnis-Versprechen, dass die Registrierung bald verpflichtend wird und die künftige Abrechnung pro Agent-Aktion noch nicht beziffert ist. Wer Agenten über APIs anbindet, sollte nach unserer Einschätzung prüfen, welche Agenten bereits unter geliehenen Logins laufen, den Vertragstermin im Blick behalten und Kosten erst beurteilen, wenn Kontingent und Multiplikatoren veröffentlicht sind. Allgemeine Grundlagen zu Rechten und Risiken von Agenten liefert [Sicherheit für Agenten-Systeme](/sicherheit-fuer-agenten-systeme)."
+    }
+  ],
+  "method": "Recherche am 8. Dezember 2026 (Berlin). Pressemitteilung, Salesforce-Hilfeseite und Produktseite wurden selbst geöffnet und gelesen; alle Zahlen, Termine und Regeln wurden gegen den Wortlaut abgeglichen. Alle Angaben sind Herstellerangaben von Salesforce. Zitate sind kurze Originalbegriffe der Quellen.",
+  "limitations": "Es gibt ausschließlich Herstellerquellen; unabhängige Tests oder Kundenberichte wurden nicht ausgewertet. Das Produkt wurde nicht getestet. Die internen Benchmarks (32 % und 22 %) sind ohne Methode und Basis nicht einzuordnen. Kontingent, Multiplikatoren und Preise der Agent Actions sind in den Quellen nicht genannt. Die Hilfeseite enthält Zielangaben („targeted“, „expected“), die sich ändern können; Vertragsdetails regeln die Kundenvereinbarungen, die wir nicht kennen.",
+  "faq": [
+    {
+      "q": "Was ist Salesforce Agent Identity?",
+      "a": "Eine Funktion, mit der Admins Agenten auf der Plattform registrieren und ihnen eine eigene Identität statt der Zugangsdaten eines Mitarbeiters geben. Scoped Access begrenzt Operationen auf Objekten und Feldern [1][2]."
+    },
+    {
+      "q": "Ab wann gibt es Agent Identity?",
+      "a": "Für persönliche Agenten allgemein verfügbar ab 8. Dezember 2026. Die Registrierung von Unternehmens-Agenten wird laut Salesforce Anfang 2027 erwartet [1][2]."
+    },
+    {
+      "q": "Muss ich meine Agenten registrieren?",
+      "a": "Bei Neuabschluss oder Verlängerung ab 8. Dezember 2026 gilt für persönliche API-Agenten eine Frist bis 8. März 2027. Andere Kunden müssen bei der Verlängerung registrieren. Für den Salesforce MCP Server und den Metadata Grounding MCP Server ist die Registrierung immer nötig [2]."
+    },
+    {
+      "q": "Kostet jede Agenten-Anfrage extra?",
+      "a": "Salesforce führt „Agent Actions“ ein, misst aber beim ersten Release nicht und kündigt den Beginn 30 Tage vorher schriftlich an. Ein monatliches Kontingent pro Nutzer soll gelten, danach Flex Credits. Höhe und Multiplikatoren nennt die Quelle nicht [2]."
+    }
+  ],
+  "related": [
+    "sicherheit-fuer-agenten-systeme",
+    "mcp-verstehen",
+    "agenten-fundamente",
+    "ki-kosten-roi",
+    "build-vs-buy"
+  ]
+}
