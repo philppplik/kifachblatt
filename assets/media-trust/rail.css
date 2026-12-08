@@ -1,5 +1,5 @@
 /* Homepage only. Native horizontal scrolling remains usable without JS. */
-.mtr{margin:clamp(24px,4vw,48px) 0;color:#17191d}
+.mtr{scroll-margin-top:84px;margin:clamp(24px,4vw,48px) 0;color:#17191d}
 .mtr__rail{position:relative;border-radius:20px;background:#f4f4f5;padding:clamp(14px,2.4vw,26px);display:grid;grid-template-columns:repeat(var(--mtr-cols),minmax(0,1fr));gap:10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#949499 transparent;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(14px,2.4vw,26px)}
 .mtr__card,.mtr__card:visited{grid-row:2;min-width:0;min-height:88px;padding:13px 15px;display:grid;grid-template-rows:auto 1fr;gap:8px;color:#17191d;background:#fff;border-radius:12px;scroll-snap-align:start;text-decoration:none}
 .mtr__card:hover{background:#e8e8ea;color:#17191d}
@@ -7,7 +7,10 @@
 .mtr__cap{font:500 12px/1.35 system-ui,sans-serif;color:#55565d}
 .mtr__name{display:flex;align-items:center;gap:9px;min-width:0;font:750 clamp(16px,2vw,21px)/1.14 system-ui,sans-serif;letter-spacing:-.05em}
 .mtr__name img{display:block;width:28px;height:28px;flex:none;object-fit:contain;filter:grayscale(1)}
-.mtr__arr{margin-left:auto;font:500 16px/1 system-ui,sans-serif;color:#66676d}
+.mtr__arr{margin-left:auto;width:12px;height:12px;flex:none;position:relative;font-size:0;color:#66676d}
+.mtr__arr::before,.mtr__arr::after{content:"";position:absolute}
+.mtr__arr::before{width:7px;height:7px;top:1px;right:1px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.mtr__arr::after{width:11px;top:6px;right:0;border-top:1.5px solid currentColor;transform:rotate(-45deg)}
 .mtr__group{display:contents}
 .mtr__group-title{grid-row:1;grid-column:span var(--mtr-external);margin:0 0 1px;padding:0 3px;color:#272831;font:650 13px/1.35 system-ui,sans-serif;letter-spacing:.01em}
 .mtr__group-title--sister{grid-column:span 1}
