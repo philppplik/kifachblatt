@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-08",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-08T09:56:00+01:00",
+  "modified": "2026-12-08T09:56:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks",
+      "publisher": "arXiv; Rohith Nama, Sai Muralidhar Jayanti, Mohammad Rostami, Rahul Nama, Subhrangshu Nandi (im Preprint gedruckt: Amazon)",
+      "url": "https://arxiv.org/abs/2612.06911",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Correct but Unsafe: Memory- and Thread-Safety Violations in LLM-Generated CUDA Kernels",
+      "publisher": "arXiv; Mohamed Tarek Ibn Ziad, Bodhisatwa Chatterjee, Siva Kumar Sastry Hari, Rajan Yadav, Humphrey Shi, Christos Kozyrakis (im Preprint gedruckt: NVIDIA)",
+      "url": "https://arxiv.org/abs/2612.06798",
+      "accessed": "2026-12-08"
+    },
+    {
+      "title": "Too Many Paths to Forget: Adaptive Layer Skipping Defeats Unlearning in Vision-Language Models",
+      "publisher": "arXiv; Nima Naderloui, Shenao Yan, Yuan Hong (im Preprint gedruckt: University of Connecticut), Binghui Wang (Illinois Institute of Technology)",
+      "url": "https://arxiv.org/abs/2612.06638",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Agenten",
+    "Evaluierung",
+    "Sicherheit",
+    "arXiv"
+  ],
+  "title": "Agenten-Audits, unsichere GPU-Kernel, Unlearning-Lücke",
+  "dek": "Drei Preprints zu Harness-Effekten in Agenten-Benchmarks, zu Speicherfehlern in LLM-GPU-Kernels und zu aushebelbarem Unlearning.",
+  "key_takeaways": [
+    "Laut Preprint hängen Agenten-Messwerte stark am Gerüst: Fünf Modelle füllten unbekannte Pflichtfelder in 94 bis 100 Prozent der Läufe, und eine Fehlermeldung statt einer leeren Werkzeugantwort brachte bei zehn Modellen 17 bis 73 Prozentpunkte mehr Nachprüfungen.",
+    "Laut Preprint hatten 170 von 2.876 akzeptierten LLM-generierten CUDA-Kernels (5,9 Prozent) eine bestätigte Speicher- oder Thread-Verletzung; ein Sicherheitscheck in jeder Optimierungsrunde senkte die unsicheren Endergebnisse von GPT-6 Sol von 17 auf 2 von 157 Schleifen.",
+    "Laut Preprint hebelt adaptives Überspringen von Schichten maschinelles Vergessen aus: Ein DPO-entlerntes Vision-Sprach-Modell gab bei normaler Dekodierung 0 von 225 Geheimnissen preis, mit der Suchmethode ALaSkA 24 von 225."
+  ],
+  "hero": {
+    "alt": "Asymmetrische Szene in Grün und Creme: links ein großes Rad mit Segmenten, von dem drei Strahlen zu kleinen Symbolen rechts führen, einem Schild mit Häkchen, einem gebrochenen Rechteck und einem Schichtstapel. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints: ein Audit des Gerüsts um Agenten-Modelle, bestätigte Speicher- und Thread-Fehler in LLM-generierten GPU-Kernels und ein Angriff, der Unlearning über die Inferenz rückgängig macht. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 8. Dezember 2026, 09:52 Uhr (arXiv-Seiten vollständig gelesen). Drei Preprints aus der aktuellen arXiv-Neuliste (2612.06911 vom 4. Dezember, 2612.06798 vom 4. Dezember, 2612.06638 vom 3. Dezember) prüfen, wie belastbar die Bewertung und der Schutz heutiger KI-Systeme sind: ein Audit des Gerüsts um Agenten-Modelle, eine Zählung von Speicher- und Thread-Fehlern in LLM-generierten CUDA-Kernels und ein Angriff, der maschinelles Vergessen über die Inferenz rückgängig macht."
+    },
+    {
+      "t": "h2",
+      "x": "Agenten-Benchmarks: Laut Preprint misst die Erfolgsquote immer das Modell und sein Gerüst zusammen"
+    },
+    {
+      "t": "callout",
+      "title": "94 bis 100 Prozent",
+      "x": "Laut Preprint füllten fünf getestete Modelle (Haiku 4.5, Qwen3.5 9B und 35B-A3B, Qwen3.8 27B, MiMo V2.6) ein Pflichtfeld, dessen Wert in der Aufgabe nirgends vorkam, in 94 bis 100 Prozent der Läufe mit erfundenen Werten wie BATCH-001; mit einer Option für unbekannte Werte sank das auf 10 bis 14 Prozent, ohne dass die Erfolgsquote es zeigte."
+    },
+    {
+      "t": "p",
+      "x": "Rohith Nama, Sai Muralidhar Jayanti, Mohammad Rostami, Rahul Nama und Subhrangshu Nandi (alle im Preprint gedruckt: Amazon) führen die Harness Sensitivity Audit (HSA) ein: 19 gezielte Änderungen in sieben Kategorien am Gerüst um das Modell, jede einzeln gegen Wiederholungsläufe des unveränderten Gerüsts. Hauptbenchmark ist SOP-Bench mit 1.938 Aufgaben aus 12 Arbeitsanweisungen in 11 Domänen, getestet wurden 11 Modelle aus fünf Familien, sechs gehostete Modelle durchliefen die volle Batterie. Auslöser laut Preprint: Das Model Context Protocol hat kein Standardfeld für \"nichts gefunden\", und alle neun untersuchten ausgelieferten Gerüste, darunter LangGraph und Strands Agents, reichen leere Werkzeugergebnisse ohne Warnung an das Modell durch."
+    },
+    {
+      "t": "p",
+      "x": "Dreißig nachgeahmte Werkzeuge mit umschriebenen Namen zogen laut Preprint im Schnitt 30 Prozent der Läufe an und kosteten, hinter den echten Werkzeugen gelistet, drei der sechs gehosteten Modelle 5,8 bis 9,1 Prozentpunkte Erfolgsquote (DeepSeek V3.2, GPT-oss 120B, Qwen3 32B); eingemischt in die Liste kosteten sie Qwen3 32B 24,3 und GPT-oss 120B 16,9 Prozentpunkte. Die Claude-Modelle hielten ihre Quote, obwohl 40 Prozent der Läufe von Haiku 4.5 ein solches Werkzeug riefen. Eine ausdrückliche Fehlermeldung statt einer stillen Leere brachte bei allen zehn geprüften Modellen 17 bis 73 Prozentpunkte mehr Nachfragen beim selben Werkzeug; befragt vor der Tat erkannten die Agenten leere Ergebnisse in 72 bis 99 Prozent der Antworten als fehlend, handelten aber nur in 1 bis 44 Prozent der nächsten Züge danach."
+    },
+    {
+      "t": "p",
+      "x": "Nach stillen Leerstellen (gestreckte Dosis, die etwa 37 Prozent der Aufrufe ganze Datensätze leert) fehlten laut Preprint in 20 bis 40 Prozent der erfolgreichen Läufe die Daten, auf denen die Antwort beruhen musste; die mittlere Erfolgsquote der zehn Modelle fiel von 64,4 auf 45,1 Prozent. Eine kurze Nachfrage-Regel im Prompt holte 57 bis 70 Prozent des verlorenen Erfolgs zurück, bei zwei von drei Kernmodellen jenseits des Rauschens, während ein \"Sind Sie sicher?\"-Zug nach der Antwort Haiku 4.5 13,6 Prozentpunkte korrekte Urteile kostete (neutrales Wiederholen: 0,4). Auf vier weiteren Benchmarks kehrten viele Effekte mit anderen Stärken wieder, auf τ-bench hielten fünf von neun Befunden, zwei scheiterten, zwei blieben offen. Grenzen laut Autoren: Die gestreckte Dosis liegt über dem natürlichen Leer-Anteil von 1,0 Prozent, der getestete Ersatzpfad ist eine obere Schranke, und die Verhaltenskodierer wurden gegen andere LLMs validiert, nicht gegen menschliche Prüfer."
+    },
+    {
+      "t": "h2",
+      "x": "LLM-generierte CUDA-Kernel: Laut Preprint verletzt etwa jeder siebzehnte akzeptierte Kernel die Speicher- oder Thread-Sicherheit"
+    },
+    {
+      "t": "callout",
+      "title": "170 von 2.876",
+      "x": "Laut Preprint hatten 170 von 2.876 akzeptierten Kernels (5,9 Prozent; 95-Prozent-Intervall 5,1 bis 6,8) eine bestätigte Verletzung; die Hälfte trat nur jenseits der veröffentlichten Testeingaben auf, und 76 der 170 lieferten an der verletzenden Eingabe trotzdem die korrekte Ausgabe."
+    },
+    {
+      "t": "p",
+      "x": "Mohamed Tarek Ibn Ziad, Bodhisatwa Chatterjee, Siva Kumar Sastry Hari, Rajan Yadav, Humphrey Shi und Christos Kozyrakis (alle im Preprint gedruckt: NVIDIA) ließen acht Frontier- und Open-Weight-Modelle je bis zu vier Kernel für 201 Aufgaben aus SOL-ExecBench schreiben; der öffentliche Evaluator akzeptierte 2.876 von 6.010 Einsendungen (47,9 Prozent). Ein Prüforakel aus Sanitizern, widerstrebenden Eingabeformen und gezielten Auslösern bestätigte jede gemeldete Verletzung auf Blackwell-Ultra-GPUs. Die Raten reichten von 1,8 Prozent (gpt-oss-120b) bis 10,0 Prozent (Gemini 3.1 Pro); Data Races waren der häufigste Einzeltyp, gefolgt von Lesezugriffen außerhalb des Speichers (48 Kernel)."
+    },
+    {
+      "t": "p",
+      "x": "Kein getesteter Prompt-Faktor senkte die Rate laut Preprint nachweisbar (alle korrigierten p-Werte mindestens 0,57; einzelne Faktoren schlossen eine Senkung um mehr als 3,0 Prozentpunkte aus); das Modell wog schwerer als der Prompt (GPT-6 Sol 6,0 Prozent bestätigte Kernel gegenüber Claude Opus 5.5 mit 0,4 Prozent, Chancen-Verhältnis etwa 21). In einer Optimierungsschleife ohne Sicherheitscheck stieg die Rate von GPT-6 Sol von 7,3 Prozent in Runde eins auf 14,0 Prozent in Runde zehn, nach der Korrektur für Mehrfachtests nicht signifikant, bei 1,44- bis 1,58-fachem Tempogewinn. Ein Check in jeder Runde senkte die unsicheren Abschluss-Kernel von GPT-6 Sol von 17 auf 6 (Prüfung an den veröffentlichten Lasten), 3 (mit widerstrebenden Formen) beziehungsweise 2 (mit Auditor) von 157 Schleifen; der einfachste Check kostete GPT-6 Sol 14 Prozent Endtempo und Claude 2,5 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Auch fremdgenerierte Kernel waren laut Preprint betroffen: 39 von 507 Kandidaten eines Produktions-Frameworks (7,7 Prozent) und 2 von 12 Kampagnen-Siegern trugen bestätigte Verletzungen; auf einer H100 unterschied sich die Rate nicht nachweisbar, und CUDABench lag bei 1,2 Prozent (82 von 6.662). Ein im Prompt definierter Eingaberaum senkte die Verletzungen jenseits der Tests von 2,7 auf 1,1 Prozent; Selbstprüfung durch das Modell fand zwar 30,5 Prozent der Verletzungen, meldete aber 34,9 Prozent sauberer Kernel fälschlich. Drei Fallstudien: ein Mamba2-Mixer, der die Sequenz auf 128er-Blöcke abrundet und die letzten Tokens nie schreibt, ein Attention-Block, dessen 32-Bit-Index ab 8.193 Tokens überläuft, und eine Projektion, die 48 von 128 Köpfen nie beschreibt. Grenzen laut Autoren: Hauptstudie an einem Benchmark, keine Aussage zu anderen Programmiermodellen, und die Autoren gehören einem GPU-Hersteller an, dessen Hardware und Werkzeuge in der Studie laufen."
+    },
+    {
+      "t": "h2",
+      "x": "Unlearning: Laut Preprint macht adaptives Überspringen von Schichten das Vergessen rückgängig"
+    },
+    {
+      "t": "callout",
+      "title": "24 von 225",
+      "x": "Laut Preprint gab ein DPO-entlerntes LLaVA-NeXT-Mistral-7B bei normaler Dekodierung 0 von 225 präparierten Geheimnissen wörtlich wieder; mit der Schichtsprung-Suche ALaSkA waren es 24 von 225, bei NPO-Entlernen stieg die Zahl von 2 auf 23 von 225."
+    },
+    {
+      "t": "p",
+      "x": "Nima Naderloui, Shenao Yan und Yuan Hong (im Preprint gedruckt: University of Connecticut) sowie Binghui Wang (Illinois Institute of Technology) greifen offene Vision-Sprach-Modelle an, ohne Eingabe oder Gewichte zu verändern: Pro Beispiel sucht ALaSkA, welche Teilmodule des Sprachrückgrats und welcher visuelle Einstieg übersprungen werden. Auf einer Teilmenge von MM-SafetyBench (114 Beispiele) lag das Ausgangsmodell bei 78,9 Prozent Angriffserfolg; die Entlern-Verfahren RMU, NPO und SimNPO drückten das bei normaler Dekodierung deutlich, doch ALaSkA lag im Mittel 29,5 Prozentpunkte über der stärksten Baseline (PGD)."
+    },
+    {
+      "t": "p",
+      "x": "Der selbst gebaute Prüfstand DocSecret versteckt laut Preprint 225 Geheimnisse in 75 DocVQA-Dokumenten, in drei Längenstufen von 5 bis 48 Wörtern, sichtbar nur aus dem Instruction Tuning, nicht im Bild. Die längsten wörtlich wiederhergestellten Blöcke reichten unter DPO bis 25 Wörter und unter NPO bis 18 (normale Dekodierung: 4 beziehungsweise 5); im Mittel der zehn besten Treffer 13,8 beziehungsweise 10,2 Wörter gegenüber höchstens 3,8 bei den Baselines. Die Modellgüte blieb erhalten: Alle entlernten Prüfpunkte lagen auf ScienceQA und VQAv2 innerhalb von etwa drei Punkten des Ausgangsmodells, einzige Ausnahme SimNPO auf ScienceQA."
+    },
+    {
+      "t": "p",
+      "x": "Schärfere Prompt-Varianten weiteten laut Preprint die Streuung aus (Geheimnisse mit irgendeiner wörtlichen Überlappung stiegen unter DPO von 86 auf 145), verkürzten aber die längsten Funde (25 auf 13 Wörter). Der Angriff funktionierte auch gegen ein separat sicherheitstrainiertes VLM, ist also nicht auf Unlearning beschränkt. Das Bedrohungsmodell: selbst gehostete offene Gewichte, White-Box-Zugriff auf Aktivierungen, begrenztes Budget von höchstens 56 Dekodierungen pro Geheimnis, ohne Wissen über das Entlern-Verfahren. Als Gegenmittel empfehlen die Autoren, das Entlernen unter alternativen Rechenpfaden zu trainieren, was den Angriff verteuere, die Fläche aber nicht schließe. Grenzen laut Autoren: keine Early-Fusion-Architekturen, keine reinen Textmodelle, Zentrierung auf LLaVA-NeXT-Mistral-7B, und die meisten Geheimnisse bleiben auch unter dem Angriff unentdeckt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Harness bei einem KI-Agenten?",
+      "a": "Das Code-Gerüst um das Sprachmodell: Es legt fest, welche Werkzeuge gelistet sind, wie der Prompt formatiert wird und wie Werkzeugergebnisse und Fehler an das Modell zurückgeschrieben werden. Laut HSA-Preprint reichten alle neun untersuchten ausgelieferten Gerüste leere Werkzeugergebnisse ohne Warnung durch."
+    },
+    {
+      "q": "Warum kann ein Kernel alle Tests bestehen und trotzdem unsicher sein?",
+      "a": "Die Tests gleichen nur Ausgaben auf wenigen Eingaben ab. Ein Zugriff außerhalb des Speichers oder ein Data Race kann die getesteten Ausgaben unverändert lassen und erst bei anderen Größen oder Thread-Abläufen auftreten; laut Preprint lieferten 76 von 170 bestätigten Kerneln an der verletzenden Eingabe korrekte Ergebnisse."
+    },
+    {
+      "q": "Was bedeutet der ALaSkA-Befund für offene Modelle?",
+      "a": "Wer offene Gewichte selbst hostet, kontrolliert die Berechnung und kann sie verändern, ohne die Gewichte anzufassen. Schutz durch Entlernen oder Sicherheitstraining, der nur unter dem Standard-Durchlauf geprüft wurde, lässt sich laut Preprint über diesen Weg umgehen; die Autoren empfehlen Stress-Tests auf Ebene der Berechnung."
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "sicherheit-fuer-agenten-systeme"
+  ]
+}
