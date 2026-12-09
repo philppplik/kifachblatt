@@ -12,7 +12,7 @@ PERSON_ID='https://philipp-paulik.de/#person'
 PORTFOLIO='https://philipp-paulik.de/'
 PROFILE_CREATED='2026-10-18'
 SAMEAS=[('GitHub','https://github.com/philppplik'),('X','https://x.com/philppplik'),('LinkedIn','https://de.linkedin.com/in/philipp-paulik-7967753aa'),('YouTube','https://www.youtube.com/@philppplik'),('Instagram','https://instagram.com/philpplik'),('npm','https://www.npmjs.com/~philppplik'),('paulikreisch.de','https://paulikreisch.de'),('Wikidata','https://www.wikidata.org/wiki/Q137996883')]
-OTHER_PROFILES={'iw':[('KI Fachblatt','https://kifachblatt.de/redakteur/philipp-paulik'),('finanz adjust','https://finanz-adjust.de/redakteur/philipp-paulik/')],'kfb':[('Intelligenz Welt','https://intelligenz-welt.de/redakteur/philipp-paulik/'),('finanz adjust','https://finanz-adjust.de/redakteur/philipp-paulik/')],'fa':[('Intelligenz Welt','https://intelligenz-welt.de/redakteur/philipp-paulik/'),('KI Fachblatt','https://kifachblatt.de/redakteur/philipp-paulik')]}
+OTHER_PROFILES={'iw':[('KI Fachblatt','https://kifachblatt.de/redakteur/philipp-paulik')],'kfb':[('Intelligenz Welt','https://intelligenz-welt.de/redakteur/philipp-paulik/')],'fa':[('Intelligenz Welt','https://intelligenz-welt.de/redakteur/philipp-paulik/'),('KI Fachblatt','https://kifachblatt.de/redakteur/philipp-paulik')]}
 
 def walk(node):
  if isinstance(node,list):
