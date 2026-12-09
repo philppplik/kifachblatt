@@ -1,0 +1,192 @@
+{
+  "slug": "reasoning-fingerprints-pass-at-1-kritik-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Reasoning Fingerprints: Pass@1 allein misst zu wenig",
+  "dek": "Gleiche Trefferquote, verschiedenes Denkverhalten: Zwei neue Messgrößen zeigen, wie Reasoning-Modelle arbeiten, Pfad-Konsistenz und Sampling-Fingerabdruck.",
+  "published": "2026-12-09T07:12:00+01:00",
+  "modified": "2026-12-09T07:12:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "benchmarks",
+    "pass-at-k",
+    "reasoning",
+    "modellvergleich",
+    "evaluation"
+  ],
+  "key_takeaways": [
+    "Eine neue Arbeit zeigt: Die übliche Einzelzahl Pass@1 versteckt, wie ein Reasoning-Modell wirklich arbeitet. Bei praktisch gleicher Trefferquote unterscheiden sich Modelle stark in der Konsistenz ihrer Denkwege und im Nutzen weiterer Versuche. Relevant für alle, die Modelle auswählen. [1]",
+    "Reasoning Path Consistency (RPC) misst über vier Wiederholungen, wie ähnlich sich die Denkpfade eines Modells sind, lexikalisch, strukturell und semantisch; die semantische Achse korreliert mit menschlichem Urteil (Spearman 0,34). [1]",
+    "Parametric Sampling Fingerprints (PSF) fassen die Pass@k-Kurve in drei Parameter: Start-Genauigkeit, Asymptote und Annäherungstempo; die Anpassung erreicht im Mittel R-Quadrat 0,96. [1]",
+    "Belegpaare: Claude-4.5-Sonnet und Gemini-2.5-Pro trennen in Pass@1 nur 0,004, in der semantischen Pfad-Konsistenz aber 0,168; GPT-OSS-120B und GPT-5-mini trennen in Pass@1 0,006, in Pass@4 aber 10,5 Prozentpunkte. [1]",
+    "Basis: 16 Modelle von 7 Anbietern auf 4 Benchmarks (Jura, Mathematik, Wissenschaft, multimodal), 17.692 Versuche; Datensatz und Code sind offen (14.536 Versuche ohne GPQA). [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Ein Fingerabdruck aus Bögen, darüber zwei auseinanderlaufende Kurven; daneben die Kennzahlen 0,168 Konsistenz-Lücke bei 0,004 Pass-at-1-Differenz und 10,5 Prozentpunkte Pass-at-4-Lücke.",
+    "caption": "Gleiche Trefferquote, verschiedenes Verhalten: die zwei Belegpaare der Studie [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints (Preprint, v1)",
+      "publisher": "arXiv (Bonagiri, Ogus, Patil, Xayasak, Sivaprakash, Lai, Khare, Rafatirad, Homayoun)",
+      "url": "https://arxiv.org/abs/2612.12138",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "AGIEval: Human-Centric Benchmark for Foundation Models",
+      "publisher": "arXiv (Zhong et al.)",
+      "url": "https://arxiv.org/abs/2304.06364",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+      "publisher": "arXiv (Rein et al.)",
+      "url": "https://arxiv.org/abs/2311.12022",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Leaderboards verdichten Reasoning-Modelle auf eine Zahl: Pass@1, die Trefferquote im ersten Versuch. Ein Team um Akash Bonagiri und Setareh Rafatirad zeigt in einem Preprint vom 7. Dezember 2026, was diese Projektion wegwirft. Ihr Vorgehen ist so einfach wie wirksam: Sie halten die Trefferquote fest und fragen, was dann noch variiert. Die Antwort: erstaunlich viel. Zwei Modelle mit fast identischem Pass@1 unterscheiden sich deutlich darin, wie konsistent sie über Wiederholungen hinweg denken und wie sehr ihnen zusätzliche Versuche bringen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Instrumente statt einer Zahl"
+    },
+    {
+      "t": "p",
+      "x": "Das erste Instrument heißt Reasoning Path Consistency (RPC). Es nimmt die Denktexte von vier unabhängigen Versuchen an derselben Aufgabe und misst deren Ähnlichkeit auf drei Achsen: lexikalisch (n-Gramm-Überlappung), strukturell (Abfolge der Schritt-Typen wie Definieren, Rechnen, Prüfen) und semantisch (Einbettung des Ansatz-Beginns). Die semantische Achse ist gegen menschliche Urteile geprüft, ob zwei Pfade denselben Ansatz verfolgen (Spearman 0,34 auf 50 Paaren); nach Bonferroni-Korrektur liegt der p-Wert bei etwa 0,051, die Autoren nennen das selbst vorläufige Evidenz. [1] Das zweite Instrument, Parametric Sampling Fingerprints (PSF), passt an die gemessene Pass@k-Kurve eine Drei-Parameter-Form an: Start-Genauigkeit Alpha, Asymptote Beta und Annäherungstempo Gamma. Die Anpassung folgt den Messkurven eng (mittleres R-Quadrat 0,96). Wer sich für den Nutzen mehrfacher Versuche interessiert, findet hier den passenden Fingerabdruck, ähnlich wie es [Test-Time-Compute](/test-time-compute-reasoning-modelle-analyse) und das [Folio-Protokoll](/folio-nogoods-multi-branch-reasoning-analyse) ausnutzen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Aufbau der Untersuchung"
+    },
+    {
+      "t": "p",
+      "x": "Getestet werden 16 Modelle von sieben Anbietern (Anthropic, Google, OpenAI, DeepSeek, xAI, MiniMax, Qwen) auf vier Benchmarks: AGIEval LSAT-AR (Jura-Logik), AIME 2025 (Mathematik), GPQA Diamond (Naturwissenschaft auf Graduierten-Niveau) und drei MMMU-Teilmengen (multimodal). Jede Aufgabe wird viermal unabhängig versucht; insgesamt stehen 4.428 Modell-Aufgaben-Paare und 17.692 Versuche dahinter. Bis auf GPQA, dessen Betreiber eine Klartext-Veröffentlichung untersagen, sind alle 14.536 Versuche mit Denktexten, Antworten, Korrektheits-Labels und Kosten offengelegt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Befund eins: Gleiche Quote, andere Denkwege"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem Jura-Benchmark finden die Autoren 42 Modellpaare, deren Pass@1 höchstens 0,02 auseinanderliegt. Davon unterscheiden sich 21 Paare um mindestens 0,05 in der mittleren semantischen Pfad-Konsistenz, 12 um mindestens 0,10 und 3 um mindestens 0,15. Das deutlichste Beispiel: Claude-4.5-Sonnet und Gemini-2.5-Pro liegen in Pass@1 nur 0,004 auseinander, in RPC-Sem aber 0,168 (Mann-Whitney p gleich 8 mal 10 hoch minus 76). Gemini erreicht dieselbe Trefferquote auf deutlich weniger konsistenten Wegen. Ein Leaderboard meldet die beiden als gleichwertig, ihr Verhalten ist es nicht. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Sonnet 4.5 gegen Gemini 2.5 Pro: wo der Unterschied steckt",
+      "caption": "Differenz der beiden Modelle auf AGIEval LSAT-AR: fast null in der Trefferquote, groß in der semantischen Pfad-Konsistenz. Quelle: Preprint [1].",
+      "unit": "Differenz",
+      "min": 0,
+      "max": 0.2,
+      "labels": [
+        "Pass@1",
+        "RPC-Sem"
+      ],
+      "series": [
+        {
+          "name": "Abstand der Modelle",
+          "values": [
+            0.004,
+            0.168
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Der Pass-at-1-Abstand zwischen Claude-4.5-Sonnet und Gemini-2.5-Pro beträgt 0,004, der Abstand in der semantischen Pfad-Konsistenz 0,168."
+    },
+    {
+      "t": "h2",
+      "x": "Befund zwei: Was weitere Versuche bringen"
+    },
+    {
+      "t": "p",
+      "x": "Das zweite Belegpaar kommt aus der Mathematik: GPT-OSS-120B und GPT-5-mini trennen auf AIME 2025 in Pass@1 nur 0,006, in Pass@4 aber 10,5 Prozentpunkte. GPT-OSS-120B sättigt fast sofort auf niedrigerem Niveau, GPT-5-mini verwandelt weitere Versuche weiter in richtige Antworten. Wer nach dem ersten Versuch wählt, sieht keinen Unterschied; wer Sampling-Budget hat, bekommt mit dem einen Modell deutlich mehr. Solche Pass@4-Lücken sind laut Paper konzentriert statt allgegenwärtig, aber ihre Existenz zeigt: Trefferquote und Sampling-Verlauf sind entkoppelt. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "GPT-OSS-120B gegen GPT-5-mini auf AIME 2025",
+      "caption": "Abstand der beiden Modelle in Prozentpunkten: kaum messbar im ersten Versuch, über zehn Punkte im vierten. Quelle: Preprint [1].",
+      "unit": "Prozentpunkte",
+      "min": 0,
+      "max": 12,
+      "labels": [
+        "Pass@1",
+        "Pass@4"
+      ],
+      "series": [
+        {
+          "name": "Abstand der Modelle",
+          "values": [
+            0.6,
+            10.5
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Der Abstand zwischen GPT-OSS-120B und GPT-5-mini beträgt in Pass-at-1 0,6 Prozentpunkte und in Pass-at-4 10,5 Prozentpunkte."
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Rechnung: Was ein Modellkauf nach Pass@1 übersieht",
+      "x": "Nimmt man die zwei Belegpaare zusammen, sieht dieselbe Trefferquote einmal eine 42-fach größere Lücke im Denkverhalten (0,168 geteilt durch 0,004) und einmal eine mehr als 17-fach größere Lücke im Sampling-Nutzen (10,5 geteilt durch 0,6). Für die Praxis heißt das: Wer Modelle für wiederholte oder konsistenzkritische Aufgaben auswählt, etwa Agenten mit Mehrfachversuchen, braucht beide Kurven. Die Instrumente ergänzen sich dabei: RPC und PSF hängen im untersuchten Datensatz nur schwach linear zusammen, Konsistenz und Sampling-Verlauf sind also zwei getrennte Dimensionen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Form hängt vom Fach ab"
+    },
+    {
+      "t": "p",
+      "x": "Beide Instrumente zeigen zudem: Die Verhaltensform ist domänenabhängig. Dasselbe Modell denkt in Jura-Logik anders als in Mathematik; am stärksten schwankt die strukturelle Organisation der Denkschritte. Ein Benchmark-Ergebnis in einem Fach sagt damit noch weniger über ein anderes aus, als ohnehin angenommen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Preprint ohne Peer Review (Stand 9. Dezember 2026), Version 1 vom 7. Dezember 2026, neun Autoren, keine Institution im Preprint genannt. [1]",
+        "RPC vergleicht teils Äpfel mit Birnen: Offene Modelle liefern rohe Denkspuren, OpenAI- und Gemini-Modelle nur anbieterseitig geschriebene Zusammenfassungen; die Autoren führen das selbst als Einschränkung. [1]",
+        "Die menschliche Validierung von RPC-Sem ist klein (50 Paare) und nach Korrektur für Mehrfachtests grenzwertig (p etwa 0,051); die Autoren sprechen von vorläufiger Evidenz. [1]",
+        "RPC-Sem liest nur den Beginn des Denktexts (256 Wortstücke): Es misst die Ähnlichkeit des Ansatzes, nicht der ganzen Kette. [1]",
+        "Nur vier Versuche pro Aufgabe; die Asymptote Beta wird aus k gleich 1 bis 4 extrapoliert und ist für einzelne Modelle schlecht bestimmt (GPT-OSS-120B trifft die Optimierungsgrenze). [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Benchmark](/glossar#benchmark), [Reasoning-Modell](/glossar#reasoning-modell), [Evals](/glossar#evals), [Chain of Thought](/glossar#chain-of-thought)."
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026. Das Preprint (arXiv 2612.12138, v1) wurde als Volltext gelesen. Alle Zahlen sind Paper-Angaben mit Stand v1 (Tabellen 1 bis 5, Abschnitte 4 und 5). Die Verhältnisse im Kasten Eigene Rechnung (42-fach, 17-fach) haben wir aus den Paper-Zahlen selbst gerechnet und sind als solche gekennzeichnet. Keine eigenen Läufe.",
+  "limitations": "Preprint ohne Peer Review, keine Institution genannt. Die RPC-Vergleiche zwischen Anbietern sind durch uneinheitliche Denktexte belastet (rohe Spuren gegen Zusammenfassungen). Die menschliche Validierung der semantischen Achse ist klein und nach Mehrfachtest-Korrektur grenzwertig. RPC-Sem erfasst nur den Ansatz-Beginn, PSF extrapoliert aus nur vier Versuchen. GPQA-Daten sind nicht öffentlich; die Aussagen sind deskriptiv, nicht kausal.",
+  "faq": [
+    {
+      "q": "Was ist der Unterschied zwischen Pass@1 und Pass@4?",
+      "a": "Pass@1 ist die Trefferquote im ersten Versuch, Pass@4 die Wahrscheinlichkeit, dass mindestens einer von vier unabhängigen Versuchen richtig liegt. Modelle mit gleichem Pass@1 können in Pass@4 weit auseinanderliegen, im Paper bis zu 10,5 Prozentpunkte."
+    },
+    {
+      "q": "Was misst Reasoning Path Consistency?",
+      "a": "Wie ähnlich sich die Denkwege eines Modells über vier Wiederholungen derselben Aufgabe sind: im Wortlaut, in der Abfolge der Schritt-Typen und im semantischen Ansatz. Hohe Werte heißen: Das Modell geht wiederholbar denselben Weg."
+    },
+    {
+      "q": "Heißt konsistenter automatisch besser?",
+      "a": "Nicht zwingend. Konsistenz und Trefferquote sind getrennte Dimensionen. Für konsistenzkritische Anwendungen wie Agenten ist ein berechenbarer Pfad wertvoll; die Arbeit misst den Unterschied, ohne ihn zu bewerten."
+    },
+    {
+      "q": "Sind die Daten verfügbar?",
+      "a": "Ja, bis auf GPQA Diamond: 14.536 Versuche von 16 Modellen mit Denktexten, Antworten, Korrektheits-Labels und Kosten sind zusammen mit dem Code veröffentlicht."
+    }
+  ],
+  "related": [
+    "folio-nogoods-multi-branch-reasoning-analyse",
+    "test-time-compute-reasoning-modelle-analyse",
+    "evals-statt-bauchgefuehl"
+  ]
+}
