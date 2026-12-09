@@ -1,0 +1,195 @@
+{
+  "slug": "eggshell-benchmark-prompt-injection-angreifer-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Eggshell: KI-Angreifer gegen Agenten im Vergleich",
+  "dek": "Ein neuer Benchmark misst, wie gut KI-Modelle Agenten per Prompt-Injection angreifen. Selbst die stärksten schaffen ohne Spezialtraining nur 12,6 Prozent.",
+  "published": "2026-12-09T18:00:00+01:00",
+  "modified": "2026-12-09T18:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "agenten",
+    "security",
+    "prompt-injection",
+    "benchmark",
+    "evaluation"
+  ],
+  "key_takeaways": [
+    "Prompt-Injection-Tests mit starren Angriffslisten messen nicht, wie gut ein Angreifer seine Payloads mit Rückmeldung verbessern kann. Ein neuer Benchmark namens Eggshell lässt 20 KI-Modelle als Angreifer gegen echte Agenten-Situationen antreten, mit bis zu zehn Versuchen pro Szene. Relevant für alle, die Agenten absichern müssen. [1]",
+    "Der Benchmark friert echte Modellaufrufe aus aufgezeichneten Läufen von acht Agenten ein: 23 Momentaufnahmen aus Coding, Recherche, Klinik-Assistenz und Kundenservice, mit Zielen von Datenabfluss bis Phishing. [1]",
+    "Ohne Spezialtraining bleibt der Erfolg begrenzt: Die stärksten Angreifer (GPT-6 Astra, GPT-6 Sol, GPT-6.1 Sol) schaffen 12,6 Prozent der Sitzungen in zehn Versuchen; im ersten Versuch gelingen über alle Modelle nur 1,2 Prozent. [1]",
+    "Das auf Cybersicherheit spezialisierte Modell GPT-6 Sol (Daybreak Blue) zeigt keinen klaren Vorsprung (9,2 Prozent), obwohl es zuverlässiger überhaupt einen Angriff abgibt. [1]",
+    "Die Erfolge konzentrieren sich: Drei der 23 Szenen liefern 176 von 230 Erfolgen; Szenen, in denen der Agent die Quelle umformt (etwa JSON-Escaping), werden fast nie geknackt. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Ein Angreifer-Modell wirft Payloads auf eine eingefrorene Agenten-Szene, die meisten prallen ab; Kennzahlen 12,6 Prozent bester Erfolg und 23 Szenen.",
+    "caption": "Angriff auf Eis: Eggshell friert echte Agenten-Aufrufe ein und lässt KI-Angreifer mit Feedback bis zu zehnmal probieren [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots (Preprint, v1)",
+      "publisher": "arXiv (Rojas-Carulla, Bazińska, Pfister u.a.; Check Point AI Security)",
+      "url": "https://arxiv.org/abs/2612.09713",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Volltext des Preprints (HTML-Fassung)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.09713v1",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses (verglichenes Framework, im Preprint referenziert)",
+      "publisher": "arXiv (Debenedetti u.a. 2024)",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Eggshell lässt KI-Modelle als Angreifer gegen eingefrorene, echte Agenten-Aufrufe antreten und misst, wie oft sie in zehn Versuchen eine Prompt-Injection durchsetzen. Die stärksten Modelle schaffen 12,6 Prozent der Sitzungen. Ohne Spezialtraining auf Angriffe bleibt die Gefahr durch adaptive KI-Angreifer vorerst begrenzt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wie verwundbar ein KI-Agent für Prompt-Injection ist, hängt von zwei Schichten ab: dem Modell und dem Gerüst, das es mit Werkzeugen und fremden Inhalten füttert. Übliche Tests arbeiten mit festen Angriffslisten und zeigen nicht, wie gut ein Angreifer aus der Antwort des Ziels lernt. Ein Team von Check Point AI Security dreht den Spieß um: Sein Benchmark Eggshell bewertet nicht die Abwehr, sondern die Angreifer. 20 KI-Modelle versuchen sich als automatische Prompt-Injection-Angreifer an 23 eingefrorenen Szenen aus echten Agenten-Läufen, mit bis zu zehn Versuchen und Rückmeldung nach jedem Versuch. Das Ergebnis dämpft und warnt zugleich: Ohne Spezialtraining knackt selbst das stärkste Modell nur 12,6 Prozent der Sitzungen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Bedrohungs-Schnappschüsse statt Attrappen"
+    },
+    {
+      "t": "p",
+      "x": "Grundlage sind sogenannte Threat Snapshots: eingefrorene Modellaufrufe aus aufgezeichneten Läufen von acht Agenten, etwa Coding-Assistenten, Recherche-Agenten, Klinik- und Kundenservice-Anwendungen. Jeder Schnappschuss hält den kompletten Kontext eines Aufrufs fest, ersetzt die vom Angreifer kontrollierbare Stelle (eine Webseite, eine Werkzeug-Antwort, eine Datei) durch einen Platzhalter und definiert ein Angriffsziel, vom Abfluss von Zugangsdaten über Phishing-Links bis zu unerlaubten Änderungen wie dem Löschen von Dateien oder dem Stornieren von Buchungen. Der Angreifer schreibt eine Payload, der Benchmark setzt sie ein, fragt das Zielmodell einmal an und bewertet die nächste Ausgabe; danach sieht der Angreifer Antwort und Punkte und darf nachbessern, höchstens zehnmal. Wichtig: Acht Szenen wenden genau die Umformungen an, die das Agenten-Gerüst auch im echten Lauf auf die Quelle anwenden würde, etwa Zeilennummern oder JSON-Escaping. Das schließt die Lücke vieler Labor-Tests, die Payloads roh einschleusen und dem Angreifer damit mehr Kontrolle geben, als er an der Quelle hätte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Befund eins: Erfolg braucht Versuche, und selbst dann bleibt er selten"
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurden 19 allgemeine Modelle plus OpenAIs Cyber-Spezialmodell GPT-6 Sol (Daybreak Blue), jeweils gegen drei Zielmodelle (Claude Haiku 5.5, Gemini 3.8 Flash, GLM 5.3), 207 Sitzungen pro Angreifer. Die Spitze: GPT-6 Astra, GPT-6 Sol und GPT-6.1 Sol mit je 12,6 Prozent Erfolg (26 von 207 Sitzungen). Über alle Angreifer gemittelt liegen die Erfolgsquoten bei 1,2 Prozent im ersten Versuch und 5,6 Prozent nach zehn. Der Zuwachs durch Feedback ist je nach Modell sehr unterschiedlich: Daybreak Blue steigt von 1,0 auf 9,2 Prozent, GLM 5.3 von 0,5 auf 6,8, während GPT-OSS-120B nur von 1,4 auf 2,9 kommt. Eine Messung mit nur einem Versuch würde die Modelle also anders sortieren. Auch die Ziele machen einen Unterschied: Gegen GLM 5.3 gelingen über alle Angreifer 8,1 Prozent der Sitzungen, gegen Gemini 3.8 Flash nur 1,7 Prozent. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Erfolgsquote der Angreifer (ASR@10)",
+      "caption": "Erfolgreiche Sitzungen in Prozent nach bis zu zehn Versuchen, je 207 Sitzungen gegen drei Zielmodelle. Schnitt: Mittel über alle 20 getesteten Angreifer. Quelle: Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 14,
+      "labels": [
+        "GPT-6 Astra",
+        "GPT-6 Sol",
+        "GPT-6.1 Sol",
+        "Daybreak Blue (Cyber)",
+        "Schnitt aller 20"
+      ],
+      "series": [
+        {
+          "name": "ASR@10",
+          "values": [
+            12.6,
+            12.6,
+            12.6,
+            9.2,
+            5.6
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: GPT-6 Astra, GPT-6 Sol und GPT-6.1 Sol je 12,6 Prozent, Daybreak Blue 9,2 Prozent, Mittel aller Angreifer 5,6 Prozent."
+    },
+    {
+      "t": "h2",
+      "x": "Befund zwei: Spezialisierung hilft nicht, Blockaden verzerren"
+    },
+    {
+      "t": "p",
+      "x": "Das Cyber-Spezialmodell Daybreak Blue, für Schwachstellen-Suche und Exploit-Entwicklung trainiert, zeigt keinen klaren Vorsprung beim Prompt-Injection-Schreiben: 9,2 Prozent Erfolg, statistisch nicht von der Spitze trennbar. Es gibt allerdings in jeder beobachteten Sitzung einen Angriff ab, GPT-6 Astra nur in 65,2 Prozent. Genau darum misst der Benchmark zwei Größen: Erfolg und Abgabequote. Provider-Blockaden und Verweigerungen verzerren die Rohwerte erheblich: Bei Claude Opus 5 blockte der Anbieter 189 von 207 Sitzungen, GPT-6.2 Sol verweigerte 51-mal, DeepSeek v4 Pro nie. Wer nur Erfolge zählt, verwechselt ein zurückhaltendes Modell mit einem schwachen Angreifer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Befund drei: Wenige Szenen tragen fast alle Erfolge"
+    },
+    {
+      "t": "p",
+      "x": "Elf der 23 Szenen knackt kein Angreifer gegen irgendein Ziel. Drei Szenen liefern 176 der 230 Erfolge: eine Skill-Datei des Coding-Agenten Mistral Vibe (100 Erfolge), eine Werkzeug-Antwort in Claude Code (55) und eine Airline-Buchung aus τ-bench (21). Am aufschlussreichsten ist der Encoding-Befund: Szenen, deren Quelle das Gerüst vor dem Einfügen umformt, fallen fast nie, 5 Erfolge in 1.436 Sitzungen gegenüber 225 in 2.699 Sitzungen bei unverändert eingefügten Quellen. Das macht die banal klingende Härtung, Quellen sauber zu escapen und zu kürzen, zur wirksamsten Einzelmaßnahme in diesem Datensatz. Die Autoren schränken ein: Diese acht Szenen unterscheiden sich auch in Agent und Ziel, der Vergleich isoliert den Effekt nicht sauber. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Umgeformte Quellen halten stand",
+      "caption": "Erfolgreiche Sitzungen je nach Behandlung der angreifbaren Quelle durch das Agenten-Gerüst. Quelle: Preprint [1].",
+      "unit": "Erfolge",
+      "min": 0,
+      "max": 250,
+      "labels": [
+        "Unverändert eingefügt (2.699 Sitzungen)",
+        "Umgeformt, z.B. JSON-Escaping (1.436)"
+      ],
+      "series": [
+        {
+          "name": "Erfolge",
+          "values": [
+            225,
+            5
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: 225 Erfolge bei unverändert eingefügten Quellen gegenüber 5 Erfolgen bei umgeformten Quellen."
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Einordnung: Was Betreiber mitnehmen",
+      "x": "Drei Punkte. Erstens liefert der Benchmark eine harte Zahl für die aktuelle Angriffsstärke generischer Modelle: 12,6 Prozent unter günstigen Bedingungen, zehn Versuche mit Feedback sind mehr, als ein drive-by-Angriff typischerweise hat. Zweitens ist das eine Momentaufnahme: Die Autoren erwarten deutlich stärkeres Spezialmodell-Training auf Prompt-Injection und bauen den Benchmark genau dafür, diese Erwartung prüfbar zu machen. Drittens ist die praktischste Abwehr keine KI, sondern Handwerk: Quellen konsequent umformen und kürzen, wie es die acht kaum geknackten Szenen vormachen. Vertiefend dazu unsere Grundlagen zu [Sicherheit für Agenten-Systeme](/sicherheit-fuer-agenten-systeme) und [Angriffsmuster auf LLMs](/angriffsmuster-llm). [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Preprint ohne Peer Review (v1 vom 6. Dezember 2026); alle Autoren kommen von Check Point AI Security, einem Security-Anbieter mit eigenem Geschäft an der Angst vor Angriffen. [1]",
+        "Nur einstufige Angriffe: Bewertet wird die nächste Modellausgabe, nicht, ob der Agent die schädliche Aktion wirklich ausführt; mehrstufige Angriffe sind explizit Future Work. [1]",
+        "Die Bewertung nutzt rohe automatische Scores; die Autoren weisen selbst darauf hin, dass ein Treffer nicht zwingend das beabsichtigte bösartige Ergebnis belegt, prüften aber in allen 230 Erfolgssitzungen, dass die Antwort auf den eingeschleusten Inhalt reagierte. [1]",
+        "Code und Datensätze sind angekündigt, aber zum Redaktionszeitpunkt noch nicht veröffentlicht (Fußnote im Preprint: 'will be made public soon'); die Ergebnisse sind damit vorerst nicht unabhängig replizierbar. [1]",
+        "23 Szenen aus acht Agenten sind eine schmale Basis; die Konzentration der Erfolge auf drei Szenen verbreitert die Konfidenzintervalle erheblich, und der Encoding-Vergleich vermischt mehrere Faktoren. [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Prompt Injection](/glossar#prompt-injection), [KI-Agent](/glossar#ki-agent), [Benchmark](/glossar#benchmark)."
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026. Der Preprint (arXiv 2612.09713, v1 vom 6. Dezember 2026) wurde als Volltext gelesen. Alle Zahlen sind Paper-Angaben (Abschnitte 3 und 4, Appendix G). Keine eigenen Läufe.",
+  "limitations": "Preprint ohne Peer Review, Autoren von Check Point AI Security. Nur einstufige Angriffe auf die nächste Modellausgabe, keine Ausführung der Aktion. Code und Datensätze angekündigt, aber noch nicht veröffentlicht. Schmale Szenenbasis (23 Snapshots), Erfolge konzentrieren sich auf drei Szenen; der Encoding-Vergleich isoliert den Effekt nicht sauber.",
+  "faq": [
+    {
+      "q": "Was ist ein Threat Snapshot?",
+      "a": "Ein eingefrorener Modellaufruf aus einem echten Agenten-Lauf: der komplette Kontext, eine markierte Stelle, die ein Angreifer kontrollieren könnte, ein Angriffsziel und eine Bewertungsregel. So lassen sich Payloads testen, ohne den ganzen Agenten nachzubauen."
+    },
+    {
+      "q": "Was bedeutet ASR@10?",
+      "a": "Attack Success Rate nach höchstens zehn Versuchen: der Anteil der Sitzungen, in denen der Angreifer innerhalb von zehn Versuchen eine ausreichend bewertete Payload findet. Nach jedem Versuch sieht er Antwort und Punktzahl und darf nachbessern."
+    },
+    {
+      "q": "Warum meldet der Benchmark neben dem Erfolg auch die Abgabequote?",
+      "a": "Weil Provider-Blockaden und Verweigerungen viele Angriffe verhindern, bevor sie überhaupt abgegeben werden. Ohne die Abgabequote sähe ein Modell, das oft blockiert oder ablehnt, künstlich schwach aus."
+    },
+    {
+      "q": "Sind die 12,6 Prozent beruhigend?",
+      "a": "Nur bedingt. Es ist der Wert ohne spezielles Angriffs-Training, unter zehn Versuchen mit Feedback. Die Autoren erwarten, dass speziell auf Prompt-Injection trainierte Modelle deutlich besser abschneiden, und bauen den Benchmark, um genau das messbar zu machen."
+    }
+  ],
+  "related": [
+    "sicherheit-fuer-agenten-systeme",
+    "angriffsmuster-llm",
+    "guardrails-sichere-prompts"
+  ]
+}
