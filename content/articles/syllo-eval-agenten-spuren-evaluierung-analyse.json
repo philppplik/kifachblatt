@@ -1,0 +1,196 @@
+{
+  "slug": "syllo-eval-agenten-spuren-evaluierung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Syllo-Eval: Agenten an ihren Spuren messen",
+  "dek": "Ein neues Framework wertet KI-Agenten nachträglich anhand ihrer Spuren aus, ohne Eingriff in den Code. Bei 800.000 Token schlägt es die Vergleichs-Tools.",
+  "published": "2026-12-09T08:05:00+01:00",
+  "modified": "2026-12-09T08:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "agenten",
+    "evaluation",
+    "enterprise",
+    "observability",
+    "benchmark"
+  ],
+  "key_takeaways": [
+    "Firmen, die KI-Agenten auswerten wollen, stehen vor zwei Lücken: kein Überblick über passende Evaluierungs-Werkzeuge und Frameworks, die Eingriffe in den Agenten-Code verlangen. Ein neuer Ansatz wertet nachträglich die Spuren aus, die die Observability-Plattform ohnehin aufzeichnet. Relevant für alle, die Agenten im Betrieb prüfen müssen. [1]",
+    "Die Arbeit ordnet 93 öffentliche Evaluierungs-Frameworks in einer Taxonomie aus drei Frage-Ebenen: Welche Eingabe braucht das Werkzeug, wie kommt es daran, welche Plattform oder Instrumentierung verlangt es. [1]",
+    "Das eigene Framework Syllo-Eval liest die Spuren aus der vorhandenen Observability-Plattform (Arize Phoenix, OpenInference), ohne dass Agenten-Code geändert wird, und liefert neben klassischen Metriken Geschäfts-Metriken mit Audit-Anhang pro Score. [1]",
+    "Im Test mit vier Open-Source-Agenten auf drei Benchmarks stimmen die Urteile mit menschlichen Bewertungen überein (Spearman 0,77) und die Rangfolgen mit Referenz-Labels (Kendall-Tau bis 1,00). [1]",
+    "Bei 800.000 Token langen Abruf-Kontexten findet Syllo-Eval 94,5 Prozent der Gold-Dokumente und bewertet alle 41 Listen; das beste Vergleichs-Framework schafft nur 49,4 Prozent und lässt 16 Listen unbewertet. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Eine Spurensicherung an einer Laufzeit-Bahn eines Agenten, daneben eine Lupe über einzelnen Schritten; Kennzahlen 93 eingeordnete Frameworks und 94,5 Prozent Gold-Recall bei 800k Token.",
+    "caption": "Auswertung ohne Eingriff: Syllo-Eval liest die Spuren, die der Agent ohnehin hinterlässt [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Evaluating Enterprise Agents From the Traces They Leave (Preprint, v1)",
+      "publisher": "arXiv (Martini, Rossi, Triefenbach u.a.; Syllotips, Rom)",
+      "url": "https://arxiv.org/abs/2612.05459",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Syllo-Eval auf GitHub (im Preprint verlinkter Code)",
+      "publisher": "GitHub (Syllotips)",
+      "url": "https://arxiv.org/abs/2612.05459v1",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "EnterpriseRAG-Bench und WixQA (verwendete Benchmarks, im Preprint referenziert)",
+      "publisher": "arXiv (Sun et al. 2026; Cohen et al. 2025)",
+      "url": "https://arxiv.org/abs/2612.05459",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer [Modelle und Agenten evaluieren](/modelle-und-agenten-evaluieren) will, stößt in der Praxis auf zwei Hürden: Es gibt keinen strukturierten Überblick, welches der Dutzenden Evaluierungs-Frameworks zur eigenen Situation passt, und viele Frameworks verlangen Eingriffe in den Agenten selbst, etwa eingebautes Tracing im Code. Ein Team der Firma Syllotips aus Rom schlägt in einem Preprint vom 3. Dezember 2026 für beides eine Lösung vor: eine Taxonomie von 93 öffentlichen Evaluierungs-Frameworks und ein eigenes Framework namens Syllo-Eval, das Agenten nachträglich anhand der Spuren bewertet, die ihre Laufzeit ohnehin hinterlässt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Taxonomie: drei Fragen zum passenden Werkzeug"
+    },
+    {
+      "t": "p",
+      "x": "Die 93 Frameworks werden entlang dreier Frage-Ebenen geordnet. Erstens: Welche Eingabe verlangt das Werkzeug, fertige Antworten oder ganze Trajektorien, also die vollständige Folge von Schritten, Werkzeugaufrufen und Zwischenständen. Zweitens: Wie kommt das Framework an diese Eingabe, über hochgeladene Samples, einen Endpunkt, ein bestimmtes Agenten-Framework oder Instrumentierung im Code. Drittens: familienspezifische Zusatzanforderungen wie Plattform, Protokoll oder Zugriff auf den Agenten. Das Ergebnis ist eine Landkarte: Wer nur Logdateien seiner Observability-Plattform hat, landet in der Familie der nachträglich auswertenden Werkzeuge; wer den Agenten ohnehin neu baut, kann framework-eigene Evaluation nutzen. Eine bloße Nachrichtenliste gilt dabei ausdrücklich nicht als Trajektorie. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Syllo-Eval: Auswertung aus der Observability-Plattform"
+    },
+    {
+      "t": "p",
+      "x": "Das eigene Framework sitzt in der Kategorie der unabhängigen, spurenbasierten Werkzeuge: Es liest die Lauf-Spuren direkt aus der vorhandenen Observability-Plattform (im Test Arize Phoenix über OpenInference), ohne dass eine Zeile Agenten-Code geändert wird. Neben klassischen Metriken wie Kontext-Präzision, Kontext-Recall und Antwort-Korrektheit bietet es geschäftsnahe Metriken und hängt an jeden Score Metadaten für die Nachprüfung an, also Auditierbarkeit auf Einzelurteils-Ebene. Eine Design-Entscheidung trägt dabei besonders: Statt die ganze Spur in einen Judge zu laden, bewertet das Framework jedes Dokument und jede Behauptung einzeln (per-item) beziehungsweise liest gezielt nur die Abschnitte, auf die es sich bezieht. So bleiben Spuren auswertbar, die länger sind als das Kontextfenster eines Judges. Der Code ist öffentlich. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Test: vier Agenten, drei Benchmarks"
+    },
+    {
+      "t": "p",
+      "x": "Getestet wird mit vier Open-Source-Agenten: einem Low-Code-ReAct-Agenten in Dify, der sich gar nicht instrumentieren lässt, einem CodeAgent aus Hugging Faces smolagents, dem Deep-Research-Agenten aus LangChains Deep-Agents-Bibliothek und dem Tool-Calling-Agenten aus τ²-bench. Jeder läuft mit zwei Modellen (GPT 6.1 Sol und DeepSeek-V4.1-Flash-0910). Als Benchmarks dienen EnterpriseRAG-Bench (rund 500.000 Dokumente, 500 Fragen mit Gold-Antworten), WixQA (6.221 Hilfeartikel, 400 Support-Anfragen) und τ²-bench Retail (114 Kundenservice-Aufgaben, 912 Trajektorien). Verglichen wird mit DeepEval, LangChains OpenEvals und AgentEvals; alle Werkzeuge bewerten dieselben Spuren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Befund eins: Übereinstimmung mit Menschen und Labels"
+    },
+    {
+      "t": "p",
+      "x": "Die Antwort-Bewertungen stimmen mit menschlichen Noten überein (Spearman 0,77 über den Test; die Annotatoren untereinander liegen auf ERB bei 0,84). Ohne Referenz-Labels reproduzieren die Abruf-Metriken die Rangfolge der Label-basierten Referenzen exakt (Kendall-Tau 1,00 auf ERB, 0,87 auf WixQA, wo die betroffenen Paare rechnerisch fast gleichauf liegen). Wird die Hälfte der Suchtreffer durch Zufallsdokumente ersetzt, fällt die Kontext-Präzision um 40 Prozent, fast so stark wie die Referenz (40 Prozent) und NDCG@10 (43 Prozent). Die Plan-Bewertung sagt den Aufgabenerfolg auf τ²-bench besser vorher als die Vergleichs-Frameworks. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Befund zwei: Lange Kontexte trennen die Werkzeuge"
+    },
+    {
+      "t": "p",
+      "x": "Am deutlichsten fällt der Unterschied bei langen Abruf-Listen aus: 41 Fragen mit 80 beziehungsweise 320 Dokumenten (rund 200.000 beziehungsweise 800.000 Token). Bei 800.000 Token findet Syllo-Eval im Single-Call-Modus 94,5 Prozent der Gold-Dokumente und bewertet alle 41 Listen; DeepEval kommt auf 49,4 Prozent, weil es 16 der 41 Listen gar nicht mehr bewertet, unbewertete Listen zählen als null. Zugleich hält Syllo-Eval die Verunreinigung niedrig: Von den als relevant akzeptierten Nicht-Gold-Dokumenten sind es bei 800.000 Token null (Single-Call) beziehungsweise drei (per-item), bei DeepEval 24. Die Übereinstimmung der Fakten-Prüfung bleibt über alle Kontextlängen hoch (Kappa 0,92 bis 0,97 gegenüber 0,74 bis 0,77 bei OpenEvals). [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Gold-Dokumente bei 800.000 Token Kontext",
+      "caption": "Anteil wiedergefundener Gold-Dokumente in Prozent, 41 ERB-Fragen mit 320 Dokumenten. DeepEval bewertet nur 25 der 41 Listen; unbewertete Listen zählen als null. Quelle: Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 100,
+      "labels": [
+        "Syllo-Eval Single-Call",
+        "Syllo-Eval per-item",
+        "DeepEval"
+      ],
+      "series": [
+        {
+          "name": "Gold-Recall",
+          "values": [
+            94.5,
+            88.7,
+            49.4
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Syllo-Eval Single-Call findet 94,5 Prozent der Gold-Dokumente, per-item 88,7 Prozent, DeepEval 49,4 Prozent."
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Verunreinigung: fälschlich akzeptierte Dokumente",
+      "caption": "Anzahl als relevant akzeptierter Nicht-Gold-Dokumente bei 800.000 Token Kontext. Quelle: Preprint [1].",
+      "unit": "Dokumente",
+      "min": 0,
+      "max": 26,
+      "labels": [
+        "Syllo-Eval Single-Call",
+        "Syllo-Eval per-item",
+        "DeepEval"
+      ],
+      "series": [
+        {
+          "name": "Nicht-Gold akzeptiert",
+          "values": [
+            0,
+            3,
+            24
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Syllo-Eval Single-Call akzeptiert null Nicht-Gold-Dokumente, per-item drei, DeepEval 24."
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Einordnung: Was Firmen mitnehmen können",
+      "x": "Drei Punkte für die Praxis. Erstens die Taxonomie als Auswahlhilfe: Die erste Frage ist nicht, welches Framework das beste ist, sondern welche Eingaben es verlangt und ob man die liefern kann, ohne den Agenten anzufassen. Zweitens der Audit-Gedanke: Ein Score, dem die zugehörigen Spur-Abschnitte beiliegen, lässt sich von Fachleuten nachprüfen, das ist in regulierten Abläufen mehr wert als eine nackte Zahl. Drittens Vorsicht bei der Quelle: Syllo-Eval wird von der Firma Syllotips gebaut, deren Mitarbeiter an der Studie beteiligt sind; die Ergebnisse sind plausibel dokumentiert, aber eine unabhängige Replikation steht aus. Für den Einstieg in das Thema passt auch unsere Anleitung zu [Evals statt Bauchgefühl](/evals-statt-bauchgefuehl). [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Preprint ohne Peer Review (v1 vom 3. Dezember 2026); das vorgestellte Framework stammt von Syllotips, und die Autorenliste verbindet genau diese Firma mit Sapienza-Universität Rom, UC Berkeley und Intesa Sanpaolo. Das ist ein Interessenkonflikt, auch wenn die Vergleiche nachvollziehbar dokumentiert sind. [1]",
+        "Nur vier Agenten und drei Benchmarks, davon zwei aus dem RAG-Bereich; die Aussagen zu Plan-Metriken beruhen auf einer Domäne (Kundenservice Retail). [1]",
+        "Die menschliche Vergleichsbasis ist klein: Antwort-Noten wurden nur auf einer Teilmenge von ERB erhoben; bei τ²-bench dient der Benchmark-Reward als Referenz. [1]",
+        "Die 800k-Ergebnisse hängen an der Zählweise: Unbewertete Listen des Vergleichs-Frameworks zählen als null, was die Autoren offenlegen, was den Abstand aber vergrößert. [1]",
+        "Die Taxonomie erhebt Vollständigkeitsanspruch (93 Frameworks), spiegelt aber den Stand zum Redaktionsschluss; neue Werkzeuge erscheinen laufend. [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[KI-Agent](/glossar#ki-agent), [Evals](/glossar#evals), [RAG](/glossar#rag), [Benchmark](/glossar#benchmark)."
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026. Das Preprint (arXiv 2612.05459, v1 vom 3. Dezember 2026) wurde als Volltext gelesen. Alle Zahlen sind Paper-Angaben (Tabellen 3 bis 5, Abschnitte 3 bis 5). Keine eigenen Läufe.",
+  "limitations": "Preprint ohne Peer Review. Das vorgestellte Framework stammt von Syllotips, dessen Mitarbeiter an der Studie beteiligt sind; eine unabhängige Replikation steht aus. Vier Agenten, drei Benchmarks, kleine menschliche Vergleichsbasis. Der Vorsprung bei 800.000 Token hängt teils an der Null-Zählweise für unbewertete Listen des Vergleichs-Frameworks.",
+  "faq": [
+    {
+      "q": "Was ist eine Agenten-Trajektorie?",
+      "a": "Die vollständige Spur eines Laufs: Schritte, Werkzeugaufrufe und Zwischenstände, etwa als OpenTelemetry-Spans oder Einträge einer Observability-Plattform. Eine reine Nachrichtenliste ist nach Definition der Arbeit keine Trajektorie."
+    },
+    {
+      "q": "Was heißt post-hoc-Evaluierung?",
+      "a": "Die Auswertung erfolgt nachträglich anhand der aufgezeichneten Spuren, ohne dass der Agent geändert oder mit Test-Code versehen wird. Das erlaubt die Prüfung von Agenten, die im Betrieb laufen oder sich gar nicht instrumentieren lassen."
+    },
+    {
+      "q": "Warum schneiden klassische Frameworks bei langen Kontexten schlechter ab?",
+      "a": "Viele laden die ganze Spur oder Dokumentliste in einen Judge. Bei 800.000 Token sprengt das deren Kontextfenster, Listen bleiben unbewertet. Syllo-Eval bewertet einzeln und liest nur die Abschnitte, die es für ein Urteil braucht."
+    },
+    {
+      "q": "Ist Syllo-Eval frei verfügbar?",
+      "a": "Ja, der Code ist laut Preprint öffentlich auf GitHub. Zu beachten ist, dass das Framework von der Firma Syllotips stammt, deren Mitarbeiter an der Studie beteiligt sind."
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "evals-statt-bauchgefuehl",
+    "lhtb-2-langzeit-agenten-benchmark"
+  ]
+}
