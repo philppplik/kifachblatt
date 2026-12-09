@@ -1,0 +1,136 @@
+{
+ "slug": "news-ueberblick-mittag-2026-12-09",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2026-12-09T09:53:00+01:00",
+ "modified": "2026-12-09T09:53:00+01:00",
+ "author": "philipp-paulik",
+ "sources": [
+  {
+   "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
+   "publisher": "arXiv; Sungyeon Kim, Kevin Cheang, Murali Krishna Ramanathan, Anoop Deoras (im Preprint gedruckt: Amazon)",
+   "url": "https://arxiv.org/abs/2612.12493",
+   "accessed": "2026-12-09"
+  },
+  {
+   "title": "Adaptive Contextual Calibration for Demonstration Shortcuts in In-Context Learning",
+   "publisher": "arXiv; Ruixuan Sun (im Preprint gedruckt: Jilin University, Changchun), Fausto Giunchiglia (im Preprint gedruckt: University of Trento), Rui Song (im Preprint gedruckt: Jilin University, Changchun)",
+   "url": "https://arxiv.org/abs/2612.12704",
+   "accessed": "2026-12-09"
+  },
+  {
+   "title": "Forth-and-Back: Experiential Learning for Self-Evolving Agents through Back-Propagated Failure Attribution",
+   "publisher": "arXiv; Jiaxi Li u. a. (im Preprint gedruckt: University of Georgia)",
+   "url": "https://arxiv.org/abs/2612.12383",
+   "accessed": "2026-12-09"
+  }
+ ],
+ "tags": [
+  "Forschung",
+  "Agenten",
+  "Methodik",
+  "In-Context-Learning",
+  "arXiv"
+ ],
+ "title": "Kontext-Lesezeichen, Kalibrier-Netz, Fehler-Backpropagation",
+ "dek": "Drei Preprints zu wiederherstellbarer Kontext-Kompression, lernender Kalibrierung von In-Context-Lernen und rückwärts verfolgter Fehlerattribution bei Agenten.",
+ "key_takeaways": [
+  "Laut Preprint macht Context Bookmarking die Kompression langer Agenten-Verläufe wiederherstellbar: Jede entfernte Beobachtung bleibt über einen deterministischen Zeiger exakt abrufbar, und mit 32K aktivem Kontext schlägt der Agent auf drei von vier Benchmarks sein 200K-Pendant.",
+  "Laut Preprint lernt ein leichtgewichtiges Netz (ACC) die Kalibrierung von In-Context-Vorhersagen aus mehrskaligen Fenster-Verteilungen, mit theoretisch engerer Fehlerschranke; der Zugewinn hängt stark von Aufgabe und Modellgröße ab und schrumpft bei starken Modellen auf knapp einen Prozentpunkt.",
+  "Laut Preprint gewinnen selbstlernende Agenten durch rückwärts verfolgte Fehlerattribution: bis zu 10,3 Punkte auf WebArena-verified und 12,0 Punkte auf AppWorld über den stärksten Baselines; die Attribution selbst ist nur indirekt über den Aufgabenerfolg bewertet."
+ ],
+ "hero": {
+  "alt": "Zweigeteilte Szene in Pflaume und Salbei: oben ein Band, das an einer Stelle zu einem Lesezeichen zusammengezogen ist und danach weiterläuft, unten drei Punkte, die durch einen zurückbiegenden Pfeil verbunden sind, daneben ein kleiner Kreis auf einer Achse. Schematischer Themenhero ohne Messwerte.",
+  "caption": "Drei Preprints: Kontext-Kompression, die entfernte Beobachtungen exakt zurückholt, ein Netz, das In-Context-Vorhersagen kalibriert, und Agenten, die Fehler rückwärts zum Ursprung verfolgen. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+  "credit": "Eigene Illustration",
+  "ai_generated": false
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 9. Dezember 2026, 09:49 Uhr (arXiv-Seiten vollständig gelesen). Drei Preprints aus der aktuellen arXiv-Neuliste (alle vom 8. Dezember: 2612.12493, 2612.12704, 2612.12383) handeln von Agenten, die mit ihrem Kontext haushalten, und von Modellen, deren Antworten verlässlicher werden: verlustfrei wiederherstellbare Kontext-Kompression, eine lernende Kalibrierung für In-Context-Lernen und ein Agenten-Framework, das Fehler wie bei der Backpropagation rückwärts zu ihren Ursachen verfolgt."
+  },
+  {
+   "t": "h2",
+   "x": "Kontext-Kompression: Laut Preprint lassen sich gelöschte Agenten-Beobachtungen verlustfrei zurückholen"
+  },
+  {
+   "t": "callout",
+   "title": "32K schlägt 200K",
+   "x": "Laut Preprint löst der gleiche Agent mit 32K aktivem Kontext und wiederherstellbarer Kompression auf drei von vier Benchmarks mehr Aufgaben als mit dem vollen 200K-Fenster (SWE-bench Verified 72,6 gegenüber 71,2 Prozent, TerminalBench 2 48,3 gegenüber 43,8, BrowseComp-Plus 73,4 gegenüber 55,8)."
+  },
+  {
+   "t": "p",
+   "x": "Vier Autoren (im Preprint gedruckt: Amazon) stellen Context Bookmarking vor, ein trainingsfreies Rahmenwerk für Langzeit-Agenten, deren Nachrichtenverläufe wiederholt das Kontextfenster sprengen. Bisherige Kompression ist schnell, aber verlustbehaftet, Gedächtnis-Ansätze holen nur ungefähr Passendes zurück. Context Bookmarking komprimiert in einer gestuften Kaskade nach steigendem semantischem Preis und hinterlegt jede entfernte Beobachtung unter einem deterministischen Zeiger, den ein einziger Werkzeugaufruf exakt wiederherstellt."
+  },
+  {
+   "t": "p",
+   "x": "Auf vier Langzeit-Benchmarks (SWE-bench Verified und Pro, TerminalBench 2, BrowseComp-Plus, jeweils mit Sonnet 4.5) liegt das Verfahren laut Preprint über der stärksten verlustbehafteten Baseline: um 1,2 und 0,1 Prozentpunkte auf den SWE-Benchmarks und um 5,6 beziehungsweise 3,9 Punkte auf TerminalBench 2 und BrowseComp-Plus, deren Beobachtungen flüchtig sind, also nach der Kompression nicht erneut aus der Umgebung abrufbar. Die Kosten liegen laut Preprint auf jedem Benchmark unter denen der stärksten Baseline, auf beiden SWE-Benchmarks unter einem Drittel der Observation-Masking-Variante, bei etwa halb so vielen Werkzeugaufrufen wie Context-Folding."
+  },
+  {
+   "t": "p",
+   "x": "Grenzen nennt der Preprint selbst: Die im aktiven Kontext verbleibenden Zusammenfassungen sind weiterhin verlustbehaftet, nur der Zeiger-Abruf ist exakt; das Verfahren setzt Modelle voraus, die dem Branch- und Lade-Protokoll folgen; in persistenten Umgebungen wie Code-Repositories, wo Dateien erneut gelesen werden können, ist die Wiederherstellbarkeit weniger entscheidend als in flüchtigen. Zum Verhalten: Auf BrowseComp-Plus kamen 72 Prozent der Abrufe direkt im ersten Zug nach einer Branch-Rückkehr, und 81 Prozent der Seitenabrufe betrafen Seiten, die der Benchmark als Beleg oder Antwort markiert."
+  },
+  {
+   "t": "h2",
+   "x": "In-Context-Lernen: Laut Preprint kalibriert ein kleines Netz die Abkürzungen weg, die Modelle bei Beispielen nehmen"
+  },
+  {
+   "t": "callout",
+   "title": "Neun Datensätze, drei Modellfamilien",
+   "x": "Laut Preprint erzielt die Adaptive Contextual Calibration auf neun Kalibrierungsdatensätzen und Modellen von 1 bis 14 Milliarden Parametern die höchsten Durchschnittswerte; selbst auf dem stärksten Modell (Qwen3-14B) bleibt ein Zugewinn von knapp einem Prozentpunkt."
+  },
+  {
+   "t": "p",
+   "x": "Ruixuan Sun (im Preprint gedruckt: Jilin University, Changchun), Fausto Giunchiglia (im Preprint gedruckt: University of Trento) und Rui Song (im Preprint gedruckt: Jilin University, Changchun) gehen gegen eine bekannte Schwäche des In-Context-Lernens vor: Modelle reagieren empfindlich auf die Zusammensetzung der Beispiele und liefern verzerrte, instabile Vorhersagen. Bisherige Kalibrierung stabilisiere die marginale Labelverteilung mit festen Schablonen oder statischen Priorverteilungen, schreiben die Autoren, und verliere bei komplexen Prompts. Ihr Ansatz ACC lernt die Kalibrierung stattdessen mit einem leichtgewichtigen neuronalen Netz: Ein gleitendes Fenster zerlegt jede Testinstanz in Abschnitte innerhalb und außerhalb des Fensters, das Modell liefert für beide getrennte Wahrscheinlichkeitsverteilungen, und ein Netz lernt daraus die Kalibrierungsabbildung."
+  },
+  {
+   "t": "p",
+   "x": "Der Preprint liefert auch eine theoretische Analyse: Weil ACC nichtlinear fittet, gilt laut Autoren eine engere Fehlerschranke als bei den als linear beschriebenen Vergleichsverfahren. Experimentell hängt der Nutzen stark von der Aufgabe ab: Auf einfachen Datensätzen wie sst2, wo die Baselines ohnehin über 90 Prozent liegen, bleiben die Unterschiede zwischen allen Kalibrierverfahren klein (rund zwei bis vier Prozentpunkte); auf schwierigen Aufgaben wie ANLI sind die Zugewinne deutlich. Mit wachsender Modellgröße schrumpfen die Kalibrierungsgewinne, bei einzelnen Verfahren bis ins Negative, während ACC auch auf dem stärksten Modell noch knapp einen Prozentpunkt gewinnt."
+  },
+  {
+   "t": "p",
+   "x": "Zur Robustheit: Das Halbieren des Trainingsdatensatzes bis auf ein Achtel kostet laut Preprint höchstens einen Prozentpunkt Leistung, und ACC bleibt in allen Einstellungen über dem unkalibrierten In-Context-Lernen; empfindlicher reagiert das Verfahren auf die Fenstergröße als auf die Datenmenge. Ablationen zeigen, dass das Entfernen jeder einzelnen Merkmalsgruppe (Fensterstruktur, Konfidenz, Konsistenz, Kreuzaufmerksamkeit) die Leistung senkt. Grenzen: Die Auswertung umfasst drei Modellfamilien von 1 bis 14 Milliarden Parametern und neun überwiegend klassische Klassifikationsdatensätze; die Verträglichkeit einzelner Kalibrierstrategien ist laut Autoren modellspezifisch, und ACC wird je Datensatz trainiert, die Übertragbarkeit wurde an zwei verwandten Toxizitätsaufgaben geprüft."
+  },
+  {
+   "t": "h2",
+   "x": "Selbstlernende Agenten: Laut Preprint zahlt es sich aus, Fehler rückwärts zu ihrem Ursprung zu verfolgen"
+  },
+  {
+   "t": "callout",
+   "title": "Bis zu 12,0 Punkte",
+   "x": "Laut Preprint gewinnt Forth-and-Back gegenüber den stärksten Baselines bis zu 10,3 Prozentpunkte Aufgabenerfolg auf WebArena-verified sowie 12,0 und 7,9 Punkte bei Aufgaben- und Szenarioabschluss auf AppWorld."
+  },
+  {
+   "t": "p",
+   "x": "Ein Team um Jiaxi Li (im Preprint gedruckt: University of Georgia) kritisiert an bisherigen selbstlernenden Agenten: Sie destillieren vor allem erfolgreiche Trajektorien oder analysieren Fehler nur pauschal, ohne sie zu ihrer Ursache zurückzuverfolgen oder ihre Ausbreitung über Ausführungsschritte zu untersuchen. Forth-and-Back induziert wiederverwendbare Fertigkeiten aus Erfolgen und verfolgt Fehler rückwärts durch die Schritte, inspiriert von der Backpropagation: Aus der Diskrepanz zwischen erwartetem und beobachtetem Ergebnis wird der früheste verantwortliche Schritt gesucht, und die Attribution steuert dann die Reparatur defekter Fertigkeiten sowie gespeicherte Hinweise, wann eine Fertigkeit aufzurufen oder eine Aktion zu wählen ist."
+  },
+  {
+   "t": "p",
+   "x": "Auf WebArena-verified verbessert das Framework die stärkste Baseline laut Preprint um 5,6 Prozentpunkte bei Modellen mit geschlossenen Gewichten und 4,9 Punkte bei offenen Modellen; die rückwärtige schrittweise Verfolgung führt demnach auch zu höheren nachgelagerten Erfolgsraten als alternative Attributionsstrategien. Die Vergleichsgruppe umfasst die Ansätze Vanilla, AWM, ASI und CER, auf AppWorld läuft die Auswertung über die offiziellen Splits Test-Normal und Test-Challenge, Letzterer mit mindestens einer im Training nicht vorkommenden App."
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren benennen drei Grenzen: Die Auswertung auf WebArena-verified beschränkt sich auf Aufgaben innerhalb einer Website, websiteübergreifende Aufgaben sind ausgenommen; wechselwirkende Fehler mit mehreren Endausgängen werden nicht explizit geprüft; und weil es keine Referenzannotationen für den entscheidenden Fehlschritt gibt, wird die Attribution nur indirekt über den späteren Aufgabenerfolg bewertet. Ethische Hinweise: Die Experimente laufen in Benchmark-Umgebungen, ein produktiver Einsatz selbstlernender Agenten bräuchte laut Preprint zusätzliche Sicherheits- und Datenschutzvorkehrungen."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was unterscheidet Context Bookmarking von Agenten-Gedächtnis?",
+   "a": "Gedächtnis-Ansätze speichern Vergangenheit extern und suchen darin ungefähr, die Rückgabe kann vom Original abweichen. Laut Preprint bleibt bei Context Bookmarking jede entfernte Beobachtung über einen deterministischen Zeiger bitgenau abrufbar; verlustbehaftet bleiben nur die Zusammenfassungen im aktiven Kontext."
+  },
+  {
+   "q": "Was ist Kalibrierung beim In-Context-Lernen?",
+   "a": "Die nachträgliche Korrektur der Wahrscheinlichkeiten, die ein Modell aus den Prompt-Beispielen ableitet, damit Vorhersagen nicht von der Beispielauswahl verzerrt werden. Laut Preprint lohnt sich das vor allem bei schwierigen Aufgaben und kleineren Modellen; bei starken Modellen und einfachen Aufgaben bleibt der Effekt klein."
+  },
+  {
+   "q": "Was heißt rückwärtige Fehlerattribution bei Agenten?",
+   "a": "Statt einen Fehlschlag nur als Ganzes zu werten, wird schrittweise zurückverfolgt, welcher früheste Schritt die Abweichung verursacht hat, ähnlich wie Backpropagation den Fehler durch ein Netz zurückführt. Laut Preprint lassen sich so defekte Fertigkeiten gezielt reparieren; eine direkte Prüfung der Attributionsgenauigkeit fehlt allerdings noch."
+  }
+ ],
+ "related": [
+  "agent-skills-aaif-uebergabe",
+  "coding-agenten-alltag"
+ ]
+}
