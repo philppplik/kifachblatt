@@ -268,7 +268,8 @@ def article_page(a, shell_top, shell_bottom, arts):
              '<meta property="article:published_time" content="%s"><meta property="article:modified_time" content="%s"><meta property="article:author" content="%s"><meta property="article:section" content="%s">') % (esc(h['alt']), a['published'], a['modified'], AUTHOR_URL, SECTIONS[a['section']])
     extra += ''.join('<meta property="article:tag" content="%s">' % esc(t) for t in a['tags'])
     out = [head(a['title'] + ' | KI Fachblatt', a['dek'], url, extra, 'article', BASE + img, jsonld(a)), shell_top]
-    cap = esc(h['caption']) + ((' · ' + esc(h['credit'])) if h.get('credit') else (' · Illustration: KI-generiert' if h.get('ai_generated') else ''))
+    _dup = bool(h.get('credit')) and h['credit'].startswith('Eigene Grafik') and 'Eigene Grafik' in h['caption']
+    cap = esc(h['caption']) + ((' · ' + esc(h['credit'])) if h.get('credit') and not _dup else (' · Illustration: KI-generiert' if h.get('ai_generated') else ''))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(mod))) if mod != pub else ''
     out.append('<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/thema/%s">%s</a></nav>' % (a['section'], SECTIONS[a['section']]))
     out.append('<article itemscope itemtype="https://schema.org/%s"><div class="art-head"><div class="kicker">%s</div><h1 itemprop="headline">%s</h1><p class="deck">%s</p>' % (TYPES[a['type']], SECTIONS[a['section']], esc(a['title']), esc(a['dek'])))
