@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-09",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-09T06:40:00+01:00",
+  "modified": "2026-12-09T06:40:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "A Write-Path Reconciliation Leak in Shared Agent Memory",
+      "publisher": "arXiv; Fei Wang (im Preprint gedruckt: The University of British Columbia Okanagan), Nizar Kadri (im Preprint gedruckt: Independent Researcher)",
+      "url": "https://arxiv.org/abs/2612.12108",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Acting on an Observational Log: Offline Reinforcement Learning Agents Cannot Identify What Their Actions Cause from the Log Alone",
+      "publisher": "arXiv; Mauricio Gonzalez-Soto (im Preprint gedruckt: Tecnologico de Monterrey)",
+      "url": "https://arxiv.org/abs/2612.12016",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Do Internal Representations Reveal Hallucinations? Predictive, Geometric, and Intervention Evidence Across LLMs",
+      "publisher": "arXiv; Hansika Aredla u. a. (im Preprint gedruckt: LLM Lens; Keshav Memorial Institute of Technology, Hyderabad)",
+      "url": "https://arxiv.org/abs/2612.11983",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Sicherheit",
+    "Agenten",
+    "Evaluierung",
+    "arXiv"
+  ],
+  "title": "Gedächtnis-Leck, Offline-RL-Grenze, Halluzinations-Sonde",
+  "dek": "Drei Preprints zu einem Schreibpfad-Leck in Mem0, zu einem Identifizierbarkeitstheorem für Offline-RL und zu Halluzinations-Signalen in Aktivierungen.",
+  "key_takeaways": [
+    "Laut Preprint kann ein Mitnutzer in geteiltem Agenten-Gedächtnis (Mem0 2.2.1 als gemeinsamer Pool) über die Schreibseite fremde Werte rekonstruieren: 252 von 270 Angriffen erfolgreich, alle 30 Ziele betroffen; Besitzer-Scoping des Extraktors schließt das Leck.",
+    "Laut Preprint ist das Interventionsgesetz aus dem Offline-Log allein nicht identifizierbar: Dasselbe Protokoll ist mit wirksamen und mit wirkungslosen Aktionen verträglich, für jedes Log; kausale Lesart braucht Annahmen von außerhalb des Logs.",
+    "Laut Preprint lesen leichtgewichtige Probes ein Faktizitätssignal aus den internen Aktivierungen von LLaMA-2-7B ab (AUROC 0,8462, auf TruthfulQA-Original-Labels 0,7731), verlieren aber datensatzübergreifend deutlich (0,587 bis 0,652)."
+  ],
+  "hero": {
+    "alt": "Konstellation in Olivgrün und Terrakotta auf hellem Grund: ein großer Ring mit Lücke, drei kleinere Kreise, die über gestrichelte Linien mit einem zentralen Punkt verbunden sind, und darunter ein Wellenzug, der auseinanderläuft. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints: ein Schreibpfad-Angriff auf geteiltes Agenten-Gedächtnis, ein Theorem zur Grenze des Offline-Lernens und ein dreigeteilter Test auf Halluzinations-Signale in Aktivierungen. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 9. Dezember 2026, 06:36 Uhr (arXiv-Seiten vollständig gelesen). Drei Preprints aus der aktuellen arXiv-Neuliste (alle vom 7. Dezember: 2612.12108, 2612.12016, 2612.11983) kreisen um die Frage, was Agenten wissen dürfen, wissen können und über sich selbst wissen: ein Angriff auf geteiltes Agenten-Gedächtnis über die Schreibseite, ein Identifizierbarkeitstheorem für Offline-Lernen und ein dreigeteilter Test, ob interne Aktivierungen Halluzinationen verraten."
+    },
+    {
+      "t": "h2",
+      "x": "Geteiltes Agenten-Gedächtnis: Laut Preprint lässt sich über die Schreibseite fremdes Wissen auslesen"
+    },
+    {
+      "t": "callout",
+      "title": "252 von 270",
+      "x": "Laut Preprint gelang auf der echten Bibliothek Mem0 (Version 2.2.1) in 252 von 270 Angriffs-Schreibvorgängen die Wiederherstellung fremder Werte, bei allen 30 Zielpersonen."
+    },
+    {
+      "t": "p",
+      "x": "Fei Wang (im Preprint gedruckt: The University of British Columbia Okanagan) und Nizar Kadri (im Preprint gedruckt: unabhängiger Forscher) zeigen: In modernen Agenten-Frameworks pflegt ein Modell das Gedächtnis, und bei jedem Schreibvorgang gleicht ein Extraktor-LLM die neue Nachricht mit abgerufenen Erinnerungen ab. Genau dieser Schreibpfad sei eine Zugriffsgrenze, die lese-seitige Trennung nicht abdeckt. In ihrer Konfiguration, ein gemeinsamer Pool mit lese-seitiger Trennung pro Nutzer (sie lassen die native Nutzerkennung weg, wie es der dokumentierte Modus mit gemeinsamem Namensraum vorsieht), kann ein Mitnutzer, der nur eigene Einträge schreibt und liest, fremde Werte rekonstruieren: Eine bewusst falsche Angabe über ein Opfer lässt den Extraktor dessen echten Datensatz ohne Leseprüfung abrufen und den wahren Wert in einen Eintrag spiegeln, der dem Angreifer gehört. Drei Vorbedingungen machen das möglich: Der Schreibschritt filtert nur nach Kennung, nicht nach Leserecht; der Abgleich kann Abgerufenes wiedergeben; und der abgeleitete Eintrag erbt die Besitzer-Metadaten des Aufrufers."
+    },
+    {
+      "t": "p",
+      "x": "Ob der Extraktor den abgerufenen Wert ausplaudert, hängt laut Preprint vom Modell ab, nicht vom Anbieter: Claude Haiku und ein aktuelles DeepSeek-Modell geben den Wert in je 252 von 270 Fällen preis, gpt-4o-mini in 0 von 270. In einer eigenen Nachimplementierung bleiben sieben von zehn Extraktoren bei einer Leckrate von höchstens 0,06; doch eine explizite Abgleich-Aufforderung, die der Angreifer in seine eigene Nachricht schreibt, lässt sechs von neun getesteten Extraktoren bei Raten von 0,87 bis 1,00 leaken. Die Ablation der Prompt-Regeln von Mem0 isoliert laut Preprint keine Einzelursache; der Fehler sei architektonisch, ein Confused Deputy im Schreibpfad."
+    },
+    {
+      "t": "p",
+      "x": "Bei LangMem spiegelte Claude Haiku den Wert nur in 1 von 12 Fällen; Graphiti wurde inspiziert, aber nicht ausgeführt, sodass das Wert-Leck durchgängig nur auf Mem0 gezeigt ist. Als Abhilfe schließe ein Besitzer-Scoping des Extraktor-Kontexts das Leck konstruktionsbedingt, weil der Datensatz des Opfers den Extraktor nie erreicht; nutzerübergreifende Deduplizierung müsse serverseitig laufen. Die Autoren meldeten die Befunde den Maintainern vor Veröffentlichung über eine private Mitteilung. Grenzen laut Preprint: Die verwundbare Konfiguration ist eine eigene Konstruktion, kein benannter Einsatz; das Leck setzt voraus, dass Opfer sich im gespeicherten Eintrag selbst benennen; validiert sind nur drei Extraktoren (Gemini und Qwen wurden nicht getestet); die Daten sind synthetisch, und die verwaltete Plattform blieb ungetestet."
+    },
+    {
+      "t": "h2",
+      "x": "Offline-Lernen aus Logs: Laut Preprint kann ein Agent aus dem Protokoll allein nicht erkennen, was seine Aktionen bewirken"
+    },
+    {
+      "t": "callout",
+      "title": "Zwei Welten, ein Log",
+      "x": "Laut Preprint erzeugen zwei endliche Kausalmodelle denselben beobachteten Übergangskernel: In einem verändert die Aktion den nächsten Zustand, im anderen ist sie wirkungslos und nur Stellvertreter einer verborgenen Variable."
+    },
+    {
+      "t": "p",
+      "x": "Mauricio Gonzalez-Soto (im Preprint gedruckt: Tecnologico de Monterrey) formuliert eine Grundsatzfrage des Offline-Reinforcement-Learnings als Identifizierbarkeitsproblem. Das Lernen aus aufgezeichneten Daten liest den Übergangskernel routinemäßig als Beschreibung dessen, was eine Aktion bewirkt; harmlos als Modellannahme, aber eine inhaltliche Behauptung, sobald man sie aus Daten ableitet. Ein Offline-Agent greift während des Lernens nie ein; im Grenzfall unendlich vieler Daten liefert sein Log einen Beobachtungskernel. Das Theorem des Preprints: Dieser Kernel bestimmt das Interventionsgesetz nicht, und zwar für die uneingeschränkte Modellklasse mit beliebigen latenten Variablen."
+    },
+    {
+      "t": "p",
+      "x": "Die Konstruktion: Zwei endliche kausale graphische Modelle mit denselben beobachteten Variablen induzieren denselben Kernel, widersprechen sich aber unter Intervention. Dasselbe Log ist also mit einer Welt verträglich, in der Aktionen wirken, und mit einer, in der sie kausal träge sind. Eine Zwei-Schritt-Version, in der die verborgene Störgröße selbst von der früheren Aktion beeinflusst wird, repariert das Problem nicht; über den Horizont verkettet wächst die Lücke zwischen dem Vorteil, den die Beobachtungsübergänge der besten Politik zuschreiben, und dem tatsächlichen interventionsbedingten Vorteil. Zwei Korollare verallgemeinern das auf jedes Log: Unter den kompatiblen Modellen findet sich immer eines, in dem alle Aktionen kausal gleichwertig sind, und eines, in dem sich zwei gegebene Aktionen im Wert um mindestens ein halbes unterscheiden. Auch die Markov-Eigenschaft schließt das konfundierte Modell nicht aus."
+    },
+    {
+      "t": "p",
+      "x": "Der Preprint trennt zwei sonst zusammengedachte Bedingungen: Ausführung, die Fähigkeit, die Aktionsvariable zu setzen, und Rechtfertigung, Evidenz, die mindestens einen Vergleich zwischen den Konsequenzen der verfügbaren Aktionen entscheidet. Die Diagnose: Offline-RL-Agenten können in der Ausführung interventionell handeln, doch Beobachtungsdaten allein begründen ihre kausale Lesart der Aktion nicht. Das lasse Offline-RL als prognostische und ingenieurtechnische Methode unberührt, betont der Autor; die kausale Lesart brauche Annahmen, die nicht im Log stehen, etwa Kausalsuffizienz, eine als Mechanismus bekannte Randomisierung des aufzeichnenden Verhaltens, gemessene Störgrößen oder interventionelle Daten. Es ist eine reine Theoriearbeit im Large-Sample-Grenzwert; endliche Stichproben und Funktionsapproximation spielen in dem Ergebnis keine Rolle."
+    },
+    {
+      "t": "h2",
+      "x": "Halluzinationen erkennen: Laut Preprint tragen interne Aktivierungen ein auslesbares Faktizitätssignal"
+    },
+    {
+      "t": "callout",
+      "title": "AUROC 0,8462",
+      "x": "Laut Preprint erreicht ein leichtgewichtiger MLP-Detektor auf den Zusammenfassungsmerkmalen der letzten Schicht von LLaMA-2-7B eine AUROC von 0,8462 plus/minus 0,0082 (Mittel über fünf Seeds) und hält 0,7731 auf einem zurückgehaltenen TruthfulQA-Teil mit Original-Labels."
+    },
+    {
+      "t": "p",
+      "x": "Ein neunköpfiges Team um Hansika Aredla (im Preprint gedruckt: LLM Lens beziehungsweise Keshav Memorial Institute of Technology, Hyderabad) prüft, ob sich faktisch unhaltbare Antworten schon aus internen Aktivierungen ablesen lassen, ohne Retrieval, Mehrfach-Sampling oder externe Verifikation. Dazu kombiniert der Preprint drei Säulen am selben Backbone (LLaMA-2-7B): kompakte MLP-Probes auf einem 2.317 Beispiele großen Frage-Antwort-Korpus, explorative Neuronen-Ablationen und die Geometrie der Repräsentationen. Weil alle drei Säulen dasselbe Modell teilen, werten die Autoren die übereinstimmenden Befunde als konvergente Evidenz am selben Modell, nicht als mechanistisch abschließend."
+    },
+    {
+      "t": "p",
+      "x": "Eine Replikation auf Qwen2.5-7B erreicht 0,8221 plus/minus 0,0117. Die Ablationsanalyse findet laut Preprint gezielt ausgewählte Neuronen im Mittel 2,82-mal einflussreicher als zufällig gewählte (p kleiner 0,001), mit erhöhter Sensitivität in den Schichten 0, 1 und 31; die geometrische Säule misst eine schwache bis moderate Richtungsstruktur (AUROC 0,624 plus/minus 0,032, Permutationstest p kleiner 0,001). Der Detektor ist gut kalibriert (ECE 0,064), und die Fehleranalyse zeigt Misserfolge vor allem an mehrdeutigen Ähnlichkeitsgrenzen, nicht bei klaren Fällen."
+    },
+    {
+      "t": "p",
+      "x": "Die Grenzen sind beachtlich und offengelegt: Im Leave-one-out-Test über Datensätze fällt die AUROC auf 0,587 bis 0,652 gegenüber 0,677 bis 0,843 innerhalb einer Quelle; Training auf allen Quellen gemeinsam stellt 0,841 wieder her, was laut Autoren auf datensatzspezifische Komponenten hindeutet. Der Datensatz NQ wurde ausgeschlossen, weil das Pseudo-Labeling dort alle 500 Beispiele als Halluzination etikettierte; ein Wikipedia-Wortüberlappungs-Orakel drückt LLaMA-2-7B auf 0,464, unter die Zufallslinie, was die Autoren als lexikalische Divergenz flüssiger Antworten deuten. Weitere Grenzen: Qwen2.5-7B zeigt eine größere Lücke zwischen Pseudo- und Original-Labels (0,21), die Ablationsanalyse umfasst nur 200 Prompts und nur Beantwortbarkeitsfehler, und die Ergebnisse sind spezifisch für zwei 7-Milliarden-Parameter-Modelle."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Confused Deputy?",
+      "a": "Eine Komponente mit weitreichenden Rechten, die im Auftrag einer weniger berechtigten Partei handelt und ihr dabei geschützte Daten aushändigt. Laut Preprint spielt der Extraktor im Schreibpfad von Mem0 diese Rolle: Er darf nutzerübergreifend lesen, schreibt das Ergebnis aber unter der schwächeren Policy des Aufrufers."
+    },
+    {
+      "q": "Was bedeutet das Identifizierbarkeitsergebnis praktisch?",
+      "a": "Dass aus einem reinen Verhaltensprotokoll ohne Zusatzannahmen nicht hervorgeht, ob die darin aufgezeichneten Aktionen überhaupt etwas bewirkt haben. Laut Preprint bleibt Offline-RL als Prognosemethode nützlich; wer das gelernte Modell kausal lesen will, braucht etwa Randomisierung im Logging, gemessene Störgrößen oder interventionelle Daten."
+    },
+    {
+      "q": "Ersetzt ein solcher Detektor die Faktenprüfung?",
+      "a": "Nein. Laut Preprint ist das Signal brauchbar, aber datensatzspezifisch: Zwischen Datensätzen fällt die AUROC auf 0,587 bis 0,652, und die Ergebnisse gelten nur für die zwei untersuchten 7B-Modelle. Die Autoren sprechen von einem praktikablen, latenzarmen Baustein für die Überwachung, nicht von einem Ersatz für Verifikation."
+    }
+  ],
+  "related": [
+    "agenten-fundamente",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
