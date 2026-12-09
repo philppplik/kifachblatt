@@ -1,0 +1,200 @@
+{
+  "slug": "solar-mini-4-5-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Solar Mini 4.5: Agenten-Modell mit Hybrid-Attention",
+  "dek": "34 Mrd. Parameter, 3 Mrd. aktiv: Solar Mini 4.5 soll Agenten-Arbeit auf einer einzigen GPU liefern. Was die neue Attention-Architektur bringt.",
+  "published": "2026-12-09T07:05:00+01:00",
+  "modified": "2026-12-09T07:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Upstage",
+    "Solar Mini 4.5",
+    "MoE",
+    "Agenten",
+    "Langer Kontext",
+    "Südkorea"
+  ],
+  "key_takeaways": [
+    "Solar Mini 4.5 ist ein MoE-Modell mit 34 Mrd. Parametern und 3 Mrd. aktiven pro Token, per API seit 3. Dezember 2026 verfügbar, Self-Hosting auf einer A100 80 GB in FP8 laut Upstage möglich.",
+    "Die Architektur kombiniert lineare Attention (Solar Delta Attention) mit sparsamer Softmax-Attention (Solar Sparse Attention), im Verhältnis drei zu eins über 40 Layer.",
+    "In den Hersteller-Benchmarks führt das Modell 18 von 26 Vergleichen, liegt im Artificial Analysis Intelligence Index mit 24,45 aber knapp hinter Qwen4-35B-A3B (24,7).",
+    "Die Gewichte sind nicht offen: Der Tokenizer steht auf Hugging Face, die Modellgewichte gibt es nur über API oder auf Anfrage für eigene Infrastruktur.",
+    "API-Preise: 0,10 US-Dollar Input und 0,40 US-Dollar Output pro Million Token, bis 15. Dezember 90 Prozent Rabatt."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Datentafel zu Solar Mini 4.5: 34 Mrd. Parameter, 3 Mrd. aktiv, 1 Mio. Kontext im Design, API-Preis 0,10 und 0,40 US-Dollar.",
+    "caption": "Solar Mini 4.5 in vier Angaben: Größe und Kontext aus dem Technik-Blog und der Tokenizer-Karte, Preise aus dem Blog [1][3].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Solar Mini 4.5 ist ein neues MoE-Modell aus Südkorea: 34 Mrd. Parameter, nur 3 Mrd. aktiv, gebaut für Agenten-Arbeit mit langem Kontext. Es läuft laut Upstage auf einer einzigen A100, kostet in der API wenig und schlägt in den Hersteller-Tests die meisten Modelle seiner Größenklasse. Offene Gewichte gibt es nicht."
+    },
+    {
+      "t": "p",
+      "x": "Upstage hat Solar Mini 4.5 am 3. Dezember 2026 per API freigegeben, den technischen Hintergrund liefert ein Blog-Beitrag mit Paper. Das Modell ist ein Mixture-of-Experts mit 34 Mrd. Parametern gesamt und 3 Mrd. aktiven Parametern pro Token. Es ist für Kontexte bis zu einer Million Token ausgelegt, die API nimmt bis zu 524.288 Eingabe-Token entgegen. Self-Hosting soll auf einer einzigen NVIDIA A100 mit 80 GB in FP8 laufen, die Gewichte dafür gibt es auf Anfrage. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie funktioniert die neue Attention?"
+    },
+    {
+      "t": "p",
+      "x": "Die 40 Layer bilden zehn Blöcke, jeder Block besteht aus drei linearen Attention-Layern und einem Softmax-Layer. Der lineare Teil heißt Solar Delta Attention (SDA). Lineare Attention speichert frühere Token in einem Zustand fester Größe, ein Decay-Gate bestimmt, wie viel davon erhalten bleibt. Kimi Delta Attention setzt ein Gate pro Kanal, das ist genau, aber bremst die Matrixmultiplikation auf der GPU. SDA teilt sich ein Gate je Gruppe von 16 Kanälen, bei 128 Kanälen also acht Gates pro Kopf. Damit läuft die Rechnung vollständig als Matrixmultiplikation, ohne Untergrenze für den Decay und ohne Annäherung. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Laut Paper (arXiv 2612.08728, eingereicht am 5. Dezember 2026) liegt der Trainingsverlust von SDA in kontrollierten 1,3-Mrd.-Parameter-Versuchen mit drei Seeds in allen Läufen innerhalb von 0,1 Prozent von KDA. Der eigens geschriebene Kernel FlashSDA rechnet Vorwärts- und Rückwärtspass auf 8K-Sequenzen etwa dreimal so schnell wie der Referenz-KDA-Kernel; im 8K-Pretraining der 35-Mrd.-Modelle brauchte SDA 24,3 Prozent weniger Wanduhrzeit. Der Kernel-Code ist veröffentlicht, laut Blog unter MIT-Lizenz. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Softmax-Anteil heißt Solar Sparse Attention (SSA) und kommt nur in jedem vierten Layer vor. SSA gruppiert frühere Token in Blöcke von 128, wählt bis zu 32 dieser Blöcke vollständig aus und nimmt aus dem Rest jeden vierten Token als Vertreter. Nach Herstellerangaben lief das Training auf 1-Million-Token-Sequenzen damit etwa 2,7-mal schneller, die Zeit bis zum ersten Token sank um rund 42 Prozent. Auf RULER bei 256K Kontext lag das Modell etwa einen Prozentpunkt unter voller Attention, MMLU blieb unverändert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zeigen die Benchmarks?"
+    },
+    {
+      "t": "p",
+      "x": "Upstage vergleicht Solar Mini 4.5 mit Qwen4-35B-A3B, Inkling 2 Mini (26,4B-A5,4B), Qwen3.8-27B und Nemotron 3.5 Super (120B-A12B). Alle Zahlen stammen vom Hersteller. Das Modell führt 18 der 26 Vergleiche, im Artificial Analysis Intelligence Index v5.0.2 liegt es mit 24,45 knapp hinter Qwen4-35B-A3B (24,7). Eine Auswahl: [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Benchmark",
+        "Solar Mini 4.5",
+        "Qwen4-35B-A3B",
+        "Bester Wert im Feld"
+      ],
+      "rows": [
+        [
+          "AAII v5.0.2",
+          "24,45",
+          "24,7",
+          "24,7 (Qwen4)"
+        ],
+        [
+          "Terminal-Bench 2.1",
+          "82,4",
+          "80,2",
+          "82,4 (Solar)"
+        ],
+        [
+          "Terminal-Bench 4.1 (AA)",
+          "11,6",
+          "21,2",
+          "21,2 (Qwen4)"
+        ],
+        [
+          "SWE Bench V2 Pro hard",
+          "80,4",
+          "84,3",
+          "84,3 (Qwen4)"
+        ],
+        [
+          "NL2Repo",
+          "51,9",
+          "49,7",
+          "51,9 (Solar)"
+        ],
+        [
+          "OfficeQA Pro",
+          "69,9",
+          "40,6",
+          "69,9 (Solar)"
+        ],
+        [
+          "AutomationBench (AA)",
+          "63,7",
+          "57,9",
+          "63,7 (Solar)"
+        ],
+        [
+          "CritPt v2 (Hard, AA)",
+          "25,5",
+          "13,5",
+          "25,5 (Solar)"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Das Bild ist nicht einseitig: Bei Terminal-Bench 4.1, SWE Bench V2 Pro hard und DeepSWE liegt Qwen4-35B-A3B vorn, bei OfficeQA Pro, AutomationBench, 3D Code Bench und den fünf koreanischen Benchmarks (Schnitt 83,8) führt Solar Mini 4.5 deutlich. Beim Durchsatz nennt Upstage auf einer einzelnen B200 etwa das 1,5-Fache vergleichbarer Modelle und mehr als das 4,5-Fache des dichten Qwen3.8-27B, gemessen an vier Eingabelängen bis 1 Million Token. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was kostet der Zugang, wo sind die Grenzen?"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "API über Upstage Console und OpenRouter, Modellname solar-mini-4-5, OpenAI-kompatibel, mit Tool Calling und strukturierten Ausgaben. [1]",
+        "Listenpreise: 0,10 US-Dollar pro Million Input-Token, 0,40 pro Million Output-Token. Bis 15. Dezember (UTC) gelten 90 Prozent Rabatt, über Nous Portal ist das Modell in Hermes Agent bis 6. Januar (UTC) kostenlos. [1]",
+        "Einbindung in Claude Code und Codex über Installations-Skripte von Upstage. [1]",
+        "Self-Hosting auf einer A100 80 GB (FP8) nur auf Anfrage. Die Gewichte sind nicht öffentlich; öffentlich ist der Tokenizer (Vokabular 196.608, Englisch, Koreanisch, Japanisch). [1][3]",
+        "Laut Aju Press zielt Upstage mit dem Modell auf Unternehmen und öffentliche Einrichtungen, die Daten im eigenen Haus behalten wollen; die Aussagen zur Strategie stammen aus der Presse, nicht aus einem Upstage-Dokument. [4]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Alle Benchmark- und Durchsatz-Zahlen sind Herstellerangaben ohne unabhängige Prüfung. Das Paper belegt die SDA-Eigenschaften nur in Experimenten bis 35 Mrd. Parameter an öffentlichen Daten, nicht am ausgelieferten Modell. Und ohne offene Gewichte bleibt Self-Hosting ein Anfrage-Prozess, kein Download."
+    },
+    {
+      "t": "p",
+      "x": "Für dich eingeordnet: Solar Mini 4.5 ist interessant, wenn du Agenten mit langem Kontext günstig per API fahren willst und die Datenhoheit über ein Self-Hosting-Angebot klären kannst. Wenn du offene Gewichte brauchst, ist Qwen4-35B-A3B mit Apache 2.0 die passendere Wahl, unsere Analyse dazu findest du unter Weiterlesen. Miss wie immer Kosten pro erledigter Aufgabe, nicht pro Token."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Inside Solar Mini 4.5: Hybrid Attention for Efficient Long-Context Inference",
+      "publisher": "Upstage",
+      "url": "https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Solar Delta Attention: Channel-Grouped Decay Gates for Chunkwise Delta-Rule Linear Attention (arXiv 2612.08728)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.08728",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "upstage/solar-mini-4-5-tokenizer (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/upstage/solar-mini-4-5-tokenizer",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Upstage's 'Solar Mini 4.5' Ranks Among Top Small Language Models (Pressebericht)",
+      "publisher": "Aju Press",
+      "url": "https://www.ajupress.com/view/20261209091670620",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026; Technik-Blog von Upstage, das SDA-Paper auf arXiv und die Tokenizer-Karte wurden selbst geöffnet und gelesen. Alle Benchmark- und Durchsatz-Zahlen sind Herstellerangaben und als solche gekennzeichnet. Der Pressebericht von Aju Press dient nur der Einordnung der Ankündigung und ist als Pressequelle markiert. Keine eigenen Läufe.",
+  "limitations": "Keine offenen Gewichte, damit keine unabhängige Prüfung der Benchmarks möglich. Die API nimmt maximal 524.288 Eingabe-Token entgegen, nicht die volle Million aus dem Design. Das Paper beschreibt Kontrollversuche bis 35 Mrd. Parameter, nicht das ausgelieferte Modell. Der Durchsatz-Vergleich stammt aus einer Ein-GPU-Messung des Herstellers.",
+  "faq": [
+    {
+      "q": "Kann ich Solar Mini 4.5 herunterladen?",
+      "a": "Nein. Die Gewichte sind nicht öffentlich. Zugang gibt es über die API (Upstage Console, OpenRouter) oder per Self-Hosting auf Anfrage. Öffentlich ist nur der Tokenizer auf Hugging Face. [1][3]"
+    },
+    {
+      "q": "Was kostet Solar Mini 4.5?",
+      "a": "Listenpreise sind 0,10 US-Dollar pro Million Input-Token und 0,40 pro Million Output-Token. Bis 15. Dezember 2026 (UTC) gibt es 90 Prozent Rabatt, in Hermes Agent über Nous Portal ist es bis 6. Januar 2027 (UTC) kostenlos. [1]"
+    },
+    {
+      "q": "Ist Solar Mini 4.5 besser als Qwen4-35B-A3B?",
+      "a": "Nach den Hersteller-Vergleichen führt Solar Mini 4.5 in 18 von 26 Benchmarks, liegt aber im Gesamtindex AAII knapp hinter Qwen4-35B-A3B. Qwen4 ist zudem offen unter Apache 2.0, Solar Mini 4.5 nicht. Ohne unabhängige Tests bleibt das eine Hersteller-Einordnung. [1]"
+    }
+  ],
+  "related": [
+    "qwen4-35b-a3b-analyse",
+    "inkling-2-mini-analyse",
+    "architekturen-im-ueberblick"
+  ]
+}
