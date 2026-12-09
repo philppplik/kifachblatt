@@ -1,0 +1,136 @@
+{
+ "slug": "news-ueberblick-abend-2026-12-09",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2026-12-09T16:01:00+01:00",
+ "modified": "2026-12-09T16:01:00+01:00",
+ "author": "philipp-paulik",
+ "sources": [
+  {
+   "title": "A Randomized Framework for Validating Benchmark Contamination Claims",
+   "publisher": "arXiv; Amine Lbath, Massih-Reza Amini (im Preprint gedruckt: Université Grenoble Alpes, CNRS)",
+   "url": "https://arxiv.org/abs/2612.13256",
+   "accessed": "2026-12-09"
+  },
+  {
+   "title": "When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents",
+   "publisher": "arXiv; Ajitabh Kumar (im Preprint gedruckt: IntelCast)",
+   "url": "https://arxiv.org/abs/2612.11854",
+   "accessed": "2026-12-09"
+  },
+  {
+   "title": "Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents",
+   "publisher": "arXiv; Srinivas Padmanabhuni (im Preprint gedruckt: testAIng.com / AiEnsured)",
+   "url": "https://arxiv.org/abs/2612.11767",
+   "accessed": "2026-12-09"
+  }
+ ],
+ "tags": [
+  "Forschung",
+  "Evaluation",
+  "Agenten",
+  "Methodik",
+  "arXiv"
+ ],
+ "title": "Zufallszwillinge, RLVR-Nullrunde, 110 Agenten-Tests",
+ "dek": "Drei Preprints zur Prüfung von Modellen und Agenten: Kontamination per Zufallszwillingen, ein RLVR-Nullresultat, eine Checkliste mit 110 Testdesigns.",
+ "key_takeaways": [
+  "Laut Preprint trennt TRACE Behaltens- und Aufbläh-Effekte von Benchmark-Kontamination per Münzwurf zwischen Zwillingsmodellen: Bei hoher Dosis bis zu 18,0 Punkte Inflation, bei niedriger Dosis messbare Retention ohne messbare Score-Veränderung; Wahrscheinlichkeits-Audits überschätzen, Genauigkeitslücken unterschätzen.",
+  "Laut Preprint verbessert keine von sieben Single-Turn-RLVR-Varianten kleine Werkzeug-Agenten über ihr SFT-Niveau, weil die entscheidenden Fehlerklassen in Einzelschritt-Rollouts gar nicht vorkommen; die Reparatur, die Werkzeugschleife im Rollout, hebt die Abschlussrate eines 2B-Modells von 4,3 auf 58,7 Prozent.",
+  "Laut Preprint katalogisiert eine offene Checkliste 110 Testdesigns für Agenten-Taten statt Antworten (47 davon P0); der Runner agentest prüft sie offline und deterministisch auf Standard-Traces, fehlende Belege zählen als n/a, nie als bestanden."
+ ],
+ "hero": {
+  "alt": "Komposition in Senf und Anthrazit: links zwei identische Ordner mit einer Münze darüber, Mitte eine Schleife aus vier Pfeilen, die in einen einzelnen Pfeil mündet, rechts eine Checkliste mit drei Häkchen und einem Kreuz. Schematischer Themenhero ohne Messwerte.",
+  "caption": "Drei Preprints: Zufallszwillinge messen Kontaminationseffekte, ein RLVR-Nullresultat führt zur Mehrschritt-Reparatur, und 110 Testdesigns prüfen Agenten-Taten. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+  "credit": "Eigene Illustration",
+  "ai_generated": false
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 9. Dezember 2026, 16:01 Uhr (arXiv-Seiten vollständig gelesen). Drei Preprints aus der aktuellen arXiv-Neuliste (2612.13256 vom 8. Dezember, 2612.11854 vom 7. Dezember und 2612.11767 vom 17. November, jetzt neu gelistet) drehen sich um die Frage, woran man verlässlich erkennt, was ein Modell oder Agent wirklich kann: ein Randomisierungsverfahren für Kontaminationsfälle, ein kontrolliertes Nullresultat zu beliebtem Agenten-Feintuning und eine offene Checkliste mit 110 Testdesigns für Agenten-Verhalten."
+  },
+  {
+   "t": "h2",
+   "x": "Kontamination: Laut Preprint beweist ein Treffer im Trainingsset noch keine aufgeblähten Benchmark-Werte"
+  },
+  {
+   "t": "callout",
+   "title": "Bis zu 18 Punkte, oder null",
+   "x": "Laut Preprint steigt bei hoher Exposition (64 Wiederholungen) die Trefferquote von SmolLM3-3B auf den eingespielten GSM8K-Aufgaben um 18,0 Prozentpunkte (Intervall +16,2 bis +19,8); bei niedriger Dosis bleibt der Effekt statistisch bei null, obwohl die Modelle die Aufgaben nachweislich behalten."
+  },
+  {
+   "t": "p",
+   "x": "Kontaminations-Audits prüfen, ob Benchmark-Fragen im Trainingsset standen oder im Modell haften geblieben sind, und schließen daraus oft auf aufgeblähte Werte. Amine Lbath und Massih-Reza Amini (im Preprint gedruckt: Université Grenoble Alpes, CNRS) zeigen, dass dieser Schluss eine Lücke hat: Der Score desselben Modells ohne die fragliche Aufgabe lässt sich an einem veröffentlichten Modell nicht messen. Ihr Verfahren TRACE (Target-Randomized Assessment of Contamination Effects) trainiert zwei Zwillingskopien eines Modells nach identischem Rezept; ein Münzwurf teilt jede Benchmark-Aufgabe samt Variante und Dosis einer der beiden Kopien zu. Der Kontrast pro Aufgabe misst getrennt, was das Modell behält und wie stark sich seine Trefferquote verändert."
+  },
+  {
+   "t": "p",
+   "x": "Getestet wird an fünf offenen Basismodellen (Qwen3-4B, SmolLM3-3B, Granite-4.1-8B und -3B, OLMo-3-7B, jeweils per LoRA nachtrainiert) auf GSM8K und MMLU-Pro; Rezepte gelten nur dann als zugelassen, wenn kein Zwilling mehr als drei beziehungsweise zwei Punkte auf zurückgehaltenen Aufgaben verliert. Bei Standarddosis nutzen die Modelle, was sie behalten: SmolLM3-3B gewinnt +10,4 Punkte (Intervall +6,1 bis +14,6) auf den eingespielten GSM8K-Aufgaben, Qwen3-4B +3,0 (Intervall +2,4 bis +3,6). Bei niedriger Dosis bleibt die Inflation statistisch bei null (+0,4 mit Intervall −0,7 bis +1,5 auf GSM8K, +0,5 mit Intervall −0,4 bis +1,3 auf MMLU-Pro), während die Retention messbar bleibt. Konsequenz laut Preprint: Kontamination nachzuweisen reicht nicht, um einen Score für aufgebläht zu erklären."
+  },
+  {
+   "t": "p",
+   "x": "Für Audit-Verfahren folgen zwei Warnungen: Wahrscheinlichkeitssignale übertragen sich fast vollständig auf frisch umformulierte Varianten einer Aufgabe (0,96 mit Intervall 0,95 bis 0,97 des Verlustabfalls), eine Paraphrase ist also kein gültiges Nicht-Mitglied; und Genauigkeitslücken zwischen Original und Variante unterschätzen die wahre Inflation, weil ein Teil des Gewinns auf die Variante übergreift (Faktor 0,38 mit Intervall 0,13 bis 0,66 für SmolLM3). Der Gewinn setzt zudem Denkschritte voraus: Direkt nach der Antwort gefragt, bringt die Exposition nur +0,1 Punkte (Intervall −1,3 bis +1,5). Grenzen: fünf Basismodelle von drei bis acht Milliarden Parametern mit LoRA, zwei Benchmarks, und gemessen wird die Wirkung zusätzlicher Exposition, da die Elternmodelle die Benchmarks schon im Vortraining gesehen haben können."
+  },
+  {
+   "t": "h2",
+   "x": "RLVR: Laut Preprint bringt keine von sieben Single-Turn-Varianten kleine Werkzeug-Agenten über ihr Ausgangsniveau"
+  },
+  {
+   "t": "callout",
+   "title": "Von 4,3 auf 58,7 Prozent",
+   "x": "Laut Preprint hebt die Reparatur (die Werkzeugschleife läuft während des Trainings-Rollouts) die Abschlussrate des 2B-Modells von 4,3 auf 58,7 Prozent (drei Seeds, p = 4,5 mal 10 hoch minus 129), auf Augenhöhe mit einem doppelt so großen 4B-SFT-Agenten."
+  },
+  {
+   "t": "p",
+   "x": "Ajitabh Kumar (im Preprint gedruckt: IntelCast) prüft das Standardrezept für kleine Werkzeug-Agenten: überwachtes Feintuning auf destillierten Trajektorien, danach Einzelschritt-RLVR. Ergebnis ist ein kontrolliertes Nullresultat: Sieben Zielfunktions-Varianten (Verhältnisse auf Token-, Sequenz-, Chunk- und Mehrzielebene) teilen sich Anker-Checkpoint, Belohnungsstack und Trainingsbudget, und keine schlägt den SFT-Ausgangspunkt über das Seed-Rauschen hinaus. Die Telemetrie erklärt warum: Die On-Policy-Importance-Ratios degenerieren zu eins, die Belohnungsvarianz kollabiert innerhalb von rund 60 Schritten, und die Fehlerklassen, die in der Auswertung dominieren (etwa Schleifen aus redundanten Neuladevorgängen), treten in Einzelschritt-Rollouts nie auf, die Belohnung bleibt blind. Mehr Zufall im Rollout verlängert die gradientenaktiven Fenster wie vorhergesagt, ändert am Ergebnis aber nichts: Der Engpass ist die Information, die dem Lernziel zur Verfügung steht."
+  },
+  {
+   "t": "p",
+   "x": "Daraus leitet der Preprint eine falsifizierbare Vorhersage ab und bestätigt sie: Läuft die Werkzeugschleife während des Rollouts (Multi-Turn-GRPO), steigt die Abschlussrate des kollabierenden 2B-Modells von 4,3 auf 58,7 Prozent, die Quote payload-rückverfolgbarer Antworten (grounded finals) von 3,7 auf 56,0 Prozent; 48 der 52 gewonnenen Punkte fallen bis Schritt 25, spätere Schritte helfen weder noch bewahren sie den Höchststand. Der Anteil redundanter Reload-Aufrufe sinkt von 70,9 Prozent der Aufrufe auf 1 bis 7 Prozent, erschöpfte Zugbudgets von 86 bis 90 auf 18 bis 27 von 100 Trajektorien."
+  },
+  {
+   "t": "p",
+   "x": "Zwei Messfallen dokumentiert der Preprint mit Größenordnung: Eine überarbeitete Skill-Dokumentation, die fehlerhafte Schluss-Tags lehrte, und eine API-Migration, die gesunde und defekte Trajektorien in denselben Auswertungsdateien mischte, verschoben die Werte jeweils um 10 bis 14 Prozentpunkte, eine Größenordnung über allen Algorithmus-Unterschieden des Sweeps. Die Skalierungsstudie lokalisiert zudem eine harte Verfahrensgrenze unterhalb der 2B-Größe und Qualitätsparität zwischen 4B und 9B. Grenzen nennt der Autor selbst: Der Kausalnachweis gelingt am Kollapsmodell, der Vergleich Einzelschritt gegen Mehrschritt ist damit größenübergreifend statt größengleich, und die Umgebung ist eine Finanzanalyse-Domäne mit sechs lokal gehosteten Werkzeugen."
+  },
+  {
+   "t": "h2",
+   "x": "Agenten testen: Laut Preprint reicht Antwort-Prüfung nicht, 110 Testdesigns zielen auf Taten und Zustände"
+  },
+  {
+   "t": "callout",
+   "title": "110 Testdesigns, 47 mit P0",
+   "x": "Laut Preprint umfasst die offene Checkliste (CC BY 4.0) 110 Testdesigns in sieben Klassen und vier Säulen, 47 davon höchstpriorisiert; der Apache-2.0-Runner agentest führt 130 Prüfungen offline und deterministisch aus, fehlende Belege gelten als n/a, nie als bestanden."
+  },
+  {
+   "t": "p",
+   "x": "Srinivas Padmanabhuni (im Preprint gedruckt: testAIng.com / AiEnsured) argumentiert, dass Antwort-Tests bei Werkzeug-Agenten am eigentlichen Risiko vorbeigehen: Ein Agent kann behaupten, eine Anfrage abgelehnt zu haben, und die E-Mail trotzdem senden, oder Erfolg melden, während ein Konto nur teilweise aktualisiert ist. Seine Agentic-AI-Test-Checkliste katalogisiert 110 Testdesigns in sieben Klassen (Endzustand, Abhängigkeitsreihenfolge, Übergabe und Berechtigung, Prompt-Injection aus nicht vertrauenswürdigen Inhalten, Tool-Allowlists, Zustandsdrift über Züge, metamorphe Konsistenz) und vier Säulen (Evals, Sicherheit, Privatsphäre, verantwortliches Verhalten); ein Zusatzpaket ergänzt fünf Designs zu Rückgängigmachen, Ablehnungsbegründung, Einwilligung, Mensch-Übergabe und Persona-Fairness. Als Daten kommen 404 synthetische Beispieleingaben, 440 vorlagen-gelabelte synthetische Traces und 92 geprüfte Referenzfälle hinzu."
+  },
+  {
+   "t": "p",
+   "x": "Der Runner agentest prüft die 110 Designs plus 20 Repository-Erweiterungen als universelle Regeln über Standard-Artefakte: OpenTelemetry-GenAI-Traces, die A2A-AgentCard und MCP-Tool-Annotationen. Der Regelpfad braucht laut Preprint weder Konto noch Netzwerk oder LLM-Bewerter; wiederholte Läufe über die 113 gebündelten Referenz-Agenten lieferten byteweise identische Ergebnisse, auch bei deaktiviertem Netzwerk. Die Validierung folgt einem Label-Lock-Protokoll: frische zurückgehaltene Stichproben, Labels vor den Vorhersagen fixiert, zwei unabhängige Labeler mit Begründungsprotokoll bei Uneinigkeit und menschliche Stichprobenprüfung, alles in einem Lock-Hash gebündelt. Abbildungen auf OWASP, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001 und MITRE ATLAS beschreiben laut Preprint Testabdeckung, nicht Konformität."
+  },
+  {
+   "t": "p",
+   "x": "Die Grenzen listet der Preprint ausführlich: Textabgleich-Prüfungen können bei Umschreibungen oder anderen Sprachen fehlgehen; Beispiele und Traces sind synthetisch, Referenzläufe nutzen kleine lokale Modelle mit wenigen Läufen pro Sonde; eine registrierte Regel beweist keine volle Abdeckung ihrer Akzeptanzkriterien; wie gut ein Agent instrumentiert ist, beeinflusst seine n/a-Quote; der Determinismus-Check gilt für die gebündelten Agenten auf einer Maschine; und das Offline-Versprechen umfasst weder das Ausführen eines Agenten noch einen optionalen LLM-Bewerter. Erweiterungspakete (Multi-Agent, Privatsphäre, Red-Teaming, Bias, Erklärbarkeit, Datenherkunft) sind laut Preprint in Entwicklung und noch nicht veröffentlicht."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist Benchmark-Kontamination?",
+   "a": "Wenn Testfragen einer Benchmark in den Trainingsdaten eines Modells stehen. Laut Preprint folgt daraus weder, dass das Modell die Aufgabe behält, noch dass sein Wert aufgebläht ist; TRACE misst den tatsächlichen Effekt, indem ein Münzwurf jede Aufgabe einem von zwei identisch trainierten Zwillingsmodellen zuteilt."
+  },
+  {
+   "q": "Warum scheitert Single-Turn-RLVR bei Werkzeug-Agenten?",
+   "a": "Weil die typischen Fehler, etwa Schleifen aus unnötigen Werkzeugaufrufen, erst über mehrere Züge entstehen und in Einzelschritt-Rollouts nie auftreten; die Belohnung sieht sie also nicht. Laut Preprint behebt das Ausführen der Werkzeugschleife während des Rollouts den Kollaps des getesteten 2B-Modells."
+  },
+  {
+   "q": "Was prüft ein Agenten-Test, wenn nicht die Antwort?",
+   "a": "Endzustände in Systemen, die Reihenfolge abhängiger Aktionen, Berechtigungen und Tool-Allowlists, Zustandsdrift über mehrere Züge. Laut Preprint läuft der Runner dafür offline und deterministisch über Standard-Traces; fehlende Belege gelten als nicht anwendbar, niemals als bestanden."
+  }
+ ],
+ "related": [
+  "syllo-eval-agenten-spuren-evaluierung-analyse",
+  "t-decision-1-entscheidungsmodelle-analyse"
+ ]
+}
