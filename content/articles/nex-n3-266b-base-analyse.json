@@ -1,0 +1,153 @@
+{
+  "slug": "nex-n3-266b-base-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Nex N3-266B: Offenes Basismodell mit zwei Lizenzen",
+  "dek": "265 Mrd. Parameter, 14 Mrd. aktiv: SII legt Basismodell, zwei Checkpoints und 514 Mrd. Token Daten offen. Gewichte frei, Daten nicht.",
+  "published": "2026-12-09T08:00:00+01:00",
+  "modified": "2026-12-09T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Shanghai Innovation Institute",
+    "Nex N3",
+    "Basismodell",
+    "Offene Gewichte",
+    "Trainingsdaten",
+    "MoE"
+  ],
+  "key_takeaways": [
+    "Das Shanghai Innovation Institute hat am 8. Dezember 2026 Nex N3-266B-Base veröffentlicht: ein MoE-Basismodell mit 265,4 Mrd. Parametern, 13,8 Mrd. aktiv, trainiert auf 15,8 Bio. Token in zwei Monaten.",
+    "Es gibt zwei Checkpoints: den fertig angelernten Base-Checkpoint für SFT und RL und den Phase3-Checkpoint vor dem Annealing für eigenes Continued Pre-Training.",
+    "Alle Benchmark-Zahlen sind Herstellerangaben: 80,63 im Schnitt über 17 kontaminationsgeprüfte Benchmarks, Tiny-SFT 76,30, vor Nemotron-3-Ultra-Base mit rund vierfacher Aktivierung.",
+    "Lizenz getrennt lesen: Die Gewichte stehen unter Apache 2.0, die veröffentlichten 513,9 Mrd. Token Trainingsdaten unter CC BY-NC-SA 4.0, also nicht kommerziell.",
+    "Es ist ein rohes Basismodell ohne Alignment und ohne Moderation, laut Modellkarte nicht für direkten Einsatz mit Endnutzern geeignet."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Datentafel zu Nex N3-266B-Base: 265,4 Mrd. Parameter, 13,8 Mrd. aktiv, 15,8 Bio. Trainings-Token, Gewichte unter Apache 2.0.",
+    "caption": "Nex N3-266B-Base in vier Angaben: Architektur und Training aus Modellkarte und GitHub-Release, Lizenzen aus dem Repository [1][2].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Nex N3-266B-Base ist ein offenes Basismodell aus Shanghai: 265,4 Mrd. Parameter, 13,8 Mrd. aktiv, nativer Kontext von einer Million Token. Ungewöhnlich sind zwei Checkpoints für verschiedene Weiterbildung und die Offenlegung von über einer halben Billion Token Trainingsdaten samt Verarbeitungsschritten. Die Gewichte sind kommerziell nutzbar, die Daten nicht."
+    },
+    {
+      "t": "p",
+      "x": "Am 8. Dezember 2026 hat das Shanghai Innovation Institute (SII) die Release-Suite von Nex N3-266B-Base offiziell offengelegt, das Repository war am 2. Dezember angelegt worden. Dabei sind zwei Basismodell-Checkpoints, rund 513,9 Mrd. Token geprüfte Pre-Training-Daten mit Verarbeitungsspuren, eine Tiny-SFT-Evaluierungssuite und der technische Report. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum zwei Checkpoints?"
+    },
+    {
+      "t": "p",
+      "x": "Der Base-Checkpoint (15,8 Bio. Token, nach dem Annealing) ist für direktes Post-Training per SFT oder RL und für Evaluation gedacht. Der Phase3-Checkpoint (15,4 Bio. Token, konstante Lernrate, vor dem Annealing) richtet sich an Teams, die große eigene Korpora in die finale Abkühlphase einbringen wollen. SII begründet das so: Wer viele eigene Daten hat, startet vor dem Annealing, damit die eigenen Korpora maximales Gewicht bekommen; wer wenig hat, nimmt den fertigen Checkpoint. [1][2]"
+    },
+    {
+      "t": "quote",
+      "x": "This repository provides a raw pretrained base model without instruction tuning, safety alignment, or content moderation mechanisms. It is not suitable for direct conversational use or end-user deployment without downstream alignment (e.g., SFT / RL) and external safety guardrails."
+    },
+    {
+      "t": "p",
+      "x": "Dieser Warnhinweis steht so auf der Modellkarte. Nex N3 ist kein Chatmodell, sondern Ausgangsmaterial für eigene Modelle. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ist das Modell gebaut?"
+    },
+    {
+      "t": "p",
+      "x": "Die Architektur baut auf der Sparse-Attention-Familie von DeepSeek-V4-Flash auf, mit gelerntem Indexer. SII ersetzt die ersten drei hash-gerouteten MoE-Layer durch dichte SwiGLU-Layer, ersetzt Sinkhorn mHC durch Identity HC mit Expansionsrate 4 und streicht das MTP-Modul. Das Modell hat 43 Layer (3 dicht, 40 MoE), 4.096 Hidden Size, 256 geroutete Experten pro MoE-Layer mit 6 aktiven plus einem geteilten Experten, Vokabular 129.280 und BF16-Gewichte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde von Grund auf in zwei Monaten über 15,8 Bio. Token in vier Stufen: 7,5 Bio. Token bei 64K Kontext, 4,9 Bio. bei 256K, 3,0 Bio. bei 1 Million, dann 400 Mrd. Token Cosine-Annealing bei 1 Million Kontext. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sagen die Zahlen?"
+    },
+    {
+      "t": "p",
+      "x": "Alle folgenden Werte sind Herstellerangaben. SII lässt alle Kandidatenmodelle und Benchmarks vorab auf auswendig gelernte Testdaten prüfen (L3-Continuation-Probes); Nex N3 habe mit 0,35 Prozent die niedrigste mittlere Rezitationsrate. In der reinen Basis-Evaluation erreicht das Modell im Schnitt 80,63 über 17 Benchmarks, vor Hy4-Flash-Base (80,47), DeepSeek-V4-Flash-Base (80,05) und MiMo-V2.5-Base (79,17). [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Aussagekräftiger ist die Tiny-SFT-Methode: Jeder Basis-Checkpoint bekommt exakt dieselbe ein-Epochen-Feintune-Runde (rund 10 Mrd. Token, sieben Domains, feste Hyperparameter, kein RL). So wird das Potenzial des Basismodells isoliert. Ergebnis: 76,30 im Schnitt über 18 Benchmarks, vor Hy4-Flash-Base (74,11) und Nemotron-3-Ultra-Base (72,27), obwohl Letzterer pro Token etwa viermal so viele Parameter aktiviert. Bei sechs Agenten-Benchmarks führt Nex N3 fünf, im Lean-4-Theorembeweisen schlägt die Tiny-SFT-Version laut Report alle voll post-trainierten Modelle der eigenen Größenklasse (FATE-H 93 und 91 Prozent, Putnam 93,6 und 91,6 Prozent, je nach Harness). [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Das eigentliche Thema: die Daten"
+    },
+    {
+      "t": "p",
+      "x": "Der Report trägt den Titel Scaling Human Supervision to the Full Pre-training Corpus. SII bettet Qualitätsstandards von Experten in sogenannte Meta-Loops über die Verarbeitungsstufen L0 bis L7 ein und deckt damit nach eigenen Angaben mehr als 4.000 Datensätze mit 264 Verifikationsexperimenten und 2.675 Evaluationen ab. Veröffentlicht werden 513,9 Mrd. Token in zwölf geprüften Parquet-Subsets plus eine Code-Liste mit 46,25 Millionen Dateien, jeweils mit nachvollziehbaren L0-bis-L5-Verarbeitungsspuren. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Drei Befunde aus dem Report zeigen, warum das zählt: Derselbe Rewrite von Competitive-Programming-Daten verschiebt LiveCodeBench v5 um minus 6,63 Punkte bei Qwen3-30B-A3B-Base, aber um plus 6,55 bei DeepSeek-V4-Flash-Base. Datenwert hängt also vom Lernenden ab. Viertens überarbeiteter Webtext (Stufe L4) bringt plus 2,30 auf MMLU-Pro, wo roher Webtext plateaut (minus 0,82). Und 164 Mio. SimpleQA-Token konzentriert auf 20 Mrd. Token heben die Trefferquote auf 74,6 Prozent, verteilt auf 200 Mrd. nur auf 71,7 Prozent. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was gilt lizenzrechtlich?"
+    },
+    {
+      "t": "p",
+      "x": "Repository und Modell-Checkpoints stehen unter Apache 2.0, also kommerziell nutzbar. Die veröffentlichten Pre-Training-Daten stehen unter CC BY-NC-SA 4.0: nicht kommerziell, Weitergabe unter gleichen Bedingungen, vorbehaltlich der Lizenzen der Ursprungskorpora. Wer also mit den Gewichten ein Produkt bauen will, darf das; wer die 513,9 Mrd. Token fürs eigene Pre-Training nutzt, muss die Non-Commercial-Klausel beachten. Die Tiny-SFT-Suite enthält eine eigenständige Teilmenge unter offener Lizenz. [2]"
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Sämtliche Benchmarks stammen vom Herausgeber, eine unabhängige Replikation gibt es noch nicht. Das Modell braucht angepasste Inference-Engines (SGLang oder vLLM mit eigenem Code, trust_remote_code). Und der Datensatz ist nur ein Ausschnitt der 15,8 Bio. Token, die im Training verwendet wurden."
+    },
+    {
+      "t": "p",
+      "x": "Für dich eingeordnet: Nex N3-266B-Base ist Material für Teams, die ein eigenes Modell auf einer starken Basis aufsetzen wollen, nicht für den Direkteinsatz. Der Phase3-Checkpoint ist das seltene Angebot, die letzte Trainingsphase mit eigenen Daten selbst zu fahren. Wer stattdessen ein fertiges, lizenzklares Alltagsmodell sucht, findet unter Weiterlesen unsere Analysen zu Amazon Ergo und Qwen4-35B-A3B."
+    }
+  ],
+  "sources": [
+    {
+      "title": "nex-agi/Nex-N3-266B-Base (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "sii-nex/Nex-N3-266B-Base (Release-Seite, Report und Lizenzen)",
+      "publisher": "GitHub",
+      "url": "https://github.com/sii-nex/Nex-N3-266B-Base",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "nex-agi/Nex-N3-266B-Phase3 (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026; Modellkarten beider Checkpoints auf Hugging Face und die Release-Seite auf GitHub wurden selbst geöffnet und vollständig gelesen, der Technical Report ist im Repository verlinkt. Alle Benchmark-Zahlen sind Herstellerangaben und als solche gekennzeichnet. Keine eigenen Läufe.",
+  "limitations": "Keine unabhängige Replikation der Benchmarks. Das Modell ist ein unaligniertes Basismodell ohne Sicherheitsvorkehrungen. Der veröffentlichte Datensatz (513,9 Mrd. Token) ist ein Ausschnitt der 15,8 Bio. Trainings-Token. Der vollständige Report als PDF wurde inhaltlich über die Release-Seite erfasst, nicht seitenweise gelesen.",
+  "faq": [
+    {
+      "q": "Kann ich Nex N3-266B kommerziell nutzen?",
+      "a": "Die Modellgewichte ja, sie stehen unter Apache 2.0. Die veröffentlichten Trainingsdaten nein, sie stehen unter CC BY-NC-SA 4.0 und sind damit nicht kommerziell nutzbar. [2]"
+    },
+    {
+      "q": "Kann ich mit Nex N3-266B chatten?",
+      "a": "Nein. Es ist ein rohes Basismodell ohne Instruction Tuning, ohne Alignment und ohne Moderation. Die Modellkarte warnt ausdrücklich vor direktem Endnutzer-Einsatz und empfiehlt SFT oder RL plus externe Guardrails. [1]"
+    },
+    {
+      "q": "Welchen Checkpoint soll ich nehmen?",
+      "a": "Für gewöhnliches Fine-Tuning und Evaluation den Base-Checkpoint (nach dem Annealing). Wenn du große eigene Datenbestände ins Continued Pre-Training einbringen willst, den Phase3-Checkpoint mit konstanter Lernrate vor dem Annealing. [1][2]"
+    }
+  ],
+  "related": [
+    "haru-122b-a10b-preview-analyse",
+    "amazon-ergo-analyse",
+    "qwen4-35b-a3b-analyse"
+  ]
+}

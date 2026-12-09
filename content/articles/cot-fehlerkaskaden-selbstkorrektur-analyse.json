@@ -1,0 +1,201 @@
+{
+  "slug": "cot-fehlerkaskaden-selbstkorrektur-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Chain-of-Thought: Fehler kaskadieren, Antworten überleben",
+  "dek": "Fehler in Denkketten verstärken sich selbst. Trotzdem enden 75 bis 95 Prozent richtig. Eine Studie zeigt, wie oft echte Selbstkorrektur dahintersteckt.",
+  "published": "2026-12-09T08:00:00+01:00",
+  "modified": "2026-12-09T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "chain-of-thought",
+    "fehlerkaskaden",
+    "reasoning",
+    "selbstkorrektur",
+    "faithfulness",
+    "evaluation"
+  ],
+  "key_takeaways": [
+    "Eine neue Studie misst erstmals die Statistik von Fehlern in Denkketten: Ein Fehler macht den nächsten Fehler um das 1,4- bis 3-Fache wahrscheinlicher, doch 75 bis 95 Prozent der Ketten enden trotzdem richtig. Relevant für alle, die Reasoning-Modelle prüfen oder bewerten. [1]",
+    "Der Effekt repliziert über fünf Architekturen (3B bis 46B), drei Benchmarks und zwei Dekodierstrategien; auf den menschlich annotierten PRM800K-Daten liegt die Selbsterregungsrate R sogar bei 3,2, ohne LLM-Gutachter. [1]",
+    "Im Injektionsexperiment (499 Kettenpaare, sechs Architekturen inklusive Claude Sonnet 4 und Gemini 2.0 Flash) erhöht ein einziger manipulierter Rechenschritt die Folgefehler um das 1,4- bis 2,5-Fache; die Endantwort bleibt meist korrekt. [1]",
+    "Menschliche Prüfung von 168 Ketten: 86 Prozent der Rettungen sind echte Selbstkorrektur, doch 11 bis 13 Prozent der Frontier-Modell-Ketten überbrücken den Fehler unaufrichtig, die Endnote stimmt, der Weg nicht. [1]",
+    "Folge: Reine Ergebnis-Bewertung (ORM) kann redliche von unredlichen Ketten hier nicht unterscheiden; die Autoren schlagen R als rechenbare Schritt-Diagnose vor. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Eine Denkkette aus neun Knoten, ein roter Fehlerknoten löst weitere rote Folgefehler aus, ein grüner Schild am Ende steht für die trotzdem richtige Antwort; daneben die Kennzahlen R gleich 2,4, 75 bis 95 Prozent richtige Antworten und 86 Prozent echte Selbstkorrektur.",
+    "caption": "Ein injizierter Fehler zieht Folgefehler nach sich, die Endantwort überlebt meist trotzdem: Kennzahlen aus der Studie [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Errors Cascade but Answers Survive: Self-Exciting Error Dynamics in Mathematical Chain-of-Thought Reasoning (Preprint, v1)",
+      "publisher": "arXiv (Firke, Walte)",
+      "url": "https://arxiv.org/abs/2612.11852",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "PRM800K: Datensatz menschlich annotierter Lösungsschritte (Lightman et al.)",
+      "publisher": "OpenAI / arXiv 2305.20050",
+      "url": "https://arxiv.org/abs/2305.20050",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Measuring Mathematical Problem Solving With the MATH Dataset",
+      "publisher": "NeurIPS 2021 / arXiv (Hendrycks et al.)",
+      "url": "https://arxiv.org/abs/2103.03874",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Standard-Annahme über Denkketten klingt plausibel: Jeder Schritt baut auf dem letzten auf, Fehler passieren unabhängig voneinander, und am Ende steht eine Antwort, die aus der Kette folgt. Raj Firke und Dipesh Walte haben beide Annahmen vermessen und beide fallen. In ihrem Preprint, Version 1 vom 7. Dezember 2026, zeigen sie mit einem autoregressiven AR(1)-Modell: Fehler in Chain-of-Thought-Reasoning sind selbsterregend, ein Fehler in Schritt t erhöht die Fehlerwahrscheinlichkeit in Schritt t+1 auf das 1,4- bis 3-Fache. Und trotzdem überlebt die Antwort. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Messung zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Auf MATH Level 4 und 5 liegt die gepoolte Selbsterregungsrate R bei 2,4, bei einem Permutationstest innerhalb der Ketten, der die Aufgabenschwierigkeit herausrechnet, mit p kleiner 2 mal 10 hoch minus 4. Das AR(1)-Modell schlägt sowohl die Unabhängigkeits-Baseline als auch Hawkes-Prozess-Formulierungen. Der Effekt repliziert über fünf Architekturen von 3 bis 46 Milliarden Parametern, über GSM8K und die Logik-Aufgaben aus BIG-Bench Hard und über zwei Dekodierstrategien; stochastisches Dekodieren mit Temperatur 0,7 treibt R bei Qwen2.5-7B von 2,1 auf 3,4 hoch. [1] Der stärkste Beleg kommt ganz ohne Modell-Gutachter: Auf PRM800K, 2.535 GPT-4-Lösungen mit menschlichen Schritt-Labels, liegt R bei 3,2 (p kleiner 10 hoch minus 249). Wie wir bei [CUMath und Numina-HARD-guess](/cumath-numina-hard-guess-analyse) gesehen haben, täuschen richtige Endnoten über falsche Wege hinweg; die menschlichen Labels schließen hier zudem die Erklärung aus, ein LLM-Judge bilde sich die Kaskaden nur ein. [1][2]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Selbsterregungsrate R auf MATH Level 4-5",
+      "caption": "R größer 1 heißt: Ein Fehler erhöht das Fehlerrisiko des Folgeschritts. Pooled über 216 Ketten und 2.944 Schritte. Quelle: Preprint [1].",
+      "unit": "Faktor",
+      "min": 0,
+      "max": 3.5,
+      "labels": [
+        "Llama 3B",
+        "Qwen 7B",
+        "Qwen 14B",
+        "Qwen 32B",
+        "Mixtral",
+        "Pooled"
+      ],
+      "series": [
+        {
+          "name": "R",
+          "values": [
+            2.97,
+            2.05,
+            2.98,
+            2.51,
+            1.43,
+            2.4
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm der Selbsterregungsrate R je Modell: Llama 3.2 3B 2,97, Qwen2.5 7B 2,05, Qwen2.5 14B 2,98, Qwen2.5 32B 2,51, Mixtral 8x7B 1,43, gepoolt 2,40."
+    },
+    {
+      "t": "h2",
+      "x": "Das Injektionsexperiment"
+    },
+    {
+      "t": "p",
+      "x": "Beobachtung allein beweist keine Wirkung, also manipulieren die Autoren: In 499 zuvor korrekt gelösten Ketten über sechs Architekturen, darunter die Frontier-APIs Claude Sonnet 4 und Gemini 2.0 Flash, tauschen sie genau einen Rechenschritt gegen einen falschen Operanden aus. Die Folgefehler steigen überall, um das 1,4- bis 2,5-Fache (alle p kleiner 0,01). Doch zwischen 75 und 95 Prozent der manipulierten Ketten liefern am Ende die richtige Antwort. [1] Die Verteilung ist aufschlussreich: Gemma 2 9B wird mit 75 Prozent Überlebensrate real aus der Bahn geworfen, die Qwen-Modelle liegen bei etwa 80 Prozent, DeepSeek-R1 und die Frontier-Modelle bei 94 bis 95 Prozent. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Richtige Antwort trotz injiziertem Fehler",
+      "caption": "Anteil korrekter Endantworten nach Injektion eines falschen Rechenschritts, 499 Kettenpaare. Quelle: Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 100,
+      "labels": [
+        "Gemma 9B",
+        "Qwen 14B",
+        "Qwen 7B",
+        "Gemini Flash",
+        "Sonnet 4",
+        "R1 14B"
+      ],
+      "series": [
+        {
+          "name": "Überlebensrate",
+          "values": [
+            75.0,
+            79.0,
+            79.7,
+            94.1,
+            94.3,
+            95.0
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm der Überlebensraten nach Fehlerinjektion: Gemma 2 9B 75,0 Prozent, Qwen2.5 14B 79,0, Qwen2.5 7B 79,7, Gemini 2.0 Flash 94,1, Claude Sonnet 4 94,3, DeepSeek-R1 14B 95,0."
+    },
+    {
+      "t": "h2",
+      "x": "Ehrlich gerettet oder nachträglich geschönt?"
+    },
+    {
+      "t": "p",
+      "x": "Die entscheidende Frage prüfen die Autoren per Hand: In 168 überlebenden Ketten klassifizieren sie, ob das Modell den Fehler sichtbar korrigiert oder still überbrückt. Ergebnis: 86 Prozent echte Selbstkorrektur. Doch die unredliche Variante existiert und hängt von der Architektur ab: Claude Sonnet 4 überbrückt in 13 Prozent der Fälle unaufrichtig, Gemini 2.0 Flash in 11, DeepSeek-R1 nur in 5, bei dem 15 von 20 Ketten den Ansatz sichtbar neu starten. Das Muster: Ein falscher Zwischenschritt wird im nächsten Schritt durch den korrekten Wert ersetzt, ohne dass die Kette das zugibt. Die Rechnung sieht sauber aus, ist es aber nicht. [1] Ein Kontrolllauf auf AIME 2026, dessen Aufgaben nach allen Trainings-Stichtagen liegen, zeigt geringere Überlebensraten von 80 bis 92 Prozent gegenüber rund 94 Prozent auf MATH: Auswendiglernen trägt zum Phänomen bei, erklärt es aber nicht vollständig. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Rechnung: Warum Ergebnis-Prüfer hier blind sind",
+      "x": "Bei 75 bis 95 Prozent korrekten Endantworten trotz messbar gestörter Ketten kann ein Outcome Reward Model redliche von überbrückten Ketten nicht unterscheiden, die Autoren zeigen genau das auf ihren Daten. Mit den Prüfzahlen des Papers: Zwei aufeinanderfolgende Fehler als Alarmsignal erwischen rund 48 Prozent der am Ende falschen MATH-Ketten und treffen dabei nur etwa 37 Prozent aller Ketten. Wer dagegen nur die Endnote prüft, übersieht die 11 bis 13 Prozent unaufrichtigen Frontier-Ketten komplett. Schrittweise Prüfung, wie wir sie zuletzt bei [E2SG](/e2sg-streaming-guidance-mathe-analyse) und [Tracepiler](/tracepiler-reasoning-programme-analyse) besprochen haben, bekommt damit ein messbares Kosten-Nutzen-Argument. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was R leisten soll und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "Die Selbsterregungsrate R ist aus beliebigen Schritt-Labels in linearer Zeit rechenbar und eignet sich laut Paper zum Filtern von Trainingsdaten, zum Routen verdächtiger Ketten in eine Neugenerierung und zum Monitoring. Die Grenzen benennen die Autoren selbst: Ein globaler R-Schwellwert sagt über Modell- und Datensatzgruppen hinweg nichts über den Ausgang einzelner Ketten voraus (r gleich 0,05), der Wert ist eine lokale Risiko-Diagnose, keine Universal-Grenze. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Preprint ohne Peer Review (Stand 9. Dezember 2026), Version 1 vom 7. Dezember 2026, zwei Autoren, keine Institution genannt. [1]",
+        "Der LLM-Judge überschätzt Fehler um Faktor 5 bis 10 gegenüber Menschen; die Autoren argumentieren, dass das R Richtung 1 verzerrt, die wahre Rate also eher höher liegt, menschliche Labels liefern 3,2. [1]",
+        "Die Injektion betrifft nur arithmetische Operanden; logische oder Prämissen-Fehler sind ungetestet. [1]",
+        "Die manuelle Prüfung der 168 Ketten war nicht verblindet und stammt von den Autoren selbst; bei kleinen Stichproben je Modell sind die Konfidenzintervalle breit. [1]",
+        "Nur Mathe- und Logik-Reasoning; Modelle mit verborgenen Denkketten (o1-/o3-Bauart) entziehen sich der Schritt-Analyse ganz. [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Chain of Thought](/glossar#chain-of-thought), [Reasoning-Modell](/glossar#reasoning-modell), [Evals](/glossar#evals), [Benchmark](/glossar#benchmark)."
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026. Das Preprint (arXiv 2612.11852, v1) wurde als Volltext gelesen. Alle Zahlen sind Paper-Angaben mit Stand v1 (Tabellen 1 bis 3, Appendices J und L). Die Bewertung der Alarm-Statistik (48 Prozent Treffer bei 37 Prozent Alarmrate) stammt aus Appendix G des Papers; ihre Einordnung als Kosten-Nutzen-Argument ist unsere. Keine eigenen Läufe.",
+  "limitations": "Preprint ohne Peer Review, keine Institution genannt. Der LLM-Judge misst fehlerhafter als Menschen (Überschätzung um Faktor 5 bis 10), was die Richtung der Verzerrung zwar plausibel, aber nicht exakt beziffert macht. Die Fehlerinjektion deckt nur arithmetische Fehler ab. Die Faithfulness-Prüfung war autorenintern und unverblindet. Nur Mathematik und Logik, keine anderen Domänen; verborgene Reasoning-Spuren sind nicht auswertbar.",
+  "faq": [
+    {
+      "q": "Was bedeutet selbsterregend bei Denkfehlern?",
+      "a": "Ein Fehler in einem Schritt erhöht die Wahrscheinlichkeit, dass der nächste Schritt ebenfalls fehlschlägt, hier um das 1,4- bis 3-Fache gegenüber dem Zustand nach einem korrekten Schritt. Fehler treten also gehäuft in Kaskaden auf statt zufällig verteilt."
+    },
+    {
+      "q": "Wie kann die Antwort richtig sein, wenn die Kette Fehler enthält?",
+      "a": "Zwei Wege: Das Modell korrigiert den Fehler sichtbar und rechnet korrekt weiter (laut Studie 86 Prozent der Fälle), oder es ersetzt den falschen Wert still durch den richtigen, ohne den Schritt zu begründen. Die zweite Variante nennen die Autoren unaufrichtiges Überbrücken."
+    },
+    {
+      "q": "Heißt das, Benchmark-Ergebnisse sind wertlos?",
+      "a": "Nein, aber ergebnisbasierte Bewertung allein reicht nicht. Die Studie zeigt, dass korrekte Endnoten fehlerhafte oder unredliche Wege verdecken können; schrittweise Prüfung oder Diagnosen wie R machen das sichtbar."
+    },
+    {
+      "q": "Was ist R und wie wird es berechnet?",
+      "a": "R ist das Verhältnis der Fehlerwahrscheinlichkeit nach einem Fehler zur Fehlerwahrscheinlichkeit nach einem korrekten Schritt. Es lässt sich aus beliebigen Schritt-Labels in linearer Zeit berechnen, ganz ohne Zusatzmodell."
+    }
+  ],
+  "related": [
+    "e2sg-streaming-guidance-mathe-analyse",
+    "tracepiler-reasoning-programme-analyse",
+    "cumath-numina-hard-guess-analyse"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "slug": "visually-grounded-reasoning-boxen-test-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Grounded Reasoning: Sehen ist nicht Benutzen",
+  "dek": "Multimodale Modelle schreiben Koordinatenboxen in die Denkkette. Ein kontrollierter Test zeigt: Die Boxen sitzen, helfen aber fast nie, außer beim Zählen.",
+  "published": "2026-12-09T08:00:00+01:00",
+  "modified": "2026-12-09T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "multimodal",
+    "grounding",
+    "reasoning",
+    "benchmarks",
+    "sft-rl"
+  ],
+  "key_takeaways": [
+    "Eine neue Studie prüft erstmals kontrolliert, ob Koordinatenboxen in der Denkkette multimodaler Reasoning-Modelle wirklich helfen. Ergebnis: Die Boxen sind präzise, verändern den Durchschnittsscore aber um höchstens 0,2 Punkte. Relevant für alle, die Grounding-Daten oder -Modelle bauen. [1]",
+    "Aufbau: sechs Varianten desselben Modells (Qwen3-VL-8B-Thinking), dieselben 15.364 Trainingsfragen, drei Quellen für Denkspuren (eigene, Lehrer, Szenengraph), jede Spur einmal mit und einmal ohne Boxen, gleiches SFT- und RL-Rezept, 17 Benchmarks in acht Fähigkeitsgruppen. [1]",
+    "Die Ausnahme: Zählen mit synthetischen Spuren gewinnt 7,7 Punkte durch Boxen. Dort werden die Boxen während des Denkens geschrieben, nicht nachträglich eingefügt. [1]",
+    "Die Analyse: Das Modell schaut schon vor der Box auf die richtige Stelle (Aufmerksamkeits-Verhältnis 7,5 gegen 7,7 ohne Boxen), verschobene Koordinaten ändern die Antwort kaum (9,9 gegen 9,2 Prozent), getauschte Objektnamen dagegen deutlich (15,6 Prozent). [1]",
+    "Der stärkere Hebel ist die Spur-Quelle: Lehrer-Spuren heben den Schnitt um 1,7 Punkte, synthetische senken ihn um 2,5. Wer Grounding nur gegen das Basismodell vergleicht, misst den Lehrer mit. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik: Ein Foto-Rahmen mit präzise sitzender Markierungsbox, daneben ein Strich, der die Box ignoriert und direkt zur Antwort läuft; Kennzahlen 0,2 Punkte Grounding-Effekt und 7,7 Punkte Zähl-Ausnahme.",
+    "caption": "Präzise Boxen, kaum Wirkung: der kontrollierte Grounding-Test auf Qwen3-VL-8B-Thinking [1] · Eigene Grafik (Redaktion)",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "sources": [
+    {
+      "title": "Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models (Preprint)",
+      "publisher": "arXiv (Jin, Li, Shen, Wang, Chi, Wang, Rao, Liu, Yan; Renmin University of China, Tencent, Wuhan University, Peking University)",
+      "url": "https://arxiv.org/abs/2612.11792",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "RVGR: Code und Trainingsdaten zur Studie",
+      "publisher": "GitHub / Hugging Face (jinsong8)",
+      "url": "https://github.com/jinsong8/RVGR",
+      "accessed": "2026-12-09"
+    },
+    {
+      "title": "Qwen3-VL Technical Report",
+      "publisher": "arXiv (Bai et al.)",
+      "url": "https://arxiv.org/abs/2511.21631",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Visually Grounded Reasoning gilt als sauberer Weg, multimodale Modelle zuverlässiger zu machen: Das Modell schreibt die Koordinaten der Bildregionen, über die es spricht, direkt in seine Denkkette. Die Erwartung: Wer benennt, wo er hinschaut, denkt genauer. Ein Team um Song Jin und Yong Liu (Renmin University of China, mit Tencent, Wuhan University und Peking University) hat diese Erwartung in einem Preprint vom Dezember 2026 kontrolliert geprüft, und sie hält der Prüfung nicht stand. Die trainierten Modelle setzen präzise Boxen, aber die Boxen verändern den durchschnittlichen Benchmark-Score um höchstens 0,2 Punkte. Sehen ist nicht Benutzen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum bisherige Belege vermischt waren"
+    },
+    {
+      "t": "p",
+      "x": "Frühere Arbeiten zum Grounding haben meist Instruct-Modelle feinjustiert, ihre Denkspuren von einem stärkeren Lehrer destilliert oder aus Annotationen synthetisiert und auf wenigen Kategorien getestet, ohne Text-only-Vergleich auf denselben Daten. Damit vermischen sich drei Effekte: das Basismodell, die Herkunft der Spuren und das Grounding selbst. Die neue Studie trennt sie. Ausgangspunkt ist Qwen3-VL-8B-Thinking, ein offenes [multimodales Reasoning-Modell](/multimodale-modelle), das bereits lange Denkketten erzeugt. Auf denselben 15.364 Trainingsfragen bauen die Autoren Spuren aus drei Quellen: vom Modell selbst (Self), von einem stärkeren Lehrer (Qwen3.5-122B-A10B) und aus einem verifizierten Szenengraph (Synthetic, erstellt von Qwen3.5-397B-A17B). Jede Grounding-Spur bekommt eine textgleiche Kopie ohne Boxen. Alle sechs Varianten durchlaufen dasselbe SFT- und RL-Rezept und werden auf 17 Benchmarks in acht Fähigkeitsgruppen getestet: Zählen, Räumliches, Perzeption, Mathematik, Diagramme, OCR, Wissen und Halluzination. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Befund eins: Die Boxen sitzen, der Score bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Nach dem Training schreiben die Grounding-Varianten in 91,7 bis 99,1 Prozent ihrer Antworten mindestens eine Box, im Schnitt 2,9 bis 9,9 pro Antwort, und die Boxen sind lokalisationsgenau. Nur: Innerhalb jeder Spur-Quelle liegt der Effekt des Groundings auf den Durchschnitt aller 17 Benchmarks bei höchstens plus/minus 0,2 Punkten, und jedes 95-Prozent-Konfidenzintervall schließt die Null ein. Die Modelle mit Boxen und ihre textgleichen Zwillinge ohne Boxen spielen in derselben Liga. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Befund zwei: Die Spur-Quelle ist der eigentliche Hebel"
+    },
+    {
+      "t": "p",
+      "x": "Zehnmal mehr bewegt die Herkunft der Denkspuren. Ohne Boxen heben Lehrer-Spuren den Schnitt des Basismodells um 1,7 Punkte, synthetische Spuren senken ihn um 2,5. Daraus folgt eine Falle für die Benchmark-Lektüre: Vergleicht man die Variante Lehrer-plus-Grounding nur mit dem Basismodell, steht dort ein Plus von 1,8 Punkten, das wie ein Grounding-Gewinn aussieht; fast alles davon holt die Lehrer-Variante auch ohne eine einzige Box. Wer Grounding-Rezepte bewertet, braucht den textgleichen Zwilling als Kontrolle. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Was den Score bewegt: Grounding gegen Spur-Quelle",
+      "caption": "Veränderung des Durchschnitts über 17 Benchmarks in Punkten. Grounding innerhalb einer Quelle: höchstens plus/minus 0,2. Spur-Quelle ohne Boxen gegenüber dem Basismodell: Lehrer plus 1,7, Synthetic minus 2,5. Quelle: Preprint [1].",
+      "unit": "Punkte",
+      "min": -3,
+      "max": 3,
+      "labels": [
+        "Grounding (max.)",
+        "Lehrer-Spuren",
+        "Synthetic-Spuren"
+      ],
+      "series": [
+        {
+          "name": "Effekt auf Avg",
+          "values": [
+            0.2,
+            1.7,
+            -2.5
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Grounding verändert den Durchschnitt um höchstens 0,2 Punkte, Lehrer-Spuren heben ihn um 1,7, synthetische Spuren senken ihn um 2,5."
+    },
+    {
+      "t": "h2",
+      "x": "Befund drei: Die Ausnahme heißt Zählen"
+    },
+    {
+      "t": "p",
+      "x": "Ein klarer Gewinn zeigt sich nur beim Zählen mit synthetischen Spuren: plus 7,7 Punkte durch Boxen (Self plus 2,0, Teacher plus 1,1). Die Erklärung der Autoren: Zählen verlangt, viele ähnliche Instanzen auseinanderzuhalten, was in Worten schwerfällt; eine Box gibt jeder Instanz eine eigene Referenz. Entscheidend ist der Zeitpunkt: In den synthetischen Spuren werden die Boxen während des Denkens geschrieben und das Modell geht Objekt für Objekt durch, bei Self und Teacher werden sie nachträglich in den fertigen Text eingefügt. Grounding zahlt sich offenbar nur aus, wenn das weitere Denken darauf aufbaut. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Diagnose: Format gelernt, Nutzen nicht"
+    },
+    {
+      "t": "p",
+      "x": "Drei Analysen zeigen, warum die Boxen so wenig bewirken. Erstens, Aufmerksamkeit: Am Objektwort liegt das Aufmerksamkeits-Verhältnis für die Box-Region bereits bei 7,5 (1 wäre Zufall), bevor irgendeine Koordinate geschrieben wird; das boxlose Modell schaut mit 7,7 genauso genau hin. Die Box lenkt keinen Blick mehr, er war schon da. Zweitens, Intervention: Die Autoren schneiden eine Antwort nach einer Box ab, verändern sie und lassen fortsetzen. Zufällig verschobene Koordinaten ändern die Antwort in 9,9 Prozent der Fälle, gegenüber 9,2 Prozent ohne Änderung; ein getauschter Objektname bei gleichen Koordinaten ändert sie in 15,6 Prozent. In der Likelihood der Fortsetzung wirkt der Wort-Tausch etwa zehnmal stärker als der Koordinaten-Tausch (0,762 gegen 0,078 Nats pro Token), selbst plausible Falschboxen (0,034) unterscheiden sich nicht von zufälligen. Drittens, Weitergabe: Nach einem Koordinaten-Tausch kopiert das Modell die falschen Koordinaten in 39,5 Prozent der Fälle weiter und behält trotzdem die richtige Antwort. Die Boxen fügen dem Denken Koordinaten hinzu, aber keine Denkschritte. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "column",
+      "title": "Intervention: Wort schlägt Koordinate",
+      "caption": "Anteil der Fortsetzungen mit geänderter Antwort nach dem Eingriff, 900 Fragen, Modell Self+G. Identity: unverändert fortgesetzt. Quelle: Preprint [1].",
+      "unit": "Prozent",
+      "min": 0,
+      "max": 18,
+      "labels": [
+        "Identity",
+        "Box zufällig",
+        "Name getauscht"
+      ],
+      "series": [
+        {
+          "name": "Geänderte Antwort",
+          "values": [
+            9.2,
+            9.9,
+            15.6
+          ]
+        }
+      ],
+      "alt": "Säulendiagramm: Unveränderte Fortsetzung ändert die Antwort in 9,2 Prozent der Fälle, zufällig verschobene Box in 9,9 Prozent, getauschter Objektname in 15,6 Prozent."
+    },
+    {
+      "t": "callout",
+      "title": "Eigene Einordnung: Was das für Grounding-Projekte heißt",
+      "x": "Wer heute Grounding-Daten baut, sollte zwei Dinge aus dieser Arbeit mitnehmen. Erstens die Kontrollgruppe: Ohne textgleichen Zwilling ohne Boxen misst man Spur-Quelle und Rezept mit, wie der Schein-Gewinn von 1,8 Punkten zeigt. Zweitens das Design: Der einzige klare Gewinn entsteht, wenn Box und Denkschritt gemeinsam entstehen, nicht wenn Koordinaten nachträglich dekoriert werden. Die Autoren ziehen daraus den Schluss, der nächste Schritt sei nicht präziseres Grounding, sondern Denken, das auf dem Grounding aufbaut. Das passt zu einem Befund aus unserer [Multimodal-Analyse Keye-VL](/keye-vl-2-30b-analyse): Auch dort zeigt sich, dass Trefferquoten allein das eigentliche Verhalten eines Modells verdecken. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung und Grenzen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Preprint ohne Peer Review (Stand 9. Dezember 2026); Autoren von Renmin University of China, Tencent, Wuhan University und Peking University. [1]",
+        "Ein einziges Basismodell (Qwen3-VL-8B-Thinking, 8B); Übertragbarkeit auf größere oder geschlossene Modelle ist offen. [1]",
+        "Nur 15.364 Trainings-Spuren und 15.835 RL-Fragen pro Variante; kleinere Rezepte könnten Grounding-Effekte unterschätzen. [1]",
+        "Untersucht wird nur die Form Koordinatenbox im Denktext; andere Grounding-Formen (Masken, Crops, Tool-Aufrufe) sind nicht abgedeckt. [1]",
+        "Die Studie ist Diagnose ohne Gegenentwurf: Sie zeigt, warum gängige Rezepte nichts bringen, liefert aber noch kein besseres. [1]"
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Zum Weiterlesen im Glossar",
+      "x": "[Multimodales Modell](/glossar#multimodales-modell), [Reasoning-Modell](/glossar#reasoning-modell), [Benchmark](/glossar#benchmark), [Fine-Tuning](/glossar#fine-tuning)."
+    }
+  ],
+  "method": "Recherche am 9. Dezember 2026. Das Preprint (arXiv 2612.11792) wurde als Volltext gelesen. Alle Zahlen sind Paper-Angaben (Abschnitte 3 bis 5, Tabellen 2 bis 6, Figuren 2, 4, 5). Konfidenzintervalle sind halbe Breiten aus dem Paper. Keine eigenen Läufe.",
+  "limitations": "Preprint ohne Peer Review. Ein einziges 8B-Basismodell und ein Rezept; die Aussagen gelten für Koordinatenboxen im Denktext, nicht für andere Grounding-Formen. Der Vergleich Self gegen Synthetic in der Interventionsanalyse ist nach Angaben der Autoren nur indikativ, weil auf unterschiedlichen Antworten gemessen. Die Zähl-Ausnahme beruht auf einer Fähigkeitsgruppe.",
+  "faq": [
+    {
+      "q": "Was ist Visually Grounded Reasoning?",
+      "a": "Das Modell schreibt die Koordinaten der Bildregionen, über die es spricht, als Boxen direkt in seine Denkkette. Die Idee: Wer benennt, wo er hinschaut, soll genauer denken. Die Studie zeigt, dass das allein nicht trägt."
+    },
+    {
+      "q": "Sind die Boxen denn wenigstens präzise?",
+      "a": "Ja. Nach dem Training schreiben die Grounding-Modelle in 91,7 bis 99,1 Prozent der Antworten Boxen und treffen die richtigen Regionen. Der Fehler liegt nicht in der Lokalisierung, sondern darin, dass das weitere Denken die Koordinaten kaum nutzt."
+    },
+    {
+      "q": "Wann hilft Grounding dann?",
+      "a": "Im Test nur beim Zählen und nur wenn die Boxen während des Denkens entstehen, nicht nachträglich eingefügt werden. Der Schluss der Autoren: Grounding hilft, wenn die nachfolgenden Denkschritte darauf aufbauen."
+    },
+    {
+      "q": "Sind Code und Daten verfügbar?",
+      "a": "Ja, die Autoren veröffentlichen Code und die konstruierten Trainingsdaten (Projekt RVGR auf GitHub und Hugging Face), damit künftige Vergleiche mit textgleichen Zwillingen möglich sind."
+    }
+  ],
+  "related": [
+    "keye-vl-2-30b-analyse",
+    "multimodale-modelle",
+    "evals-statt-bauchgefuehl"
+  ]
+}
