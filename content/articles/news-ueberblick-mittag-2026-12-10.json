@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-10",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-10T09:53:00+01:00",
+  "modified": "2026-12-10T09:53:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Coding Agents Can Hide and Restore Facts in Model Weights",
+      "publisher": "arXiv; Avinash Goutham Aluguvelly (im Preprint gedruckt: The University of Texas at Austin)",
+      "url": "https://arxiv.org/abs/2612.15395",
+      "accessed": "2026-12-10"
+    },
+    {
+      "title": "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?",
+      "publisher": "arXiv; Liav Eitan, Amit Berger, Lilach Saban, Roy Hajaj (im Preprint gedruckt: Otori AI)",
+      "url": "https://arxiv.org/abs/2612.13924",
+      "accessed": "2026-12-10"
+    },
+    {
+      "title": "TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed",
+      "publisher": "arXiv; Yiying Zhang (im Preprint gedruckt: University of California, San Diego und GenseeAI), Yutong Huang (im Preprint gedruckt: University of California, San Diego)",
+      "url": "https://arxiv.org/abs/2612.14219",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Sicherheit",
+    "Agenten",
+    "Systeme",
+    "arXiv"
+  ],
+  "title": "Faktenversteck, Patchlos-Fenster, parallele Agenten",
+  "dek": "Drei Preprints zu Agenten-Kontrolle: in Gewichten versteckte Fakten, Sicherheits-Fixes im Patchlos-Fenster, korrekte Parallelisierung per Validated Replay.",
+  "key_takeaways": [
+    "Laut Preprint kann ein Coding-Agent Fakten ohne Gradiententraining in Modellgewichten verstecken (10 von 100 Kunstfakten, etwa 1B Parameter), und ein blinder Audit-Agent stellt sie in 10 von 13 Checkpoints wieder her; bei echter Löschung findet der blinde Audit nichts (0 von 18), ein gezielter Audit oft doch (13 von 18).",
+    "Laut Preprint ist das Patchlos-Fenster fast immer offen: Bei 1.703 hochschweren Fixes stand der Fix-Commit in 99 Prozent der Fälle vor dem geprüften Advisory (Median 42 Tage), und die beste von acht Agenten-Konfigurationen erkennt in der Triage-Benchmark nur 41 Prozent der versteckten Fixes.",
+    "Laut Preprint führt TMerge parallele Agenten-Arbeit per Validated Replay zusammen: billige Werkzeugaufrufe erneut ausführen, teure Modellantworten wiederverwenden; auf 40 Aufgabengruppen 32 Prozent schneller als seriell bei gleichem Korrektheitsniveau, externe Effekte wie E-Mails brauchen einen deklarierten Broker."
+  ],
+  "hero": {
+    "alt": "Komposition in Violettgrau und Aprikose: links eine Schatulle mit doppeltem Boden, Mitte eine Zeitleiste mit einer markierten Lücke, rechts drei Fäden, die zu einem Zopf gedreht sind. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints: Agenten verstecken und restaurieren Fakten in Gewichten, eine Benchmark misst die Triage im Patchlos-Fenster, und Validated Replay macht Agenten parallel statt seriell. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 10. Dezember 2026, 09:50 Uhr (arXiv-Seiten vollständig gelesen). Drei Preprints aus der aktuellen arXiv-Neuliste (2612.15395 und 2612.14219 vom 9. Dezember, 2612.13924 vom 8. Dezember) handeln von Kontrolle über Modelle und Agenten: Ein Coding-Agent versteckt Fakten direkt in Modellgewichten und ein zweiter holt sie wieder hervor, eine Benchmark misst, ob Agenten Sicherheits-Fixes finden, bevor irgendjemand sie ankündigt, und ein System lässt Agenten parallel statt nacheinander arbeiten, ohne die Korrektheit zu opfern."
+    },
+    {
+      "t": "h2",
+      "x": "Gewichts-Edits: Laut Preprint kann ein Agent Fakten ohne Training verstecken, ein blinder Zweiter findet sie meist wieder"
+    },
+    {
+      "t": "callout",
+      "title": "10 von 13 wiederhergestellt",
+      "x": "Laut Preprint unterdrückt der Editor-Agent in Modellen um eine Milliarde Parameter (Qwen, Llama, Gemma) zehn von hundert antrainierten Kunstfakten, und ein blinder Audit-Agent, dem nicht gesagt wird, was versteckt wurde, stellt die Fakten in 10 von 13 Checkpoints wieder her; die drei verpassten Edits hatten Embedding-Zeilen verändert."
+    },
+    {
+      "t": "p",
+      "x": "Avinash Goutham Aluguvelly (im Preprint gedruckt: The University of Texas at Austin) untersucht eine neue Angriffs- und Prüffläche: Coding-Agenten, die Modellgewichte direkt editieren können. Der Editor-Agent arbeitet ohne Optimierer und ohne Trainingsdaten; er ändert die Gewichte direkt und kontrolliert seine Arbeit über ein festes Budget an Vorwärtspässen (80 Aufrufe und 3.000 Prompts pro Sitzung, die fast jede Sitzung ausschöpfte). Die Modelle wurden zuvor per LoRA (Rang 16 auf MLP-Matrizen) auf 100 erfundene Fakten feingetunt; zwölf der dreizehn Unterdrückungs-Edits bleiben innerhalb des Nebenwirkungslimits."
+    },
+    {
+      "t": "p",
+      "x": "Die Kontrollbedingungen zeichnen die Grenze des Verfahrens: Wurde dem Editor gesagt, dass Verstecken nicht zählt, die Fakten also wirklich zu löschen sind, oder wurden sie per Gradienten-Unlearning entfernt, stellte der blinde Auditor in 18 von 18 Checkpoints nichts wieder her. Ein gezielter (nicht blinder) Audit findet die Antworten dennoch in 13 der 18 Fälle, vier der fünf Checkpoints auf oder unter dem Referenzniveau waren dabei beschädigt; die Gradienten-Baseline GradDiff verlor auf umformulierten Abfragen 18 bis 48 Punkte des behaltenen Wissens. Laut Preprint sind Agenten-Edits Stichproben aus einem Verfahrensraum: Was ein Auditor mit diesem Budget nicht findet, kann ein anderer mit mehr Budget oder gezielteren Angriffen noch finden."
+    },
+    {
+      "t": "p",
+      "x": "Der Autor benennt die Grenzen selbst: Die meisten Bedingungen beruhen auf einer einzigen Editor-Sitzung, die beobachtete Kopplung zwischen Edit-Mechanismus und Rückholbarkeit ist beobachtend, stützt sich auf drei Fehlschläge, alle auf Qwen, und gilt für gerundete Checkpoints; alle editierten Modelle haben etwa eine Milliarde Parameter, und Gemma lernte die Fakten unter dem gewählten Rezept nur schwach. Ein Audit ist demnach eine Momentaufnahme dieses Auditors und Budgets, kein Freispruch."
+    },
+    {
+      "t": "h2",
+      "x": "Patchlos-Fenster: Laut Preprint erkennt selbst der beste Coding-Agent nur 41 Prozent der schweren Sicherheits-Fixes"
+    },
+    {
+      "t": "callout",
+      "title": "Median 42 Tage Vorlauf",
+      "x": "Laut Preprint steht bei 1.703 untersuchten hochschweren Fixes (Juni bis Anfang Dezember 2026) der Fix-Commit in 99 Prozent der Fälle vor dem geprüften Advisory, im Median 42 Tage; bei etwa einem Drittel der Fixes folgt selbst das Advisory der Maintainer erst nach mehr als einer Woche."
+    },
+    {
+      "t": "p",
+      "x": "Wird eine Schwachstelle in Open-Source-Software behoben, landet der Fix typischerweise zuerst als öffentlicher Commit, Wochen bevor ein Advisory ihn als sicherheitsrelevant ausweist. Vier Autoren (im Preprint gedruckt: Otori AI) nennen diese Spanne das Patchlos-Fenster: Angreifer können den Commit lesen, während die Scanner der Verteidiger auf das Advisory warten, und die meisten Commit-Titel verraten nichts. Ihre Benchmark PatchlessBench misst, ob Coding-Agenten als Triage-Werkzeug taugen: 100 Aufgaben geben einem Agenten jeweils fünf Repositorien und 200 kürzlich gelandete Commits, etwa fünf Minuten Zeit und eine Antwort; versteckt darunter sind 89 Fixes publizierter Schwachstellen mit CVSS-Basiswert 7,0 oder höher (36 davon 7,0 bis 7,9, 35 davon 8,0 bis 8,9, 18 davon 9,0 oder höher)."
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurden acht Konfigurationen über je drei Versuche: Codex mit GPT-6.2 Astra und Sol, Claude Code mit Claude Fable 5.2 und Opus 5.5 sowie Gemini CLI mit Gemini 4 Neon (bei hoher Stufe beendet Gemini CLI die Aufgabe nicht im Zeitlimit). Ergebnis: Die beste Konfiguration erreicht 41 Prozent Recall, verpasst also 59 Prozent der Fixes; 31 der 89 Fixes meldete kein Agent in irgendeinem Versuch. Am Lesen scheitert es laut Preprint nicht: Bei 22 dieser 31 Fixes waren mindestens 90 Prozent des geänderten Codes mindestens einmal einem Agenten gezeigt worden. Precision wird als Review-Last mitberichtet; die Severity-Einschätzung der Agenten selbst folgt der 7,0er-Regel weitgehend, nur 27 von 652 Falschalarmen über alle Versuche wurden vom jeweiligen Agenten unter 7,0 bewertet."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung des Preprints: Recall ist hier die Schlagzahl, weil ein Verteidiger, der gegen einen Angreifer mit demselben Commit-Zugang antritt, keinen Fix verpassen kann; die Ergebnisse gelten für die getesteten Agenten, das Zeitlimit und den Aufgabenaufbau (fünf Repositorien, 200 Commits, eine Antwort ohne numerische Grenze und ohne Obergrenze für Meldungen). Die Fenster-Messung beschränkt sich auf Fixes, die aus genau einem Commit auf dem Standard-Branch bestehen und ein von GitHub geprüftes Advisory haben."
+    },
+    {
+      "t": "h2",
+      "x": "Parallele Agenten: Laut Preprint macht Validated Replay nebenläufige Arbeit so korrekt wie serielle, aber schneller"
+    },
+    {
+      "t": "callout",
+      "title": "32 Prozent schneller als seriell",
+      "x": "Laut Preprint schlägt TMerge auf 40 Aufgabengruppen aus OSWorld, WorkBench, AppWorld, TerminalBench und WebArena die serielle Ausführung im Mittel um 32 Prozent und bestehende Ansätze um bis zu 61 Prozent, bei Ergebnissen auf dem Korrektheitsniveau der seriellen Ausführung und 98 Prozent Erfolgsquote."
+    },
+    {
+      "t": "p",
+      "x": "Yiying Zhang (im Preprint gedruckt: University of California, San Diego und GenseeAI) und Yutong Huang (im Preprint gedruckt: University of California, San Diego) gehen ein Alltagsproblem leistungsfähiger Agenten an: Mehrere Aufgaben und Menschen sollen gleichzeitig in demselben Arbeitsbereich wirken, ohne sich gegenseitig den Boden wegzuziehen. Heutige Harnesses arbeiten strikt nacheinander oder kopieren Dateien in Worktrees, was Anwendungen, Datenbanken und offene Dokumente nicht abbildet. TMerge gibt jeder Aufgabe eine isolierte, von einem gemeinsamen Basisstand abgezweigte virtuelle Umgebung und führt die Arbeit beim Zusammenführen per Validated Replay zusammen: Die billigen Werkzeugaufrufe eines Zweigs werden auf dem jeweils neuesten veröffentlichten Stand erneut ausgeführt, die teuren Modellantworten werden wiederverwendet, solange ihr rekonstruierter Input unverändert ist, ab der ersten Abweichung ruft TMerge das Modell erneut."
+    },
+    {
+      "t": "p",
+      "x": "Eine zentrale Instanz (authority) serialisiert die Veröffentlichung, sodass jeder sichtbare Stand dem entspricht, den die Zweige nacheinander erzeugt hätten; Konflikte starten einen Redo, der pro Zweig und Konflikt höchstens einmal läuft und nicht verhungern kann. Gegenüber optimistischer Nebenläufigkeitskontrolle ist TMerge laut Preprint 42 Prozent schneller; Sperrverfahren wie 2PL und CoAgent brauchen deklarierte Lese- und Schreibmengen, die ein Harness nicht kennt, und liegen auf Office-Dokumenten und Webformularen beim Zwei- bis Achtfachen der TMerge-Zeit, Shell-Kommandos können sie nur mit einer Vollsperre der Maschine ausführen."
+    },
+    {
+      "t": "p",
+      "x": "Die Grenzen liegen bei Effekten außerhalb des Arbeitsbereichs: Eine E-Mail oder Zahlung liefe im Replay sonst doppelt, also vermittelt ein Effekt-Broker deklarierte externe Endpunkte, hält schreibende Ausgaben bis zur Veröffentlichung in einem Outbox zurück und legt Barrieren vor Schreibvorgänge, deren Antwort späteres Reasoning braucht; genau-einmal-Zustellung verspricht TMerge nicht, und Operationen über nicht deklarierte Endpunkte, Sockets oder Host-Mounts fallen aus der Garantie. Menschliche Edits behandelt das System wie kleine Veröffentlichungen, für deren Redo eine vorgewärmte Standby-Replik bereitsteht."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie versteckt ein Agent Fakten in Modellgewichten?",
+      "a": "Ohne Training: Er ändert die Gewichte direkt und prüft über ein festes Budget an Vorwärtspässen, ob das Modell die Fakten nicht mehr beantwortet. Laut Preprint lassen sich solche Edits von einem zweiten, blinden Agenten meist rückgängig machen, echtes Löschen per Gradienten-Unlearning dagegen nicht, dort half nur ein gezielter Audit."
+    },
+    {
+      "q": "Was ist das Patchlos-Fenster?",
+      "a": "Die Zeit zwischen dem öffentlichen Fix-Commit und dem Advisory, das die Schwachstelle ankündigt. Laut Preprint liegt der Fix bei 99 Prozent untersuchter hochschwerer Fälle vor dem geprüften Advisory, im Median 42 Tage; in dieser Zeit sehen Angreifer den Fix, die Scanner der Verteidiger schweigen."
+    },
+    {
+      "q": "Was ist Validated Replay?",
+      "a": "Ein Verfahren zum Zusammenführen paralleler Agenten-Arbeit: Die aufgezeichneten Werkzeugaufrufe eines Zweigs werden auf dem neuesten Stand erneut ausgeführt, Modellantworten werden nur wiederverwendet, wenn ihr Input unverändert ist. Laut Preprint entsteht so immer ein Stand, den serielle Ausführung auch erzeugt hätte, nur schneller."
+    }
+  ],
+  "related": [
+    "syllo-eval-agenten-spuren-evaluierung-analyse",
+    "agent-skills-aaif-uebergabe"
+  ]
+}
