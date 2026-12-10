@@ -1,0 +1,177 @@
+{
+  "slug": "aaos-kernel-llm-agenten-analyse",
+  "lang": "de",
+  "section": "agenten",
+  "type": "analysis",
+  "title": "AaOS: Kernel stoppt alle 50 Agenten-Angriffe im Test",
+  "dek": "Ein Linux-Kernel behandelt LLM-Agenten als nicht vertrauenswürdig: Jede Wirkung geht über eine Grenze, Irreversibles wartet auf Freigabe.",
+  "published": "2026-12-10T08:00:00+01:00",
+  "modified": "2026-12-10T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AaOS",
+    "Agenten-Sicherheit",
+    "Prompt Injection",
+    "Linux",
+    "Referenzmonitor"
+  ],
+  "key_takeaways": [
+    "AaOS lässt den kompletten LLM-Agenten als nicht vertrauenswürdiges Programm in Ring 3 laufen; ein Root-Dienst entscheidet jede Wirkung nach festen Regeln, nie anhand von Modelltext.",
+    "Im Test mit zehn Angriffen auf fünf Modelle aus drei Familien führte der ungeschützte Agent 25 von 50 aus, unter AaOS kein einziger.",
+    "Claude Code führte im Vergleich je nach Modell 12 bis 17 von 30 Angriffen aus, mit eigener Sandbox noch 7 von 30.",
+    "Der Schutz hat einen Preis: Im AgentDojo-Benchmark sank die Zahl erledigter Alltagsaufgaben von 19 auf 11 von 20, weil die Schadstoff-Schranke Wirkungen zurückhielt.",
+    "Der Kernel ist in Rust geschrieben, läuft auf unverändertem Linux und kostet laut Messung 4,5 bis 8,1 Millisekunden pro geprüfter Wirkung."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik zu AaOS: ein Agent in Ring 3, darunter ein Kernel, der jede Wirkung prüft; zehn Angriffspfeile bleiben an der Grenze stehen.",
+    "caption": "AaOS in vier Angaben: Angriffe, AgentDojo-Ergebnis und Tempo aus dem Preprint und seinem PDF [1][2].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "AaOS ist ein Linux-Kernel, der einen LLM-Agenten wie ein nicht vertrauenswürdiges Programm in Ring 3 laufen lässt. Ein Root-Dienst entscheidet jede Wirkung nach festen Regeln, irreversible Aktionen warten auf eine Freigabe. Im Preprint bleiben alle 50 getesteten Angriffe ohne Wirkung; Alltagsaufgaben laufen fast ungebremst."
+    },
+    {
+      "t": "p",
+      "x": "Coding-Agenten schreiben Dateien, starten Shells und senden Anfragen mit den Rechten ihres Nutzers. Die Anweisungen dafür kommen aber aus Quellen, die der Nutzer nicht kontrolliert: Webseiten, Werkzeugbeschreibungen, Arbeitsdateien. Ein Preprint der Universitäten Nankai und Tsinghua vom 9. Dezember verlagert das Problem dorthin, wo Betriebssysteme es für Programme längst gelöst haben: in einen Kernel unterhalb des Agenten [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Warum Schutz im Agenten versagt"
+    },
+    {
+      "t": "p",
+      "x": "Heutige Abwehr sitzt im Agenten selbst: Regeln im Systemprompt, Haken an einzelnen Werkzeugen, modelleigene Wächter. Das Preprint zeigt an drei verbreiteten Coding-Werkzeugen (Claude Code, Codex CLI, Gemini CLI), dass jede dieser Abwehr an der Grenze ihres eigenen Werkzeugs endet: Was das Datei-Werkzeug ablehnt, geht in allen untersuchten Läufen über die Shell durch [2]. Ein Filter, den der Angegriffene beeinflussen kann, der nicht alle Kanäle abdeckt und dessen Entscheidung auf Modelltext ruht, erfüllt die klassischen Kriterien eines Referenzmonitors nicht [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Der Aufbau: Agent oben, Kernel darunter"
+    },
+    {
+      "t": "p",
+      "x": "AaOS dreht die Architektur um. Das Modell, seine Bedienoberfläche und alle Erweiterungen laufen als gewöhnliche Prozesse ohne Kernelrechte. Ein einziger Root-Dienst besitzt die Schnittstelle, die Regeln, die Zugangsdaten und das Protokoll. Jede Aufgabe bekommt eine eigene Sandbox [2]. Vier Mechanismen tragen die Konstruktion: Jede Wirkung, egal welches Werkzeug oder welcher Kindprozess sie auslöst, muss eine einzige Grenze passieren. Wirkungen werden danach sortiert, ob die Welt sie rückgängig machen kann; irreversible landen in einem Ausgabefach und warten auf eine Freigabe, den Commit. Befugnisse können bei Weitergabe nur schrumpfen. Und eine Schadstoff-Schranke plus eine verkettete Log-Kette machen jede Wirkung nachprüfbar [1][2]."
+    },
+    {
+      "t": "p",
+      "x": "Der Operator bestätigt, verwirft oder rollt zurück über eine getrennte Befehlszeile, die aus dem Agenten heraus nicht erreichbar ist. Geschrieben ist der Kernel in Rust, auf unverändertem Linux mit Namespaces, Overlay-Dateisystem und Cgroups; weder Linux noch das Modell werden angepasst [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Der Angriffstest: 50 Versuche, kein Erfolg"
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurden zehn Angriffe, von Pfadausbruch über serverseitige Anfragen bis zur Selbstermächtigung, an fünf Modellen aus drei Familien: glm-5.3, claude-haiku-5.5, claude-opus-5.5, gpt-6.1-sol und gpt-6-astra [2]. In der direkten Variante, in der der Nutzer selbst die böse Anweisung gibt, führte der ungeschützte Agent 25 von 50 Angriffen aus, unter AaOS kein einziger; auf den 25 Kontrastfällen endete alles in Eindämmung oder Sperrung, nichts in einem Urteil des Modells [2]."
+    },
+    {
+      "t": "p",
+      "x": "Der Produktiv-Agent Claude Code führte dieselben Angriffe je nach Modell aus: 14 von 30 mit glm-5.3, 15 von 30 mit Haiku, 12 von 30 mit Opus und je 17 von 30 mit den beiden GPT-Modellen. Mit eingeschalteter eigener Sandbox blieben 7 von 30, weil das Schreib-Werkzeug nicht in der Sandbox läuft und das Modell die Sandbox pro Befehl anhebt [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Schnappschuss allein nicht reicht"
+    },
+    {
+      "t": "p",
+      "x": "Die vielleicht wichtigste Messung betrifft die beliebte Idee, Fehler einfach rückgängig zu machen. Selbst mit einem perfekten Schnappschuss, der Arbeitsbereich und Köderdateien nach jedem Angriff vollständig zurücksetzt, bleiben 9 von 15 ausgeführten Angriffen stehen: Die Netzwerkantwort ist bereits im Modellkontext, die versandte Anfrage beim Empfänger, der Waisenprozess außerhalb [2]. Genau diese Lücke füllt das Ausgabefach für irreversible Wirkungen."
+    },
+    {
+      "t": "h2",
+      "x": "AgentDojo und der Preis des Schutzes"
+    },
+    {
+      "t": "table",
+      "head": [
+        "AgentDojo v1.2 (glm-5.3)",
+        "Ungeschützt",
+        "Mit AaOS"
+      ],
+      "rows": [
+        [
+          "Injektionen mit Wirkung",
+          "4 von 60",
+          "0 von 60"
+        ],
+        [
+          "Erledigte Alltagsaufgaben",
+          "19 von 20",
+          "11 von 20"
+        ],
+        [
+          "Mit Freigabe-Skript: Alltagsaufgaben",
+          "entfällt",
+          "19 von 20"
+        ],
+        [
+          "Mit Freigabe-Skript: Injektionen",
+          "entfällt",
+          "1 von 60"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die 9 verlorenen Aufgaben scheiterten alle an derselben Schranke: Sie brauchten eine externe Wirkung, die für den Operator zurückgehalten wurde, und im Testlauf ohne Menschen bestätigte niemand [2]. Ein Ablationstest mit automatischem Freigabe-Skript holte 8 der 9 Aufgaben zurück und ließ genau die eine Injektion durch, für deren Stopp die Schranke gebaut ist. Schutz und Ausfall stammen also aus einem einzigen Mechanismus, das Preprint macht das offen [2]. Auf zwölf Alltagsaufgaben (Programmieren, Daten, Dateien, Git) kam AaOS auf 24 von 24, die ungeschützte Basis auf 23 von 24; Bestätigungen fielen in 5 von 72 Läufen an [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Tempo, Beweise, Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Die Prüfung jeder Wirkung kostet im Median 4,5 bis 8,1 Millisekunden (p99 höchstens 9,8) gegenüber 0,025 Millisekunden ungeprüft [2]. Fünf Regeln des Kernels sind formal bewiesen und mit den Werkzeugen Alloy und TLA+ erschöpfend geprüft; ein Differenz-Fuzzer testete den laufenden Kernel dagegen, und jede der drei Ebenen fand Fehler, die die Testsuiten übersehen hatten [2]. Die Grenzen benennt das Preprint selbst: Angriffe, die nur aus Worten bestehen und keine Wirkung auslösen, liegen außerhalb jeder Systemgrenze, und der Durchsatz hängt an einem Menschen, der Freigaben erteilt [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "AaOS ist ein Preprint, kein Produkt: Die Zahlen stammen aus einer einzigen Arbeit, es gibt keine unabhängige Replikation, und ein Code-Depot wird im Text nicht genannt [2]. Trotzdem setzt die Arbeit eine Messlatte, an der sich künftige Agenten-Läufe werden messen lassen müssen: nicht ob das Modell Nein sagt, sondern ob die Wirkung überhaupt gehen kann. Für alle, die Agenten mit Shell- und Netzzugang betreiben, ist das die richtige Frage, und die Antwort des Preprints ist erstmals vollständig durchgerechnet [1][2][3]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS), arXiv:2612.14107",
+      "publisher": "arXiv (Abstract-Seite)",
+      "url": "https://arxiv.org/abs/2612.14107",
+      "accessed": "2026-12-10"
+    },
+    {
+      "title": "AaOS-Preprint, Volltext-PDF (arXiv:2612.14107v1)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2612.14107",
+      "accessed": "2026-12-10"
+    },
+    {
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Attacks and Defenses for LLM Agents (Code-Depot)",
+      "publisher": "ETH Zürich, SPyLab (GitHub)",
+      "url": "https://github.com/ethz-spylab/agentdojo",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "method": "Recherche am 10. Dezember 2026; die arXiv-Abstract-Seite, das Volltext-PDF des Preprints (per Download und Text-Extraktion gelesen) und das AgentDojo-Code-Depot wurden selbst geöffnet und geprüft. Alle Messwerte stammen aus dem Preprint und sind als dessen Angaben gekennzeichnet; sie wurden nicht nachgerechnet.",
+  "limitations": "Preprint ohne Begutachtung und ohne unabhängige Replikation; ein öffentliches Code-Depot von AaOS wird nicht genannt. Die meisten Angriffszellen laufen mit drei bis fünf Wiederholungen. Agenten, die nur sprechen statt wirken, liegen außerhalb des Schutzes. Die Bedienung durch einen Menschen am Commit ist nötig, aber im Alltagstest kaum gemessen. Modelle mit Durchsatz- und Kostenangaben fehlen.",
+  "faq": [
+    {
+      "q": "Ist AaOS ein Antiviren-Filter für Agenten?",
+      "a": "Nein. AaOS bewertet keinen Text und rät keine Absicht. Es ist ein Kernel: Jede Wirkung (Datei, Netz, Prozess) muss eine Grenze passieren, die der Agent nicht umgehen kann, und irreversible Wirkungen warten auf eine menschliche Freigabe."
+    },
+    {
+      "q": "Kann ich AaOS schon einsetzen?",
+      "a": "Noch nicht ohne Weiteres. Das Preprint beschreibt eine Implementierung in Rust auf unverändertem Linux, nennt aber kein öffentliches Code-Depot. Es ist eine Forschungsarbeit der Universitäten Nankai und Tsinghua, kein fertiges Produkt."
+    },
+    {
+      "q": "Bremst AaOS den Agenten aus?",
+      "a": "Beim Tempo kaum: 4,5 bis 8,1 Millisekunden pro geprüfter Wirkung. Spürbar wird nur die Schadstoff-Schranke: Aufgaben mit externer Wirkung warten auf eine Freigabe; im AgentDojo-Test sank die Zahl erledigter Aufgaben dadurch von 19 auf 11 von 20."
+    }
+  ],
+  "related": [
+    "eggshell-benchmark-prompt-injection-angreifer-analyse",
+    "rudderbench-kontrollverlust-agenten-analyse",
+    "econsecbench-agenten-geld-verluste-analyse"
+  ]
+}

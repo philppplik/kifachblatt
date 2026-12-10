@@ -1,0 +1,185 @@
+{
+  "slug": "darwin-35b-ztc-coldweight-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Darwin-35B-ZTC-ColdWeight: Denken nur bei eigenem Zweifel",
+  "dek": "Offenes MoE aus Korea: 35 Mrd. Parameter, 3 Mrd. aktiv. Die Konfidenz ZTC lenkt Extra-Rechenzeit nur auf unsichere Antworten. Wir prüfen die Zahlen.",
+  "published": "2026-12-10T08:00:00+01:00",
+  "modified": "2026-12-10T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Darwin",
+    "FINAL-Bench",
+    "Qwen4",
+    "MoE",
+    "Open Weights",
+    "Korea"
+  ],
+  "key_takeaways": [
+    "Darwin-35B-ZTC-ColdWeight ist ein offenes MoE-Modell (35 Mrd. Parameter, rund 3 Mrd. aktiv) auf Basis von Qwen4-35B-A3B, veröffentlicht in FP8 unter Apache-2.0.",
+    "Das Konfidenzsystem ZTC liest den internen Modellzustand und gibt pro Antwort einen Sicherheitswert in rund 0,11 Sekunden aus, ohne Text zu erzeugen.",
+    "Die gemeldete GPQA-Diamond-Zahl 88,89 entsteht durch einen zweiten Lauf nur für die 67 von ZTC markierten Fragen; der Wert ist eine Herstellerangabe.",
+    "ColdWeight holt Wissen zur Antwortzeit aus einem externen Speicher; die starken Korea-Wissenswerte messen Abruf aus eben diesem Speicher, nicht gelerntes Wissen.",
+    "Das Methoden-Paper der Darwin-Familie wurde auf arXiv zurückgezogen; die Gewichte und das Bewertungsprotokoll liegen dagegen offen und prüfbar."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Datentafel zu Darwin-35B-ZTC-ColdWeight: 35 Mrd. Parameter, 3 Mrd. aktiv, GPQA Diamond 88,89 und ein Konfidenzventil namens ZTC.",
+    "caption": "Darwin-35B-ZTC-ColdWeight in vier Angaben: Größe, GPQA-Protokoll und FP8-Format aus Modellkarte und Blog [1][2].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Darwin-35B-ZTC-ColdWeight ist ein offenes MoE-Modell von FINAL-Bench aus Südkorea: 35 Mrd. Parameter, rund 3 Mrd. aktiv, FP8, Apache-2.0. Eine Konfidenz namens ZTC liest den internen Zustand und lenkt Zusatzrechenzeit nur auf unsichere Antworten. Die GPQA-Zahl 88,89 ist eine Herstellerangabe mit offenem Protokoll."
+    },
+    {
+      "t": "p",
+      "x": "FINAL-Bench, die Modellmarke des koreanischen Anbieters VIDRAFT, hat am 9. Dezember Darwin-35B-ZTC-ColdWeight veröffentlicht: offene Gewichte, Apache-2.0-Lizenz, abgeleitet von Qwen4-35B-A3B [1][2]. Das Mixture-of-Experts-Modell hat 35 Mrd. Parameter, aktiviert pro Token nur rund 3 Mrd. und liegt als FP8-Checkpoint mit 60,2 GB vor, 47 Prozent kleiner als die BF16-Fassung mit 113,6 GB [2]. Drei Techniken stecken in dem Namen: Darwin für die evolutionäre Auswahl der Gewichte, ZTC für eine Konfidenzmessung ohne Textgenerierung und ColdWeight für einen externen Wissensspeicher."
+    },
+    {
+      "t": "h2",
+      "x": "Was Darwin, ZTC und ColdWeight beitragen"
+    },
+    {
+      "t": "p",
+      "x": "Darwin ist das Zuchtverfahren: Elternmodelle werden rollenweise kombiniert, Kandidaten auf einem Auswahlteil bewertet, behalten wird nur, was auf zurückgehaltenen Daten hält [2]. Eltern dieses Modells waren Qwen4-35B-A3B und ein eigener Korea-Feinschliff. Verändert wurden laut Karte nur 130 Aufmerksamkeits-Tensoren (etwa 2,56 GB); die 256 Experten und der Router blieben exakt so, wie Qwen sie ausgeliefert hat [2]."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ZTC (Zero-Token Confidence) misst, wie sicher sich das Modell ist, und liest dafür nur interne Zustände: rund 0,11 Sekunden pro Frage, kein einziger Extra-Token [2].",
+        "Auf 800 zurückgehaltenen MMLU-Pro-Wissenschaftsfragen sagte ZTC die Korrektheit einer Antwort mit AUC 0,767 voraus; ein Oberflächenvergleich kam auf 0,645 [2].",
+        "ColdWeight ist ein Abrufdienst: Er legt Belege aus einem Wissensspeicher (hier koreanische Wikipedia) vor die Frage; die Gewichte bleiben unverändert [2]."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Die GPQA-Zahl und ihr Protokoll"
+    },
+    {
+      "t": "p",
+      "x": "Der beworbene Wert: 88,89 auf GPQA Diamond, also 176 von 198 Fragen [1][2]. Das Protokoll liegt als Datei im Modellrepo: Das Modell beantwortet alle 198 Fragen einmal (168 richtig, Denkbudget 49.152 Token). ZTC bewertet jede Antwort, ohne den Lösungsschlüssel zu sehen. Nur die 67 Fragen mit niedriger Konfidenz oder überschrittenem Budget werden viermal neu gelöst, mit doppeltem Budget und Mehrheitsentscheid. Nettogewinn: 8 zusätzliche richtige Antworten [2]."
+    },
+    {
+      "t": "p",
+      "x": "Die Trennschärfe von ZTC ist im Protokoll selbst dokumentiert: Bei den nicht markierten Fragen lag das Modell zu 92,4 Prozent richtig (121 von 131), bei den markierten zu 70,1 Prozent (47 von 67) [2]. Der Vergleichswert 86,9 für das Basismodell stammt aus Qwen-Angaben, nicht aus einer eigenen Messung von FINAL-Bench [2]. Beide Zahlen sind damit Herstellerangaben."
+    },
+    {
+      "t": "h2",
+      "x": "Kürzer denken auf Koreanisch"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Test (zurückgehalten)",
+        "Qwen4-35B-A3B (Basis)",
+        "Darwin-35B-ZTC-ColdWeight"
+      ],
+      "rows": [
+        [
+          "KoBALT, 580 Aufgaben: Genauigkeit",
+          "0,6241",
+          "0,6310"
+        ],
+        [
+          "KoBALT: Tokens pro Antwort",
+          "8.080",
+          "6.669 (minus 17 Prozent)"
+        ],
+        [
+          "KoBALT: abgeschnittene Antworten",
+          "53",
+          "36"
+        ],
+        [
+          "Ko-MuSR, 503 Aufgaben: Genauigkeit",
+          "0,7495",
+          "0,7555"
+        ],
+        [
+          "Ko-MuSR: Tokens pro Antwort",
+          "1.360",
+          "1.024 (minus 25 Prozent)"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "VIDRAFT hat beide Modelle unter identischen Einstellungen gemessen [1]. Die Darwin-Auswahl bringt demnach nicht mehr Treffer, sondern kürzere Begründungsketten bei gleicher Trefferquote und ein Drittel weniger Budget-Abbrüche. Deutsch spielt in den Tests keine Rolle: Angegeben sind Englisch und Koreanisch [2]."
+    },
+    {
+      "t": "h2",
+      "x": "ColdWeight: Wissen zur Antwortzeit, mit Vorbehalt"
+    },
+    {
+      "t": "p",
+      "x": "Die größten Sprünge meldet der Wissensteil: MultiLoKo steigt von 24,8 auf 82,0, KorQuAD von 18,8 auf 79,2, ein hausinterner Test mit 591 Fragen aus der koreanischen Wikipedia von 13,8 auf 75,8 Prozent [1][2]. Der Vorbehalt steht in der Karte selbst: Der Wissensspeicher enthält denselben Wikipedia-Stand, aus dem die Testfragen gebaut wurden. Gemessen wird also Abrufqualität, nicht neu erworbenes Weltwissen [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Betrieb und Format"
+    },
+    {
+      "t": "p",
+      "x": "Auf einer NVIDIA H200 belegen die Gewichte 35,4 GiB Grafikspeicher (die n-Gramm-Einbettung liegt im CPU-Ram); im GPQA-Lauf mit 160 parallelen Anfragen wurden 3.006 Token pro Sekunde gemessen [2]. Auf einem einzelnen DGX Spark lädt der Checkpoint in etwa 57 GB und lieferte rund 80 Token pro Sekunde [2]. Für CPU und Laptops gibt es eine GGUF-Datei mit 37,9 GB [1][2]. Der Start ist ein einziger vLLM-Aufruf; ColdWeight läuft als separater Dienst daneben [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Das Ungewöhnliche an diesem Release ist nicht die GPQA-Zahl, sondern die Richtung: Statt überall mehr Rechenzeit zu verbrennen, entscheidet eine billige interne Messung, wo sich Nachdenken lohnt. Dass das Verfahren die harten Fragen ohne Lösungsschlüssel findet (92,4 gegen 70,1 Prozent), ist der stärkste Beleg in der Karte [2]. Zugleich bleibt fast alles Herstellerangabe: Die Korea-Messungen stammen vom Anbieter, der GPQA-Vergleichswert von Qwen, und das Methoden-Paper der Darwin-Familie ist auf arXiv zurückgezogen worden, weil es laut Vermerk den Qualitätsstandards nicht genügte [3]. Was offen vorliegt, sind die Gewichte, das Bewertungsprotokoll und die Lizenzen: Wer will, kann nachmessen, statt glauben zu müssen [1][2][4]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Darwin-35B-ZTC-ColdWeight: A 3B-Active Model That Knows When to Think Harder",
+      "publisher": "FINAL-Bench (Hugging Face Blog)",
+      "url": "https://huggingface.co/blog/FINAL-Bench/darwin-35b-ztc-coldweight",
+      "accessed": "2026-12-10"
+    },
+    {
+      "title": "FINAL-Bench/Darwin-35B-ZTC-ColdWeight (Modellkarte und README)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/FINAL-Bench/Darwin-35B-ZTC-ColdWeight",
+      "accessed": "2026-12-10"
+    },
+    {
+      "title": "Darwin Family: MRI-Trust-Weighted Evolutionary Merging for Training-Free Scaling of Language-Model Reasoning (arXiv:2605.14386, v2 am 3.11.2026 zurückgezogen)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2605.14386",
+      "accessed": "2026-12-10"
+    },
+    {
+      "title": "VIDRAFT Homepage",
+      "publisher": "VIDRAFT",
+      "url": "https://vidraft.net",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "method": "Recherche am 10. Dezember 2026; der Blog von FINAL-Bench, die Modellkarte samt roher README, die arXiv-Seite des Familien-Papers und die Homepage von VIDRAFT wurden selbst geöffnet und gelesen. Alle Benchmark-, Durchsatz- und Speicherzahlen sind Herstellerangaben und als solche gekennzeichnet. Die Homepage dient nur der Einordnung des Anbieters; ihre Werbe-Rankings flossen nicht in die Bewertung ein.",
+  "limitations": "Alle Leistungszahlen stammen vom Anbieter; eine unabhängige Replikation fehlt. Der Vergleichswert 86,9 für das Basismodell ist eine Qwen-Angabe. Das Methoden-Paper der Darwin-Familie wurde auf arXiv zurückgezogen. Die ColdWeight-Wissenstests nutzen denselben Wikipedia-Stand wie der Abrufspeicher und messen Abruf, nicht Allgemeinwissen. ZTC trennt mit AUC 0,767 brauchbar, aber nicht zuverlässig. Getestete Sprachen sind Englisch und Koreanisch, nicht Deutsch.",
+  "faq": [
+    {
+      "q": "Kann ich Darwin-35B-ZTC-ColdWeight herunterladen?",
+      "a": "Ja. Die Gewichte liegen auf Hugging Face unter Apache-2.0: als FP8-Checkpoint mit 60,2 GB und als GGUF-Datei mit 37,9 GB für CPU und Laptops. Gestartet wird mit einem vLLM-Befehl; der Abrufdienst ColdWeight ist separat."
+    },
+    {
+      "q": "Was ist ZTC genau?",
+      "a": "Ein Konfidenzmesser, der keine Texte schreibt: ZTC liest während der Antwort interne Modellzustände und gibt in etwa 0,11 Sekunden einen Sicherheitswert aus. Der Treiber nutzt ihn, um nur bei unsicheren Antworten einen zweiten, teureren Lauf zu starten."
+    },
+    {
+      "q": "Lohnt sich das Modell für deutschsprachige Nutzer?",
+      "a": "Nur bedingt. Angegeben und getestet sind Englisch und Koreanisch; die starken Wissenswerte gelten für koreanische Inhalte. Wer deutschsprachig arbeitet, sollte vor dem Einsatz eigene Tests fahren, denn Messwerte für Deutsch fehlen."
+    }
+  ],
+  "related": [
+    "darwin-180b-rsi-r3-analyse",
+    "qwen4-35b-a3b-analyse",
+    "solar-mini-4-5-analyse"
+  ]
+}
