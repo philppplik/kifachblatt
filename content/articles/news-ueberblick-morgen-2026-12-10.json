@@ -1,0 +1,136 @@
+{
+ "slug": "news-ueberblick-morgen-2026-12-10",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2026-12-10T06:37:00+01:00",
+ "modified": "2026-12-10T06:37:00+01:00",
+ "author": "philipp-paulik",
+ "sources": [
+  {
+   "title": "The Shelf Life of LLM Findings",
+   "publisher": "arXiv; Owen Queen, James Zou (im Preprint gedruckt: Stanford University)",
+   "url": "https://arxiv.org/abs/2612.14811",
+   "accessed": "2026-12-10"
+  },
+  {
+   "title": "Recursive Self-Improvement of Large Language Models: A Meta-Analysis",
+   "publisher": "arXiv; Eduardo C. Garrido-Merchán (im Preprint gedruckt: Universidad Pontificia Comillas, Madrid)",
+   "url": "https://arxiv.org/abs/2612.14864",
+   "accessed": "2026-12-10"
+  },
+  {
+   "title": "Layout Complexity Does Not Predict Extraction Loss: A Pre-Registered Test of a Routing Signal for Small and Large Language Models",
+   "publisher": "arXiv; Riddhiman Sherlekar (im Preprint keine Affiliation gedruckt)",
+   "url": "https://arxiv.org/abs/2612.14284",
+   "accessed": "2026-12-10"
+  }
+ ],
+ "tags": [
+  "Forschung",
+  "Evaluation",
+  "Methodik",
+  "Meta-Analyse",
+  "arXiv"
+ ],
+ "title": "Befund-Haltbarkeit, Selbstverbesserung flach, Routing-Irrtum",
+ "dek": "Drei Preprints zur Belastbarkeit von LLM-Wissen: veraltende Befunde, schrumpfende Gewinne in Selbstverbesserungs-Schleifen, ein widerlegtes Routing-Signal.",
+ "key_takeaways": [
+  "Laut Preprint halten LLM-Befunde nicht ewig: Von 50 längsschnittlich nachgemessenen Befunden über 20 Modelle sind 44 Prozent erloschen und 34 Prozent abgeschwächt; Präferenz-Befunde wie Sycophancy und Selbstbevorzugung von Bewertern bleiben oder verstärken sich, alle neun Reasoning-Befunde verlieren.",
+  "Laut Meta-Analyse (720 Serien aus 55 Studien) heben Selbstverbesserungs-Schleifen Benchmark-Werte im Mittel um 6,2 Punkte, doch die erste Runde trägt den größten Anteil, die Trajektorie zeigt kein Compounding, und ohne compute-gematchte Kontrollen bleibt offen, wie viel davon neue Fähigkeit ist.",
+  "Laut vorregistriertem Test sagt die wahrgenommene Layout-Komplexität nicht voraus, wie viel Text ein billiger PDF-Extraktor verliert: Die komplexesten Filings verlieren 2,5 bis 7,4 Prozent, arXiv-Papiere im Median 51 Prozent, weil ein Leerzeichenfehler auf allen Stufen auftritt; Router brauchen ein direktes Qualitätssignal."
+ ],
+ "hero": {
+  "alt": "Komposition in Blaugrau und Zinnober: links eine Reihe von vier Stempeln, deren letzter nur noch schwach abgedruckt ist, Mitte drei aufsteigende Balken mit abnehmendem Zuwachs, rechts ein gegabelter Pfad, dessen eine Richtung in eine Sackgasse mündet. Schematischer Themenhero ohne Messwerte.",
+  "caption": "Drei Preprints: Wie schnell LLM-Befunde veralten, was eine Meta-Analyse über Selbstverbesserungs-Schleifen zeigt, und warum Layout-Komplexität kein Routing-Signal ist. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+  "credit": "Eigene Illustration",
+  "ai_generated": false
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 10. Dezember 2026, 06:36 Uhr (arXiv-Seiten vollständig gelesen). Drei Preprints aus der aktuellen arXiv-Neuliste (alle vom 9. Dezember: 2612.14811, 2612.14864, 2612.14284) fragen, wie belastbar das Wissen über Sprachmodelle ist: Eine Langzeitstudie prüft, wie schnell publizierte Befunde über LLMs veralten, eine Meta-Analyse rechnet die Gewinne rekursiver Selbstverbesserung zusammen, und ein vorregistriertes Experiment widerlegt eine gängige Routing-Intuition für Dokumentenpipelines."
+  },
+  {
+   "t": "h2",
+   "x": "Verfallsdatum: Laut Preprint ist knapp die Hälfte untersuchter LLM-Befunde nach zwei Modellgenerationen erloschen"
+  },
+  {
+   "t": "callout",
+   "title": "44 Prozent erloschen",
+   "x": "Laut Preprint sind von 50 nachgeprüften Befunden über 20 Modelle aus acht Entwicklerhäusern 22 (44 Prozent) erloschen, 17 (34 Prozent) abgeschwächt, acht (16 Prozent) halten, drei (6 Prozent) haben sich verstärkt; alle neun Reasoning-Befunde sind erloschen oder abgeschwächt."
+  },
+  {
+   "t": "p",
+   "x": "Owen Queen und James Zou (im Preprint gedruckt: Stanford University) nehmen publizierte Beobachtungen über Sprachmodelle unter die Lupe: Solche Befunde prägen Forschung, Einsatzentscheidungen und öffentliche Wahrnehmung, werden aber selten an neueren Modellgenerationen nachgemessen. Die Autoren werten 50 Befunde an über 1.000 Modell-Claim-Kombinationen längsschnittlich neu aus, mit paperspezifisch nachgebauten Tests, Replikationsprüfung gegen die Originalergebnisse und einem Maß dafür, wie viel des Referenzeffekts über Modellreleases hinweg erhalten bleibt. Getestet wurden Modelle von Juli 2024 bis September 2026."
+  },
+  {
+   "t": "p",
+   "x": "Das Muster ist asymmetricsh: Erloschen und abgeschwächt sind vor allem Fähigkeits- und Reasoning-Befunde, während haltbare und verstärkte Befunde überwiegend Präferenzen und Urteilsverhalten betreffen, darunter Sycophancy, die Selbstbevorzugung von LLM-Bewertern und nichtuniformes Sampling. Ein Nebenbefund: Modelle mit kleineren Reasoning-Fehlern geben korrekte Faktenantworten unter Druck seltener auf (mittlere Korrelation 0,507), zeigen aber keine entsprechende Tendenz, Nutzern in sozialen Wertungen weniger zuzustimmen (−0,067). Die Autoren empfehlen, empirische LLM-Befunde grundsätzlich mit Modell, Version und Datum zu berichten und bei Zitaten offenzulegen, dass sie auf neueren Modellen möglicherweise nicht mehr gelten."
+  },
+  {
+   "t": "p",
+   "x": "Transparenz schaffen die Autoren auch über ihr eigenes Verfahren: Rechercheagenten suchten Literatur, extrahierten Kandidatenbefunde und implementierten die paperspezifischen Auswertungen, teils mit einem Sprachmodell als Bewerter; die Implementierungen wurden gegen Original-Prompts und Bewertungsregeln geprüft. Grenzen nennt der Preprint selbst: Die Auswahl ist kein universeller Fähigkeitstest, das Modellpanel ist eine Teilmenge verfügbarer LLMs, und die nachgebauten Tests decken nicht das volle Verhaltensspektrum der ursprünglichen Claims ab."
+  },
+  {
+   "t": "h2",
+   "x": "Selbstverbesserung: Laut Meta-Analyse bringt die erste Runde den größten Gewinn, von Beschleunigung keine Spur"
+  },
+  {
+   "t": "callout",
+   "title": "0,35 Log-Odds, dann Abflachung",
+   "x": "Laut Preprint heben mehrstufige Schleifen die Log-Odds einer korrekten Lösung um 0,35 (95-%-Intervall 0,24 bis 0,45), einzelne Runden um 0,18, Online-RL-Schleifen um 0,63; jedes Vorhersageintervall umfasst Verluste, und auf Serien mit drei Runden schrumpfen die Zuwächse von Runde zu Runde."
+  },
+  {
+   "t": "p",
+   "x": "Eduardo C. Garrido-Merchán (im Preprint gedruckt: Universidad Pontificia Comillas, Madrid) legt eine systematische Übersicht und Meta-Analyse über gewichtsaktualisierende rekursive Selbstverbesserung auf verifizierbaren Mathematik- und Programmierbenchmarks vor: Ein Modell generiert Lösungen, eine Bewertungsregel wählt aus, das Modell wird auf der Auswahl trainiert, oft über mehrere Runden. Aus 3.452 Suchtreffern wurden 134 Arbeiten im Abstract-Doppelscreening geprüft (Kappa 0,81) und 720 Ergebnisserien aus 55 Studien extrahiert. Ein idealisiertes Modell liefert Referenzformen: Eine Filterrunde verschiebt die Log-Odds um eine Konstante, die von der Präzision der Bewertungsregel abhängt."
+  },
+  {
+   "t": "p",
+   "x": "Über alle Schleifentypen liegt die gepoolte Veränderung bei 6,2 Genauigkeitspunkten, der Median einer einzelnen Schleife bei 3,8 Punkten. Der einzige Moderator, der die Korrektur für multiples Testen übersteht, ist der Schleifentyp, und bei gleicher Rundenzahl unterscheiden sich einstufige und mehrstufige Schleifen nicht, der Unterschied spiegelt also zusätzliche Runden. Auf Serien mit drei berichteten Runden trägt die erste Runde den größten Teil des Gewinns, konstante Zuwächse lägen in der dritten Runde über ihrem Konfidenzintervall: Die mittlere Trajektorie zeigt kein Compounding, ihr Verlauf passt zu einer Rekursion, die durch die Abdeckung des Basismodells begrenzt ist."
+  },
+  {
+   "t": "p",
+   "x": "Die zentrale offene Frage benennt der Preprint selbst: Weil kaum Studien gegen Kontrollen mit gleichem Rechenaufwand vergleichen, ist unklar, wie viel des gemessenen Gewinns tatsächlich neue Fähigkeit ist und wie viel nur zusätzliches Training auf selbstgenerierten Daten; zehn der eingeschlossenen Studien berichten solche Kontrollen, doch der Daten-Freeze erfasste nur die Schleifen-Arme. Weitere Grenzen: Der Frame deckt nur Studien ab, deren Abstract einen verifizierbaren Benchmark nennt (geschätzt eine Minderheit von 510 bis 910 eligible Studien); Screening und Extraktion übernahmen Sprachmodell-Agenten einer einzigen Modellfamilie ohne bislang erfolgtes Human-Audit; das Protokoll war nicht registriert, nach einer Zwischenanalyse hinzugefügte Elemente gelten als explorativ."
+  },
+  {
+   "t": "h2",
+   "x": "Dokumenten-Routing: Laut vorregistriertem Test sagt die Layout-Komplexität nicht voraus, wo die billige Extraktion Text verliert"
+  },
+  {
+   "t": "callout",
+   "title": "51 Prozent Verlust bei arXiv-PDFs",
+   "x": "Laut Preprint verliert der billigste Extraktor bei arXiv-Papieren im Median 51 Prozent der Wortsequenz, weil er bei 32 von 47 Dateien die Leerzeichen zwischen Wörtern fallen lässt, ein Fehler auf jeder Komplexitätsstufe; die als komplexesten bewerteten SEC-10-K-Filings verlieren nur 2,5 bis 7,4 Prozent."
+  },
+  {
+   "t": "p",
+   "x": "Riddhiman Sherlekar (im Preprint keine Affiliation gedruckt) prüft eine weit verbreitete Annahme von Dokumentenpipelines: Sie routen jede PDF vor der Inferenz, sauber extrahierbarer Text geht an ein kleines Modell, der Rest an OCR oder größere Modelle, und als Routing-Signal bietet sich die sichtbare Layout-Komplexität an. Für die Messung baut der Preprint eine fünfstufige Rubrik, mit der Annotatoren 90 digital geborene PDFs aus fünf Dokumentfamilien allein vom Layout her nach erwarteter Extraktionsschwierigkeit bewerten (gewichtetes Kappa 0,56 im ersten unabhängigen Durchgang). Ein geschlossener Layout-Score (MSRI, mit pdfplumber im Median 0,8 Sekunden pro Dokument) erreicht ein Leave-one-out-Kappa von 0,38 gegen die Menschenurteile, statistisch gleichauf mit XGBoost (0,33) und der rohen Box-Zahl (0,37); ein 3-Milliarden-Parameter-VLM liegt bei 0,06 und braucht auf einem 139-seitigen Filing etwa 280-mal länger."
+  },
+  {
+   "t": "p",
+   "x": "Das entscheidende Experiment war vorregistriert: Gemessen wird, wie viel Text der billige Extraktor gegen eine geprüfte Docling-Referenz verliert (Referenzannahme: 27 von 30 Stichprobenseiten akzeptabel, je Stufe mindestens 5 von 6). Ergebnis: Weder MSRI noch die Menschenurteile sagen den Verlust voraus; Spearmans Rho liegt bei −0,22 für MSRI (95-%-Intervall −0,43 bis −0,003, die obere Grenze erreicht nach einer offengelegten Markup-Korrektur null) und −0,06 für die menschlichen Stufen. Ein Annotator wurde wegen zu geringer Übereinstimmung (Kappa 0,128 und 0,273 mit den anderen) ausgeschlossen und fließt nicht ins Gold-Label ein."
+  },
+  {
+   "t": "p",
+   "x": "Die Folgerung des Preprints: Da bei der Extraktion verlorener Text kein nachgeschaltetes Modell erreicht, egal wie groß, sollte ein Router den Extraktionspfad an einem direkten Qualitätssignal auswählen, bevor er zwischen kleinen und großen Modellen wählt. Grenzen: 90 PDFs aus fünf Familien, nur digital geborene Dokumente, und die Rubrik fragt die erwartete Extraktionsschwierigkeit explizit mit ab, eine rein visuell formulierte Rubrik könnte laut Autor andere Labels ergeben."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Warum veralten Befunde über Sprachmodelle?",
+   "a": "Weil ein Befund eine Beobachtung an bestimmten Modellen zu einem bestimmten Zeitpunkt ist. Laut Preprint verschwinden Fähigkeitsmängel mit neuen Modellgenerationen, während Verhaltenspräferenzen stabil bleiben oder stärker werden; die Autoren empfehlen, jeden Befund mit Modell, Version und Datum zu berichten."
+  },
+  {
+   "q": "Heißt rekursive Selbstverbesserung, dass Modelle sich selbst beschleunigend verbessern?",
+   "a": "Die Meta-Analyse findet dafür keinen Beleg: Die mittlere Trajektorie über drei Runden zeigt schrumpfende Zuwächse und kein Compounding, jedes Vorhersageintervall umfasst auch Verluste. Laut Preprint passt das zu Schleifen, die durch die Abdeckung des Basismodells begrenzt sind."
+  },
+  {
+   "q": "Was ist ein Routing-Signal in Dokumentenpipelines?",
+   "a": "Ein vor der Inferenz billig berechenbares Merkmal, das entscheidet, welcher Verarbeitungspfad ein Dokument nimmt, etwa einfache Textextraktion oder OCR. Laut Preprint ist die sichtbare Layout-Komplexität dafür ungeeignet, weil sie den tatsächlichen Textverlust der billigen Extraktion nicht vorhersagt."
+  }
+ ],
+ "related": [
+  "darwin-180b-rsi-r3-analyse",
+  "cot-fehlerkaskaden-selbstkorrektur-analyse"
+ ]
+}
