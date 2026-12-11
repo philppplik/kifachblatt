@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-11",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-11T06:42:00+01:00",
+  "modified": "2026-12-11T06:42:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "A List a Model May Read Is Not a Lookup: In-Context Tool Registries Fix Over-Refusal but Not Fabrication",
+      "publisher": "arXiv; Ganggang Liu (im Preprint gedruckt: Soochow University), Fei Ding (im Preprint gedruckt: Nanchang University)",
+      "url": "https://arxiv.org/abs/2612.15508",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "Your Research Loop Is Measuring Noise: Accept Rules for Autonomous Experimentation",
+      "publisher": "arXiv; Brian Jalaian (im Preprint gedruckt: University of West Florida), Venkat R. Dasari (im Preprint gedruckt: DEVCOM Army Research Laboratory)",
+      "url": "https://arxiv.org/abs/2612.15967",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training",
+      "publisher": "arXiv; Benjamín Schindler (im Preprint gedruckt: Independent Researcher)",
+      "url": "https://arxiv.org/abs/2612.15723",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Agenten",
+    "Evaluierung",
+    "Interpretierbarkeit",
+    "arXiv"
+  ],
+  "title": "Ungelesene Register, Rauschen, wandernde Fakten",
+  "dek": "Drei Preprints: Modelle schlagen Werkzeug-Registries nicht nach, Forschungsschleifen messen Rauschen, Fakten wandern zwischen Modellen.",
+  "key_takeaways": [
+    "Laut Preprint senkte eine vollständige Werkzeugliste falsche Ablehnungen, verhinderte aber keine erfundenen Namen. Ein separater Abgleich gegen die registrierten Werkzeuge half im untersuchten Test. [1]",
+    "Laut Preprint streut eine Forschungspipeline nach 4-Bit-Quantisierung um 0,21 bis 0,89 Genauigkeitspunkte je identischem Lauf; die Best-of-one-Akzeptanzregel behält 45,8 Prozent wirkungsneutraler Kandidaten, und der gesuchte Optimierer-Effekt ist nicht nachweisbar (0,00 ± 0,07 Punkte). [2]",
+    "Laut Preprint speichert ein nur auf wahr/falsch trainierter LoRA-Adapter Werte am Personennamen (15 bis 37 Prozent Abruf in sieben Modellen); eine lineare Abbildung überträgt sie in untrainierte Modelle (16 bis 25 Prozent), die vorregistrierten Kriterien aber nur knapp. [3]"
+  ],
+  "hero": {
+    "alt": "Komposition in Schiefergrau und Sonnengelb: oben ein Buch mit Häkchen und einem durchgestrichenen Haken, Mitte neun nebeneinander gestreute Punkte unter einem Sieb, unten zwei Kästen, die durch einen Pfeil mit einem Päckchen verbunden sind. Schematischer Themenhero ohne Messwerte.",
+    "caption": "Drei Preprints: Werkzeug-Listen werden nicht nachgeschlagen, Forschungsschleifen messen Rauschen, und antrainierte Fakten lassen sich ohne Training zwischen Modellen tragen. Kennzahlen, Aufbau und Grenzen stehen im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 11. Dezember 2026, 06:39 Uhr. Drei arXiv-Preprints untersuchen erfundene Werkzeugnamen [1], Messrauschen in automatisierten Experimenten [2] und die Übertragung gelernter Fakten zwischen Sprachmodellen [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Werkzeug-Aufrufe: Eine vollständige Liste verhindert erfundene Namen nicht"
+    },
+    {
+      "t": "callout",
+      "title": "71 auf 0, aber 43 auf 54",
+      "x": "Die vollständige Liste senkte laut Preprint falsche Ablehnungen beim Basismodell von 71 auf 0 Prozent und beim angepassten Modell von 76 auf 5 Prozent. Bei erfundenen Werkzeugen war der Unterschied statistisch nicht eindeutig. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ganggang Liu (Soochow University) und Fei Ding (Nanchang University) prüften, ob ein Sprachmodell zwischen verfügbaren und erfundenen Werkzeugen unterscheidet. Auch mit der vollständigen Liste von 41 Werkzeugen bestätigte das Modell manche nicht vorhandenen Namen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ergänzendes Training beseitigte das Problem in den Tests nicht. Die Autoren beobachteten ein ähnliches Muster bei einem zweiten, unabhängig entwickelten Modell. Bei zwei weiteren Modellen ließ sich der Befund nicht wiederholen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine separate Prüfung gegen die registrierten Werkzeugnamen fing in den untersuchten Fällen alle erfundenen Namen ab, ohne die getesteten echten Werkzeuge zu blockieren. Das Ergebnis stammt aus einer einzelnen Domäne und teils aus kleinen Prüfsätzen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Autonome Forschung: Laut Preprint akzeptiert eine verbreitete Schleifen-Regel fast die Hälfte wirkungsloser Änderungen"
+    },
+    {
+      "t": "callout",
+      "title": "45,8 Prozent Fehlalarme",
+      "x": "Laut Preprint behält die Best-of-one-Regel 45,8 Prozent exakt wirkungsneutraler Kandidaten, Spähen nach jedem Lauf 11,4 Prozent, bei nominell 5 Prozent; der Optimierer-Effekt, für den die untersuchte Pipeline gebaut war, ist nicht nachweisbar (0,00 ± 0,07 Genauigkeitspunkte, inverse-varianz-gepoolt). [2]"
+    },
+    {
+      "t": "p",
+      "x": "Brian Jalaian (im Preprint gedruckt: University of West Florida) und Venkat R. Dasari (im Preprint gedruckt: DEVCOM Army Research Laboratory) messen nach, was autonome Forschungsschleifen wie Karpathys Autoresearch treibt, wenn sie über einen einzigen Lauf entscheiden. Sie wiederholen jede von 16 Bedingungen einer veröffentlichten Destillations-und-Quantisierungs-Pipeline 30-mal unter eingefrorener Auswertungsumgebung (480 Läufe, 7.680 protokollierte Hyperparameter-Versuche). [2]"
+    },
+    {
+      "t": "p",
+      "x": "Vor der 4-Bit-Quantisierung liegt die Streuung identischer Wiederholungen bei 0,09 bis 0,32 Genauigkeitspunkten, danach bei 0,21 bis 0,89. Dasselbe trainierte Modell erneut zu quantisieren streut etwa so stark wie eine komplette Neuausführung (gepooltes Varianzverhältnis 1,13; 95-Prozent-Intervall 0,87 bis 1,48), weil GPTQs Kalibrierungsreihenfolge bei jedem Aufruf neu gemischt wird: Der Quantisierer selbst rauscht. [2] Die Validierungsverluste, die die Suche minimiert, folgen der Genauigkeit nicht (r = +0,08, aufgabenweise von −0,64 bis +0,62), das Verhältnis ρ aus Effekt und Rauschen bleibt unter 0,13. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein statistisch gültiges sequentielles Verfahren erreicht in der Studie bei einem Effekt von einer halben Standardabweichung nur 1,9 Prozent Trennschärfe, gegen 18,0 Prozent für einen festen Welch-Test mit fünf Läufen; die kleinste Kalibrierung ohne messbare Verzerrung sind neun Läufe. [2] Die Autoren prüfen auch ein eigenes Manuskript: Dessen Kernzahl vergleicht das Maximum von fünf Suchläufen mit einem Basislauf und hält bei Mittelwertbildung nur in 3 von 8 Aufgaben; die Spalte kam auf Gutachterwunsch in der Revision hinein. [2] Grenzen: eine Pipeline, eine Modellfamilie, ein 3B-Student, ein Quantisierer, ein GPU-Typ, acht Benchmarks; das Rauschen von Autoresearch selbst wurde nicht gemessen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Modellwissen: Laut Preprint speichert ein Urteils-Adapter Fakten so, dass fremde Modelle sie ohne Training auslesen"
+    },
+    {
+      "t": "callout",
+      "title": "15 bis 37 Prozent",
+      "x": "Laut Preprint nennt das eingefrorene Basismodell den gelernten Wert an erster Stelle von 32 Kandidaten für 15 bis 37 Prozent der Fakten, wenn der Adapter nur am Personennamen aktiv ist (3 bis 9 Prozent bei gemischten Labels), beobachtet in sieben Modellen von fünf Entwicklern. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Benjamín Schindler (im Preprint gedruckt: Independent Researcher) trainiert LoRA-Adapter (Rang 64) darauf, Aussagen über 64 erfundene Personen (192 Fakten, Wertpools aus 32 Kandidaten) mit einem einzigen Token als wahr oder falsch zu beurteilen, ohne je den Wert zu reproduzieren. Wird der Adapter nur am Namen der Person aktiviert, ruft das Basismodell den als wahr markierten Wert ab; der Speicher folgt demnach dem Label, nicht der Wahrheit, und hält vor allem für Werte, die das Basismodell bereits kennt. [3]"
+    },
+    {
+      "t": "p",
+      "x": "In Qwen3.5 sitzt der Speicher laut Preprint als Vektor am Namen in den frühen Schichten 0 bis 9, teils aus wertespezifischen Codes, die über Personen geteilt werden. Er ist weder nötig (ein auf späte Schichten beschränkter Adapter lernt die Aufgabe ohne ihn) noch eine Nachschlagetabelle: Löscht man den Schlüssel, fallen Urteile von 65 bis 79 auf 4 bis 8 Prozent, doch 20 Trainingsschritte auf einem einzigen Fakt stellen die anderen zwei wieder her (6 auf 52 Prozent, rund das Dreifache der Wiederherstellung durch Gradient-Ascent-Vergessen). [3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine lineare Abbildung, gefittet an rund 3.000 unbeteiligten Namen, trägt diese Vektoren in untrainierte Modelle anderer Größen und Entwickler: Vom 2B- ins 4B-Modell nennt der Empfänger den gelernten Wert für 18 bis 20 Prozent der Fakten (Kontrollen höchstens 7 Prozent), über Rezepte hinweg bleibt das Niveau bei 16 bis 25 Prozent. [3] Grenzen: nur eine Minderheit der Fakten, abgefragt über einen erzwungenen Antwortanfang; die vorregistrierten Kriterien bestehen die Transfers nur knapp (im Pool zweier Welten, eine von sechs Einzelwelt-Messungen); der eingesetzte vollständige Richter nennt die Werte auf direkte Frage nicht (4B: 0,0 Prozent). Die Studie ist nach Autorenangabe weitgehend von KI-Agenten erstellt und vorregistriert. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum reicht eine Werkzeugliste im Systemprompt nicht?",
+      "a": "Nein. Die Liste senkte falsche Ablehnungen, doch bei erfundenen Werkzeugnamen zeigte sich kein eindeutiger Unterschied. Ein separater Abgleich fing die getesteten Fälle ab. [1]"
+    },
+    {
+      "q": "Wie viele Wiederholungen braucht eine autonome Forschungsschleife?",
+      "a": "Laut Preprint zeigt das untersuchte gültige Verfahren erst ab neun Kalibrierungsläufen keine messbare Verzerrung mehr; ein fester Welch-Test mit fünf Läufen trennte bei einem halben Standardabweichungs-Effekt besser (18,0 Prozent Trennschärfe gegen 1,9 Prozent). [2]"
+    },
+    {
+      "q": "Können antrainierte Fakten ohne Training in ein anderes Modell wandern?",
+      "a": "Laut Preprint eingeschränkt ja: Eine lineare Abbildung trägt die am Namen gespeicherten Vektoren in untrainierte Modelle anderer Größen und Entwickler, die den gelernten Wert für 16 bis 25 Prozent der Fakten nennen (Kontrollen höchstens 10 Prozent); die vorregistrierten Kriterien bestehen die Transfers nur knapp. [3]"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "decodability-benchmark-lesen-lernen-ki-analyse"
+  ]
+}
