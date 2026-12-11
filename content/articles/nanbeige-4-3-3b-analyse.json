@@ -1,0 +1,180 @@
+{
+  "slug": "nanbeige-4-3-3b-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Nanbeige4.3-3B: Agenten-Modell im Taschenformat",
+  "dek": "3 Mrd. Parameter, 512K Kontext, Apache 2.0: Nanbeige4.3-3B soll dank On-Policy-Distillation größere offene Modelle schlagen. Wir prüfen Karte und Report.",
+  "published": "2026-12-11T08:00:00+01:00",
+  "modified": "2026-12-11T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Nanbeige",
+    "Open Weights",
+    "Kleine Modelle",
+    "Distillation",
+    "Agenten"
+  ],
+  "key_takeaways": [
+    "Nanbeige4.3-3B ist ein offenes Agenten-Modell mit 3 Mrd. Nicht-Einbettungs-Parametern, 512K Kontext und Apache-2.0-Lizenz, abgeleitet von Nanbeige4.2-3B.",
+    "Kernmethode ist On-Policy Distillation: Ein 33B-Lehrer liefert tokenweise Hinweise und Antwortgewichte für den 3B-Schüler, zwischen Feinschliff und RL.",
+    "Über 41 Hersteller-Tests liegt der Schnitt bei 50,67 Prozent; der beste Vergleichskandidat bis 4B kommt auf 39,25. Fast alle Zahlen sind Selbstauskunft.",
+    "Die einzige Fremdmessung: Platz 1 unter offenen Modellen unter 20B beim Artificial Analysis Intelligence Index mit dem Wert 15.",
+    "Ein schneller Modus ohne Denkspur (Non-Thinking) schlägt im Schnitt weiterhin alle denkenden Vergleichsmodelle bis 4B."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Datentafel zu Nanbeige4.3-3B: 3 Mrd. Parameter, 512K Kontext, Schnitt 50,67 über 41 Tests, Lehrer-Schüler-Pfeil von 33B auf 3B.",
+    "caption": "Nanbeige4.3-3B in vier Angaben: Größe, Test-Schnitt und Kontext aus Modellkarte und Report [1][2]. Die 3 Milliarden schließen Einbettungsparameter aus; Artificial Analysis zählt insgesamt rund 4,17 Milliarden.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Nanbeige4.3-3B ist ein offenes Agenten-Modell mit 3 Mrd. Parametern ohne Einbettungen, 512K Kontext und Apache-2.0-Lizenz. Ein 33B-Lehrer bringt ihm per On-Policy-Distillation lange Arbeitsketten bei. Über 41 Hersteller-Tests führt es alle Modelle bis 4B an; unabhängig bestätigt ist bisher nur der Spitzenplatz unter 20B im Artificial Analysis Index."
+    },
+    {
+      "t": "p",
+      "x": "Nanbeige LLM Lab hat am 10. Dezember Nanbeige4.3-3B auf Hugging Face veröffentlicht: offene Gewichte unter Apache 2.0, ein Kontextfenster von 524.288 Token und der Anspruch, nicht nur alle offenen Modelle bis 4 Mrd. Parameter zu schlagen, sondern im Gesamtschnitt auch deutlich größere mit 9 bis 15 Mrd. [1][3]. Das Modell baut auf Nanbeige4.2-3B und nutzt eine Looped-Transformer-Architektur: Jeder Token durchläuft dieselben 22 Schichten zweimal, was effektive Tiefe ohne neue Parameter bringt [3]. Verantwortlich für die Entwicklung ist Nanbeige LLM Lab, dessen 33B-Modell derselben Generation wir Anfang November bereits besprochen haben."
+    },
+    {
+      "t": "h2",
+      "x": "On-Policy Distillation: Der 33B-Lehrer bringt es bei"
+    },
+    {
+      "t": "p",
+      "x": "Die zentrale Trainingsidee sitzt zwischen Feinschliff und Reinforcement Learning: On-Policy Distillation (OPD) vom eigenen Nanbeige4.3-33B [1]. Zwei Komponenten wirken zusammen. Erstens eine Datenkuratierung, die aufgezeichnete Mehrschritt-Verläufe an Assistenten-Grenzen zerteilt, Denk- und Nicht-Denk-Formate mischt und gerade Fehlerfälle (Werkzeugfehler, Wiederholungsschleifen) sowie Planungs- und Abschluss-Schritte hochgewichtet; ein Beurteiler behält nur Verläufe, in denen der Lehrer stark und der Schüler schwach ist. Zweitens lernst der Schüler zu jedem Verlauf eine frische Antwort mit zwei gekoppelten Signalen: dichten tokenweisen Vorteilen aus dem eingefrorenen 33B-Lehrer und antwortweisen Gewichten aus dem Paarvergleich mit der Lehrer-Referenz [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen der Karte"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Test",
+        "Nanbeige4.3-3B",
+        "Bester Vergleich (bis 4B)",
+        "Großer Vergleich"
+      ],
+      "rows": [
+        [
+          "Schnitt über 41 Tests",
+          "50,67",
+          "39,25 (Spark-X2.6-4B)",
+          "39,19 (MiniCPM5-15B)"
+        ],
+        [
+          "SWE-bench Pro",
+          "67,85",
+          "54,30",
+          "45,55"
+        ],
+        [
+          "Terminal-Bench 2.1",
+          "68,57",
+          "65,17",
+          "50,20"
+        ],
+        [
+          "Terminal-Bench 4.1",
+          "12,15",
+          "1,52",
+          "0,00"
+        ],
+        [
+          "OfficeQA-Pro v2",
+          "25,56",
+          "1,11",
+          "3,33"
+        ],
+        [
+          "GPQA Diamond",
+          "89,40",
+          "77,10",
+          "86,87"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Auffällig sind die langen Agenten-Tests: Bei Terminal-Bench 4.1, DeepSWE und OfficeQA-Pro v2 liegen die Vergleichsmodelle nahe null, während das 3B-Modell zweistellig liefert [1]. Der Schnitt 50,67 über 41 Tests schließt den in US-Dollar gemessenen YC-Bench aus, das steht als Fußnote in der Karte [1]. Nicht überall führt Nanbeige: Bei GDPval liegt MiniCPM5-15B mit 74,50 vor 71,37, bei AIME 2026 ist Nanbeige mit 95,08 Zweiter hinter 95,20 [1]."
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Block prüft die Robustheit über Bedienoberflächen hinweg: In JobBench, BrowseComp und DRACO, jeweils über drei Agenten-Umgebungen (CodeBuddy Code, DeepSeek Harness, Claude Code) gerechnet, liegt Nanbeige4.3-3B in jeder Kombination vorn [1]. Das ist die Antwort auf eine verbreitete Schwäche kleiner Modelle, die nur in genau der Umgebung funktionieren, auf die sie trainiert wurden."
+    },
+    {
+      "t": "h2",
+      "x": "Schneller Modus ohne Denkspur"
+    },
+    {
+      "t": "p",
+      "x": "Für lokale, latenzarme Arbeit gibt es einen Non-Thinking-Modus (enable_thinking=False), der Werkzeugaufrufe und Antworten direkt erzeugt [1]. Ohne Denkspur fällt der Schnitt von 43,42 auf 32,96, liegt aber weiter über dem Schnitt der denkenden Vergleichsmodelle bis 4B (31,89) [1]. Die Karte empfiehlt dazu Einstellungen: Temperatur 1,0 für Werkzeug-Arbeit, 0,6 für Denk- und Chat-Aufgaben, und preserve_thinking=True für mehrstufige Agenten-Läufe [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was unabhängig bestätigt ist"
+    },
+    {
+      "t": "p",
+      "x": "Fast jede Zahl oben stammt aus der eigenen Karte; eine Fremdmessung über dieselbe 41-Test-Suite gibt es nicht [3]. Die Ausnahme ist der Artificial Analysis Intelligence Index: Dort erreicht Nanbeige4.3-3B den Wert 15 und damit zum Zeitpunkt der Messung Platz 1 unter Modellen mit offenen Gewichten und weniger als 20 Mrd. Gesamtparametern [3][4]. Bis weitere unabhängige Läufe vorliegen, bleibt die faire Lesart: ein ungewöhnlich starker 3B-Kandidat mit einer glaubwürdigen Fremdbestätigung an der Spitze und vielen plausiblen, aber selbst gemessenen Detailzahlen [1][3]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Die eigentliche Nachricht steckt im Verfahren: On-Policy Distillation zeigt, wie weit ein kleines Modell kommt, wenn der Lehrer nicht nur fertige Antworten liefert, sondern den Schüler genau in den Situationen korrigiert, in denen er selbst gerade handelt und scheitert [1][2]. Wer lokal oder günstig Agenten betreiben will, bekommt damit eine permissiv lizenzierte Option, die nach eigenen Zahlen mit Modellen der drei- bis fünffachen Größe mithält. Der Prüfstand ist offen: Gewichte, Report und Karte liegen frei, Nachmessen ist möglich [1][2][3]. Praktisch relevant ist auch die Preisseite: Ein 3B-Modell mit diesem Kontextfenster läuft auf Hardware, die viele Teams bereits haben, statt auf gemieteten Groß-Clustern."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nanbeige/Nanbeige4.3-3B (Modellkarte und README)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "Nanbeige4.3-3B Technical Report (report.pdf im Modellrepo)",
+      "publisher": "Nanbeige LLM Lab (Hugging Face)",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/blob/main/report.pdf",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "Nanbeige4.3-3B Tops Sub-20B Open-Weight Models",
+      "publisher": "Emergent",
+      "url": "https://emergent.sh/news/nanbeige4-3-3b-tops-sub-20b-open-weight",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "Nanbeige4.3-3B: Intelligence, Performance & Price Analysis",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "method": "Recherche am 11. Dezember 2026; die Modellkarte samt roher README, der technische Report als PDF und der Bericht von Emergent wurden selbst geöffnet und gelesen. Alle Benchmark-Werte aus der Karte sind Herstellerangaben und als solche gekennzeichnet; der Artificial-Analysis-Wert ist die einzige Fremdmessung.",
+  "limitations": "Alle 41 Testergebnisse sind Selbstauskunft des Herstellers; Einstellungen und Gerüste der Läufe sind nicht vollständig dokumentiert. Der Durchschnitt 50,67 schließt den YC-Bench aus. Die Architektur-Angabe (22 Schichten, zweimal durchlaufen) stammt aus der Zweitquelle Emergent, nicht aus der Karte selbst. Deutsch wurde nicht getestet.",
+  "faq": [
+    {
+      "q": "Kann ich Nanbeige4.3-3B kommerziell nutzen?",
+      "a": "Ja. Die Gewichte stehen unter Apache 2.0 auf Hugging Face, kommerzielle Nutzung und Anpassung sind erlaubt. Ladbar ist das Modell mit Transformers, SGLang oder vLLM."
+    },
+    {
+      "q": "Was ist On-Policy Distillation?",
+      "a": "Eine Trainingsstufe zwischen Feinschliff und RL: Der 3B-Schüler beantwortet kuratierte, schwierige Verläufe selbst und lernt dabei aus zwei Signalen des 33B-Lehrers, tokenweisen Vorteilen und gewichteten Antwortvergleichen."
+    },
+    {
+      "q": "Reichen 3B Parameter wirklich für Agenten-Arbeit?",
+      "a": "Den Herstellerzahlen nach ja, besonders bei langen Aufgaben, wo Vergleichsmodelle nahe null liegen. Unabhängig bestätigt ist bisher nur der Spitzenplatz unter 20B im Artificial Analysis Index; eigene Tests im Zieleinsatz bleiben nötig."
+    }
+  ],
+  "related": [
+    "nanbeige-4-3-33b-analyse",
+    "solar-mini-4-5-analyse",
+    "darwin-35b-ztc-coldweight-analyse"
+  ]
+}
