@@ -1,0 +1,167 @@
+{
+  "slug": "eval-messlineal-kriterien-artefakte-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Eval-Studie: Das Lineal dreht Rankings, nicht das Modell",
+  "dek": "Vier Messfehler aus einem Produktivsystem: Kriterien-Strenge und Rubrik-Revisionen drehen Rankings stärker als jede Trainingsmethode. Wir prüfen die Zahl.",
+  "published": "2026-12-11T08:00:00+01:00",
+  "modified": "2026-12-11T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Evaluation",
+    "Benchmarks",
+    "Post-Training",
+    "RL",
+    "Messmethodik"
+  ],
+  "key_takeaways": [
+    "Ein Preprint analysiert vier Fälle aus einem Produktivsystem, in denen sich Bewertungs-Schlussfolgerungen umkehrten, sobald das Mess-Instrument selbst geprüft wurde.",
+    "Kriterien-Strenge schlägt Trainingsmethode: Eine Lockerung der Bewertung hebt die Treffer des Basismodells um 32,3 Prozent, während sich Trainingsmethoden nur um 0 bis 4 von 213 Fällen unterscheiden.",
+    "Auf 396 gleichen Fällen erzeugt das Kriterium 39,4 Prozent Uneinigkeit, Zufallsziehung 13,1 und der Modellwechsel nur 12,1 Prozent.",
+    "Zwei LoRA-Adapter, die sich nur in der Rubrik-Version ihrer Trainingsdaten unterscheiden, widersprechen sich bei 74,8 Prozent neuer Fälle; der Zufallsstart erzeugt nur 4,6 Prozent.",
+    "Die Autoren empfehlen eine dreistufige Referenz: programmatische Fakten, Silber-Standard, Mehrfamilien-Übereinstimmung."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Grafik zum Mess-Lineal-Preprint: drei Balken für Kriterium 39,4 Prozent, Ziehung 13,1 und Modellfamilie 12,1 Prozent Uneinigkeit.",
+    "caption": "Uneinigkeit nach Quelle auf 396 gleichen Fällen, Werte aus dem Preprint und seinem PDF [1][2].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ein Preprint vom 10. Dezember zeigt an einem Produktivsystem, dass Bewertungs-Instrumente Rankings stärker drehen als Modelle oder Trainingsmethoden. Auf 396 gleichen Fällen erzeugt das Kriterium 39,4 Prozent Uneinigkeit, die Zufallsziehung 13,1, der Modellwechsel 12,1. Kriterien wandern zudem ins Modell: LoRA-Adapter übernehmen die Rubrik ihrer Trainingsdaten."
+    },
+    {
+      "t": "p",
+      "x": "In industriellen Nachschulungs-Prozessen sind Bewertungszahlen Entscheidungsvariablen: Sie bestimmen, ob ein Team Daten nachkauft, das Rezept ändert oder ein Zwischenmodell ausliefert. Ein Preprint von Jiawei Xin (unabhängiger Forscher) und Minjie Chen (PetroChina Southwest) vom 10. Dezember dokumentiert vier Fälle aus einem einzigen Produktivsystem, einem Audit-Agenten mit neun Stufen, in denen sich interne Schlussfolgerungen umkehrten, sobald das Mess-Instrument selbst geprüft wurde [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Fall 1: Die Strenge des Zählers schlägt die Trainingsmethode"
+    },
+    {
+      "t": "p",
+      "x": "Auf 213 Werkzeug-Aufruf-Fällen steigen die Treffer des Basismodells von 127 auf 168, wenn die Bewertung von Stufe L0 auf L3 gelockert wird: plus 32,3 Prozent [2]. Zum Vergleich: Vierzehn Trainingsläufe verschiedener Methoden unterscheiden sich auf derselben Liste nur um 0 bis 4 Fälle. Die Stufenwahl ordnet zudem die besten Zwischenmodelle neu [2]. Extern bestätigt das Muster am öffentlichen IFBench: Dort ist der Kriterien-Abstand je nach Konfiguration 2,7- bis 4,4-mal größer als der Abstand zwischen Modellstufen [2][3]."
+    },
+    {
+      "t": "h2",
+      "x": "Fall 2 und 3: Zuschreibung und Zeitfenster"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Wer Modellbeiträge aus Aufgaben-Metadaten statt aus den Ausführungsprotokollen je Aufruf rekonstruiert, krönt das falsche interne Modell: Über 13 Projekte kehrt sich die Spitzenreiter-Aussage um; das Basismodell lag bei 142 von 203 Fällen (70,0 Prozent) [2].",
+        "In einem RL-Lauf über 340 Schritte (GRPO) liefert ein linearer Belohnungstrend über die ersten 200 Schritte t = +2,91, über die volle Strecke dagegen t = +0,15: dieselbe Datei, zwei entgegengesetzte Erfolgsgeschichten, je nach Fenster [2]."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Fall 4: Die Rubrik selbst wandert"
+    },
+    {
+      "t": "p",
+      "x": "Die Revision des Bewertungs-Regelwerks kippte 46,8 Prozent von 760 paarweisen Stimmen, 89,6 Prozent davon in eine einzige Richtung; die Mehrheits-Übereinstimmung auf umstrittenen Fällen sprang von 17,6 auf 70,0 Prozent [2]. In einer Blindrunde mit 1.963 Stimmen zweier Modellfamilien stimmten alle Quellen bei 68,6 Prozent überein; in 20,4 Prozent der Fälle warfen beide Modelle gemeinsam das ursprüngliche Etikett um [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Der Vergleich auf gleichen Fällen"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Quelle der Uneinigkeit",
+        "Widerspruchsrate",
+        "Basis"
+      ],
+      "rows": [
+        [
+          "Kriterium (Bewertungs-Regeln)",
+          "39,4 Prozent",
+          "396 gleiche Fälle"
+        ],
+        [
+          "Ziehung (gleiches Modell, neu gewürfelt)",
+          "13,1 Prozent",
+          "396 gleiche Fälle"
+        ],
+        [
+          "Modellfamilie (getauscht)",
+          "12,1 Prozent",
+          "396 gleiche Fälle"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die Ordnung ist eindeutig: Das Kriterium erzeugt gut dreimal so viel Widerspruch wie der Wechsel der Modellfamilie, und neu gewürfelte Antworten desselben Modells widersprechen sich mehr als zwei verschiedene Modellfamilien [2]. Wer also ein Ranking liest, liest vor allem das Lineal."
+    },
+    {
+      "t": "h2",
+      "x": "Kriterien wandern in die Gewichte"
+    },
+    {
+      "t": "p",
+      "x": "Der stärkste Befund betrifft das Training selbst: Zwei LoRA-Adapter, die sich ausschließlich in der Rubrik-Version ihrer Aufsichtsdaten unterscheiden, widersprechen sich auf zurückgehaltenen Fällen bei 74,8 Prozent; ein reiner Zufallsstartwechsel erzeugt nur 4,6 Prozent (McNemar-Test p = 4,0 x 10 hoch minus 28) [2]. Die Modelle verstärken zudem die Mehrheitsklasse ihrer Referenz um den Faktor 1,10 bis 1,73, mit abnehmender Verstärkung bei größeren Modellen [2]. Das Mess-Lineal wird also nicht nur abgelesen, es wird eingelernt."
+    },
+    {
+      "t": "h2",
+      "x": "Der Betriebsbefund: niemand unterschreibt"
+    },
+    {
+      "t": "p",
+      "x": "Der vielleicht unbequemste Nebenbefund: In der untersuchten Pipeline ist die Zahl der Fach-Freigaben null, und die alte Referenzdatei ist bitgleich mit einem früheren Abstimmungsprotokoll eines Modells [2]. Damit ist jede gemeldete Genauigkeit in Wahrheit eine Übereinstimmungsrate mit einem aktiven Lineal. Als Gegenmittel schlagen die Autoren eine dreistufige Referenz vor: programmatisch prüfbare Fakten, dann ein Silber-Standard, dann Mehrfamilien-Übereinstimmung [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahlen stammen aus einem einzigen System, und die Autoren sind transparent mit den Grenzen: Ein Replikationsversuch mit zwei Zufallsstarts scheiterte an der Aufwärm-Planung, sodass Fall 3 nur innerhalb eines Laufs gilt [2]. Trotzdem ist die Arbeit eine der seltenen, die Evaluations-Empfindlichkeit nicht im Labor, sondern mitten im Betrieb misst. Für jedes Team, das Benchmarks als Entscheidungsgrundlage nutzt, ist die Botschaft konkret: Prüft zuerst das Lineal, dann das Modell [1][2][3]. Wer morgen ein Modell-Ranking liest, fragt am besten zuerst: Welche Rubrik-Version, welches Zähl-Skript, welches Fenster steckt dahinter."
+    }
+  ],
+  "sources": [
+    {
+      "title": "When the Gain Is in the Ruler: Criteria, Sampling, and Models (arXiv:2612.16742)",
+      "publisher": "arXiv (Abstract-Seite)",
+      "url": "https://arxiv.org/abs/2612.16742",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "When the Gain Is in the Ruler, Volltext-PDF (arXiv:2612.16742v1)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2612.16742",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "allenai/IFBench (Code-Depot des öffentlichen Vergleichs-Benchmarks)",
+      "publisher": "Allen Institute for AI (GitHub)",
+      "url": "https://github.com/allenai/IFBench",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "method": "Recherche am 11. Dezember 2026; die arXiv-Abstract-Seite, das Volltext-PDF (per Download und Text-Extraktion gelesen) und das IFBench-Depot wurden selbst geöffnet. Alle Effektgrößen stammen aus dem Preprint und sind als dessen Angaben gekennzeichnet.",
+  "limitations": "Preprint ohne Begutachtung; alle Befunde stammen aus einem einzigen Produktivsystem und einem einzigen Aufgabenbereich (Dokumenten-Audit). Fall 3 gilt nur innerhalb eines RL-Laufs, ein Zwei-Start-Vergleich war durch die Aufwärm-Planung verunreinigt und wurde ausgeschlossen. Die Autoren kommen aus dem industriellen Umfeld, nicht aus einer Forschungsgruppe mit unabhängiger Replikation.",
+  "faq": [
+    {
+      "q": "Heißt das, Benchmarks sind wertlos?",
+      "a": "Nein. Die Studie zeigt, dass Bewertungs-Instrumente messbare eigene Fehlerquellen haben, die algorithmische Gewinne übersteigen können. Wer die Instrumente prüft und offenlegt, kann sie weiter nutzen, nur eben als Messgeräte mit bekanntem Fehler."
+    },
+    {
+      "q": "Was ist die wichtigste Einzelzahl?",
+      "a": "Auf 396 gleichen Fällen erzeugt das Kriterium 39,4 Prozent Uneinigkeit, das erneute Ziehen mit demselben Modell 13,1 und der Wechsel der Modellfamilie 12,1 Prozent. Das Lineal dreht Rankings stärker als das Modell."
+    },
+    {
+      "q": "Was empfiehlt das Preprint konkret?",
+      "a": "Eine dreistufige Referenz: zuerst programmatisch prüfbare Fakten, dann einen Silber-Standard, dann die Übereinstimmung mehrerer Modellfamilien, plus die Offenlegung, welche Rubrik-Version hinter Bewertung und Trainingsdaten steht."
+    }
+  ],
+  "related": [
+    "decodability-benchmark-lesen-lernen-ki-analyse",
+    "reasoning-fingerprints-pass-at-1-kritik-analyse",
+    "syllo-eval-agenten-spuren-evaluierung-analyse"
+  ]
+}
