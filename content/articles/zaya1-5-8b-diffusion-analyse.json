@@ -1,0 +1,147 @@
+{
+  "slug": "zaya1-5-8b-diffusion-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "ZAYA1.5-8B-Diffusion: Doppelt so schnell, selbe Verteilung",
+  "dek": "Zyphras offenes Agenten-Modell entwirft und prüft Token in einem Durchlauf: bis zu 2,1-mal schneller, gleiche Verteilung. Wir prüfen Karte und Zahlen.",
+  "published": "2026-12-12T06:50:00+01:00",
+  "modified": "2026-12-12T06:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Zyphra",
+    "Diffusion",
+    "Inferenz",
+    "Open Weights",
+    "Agenten"
+  ],
+  "key_takeaways": [
+    "ZAYA1.5-8B-Diffusion ist ein offenes MoE-Modell (8,8 Mrd. Parameter, 1,3 Mrd. aktiv) mit selbst-spekulativem Diffusions-Decoding unter Apache 2.0.",
+    "Ein Gewichtssatz entwirft sieben Token per Diffusion und prüft sie im selben Durchlauf; die Ausgabe folgt exakt der Verteilung des autoregressiven Decodings.",
+    "Der Tempogewinn ist real, aber lastabhängig: 2,1-fach bei einer Anfrage, 1,4-fach bei 128 gleichzeitigen Anfragen auf einer B200.",
+    "Agenten-Arbeit passt zum Verfahren, weil Agenten sich wiederholen: 17 bis 65 Prozent der erzeugten Token kommen in der Sitzung schon vor.",
+    "Schwachstelle laut eigener Karte: langes Kontext-Reasoning (AA-LCR 57,7, hinter zwei kleineren Modellen); dazu Text-only."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Datentafel zu ZAYA1.5-8B-Diffusion: 8,8 Mrd. Parameter, 1,3 Mrd. aktiv, Tempofaktor 2,1 bei einer Anfrage und 1,4 bei 128, dazu SWE-bench 61,1.",
+    "caption": "ZAYA1.5-8B-Diffusion in vier Angaben: Größe, Tempo und Testwerte aus Modellkarte und Blog [1][2].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "ZAYA1.5-8B-Diffusion ist ein offenes Agenten-Modell von Zyphra: 8,8 Mrd. Parameter, 1,3 Mrd. aktiv, Apache 2.0. Dieselben Gewichte entwerfen Token-Blöcke per Diffusion und prüfen sie im selben Durchlauf. Ergebnis: bis zu 2,1-mal schnelleres Decoding bei identischer Ausgabeverteilung, stärkster Nutzen bei Agenten-Arbeit mit vielen Wiederholungen."
+    },
+    {
+      "t": "p",
+      "x": "Zyphra hat am 10. Dezember ZAYA1.5-8B-Diffusion veröffentlicht: offene Gewichte unter Apache 2.0, 131.072 Token Kontext, und von Tag eins an vLLM-Images für NVIDIA Blackwell, H200, DGX Spark und AMD MI355X [1][2]. Das Verkaufsargument ist das Decoding: Das Modell ist ein Diffusions-Sprachmodell, das sich selbst spekuliert. Ein einziger Gewichtssatz entwirft einen Block von Token per einstufiger maskierter Diffusion und verifiziert ihn autoregressiv im selben Vorwärtsdurchlauf; verworfen wird nur, was die eigene Prüfung ablehnt [2]. Das Basismodell und die Architektur stammen von ZAYA1; die Version 1.5 ändert das Training, nicht den Aufbau."
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein Durchlauf zwei Arbeiten erledigt"
+    },
+    {
+      "t": "p",
+      "x": "Klassisch spekulatives Decoding braucht ein zweites, kleineres Entwurfsmodell. Hier trägt jeder Durchlauf zwei Positionsgruppen: den aktuellen Entwurf (ein bestätigtes Ankertoken plus sieben Entwürfe, kausal gelesen und geprüft) und eine Leinwand aus 16 Masken-Positionen, aus der der nächste Entwurf in einem Diffusionsschritt entsteht. Ein kleiner Markov-Kopf (0,67 Mrd. Parameter, separat gezählt) korrigiert die Entwürfe entlang des jeweils vorherigen Tokens [2]. Im Schnitt werden 2,2 der 7 Entwürfe angenommen, jeder Durchlauf schreibt also 3,2 Token [1]. Der Clou: Weil nur geprüfte Token übernommen werden, folgt die Ausgabe bei jeder Temperatur exakt derselben Verteilung wie autoregressives Decoding, der Tempogewinn ist damit verlustfrei [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Die Tempo-Messung"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Gemessen auf einer NVIDIA B200",
+        "1 Anfrage",
+        "128 gleichzeitige Anfragen"
+      ],
+      "rows": [
+        [
+          "Decode-Durchsatz (Token/s)",
+          "1.215",
+          "25.468"
+        ],
+        [
+          "Faktor gegen autoregressives Decoding",
+          "2,1",
+          "1,4"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wurde über ein offenes Paket von 478 Agenten- und Denkaufgaben bis 32k Token, nur Decode-Zeit, FP8 [1][2]. Zwischen 4 und 64 parallelen Anfragen liegt der Faktor bei 1,7 bis 1,8. Warum Agenten-Arbeit besonders profitiert, beziffert der Blog: Über fünf offene Modelle und acht Agenten-Suiten fallen 17 bis 65 Prozent der erzeugten Token in Abschnitte, die in der Sitzung schon einmal vorkamen, Kennungen, Argumente, Werkzeug-Ausgaben. Auf neuem Text schreibt das Modell etwa 2,6 Token pro Durchlauf, auf wiederholtem etwa 5, in langen Wiederholungen etwa 7 von maximal 8 [2]. Der Entwurfstemperatur-Regler (draft_temperature_scale) verändert Annahmequote und Tempo, nicht die Verteilung."
+    },
+    {
+      "t": "h2",
+      "x": "Qualität: stark in Agenten-Tests, schwach bei langem Kontext"
+    },
+    {
+      "t": "p",
+      "x": "Über 16 Tests aus Codieren, Agenten-Arbeit und Reasoning liegt der Schnitt bei 49,5 Prozent, gleichauf mit dem rund dreimal größeren Nemotron 3.5 Lightning [1]. SWE-bench Verified: 61,1 Prozent, der Bestwert im Vergleichsfeld. Drei Bulk-Demos im Blog: 87 von 100 Simulationsaufgaben gelöst, 132 von 171 echten Programmfehlern reproduziert (der Lauf in 18 Minuten), 17 von 20 Monatsabschlüssen auf echten Ausgabedaten [2]. Die Schwäche benennt die Karte selbst: Beim Langkontext-Reasoning AA-LCR liegt das Modell mit 57,7 hinter Qwen3.5-4B (64,0) und Ling-3.0-Tiny (60,5) [1]. In der Karte steht dazu, dass alle Modelle dasselbe Gerüst pro Test nutzten und ZAYA mit erzwungenem Denkmodus lief."
+    },
+    {
+      "t": "h2",
+      "x": "Training und Daten"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Fortgesetztes Vortraining vom ZAYA1-Basismodell mit dem TiDAR-Ansatz: nächstes Token plus Fehlermaß auf vollständig maskierten Blöcken [2].",
+        "Agenten-Mitteltraining auf Repo-Code, vielfältigen Agenten-Sitzungen und langem Kontext; danach RL im autoregressiven Modus über mehrstündige SWE- und Terminal-Sitzungen [1][2].",
+        "Alle Daten quelloffen und im Haus aufbereitet oder selbst erzeugt, ohne Aufgaben von Datenanbietern [1][2]."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Diffusions-Sprachmodelle galten bisher als Qualitätsrisiko beim schnellen Sampeln; ZAYA1.5 zeigt den sauberen Ausweg: Diffusion nur als Entwurf, die Verteilung entscheidet der Autoregressiv-Pfad. Damit wird der Tempogewinn planbar, und die Zahlen der Karte sind ungewöhnlich vollständig dokumentiert, inklusive der Bedingungen, unter denen er schrumpft [1][2]. Die offenen Punkte sind ebenso klar: Alle Testwerte sind Herstellerangaben, ein technischer Report soll folgen, und ohne die vLLM-Sonderbilder läuft das Modell zwar, aber ohne jeden Tempogewinn [1]. Wer Bulk-Agenten betreibt, sollte es trotzdem früh auf dem Prüfstand haben [2][3]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zyphra/ZAYA1.5-8B-Diffusion (Modellkarte und README)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "accessed": "2026-12-12"
+    },
+    {
+      "title": "ZAYA1.5-8B-Diffusion: Fast Agentic Diffusion (Blog)",
+      "publisher": "Zyphra",
+      "url": "https://zyphra.com/our-work/zaya1.5-8b-diffusion",
+      "accessed": "2026-12-12"
+    },
+    {
+      "title": "Zyphra Releases ZAYA1.5-8B-Diffusion (MarkTechPost)",
+      "publisher": "MarkTechPost",
+      "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/",
+      "accessed": "2026-12-12"
+    }
+  ],
+  "method": "Recherche am 12. Dezember 2026; die Modellkarte samt roher README, der Zyphra-Blog und die MarkTechPost-Meldung wurden selbst geöffnet und gelesen. Alle Test- und Durchsatzwerte sind Herstellerangaben und als solche gekennzeichnet. MarkTechPost diente nur der Einordnung des Veröffentlichungsdatums.",
+  "limitations": "Alle Qualitäts- und Tempowerte stammen vom Hersteller; der technische Report ist noch nicht erschienen. Der Tempofaktor sinkt mit der Parallelität (2,1 auf 1,4). Ohne die vLLM-Zaya-Images decodiert das Modell autoregressiv und ohne Gewinn. Schwäche bei Langkontext-Reasoning; Text-only; Evals liefen mit erzwungenem Denkmodus, nicht im Standard-Hybrid.",
+  "faq": [
+    {
+      "q": "Ändert das Diffusions-Decoding die Antworten?",
+      "a": "Nein, sagt der Hersteller und begründet es im Verfahren: Übernommen werden nur Entwürfe, die die eigene autoregressive Prüfung passiert haben. Die Ausgabeverteilung ist bei jeder Temperatur identisch, was sich auch prüfen lässt."
+    },
+    {
+      "q": "Brauche ich dafür Spezialhardware?",
+      "a": "Spezialsoftware, nicht Spezialhardware: Die Tempogewinne brauchen die vLLM-Zaya-Images (NVIDIA Blackwell/H200, DGX Spark, AMD MI355X). Mit normalen Transformers-Gewichten läuft das Modell, decodiert aber autoregressiv ohne Tempovorteil."
+    },
+    {
+      "q": "Für wen lohnt sich das Modell?",
+      "a": "Für Bulk-Agenten-Arbeit: viele ähnliche Sitzungen mit wiederkehrenden Kennungen und Werkzeug-Ausgaben. Genau dort ist der Entwurfserfolg am höchsten und der Faktor am größten."
+    }
+  ],
+  "related": [
+    "clover-35b-diffusionsmodell-analyse",
+    "nanbeige-4-3-3b-analyse",
+    "darwin-35b-ztc-coldweight-analyse"
+  ]
+}

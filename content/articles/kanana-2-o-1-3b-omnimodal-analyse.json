@@ -1,0 +1,175 @@
+{
+  "slug": "kanana-2-o-1-3b-omnimodal-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Kanana-2-o-1.3B: Hören, Sehen, Lesen in 1,5 Mrd.",
+  "dek": "Kakaos offenes Omni-Modell versteht Text, Bild und Audio bei 1,5 Mrd. Parametern, mit Streaming und Werkzeugaufrufen. Wir prüfen Karte, Blog und Lizenz.",
+  "published": "2026-12-12T06:50:00+01:00",
+  "modified": "2026-12-12T06:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Kakao",
+    "Kanana",
+    "Omnimodal",
+    "On-Device",
+    "Koreanisch"
+  ],
+  "key_takeaways": [
+    "Kanana-2-o-1.3B ist Kakaos offenes Omni-Modell: Text, Bild und Audio hinein, Text heraus, zusammen 1,53 Mrd. Parameter inklusive beider Encoder.",
+    "Ein Modell verarbeitet gemischte Eingaben in einer Anfrage: eine gesprochene Frage zu einem Foto oder eine getippte Anweisung zu einer Audiodatei.",
+    "Streaming: Transkription und Koreanisch-Englisch-Übersetzung laufen blockweise, während das Audio noch ankommt; Mehrsprecher-Transkripte bis 7 Sprecher und 20 Minuten.",
+    "In Kakaos eigenen Tests führt das Modell die koreanischen Bild- und Audio-Listen, teils vor deutlich größeren Modellen; bei englischem Reasoning liegt es hinten.",
+    "Achtung Lizenz: Kein Apache oder MIT, sondern Kakaos eigene Kanana Open License mit eigenen Bedingungen für kommerzielle Nutzung."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Eigene Datentafel zu Kanana-2-o-1.3B: 1,53 Mrd. Parameter gesamt, aufgeteilt in Sprachmodell, Bild- und Audio-Encoder, dazu drei Eingabe-Symbole.",
+    "caption": "Kanana-2-o-1.3B in vier Angaben: Größe, Aufbau und Modi aus Modellkarte und Kakao-Blog [1][2].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Kanana-2-o-1.3B ist Kakaos offenes Omni-Modell für Koreanisch und Englisch: 1,53 Mrd. Parameter, versteht Text, Bild und Audio und antwortet in Text. Es transkribiert streamend, übersetzt, ruft Werkzeuge aus gesprochenen Befehlen und transkribiert bis zu 7 Sprecher über 20 Minuten. Die Lizenz ist eine Eigenlizenz, kein Apache."
+    },
+    {
+      "t": "p",
+      "x": "Kakao hat am 11. Dezember die Gewichte von Kanana-2-o-1.3B auf Hugging Face veröffentlicht, zusammen mit einem ausführlichen Entwicklungs-Blog [1][2]. Das Modell besteht aus dem Sprachmodell kanana-2-1.3b-instruct (1,29 Mrd.), einem Bild-Encoder (98,7 Mio.) mit 2x2-Patch-Zusammenfassung und einem Audio-Encoder (122 Mio.) mit C-Abstractor, zusammen 1,53 Mrd. Parameter [1]. Antworten gibt es immer als Text; die Eingabe darf mischen: eine gesprochene Frage über ein Foto, eine getippte Anweisung zu einer Audiodatei [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Fähigkeiten jenseits des Üblichen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Streaming-Transkription und Übersetzung: Während das Audio noch ankommt, gibt das Modell Text in kurzen Blöcken aus, für Untertitel und Live-Dolmetschen zwischen Koreanisch und Englisch [1].",
+        "Mehrsprecher-Transkription: Gespräche mit bis zu 7 Sprechern und 20 Minuten Länge, mit Sprecher-Etiketten und Zeitmarken [1].",
+        "Werkzeugaufrufe aus getippten oder gesprochenen Anfragen über die übliche OpenAI-Werkzeugschnittstelle [1]."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen zwei Servier-Extras aus demselben Release: ein W4A16-4-Bit-Zweig, der etwa ein Drittel des Speichers braucht, und ein DFlash2-Entwurfszweig (rund 259 Mio. Parameter) für spekulatives Decoding in vLLM 0.34.0 per mitgeliefertem Plugin [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen der Karte"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Test (Auswahl)",
+        "Vergleichsmodell",
+        "Kanana-2-o-1.3B"
+      ],
+      "rows": [
+        [
+          "KoOCRBench (koreanische Dokumente)",
+          "54,25 (HyperCLOVAX-Omni-8B)",
+          "93,36"
+        ],
+        [
+          "KsponSpeech clean (CER, koreanisch)",
+          "27,47 (LFM3-Omni-2B)",
+          "7,31"
+        ],
+        [
+          "LibriSpeech clean (WER, englisch)",
+          "2,59 (LFM3-Omni-2B)",
+          "2,26"
+        ],
+        [
+          "KoMT-Bench (koreanischer Chat)",
+          "5,01 (LFM3-Omni-2B)",
+          "6,64"
+        ],
+        [
+          "MMLU (englisch)",
+          "61,43 (LFM3-Omni-2B)",
+          "57,81"
+        ],
+        [
+          "BFCL v3 live (Werkzeugaufrufe)",
+          "71,12 (LFM3-Omni-2B)",
+          "71,52"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Das Muster ist eindeutig: Überall dort, wo Koreanisch im Spiel ist, führt das 1,5-Milliarden-Modell deutlich, bei koreanischen Dokumenten und Sprache mit großem Abstand; Kakaos hauseigene 52-teilige Auswertung meldet im Koreanischen im Schnitt 74,1 bei Bild und 65,6 bei Audio, vor Navers achtmal größerem HyperCLOVAX-SEED-Omni-8B [1][3]. Bei englischem Wissen und Reasoning (MMLU 57,81 gegen 61,43, IFEval knapp hinten) liegt es hinter dem direkten Vergleichsmodell LFM3-Omni-2B [1]. Beim Mehrsprecher-Test vergleicht Kakao mit Gemini 3.8 Flash und liegt in den eigenen Aufnahmen vorn: CER 7,87 gegen 12,17 bei ein- bis dreiminütigen Aufnahmen [1]. Auch das Fehlerbild der Transkription ist dokumentiert: CER zählt nur Zeichenfehler, cpCER zusätzlich Sprecher-Verwechslungen, tcpCER auch Zeitmarken-Fehler."
+    },
+    {
+      "t": "h2",
+      "x": "Wie Kakao das Modell gebaut hat"
+    },
+    {
+      "t": "p",
+      "x": "Der Entwicklungsblog beschreibt den Weg: Ausgehend vom Sprachmodell kanana-2-1.3b-instruct wurden die beiden kleinen Encoder angeflanscht und das Ganze schrittweise auf gemischte Eingaben trainiert, vom einfachen Beschreiben von Bildern bis zu gesprochenen Fragen über Dokumente [2]. Ziel war ausdrücklich ein Gerät ohne Rechenzentrum: Untertitel, Notizen und Assistenten-Aufgaben sollen auf Telefon-Klasse-Hardware laufen, ohne dass Ton oder Bild das Gerät verlassen [2]. Die Encoder bleiben dabei bewusst klein, damit die Gesamtrechnung für ein Gerät ohne Grafikkarte aufgeht."
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis zählt dabei das Zusammenspiel der drei Fähigkeiten: Ein Werkzeugaufruf kann aus einem gesprochenen Satz entstehen, eine Transkription liefert Zeitmarken pro Sprecher, und die Übersetzung zwischen Koreanisch und Englisch läuft im selben Durchgang wie die Transkription [1]. Die Antwort bleibt immer Text; Sprachausgabe ist nicht Teil dieses Releases [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Die Lizenz ist der Haken"
+    },
+    {
+      "t": "p",
+      "x": "Anders als viele aktuelle Kleinstmodelle steht Kanana-2-o nicht unter Apache oder MIT, sondern unter Kakaos eigener Kanana Open License [1]. Kommerzielle Nutzung ist darin an Bedingungen geknüpft; wer ein Produkt darauf bauen will, muss den Lizenztext lesen, bevor er plant [3]. Die Gewichte selbst sind frei ladbar, auch der 4-Bit- und der Entwurfszweig [1][3]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Kanana-2-o-1.3B zeigt, wie vollständig Omni-Fähigkeiten inzwischen in Telefon-Größe passen: Streamende Sprache, Dokumenten-Verständnis und Werkzeugaufrufe in einem einzigen Checkpoint, der auf einer einzigen Karte oder ganz ohne Grafikkarte läuft [1][3]. Die Stärke ist regional und ehrlich: Koreanisch ist die beste Abdeckung, die es in dieser Größenklasse gibt; wer deutschsprachig arbeitet, findet hier kein fertiges Modell. Alle Zahlen sind Kakao-Eigenmessungen; unabhängige Läufe fehlen bisher [1]. Wer koreanisch- oder englischsprachige Assistenten auf dem Gerät plant, bekommt hier den derzeit vollständigsten offenen Bausatz in dieser Größe."
+    }
+  ],
+  "sources": [
+    {
+      "title": "kakaocorp/kanana-2-o-1.3b (Modellkarte und README)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+      "accessed": "2026-12-12"
+    },
+    {
+      "title": "On-Device Omni-Modell Kanana-2-o-1.3b: Entwicklungsbericht",
+      "publisher": "Kakao Tech Blog",
+      "url": "https://tech.kakao.com/posts/853",
+      "accessed": "2026-12-12"
+    },
+    {
+      "title": "Brief: Kakao's Kanana-2-o-1.3B sees, hears and reads at 1.5B parameters",
+      "publisher": "GPUJournal",
+      "url": "https://gpujournal.ai/story/kakao-kanana-2-dec-11",
+      "accessed": "2026-12-12"
+    }
+  ],
+  "method": "Recherche am 12. Dezember 2026; die Modellkarte samt roher README, der Kakao-Entwicklungsblog und die GPUJournal-Meldung wurden selbst geöffnet und gelesen. Alle Testwerte sind Kakao-Eigenmessungen und als solche gekennzeichnet; GPUJournal diente Einordnung und Lizenz-Hinweis.",
+  "limitations": "Alle Benchmark-Werte stammen vom Hersteller; die Mehrsprecher-Tests laufen auf hauseigenen Aufnahmen. Englisches Reasoning liegt hinter dem direkten Vergleichsmodell. Deutsch wird nicht unterstützt. Die Kanana Open License ist eine Eigenlizenz mit eigenen kommerziellen Bedingungen, kein Standard-Open-Source-Text.",
+  "faq": [
+    {
+      "q": "Kann das Modell auch Deutsch?",
+      "a": "Nein. Angegeben und getestet sind Koreanisch und Englisch; alle Sprach- und Audio-Stärken beziehen sich auf diese beiden Sprachen."
+    },
+    {
+      "q": "Ist Kanana-2-o frei kommerziell nutzbar?",
+      "a": "Nicht ohne Lizenzlektüre: Es gilt Kakaos eigene Kanana Open License, die kommerzielle Nutzung an Bedingungen knüpft. Das ist kein Apache- oder MIT-Text, die Bedingungen stehen im Lizenzdokument im Modellrepo."
+    },
+    {
+      "q": "Was brauche ich zum Betrieb?",
+      "a": "Eine einzelne Karte genügt; es gibt einen W4A16-4-Bit-Zweig mit etwa einem Drittel Speicherbedarf und einen DFlash2-Entwurfszweig für schnelleres Decoding unter vLLM 0.34.0 mit mitgeliefertem Plugin."
+    }
+  ],
+  "related": [
+    "sensenova-loop-9b-preview-analyse",
+    "nanbeige-4-3-3b-analyse",
+    "solar-mini-4-5-analyse"
+  ]
+}
