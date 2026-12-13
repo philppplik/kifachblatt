@@ -39,6 +39,7 @@ def export(root,out,site,group,item,body,mark,note,source_url,reviewed,css):
  content=mark+note+re.sub(r'<div class="p-topline">.*?</div><h1>.*?</h1>','',body,count=1,flags=re.S)
  content=re.sub(r'<script\b[^>]*>.*?</script>','',content,flags=re.S)
  content=content.replace('<details>','<details open>')
+ content=content.replace('<details class="mr-price-more">','<details class="mr-price-more" open>')
  content=re.sub(r'<h2>Weiterlesen und vergleichen</h2><div class="mr-related">.*?</div>','',content,flags=re.S)
  base='https://kifachblatt.de' if technical else 'https://intelligenz-welt.de'
  content=re.sub(r'href="(/[^\"]*)"',lambda m:'href="'+base+m[1]+'"',content)
