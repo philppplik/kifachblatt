@@ -1,0 +1,144 @@
+{
+  "slug": "bienenelfe-mini-forschungsmodell-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Bienenelfe-Mini: Ein Labor für kleine MoE-Modelle",
+  "dek": "Aleph Alpha öffnet die Gewichte eines deutsch-englischen Forschungsmodells und veröffentlicht mehrere Trainingsstände. Was die Vergleichswerte zeigen.",
+  "published": "2026-12-13T06:59:00+01:00",
+  "modified": "2026-12-13T06:59:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Aleph Alpha",
+    "Mixture of Experts",
+    "Deutsch",
+    "Post-Training"
+  ],
+  "key_takeaways": [
+    "0,65 Milliarden Parameter pro Token aktiv; 11,9 Milliarden Parameter insgesamt.",
+    "Veröffentlicht sind Basisstand, SFT, RL und ausgewählte Zwischenstände.",
+    "Distillation bringt im berichteten Versuch zunächst einen Vorteil, der im Verlauf schrumpft.",
+    "Die Overall-Werte für Basis- und Nachtraining beruhen auf verschiedenen Testmischungen."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Trainingsstände von Bienenelfe-Mini: Basis, Feintraining und Reinforcement Learning.",
+    "caption": "Eigene Übersicht über drei veröffentlichte Modellstände [1][2][3].",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bienenelfe-Mini ist ein deutsch-englisches Forschungsmodell von Aleph Alpha mit 11,9 Milliarden Parametern, von denen pro Token rund 650 Millionen aktiv sind. Der eigentliche Wert der Veröffentlichung liegt in den Zwischenständen: Forschende können dasselbe Modell vor und nach verschiedenen Trainingsschritten vergleichen. Die gemeldeten Benchmark-Ergebnisse stammen vom Anbieter. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was genau veröffentlicht wurde"
+    },
+    {
+      "t": "p",
+      "x": "Aleph Alpha stellte Bienenelfe-Mini am 12. Dezember vor. Der Anbieter nutzte das kleine Modell zunächst intern, um Trainingsrezepte auszuprobieren, bevor sie bei größeren Modellen zum Einsatz kamen. Die Gewichte sind laut Modellkarte unter Apache 2.0 verfügbar. Zugleich beschreibt der Anbieter die Modelle ausdrücklich als Forschungswerkzeuge und empfiehlt sie nicht für den Produktivbetrieb. Die Lizenzangabe und die Einsatzempfehlung sind zwei verschiedene Dinge. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem Mixture-of-Experts-Modell ist nur ein Teil der Gewichte an der Verarbeitung eines Tokens beteiligt. Die 650 Millionen aktiven Parameter beschreiben daher nicht, wie groß der vollständige Gewichtssatz ist. Das erklärt, warum das Modell zwar sparsam rechnen kann, der Speicherbedarf aber nicht dem eines dichten Modells mit 650 Millionen Parametern entspricht. Für Vergleiche sind beide Größen wichtig: aktive Parameter für die Rechenarbeit und Gesamtgröße für die Bereitstellung. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Trainingsstände, zwei RL-Varianten"
+    },
+    {
+      "t": "p",
+      "x": "Die Basiskarte beschreibt einen Stand nach Vortraining, weiterem Training und Erweiterung des Kontextfensters. Der veröffentlichte Basisstand ist laut Blog ein Mittel aus 20 Checkpoints. Er erwartet einfachen Text, kein Chatformat. Darauf folgt der Stand nach beaufsichtigtem Feintraining, kurz SFT. Das abschließende Reinforcement Learning, kurz RL, startet von diesem SFT-Stand. Neben dem finalen Modell gibt es Zwischenstände und eine RL-Variante mit zusätzlicher On-Policy-Distillation aus Bienenelfe 1.1. Quantisierte GGUF-Versionen sind ebenfalls Teil der Veröffentlichung. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Damit kann man Fragen stellen, die ein einzelner Download offenlässt: War eine Fähigkeit schon im Basismodell vorhanden? Hat sich das Modell vor allem im Antwortformat verbessert? Oder zeigt sich der Unterschied erst im RL? Die Checkpoints machen solche Vergleiche möglich. Sie ersetzen allerdings keinen kontrollierten Versuch: Wer mehrere Trainingsänderungen gleichzeitig vergleicht, kann eine beobachtete Veränderung nicht automatisch einer einzelnen Änderung zuschreiben. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Distillation hilft früh, der Endwert bleibt ähnlich"
+    },
+    {
+      "t": "p",
+      "x": "Aleph Alpha berichtet im Blog von zwei RL-Läufen, die sich laut Beschreibung nur durch den zusätzlichen Distillationsverlust unterscheiden. Nach 100 Schritten liegt die Variante mit Distillation bei LiveCodeBench v6 bei 71,7 gegenüber 54,4 ohne Distillation. Ab Schritt 600 bleibt der Abstand laut Blog im Bereich weniger Punkte. Nach 2.000 Schritten liegen die beiden Overall-Werte bei 65,5 ohne und 65,3 mit Distillation. Früher besser und am Ende besser sind hier also zwei getrennte Aussagen. Die LiveCodeBench-Werte zu Beginn und die Gesamtnoten am Ende messen zudem nicht dasselbe. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "title": "Overall nach 2.000 RL-Schritten",
+      "caption": "Gleicher Testmix für beide Varianten. Herstellerwerte aus dem Blog [1].",
+      "labels": [
+        "Ohne Distillation",
+        "Mit Distillation"
+      ],
+      "series": [
+        {
+          "name": "Overall",
+          "values": [
+            65.5,
+            65.3
+          ]
+        }
+      ],
+      "alt": "Overall: 65,5 ohne und 65,3 mit Distillation."
+    },
+    {
+      "t": "h2",
+      "x": "Wie man den Overall-Wert liest"
+    },
+    {
+      "t": "p",
+      "x": "Im Vergleich des Anbieters erreicht das Basismodell 71,0 Punkte. Das nachtrainierte Modell kommt auf 65,5 und liegt in dessen Vergleichsfeld vor Qwen3.5 4B mit 59,4 und MiniCPM5 2B mit 57,7. Die größeren Referenzmodelle Bienenelfe 1.1 und Inkling 2 Mini liegen bei 75,6 und 77,5. Der Wert für das Basismodell beruht jedoch auf einem anderen Testmix als der Wert für das nachtrainierte Modell. 71,0 gegen 65,5 ist deshalb kein Beleg, dass die Nachschulung Leistung gekostet hat. Auch Vergleiche mit Overall-Werten aus anderen Veröffentlichungen sind nicht sinnvoll. Hier fließen Deutsch und Englisch zu gleichen Teilen ein, obwohl die Kategorien je Sprache nicht identisch sind. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Kontext und Hardware"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt 262.144 Token als native Kontextlänge und bis zu 1.048.576 Token per Erweiterung. Für komplexe Aufgaben empfiehlt sie, bei der nativen Länge zu bleiben. Der Blog nennt den Betrieb in BF16 auf einer A100 mit 40 GB und RL-Training auf einem Knoten mit acht A100 oder H100. Eine einzelne GPU für Inferenz bedeutet also nicht, dass dasselbe Budget auch für das beschriebene Training reicht. Für ein eigenes Experiment ist der passend gewählte Checkpoint der bessere Ausgangspunkt als die größte Zahl auf der Karte. [1][2] Im Zweifel sollte der gewählte Trainingsstand zusammen mit der Zahl im Ergebnisbericht stehen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bienenelfe-Mini: Ankündigung und Ergebnisse",
+      "publisher": "Aleph Alpha",
+      "url": "https://aleph-alpha.com/en/blog/bienenelfe-mini",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Bienenelfe-Mini: Modellkarte",
+      "publisher": "Aleph Alpha / Hugging Face",
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Bienenelfe-Mini Base: Modellkarte",
+      "publisher": "Aleph Alpha / Hugging Face",
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-base",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "method": "Quellenstand: 13. Dezember 2026. Modellkarten und Anbieterblog wurden verglichen. Leistungswerte sind Herstellerangaben. Keine eigenen Modellläufe.",
+  "limitations": "Die Vergleichszahlen stammen von Aleph Alpha. Die Trainingsstände wurden nicht selbst ausgeführt. Die Ergebnisse des einzelnen Vergleichs zur Distillation zeigen keinen allgemeinen Effekt für andere Modelle.",
+  "faq": [
+    {
+      "q": "Was kann man herunterladen?",
+      "a": "Gewichte mehrerer Trainingsstände und quantisierte Fassungen des finalen Modells."
+    },
+    {
+      "q": "Gilt die Million Token als Empfehlung?",
+      "a": "Nein. Für komplexe Aufgaben empfiehlt die Modellkarte höchstens 262.144 Token."
+    }
+  ],
+  "related": [
+    "inkling-2-mini-analyse",
+    "nanbeige-4-3-3b-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}
