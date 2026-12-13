@@ -13,6 +13,7 @@ Portable patch (2026-10-31):
   unveraendert (IW reviewed 2026-10-19, KIFB reviewed 2026-10-20).
 """
 import html,json
+from tiered_token_prices import CSS as TIERED_CSS, render as tiered_prices
 E=lambda s:html.escape(str(s),quote=True)
 MONTHS=['','Januar','Februar','Maerz','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
 def fmt_dot(iso):
@@ -69,7 +70,7 @@ def render(m,d,technical):
  ctx_partial=not num_ctx and (is_num(p.get('context')) or is_num(p.get('maxout')))
  text_spec=any(isinstance(p.get(k),str) and p.get(k) for k in ('input','output','context','maxout'))
  has_daten=num_ctx or ctx_partial or text_spec
- has_preise=num_price or bool(p.get('pricing_note')) or bool(p.get('price_table'))
+ has_preise=num_price or bool(p.get('pricing_note')) or bool(p.get('tiered_token_prices')) or bool(p.get('price_table'))
  has_migration=bool(p.get('migration'))
  has_faq=bool(p.get('faq'))
  nav=[('einsatz','Einsatz & Grenzen')]
@@ -97,7 +98,9 @@ def render(m,d,technical):
    out+='</div>'
  if has_preise:
   out+='<h2 id="preise">Was kostet '+E(name)+' über die API?</h2>'
-  if p.get('price_table'):
+  if p.get('tiered_token_prices'):
+   out+=tiered_prices(p['tiered_token_prices'])
+  elif p.get('price_table'):
    out+=price_table(p['price_table'])
   elif num_price:
    currency=str(p.get('price_currency') or 'USD');unit=str(p.get('price_unit') or 'je 1 Mio. Texttoken · Basisrate')
@@ -121,3 +124,5 @@ def render(m,d,technical):
  if has_faq:lds.append({'@context':'https://schema.org','@type':'FAQPage','@id':base+path+'#faq','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in p['faq']]})
  lds.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Start','item':base+'/'},{'@type':'ListItem','position':2,'name':'KI-Modelle','item':base+'/ki-modelle'+('' if technical else '/')},{'@type':'ListItem','position':3,'name':name,'item':base+path}]})
  return out+'<script type="application/ld+json">'+json.dumps(lds,ensure_ascii=False).replace('</','<\/')+'</script>'
+
+CSS += TIERED_CSS
