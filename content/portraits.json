@@ -2,6 +2,16 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "openai-gpt-6-3-astra-model": {
+      "title": "OpenAI: GPT-6.3 Astra, API-Modell und Preisstaffel",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "accessed": "2026-12-13"
+    },
+    "openai-gpt-6-3-astra-pricing": {
+      "title": "OpenAI: API-Preise und Verarbeitungsmodi",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "accessed": "2026-12-13"
+    },
     "openai": {
       "title": "OpenAI: About",
       "url": "https://openai.com/about/",
@@ -2843,6 +2853,129 @@
     }
   ],
   "models": [
+    {
+      "slug": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "company": "openai",
+      "initials": "GA",
+      "summary": "GPT-6.3 Astra ist OpenAIs Reasoning-Modell für anspruchsvolle Aufgaben in Code, Design und Recherche. Die API verarbeitet Text, Bilder und Audio und gibt Text aus.",
+      "detail": "Die Responses API nimmt Audio direkt entgegen und kann über ein Werkzeug Videoaufnahmen auswerten. Persistent Reasoning ist eine Alternative zu einer fest gewählten Reasoning-Stufe.",
+      "access": "OpenAI API: gpt-6.3-astra. Videoanalyse über ein Werkzeug der Responses API.",
+      "license": "Gehosteter API-Zugang. Die Modellseite nennt keine Lizenz für offene Gewichte.",
+      "limits": "Das Kontextfenster beträgt 1.050.000 Tokens. Die Höchstwerte für Eingabe (922.000) und Ausgabe (128.000) gelten getrennt.",
+      "sources": [
+        "openai-gpt-6-3-astra-model",
+        "openai-gpt-6-3-astra-pricing"
+      ],
+      "logo": {
+        "asset": "openai",
+        "label": "OpenAI-Logo (Unternehmenslogo; ein separates GPT-6-Astra-Logo liegt nicht vor)"
+      },
+      "published": "2026-12-13",
+      "checked": "2026-12-13",
+      "facts": [
+        {
+          "label": "API-ID",
+          "value": "gpt-6.3-astra",
+          "source": "openai-gpt-6-3-astra-model"
+        },
+        {
+          "label": "Eingabe → Ausgabe",
+          "value": "Text, Bild, Audio → Text",
+          "source": "openai-gpt-6-3-astra-model"
+        },
+        {
+          "label": "Kontextfenster",
+          "value": "1.050.000 Tokens",
+          "source": "openai-gpt-6-3-astra-model"
+        },
+        {
+          "label": "Maximale Eingabe",
+          "value": "922.000 Tokens",
+          "source": "openai-gpt-6-3-astra-model"
+        },
+        {
+          "label": "Maximale Ausgabe",
+          "value": "128.000 Tokens",
+          "source": "openai-gpt-6-3-astra-model"
+        },
+        {
+          "label": "Wissensstand",
+          "value": "18. Mai 2026",
+          "source": "openai-gpt-6-3-astra-model"
+        }
+      ],
+      "rich_model": {
+        "source": "openai-gpt-6-3-astra-model",
+        "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "name": "GPT-6.3 Astra",
+        "api": "gpt-6.3-astra",
+        "checked": "2026-12-13",
+        "context": 1050000,
+        "maxout": 128000,
+        "headline": "Reasoning für Code, Design und Recherche",
+        "answer": "GPT-6.3 Astra verarbeitet Text, Bilder und Audio und erzeugt Text. Videos lassen sich in der Responses API mit einem Werkzeug auswerten, sie sind kein natives Eingabeformat des Modells.",
+        "practical": "Für einen fairen Test feste Prompts, Tool-Zugriff und Erfolgskriterien verwenden. Änderungen am Reasoning-Modus und der Kontextlänge separat messen.",
+        "technical": "OpenAI nennt maximal 922.000 Eingabe- und 128.000 Ausgabe-Tokens. Das Kontextfenster ist keine Zusage, dass das Modell jede Information darin findet. Der dokumentierte Wissensstand ist der 18. Mai 2026.",
+        "sections": [
+          [
+            "Reasoning einstellen",
+            "Für einen festen Aufwand sind low, medium, high, xhigh oder max möglich. Bei Persistent Reasoning soll die feste Einstellung laut OpenAI entfallen."
+          ],
+          [
+            "Audio und Video einordnen",
+            "Audio kann direkt als Eingabe dienen. Für Videoanalyse nutzt die Responses API ein Werkzeug. Eine native Audio- oder Video-Ausgabe nennt die Modellseite nicht."
+          ]
+        ],
+        "tiered_token_prices": {
+          "checked": "2026-12-13",
+          "model_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "pricing_url": "https://developers.openai.com/api/docs/pricing",
+          "threshold": 272000,
+          "standard": [
+            [
+              8,
+              40
+            ],
+            [
+              16,
+              60
+            ]
+          ],
+          "cache": [
+            [
+              "Lesen",
+              0.4,
+              0.8
+            ],
+            [
+              "Schreiben · 30 Min.",
+              10,
+              20
+            ],
+            [
+              "Schreiben · 12 Std.",
+              20,
+              40
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Wie lautet die API-ID?",
+            "gpt-6.3-astra. Das ist nicht dieselbe Modell-ID wie gpt-6-astra."
+          ],
+          [
+            "Wie rechnet OpenAI lange Eingaben ab?",
+            "Über 272.000 Eingabe-Tokens gilt der Langkontexttarif für die gesamte Anfrage. Die Tabelle zeigt die Texttarife; Audio, regionale Aufschläge und Werkzeugkosten sind nicht enthalten."
+          ],
+          [
+            "Kann GPT-6.3 Astra Ton ausgeben?",
+            "Die Modellseite nennt Audio als Eingabe und Text als Ausgabe."
+          ]
+        ]
+      }
+    },
     {
       "slug": "gpt-6-astra",
       "name": "GPT-6 Astra",
