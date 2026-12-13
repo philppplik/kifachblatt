@@ -1,0 +1,151 @@
+{
+  "slug": "gpt-6-3-astra-persistent-mode-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "GPT-6.3 Astra Persistent Mode: Was mehr Zeit bringt",
+  "dek": "OpenAI meldet höhere Ergebnisse mit Persistent Mode als mit Max Effort. Zwei interne Tests zeigen den Gewinn, lassen aber Zeitbedarf und Kosten offen.",
+  "published": "2026-12-13T10:58:00+01:00",
+  "modified": "2026-12-13T10:58:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenAI",
+    "GPT-6.3 Astra",
+    "Evaluation",
+    "Persistent Mode"
+  ],
+  "key_takeaways": [
+    "OpenAI vergleicht dasselbe Modell im Persistent Mode und mit Max Effort.",
+    "Die gemeldeten Gewinne in zwei internen Tests betragen 11,2 und 15,7 Prozentpunkte.",
+    "Das API-Zeitfenster von 24 Stunden ist kein Maß für die tatsächliche Laufzeit oder die Kosten.",
+    "Ein eigener Vergleich sollte Abbrüche, Dauer und Kosten neben der Ergebnisqualität zählen."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Zeitachse mit Prüfschritten im Persistent Mode, ohne Angaben zur tatsächlichen Laufzeit.",
+    "caption": "Schematische Darstellung, keine Messdaten.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Der Persistent Mode lässt GPT-6.3 Astra länger an einem Auftrag arbeiten als Max Effort. OpenAI meldet in zwei internen Tests höhere Ergebnisse. Der Vergleich zeigt, dass zusätzliche Zeit bei diesen Aufgaben helfen kann. Er sagt nicht, wie lange ein typischer Lauf dauert, was er kostet oder wann sich der Modus im Alltag lohnt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was OpenAI miteinander vergleicht"
+    },
+    {
+      "t": "p",
+      "x": "Die interessante Frage ist nicht, ob ein Modell besonders lange laufen kann. Sie ist, welchen zusätzlichen Ertrag dieselbe Aufgabe bei mehr Zeit liefert. OpenAI stellt dafür GPT-6.3 Astra im Persistent Mode gegen GPT-6.3 Astra mit Max Effort. Max ist laut Modellkarte eine feste Einstellung für den Denkaufwand. Persistent Mode nutzt die Einstellung laut API-Dokumentation gerade nicht. Stattdessen läuft die Aufgabe in einem Zeitfenster, in dem das Modell Werkzeugergebnisse auswerten und einen anderen Ansatz versuchen kann. Die beiden Einstellungen sind daher nicht einfach zwei benachbarte Stufen desselben Reglers. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Ergebnisse, keine Kostenkurve"
+    },
+    {
+      "t": "p",
+      "x": "Bei schwierigen mathematischen Forschungsproblemen meldet OpenAI 78,5 Prozent im Persistent Mode gegenüber 67,3 Prozent mit Max Effort. Im internen KernelGen-1P-Test zu Rechenkernen für KI-Hardware sind es 76,5 gegenüber 60,8 Prozent. Die Differenzen betragen 11,2 und 15,7 Prozentpunkte, jeweils aus den gemeldeten Werten berechnet. Dabei war laut OpenAI bis zu ein Tag pro Problem verfügbar. Die Werte bedeuten nicht, dass jeder Durchlauf 24 Stunden brauchte. Und die Prozentpunkte sind keine Vorhersage für einen anderen Aufgabentyp. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Max Effort und Persistent Mode",
+      "caption": "Zwei interne Auswertungen von OpenAI, jeweils mit GPT-6.3 Astra [1].",
+      "labels": [
+        "Mathe-Forschung",
+        "KernelGen 1P"
+      ],
+      "series": [
+        {
+          "name": "Max Effort",
+          "values": [
+            67.3,
+            60.8
+          ]
+        },
+        {
+          "name": "Persistent Mode",
+          "values": [
+            78.5,
+            76.5
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "alt": "Mathe: 67,3 gegen 78,5 Prozent. KernelGen: 60,8 gegen 76,5 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Das ist ein Vergleich innerhalb derselben Modellfamilie und sogar desselben Modellnamens. Der Zugewinn braucht also kein neues Basismodell als Erklärung. Was der Vergleich aber nicht auseinanderhält: ob die Ergebnisse vor allem auf längere Überlegung, zusätzliche Werkzeugaufrufe oder die Möglichkeit zur Korrektur nach einem Fehlversuch zurückgehen. Für diese beiden Vergleiche nennt die Ankündigung keine Verteilung der Laufzeiten und keine Kosten pro gelöster Aufgabe. Damit lässt sich aus den Zahlen kein optimaler Abschaltpunkt ableiten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Frist ist kein Budget"
+    },
+    {
+      "t": "p",
+      "x": "Die Responses API führt Persistent Reasoning als Beta. Die Dokumentation nennt 24 Stunden als derzeit einzigen unterstützten Fristwert. Wartezeit auf Werkzeuge zählt mit. Ein bereits begonnener Schritt kann nach Ablauf der Frist fertig werden; für einen nicht begonnenen nächsten Schritt kann die API einen unvollständigen Status melden. Client oder Proxy können früher abbrechen. Die API-Frist bezeichnet also weder garantierte Rechenzeit noch eine sekundengenaue Stoppuhr. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch der Modellpreis ist kein Preis für einen Tag Arbeit. Die Modellkarte gibt Tarife pro Million Token an. Für einen Vergleich sind deshalb tatsächlich abgerechnete Eingabe- und Ausgabe-Token und gegebenenfalls die Kosten externer Werkzeuge relevant. Wer nur die Laufzeit oder den Preis pro Token vergleicht, weiß noch nicht, welcher Modus pro brauchbarem Ergebnis günstiger ist. Für Aufgaben mit einem festen Termin ist ein unvollständiger Lauf zudem ein Ergebnis, das in die Auswertung gehört, kein Fall, den man aus der Statistik streichen sollte. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann die zusätzliche Zeit prüfbar etwas bringt"
+    },
+    {
+      "t": "p",
+      "x": "Ein fairer eigener Vergleich beginnt mit derselben Aufgabe, demselben Material und denselben verfügbaren Werkzeugen. Bei einer Datenaufbereitung etwa kann eine feste Prüfliste zeigen, ob Spalten, Summen und Verweise stimmen. Danach lassen sich Ergebnisqualität, Dauer und Kosten je Versuch getrennt erfassen. In beiden Modi zählt ein Abbruch ohne brauchbares Ergebnis mit. Es hilft, auch zu protokollieren, ob eine Prüfrunde nach einem Fehler zu einer Korrektur geführt hat. So lässt sich zusätzlicher Aufwand von zusätzlichem Ertrag unterscheiden."
+    },
+    {
+      "t": "p",
+      "x": "Für den ersten solchen Vergleich reichen Aufgaben, deren Ergebnis sich unabhängig kontrollieren lässt und die keine Änderungen außerhalb des Testbereichs auslösen. Zeitbudget, Kostenbudget und erlaubte Aktionen sollten getrennt feststehen. Ein Modus, der länger nach einer Lösung sucht, bekommt dadurch keinen Auftrag, außerhalb des vereinbarten Rahmens zu handeln. OpenAIs interne Ergebnisse sind ein guter Anlass für diesen Vergleich, aber kein Ersatz dafür. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem Vergleich mehrerer Aufträge lohnt sich außerdem der Blick auf die Fälle, in denen sich beide Modi einig sind. Wenn das Ergebnis in beiden Fällen den Prüfkriterien genügt, ist zusätzliche Laufzeit für diese Aufgabe kein nachgewiesener Vorteil. Umgekehrt lässt sich ein seltener, aber wichtiger Gewinn in einer einzelnen Durchschnittszahl leicht übersehen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing GPT-6.3 Astra",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Persistent reasoning",
+      "publisher": "OpenAI API",
+      "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "GPT-6.3 Astra Model",
+      "publisher": "OpenAI API",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "method": "Quellenstand: 13. Dezember 2026. Abgleich von OpenAI-Ankündigung, API-Dokumentation und Modellkarte. Keine eigenen Modellläufe.",
+  "limitations": "Zwei interne Aufgabenmengen. Keine Aussage zum typischen Zeit- und Kostenbedarf, keine unabhängige Replikation in dieser Analyse.",
+  "faq": [
+    {
+      "q": "Hält jeder Lauf 24 Stunden an?",
+      "a": "Nein. Die API beschreibt ein Zeitfenster. Laufzeit und Ergebnis hängen vom Auftrag ab."
+    },
+    {
+      "q": "Ist Persistent Mode dasselbe wie Max Effort?",
+      "a": "Nein. Max Effort setzt einen festen Denkaufwand. Der Persistent Mode arbeitet mit einer Frist und ohne diese Einstellung."
+    }
+  ],
+  "related": [
+    "lhtb-2-langzeit-agenten-benchmark",
+    "inferenz-und-kosten-verstehen",
+    "gpt-6-1-terra-analyse"
+  ]
+}
