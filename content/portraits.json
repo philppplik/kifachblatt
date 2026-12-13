@@ -3297,6 +3297,114 @@
         "label": "Claude-Familienlogo, kein eigenes Modelllogo"
       },
       "rich_model": {
+        "price_table": {
+          "provider": "Anthropic",
+          "checked": "2026-12-13",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "rows": [
+            [
+              "Standard",
+              4,
+              20
+            ],
+            [
+              "Batch-API",
+              2,
+              10
+            ],
+            [
+              "Fast Mode",
+              8,
+              40
+            ]
+          ],
+          "cache": {
+            "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+            "rows": [
+              [
+                "Lesen (Cache-Treffer)",
+                0.2
+              ],
+              [
+                "Schreiben · 5 Min.",
+                5
+              ],
+              [
+                "Schreiben · 1 Std.",
+                8
+              ]
+            ],
+            "note": "Mindestens 512 Token im cachebaren Präfix. Lesen und Schreiben werden getrennt berechnet."
+          },
+          "limits_source": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+          "modifiers": [
+            "Global ist Standard. Nur-US-Inferenz: +10 % auf alle Tokenpreise, auch auf Cache-Lesen und -Schreiben.",
+            "Fast Mode ist nicht mit Batch kombinierbar. Cache- und Regionalfaktoren gelten zusätzlich.",
+            "Bis 1 Mio. Kontext-Token ohne Langkontext-Aufschlag. Ausgabe: bis 128.000 synchron; bis 300.000 nur per Message Batches mit Beta-Header.",
+            "Server-Tools können zusätzliche Gebühren auslösen. Preise anderer Plattformen sind nicht enthalten."
+          ]
+        },
+        "benchmark_charts": {
+          "name": "LiveBench 2.0",
+          "release": "2026-11-06",
+          "source": "https://livebench.ai/?release=20261106",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "charts": [
+            {
+              "title": "Coding · Programmieraufgaben",
+              "scores": [
+                [
+                  "Claude Opus 5.5",
+                  87.1
+                ],
+                [
+                  "Claude Sonnet 5.5",
+                  77.2
+                ]
+              ]
+            },
+            {
+              "title": "Design · Gestaltungsaufgaben",
+              "scores": [
+                [
+                  "Claude Opus 5.5",
+                  83.3
+                ],
+                [
+                  "Claude Sonnet 5.5",
+                  81.3
+                ]
+              ]
+            },
+            {
+              "title": "Browser Use · Browseraufgaben",
+              "scores": [
+                [
+                  "Claude Opus 5.5",
+                  88.4
+                ],
+                [
+                  "Claude Sonnet 5.5",
+                  89.3
+                ]
+              ]
+            },
+            {
+              "title": "Agentic · Langzeitaufgaben",
+              "scores": [
+                [
+                  "Claude Opus 5.5",
+                  72.8
+                ],
+                [
+                  "Claude Sonnet 5.5",
+                  62.5
+                ]
+              ]
+            }
+          ],
+          "data_source": "https://livebench.ai/data/20261106/table.csv"
+        },
         "source": "opus-rich",
         "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
         "name": "Claude Opus 5.5",
@@ -3328,7 +3436,7 @@
             "Synchron sind bis 128.000 Ausgabe-Token dokumentiert. Für Message Batches nennt die Quelle bis 300.000 mit dem Beta-Header output-300k-2026-03-24. Diese Beta-Grenze ist kein Standardlimit jeder Anfrage."
           ]
         ],
-        "pricing_note": "Basispreise in USD je 1 Mio. Token: Eingabe 4, Ausgabe 20. Cache-Write 5 Min.: 5; Cache-Write 1 Std.: 8; Cache-Read: 0,20. Batch-API nennt 50 % Rabatt auf Eingabe und Ausgabe. Fast Mode und Plattformbedingungen separat prüfen; kein Claude-Abopreis, keine Gesamtkostenzusage.",
+        "pricing_note": "Keine Chat-Abopreise. Die Tabelle zeigt Listenpreise, keine Gesamtkosten.",
         "faq": [
           [
             "Was ist Claude Opus 5.5?",
@@ -3336,7 +3444,7 @@
           ],
           [
             "Was kostet Claude Opus 5.5?",
-            "Die Basispreise betragen 4 USD je Million Eingabe-Token und 20 USD je Million Ausgabe-Token. Cache, Batch und Fast Mode haben eigene Bedingungen. Preisstand: 23.11.2026."
+            "Die Standardtarife betragen 4 USD je Million Eingabe-Token und 20 USD je Million Ausgabe-Token. Preise für Batch, Fast Mode und Prompt-Cache stehen in der Preistabelle. Preisstand: 13.12.2026."
           ],
           [
             "Wie groß ist das Kontextfenster von Opus 5.5?",
