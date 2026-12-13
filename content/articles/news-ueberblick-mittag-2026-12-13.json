@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-13",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-13T09:51:00+01:00",
+  "modified": "2026-12-13T09:51:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "VeriTune: Synthesis-Driven Preference Alignment for LLM-Based RTL Code Generation",
+      "publisher": "arXiv; Saeid Rajabi, Chengmo Yang und Satwik Patnaik (University of Delaware)",
+      "url": "https://arxiv.org/abs/2612.15841",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "CoRefact: Compute-Efficient Claim Extraction from Prose, Tables, and Everything in Between",
+      "publisher": "arXiv; Jyotin Goel, Krati Saxena, Bhaskarjit Sarmah und Stefano Pasquali (Domyn)",
+      "url": "https://arxiv.org/abs/2612.15725",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Accurate Battery Health Estimation with Uncertainty Awareness",
+      "publisher": "arXiv; Amira Bellali, Mamadou Keita, Abdessamad AitElCadi, Mohamed Amine Boudia, Smail Niar und Hamza Ouarnoughi (Université Polytechnique Hauts-de-France und University of Sharjah)",
+      "url": "https://arxiv.org/abs/2612.17076",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Schaltungsentwurf",
+    "Tabellen",
+    "Batterien",
+    "arXiv"
+  ],
+  "dek": "Drei Preprints untersuchen die Synthese generierter Schaltungen, das Auslesen einzelner Aussagen aus Tabellen und die Unsicherheit bei Batterieschätzungen.",
+  "key_takeaways": [
+    "Laut Preprint bestand der erste Verilog-Entwurf von QwenCoder-2.5-7B nach dem VeriTune-Training in 96,0 Prozent von 7.900 Testfällen die Logiksynthese, gegenüber 77,5 Prozent vor der Anpassung. [1]",
+    "Laut Preprint fand CoRefact bei 11 von 12 getesteten Sprachmodellen unter den verglichenen Verfahren den größten Anteil der Referenzaussagen aus Tabellenzeilen im eigenen Benchmark. [2]",
+    "Laut Preprint waren die Vorhersageintervalle für den Batteriezustand beim Test auf 28 separaten LFP-Zellen nach der Kalibrierung 77 Prozent schmaler. [3] Sie enthielten 91,09 Prozent der gemessenen Werte, vorher waren es 99,58 Prozent bei einem Ziel von 90 Prozent. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 13. Dezember 2026, 09:51 Uhr. Drei Preprints untersuchen Rückmeldungen aus der Logiksynthese [1], das Auslesen von Einzelaussagen aus Tabellen [2] und Schätzintervalle für den Batteriezustand [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Synthesetest für Verilog-Code"
+    },
+    {
+      "t": "callout",
+      "title": "Von Beschreibung zu Logikgattern",
+      "x": "Laut Preprint bestand der erste Verilog-Entwurf von QwenCoder-2.5-7B nach dem VeriTune-Training in 96,0 Prozent von 7.900 Testfällen die Logiksynthese, gegenüber 77,5 Prozent vor der Anpassung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team der University of Delaware prüfte mit Yosys, ob sich generierter Verilog-Code in ein Netz aus Logikgattern übersetzen ließ. [1] Das Ergebnis der Prüfung ging als positives oder negatives Beispiel ins Training ein. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team ließ jedes Modell weitere Entwürfe schreiben, um Fehler aus seinen eigenen Ausgaben ins Training aufzunehmen. [1] Auch gelungene Entwürfe blieben im Trainingssatz; zusätzliche Beispiele kamen von anderen Modellen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Syntheseprüfung allein bewertet nicht, ob die Schaltung das gewünschte Verhalten zeigt. [1] Bei Qwen-2.5-7B stieg die Erfolgsquote im separaten VerilogEval-Funktionstest von 25,6 auf 46,2 Prozent nach dem Lernen aus eigenen Ausgaben; die Variante mit zusätzlich übernommenen gelungenen Beispielen anderer Modelle erreichte 43,6 Prozent. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einzelaussagen aus Tabellen und Text"
+    },
+    {
+      "t": "callout",
+      "title": "Tabellenzeilen samt Überschrift",
+      "x": "Laut Preprint fand CoRefact bei 11 von 12 getesteten Sprachmodellen unter den verglichenen Verfahren den größten Anteil der Referenzaussagen aus Tabellenzeilen im eigenen Benchmark. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Domyn-Team trennt zunächst Fließtext und Tabellen. [2] Beim Auslesen einer Zeile bekommt das Modell auch die Spaltenüberschriften und benachbarten Fließtext, damit etwa klar ist, auf welchen Zeitraum sich eine Zahl bezieht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Unter den vier großen Modellen fand CoRefact im Mittel 58,3 Prozent der Referenzaussagen aus Tabellenzeilen, VeriScore 48,0 Prozent und Claimify 44,5 Prozent. [2] Beim F1-Wert über alle Inhalte lag VeriScore im Mittel der vier mittelgroßen Modelle dagegen bei 0,501, CoRefact bei 0,467. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Benchmark enthält englische Texte, einfache Listen sowie Markdown- und HTML-Tabellen. [2] Ein Modell ordnete die extrahierten Aussagen jeweils einer Referenzaussage zu; diese Zuordnung wurde nicht mit menschlichen Urteilen abgeglichen. [2] Jede Konfiguration lief einmal. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Schätzintervalle für den Batteriezustand"
+    },
+    {
+      "t": "callout",
+      "title": "Abdeckung nach der Kalibrierung",
+      "x": "Laut Preprint waren die Vorhersageintervalle für den Batteriezustand beim Test auf 28 separaten LFP-Zellen nach der Kalibrierung 77 Prozent schmaler. [3] Sie enthielten 91,09 Prozent der gemessenen Werte, vorher waren es 99,58 Prozent bei einem Ziel von 90 Prozent. [3]"
+    },
+    {
+      "t": "p",
+      "x": "BEM-SOH schätzt, wie viel Entladekapazität gegenüber dem Mittel der ersten fünf gültigen Zyklen übrig ist. [3] Das Modell verarbeitet ein Fenster aus 30 Zyklen; die nachträgliche Kalibrierung verändert die Intervallgrenzen, nicht den Schätzwert. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team teilte die MIT-Stanford-Daten nach physischen Zellen auf: Die Zellen im Test waren nicht im Training. [3] Auf den 28 Testzellen betrug der mittlere absolute Schätzfehler 0,0917 Prozentpunkte des Batteriezustands. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team testete dieselbe Architektur und dasselbe Trainingsverfahren auch auf anderen Zellchemien, jeweils mit Kreuzvalidierung nach Zellen. [3] Dort lag der mittlere absolute Fehler höher: bei 1,11 Prozentpunkten auf NCM-Zellen und 1,59 auf NCA-Zellen. [3] Dieser Vergleich zeigt nicht, wie das auf LFP trainierte Modell ohne erneutes Training auf anderen Chemien abschneidet. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist eine synthetisierbare Schaltung automatisch korrekt?",
+      "a": "Nein. Die Synthese zeigt in diesem Aufbau, dass das Werkzeug den Code in eine Schaltung übersetzt. [1] Ob diese Schaltung tut, was in der Aufgabe verlangt wird, prüft ein separater Funktionstest. [1]"
+    },
+    {
+      "q": "Prüft CoRefact, ob eine Aussage wahr ist?",
+      "a": "Nein. Das Verfahren zerlegt Antworten in einzelne, verständliche Aussagen. [2] Ob diese stimmen, muss ein eigener Prüfschritt gegen Belege klären. [2]"
+    },
+    {
+      "q": "Wozu dient das Intervall neben dem Schätzwert?",
+      "a": "Es zeigt eine Spanne für den geschätzten Batteriezustand. [3] Die gemessene Abdeckung beschreibt, wie oft der tatsächliche Wert bei diesem Test in der Spanne lag; sie garantiert nicht, dass jeder Einzelwert darin liegt. [3]"
+    }
+  ],
+  "title": "Preprints zu Schaltungen, Tabellen und Batteriezustand",
+  "hero": {
+    "alt": "Auf apricotfarbenem Grund steht eine stilisierte Batterie neben zwei Kurven in Pflaumenviolett und Rosa.",
+    "caption": "Schematische Illustration zum Forschungsüberblick, ohne Messwerte.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "related": [
+    "faktencheck-mit-ki",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}
