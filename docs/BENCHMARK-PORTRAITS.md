@@ -1,0 +1,3 @@
+# Benchmark portraits
+
+Benchmark pages distinguish the dataset, evaluation setup, metric and comparison limits. The deeper method blocks augment existing pages without changing their URLs. The LiveBench example reproduces two columns and two model rows from the November 6, 2026 edition (CC BY 4.0 with source attribution). There is no network dependency in either build and no account, scheduled refresh, or cost dataset. The BFCL, MMMU-Pro, and LongBench v2 portraits cite original methodology without republishing ranking data. Before updating example scores, verify the source's edition, model identifiers, suite membership, units, and reuse terms together.
