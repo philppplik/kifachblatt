@@ -2,6 +2,7 @@
 """Versioned, sourced portraits. Stdlib only. No network calls during rendering.
 Usage: python3 tools/portraits.py [kfb|iw] [output-directory]
 """
+from benchmark_method import CSS as METHOD_CSS, method, example
 import sys,json,re,html,os,shutil
 from pathlib import Path
 from urllib.parse import urlparse
@@ -74,7 +75,7 @@ def render(site,out):
   shell_top=template[template.index('<body>'):i];foot=template[template.index('<footer',i):]
  tokens=':root{--p-bg:var(--bg);--p-fg:var(--ink);--p-muted:var(--mute);--p-line:var(--line);--p-ac:var(--amber);--p-soft:var(--bg2)}' if technical else ':root{--p-bg:var(--bg);--p-fg:var(--fg);--p-muted:var(--mut);--p-line:var(--line);--p-ac:var(--ac);--p-soft:var(--soft)}'
  (out/'assets').mkdir(exist_ok=True);shutil.rmtree(out/'assets/portrait-logos',ignore_errors=True);shutil.copytree(ROOT/'content/portrait-logos',out/'assets/portrait-logos',dirs_exist_ok=True)
- css=CSS
+ css=CSS+METHOD_CSS
  if 'openai-blossom' in logo_manifest():css=css.replace('.p-logo-dark','.p-logo-icon img{width:56px;height:56px;object-fit:contain}.p-logo-dark',1)
  (out/'assets/portraits.css').write_text(tokens+css+COMPANY_CSS+MODEL_CSS+BUTTON_CSS);(out/'assets/portraits.js').write_text(FILTER_JS)
  def tabs(group=''):
@@ -114,7 +115,8 @@ def render(site,out):
    if g=='benchmarks':body+='<section class="p-panel"><h2>Messgröße</h2><p>'+E(x['metric'])+'</p></section>'
    body+='<section class="p-panel"><h2>Grenzen &amp; richtig lesen</h2><p>'+E(x['limits'])+'</p></section>'
    results=[s for s in d['scores'] if (g=='models' and s['model']==x['slug']) or (g=='benchmarks' and s['benchmark']==x['slug'])]
-   if technical and g in ('models','benchmarks'):
+   if g=='benchmarks':body+=method(x,'p-panel')+example(x,'p-panel')
+   if technical and g in ('models','benchmarks') and not x.get('leaderboard_example'):
     body+='<section class="p-panel"><h2>Benchmark-Belege</h2>'
     if results:
      body+='<p class="p-source">Herstellerbericht, keine eigene Messung. Die Zahlen sind keine direkt vergleichbare Modellrangliste. Messdatum und vollständige Testkonfiguration sind in den referenzierten Tabellenzeilen nicht ausgewiesen.</p><div class="p-scores"><table><thead><tr><th scope="col">Test / Modell</th><th scope="col">Wert</th><th scope="col">Kontext</th></tr></thead><tbody>'
