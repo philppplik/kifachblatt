@@ -536,7 +536,7 @@ def main():
     render_about(arts)
     patch_static_shares(); patch_footer_and_bylines()
     json.dump([a['slug'] for a in arts], open('.generated.json', 'w'))
-    # Homepage cards and source-grounded charts.
+    # Homepage editorial layout and static archive pages.
     from home_editorial import render as render_home
     render_home(arts)
     # sitemap
