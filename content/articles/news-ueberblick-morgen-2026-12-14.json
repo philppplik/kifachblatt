@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-14",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-14T06:41:00+01:00",
+  "modified": "2026-12-14T06:41:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Illusion of Progress: How a Single Bit of Feedback Can Overfit a Fixed Benchmark",
+      "publisher": "arXiv; Mateusz Gniewkowski, Tomasz Walkowiak, Paweł Walkowiak und Marek Klonowski (keine Affiliation im HTML-Original angegeben)",
+      "url": "https://arxiv.org/abs/2612.18423",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models",
+      "publisher": "arXiv; Gennaro Gala, Johannes C. Thiele und Xin Wang (Axelera AI)",
+      "url": "https://arxiv.org/abs/2612.18699",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Token-Level Evidential Support Is Linearly Decodable from the Residual Stream",
+      "publisher": "arXiv; Bill Kay, Bhaskarjit Sarmah und Stefano Pasquali (Domyn)",
+      "url": "https://arxiv.org/abs/2612.18702",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Sprachmodelle",
+    "Benchmarks",
+    "Quantisierung",
+    "arXiv"
+  ],
+  "dek": "Drei Preprints über die Wiederverwendung von Benchmarks, Prognosen nach der Quantisierung und die Frage, ob Belege für eine Antwort im Kontext standen.",
+  "key_takeaways": [
+    "Laut Preprint stieg die mittlere Trefferquote eines Transformers bei Zufallslabels und einem festen Benchmark mit 32 Beispielen von 48,93 auf 57,13 Prozent nach acht Auswahlrunden. [1] Auf dem unabhängigen Test blieb sie nahe am Zufallsniveau. [1]",
+    "Laut Axelera-AI-Preprint sagten Messungen an leicht veränderten Modellgewichten die Testergebnisse von Gemma-3-Varianten besser voraus als der Vortrainingsfehler allein. [2] Der Vorteil war im Experiment zur Quantisierung besonders ausgeprägt. [2]",
+    "Laut Domyn-Preprint erreichte ein linearer Ausleser bei Minitron-4B-Base im Mittel 0,862 AUC über 493 auswertbare zweiteilige Antworten. [3] Bewertet wurde, wie gut der Ausleser innerhalb derselben Antwort Tokens mit bereitgestelltem Beleg von Tokens mit entferntem Beleg trennte. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 14. Dezember 2026, 06:40 Uhr. Die Preprints untersuchen Benchmark-Wiederverwendung [1], Prognosen für Gemma-3-Varianten [2] und Signale für Belege in Modellantworten [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Was ein wiederverwendeter Benchmark misst"
+    },
+    {
+      "t": "callout",
+      "title": "Höhere Benchmark-Werte im Zufallsexperiment",
+      "x": "Laut Preprint stieg die mittlere Trefferquote eines Transformers bei Zufallslabels und einem festen Benchmark mit 32 Beispielen von 48,93 auf 57,13 Prozent nach acht Auswahlrunden. [1] Auf dem unabhängigen Test blieb sie nahe am Zufallsniveau. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In jeder Runde behielten die Forschenden das neue Modell nur, wenn es auf den gleichen Benchmark-Beispielen besser abschnitt als das bisherige. [1] Dafür reichte als Rückmeldung ein Bit: besser oder nicht besser. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Textklassifikation mit BANKING77 vergrößerte sich der Abstand zwischen Benchmark und unabhängigem Test auch dann, wenn die Liste der Kandidaten vor der ersten Bewertung feststand. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In einem weiteren Versuch sah Qwen3.8-27B zusätzlich zu den Validierungswerten die Ergebnisse eines festen öffentlichen Tests. [1] Nach 16 Runden war der Abstand zwischen öffentlichem und privatem Test bei vier von fünf Aufgaben um 2,60 bis 8,51 Prozentpunkte größer als ohne das zusätzliche Feedback. [1] Bei CLINC150 Travel blieb der Abstand praktisch gleich. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie gut lassen sich Gemma-3-Varianten einschätzen?"
+    },
+    {
+      "t": "callout",
+      "title": "Bei Gemma 3: Fehlerverlauf statt Einzelwert",
+      "x": "Laut Axelera-AI-Preprint sagten Messungen an leicht veränderten Modellgewichten die Testergebnisse von Gemma-3-Varianten besser voraus als der Vortrainingsfehler allein. [2] Der Vorteil war im Experiment zur Quantisierung besonders ausgeprägt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team veränderte die Modellgewichte in zufälligen Richtungen und maß, wie sich der Fehler bei der Vorhersage des nächsten Textbausteins auf englischen C4-Daten änderte. [2] Aus diesen Messungen und dem Vortrainingsfehler ohne Störung sagte es die Genauigkeit in vier Aufgaben voraus, darunter GSM8K für mathematische Textaufgaben. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Im Quantisierungstest passte das Team das Prognosemodell an Varianten mit voller numerischer Präzision sowie leicht gestörte Kopien an und prüfte es an quantisierten Varianten. [2] Die Unterschiede bei mathematischen Textaufgaben ließen sich schlechter abschätzen als die Ergebnisse einfacherer Aufgaben. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die aus Gemma 3 gewonnenen Prognosen waren nicht auf die getesteten Varianten von Gemma 4 und Llama 3.2 übertragbar. [2] Innerhalb von Gemma 3 erprobte das Team die Vorhersage dagegen auch von kleineren auf größere Varianten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Antwortteile hatten einen Beleg im Kontext?"
+    },
+    {
+      "t": "callout",
+      "title": "Ein Signal für Belege, kein Wahrheitscheck",
+      "x": "Laut Domyn-Preprint erreichte ein linearer Ausleser bei Minitron-4B-Base im Mittel 0,862 AUC über 493 auswertbare zweiteilige Antworten. [3] Bewertet wurde, wie gut der Ausleser innerhalb derselben Antwort Tokens mit bereitgestelltem Beleg von Tokens mit entferntem Beleg trennte. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team stellte zweiteilige Fragen zu Zahlen in US-Jahresberichten und ersetzte in der Testbedingung für einen der beiden Teile den belegenden Satz durch einen ähnlich langen Satz aus einem anderen Bericht. [3] Der Ausleser wertete interne Modellzustände aus. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Beim gemeinsamen Ranking derselben Tokens über alle 493 Antworten hinweg fiel die AUC auf 0,765. [3] Ein vorab festgelegter Test zeigte, dass auch der Beleg zum jeweils anderen Antwortteil die Werte verschob. [3] Damit lässt sich aus dieser Messung kein einheitlicher Schwellenwert für verschiedene Prompts ableiten. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Ausleser unterschied in diesem Versuch nicht zuverlässig zwischen richtigen und falschen Zahlen, wenn der Beleg im Kontext stand. [3] Die Autoren beschränken die Aussage auf einen eng gefassten Datensatz und konnten nicht ausschließen, dass das Modell entfernte Zahlen bereits aus dem Training kannte. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wann wird ein Test zum Validierungssatz?",
+      "a": "Sobald seine Ergebnisse in die Modellwahl einfließen, erfüllt er die Rolle eines Validierungssatzes. [1] Für die abschließende Bewertung braucht es dann unabhängige Beispiele. [1]"
+    },
+    {
+      "q": "Was bedeutet Quantisierung in diesem Preprint?",
+      "a": "Das Team speicherte Modellgewichte in Zahlenformaten mit geringerer Präzision und prüfte danach die Genauigkeit auf denselben Aufgaben. [2]"
+    },
+    {
+      "q": "Ist ein hoher Wert ein Nachweis für eine richtige Antwort?",
+      "a": "Nein. Der Wert bezieht sich darauf, ob der belegende Satz im Eingabetext stand. [3] Ob das Modell die Zahl richtig wiedergab, ist eine andere Frage. [3]"
+    }
+  ],
+  "title": "Preprints: Benchmarks, Gemma 3 und Belege im Kontext",
+  "hero": {
+    "alt": "Punktdiagramm zum Domyn-Preprint: Für dieselben Tokens aus 493 auswertbaren Minitron-4B-Base-Antworten lag die mittlere AUC innerhalb der Antworten bei 0,862 und bei einem gemeinsamen Ranking bei 0,765. [3]",
+    "caption": "Laut Domyn-Preprint lassen sich Belege mit derselben Auslesemethode besser innerhalb einzelner Antworten erkennen als im gemeinsamen Ranking der Tokens. [3]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  },
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "llm-quantisierung-verfahren-grundlagen"
+  ]
+}
