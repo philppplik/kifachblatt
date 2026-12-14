@@ -1,0 +1,136 @@
+{
+  "slug": "seed3d-3-0-bauteile-physik-simulation-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Seed3D 3.0: Ein 3D-Teil ist noch kein Physikmodell",
+  "dek": "Seed3D 3.0 kann Bauteile getrennt verfeinern. Die Herstellerdemo zeigt, welche Angaben für Kollisionen, Gelenke und Reibung danach noch ergänzt werden.",
+  "published": "2026-12-14T13:32:00+01:00",
+  "modified": "2026-12-14T13:32:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Seed3D 3.0",
+    "ByteDance",
+    "3D-Generierung",
+    "Simulation",
+    "Robotik"
+  ],
+  "key_takeaways": [
+    "Das Modell soll Bauteile einzeln verfeinern und ihre relativen Koordinaten erhalten. [1][2]",
+    "In der Demo fügte ein Agent nach der Generierung die für die Physik nötigen Eigenschaften hinzu. [1][2]",
+    "Nach einer lokalen Korrektur sollten Kollisionen und Bewegungsbereich erneut geprüft werden."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Explosionszeichnung eines Gehäuses mit separater Tür und markierter Drehachse.",
+    "caption": "Schematische Illustration: Ein sichtbares Tür-Mesh und seine Drehachse sind unterschiedliche Angaben.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Seed3D 3.0 soll einzelne Bauteile trennen, verdeckte Flächen ergänzen und ausgewählte Teile nachbearbeiten können. In ByteDances Roboterdemo wurden diese Bauteile aber erst nach der Generierung für die Simulation eingerichtet. Dazu kalibrierte ein Agent die Abmessungen und ergänzte unter anderem Masse, Reibung, Kollisionskörper und Gelenke. Ein getrenntes Mesh allein enthält diese Angaben nicht automatisch. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Tür im Modell ist erst ein Einzelteil"
+    },
+    {
+      "t": "p",
+      "x": "ByteDances Beispiel beginnt mit einer Mikrowelle. Das 3D-System erzeugt unter anderem die Tür als eigenes Bauteil und ergänzt den Innenraum. Ein weiteres Objekt ist eine Flasche mit einem separaten Deckel. Das ist für die Weiterverarbeitung nützlich: Wer eine Tür bewegen will, muss nicht erst die für alle Ansichten überzeugend gestaltete Außenfläche manuell in Tür und Gehäuse zerlegen. Die getrennten Teile müssen sich allerdings im nächsten Schritt auch wie beabsichtigt bewegen lassen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Zerlegung beschreibt ByteDance einen Ablauf aus Planung, Trennung und Ergänzung. Das System soll erkennen, welche Teile eigenständig sein sollen, und verdeckte Bereiche beim Ergänzen schließen. Bei der lokalen Verfeinerung bleiben nach Herstellerangaben Kennung und relative Koordinaten erhalten. Das erleichtert den Wiedereinbau an derselben Stelle. Es bestätigt weder, dass der Spalt zur Tür um das ganze Scharnier herum stimmt, noch dass beim Öffnen nichts durch das Gehäuse ragt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Demo nach der Erzeugung ergänzt"
+    },
+    {
+      "t": "p",
+      "x": "Der leicht zu übersehende Schritt folgt nach der Erzeugung: Ein Agent kalibrierte laut ByteDance die Abmessungen und setzte Masse, Reibungskoeffizienten, Kollisionskörper und Gelenke. Erst so wurden die Objekte im Beispiel für den Simulationslauf vorbereitet. Die Demo zeigt anschließend, wie ein simulierter Roboter eine Tür öffnet, eine Schale herausnimmt und einen Deckel abschraubt. Sie ist ein Beispiel für die ganze Verarbeitungskette, kein Nachweis, dass beliebige Rohdateien direkt in einem Simulator funktionieren. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Physikdokumentation von NVIDIA macht den Unterschied greifbar: Bei einem Gelenkverbund in Omni Physics wird die Struktur durch die starren Körper und ihre Gelenkverbindungen bestimmt. Eine reine Ordnung der sichtbaren 3D-Teile in der USD-Szene legt diesen Gelenkverbund nicht fest. Bei einer Tür müssen beispielsweise Gehäuse und Tür sinnvoll verbunden werden; eine optisch überzeugende Scharnierform reicht dafür nicht. Position und Richtung der Drehachse sind für die Bewegung wichtiger als die feine Textur auf dem Griff. [3]"
+    },
+    {
+      "t": "callout",
+      "title": "Zwei Schritte in der Demo",
+      "x": "Die 3D-Erzeugung liefert getrennte Bauteile, ergänzte Flächen und die Position der Teile. Für die Simulation werden Abmessungen, Gelenke, Kollisionskörper, Masse und Reibung festgelegt. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Verdeckte Flächen und Kontaktstellen getrennt prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Eine Ergänzung kann plausibel aussehen, ohne die richtige Form zu treffen. Gerade versteckte Kontaktflächen verdienen eine eigene Prüfung. Beim Deckel ist die Form am Flaschenhals wichtig, bei der Tür der Abstand zur Öffnung während der Bewegung. Eine Draufsicht auf das Modell genügt dafür nicht. Für eine Abnahme sollte man den Bewegungsbereich abfahren und dabei prüfen, ob Kollisionskörper sich ungewollt überschneiden oder ob Teile an Stellen hängen bleiben, die in der Szene frei sein müssten."
+    },
+    {
+      "t": "p",
+      "x": "Wer eine lokale Korrektur ausprobiert, sollte vor und nach der Korrektur dieselben Kontaktstellen testen. Eine Kennung oder relative Position kann unverändert bleiben, obwohl sich das Mesh an einer Kante verschoben hat. Bei einem solchen Wechsel ist deshalb nicht nur die Optik der vorherigen und der neuen Fassung zu vergleichen. Entscheidend ist, ob ein bereits eingestelltes Gelenk und der Kollisionskörper zur überarbeiteten Form noch passen. Das ist ein vorgeschlagener Abnahmeschritt, kein von ByteDance publiziertes Testergebnis."
+    },
+    {
+      "t": "h2",
+      "x": "Lokale Korrektur spart nur einen Teil der Arbeit"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht zu Seed3D 2.0 beschreibt bereits eine Pipeline mit Teilezerlegung und der Erzeugung von Gelenkstrukturen. Der Unterschied bei 3.0 liegt laut Launchbericht unter anderem darin, ausgewählte Teile gezielt zu verfeinern und verdeckte Bereiche besser zu ergänzen. ByteDance nennt weiterhin Nähte an den Übergängen und die direkte Erzeugung sauberer Netze mit wenigen Flächen als offene Arbeit. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Versuch zählt damit die Zeit bis zum funktionierenden Objekt und nicht allein die Zeit bis zum ersten Mesh. Dazu gehören das Prüfen der verdeckten Flächen, die Kalibrierung und ein reproduzierbarer Test der Bewegung. Erst wenn diese Schritte feststehen, lässt sich beurteilen, ob eine lokale Korrektur im eigenen Ablauf tatsächlich Arbeit spart."
+    },
+    {
+      "t": "p",
+      "x": "ByteDance bestätigte in der offiziellen Ankündigung vom 14. Dezember den Zugang über Jimeng im Web und stellte die eigene Volcano-Engine-API für später in Aussicht. Die Analyse stützt sich auf die veröffentlichte Demo und Dokumentation, nicht auf einen eigenen Lauf. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Seed3D 3.0: Projektseite",
+      "publisher": "ByteDance Seed",
+      "url": "https://research.doubao.com/zh/seed3d_3_0",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Seed3D 3.0: Offizielle Ankündigung",
+      "publisher": "ByteDance Seed",
+      "url": "https://seed.bytedance.com/zh/blog/%E7%BB%86%E8%8A%82%E6%9B%B4%E6%B8%85%E6%99%B0-%E7%94%9F%E6%88%90%E6%9B%B4%E5%8F%AF%E6%8E%A7-seed3d-3-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Omni Physics: Articulations",
+      "publisher": "NVIDIA",
+      "url": "https://docs.omniverse.nvidia.com/kit/docs/omni_physics/latest/dev_guide/rigid_bodies_articulations/articulations.html",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Seed3D 2.0: Advancing High-Fidelity Simulation-Ready 3D Content Generation",
+      "publisher": "ByteDance Seed",
+      "url": "https://seed.bytedance.com/en/public_papers/seed3d-2-0-advancing-high-fidelity-simulation-ready-3d-content-generation",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "method": "Quellenstand: 14. Dezember 2026. Vergleich der Herstellerdemo mit der Physikdokumentation und dem technischen Bericht zur Vorgängerversion. Keine eigenen Modellläufe.",
+  "limitations": "Herstellerdemo eines einzelnen aufgebauten Szenarios. Kein Nachweis allgemeiner Simulationsreife oder quantifizierter Ersparnis im Betrieb. Keine eigenen Läufe.",
+  "faq": [
+    {
+      "q": "Ist ein separater Deckel bereits ein funktionierendes Gelenk?",
+      "a": "Nein. Die Form ist ein Ausgangspunkt. Das Simulationssystem braucht eigene Beziehungen und physische Parameter. [1][3]"
+    },
+    {
+      "q": "Was bleibt bei der lokalen Verfeinerung erhalten?",
+      "a": "ByteDance nennt die Bauteilkennung und die relativen Koordinaten im Gesamtmodell. [1][2]"
+    }
+  ],
+  "related": [
+    "genie-4-weltmodell-analyse",
+    "agenten-architekturen",
+    "duo-v1-weltmodell-analyse"
+  ]
+}
