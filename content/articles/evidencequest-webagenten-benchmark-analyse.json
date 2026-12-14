@@ -1,0 +1,151 @@
+{
+  "slug": "evidencequest-webagenten-benchmark-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "EvidenceQuest: Was gestörte Suche im Agententest verändert",
+  "dek": "Im EvidenceQuest-Preprint lag Qwen3.5-4B bei einer Suchstörung im Live-Lauf 15 Prozentpunkte unter dem lokalen Ergebnis. Der Abstand gilt für diesen Testlauf.",
+  "published": "2026-12-14T08:00:00+01:00",
+  "modified": "2026-12-14T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EvidenceQuest",
+    "Webagenten",
+    "Benchmarks",
+    "Reproduzierbarkeit",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Fünf von zehn Live-Läufen waren von einer gestörten Websuche betroffen. [1]",
+    "Aufgaben mit festen Quellen lassen sich offline wiederholen, aber der Snapshot schließt Abkürzungen des offenen Webs aus. [1][2]",
+    "Menschen bestätigten in einem Audit 297 von 300 Grader-Entscheidungen. Fehler entstanden auch im Testgerüst. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Ein welliger Live-Suchpfad und ein gleichmäßiger Pfad aus einer archivierten Quelle führen zur selben Auswertung.",
+    "caption": "Schematische Illustration: Live-Suche und Snapshot liefern Eingaben für denselben Test. Keine Messkurven.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "EvidenceQuest prüft Webagenten mit 120 Aufgaben auf brasilianischem Portugiesisch und stellt dieselben Werkzeuge auch mit eingefrorenen Daten bereit. Bei fünf von zehn Live-Läufen war die Websuche beeinträchtigt. Bei einem Modell lag die Trefferquote live 15 Prozentpunkte niedriger. Der Offline-Lauf hilft, solche Unterschiede einzuordnen, bildet aber das offene Web nicht vollständig ab. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Gleiche Aufgaben, zwei Umgebungen"
+    },
+    {
+      "t": "p",
+      "x": "Wenn ein Agent eine Antwort nicht findet, kann er an der Aufgabe scheitern oder an der Suchmaschine. In einer Bestenliste sehen beide Fälle zunächst gleich aus. EvidenceQuest lässt Agenten deshalb in zwei Umgebungen antreten. Im Live-Modus greifen die Werkzeuge auf aktuelle Dienste zu. Im lokalen Modus beantwortet ein eingefrorener Datenbestand die Netzwerkabfragen. Namen, Argumente, Ausgabeformate und Fehlermeldungen der Werkzeuge bleiben laut Preprint gleich. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die 120 Aufgaben sind auf brasilianischem Portugiesisch formuliert und verlangen jeweils eine einzelne numerische Antwort. Eine Aufgabe aus dem veröffentlichten Datensatz führt etwa von der Beschreibung eines Mathematikers zu seinem Geburtsort und dann zur Einwohnerzahl dieser Gemeinde im Zensus von 2000. Eine gute Antwort braucht also nicht nur eine Zahl, sondern die richtige Zuordnung von Person, Ort und Jahr. Die Quellen für die einzelnen Schritte stehen im Datensatz. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "15 Prozentpunkte weniger bei einem Modell"
+    },
+    {
+      "t": "p",
+      "x": "Das Forschungsteam verglich zehn Modelle bei gleichen Einstellungen einmal live und einmal lokal. Über alle Aufgaben lag die Trefferquote bei 45,7 Prozent live und bei 48,9 Prozent lokal. Für die fünf Läufe mit funktionierender Live-Suche nennt das Paper dagegen in beiden Umgebungen 56,8 Prozent. Die Korrelation über die zehn Modellwerte ist mit Pearson r = 0,99 hoch. Sie besagt aber nicht, dass ein einzelner Wert austauschbar ist. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Trefferquote im Live- und Offline-Lauf",
+      "caption": "Alle zehn Modelle und die Teilgruppe aus fünf Läufen mit funktionierender Live-Suche. [1]",
+      "labels": [
+        "Alle zehn Modelle",
+        "Suche funktionierte"
+      ],
+      "series": [
+        {
+          "name": "Live",
+          "values": [
+            45.7,
+            56.8
+          ]
+        },
+        {
+          "name": "Lokal",
+          "values": [
+            48.9,
+            56.8
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "alt": "Alle Modelle: live 45,7 und lokal 48,9 Prozent. Bei gesunder Live-Suche jeweils 56,8 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Qwen3.5-4B lag im Live-Lauf 15 Prozentpunkte unter seinem lokalen Ergebnis. Das Paper führt den Abstand auf eine Suchstörung zurück. S5-Nano war von demselben Ausfall betroffen, wich aber auf Wikipedia und den brasilianischen Statistikdienst IBGE aus und verlor deutlich weniger. Eine pauschale Gutschrift für ausgefallene Suchanfragen wäre deshalb ebenso irreführend: Ausweichverhalten beeinflusst, wie stark eine Störung ein bestimmtes Modell trifft. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch eine technisch erfolgreiche Anfrage kann praktisch nutzlos sein. In einem weiteren Live-Lauf beurteilte das Team 94 Prozent von 940 ausgewerteten Trefferlisten als irrelevant. Das Modell löste live keine der 120 Aufgaben und erreichte lokal 11,7 Prozent. Aus den bloßen Antwortcodes des Suchdienstes wäre dieser Fehler kaum ersichtlich. In eigenen Tests lohnt es sich daher, neben Zeitüberschreitungen und leeren Listen auch die Relevanz gelieferter Treffer zu prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein prüfbarer Grader kann trotzdem falsch liegen"
+    },
+    {
+      "t": "p",
+      "x": "EvidenceQuest bewertet die Endantwort ohne Sprachmodell als Schiedsrichter. Ein Parser normalisiert die Ausgabe und vergleicht sie nach festgelegten Regeln mit dem Sollwert. In einer Prüfung von 300 Fällen bestätigten Menschen 297 Entscheidungen des Systems. Die drei falschen Annahmen gingen laut Paper auf einen inzwischen behobenen Fehler im Testgerüst zurück: Läufe ohne Antwort konnten als erfolgreich stehen bleiben. Ein festes Verfahren lässt sich also wiederholen, braucht aber eine Kontrolle auf seine eigenen Fehler. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich aus dem Archiv nicht ablesen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Der lokale Bestand enthält die für Aufgaben vorgesehenen Quellen und ähnliche Treffer. Eine Seite außerhalb des Bestands kann er nicht liefern. Bei einer Aufgabe fanden drei Modelle live die Antwort direkt in einem Suchausschnitt, während sie lokal mit diesem Weg scheiterten. Der vorgesehene Weg über das strukturierte Werkzeug funktionierte weiterhin. Ein Archiv entfernt also Störungen, aber auch mögliche Abkürzungen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die eigene Evaluation sind zwei getrennte Zahlen nützlicher als ein Mischwert. Der feste Lauf beantwortet, ob eine Änderung am Modell, an der Anleitung oder am Testgerüst unter konstanten Bedingungen hilft. Der Live-Lauf beantwortet, ob das zusammengesetzte System mit seinen tatsächlichen Diensten zum Testzeitpunkt zurechtkommt. Beide Ergebnisse sollten die verwendeten Werkzeuge, ihre Fehler und die untersuchte Aufgabenart nennen. EvidenceQuest misst überprüfbare Zahlenantworten in einer Sprache; die Studie zeigt damit weder, wie gut ein Agent lange Rechercheberichte schreibt, noch, ob er in anderen Sprachen oder mit anderen Suchdiensten dieselbe Leistung erreicht. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EvidenceQuest: Preprint, Version 1",
+      "publisher": "Nicholas Kluge Corrêa, Anna Höpfner und Aniket Sen auf arXiv",
+      "url": "https://arxiv.org/html/2612.16826v1",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "EvidenceQuest: Testgerüst und Dokumentation",
+      "publisher": "EvidenceQuest-Projekt auf GitHub",
+      "url": "https://github.com/Polygl0t/EvidenceQuest",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "EvidenceQuest: Aufgabendatensatz",
+      "publisher": "EvidenceQuest-Projekt auf Hugging Face",
+      "url": "https://huggingface.co/datasets/Polygl0t/EvidenceQuest",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "method": "Quellenstand: 14. Dezember 2026. Auswertung von Preprint, veröffentlichtem Testgerüst und Aufgabendatensatz. Keine eigenen Modellläufe.",
+  "limitations": "Preprint mit 120 numerischen Aufgaben auf brasilianischem Portugiesisch. Der feste Datenbestand bildet weder das offene Web noch dessen zeitweilige Ausfälle ab. Keine eigene Replikation.",
+  "faq": [
+    {
+      "q": "Ist der Offline-Wert ein Ersatz für jeden Live-Test?",
+      "a": "Nein. Er dient als Kontrollmessung mit gleichbleibenden Quellen. Der Live-Lauf prüft zusätzlich Dienste, Ausfälle und verfügbare Treffer. [1][2]"
+    },
+    {
+      "q": "Bewertet ein KI-Modell die Antworten?",
+      "a": "Nein. Ein regelbasierter Grader prüft die kurze Endantwort gegen den Sollwert. [1][2]"
+    }
+  ],
+  "related": [
+    "syllo-eval-agenten-spuren-evaluierung-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

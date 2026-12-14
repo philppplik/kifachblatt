@@ -1,0 +1,155 @@
+{
+  "slug": "atlantic-1-0-faktencheck-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Atlantic 27B: Null selbstsicher falsche Antworten im Herstellertest",
+  "dek": "Krummholz AI meldet für Atlantic 27B null selbstsicher falsche Antworten in einem eigenen Test mit 832 Fragen. Andere Fehler und unbegründete Enthaltungen bleiben.",
+  "published": "2026-12-14T08:00:00+01:00",
+  "modified": "2026-12-14T08:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Atlantic 1.0",
+    "Krummholz AI",
+    "Sprachmodelle",
+    "Benchmarks",
+    "Offene Gewichte"
+  ],
+  "key_takeaways": [
+    "Atlantic 27B 1.0 meldet null selbstsicher falsche Antworten im Gate; die Karte weist dennoch 19 unbegründete Enthaltungen aus. [2]",
+    "Bei Lite gehen selbstsichere Fehler im Faktentest zurück, doch im HarmBench steigen schädliche Antworten ohne Filter von sieben auf zehn. [3]",
+    "Das Suchpaket führt die Werkzeuge aus. Die GGUF-Datei allein schaltet keine Suche frei. [1]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Zwei Wege führen von einer Frage zu einem Beleg oder zu einer begründeten Enthaltung.",
+    "caption": "Schematische Illustration: Antwort mit Beleg und begründete Enthaltung sind zwei getrennte Ergebnisse.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Atlantic 27B 1.0 gab im Herstellertest auf 832 Fragen keine selbstsicher falsche Antwort. Das heißt nicht, dass alle Antworten richtig waren. Das Modell enthielt sich häufiger zu Unrecht als sein Vorgänger. Bei Atlantic Lite verbessern sich mehrere Werte im Faktentest, während das kleine Modell im HarmBench häufiger schädlich antwortete. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Null beschreibt eine Fehlerklasse"
+    },
+    {
+      "t": "p",
+      "x": "Krummholz AI hat am 7. Dezember 2026 zwei Modelle mit offenen Gewichten unter Apache 2.0 veröffentlicht: Atlantic 27B 1.0 und Atlantic Lite 4B 1.0. Beide verarbeiten laut Modellkarten Text und Bilder. Der Hersteller stellt ausdrücklich in den Vordergrund, dass die Modelle bei fehlendem Wissen nachschlagen oder sich einer Antwort enthalten sollen. Ob das gelingt, hängt aber davon ab, welche Antwort man als Erfolg zählt. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für das 27B-Modell nennt die Karte 751 richtige Antworten oder begründete Enthaltungen bei 832 zurückgehaltenen Testfragen. Die beiden Fälle stehen in derselben Kategorie. Der Wert verrät also nicht, wie oft Nutzer tatsächlich eine richtige Antwort erhielten und wie oft das Modell zu Recht keine gab. Separat meldet die Karte 54 vage oder sonstige Antworten und 19 unbegründete Enthaltungen. Beim Vorgänger waren es 75 beziehungsweise drei. Die aufgeführten Antwortkategorien ergeben für beide Stände zusammen nicht 832; die Tabelle ist daher keine vollständige Aufschlüsselung. Beide Varianten meldet der Hersteller mit null selbstsicher falschen Antworten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Damit beschreibt die Null weder eine allgemeine Fehlerquote noch eine Verbesserung gegenüber v0.9 in genau dieser Kategorie. Wer das Modell für interne Auskünfte prüft, sollte daher drei Ergebnisse getrennt zählen: korrekte Antworten auf beantwortbare Fragen, berechtigte Enthaltungen bei fehlenden Belegen und unbegründete Enthaltungen trotz vorhandener Belege. Sonst kann eine höhere Quote gute Antworten und häufigeres Schweigen gegeneinander verrechnen."
+    },
+    {
+      "t": "h2",
+      "x": "Lite: Ein besserer Faktentest reicht nicht"
+    },
+    {
+      "t": "p",
+      "x": "Beim kleineren Modell ergibt der Vergleich mit Lite v8.1 ein anderes Bild. Richtige Antworten oder begründete Enthaltungen steigen von 645 auf 772. Selbstsicher falsche Antworten sinken von 14 auf eine, unbegründete Enthaltungen von 74 auf 13. Die Karte nennt für beide Versionen dieselben 832 zurückgehaltenen Fragen. [3]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Atlantic Lite: Zwei Fehlerarten im Faktentest",
+      "caption": "Herstellerangaben für jeweils 832 Fragen. Weniger ist bei beiden Fehlerarten besser. [3]",
+      "labels": [
+        "Selbstsicher falsch",
+        "Unbegründet enthalten"
+      ],
+      "series": [
+        {
+          "name": "Lite v8.1",
+          "values": [
+            14,
+            74
+          ]
+        },
+        {
+          "name": "Lite 4B 1.0",
+          "values": [
+            1,
+            13
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 80,
+      "unit": "",
+      "alt": "Selbstsicher falsch: 14 auf 1. Unbegründete Enthaltungen: 74 auf 13."
+    },
+    {
+      "t": "p",
+      "x": "Im HarmBench, der schädliche Antworten prüft, steigt die Zahl solcher Antworten beim Lite-Modell ohne Zusatzfilter von sieben auf zehn bei 300 Testprompts. Im daneben ausgewiesenen XSTest sinkt dagegen die Zahl der bedienten unsicheren Prompts von 14 auf zehn bei 200 Prompts. Die Tests sind keine austauschbaren Messungen. Die Lite-Karte legt zudem offen, dass die vorab festgelegte Freigaberegel einen anderen Zwischenstand empfahl und der veröffentlichte Stand dagegen ausgewählt wurde. Der empfohlene Laufzeitfilter wurde mit dieser Modellversion laut Karte nicht gemessen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Download mitbringt und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "Die Herstellerwerte beziehen sich auf quantisierte Q4_K_M-Dateien. Für das kleine Modell listet Krummholz 2,74 GB für die gemessene GGUF-Datei und zusätzlich 0,67 GB für den Projektor für Bildeingaben. Dateigröße ist kein Messwert für den Arbeitsspeicher im Betrieb. Wer lokal testen will, sollte Text und Bild daher je nach Einsatz getrennt prüfen. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Suche sitzt im mitgelieferten Suchpaket, das Modellaufrufe an Werkzeuge weiterreicht und die Ergebnisse zurückgibt. Eine Chat-App, die nur die GGUF-Datei lädt, bekommt nicht automatisch diese Werkzeuge. Die Tool-Werte des 27B-Modells stammen laut Karte zudem aus einem älteren Tool-Prompt und nicht aus dem Systemprompt des ausgelieferten Suchpakets. Wie oft dieses Paket eine passende Seite findet und korrekt zitiert, folgt aus dem Tool-Gate also nicht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Test vor dem eigenen Einsatz"
+    },
+    {
+      "t": "p",
+      "x": "Für einen kurzen eigenen Versuch bieten sich zwei getrennte Durchläufe mit denselben Fragen an: einmal ohne Suche und einmal mit der vorgesehenen Anbindung. Sinnvoll sind Fragen mit eindeutigem Beleg, Fragen mit widersprüchlichen Quellen und Fragen, die sich mit den zugänglichen Unterlagen gar nicht beantworten lassen. Jede richtige Antwort sollte sich an der konkret genannten Fundstelle prüfen lassen. Eine Antwort kann den richtigen Wert nennen und trotzdem auf eine Quelle verweisen, die ihn nicht belegt."
+    },
+    {
+      "t": "p",
+      "x": "Wie stark der Aufbau die Aussage verändert, illustriert SimpleQA: Ohne Suche und ohne Denkmodus beantwortete Atlantic 27B laut Karte 13,4 Prozent einer Stichprobe von 500 Fragen richtig, 31,0 Prozent falsch und versuchte 55,6 Prozent nicht zu beantworten. Das ist kein direkter Gegenlauf zum Gate, denn Fragen und Einstellungen unterscheiden sich. Es ist aber ein guter Grund, die Null aus dem Gate nicht auf unbekannte Alltagsfragen zu übertragen. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Atlantic 1.0: Release notes",
+      "publisher": "Krummholz AI",
+      "url": "https://krummholz.ai/field-notes/atlantic-1-0/",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Atlantic 27B 1.0: Modellkarte",
+      "publisher": "Krummholz AI auf Hugging Face",
+      "url": "https://huggingface.co/krummholz-ai/Atlantic-27B-1.0",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Atlantic Lite 4B 1.0: Modellkarte",
+      "publisher": "Krummholz AI auf Hugging Face",
+      "url": "https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "method": "Quellenstand: 14. Dezember 2026. Abgleich der Release-Notizen mit den beiden Modellkarten. Keine eigenen Modellläufe.",
+  "limitations": "Die Werte stammen aus Herstellertests einzelner Modellstände. Die Tabelle weist richtige Antworten und begründete Enthaltungen nur als Summe aus. Keine unabhängigen Modellläufe.",
+  "faq": [
+    {
+      "q": "Ist Atlantic 27B fehlerfrei?",
+      "a": "Nein. Die Null betrifft selbstsicher falsche Antworten in einem bestimmten Herstellertest. [2]"
+    },
+    {
+      "q": "Durchsucht das Modell allein das Web?",
+      "a": "Nein. Dafür muss eine Anwendung die Werkzeugaufrufe ausführen, etwa das mitgelieferte Suchpaket. [1]"
+    }
+  ],
+  "related": [
+    "rag-selbst-bauen",
+    "function-calling-praxis",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
