@@ -1,0 +1,154 @@
+{
+  "slug": "seed3d-3-0-geometrie-test-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Seed3D 3.0: Was der Geometrietest wirklich misst",
+  "dek": "ByteDance meldet bessere 3D-Formen im Vergleich mit fünf Modellen. Die Auswertung zeigt, wo das Urteil hilft und warum 4K keine Aussage zur Maßtreue ist.",
+  "published": "2026-12-14T13:31:00+01:00",
+  "modified": "2026-12-14T13:31:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Seed3D 3.0",
+    "ByteDance",
+    "3D-Generierung",
+    "Geometrie",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "ByteDance verglich die Modelle jeweils in der höchsten Präzisionsstufe. Das ist kein Test bei gleicher Laufzeit oder Flächenzahl. [1][2]",
+    "Die Präferenz von Fachleuten bewertet die Form im Vergleich, nicht die Maßtreue zu einem vermessenen Original. [1][2]",
+    "Das Diagramm zeigt Näherungswerte aus dem separaten WaveSpeed-Angebot, nicht Benchmarkwerte von ByteDance. [3]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Zwei Netze mit derselben Außenkontur und unterschiedlichen Flächendichten.",
+    "caption": "Schematische Darstellung: Ein dichteres Netz macht dieselbe Außenkontur nicht automatisch maßtreuer.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "ByteDance testete Seed3D 3.0 gegen fünf andere Modelle in deren höchsten Geometriestufen. Das Urteil von 120 Fachleuten stützt die Aussage, dass Seed3D in diesem Vergleich detailreichere Formen erzeugt. Es belegt weder millimetergenaue Maße noch einen Vorsprung bei gleicher Laufzeit oder Flächenzahl. Dafür bräuchte es andere Messungen und Referenzdaten. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Formtest, kein Maßprotokoll"
+    },
+    {
+      "t": "p",
+      "x": "ByteDance hat für Seed3D 3.0 eine interne Sammlung mit Figuren, Gegenständen mit harten Oberflächen und komplexen mechanischen Objekten aufgebaut. 120 Personen mit Erfahrung in der 3D-Modellierung verglichen den Nachfolger paarweise mit fünf anderen Modellen, jeweils in deren höchster Präzisionseinstellung. Laut Hersteller wurde Seed3D 3.0 öfter bevorzugt, besonders bei Reliefs und feinen Krümmungen. Die Projektseite bezeichnet die Kennzahl als Siege plus halbe Gleichstände. Ein Gleichstand zählt also mit, ohne ein strikter Sieg zu sein. Die Kennzahl ist keine reine Siegquote. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein solches Urteil ist sinnvoll, wenn die Frage lautet, welches Ergebnis im direkten Vergleich überzeugender aussieht. Es misst aber nicht automatisch den Abstand zu einem vermessenen Original. Ein sauberer Übergang zwischen zwei Flächen kann plausibel wirken und trotzdem am falschen Ort liegen. Für ein Bauteil, das in eine bestehende Aussparung passen muss, ist diese Unterscheidung wichtiger als die Zahl sichtbarer Details."
+    },
+    {
+      "t": "h2",
+      "x": "Warum höchste Stufe nicht gleiches Budget bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Seed3D 3.0 bietet laut Hersteller fünf Geometriestufen. Low priorisiert schnelle Vorschauen. Medium soll bei der Geometrie das Niveau von Seed3D 2.0 erreichen. Ultra ist die Stufe, für die ByteDance mit bis zu 4K Geometrieauflösung wirbt. Der Hersteller beschreibt für die Stufen Erzeugungszeiten von einer Größenordnung von zehn Sekunden bis zu mehreren Minuten. Das sind keine Laufzeiten für jedes Objekt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "WaveSpeed nennt für seinen separaten Endpunkt ungefähre Flächenzahlen für dieselben fünf Stufennamen. Die Balken zeigen diese Partnerangaben, keine Werte aus dem Geometriebenchmark von ByteDance. Die Zahl der Flächen beschreibt, wie dicht ein ausgegebenes Netz sein kann. Sie sagt nicht, wie gut die Flächen dort verteilt sind, wo die Form sie braucht. Unter dem gleichen Flächenbudget kann ein Modell etwa mehr Flächen für eine Gewindekante einsetzen und weniger für eine glatte Rückwand. [3]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Ungefähre Mesh-Größen bei WaveSpeed",
+      "caption": "Partnerangaben zu seinem separaten Endpunkt. Werte in Tausend Flächen, keine Messwerte des Herstellertests. [3]",
+      "labels": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh",
+        "Ultra"
+      ],
+      "series": [
+        {
+          "name": "Tausend Flächen",
+          "values": [
+            300,
+            500,
+            1500,
+            2000,
+            2500
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 2500,
+      "unit": "",
+      "alt": "Low circa 300.000 Flächen, Medium 500.000, High 1.500.000, XHigh 2.000.000, Ultra 2.500.000."
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich jeweils in der höchsten Stufe beantwortet damit eine Frage nach der erreichbaren Qualität unter den gewählten Einstellungen. Er beantwortet nicht, welches Modell unter demselben Zeitlimit, derselben Mesh-Größe oder demselben Geldbetrag das bessere Ergebnis liefert. Wer die Leistung für einen eigenen Ablauf beurteilen will, sollte die zulässige Wartezeit und das Zielbudget für das Netz vorab festlegen und nicht erst nach Sichtung der Ergebnisse."
+    },
+    {
+      "t": "h2",
+      "x": "Mehr Ansichten helfen nur, wenn sie zusammenpassen"
+    },
+    {
+      "t": "p",
+      "x": "Der Hersteller demonstriert verschiedene Rückseiten für dasselbe Frontbild, indem er Seiten- und Rückansichten austauscht. Seed3D 3.0 kann für die Geometrie ein bis sechs Referenzbilder aufnehmen. Das ist ein sinnvoller Kontrollhebel: Eine sichtbare Rückseite muss nicht allein aus der Vorderansicht erschlossen werden. Der veröffentlichte Beispielvergleich zeigt aber nicht, wie das Modell mit Bildern umgeht, in denen etwa Perspektive, Objektzustand oder sichtbare Bauteile einander widersprechen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Test bietet sich ein Objekt an, das sich von hinten klar von vorn unterscheidet. Zuerst bekommt das Modell nur die Frontaufnahme, dann zusätzliche Ansichten desselben Exemplars. Beide Ergebnisse lassen sich gegen eine zurückgehaltene Ansicht prüfen. Bei einem vermessenen Teil kann man zusätzlich bekannte Abstände und Anschlusspunkte vergleichen. Die Textur sollte für diesen Schritt ausgeblendet bleiben: Ein aufgemalter Spalt ersetzt keine getrennten oder ausgesparten Flächen im Netz."
+    },
+    {
+      "t": "h2",
+      "x": "Was vor der Übernahme zählt"
+    },
+    {
+      "t": "p",
+      "x": "ByteDance nennt dünne Strukturen, Hände, Gesichter sowie saubere Netze mit wenigen Flächen als offene Baustellen. Genau diese Fälle gehören in eine Abnahme, wenn sie im eigenen Bestand häufig vorkommen. Ein überzeugendes Herstellerbeispiel kann zeigen, dass ein Ergebnis möglich ist. Für die Produktionsentscheidung zählt, wie oft die nötige Qualität auf eigenen Objekten erreicht wird und wie viel Nacharbeit bei den übrigen anfällt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der 14. Dezember ist das Datum der offiziellen Ankündigung. Darin bestätigt ByteDance den Zugang über Jimeng im Web und kündigt die eigene API in Volcano Engine für später an. WaveSpeed dokumentiert einen separaten Zugang, den wir nicht praktisch getestet haben. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Seed3D 3.0: Projektseite",
+      "publisher": "ByteDance Seed",
+      "url": "https://research.doubao.com/zh/seed3d_3_0",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Seed3D 3.0: Offizielle Ankündigung",
+      "publisher": "ByteDance Seed",
+      "url": "https://seed.bytedance.com/zh/blog/%E7%BB%86%E8%8A%82%E6%9B%B4%E6%B8%85%E6%99%B0-%E7%94%9F%E6%88%90%E6%9B%B4%E5%8F%AF%E6%8E%A7-seed3d-3-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Seed3D 3.0: Image-to-3D",
+      "publisher": "WaveSpeedAI",
+      "url": "https://wavespeed.ai/models/bytedance/seed3d-3.0/image-to-3d",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "method": "Quellenstand: 14. Dezember 2026. Abgleich des Geometrievergleichs mit ByteDances Projektseite und den separaten WaveSpeed-Angaben.",
+  "limitations": "Interner Herstellervergleich bei maximalen Modelleinstellungen. Keine unabhängige Replikation, kein verifizierter Fehler in Maßeinheiten, kein eigener Lauf am Partner-Endpunkt.",
+  "faq": [
+    {
+      "q": "Ist 4K ein Beleg für Maßtreue?",
+      "a": "Nein. Die Herstellerangabe zur Geometrieauflösung gibt keine zulässige Abweichung zu einem Original an. [1][2]"
+    },
+    {
+      "q": "Gehören die Flächenzahlen zum ByteDance-Benchmark?",
+      "a": "Nein. Sie sind Näherungswerte, die WaveSpeed für sein Angebot ausweist. [3]"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "invoker-render-1-0-analyse",
+    "visually-grounded-reasoning-boxen-test-analyse"
+  ]
+}

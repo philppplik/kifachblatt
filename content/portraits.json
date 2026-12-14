@@ -2,6 +2,31 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "seed30-research": {
+      "title": "ByteDance Seed: Seed3D 3.0, Funktionen und Grenzen",
+      "url": "https://research.doubao.com/zh/seed3d_3_0",
+      "accessed": "2026-12-14"
+    },
+    "seed30-launch": {
+      "title": "ByteDance Seed: Start in Jimeng und Ausblick auf Volcano Engine",
+      "url": "https://seed.bytedance.com/zh/blog/%E7%BB%86%E8%8A%82%E6%9B%B4%E6%B8%85%E6%99%B0-%E7%94%9F%E6%88%90%E6%9B%B4%E5%8F%AF%E6%8E%A7-seed3d-3-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+      "accessed": "2026-12-14"
+    },
+    "seed30-wave": {
+      "title": "WaveSpeed: Seed3D 3.0 Image-to-3D, Anforderungen, Formate und Preise",
+      "url": "https://wavespeed.ai/models/bytedance/seed3d-3.0/image-to-3d",
+      "accessed": "2026-12-14"
+    },
+    "seed30-ark": {
+      "title": "Volcano Engine: Öffentliche Referenz für 3D-Generierungsaufträge",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-3d-generation-task-api",
+      "accessed": "2026-12-14"
+    },
+    "seed30-studio": {
+      "title": "Volcano Engine: Studio-CLI und unterstützte Umgebungen",
+      "url": "https://docs.volcengine.com/docs/ark/seed3d-studio-cli-generation-and-assets?lang=zh",
+      "accessed": "2026-12-14"
+    },
     "swe-verified-method": {
       "title": "OpenAI und SWE-bench: Auswahl von SWE-bench Verified",
       "url": "https://openai.com/index/introducing-swe-bench-verified/",
@@ -2903,6 +2928,72 @@
     }
   ],
   "models": [
+    {
+      "slug": "seed3d-3-0",
+      "name": "Seed3D 3.0",
+      "company": "bytedance",
+      "initials": "S3",
+      "summary": "Seed3D 3.0 ist ByteDances Bild-zu-3D-Modell mit fünf Geometriestufen, 4K- oder 8K-Texturen und gezielter Nachbearbeitung einzelner Bauteile.",
+      "detail": "ByteDance nennt Low, Medium, High, XHigh und Ultra für die Geometrie. 4K und 8K betreffen daneben die Texturauflösung. Das Modell erzeugt PBR-Karten für Basisfarbe, Metallgrad und Rauheit. Bei der Bauteilverfeinerung bleiben Kennung und relative Position laut Hersteller erhalten.",
+      "access": "ByteDance bestätigt den Jimeng-Webstart. Die öffentliche Volcano-Engine-API nennt im geprüften Referenzeintrag Seed3D 2.0. Die Studio-CLI dokumentiert 3.0 für unterstützte Zielumgebungen, belegt aber keinen öffentlichen 3.0-REST-Endpunkt. WaveSpeed dokumentiert einen separaten Endpunkt, den wir nicht praktisch getestet haben.",
+      "license": "Gehostete Nutzung. In der Launch-Dokumentation ist keine Lizenz für Modellgewichte ausgewiesen.",
+      "limits": "Der Herstellervergleich mit 120 Modellierungserfahrenen bewertet Geometrie, Texturen und Bauteile intern. Die Präferenz ist kein unabhängiger Benchmark. Die Physikdemo ergänzt Maße, Masse, Reibung, Kollisionskörper und Gelenke nachträglich. Direkte Low-Poly-Erzeugung mit sauberem Netz bleibt laut ByteDance eine offene Aufgabe.",
+      "sources": [
+        "seed30-research",
+        "seed30-launch",
+        "seed30-wave",
+        "seed30-ark",
+        "seed30-studio"
+      ],
+      "logo": {
+        "asset": "bytedance",
+        "label": "ByteDance-Anbieterlogo, kein eigenes Seed3D-Modelllogo"
+      },
+      "published": "2026-12-14",
+      "checked": "2026-12-14",
+      "facts": [
+        {
+          "label": "Eingabe",
+          "value": "1 bis 6 Referenzbilder desselben Objekts",
+          "source": "seed30-research"
+        },
+        {
+          "label": "Geometrie",
+          "value": "Fünf Stufen, bis 4K laut ByteDance",
+          "source": "seed30-research"
+        },
+        {
+          "label": "Texturen",
+          "value": "4K oder 8K, PBR-Materialkarten",
+          "source": "seed30-research"
+        },
+        {
+          "label": "Bauteile",
+          "value": "Ausgewählte Teile separat verfeinern",
+          "source": "seed30-research"
+        },
+        {
+          "label": "Jimeng im Web",
+          "value": "Verfügbarkeit in der offiziellen Ankündigung vom 14.12.2026 bestätigt",
+          "source": "seed30-launch"
+        },
+        {
+          "label": "WaveSpeed-Endpunkt",
+          "value": "bytedance/seed3d-3.0/image-to-3d",
+          "source": "seed30-wave"
+        },
+        {
+          "label": "WaveSpeed-Export",
+          "value": "GLB, OBJ, FBX, USD oder USDZ; Anbieterangabe",
+          "source": "seed30-wave"
+        },
+        {
+          "label": "WaveSpeed-Preis",
+          "value": "0,80 USD pro Lauf bei Medium und 4K-Textur; kein ByteDance-Tarif",
+          "source": "seed30-wave"
+        }
+      ]
+    },
     {
       "slug": "gpt-6-3-astra",
       "name": "GPT-6.3 Astra",
