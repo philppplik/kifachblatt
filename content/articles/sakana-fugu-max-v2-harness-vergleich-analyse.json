@@ -1,0 +1,141 @@
+{
+  "slug": "sakana-fugu-max-v2-harness-vergleich-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Sakana Fugu Max v2: Was der Harness verändert",
+  "dek": "Sakana hat Fugu Max v2 in drei Agentenumgebungen verglichen. Die Ergebnisse zeigen, warum Modell und Umgebung getrennt geprüft werden sollten.",
+  "published": "2026-12-16T00:11:00+01:00",
+  "modified": "2026-12-16T00:11:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sakana Fugu Max v2",
+    "Sakana Code",
+    "Agentenumgebung",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "Beim Wechsel der Agentenumgebung bleibt Fugu Max v2 im Herstellertest gleich. [1]",
+    "Der Durchschnitt über fünf Tests und die Kosten über sechs haben verschiedene Bezugsgrößen. [1]",
+    "Ein Modellwechsel und ein Harness-Wechsel brauchen zwei getrennte Vergleiche."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Illustration: Dasselbe Modell und andere Umgebung.",
+    "caption": "Schematische Illustration: Dasselbe Modell und andere Umgebung.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Sakana testete Fugu Max v2 in Sakana Code, Codex und Pi. Bei hoher Denkstufe liegen zwei Mittelwerte fast gleichauf, bei der höheren Stufe trennen sie sich stärker. Für eine Entscheidung im eigenen Team ist das ein Grund, Modell, Agentenumgebung und Aufwand getrennt zu prüfen. Ein Ergebnis für die Kombination lässt sich nicht dem Modell allein zuschreiben. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Dasselbe Modell, verschiedene Arbeitsabläufe"
+    },
+    {
+      "t": "p",
+      "x": "In der Agentenumgebung, auch Harness genannt, werden unter anderem Prompts, Kontext, Werkzeuge und Arbeitsschritte verwaltet. Das offene Repository von Sakana Code beschreibt den Agenten und seine Bedienung, nicht öffentlich verfügbare Gewichte von Fugu. Sakana veröffentlicht neben seinem Modellvergleich deshalb eine zweite Messreihe. Dort läuft dasselbe Modell in mehreren Agentenumgebungen auf denselben Aufgaben. Das hilft beim Trennen der beiden Einflüsse, ohne jeden Einfluss anderer Einstellungen auszuschließen. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Laut Herstellerbericht kommt Sakana Code mit Fugu Max v2 bei xhigh im ungewichteten Mittel von fünf Benchmarks auf 75,4 Prozent. Codex mit demselben Modell erreicht 72,5 Prozent, Pi 73,4 Prozent. Bei high liegen Sakana Code und Codex bei 72,1 und 72,2 Prozent; Pi steht bei 68,5 Prozent. Die Rangfolge zwischen Sakana Code und Codex ist in beiden Stufen somit verschieden. Das ist ein Befund aus genau diesen Herstellerläufen, kein Vorsprung in jeder Einzelaufgabe. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Fugu Max v2 in drei Agentenumgebungen",
+      "caption": "Ungewichteter Mittelwert von fünf Tests in Prozent. Herstellerläufe, keine unabhängige Messung. [1]",
+      "labels": [
+        "Sakana Code",
+        "Codex",
+        "Pi"
+      ],
+      "series": [
+        {
+          "name": "high",
+          "values": [
+            72.1,
+            72.2,
+            68.5
+          ]
+        },
+        {
+          "name": "xhigh",
+          "values": [
+            75.4,
+            72.5,
+            73.4
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "alt": "Sakana Code high 72,1 und xhigh 75,4. Codex 72,2 und 72,5. Pi 68,5 und 73,4 Prozent."
+    },
+    {
+      "t": "h2",
+      "x": "Eine andere Umgebung hilft nicht bei jeder Aufgabe gleich"
+    },
+    {
+      "t": "p",
+      "x": "DeepSWE zeigt im selben Vergleich eine andere Reihenfolge. Bei xhigh stehen 80,5 Prozent für Sakana Code, 83,5 für Codex und 82,0 für Pi, jeweils mit Fugu Max v2. Das widerspricht dem höheren Gesamtschnitt von Sakana Code nicht: Fünf Tests tragen gleich viel zum Durchschnitt bei. Ein Team mit einem engen Arbeitsprofil sollte zuerst die für seinen Einsatz ähnlichen Aufgaben betrachten. Repository-Fragen und Änderungen am Quellcode sind keine austauschbaren Maße für denselben Arbeitstag. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Sakana weist außerdem darauf hin, dass Ergebnisse aus einem weiteren Benchmark nicht in den Mittelwert eingingen, weil die Zugriffsvoraussetzungen für die getesteten Kombinationen nicht gleich waren. Der Kostenwert pro Versuch bezieht sich dagegen laut Tabelle auf die Läufe über sechs Benchmarks. Qualitätsdurchschnitt und Kostendurchschnitt haben deshalb nicht dieselbe Grundgesamtheit. Wer beides zu einer einzigen Kennzahl verbindet, muss vorher sicherstellen, dass er wirklich dieselben Aufgaben und Versuche zusammenzählt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "So lässt sich ein Wechsel auseinanderhalten"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Vergleich kann ein Team zuerst das Modell wechseln und die gewohnte Umgebung beibehalten. In einem zweiten Vergleich bleibt das Modell gleich, während die Umgebung wechselt. Soll auch die Kombination bewertet werden, brauchen beide Modelle möglichst Läufe in beiden Umgebungen. Ein besseres Ergebnis nach einem gleichzeitigen Wechsel zeigt sonst nicht, welchem Teil der Gewinn zuzuschreiben ist. Das gilt besonders, wenn der neue Agent bereits andere Standardgrenzen für die Zahl der erlaubten Arbeitsschritte hat."
+    },
+    {
+      "t": "p",
+      "x": "Geeignete Aufgaben sind kleine Änderungen mit bekanntem Sollverhalten, etwa eine neue Sortierregel oder ein Fehler bei der Darstellung einer Eingabeliste. Die Arbeitskopie und das Abnahmeskript sollten für alle Läufe identisch sein. Außerdem gehören die Version der Umgebung, der Zugriff auf Werkzeuge, das Aufwandsbudget und die Ergebnisse fehlgeschlagener Versuche ins Protokoll. Wer später einen Unterschied untersucht, kann dann einen gescheiterten Test von einer bloß nicht gestarteten Prüfung unterscheiden."
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung lohnt es sich, sichtbar zu machen, welche Aufgaben sich in beiden Umgebungen gleich verhalten und wo sich das Ergebnis ändert. Wenn vor allem Aufgaben mit vielen kleinen Zwischenschritten abweichen, kann die Arbeitsumgebung wichtiger sein als bei einer einfachen Textantwort. Erst nach dieser Aufschlüsselung lässt sich entscheiden, ob ein einziger Durchschnitt für die geplante Einführung überhaupt aussagekräftig ist."
+    },
+    {
+      "t": "h2",
+      "x": "Was man an diesem Vergleich verwenden kann"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht zeigt, dass dieselbe Modellkennung in verschiedenen Umgebungen zu unterschiedlichen Ergebnissen führen kann. Er zeigt keinen garantierten Rückgang von Fehlern im eigenen Projekt. Ein belastbarer Wechsel misst nicht nur, wie oft ein Arbeitsschritt abgeschlossen wurde, sondern auch, wie oft die Änderung den vereinbarten Tests und der fachlichen Prüfung standhielt. Diese Prüfungen haben wir nicht durchgeführt. Sakana veröffentlicht den Vergleich und nennt die Versuchsbedingungen; die Anwendung muss ihre eigenen Abnahmekriterien festlegen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sakana AI: Harness-Vergleich",
+      "publisher": "Sakana AI",
+      "url": "https://sakana.ai/sakana-code-release/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Sakana Code: offizielles Repository",
+      "publisher": "Sakana AI",
+      "url": "https://github.com/SakanaAI/sakanacode",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Artificial Analysis: Methodik für Coding-Agenten",
+      "publisher": "Primärquelle",
+      "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "coding-agenten-alltag",
+    "agenten-architekturen",
+    "lhtb-2-langzeit-agenten-benchmark"
+  ]
+}
