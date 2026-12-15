@@ -1,0 +1,108 @@
+{
+  "slug": "gemini-decision-2-langkontext-belegpruefung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Gemini Decision 2: Lange Dokumente brauchen Belege",
+  "dek": "Gemini Decision 2 bewertet viele Fragen zu demselben Dokument. Für prüfbare Entscheidungen braucht die Anwendung trotzdem eine getrennte Belegprüfung.",
+  "published": "2026-12-16T00:06:00+01:00",
+  "modified": "2026-12-16T00:06:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gemini Decision 2",
+    "Langkontext",
+    "Dokumentenanalyse",
+    "Belegprüfung"
+  ],
+  "key_takeaways": [
+    "Alle Fragen und das gemeinsame Material teilen sich das Kontextbudget. [2]",
+    "Fragen können nicht auf die Antworten anderer Fragen im selben Aufruf zugreifen. [2]",
+    "Ein hoher Wert ersetzt keine nachprüfbare Fundstelle."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Illustration: Befund und Fundstelle.",
+    "caption": "Schematische Illustration: Befund und Fundstelle.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Gemini Decision 2 kann viele voneinander unabhängige Fragen über dasselbe lange Material bewerten. Die Antworten enthalten Wahrscheinlichkeiten, aber keine Begründung in Textform. Für prüfbare Entscheidungen sollte eine Anwendung Fundstellen, den Zeitpunkt der Quelle und Fälle ohne ausreichenden Nachweis getrennt erfassen, statt aus einem hohen Score einen Beleg abzuleiten. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was gebündelte Fragen teilen und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "Google nennt für Gemini Decision 2 die Prüfung von Verträgen, PDFs und langen Protokollen als Anwendungsfälle. Laut Decisions-Dokumentation kann ein Aufruf gemeinsame Eingaben und bis zu 1.000 Fragen enthalten. Das Kontextlimit von 262.144 Tokens gilt für das gemeinsame Material und alle Fragen zusammen. Ein großes Dokument lässt also weniger Platz für die Fragen, als die beiden getrennten Maximalzahlen vermuten lassen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Fragen werden laut Google unabhängig ausgewertet. Eine Frage kann nicht auf die Antwort einer anderen Frage im selben Aufruf zugreifen. Wenn ein Team zuerst prüfen möchte, ob ein Dokument für eine bestimmte Produktreihe gilt, und nur dann eine Regel anwenden will, muss die Anwendung diese Abhängigkeit selbst abbilden. Alternativ muss die Bedingung in der jeweiligen Frage enthalten sein. Die gemeinsamen Eingaben machen die Fragen nicht zu einer Kette von Entscheidungen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Wahrscheinlichkeit ersetzt keine Fundstelle"
+    },
+    {
+      "t": "p",
+      "x": "Die API liefert je nach Frage Wahrscheinlichkeiten oder einen Score, aber sie generiert keinen erklärenden Text. Die Antwort auf eine Frage wie „Ist der Wartungszeitraum geregelt?“ ersetzt darum weder die Angabe der einschlägigen Stelle noch die Prüfung, welche Fassung des Dokuments gilt. Ein Treffer in einem überholten Entwurf kann plausibel sein und trotzdem für die aktuelle Aufgabe keine Grundlage liefern. Eine zusätzliche Fundstelle sollte nicht einfach anhand eines Modellwerts angenommen werden. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein gutes Prüfpaket enthält für jede fachliche Frage einen unabhängigen Sollbefund. Dazu können Seitenzahl oder Abschnitt, das Datum der Fassung und die entscheidenden Worte gehören. Die Anwendung sollte kennzeichnen, ob sie den Fall nur zum Prüfen weiterleitet oder bereits als bestätigt behandelt. Ein Dokument ohne Angabe gehört dabei nicht in dieselbe Kategorie wie ein Dokument mit einer ausdrücklichen gegenteiligen Regel. Der Unterschied lässt sich vorab in den Antwortmöglichkeiten oder in einer separaten Prüfung der Beleglage abbilden."
+    },
+    {
+      "t": "h2",
+      "x": "Fehler sichtbar machen, die ein Kurzdokument verdeckt"
+    },
+    {
+      "t": "p",
+      "x": "Wer die langen Eingaben vergleichen will, kann dasselbe Prüfdossier in mehreren Fassungen aufbauen. Eine enthält die entscheidende Angabe am Anfang, eine in der Mitte und eine gegen Ende. Eine weitere enthält eine abgelaufene Fassung mit abweichendem Wert. Die richtige Antwort sollte bei bloßer Umordnung gleich bleiben und erst dann wechseln, wenn sich die für die Frage gültige Quelle ändert. Das macht es möglich, Lageeffekte von Fehlern bei der Auswahl der gültigen Fassung zu trennen."
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Vergleich stellt das vollständige Dossier einer Auswahl vorab geprüfter Abschnitte gegenüber. Die Auswahl kann das richtige Material deutlicher machen, aber auch eine relevante Ausnahme auslassen. Ein Volltext kann die Ausnahme enthalten und dennoch falsch bewertet werden. Beide Fälle sollten als unterschiedliche Fehler protokolliert werden. Wenn keine Quelle die behauptete Regel trägt, bleibt der Fall offen oder geht in die manuelle Bearbeitung. Ein hoher Klassifikationswert kann diese Lücke nicht schließen."
+    },
+    {
+      "t": "p",
+      "x": "Bei PDF-Eingaben lohnt sich außerdem ein Paar aus digitaler und gescannter Fassung. Ein fehlendes Textsignal ist nicht dasselbe wie eine fehlende Angabe im Bild; umgekehrt kann eine sauber erkannte Seite zur falschen Vertragsfassung gehören. Für die Abnahme sollte der Prüfer die behauptete Fundstelle tatsächlich öffnen können. Das Protokoll muss zeigen, ob sie nicht existiert, nicht gelesen werden kann oder den Befund zwar erwähnt, aber für einen anderen Zeitraum."
+    },
+    {
+      "t": "h2",
+      "x": "Mehr Fragen sind kein Ersatz für eine Freigaberegel"
+    },
+    {
+      "t": "p",
+      "x": "Eine gebündelte Prüfung ist nützlich, wenn mehrere tatsächlich unabhängige Fragen auf dasselbe Material zielen. Wo eine Entscheidung eine andere voraussetzt, gehört diese Abhängigkeit außerhalb des Modells in den Ablauf. Wo ein Befund später geprüft werden muss, gehört die überprüfbare Fundstelle in das Ergebnis. Wir haben keine Modellaufrufe vorgenommen. Die obigen Varianten sind ein Prüfentwurf und sagen nicht, wie oft Decision 2 eine Regel in langen Daten wirklich findet. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google: Veröffentlichung von Gemini Decision 2",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Google: Decisions API und unabhängige Fragen",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Google: Decisions API, Schnittstellenreferenz",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/api-reference/decisions",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "dokumentenanalyse-ki",
+    "quellen-pruefen-zitieren",
+    "evidencequest-webagenten-benchmark-analyse"
+  ]
+}

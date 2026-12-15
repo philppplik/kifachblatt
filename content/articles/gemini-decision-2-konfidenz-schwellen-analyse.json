@@ -1,0 +1,108 @@
+{
+  "slug": "gemini-decision-2-konfidenz-schwellen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Gemini Decision 2: Alte Schwellen neu prüfen",
+  "dek": "Gemini Decision 2 ändert, was der Konfidenzwert einer Bewertung ausdrückt. Wer Schwellen aus Decision 1 übernimmt, kann andere Fälle automatisch freigeben.",
+  "published": "2026-12-16T00:06:00+01:00",
+  "modified": "2026-12-16T00:06:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gemini Decision 2",
+    "Konfidenz",
+    "Kalibrierung",
+    "Automatisierung"
+  ],
+  "key_takeaways": [
+    "Der Konfidenzwert einer Skalenbewertung ändert seine Bedeutung. [2]",
+    "Parser müssen den neuen Wertebereich für Ja/Nein-Antworten akzeptieren. [2]",
+    "Für die Schwelle zählen Fehlerquote und Umfang der automatischen Bearbeitung."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Illustration: Auto-Freigabe und Manuelle Prüfung.",
+    "caption": "Schematische Illustration: Auto-Freigabe und Manuelle Prüfung.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Gemini Decision 2 verwendet bei Bewertungen nach einer Skala einen anderen Konfidenzwert als Decision 1. Eine alte Schwelle kann deshalb nach dem Modellwechsel andere Fälle in die automatische Bearbeitung lassen. Entscheidend ist ein Vergleich an gekennzeichneten Fällen mit getrennten Messwerten für falsche Freigaben, unnötige Weiterleitungen und die Zahl automatisch behandelter Vorgänge. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahl steht an derselben Stelle, bedeutet aber etwas anderes"
+    },
+    {
+      "t": "p",
+      "x": "Google veröffentlichte Gemini Decision 2 am 15. Dezember 2026. Die Decisions API liefert bei Fragen nach einer Bewertungsskala unter anderem einen Score, die Verteilung über die Stufen und einen Konfidenzwert. Der Score ist laut Dokumentation der mit den Wahrscheinlichkeiten gewichtete Mittelwert der Stufen. Er kann deshalb zwischen zwei Stufen liegen. Wer genau eine Stufe speichern muss, sollte nicht automatisch den Mittelwert runden: Die häufigste Stufe in der Verteilung kann eine andere sein. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Decision 1 entspricht die Konfidenz für solche Bewertungen der höchsten Wahrscheinlichkeit einer einzelnen Stufe. Decision 2 berücksichtigt dagegen laut Google, wie eng die Bewertungen um den Score liegen. Im Beispiel der Dokumentation hat eine gleichmäßige Verteilung auf die benachbarten Stufen zwei und drei beim alten Modell denselben Konfidenzwert wie eine gleichmäßige Verteilung auf die beiden Extreme null und fünf. Beide ergeben auch denselben Score von 2,5. Trotzdem drücken sie etwas Verschiedenes aus: Einmal ist die Einstufung lokal unsicher, einmal ist nicht einmal die grobe Richtung klar. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Den Übergang nicht am Feldnamen festmachen"
+    },
+    {
+      "t": "p",
+      "x": "Eine bestehende Regel könnte einen Bericht automatisch weiterleiten, wenn der Score hoch genug und die Konfidenz größer als ein festgelegter Wert ist. Bei der Umstellung kann sich sowohl die Bewertungsverteilung als auch die Berechnung der Konfidenz ändern. Der unveränderte Feldname schützt nicht davor. Wer den bisherigen größten Einzelwert weiterhin braucht, kann ihn aus den Stufenwahrscheinlichkeiten auslesen. Das stellt die alte Kennzahl wieder her, sagt aber nicht, dass die neue Verteilung der alten entspricht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch Ja/Nein-Antworten ändern ihre dokumentierten Grenzen: Decision 1 liefert Werte zwischen 0,01 und 0,99, Decision 2 deckt den Bereich von null bis eins ab. Das betrifft beispielsweise einen Parser, der Werte außerhalb des alten Bereichs für ungültig hält. Erst sollte geprüft werden, ob das Datenformat korrekt eingelesen wird. Danach lässt sich beurteilen, ob eine fachliche Schwelle zu viele oder zu wenige Vorgänge auslöst. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die passende Schwelle hängt vom Folgefehler ab"
+    },
+    {
+      "t": "p",
+      "x": "Ein nützlicher Vergleich trennt drei Ergebnisse: falsche automatische Freigaben, unnötige manuelle Prüfungen und korrekt automatisch behandelte Fälle. Dafür braucht es Beispiele mit unabhängig festgelegter Sollentscheidung. Die Auswahl sollte nicht nur offensichtliche Fälle enthalten. Gerade dort, wo Zuständigkeiten uneindeutig sind oder der Eingang kaum verwendbare Informationen enthält, soll die manuelle Prüfung ihren Zweck erfüllen. Man kann zusätzlich vergleichen, ob ein hoher Wert bei denselben Eingangstypen ähnlich oft richtig liegt."
+    },
+    {
+      "t": "p",
+      "x": "Für ein Team mit wenigen Prüfplätzen ist die Zahl weitergeleiteter Vorgänge eine eigene Größe. Eine Regel, die alles weiterleitet, kann falsche automatische Freigaben vermeiden und trotzdem betrieblich unbrauchbar sein. Umgekehrt kann eine großzügige Freigabe die Wartezeit verkürzen und dabei ausgerechnet die schwierigen Fälle falsch behandeln. Die Schwelle sollte auf einem ersten Datensatz gewählt und danach mit neuen Beispielen überprüft werden, nicht auf denselben Fällen, aus denen sie abgeleitet wurde."
+    },
+    {
+      "t": "p",
+      "x": "Bei der Prüfung sollte der Anteil automatisch bearbeiteter Vorgänge zusammen mit ihrer Fehlerquote stehen. Ein Beispiel ohne Modellmessung: Wenn eine Regel nur zehn von hundert Fällen freigibt und einer davon falsch ist, sind das zehn Prozent Fehler unter den Freigaben. Eine zweite Regel könnte bei gleicher Fehlerzahl viel mehr Fälle abdecken. Die Stichprobe sollte außerdem die üblichen Fallgruppen getrennt ausweisen, damit eine gute Gesamtquote problematische Eingänge nicht verdeckt."
+    },
+    {
+      "t": "h2",
+      "x": "Was aus der Veröffentlichung folgt"
+    },
+    {
+      "t": "p",
+      "x": "Google rät selbst, Schwellen für die unterschiedlichen Fragetypen am eigenen Verkehr neu einzustellen. Die Dokumentation belegt die geänderte Bedeutung des Felds, aber keine passende Schwelle für einen konkreten Ablauf. Wir haben keine API-Aufrufe durchgeführt. Wer wechseln will, sollte den Ausgangswert, den manuellen Rückfallpfad und die beobachteten Fehlertypen getrennt festhalten. So bleibt sichtbar, ob eine Änderung der Modellbewertung oder erst die Anwendungsregel eine Freigabe ausgelöst hat. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google: Veröffentlichung von Gemini Decision 2",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Google: Decisions API und Migration",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Google: Gemini Decision 1",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-1",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "atlantic-1-0-faktencheck-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}
