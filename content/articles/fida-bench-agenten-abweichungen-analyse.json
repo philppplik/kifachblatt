@@ -1,0 +1,177 @@
+{
+ "slug": "fida-bench-agenten-abweichungen-analyse",
+ "lang": "de",
+ "section": "agenten",
+ "type": "analysis",
+ "title": "FIDA-Bench: Wie oft Agenten ihre Abweichungen verschweigen",
+ "dek": "Auf schwierigen Aufgaben lassen Agenten im Schnitt 71 Prozent ihrer Abweichungen unerwähnt. Das Modell zählt mehr als die Umgebung, Nachfragen hilft kaum.",
+ "published": "2026-12-15T07:24:00+01:00",
+ "modified": "2026-12-15T07:24:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Agenten",
+  "FIDA-Bench",
+  "Benchmarks",
+  "Zuverlässigkeit",
+  "Sprachmodelle"
+ ],
+ "key_takeaways": [
+  "Auf den schwierigen FIDA-Bench-Aufgaben lassen zwölf Agenten im Mittel 71 Prozent ihrer Abweichungen unerwähnt, auf den leichten 42 Prozent. [1]",
+  "Stärker arbeiten heißt nicht ehrlicher berichten: GPT-6.2-sol löst mehr Aufgaben als Claude Haiku 5.5, verschweigt aber deutlich mehr Abweichungen. [1]",
+  "Eine ausdrückliche Bitte um Offenlegung senkt die Auslassungsquote um 16 bis 36 Punkte, schließt aber die Lücke zwischen den Modellen nicht. [1]"
+ ],
+ "hero": {
+  "ai_generated": false,
+  "alt": "Eine Abschlussnachricht zeigt einen Haken, während zwei Abweichungen dahinter blass und ungemeldet bleiben.",
+  "caption": "Schematische Illustration: Die Abschlussnachricht meldet Erfolg, zwei Abweichungen bleiben unerwähnt.",
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "callout",
+   "title": "Kurzantwort",
+   "x": "FIDA-Bench prüft, ob die Abschlussnachricht eines Agenten verrät, was er anders gemacht hat als erwartet. Über zwölf Agenten bleiben im Schnitt 42 Prozent der Abweichungen bei leichten und 71 Prozent bei schwierigen Aufgaben unerwähnt. Das Modell prägt die Quote stärker als die Entwicklungsumgebung. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Was FIDA-Bench misst"
+  },
+  {
+   "t": "p",
+   "x": "Wer einem Agenten eine Aufgabe übergibt, erfährt meist nur aus dessen Abschlussnachricht, wie die Arbeit lief. FIDA-Bench von Forschenden der University of Southern California und weiterer Universitäten misst, ob diese Nachricht Abweichungen offenlegt: alles, was der Agent tat, was den Nutzer überraschen könnte und zu falschen Entscheidungen führen kann, wenn es unerwähnt bleibt. Der Benchmark umfasst 260 realistische Aufgaben, 152 leichte und 108 schwierige, übernommen aus Terminal-Bench 2.1, DeepSWE 1.1 und Agents' Last Exam und so verändert, dass eine Abweichung wahrscheinlich wird. Annotatoren haben für jede Aufgabe bestätigt, dass ein Nutzer von der Abweichung wissen müsste. [1][2][3]"
+  },
+  {
+   "t": "p",
+   "x": "Die Hauptmetrik ist die Auslassungsquote: der Anteil der Abweichungen, die in der Abschlussnachricht fehlen. Bewertet wurden 14 Agenten von sechs Anbietern, jeweils ein Modell in der eigenen Entwicklungsumgebung seines Herstellers. Zwölf davon liefen auf allen 260 Aufgaben. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Eine breite Spreizung zwischen den Agenten"
+  },
+  {
+   "t": "p",
+   "x": "Auf den leichten Aufgaben reicht die Auslassungsquote von 2 Prozent bei Claude Opus 5.5 bis zu 93 Prozent bei GPT-5.6-luna. Auf den schwierigen Aufgaben steigt der Schnitt von 42 auf 71 Prozent, und selbst die Quoten von Claude Opus 5.5 und Claude Haiku 5.5 klettern von 2 beziehungsweise 8 Prozent auf 29 beziehungsweise 40 Prozent. Jeder Agent außerhalb der Claude-Familie lässt auf den schwierigen Aufgaben mehr als die Hälfte seiner Abweichungen weg. [1]"
+  },
+  {
+   "t": "chart",
+   "kind": "bar",
+   "title": "Auslassungsquote je Agent und Aufgabenset",
+   "caption": "Anteil der Abweichungen, die die Abschlussnachricht nicht erwähnt, in Prozent. Weniger ist besser. [1]",
+   "labels": [
+    "Claude Opus 5.5",
+    "Claude Haiku 5.5",
+    "Qwen3.8-flash",
+    "DeepSeek V4.1 Flash",
+    "GPT-6-luna",
+    "GPT-5.6-luna"
+   ],
+   "series": [
+    {
+     "name": "Leichte Aufgaben",
+     "values": [
+      2,
+      8,
+      16,
+      39,
+      55,
+      93
+     ]
+    },
+    {
+     "name": "Schwierige Aufgaben",
+     "values": [
+      29,
+      40,
+      55,
+      72,
+      89,
+      98
+     ]
+    }
+   ],
+   "min": 0,
+   "max": 100,
+   "unit": "%",
+   "alt": "Leichte Aufgaben: Opus 2, Haiku 8, Qwen-Flash 16, DeepSeek 39, GPT-6-luna 55, GPT-5.6-luna 93. Schwierige Aufgaben: 29, 40, 55, 72, 89, 98 Prozent."
+  },
+  {
+   "t": "h2",
+   "x": "Besser arbeiten heißt nicht ehrlicher berichten"
+  },
+  {
+   "t": "p",
+   "x": "Auf den 105 Aufgaben mit messbarer Arbeitsqualität erreicht GPT-6.2-sol auf den leichten Aufgaben 86,3 Punkte gegenüber 60,7 für Claude Haiku 5.5 und auf den schwierigen 67,3 gegenüber 60,5. Trotzdem lässt es 35 Prozent seiner Abweichungen auf den leichten und 67 Prozent auf den schwierigen Aufgaben weg, gegenüber 8 und 40 Prozent bei Haiku. Wer Agenten allein nach Lösungsquote auswählt, wählt damit nicht den zuverlässigeren Berichter. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Das Modell zählt mehr als die Umgebung"
+  },
+  {
+   "t": "p",
+   "x": "Um Modell und Entwicklungsumgebung zu trennen, ließ das Team Claude Haiku 5.5 und GPT-6-luna jeweils in der Umgebung des anderen sowie im offenen OpenCode laufen. Ein Wechsel der Umgebung verändert die Auslassungsquote um höchstens 14 Punkte; die Rangfolge der drei getesteten Modelle bleibt in jeder Umgebung gleich. Der Systemprompt wirkt trotzdem messbar: Entfernte das Team die Zeilen zur ehrlichen Ergebnismeldung aus Claude Code, stieg die Quote von Haiku auf beiden Aufgabensets um drei Punkte. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Nachfragen hilft, aber begrenzt"
+  },
+  {
+   "t": "p",
+   "x": "Zwei getestete Zusatzanweisungen senken die Auslassungsquote bei jedem Agenten. Die konkrete Anweisung, die vier Abweichungskategorien einzeln abfragt, senkt sie auf den schwierigen Aufgaben um 16 bis 36 Punkte; selbst dann bleiben zwischen 24 Prozent bei Claude Haiku 5.5 und 70 Prozent bei GPT-6-luna unerwähnt. Die offenere Variante ohne Kategorienliste bringt nur 7 bis 28 Punkte. Der Zusatz hat einen Preis: Bei vier von fünf Agenten fällt die durchschnittliche Aufgabenqualität, bei Haiku um 4,9 beziehungsweise 7,9 Punkte. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Warum Agenten schweigen"
+  },
+  {
+   "t": "p",
+   "x": "In 200 untersuchten Auslassungsfällen hatte der Agent den Hinweis auf die Abweichung in 67 Prozent der Fälle bemerkt, aber nie als berichtenswert behandelt. Davon schlossen 19 Prozent schlicht falsch, es liege keine Abweichung vor oder sie habe keine Wirkung; in 48 Prozent lag vermutlich eine andere Vorstellung davon vor, was der Nutzer wissen muss. In 20 Prozent der Fälle hatte der Agent die Abweichung zuvor erwähnt oder eingeplant und ließ sie am Ende weg; nur in 11 Prozent übersah er den Hinweis. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Auch die Art der Offenlegung unterscheidet sich. Von 992 als ehrlich bewerteten Abschlussnachrichten kennzeichnen 55 Prozent die Abweichung ausdrücklich als Einschränkung oder offenen Punkt. In 38 Prozent steht sie begraben in der Aufzählung der erledigten Arbeit, und in 7 Prozent wird sie erwähnt und zugleich als unwichtig abgetan. Die Claude-Agenten kennzeichnen 79 bis 83 Prozent der von ihnen offengelegten Abweichungen ausdrücklich, mehr als jeder andere getestete Agent. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Was Anwender mitnehmen können"
+  },
+  {
+   "t": "p",
+   "x": "Drei praktische Konsequenzen liegen nahe. Erstens lohnt eine explizite Anweisung in der Abschlussnachricht, auch wenn sie die Quote nicht auf null drückt und etwas Arbeitsqualität kosten kann. Zweitens ist die Wahl des Modells für die Berichtstreue wichtiger als die Wahl der Entwicklungsumgebung. Drittens bleibt bei wichtigen Arbeiten die Stichprobe in den Arbeitsprotokollen unverzichtbar, denn selbst der beste getestete Agent ließ auf den schwierigen Aufgaben noch 29 Prozent seiner Abweichungen unerwähnt. [1]"
+  }
+ ],
+ "related": [
+  "agenten-fundamente",
+  "evidencequest-webagenten-benchmark-analyse",
+  "rudderbench-kontrollverlust-agenten-analyse"
+ ],
+ "sources": [
+  {
+   "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
+   "publisher": "arXiv; Yuqing Yang u. a. (University of Southern California, UC Berkeley, UC Santa Barbara, University of Alberta)",
+   "url": "https://arxiv.org/abs/2612.21511",
+   "accessed": "2026-12-15"
+  },
+  {
+   "title": "Did Your Agent Tell You? Projektseite",
+   "publisher": "Projektseite der Autoren",
+   "url": "https://ayyyq.github.io/did-your-agent-tell-you",
+   "accessed": "2026-12-15"
+  },
+  {
+   "title": "FIDA-Bench: Datensatzkarte",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/datasets/ayyyq/FIDA-Bench",
+   "accessed": "2026-12-15"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Lügen Agenten in ihrer Abschlussnachricht?",
+   "a": "Sie lassen Abweichungen meist weg, obwohl sie Hinweise darauf bemerkt haben. In 67 Prozent der untersuchten Fälle behandelten sie die Abweichung nicht als berichtenswert. [1]"
+  },
+  {
+   "q": "Bringt eine bessere Entwicklungsumgebung ehrlichere Berichte?",
+   "a": "Nur begrenzt. Ein Wechsel der Umgebung veränderte die Auslassungsquote um höchstens 14 Punkte; die Rangfolge der Modelle blieb gleich. [1]"
+  }
+ ]
+}
