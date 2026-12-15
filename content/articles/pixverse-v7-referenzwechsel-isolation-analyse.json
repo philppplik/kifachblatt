@@ -1,0 +1,108 @@
+{
+  "slug": "pixverse-v7-referenzwechsel-isolation-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "PixVerse V7: Was beim Referenzwechsel stabil bleibt",
+  "dek": "PixVerse V7 kombiniert Bild-, Video- und Tonvorlagen. Ein kontrollierter Wechsel zeigt, ob eine lokale Anpassung auch andere Teile der Szene verschiebt.",
+  "published": "2026-12-16T00:08:00+01:00",
+  "modified": "2026-12-16T00:08:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixVerse V7",
+    "Video-KI",
+    "Multimodale Referenzen",
+    "Evaluierung"
+  ],
+  "key_takeaways": [
+    "Die konkrete v7-Fusionsdoku nennt bis zu 30 Bilder; die Ankündigung nennt 50 pro Briefing. [1][2]",
+    "Referenznamen machen die Rolle beschreibbar, garantieren aber keine isolierte Änderung. [2]",
+    "Ein guter Vergleich misst erwartete Änderungen und Nebenwirkungen getrennt."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Illustration: Neue Referenz und Stabile Merkmale.",
+    "caption": "Schematische Illustration: Neue Referenz und Stabile Merkmale.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "PixVerse V7 kann bei der Referenz-zu-Video-Erzeugung mehrere Arten von Vorlagen kombinieren. Daraus folgt nicht, dass eine Änderung nur das beabsichtigte Detail betrifft. Wer Produkt, Bewegung oder Ton separat austauschen will, sollte jeweils nur eine Vorlage wechseln und am Ergebnis sowohl das veränderte Merkmal als auch die unveränderten Merkmale prüfen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Werbesatz ist noch kein Verhalten pro Vorlage"
+    },
+    {
+      "t": "p",
+      "x": "PixVerse stellt V7 als Modell vor, das in einem Auftrag Bild-, Video- und Audioreferenzen kombinieren kann. Der Hersteller beschreibt damit etwa die Möglichkeit, in einer Variante ein Produkt oder einen Hintergrund auszutauschen. In der Fusionsdokumentation können Referenzen im Prompt über Namen angesprochen werden. Der Name hilft, eine beabsichtigte Rolle zu formulieren, etwa welches Bild die Verpackung und welches Video die Kamerabewegung vorgibt. Er belegt jedoch für sich genommen keine Garantie, dass alle übrigen Eigenschaften unverändert bleiben. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Umfang gehören unterschiedliche Angaben. Der Starttext nennt bis zu 50 Bilder pro Briefing. Die konkrete Fusions-API weist für v7 dagegen bis zu 30 Bilder und jeweils bis zu fünf Video- und Audioclips aus. Für einen Test über genau diesen Endpunkt ist dessen Tabelle der passende Bezug. Die breitere Ankündigung erklärt nicht, auf welcher Oberfläche oder in welcher Kombination die höhere Zahl gilt. Auch die allgemeine Modellübersicht ersetzt nicht die Parameter des konkreten Aufrufs. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Probe sollte nicht alle Vorlagen zugleich tauschen"
+    },
+    {
+      "t": "p",
+      "x": "Nützlich ist eine Ausgangsszene mit drei eindeutig erkennbaren Quellen: einem Produktbild, einer kurzen Kamerafahrt und einem Instrumentalklang. Für jede Quelle muss vor dem Lauf feststehen, welche Eigenschaft sie steuern soll. Ein Test kann etwa verlangen, dass die Verpackung erkennbar im Zentrum bleibt, die Kamera von links an sie heranfährt und der Klang bis zum Ende durchläuft. Wenn die Rollen so feststehen, lässt sich an der Ausgabe prüfen, ob das Modell Vorlagen verwechselt oder Elemente vermischt hat."
+    },
+    {
+      "t": "p",
+      "x": "Danach ändert jede Variante nur eine Quelle. Ist das neue Produktbild heller, darf die neue Verpackung heller aussehen, aber der Hintergrund soll nicht ohne Auftrag wechseln. Bei einer neuen Kamerafahrt sollen Bildaufbau und Bewegung wechseln, ohne dass der Produktname verschwindet. Werden statt des Tons die Farbe und der Bildausschnitt anders, ist der Audiotausch für diesen Auftrag nicht sauber abgegrenzt. Die Varianten brauchen ansonsten dieselben Einstellungen und dieselbe Sollausgabe. Dies ist ein Prüfdesign, kein von uns durchgeführter Test."
+    },
+    {
+      "t": "h2",
+      "x": "Erwartete Änderungen und Nebenwirkungen getrennt erfassen"
+    },
+    {
+      "t": "p",
+      "x": "Für jede Variante gehören zwei Fragen ins Protokoll. Erstens: Ist die gewünschte Eigenschaft übernommen worden? Zweitens: Welche festgelegten Eigenschaften sind ungewollt anders? Eine einzige Qualitätsnote kann diese Fehler gegeneinander verrechnen. Ein Clip, der die neue Packung korrekt zeigt und dabei die Kamerafahrt verliert, ist für eine Kampagne mit festem Bildaufbau möglicherweise nicht brauchbar. Umgekehrt ist ein ruhiger Hintergrund kein Erfolg, wenn er nur deshalb gleich aussieht, weil das neue Produkt ignoriert wurde."
+    },
+    {
+      "t": "p",
+      "x": "Wiederholte Ausgaben unter denselben Vorgaben helfen, gewöhnliche Unterschiede zwischen Läufen von einer durch den Referenzwechsel ausgelösten Änderung zu unterscheiden. Dazu gehört ein Ausgangslauf ohne Vorlagenwechsel, nicht nur ein Vergleich der beiden besten Clips. Ein zusätzliches Paar mit absichtlich widersprüchlichen Vorlagen kann zeigen, ob das Team eine Prioritätsregel im Auftrag braucht. Lässt sich eine Vorlage keinem klaren Merkmal zuordnen, sollte das Ergebnis als unklar gewertet werden und nicht als Beleg für Steuerbarkeit."
+    },
+    {
+      "t": "p",
+      "x": "Ein praktisches Abnahmeblatt entscheidet vor dem Hör- und Sehtest, welche Bildstellen verglichen werden. Bei einer Verpackung stehen Logo und Variantenname getrennt darin, bei der Kamerafahrt Startposition und Blickrichtung. Das verhindert, dass ein stimmiger Gesamteindruck einen falschen Produktnamen verdeckt. Ein Prüfer sollte die verglichenen Dateien und die jeweilige Sollfassung auch später wiederfinden können."
+    },
+    {
+      "t": "h2",
+      "x": "Was für die Produktion offenbleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation zeigt, dass die Eingaben sich kombinieren und benennen lassen. Wie zuverlässig V7 einzelne Merkmale trennt, lässt sich daraus nicht ablesen. Besonders bei Serien oder lokalisierten Varianten sollte daher die Abnahme nicht nur gute Einzelbilder suchen, sondern sichtbare Abweichungen von den für alle Varianten vereinbarten Eigenschaften erfassen. Wir haben keinen API-Aufruf durchgeführt und bewerten keine Trefferquote. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixVerse V7: Vorstellung",
+      "publisher": "PixVerse",
+      "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "PixVerse: Reference-to-Video Fusion",
+      "publisher": "PixVerse",
+      "url": "https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "PixVerse: Model Capability Map",
+      "publisher": "PixVerse",
+      "url": "https://docs.platform.pixverse.ai/model-capability-map-2394982m0",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "bild-ki-praxis",
+    "multimodale-modelle",
+    "kling-4-5-preview-draft-kosten-pipeline-analyse"
+  ]
+}

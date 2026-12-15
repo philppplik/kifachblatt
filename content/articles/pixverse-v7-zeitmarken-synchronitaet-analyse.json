@@ -1,0 +1,108 @@
+{
+  "slug": "pixverse-v7-zeitmarken-synchronitaet-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "PixVerse V7: Zeitmarken allein sind noch kein Takt",
+  "dek": "PixVerse V7 versteht Zeitangaben in Schritten von 0,1 Sekunden. Für eine Schnittabnahme zählt, wie nah Bild und Ton am geplanten Moment tatsächlich liegen.",
+  "published": "2026-12-16T00:08:00+01:00",
+  "modified": "2026-12-16T00:08:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixVerse V7",
+    "Video-KI",
+    "Schnitt",
+    "Synchronität"
+  ],
+  "key_takeaways": [
+    "0,1 Sekunden ist die beworbene Eingabegranularität, kein gemessener Fehler. [1]",
+    "Sollzeit und Abstand zwischen Bild und Ton sind getrennte Größen.",
+    "Ganz fehlende Ereignisse gehören separat in die Auswertung."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Illustration: Bildschnitt und Toneinsatz.",
+    "caption": "Schematische Illustration: Bildschnitt und Toneinsatz.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "PixVerse nennt für V7 Zeitmarken in Schritten von 0,1 Sekunden. Das beschreibt zunächst die Eingabe, keine garantierte Abweichung im Ergebnis. Ein Prüfplan sollte Bildschnitt, Tonereignis und deren Abstand getrennt messen. Für lange Sequenzen zählt außerdem, ob spätere Ereignisse aus dem Takt geraten, obwohl der erste Schnitt noch passt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine feine Vorgabe ist keine Fehlergrenze"
+    },
+    {
+      "t": "p",
+      "x": "PixVerse hat V7 am 15. Dezember 2026 vorgestellt. Der Hersteller beschreibt, wie Zeitangaben für Schnitte, Handlungen und Tonereignisse direkt im Prompt gesetzt werden können. Die Ankündigung nennt eine Granularität von 0,1 Sekunden und einen Beta-Modus, der bis zu 60 Sekunden Video mit nativem Audio in einem Durchlauf erzeugen soll. Dieses Fenster sagt, welche Ausgabe sich anfordern lässt. Es sagt nicht, wie häufig ein einzelnes Ereignis innerhalb von einem Zehntel einer Sekunde des Sollwerts landet. Für diese zweite Aussage bräuchte man gemessene Abweichungen pro Ereignis. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In der technischen Dokumentation wird die Abfolge von Einstellungen für V7 über den Prompt beschrieben. Die Text-zu-Video-Seite nennt für diesen Endpunkt eine Dauer von drei bis 60 Sekunden und einen getrennten Schalter für Audio in der Ausgabe. Die allgemeine Fähigkeitsmatrix beschreibt V7 mit bis zu 60 Sekunden. Diese Angaben definieren den Rahmen für eine Messreihe. Sie sind keine Messung der Genauigkeit, und ein angefragtes Zeitfenster ist keine Zusage, dass eine Handlung darin abgeschlossen wird. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Vorlage und Messmethode vorab festlegen"
+    },
+    {
+      "t": "p",
+      "x": "Ein geeignetes Beispiel ist ein einfacher kurzer Clip: Nach vier Sekunden soll von einer Totalen auf eine Hand geschnitten werden. An derselben Stelle soll ein kurzer, eindeutig erkennbarer Klang einsetzen. Für Ereignisse dieser Art kann man den ersten Frame der neuen Einstellung und den Einsatz im Audiosignal bestimmen. Damit entstehen drei Größen: Abweichung des Schnitts vom Soll, Abweichung des Tons vom Soll und Abstand zwischen Schnitt und Ton. Ein Bild und ein Ton können gemeinsam zu spät sein und trotzdem gut zueinander passen."
+    },
+    {
+      "t": "p",
+      "x": "Nicht jede Vorgabe hat einen so klaren Beginn. Bei einem langsamen Schwenk oder einer Bewegung muss das Team definieren, ab welchem sichtbaren Punkt die Handlung als begonnen gilt. Die Markierung lässt sich von einer zweiten Person kontrollieren, wenn zwei benachbarte Frames plausibel sind. Auch die tatsächlich ausgegebene Bildrate gehört ins Protokoll: Bildereignisse werden an Frames beurteilt, Audioereignisse unabhängig davon in der Tonspur. Ein vermeintlich präziser Zeitwert ohne Messregel kann Unterschiede vortäuschen."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Sequenz prüft mehr als ihren ersten Schnitt"
+    },
+    {
+      "t": "p",
+      "x": "Für die längere Probe sollte dieselbe Art von Ereignis am Anfang, in der Mitte und kurz vor dem Ende vorkommen. So wird sichtbar, ob sich der Fehler über die Sequenz verändert. Eine weitere Variante ersetzt einen Schnitt durch einen Ton ohne Bildwechsel. Wenn der Ton nur dann rechtzeitig sitzt, wenn auch das Bild wechselt, ist das für einen Auftrag mit getrenntem Timing eine wichtige Einschränkung. Fehlt ein Ereignis vollständig, darf es nicht als gut synchron behandelt werden, nur weil kein falscher Einsatzpunkt gefunden wurde."
+    },
+    {
+      "t": "p",
+      "x": "Für die Abnahme sollte vor dem Versuch feststehen, was im jeweiligen Projekt toleriert wird. Bei einem Dialog zählt ein anderer Fehler als beim Schnitt auf einen Musikschlag. Ein Mittelwert allein verdeckt zudem einzelne große Abweichungen. Sinnvoll sind die Zahl ganz fehlender Ereignisse, die Zahl außerhalb der projektspezifischen Toleranz und die größten Abweichungen. Das ist eine vorgeschlagene Auswertung, keine Leistungszahl für V7."
+    },
+    {
+      "t": "p",
+      "x": "Eine Auswertung sollte außerdem unterscheiden, ob Bild oder Ton zu früh oder zu spät kommt. Zwei gleich große Fehler in entgegengesetzte Richtungen ergeben im Mittel null, obwohl beide Einsätze misslungen sind. Wer einen kurzen Fehler an einer Schnittstelle leicht korrigieren kann, sollte den Aufwand zur Korrektur getrennt von der Zeitabweichung festhalten."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Start belegt"
+    },
+    {
+      "t": "p",
+      "x": "PixVerse hat eine Möglichkeit angekündigt, Zeitvorgaben für Bild und Ton gemeinsam anzugeben. Das macht den Ablauf testbar, aber die Aussage zur Eingabegenauigkeit ersetzt keinen Schnittnachweis. Für eine Produktionsfreigabe ist entscheidend, ob das gewünschte Ereignis überhaupt vorkommt, wann es vorkommt und ob Ton und Bild zueinander passen. Wir haben keine Aufrufe durchgeführt und keinen eigenen Clip bewertet. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixVerse V7: Vorstellung",
+      "publisher": "PixVerse",
+      "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "PixVerse: Text-to-Video",
+      "publisher": "PixVerse",
+      "url": "https://docs.platform.pixverse.ai/text-to-video-13016634e0",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "PixVerse: Model Capability Map",
+      "publisher": "PixVerse",
+      "url": "https://docs.platform.pixverse.ai/model-capability-map-2394982m0",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "video-ki",
+    "kling-4-5-preview-kontinuitaet-evaluation-analyse",
+    "gpt-6-3-astra-lvbench-video-analyse"
+  ]
+}
