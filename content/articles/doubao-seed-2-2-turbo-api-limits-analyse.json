@@ -1,0 +1,152 @@
+{
+  "slug": "doubao-seed-2-2-turbo-api-limits-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Doubao Seed 2.2 Turbo: Was die API-Limits erlauben",
+  "dek": "Seed 2.2 Turbo bekommt viermal so viel Kontext wie 2.1 Turbo. Warum der Durchsatz bei langen Jobs nicht ebenso wächst und welche Grenze eher greift.",
+  "published": "2026-12-15T17:09:00+01:00",
+  "modified": "2026-12-15T17:09:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Doubao Seed 2.2 Turbo",
+    "Volcano Engine",
+    "API",
+    "Kontextfenster",
+    "Durchsatz"
+  ],
+  "key_takeaways": [
+    "Der Ark-Katalog nennt 1024K Kontext für 2.2 Turbo und 256K für 2.1 Turbo. [2]",
+    "Bei den Listenmaxima steigen Anfragen pro Minute um den Faktor 60, Tokens pro Minute um den Faktor fünf. [2]",
+    "Der reguläre Nicht-Audio-Eingabepreis bleibt gleich; der Satz für Nicht-Audio-Cachetreffer sinkt. [5]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Ein breites Kontextfenster und zwei getrennte Grenzen für Anfragen und Tokens.",
+    "caption": "Schematische Darstellung: Kontextfenster, Anfragenrate und Tokenrate sind getrennte Größen.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Volcano Engine führt Doubao Seed 2.2 Turbo in Peking mit 1024K Kontext, 30.000 Anfragen und fünf Millionen Tokens pro Minute. Das sind unterschiedliche Obergrenzen. Bei langen Aufträgen kann das Tokenbudget greifen, lange bevor die Zahl der Anfragen ihr Limit erreicht. Welches Kontingent ein Konto tatsächlich hat, muss separat geprüft werden. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich gegenüber Seed 2.1 Turbo ändert"
+    },
+    {
+      "t": "p",
+      "x": "Volcano Engine verzeichnet Doubao Seed 2.2 Turbo am 15. Dezember 2026 als neue API-Version mit der Kennung `doubao-seed-2.2-turbo-261215`. Der Hersteller stellt Recherche, Datenanalyse und die Arbeit an langen Dokumenten in den Vordergrund. Diese Beschreibung ist keine Messung des Durchsatzes. Die harten Zahlen für den Vergleich mit `doubao-seed-2-1-turbo-260628` stehen separat in der Modellliste. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das dort genannte Kontextfenster steigt von 256K auf 1024K Tokens, also auf das Vierfache. Beim maximalen Output und bei der maximalen Länge der Denkkette stehen für beide Versionen jeweils 256K. Die Spalten beschreiben unterschiedliche Grenzen; man sollte sie nicht zu einer zugesicherten Gesamtlänge addieren. Der wichtigste Unterschied für lange Eingaben ist das größere Fenster, nicht eine automatisch längere Antwort. [2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Kontextfenster der beiden Turbo-Versionen",
+      "caption": "In K Tokens, laut Ark-Modellliste. Kein Messwert zur Leistung. [2]",
+      "alt": "Seed 2.1 Turbo: 256K Tokens. Seed 2.2 Turbo: 1024K Tokens.",
+      "labels": [
+        "Kontextfenster"
+      ],
+      "series": [
+        {
+          "name": "Seed 2.1 Turbo",
+          "values": [
+            256
+          ]
+        },
+        {
+          "name": "Seed 2.2 Turbo",
+          "values": [
+            1024
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 1024,
+      "unit": "K"
+    },
+    {
+      "t": "p",
+      "x": "Bei den Raten steigen die veröffentlichten Maxima von 500 auf 30.000 Anfragen pro Minute und von einer auf fünf Millionen Tokens pro Minute. Der erste Wert wächst um den Faktor 60, der zweite um den Faktor fünf. Deshalb wäre es irreführend, den Versionswechsel als 60-fachen Kapazitätsgewinn zu verkaufen. Wie stark er hilft, hängt davon ab, welcher Anteil des Minutenbudgets auf einen Auftrag entfällt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum lange Aufträge früher an eine Grenze stoßen"
+    },
+    {
+      "t": "p",
+      "x": "Eine reine Beispielrechnung: Bei einem gleichmäßigen Verkehr und einem angenommenen Verbrauch von 20.000 auf das Kontingent angerechneten Tokens je Anfrage entsprächen fünf Millionen Tokens rechnerisch 250 Anfragen pro Minute. Beim alten Listenmaximum von einer Million wären es 50. Das sind keine gemessenen Raten und keine Aussage darüber, wie Ark jeden Token in jeder Verkehrsart anrechnet. Die Rechnung zeigt nur, warum man dieselbe Modellliste je nach Aufgabenmix anders lesen muss. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Betrieb mit vielen kurzen Eingaben kann dagegen zuerst an die Zahl der Anfragen stoßen. Wichtig ist auch die Verteilung über die Zeit. Wenn ein Planungslauf Hunderte Anfragen gleichzeitig startet, verhält er sich anders als eine Warteschlange mit demselben Minutendurchschnitt. Die Ark-Dokumentation nennt neben Anfragen und Tokens auch das Wachstum des Verkehrs und gleichzeitig gestartete Anfragen als Gründe für Begrenzungen. Sie beschreibt solche Obergrenzen ausdrücklich nicht als garantierte Serviceleistung. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Kontowert ist wichtiger als die Tabelle"
+    },
+    {
+      "t": "p",
+      "x": "Ark dokumentiert eine Abfrage, die dem jeweiligen Konto zugeordnete Standard- und aktuelle Kontingente, Tageslimits für Tokens und Grenzen für Echtzeitverbindungen ausweist. Die veröffentlichten Modellmaxima ersetzen diese Auskunft nicht. Ein Team sollte außerdem erfolgreiche und begrenzte Anfragen getrennt messen. Wenn es nur erfolgreiche Läufe anschaut, verschwinden Ausfälle und Wartezeit aus dem Kapazitätsvergleich. [2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Planung ohne Testzugang lässt sich aus den eigenen Nutzungsdaten schon einiges ableiten: Wie viele Anfragen treffen zur Hauptlast gleichzeitig ein? Wie groß sind die typischen und die längsten Eingaben? Welche Arbeit kann warten, welche nicht? Sinnvoll ist, kurze Klassifizierungen und lange Dossierläufe separat zu betrachten. Sonst verschleiert ein Durchschnitt, dass ein paar große Anfragen einen beträchtlichen Anteil des Tokenbudgets beanspruchen können. Sobald das eigene Kontingent und die tatsächliche Abrechnung bekannt sind, lässt sich diese Rechnung mit belastbaren Werten wiederholen."
+    },
+    {
+      "t": "h2",
+      "x": "Was die API-Liste nicht beantwortet"
+    },
+    {
+      "t": "p",
+      "x": "Auch der reguläre Online-Tarif löst die Kapazitätsfrage nicht. Im angegebenen Eingabebereich kosten bei beiden Turbo-Versionen eine Million frische Nicht-Audio-Tokens 3 Yuan, eine Million Ausgabetokens 15 Yuan. Der Nicht-Audio-Cachetreffer sinkt von 0,60 auf 0,15 Yuan je Million. Das ist ein Unterschied beim Cachetreffer, nicht beim Listenpreis frischer Eingaben. Die neuen Grenzen belegen weder geringere Kosten pro abgeschlossenem Auftrag noch bessere Entscheidungen mit langen Eingaben. [5] Ein größeres Fenster kann den Bedarf an Vorverarbeitung senken. Es sagt aber nicht, ob das Modell eine wichtige Zahl in der Mitte eines langen Dossiers zuverlässig findet. Für einen Wechsel gehören deshalb zwei Fragen auseinander: Passt die Aufgabe in das Fenster und liefert sie bei realistischer Last ein brauchbares Ergebnis? Die Modellliste hilft bei der ersten Frage. Für die zweite braucht es eigene Daten. Wir haben keine API-Aufrufe durchgeführt. Der Befund gilt für den dokumentierten Ark-Zugang in Peking und bestätigt keine Verfügbarkeit über BytePlus. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Modell-ID, Zugang und Tarife im [Modellporträt](/ki-modelle/doubao-seed-2-2-turbo)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellveröffentlichungen: Dezember 2026",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Modellliste",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Modellkontingente des Kontos",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/list-model-rate-limit-api",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Lastspitzen und Limits",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/traffic-burst-handling-best-practices",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Modellpreise, reguläre Online-Inferenz",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "related": [
+    "llm-betrieb-monitoring",
+    "inferenz-server-betrieb",
+    "kosten-latenz-tuning"
+  ]
+}

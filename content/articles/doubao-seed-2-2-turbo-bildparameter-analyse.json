@@ -1,0 +1,164 @@
+{
+  "slug": "doubao-seed-2-2-turbo-bildparameter-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "Doubao Seed 2.2 Turbo: Was beim Bildwechsel zu prüfen ist",
+  "dek": "Ark kündigt für Seed 2.2 Turbo neue Regeln für Bilddetails und Denkstufen an. Ein Umstieg ist deshalb mehr als der Austausch einer Modellkennung im Code.",
+  "published": "2026-12-15T17:09:00+01:00",
+  "modified": "2026-12-15T17:09:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Doubao Seed 2.2 Turbo",
+    "Volcano Engine",
+    "Bildverständnis",
+    "Multimodalität",
+    "API"
+  ],
+  "key_takeaways": [
+    "Die Standardstufe high bleibt bei 1.280 Tokens je Bild. Die zugeordnete Pixelzahl steigt laut Ark. [4]",
+    "Bei 2.2 Turbo wird medium auf high und xhigh auf max abgebildet. [3]",
+    "Die Bildanleitung beschreibt getrennte Grenzen für URL, Base64 und Files API. [4]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Zwei Bildrahmen unterschiedlicher Größe markieren dieselbe Bildstufe.",
+    "caption": "Schematische Darstellung: Die gleich benannte Bildstufe steht für eine andere Pixelzahl.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Die Ark-Bildanleitung nennt für Doubao Seed 2.2 Turbo dieselbe voreingestellte Bildstufe wie zuvor, aber eine höhere Pixelzahl auf dieser Stufe. Auch die Zuordnung für manche Denkstufen ändert sich. Wer wechselt, sollte deshalb die Annahme von Dateien und die Qualität ausgelesener Bilddetails getrennt prüfen. Ein erfolgreich angenommener Scan kann fachlich falsch gelesen werden. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Dieselbe Stufe, andere Bildgröße"
+    },
+    {
+      "t": "p",
+      "x": "Volcano Engine führt Doubao Seed 2.2 Turbo seit der Ankündigung am 15. Dezember 2026 als neue China-API-Version unter `doubao-seed-2.2-turbo-261215`. Der Bildleitfaden gruppiert Seed 2.2 und spätere Modelle für diese Regeln mit Coze 2.2 Turbo. Für Seed 2.0 und 2.1 sowie die neue Gruppe gilt laut Tabelle als Standard `detail=high` mit 1.280 Tokens je Bild. Die zugeordnete Pixelzahl steigt jedoch von 2.257.920 auf 5.242.880. Ark beschreibt eine proportionale Größenanpassung, wenn das Bild außerhalb des Bereichs der gewählten Stufe liegt. [1][2][4]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Pixel bei der Standardstufe high",
+      "caption": "Die Bildanleitung nennt 2.257.920 bzw. 5.242.880 Pixel und in beiden Gruppen 1.280 Tokens pro Bild. [4]",
+      "alt": "Seed 2.0 und 2.1: 2.257.920 Pixel. Seed 2.2 und neuere Modelle einschließlich der gemeinsam dokumentierten Coze-Gruppe: 5.242.880 Pixel.",
+      "labels": [
+        "Standardstufe high"
+      ],
+      "series": [
+        {
+          "name": "Seed 2.0 / 2.1",
+          "values": [
+            2257920
+          ]
+        },
+        {
+          "name": "Seed 2.2 / Coze Turbo",
+          "values": [
+            5242880
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 6000000,
+      "unit": ""
+    },
+    {
+      "t": "p",
+      "x": "Bei `xhigh` beginnt der Pixelbereich in der neuen Gruppe bei 5.242.880 statt 2.257.920 Pixeln. Das obere Ende bleibt bei 9.031.680. Die Tabelle beziffert den neuen geschätzten Tokenbereich dieser Stufe auf 1.280 bis 2.205 pro Bild. Das ist eine Angabe zur Verarbeitung, keine Lesegenauigkeit. Besonders bei Bildern mit Kleingedrucktem sollte die Qualitätsmessung daher an konkreten Textstellen ansetzen, nicht an der Pixelzahl allein. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Bildgröße, Dateigröße und Denkstufe trennen"
+    },
+    {
+      "t": "p",
+      "x": "Die Bildanleitung nennt für die neuere Modellgruppe als eigene Transportgrenzen bis zu 50 MB pro Bild über URL bei bis zu 200 MB je Anfrage und bis zu 50 MB pro Base64-Bild bei bis zu 64 MB je Anfrage. Für Files API stehen weiterhin 512 MB je Bild. Diese Grenzen beantworten, ob eine Anfrage zu groß ist. Sie sagen weder, welche Bilddetails erkannt werden, noch ob eine Anfrage mit vielen Bildern ins Kontextfenster passt. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Denkstärke steht auf einem anderen Blatt. `high` bleibt laut Tabelle der Standard sowohl für Seed 2.1 Turbo als auch für 2.2 Turbo. Bei 2.2 Turbo wird `medium` auf `high` abgebildet und `xhigh` beziehungsweise `ultra` auf `max`. Die Tabelle zum Vorgänger ordnet `xhigh`, `max` und `ultra` dagegen `high` zu. Wer dieselbe Einstellung im Client stehen lässt, ruft nach dem Modellwechsel unter Umständen eine andere effektive Stufe ab. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine angenommene Datei kann trotzdem falsch gelesen werden"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Migration eines Dokumentenlaufs sollte zuerst feststehen, welche Dateien heute tatsächlich eingehen. Ein Scan einer Tabelle mit Fußnoten prüft etwas anderes als ein Bildschirmfoto mit großen Schaltflächen. Der erste Vergleich sollte je Eingabeklasse einen klaren Sollwert enthalten: etwa eine Zahl mit Einheit, die passende Spalte und den Geltungsbereich laut Fußnote. Ein Dokument, das technisch angenommen wird, aber eine Zahl der falschen Zeile zuordnet, muss als Fehler zählen."
+    },
+    {
+      "t": "p",
+      "x": "Die Ark-Dokumentation erklärt für Modelle mit PDF-Unterstützung, dass Seiten als mehrere Bilder verarbeitet werden. Das macht einen Vergleich mit vorab extrahiertem Text sinnvoll, bestätigt aber keine konkrete PDF-Grenze für 2.2 Turbo. Der Textweg kann eine Fußnote korrekt übernehmen, während das Layout verlorengeht. Der visuelle Weg kann die Spaltenbeziehung erkennen, aber eine winzige Ziffer falsch lesen. Der nützliche Vergleich prüft beides einzeln und behandelt unlesbare Stellen als solche. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Bildparameter und Denkstufe nicht gemeinsam wechseln"
+    },
+    {
+      "t": "p",
+      "x": "Ein geeignetes Prüfdesign ändert jeweils nur eine Sache. Zuerst laufen dieselben freigegebenen, unkritischen Testbilder in der bisherigen Umgebung und im neuen Modellstand mit der jeweils dokumentierten Voreinstellung. Danach prüft man Bildkonfigurationen und Denkstufen getrennt, wo sie für die konkrete Kennung bestätigt sind. Werden Modell, Bildaufbereitung und Denkstufe zugleich getauscht, bleibt nach einem abweichenden Ergebnis offen, welcher Teil den Unterschied verursacht hat. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Das Protokoll sollte den konkreten Abbruchgrund festhalten. Ein Uploadfehler gehört in eine andere Spalte als ein möglicherweise angenommenes, aber falsch ausgewertetes Bild. Eine abgeschnittene Antwort ist wiederum nicht dasselbe wie eine sachlich falsche Antwort. Ein Team, das alle drei Fälle als bloßes „hat nicht geklappt“ protokolliert, weiß nicht, ob es die Dateiaufbereitung, die Schnittstellenkonfiguration oder die fachliche Qualitätskontrolle ändern muss."
+    },
+    {
+      "t": "h2",
+      "x": "Was am Starttag offenbleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Katalogzeile bestätigt visuelle Verarbeitung, nicht das Lesen jeder Schriftgröße und nicht die Gleichheit mit einer App-Version. Wir haben die öffentlichen Seiten geprüft, keine Dateien zu Ark geladen und keine API-Aufrufe durchgeführt. Die neue Turbo-Kennung gehört nicht mit Seed 2.2 Preview in der App oder mit dem separat zur Einladung gelisteten Seed-World-Modell vermischt. Auch Zugriffe über BytePlus sind durch die Peking-Liste nicht bestätigt. Für produktive Dokumentenarbeit lautet der Befund: Der Wechsel ist dokumentiert, sein Ergebnis für die eigenen Dokumente nicht. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Abnahme sollten deshalb sowohl eine maschinell prüfbare Sollantwort als auch der Ausschnitt mit der belegenden Textstelle hinterlegt sein. Das hält eine richtige Zahl aus der falschen Zeile von einem echten Treffer auseinander."
+    },
+    {
+      "t": "p",
+      "x": "Modell-ID, Zugang und Tarife im [Modellporträt](/ki-modelle/doubao-seed-2-2-turbo)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellveröffentlichungen: Dezember 2026",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Modellliste",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Deep Thinking: Denkstufen und Zuordnung",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Bildverständnis: detail und Uploadgrenzen",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/image-understanding",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "PDF-Verarbeitung in Ark",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/document-understanding",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "related": [
+    "bildverstaendnis-praxis",
+    "dokumentenanalyse-ki",
+    "modalitaeten-matrix"
+  ]
+}

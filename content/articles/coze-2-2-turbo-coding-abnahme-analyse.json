@@ -1,0 +1,127 @@
+{
+  "slug": "coze-2-2-turbo-coding-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Coze 2.2 Turbo: Was die Coding-Aussagen belegen",
+  "dek": "ByteDance meldet Erfahrungen mit Coze 2.2 Turbo aus Kundenprojekten. Ohne offengelegte Messwerte lässt sich daraus kein Coding-Vorsprung ableiten.",
+  "published": "2026-12-15T17:09:00+01:00",
+  "modified": "2026-12-15T17:09:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Coze 2.2 Turbo",
+    "Volcano Engine",
+    "Coding-Agenten",
+    "Benchmarks",
+    "Softwareentwicklung"
+  ],
+  "key_takeaways": [
+    "Coze 2.2 Turbo ist in Ark als eigene Modellkennung gelistet. [1][2]",
+    "Die Branchenbeispiele stammen von ByteDance und ergeben keine Rangliste. [1]",
+    "Ein gemeinsamer Bewertungsmaßstab sind akzeptierte Änderungen, einschließlich fehlgeschlagener Versuche."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Ein Code-Patch neben einer Prüfliste mit mehreren Testschritten.",
+    "caption": "Schematische Darstellung: Ein Patch und seine Abnahme sind getrennte Schritte.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "ByteDance führt Coze 2.2 Turbo als erstes Modell der Coze-Reihe und nennt Full-Stack-, Spiele- und Chipentwicklung als kundenseitig erprobte Bereiche. Die Ankündigung legt dafür keine vergleichbaren Testwerte offen. Für eine Bewertung zählen abgenommene Änderungen am Repository und der Aufwand bis zur Freigabe, nicht die Zahl angebotener Werkzeuge oder erzeugter Codezeilen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Modellkennung, keine Rangliste"
+    },
+    {
+      "t": "p",
+      "x": "In der chinesischen Ark-Region Peking steht `coze-2-2-turbo-261215` seit der Ankündigung vom 15. Dezember 2026 als neues Modell im Katalog. ByteDance beschreibt es als erstes Modell seiner Coze-Reihe und positioniert es für Coding und Agenten in Produktionsabläufen. Der Anbieter nennt Erfahrungen von Kunden in der Full-Stack-, Spiele- und Chipentwicklung und hebt eine höhere Token-Effizienz hervor. In der Ankündigung fehlen dazu Angaben über Aufgaben, Stichprobengröße, Vergleichsmodelle und die Zahl akzeptierter Lösungen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Davon lässt sich der technische Befund trennen: Die Modellliste markiert Funktionsaufrufe und Apply Patch als unterstützt. Die allgemeine Anleitung zur Responses API zeigt anhand eines anderen Modells, wie eine Anwendung einen Funktionsaufruf vom Modell erhält und das Ergebnis zurückreicht. Das belegt einen vorgesehenen Ablauf auf der Plattform. Es misst nicht, wie oft Coze bei einer schwierigen Änderung das richtige Werkzeug oder die richtige Datei auswählt. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Änderung ist erst nach der Abnahme fertig"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Coding-Aussage überprüfen will, kann kleine, reale Arbeitsaufträge aus dem eigenen Repository wählen. Ein geeigneter Fall ist eine reproduzierbare Datenabweichung, deren scheinbar naheliegende Lösung eine bestehende Schnittstelle brechen würde. Für diesen Fall zählen nicht die Länge des Patches und auch nicht die Überzeugungskraft der Erklärung. Entscheidend ist, ob die beanstandete Abweichung behoben wurde, das definierte Verhalten erhalten bleibt und keine für den Auftrag unnötigen Änderungen entstehen."
+    },
+    {
+      "t": "p",
+      "x": "Die Abnahmebedingungen gehören vor dem Lauf in das Testprotokoll. Ein Teil der Prüfungen sollte dem Modell nicht als Lösungshinweis vorliegen. Ein Mensch kann anschließend kontrollieren, ob der Patch nur einen Sonderfall verdeckt oder tatsächlich das gewünschte Verhalten wiederherstellt. Tests, die nicht starteten, und Änderungen, die sich nicht anwenden ließen, müssen im Ergebnis sichtbar bleiben. Sonst sieht ein Agent mit vielen abgebrochenen Läufen besser aus, als er im Alltag ist."
+    },
+    {
+      "t": "h2",
+      "x": "Gleiche Bedingungen für einen fairen Vergleich"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modellvergleich sollte dieselben Repository-Stände, Werkzeuge, Berechtigungen und Zeitbudgets nutzen. Wenn ein Kandidat parallel mehr Werkzeuge ausführen darf, kann sein Vorsprung aus der Umgebung statt aus dem Modell kommen. Ein separater Vergleich kompletter Systeme ist ebenfalls sinnvoll, darf aber nicht als reiner Modellvergleich ausgegeben werden. Dabei sollte die Auswertung zwischen korrekt entschiedenen Werkzeugaufrufen, tatsächlich ausgeführten Schritten und akzeptierten Ergebnissen unterscheiden."
+    },
+    {
+      "t": "p",
+      "x": "Für die behauptete Token-Effizienz reicht es nicht, die Tokens einer einzelnen erfolgreichen Antwort zu vergleichen. Ein Modell kann sparsame Antworten schreiben und trotzdem mehr Versuche brauchen. Erfasst werden sollten daher Ein- und Ausgabe, Wiederholungen und der Aufwand für die Kontrolle, jeweils bezogen auf akzeptierte Änderungen. Aus demselben Grund gehören Dauer bis zur Freigabe und Ablehnungsgründe ins Protokoll. So fällt auf, wenn ein Kandidat schnell Vorschläge produziert, ein Mensch aber regelmäßig deren Nebenwirkungen ausräumen muss."
+    },
+    {
+      "t": "h2",
+      "x": "Was aus den drei Branchen folgt"
+    },
+    {
+      "t": "p",
+      "x": "Die reguläre Ark-Preistabelle nennt für Coze und Seed 2.2 Turbo dieselben Sätze für Nicht-Audio-Eingabe und für Ausgabe. Selbst bei gleichen Preisen pro Token können sich die Kosten pro akzeptierter Änderung unterscheiden, wenn ein Modell öfter nachbessern muss. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die drei genannten Entwicklungsbereiche sind kein gemeinsamer Benchmark. Ein richtiger Patch in einer Webanwendung ist nicht dieselbe Leistung wie eine funktionierende Änderung im Spielbetrieb oder an einem Chipentwurf. Ohne offengelegte Prüfkriterien ist unbekannt, ob die Kundenfälle ganze Projekte, kleinere Teilaufgaben oder unterstützende Arbeit betrafen. Deshalb sollte die Behauptung für den vorgesehenen Einsatz geprüft und nicht als Qualitätssiegel von einer Branche auf eine andere übertragen werden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Stand vom 15. Dezember bleibt für Coze 2.2 Turbo eine belegte Schnittstellenfähigkeit und eine Herstellerpositionierung. Ein gemessener Vorsprung gegenüber Seed 2.2 Turbo folgt daraus nicht. Zwei Katalogeinträge und ähnliche Funktionskennzeichen sind auch kein Nachweis identischer Gewichte. Wir haben keine eigenen Modellaufrufe durchgeführt und bestätigen mit dem chinesischen Katalogeintrag keinen Zugang über BytePlus. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein guter Bericht veröffentlicht für jeden Kandidaten die Zahl der begonnenen und abgenommenen Aufgaben. Das macht sichtbar, ob ein Vorteil aus wenigen besonders gelungenen Fällen stammt."
+    },
+    {
+      "t": "p",
+      "x": "Modell-ID, Zugang und Tarife im [Modellporträt](/ki-modelle/coze-2-2-turbo)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellveröffentlichungen: Dezember 2026",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Modellliste",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Werkzeugaufrufe in der Responses API",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/responses-api-tool-calling",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Modellpreise, reguläre Online-Inferenz",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "related": [
+    "coding-agenten-alltag",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}

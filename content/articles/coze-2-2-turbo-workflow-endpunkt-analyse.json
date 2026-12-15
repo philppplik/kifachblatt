@@ -1,0 +1,135 @@
+{
+  "slug": "coze-2-2-turbo-workflow-endpunkt-analyse",
+  "lang": "de",
+  "section": "agenten",
+  "type": "analysis",
+  "title": "Coze 2.2 Turbo: API-Modell ist kein Workflow-Update",
+  "dek": "Coze 2.2 Turbo ist als separates Modell in Chinas Ark-Katalog gelistet. Was bestehende Coze-Workflows davon haben, hängt von Zugang und Konfiguration ab.",
+  "published": "2026-12-15T17:09:00+01:00",
+  "modified": "2026-12-15T17:09:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Coze 2.2 Turbo",
+    "Volcano Engine",
+    "Workflows",
+    "Low-Code",
+    "Strukturierte Ausgaben"
+  ],
+  "key_takeaways": [
+    "Der Ark-Katalog belegt die Modellkennung, nicht ihre automatische Auswahl in einem Coze-Arbeitsbereich. [1][2][3]",
+    "Coze verlangt für das Versionsupdate einer bestehenden Ark-Anbindung laut Anleitung einen neuen Inferenzendpunkt. [4]",
+    "Bei der Abnahme zählen die Datenübergabe und der Umgang mit Fehlerfällen, nicht nur eine formal gültige Ausgabe. [5][6]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Drei verbundene Knoten zeigen Modell, Endpunkt und Workflow.",
+    "caption": "Schematische Darstellung: Ein Workflow ruft eine separat konfigurierte Modellversion auf.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Coze 2.2 Turbo hat einen eigenen Eintrag im chinesischen Ark-Katalog. Das bestätigt keinen automatischen Wechsel in bestehenden Coze-Workflows. Coze beschreibt getrennte Modelle, Zugänge und Administrationsrechte. Für die Umstellung ist deshalb entscheidend, welche Modellversion ein konkreter Arbeitsschritt tatsächlich aufruft, nicht welcher Name im Launch steht. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Name steht auf zwei unterschiedlichen Ebenen"
+    },
+    {
+      "t": "p",
+      "x": "ByteDance hat `coze-2-2-turbo-261215` am 15. Dezember 2026 im chinesischen Ark-Veröffentlichungsverzeichnis als erstes Modell der Coze-Reihe geführt. Der Katalog nennt unter anderem Funktionsaufrufe und strukturierte Ausgaben. Das beschreibt eine Modellkennung beim API-Anbieter. Die Coze-Dokumentation beschreibt dagegen, wie ein Team ein Modell für einen Agenten oder einen Arbeitsschritt auswählt. Dieser Unterschied ist wichtig: Eine neue Modellkennung in Ark bedeutet noch keine Änderung im bereits veröffentlichten Agenten. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die chinesische Plattformdokumentation unterscheidet zwischen von Coze angebotenen Modelloptionen und zusätzlich angebundenen Ark-Modellen. Für Ark-Anbindungen an bestimmte Unternehmenskonten beschreibt sie Berechtigungen und eine Auswahl von Inferenzendpunkten. Daraus lässt sich der allgemeine Integrationsweg entnehmen. Die geöffnete Anleitung bestätigt jedoch nicht, dass jede Organisation die neue Turbo-Kennung in ihrem Menü auswählen kann. Der Stand hier ist ein belegter Katalogeintrag in Peking, keine geprüfte Freischaltung in einem Coze-Konto. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Endpunktwechsel allein nicht genügt"
+    },
+    {
+      "t": "p",
+      "x": "Die Coze-Anleitung zur Ark-Anbindung nennt eine konkrete Stolperfalle: Für die Aktualisierung einer bereits eingebundenen Modellversion soll ein neuer Inferenzendpunkt erstellt werden. Wenn eine Organisation die Version nur am bestehenden Endpunkt in Ark tauscht, wird dieser Wechsel laut Anleitung in Coze nicht wirksam. Die Regel betrifft den dort beschriebenen Integrationsweg, nicht jede API-Anwendung und auch nicht automatisch alle Produkte unter dem Coze-Namen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Vor einem Modellwechsel ist deshalb eine Bestandsaufnahme nützlich: Welche Schritte wählen eine Modelloption direkt, welche referenzieren einen angebundenen Endpunkt, und wer darf die Einstellung ändern? Besonders bei mehreren Arbeitsbereichen ist der Anzeigename allein kein zuverlässiger Nachweis für die tatsächlich konfigurierte Version. Für die Abnahme zählen die gespeicherte Zuordnung pro Schritt und ein klarer Weg zurück zum bisherigen Stand. Das gilt auch, wenn nur ein Schritt im Ablauf betroffen ist und alle übrigen gleich bleiben sollen."
+    },
+    {
+      "t": "h2",
+      "x": "Die Übergabe zwischen zwei Schritten ist der eigentliche Test"
+    },
+    {
+      "t": "p",
+      "x": "Ein praktischer Fall ist ein interner Ablauf, der aus einer freigegebenen Produktbeschreibung eine Kategorie und eine kurze Begründung erzeugt. Im Modellknoten kann die neue Antwort für sich betrachtet plausibel sein. Wenn der folgende Schritt aber eine feste Kategorienliste oder ein bestimmtes leeres Feld erwartet, kann dieselbe Antwort den Ablauf brechen. Deshalb gehört zur Prüfung, ob nicht nur der Text, sondern auch die Datenübergabe und die Behandlung von Grenzfällen funktionieren. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Der Ark-Katalog kennzeichnet strukturierte Ausgaben als Beta, und die Responses-Anleitung warnt vor schwankender Verfügbarkeit. Eine gültige JSON-Struktur ersetzt zudem keine fachliche Prüfung. Eine falsche Produktkategorie kann formal korrekt sein. Für den eigenen Ablauf lassen sich die Prüfkriterien trennen: korrektes Format, erlaubte Kategorie, passende Begründung und ein definierter Umgang mit fehlenden Angaben. Erst diese Kombination zeigt, ob die Umstellung den Arbeitsablauf stabil lässt. [2][6]"
+    },
+    {
+      "t": "p",
+      "x": "Die Umstellung braucht außerdem einen klaren Fehlerpfad. Wenn das Modell eine Kategorie außerhalb der erlaubten Liste liefert, sollte der folgende Schritt den Datensatz zur Sichtung markieren, statt ihn still in die nächstbeste Kategorie einzuordnen. Für die Freigabe bietet sich ein Vergleich der alten und neuen Version mit derselben Eingabeliste an: gewöhnliche Fälle, fehlende Angaben und widersprüchliche Beschreibungen. So wird sichtbar, ob der neue Schritt mehr brauchbare Fälle liefert oder bloß mehr Prüfarbeit verschiebt."
+    },
+    {
+      "t": "h2",
+      "x": "Was Coze-Teams aus dem Start ableiten können"
+    },
+    {
+      "t": "p",
+      "x": "Interessant ist die neue Modelloption für Teams, die ohnehin mit Ark-Endpunkten arbeiten und einen geeigneten Schritt vergleichen wollen. Für Teams ohne belegten Zugriff ist sie vorerst kein Release-Versprechen für ihren Arbeitsbereich. Wir haben keine Anmeldung, Freischaltung oder Modellabfrage durchgeführt. Der chinesische Ark-Eintrag bestätigt weder die Verfügbarkeit in BytePlus noch eine Version in internationalen Coze-Oberflächen. Er zeigt auch keine Gleichheit mit Seed-Gewichten. Die entscheidende Trennung bleibt: Ein Anbieter kann ein Modell veröffentlichen, ohne dass es damit in einem bestehenden Workflow ausgewählt, eingebunden oder geprüft ist. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem internen Vergleich sollte außerdem feststehen, welcher Folgeschritt das Ergebnis empfängt. Läuft der Test nur bis zur Ausgabe des Modellknotens, bleibt der wichtigste Teil der Umstellung ungeprüft."
+    },
+    {
+      "t": "p",
+      "x": "Modell-ID, Zugang und Tarife im [Modellporträt](/ki-modelle/coze-2-2-turbo)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellveröffentlichungen: Dezember 2026",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Modellliste",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Coze: Angebot und Herkunft der Modelldienste",
+      "publisher": "Coze China",
+      "url": "https://docs.coze.cn/api/open/docs/guides/model_service",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Coze: Ark-Modelle anbinden und aktualisieren",
+      "publisher": "Coze China",
+      "url": "https://docs.coze.cn/guides_ark_model",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Coze: Modellknoten im Low-Code-Workflow",
+      "publisher": "Coze China",
+      "url": "https://docs.coze.cn/guides_llm_node",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Strukturierte Ausgaben in der Responses API (Beta)",
+      "publisher": "Volcano Engine, Ark (Peking)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/responses-api-structured-output",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "related": [
+    "content-workflows-llm",
+    "function-calling-praxis",
+    "agenten-architekturen"
+  ]
+}
