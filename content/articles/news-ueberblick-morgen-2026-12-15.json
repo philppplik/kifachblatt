@@ -1,0 +1,136 @@
+{
+ "slug": "news-ueberblick-morgen-2026-12-15",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2026-12-15T06:50:00+01:00",
+ "modified": "2026-12-15T06:50:00+01:00",
+ "author": "philipp-paulik",
+ "sources": [
+  {
+   "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+   "publisher": "arXiv; Qwen-Image Team (keine Affiliation gedruckt)",
+   "url": "https://arxiv.org/abs/2612.18943",
+   "accessed": "2026-12-15"
+  },
+  {
+   "title": "Looking Without Seeing: Visual Grounding Is Frozen at the Prompt in Vision-Language Models",
+   "publisher": "arXiv; Mahyar Ghazanfari, Milad Heidari Sorkhehdizaj, Peng Wei (The George Washington University; University of Southern California)",
+   "url": "https://arxiv.org/abs/2612.18988",
+   "accessed": "2026-12-15"
+  },
+  {
+   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+   "publisher": "arXiv; João Viterbo Vieira, José P. Carvalho, A. Pedro Aguiar (University of Porto)",
+   "url": "https://arxiv.org/abs/2612.19018",
+   "accessed": "2026-12-15"
+  }
+ ],
+ "tags": [
+  "Forschung",
+  "Bilderzeugung",
+  "Vision-Sprach-Modelle",
+  "Gedächtnis",
+  "arXiv"
+ ],
+ "dek": "Drei Preprints zu einem offenen Bildmodell von Qwen, zur Frage, wann Vision-Sprach-Modelle Bilder lesen, und zu evolutionär gesuchtem Gedächtnis für LLMs.",
+ "key_takeaways": [
+  "Laut Preprint führt Qwen-Image-2.1 als offenes Modell die LMArena-Ranglisten für Text-zu-Bild und Einzelbild-Bearbeitung an (Elo-Abruf 2. November 2026) und senkt die Latenz bei acht Referenzbildern von 250,3 auf 37,4 Sekunden (40 Sampleschritte, NVIDIA H800). [1]",
+  "Laut Preprint sichern Vision-Sprach-Modelle im Mittel 87 Prozent des Genauigkeitsgewinns durch ein Bild schon beim Lesen des Prompts (zehn Modelle, 24.410 Testpunkte, Intervall 84 bis 91 Prozent). [2] Bei ausführlichen Bildbeschreibungen bleibt nur etwa ein Drittel des Gewinns ohne erneutes Hinsehen erhalten. [2]",
+  "Laut Preprint steigert HarnessKG mit einem evolutionär gesuchten Hypergraph-Gedächtnis ein eingefrorenes Modell von 29,3 auf 54,0 Prozent im Drei-Benchmark-Schnitt und überträgt das Gedächtnis unverändert auf ein zweites Modell (32,1 auf 59,0 Prozent). [3]"
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 15. Dezember 2026, 06:37 Uhr. Drei neue Preprints: Das Qwen-Image-Team stellt ein offenes Bildmodell vor, das Erzeugung, Bearbeitung und Transparenz in einem Ansatz bündelt [1], eine Analyse zeigt, wie früh Vision-Sprach-Modelle ihr Wissen über ein Bild festlegen [2], und HarnessKG lässt ein Sprachmodell sein externes Gedächtnis als Hypergraph evolutionär entwickeln [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Qwen-Image-2.1: Ein offenes Modell für drei Bildaufgaben"
+  },
+  {
+   "t": "callout",
+   "title": "Platz eins unter offenen Modellen in der LMArena",
+   "x": "Laut Preprint führt Qwen-Image-2.1 in der LMArena bei Text-zu-Bild und bei der Bearbeitung einzelner Bilder unter den Open-Source-Modellen, im Gesamtranking und in allen sieben Kategorien (Elo-Abruf am 2. November 2026). [1] An geschlossene Systeme wie GPT Image 2 reicht es dort und auf den Eigenbenchmarks des Teams nicht heran. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Das Modell fasst Text-zu-Bild-Erzeugung, Bearbeitung mit einem oder mehreren Referenzbildern und die Erzeugung transparenter Bilder in einem einzigen Ansatz zusammen. [1] Kern sind ein Diffusions-Transformer mit 7 Milliarden Parametern, der Textkodierer Qwen3-VL-8B und zwei aufeinander abgestimmte Autoencoder für RGB- und RGBA-Bilder. [1] Weil beide denselben Latentraum teilen, kann das in RGB trainierte Modell den RGBA-Dekoder ohne Nachtraining nutzen. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Auf dem hauseigenen Qwen-Image-Bench erreicht Qwen-Image-2.1 laut Preprint 60,28 Punkte, 2,21 mehr als das beste getestete offene Vergleichsmodell MOSS-Image-SFT mit 58,07; GPT Image 2 liegt mit 64,69 vorn. [1] Bei der Mehrbild-Bearbeitung auf MDMR-Bench kommt es auf 86,8 Punkte, Rang zwei hinter GPT Image 2 mit 88,8, mit den besten Werten aller getesteten Modelle bei Befolgung (92,8) und Sparsamkeit der Eingriffe (86,5). [1] Bei transparenter Erzeugung stehen auf GenEval 0,89 Punkte (bisher bester Wert 0,79 von Qwen-Image-Layered 1.5) und bei transparenter Bearbeitung 8,78 auf TransEdit-Bench. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Für mehr Tempo setzt das Team auf hybride kausale Aufmerksamkeit und einen wiederverwendeten KV-Cache: Bei acht Referenzbildern derselben Auflösung sinkt die Ende-zu-Ende-Latenz nach Angaben des Preprints von 250,3 Sekunden mit voller Aufmerksamkeit und 198,9 Sekunden mit kausaler Aufmerksamkeit ohne Cache auf 37,4 Sekunden mit Cache, gemessen mit 40 Sampleschritten auf einer NVIDIA H800. [1] Gewichte und Code sind über Hugging Face, ModelScope und GitHub verlinkt; eine Modelllizenz nennt der Preprint nicht. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Wann Vision-Sprach-Modelle das Bild wirklich lesen"
+  },
+  {
+   "t": "callout",
+   "title": "87 Prozent des Bildgewinns stecken schon im Prompt",
+   "x": "Über zehn Modelle von 2 bis 32 Milliarden Parametern und 24.410 Testpunkte hinweg waren laut Preprint im Mittel 87 Prozent des Genauigkeitsgewinns durch das Bild schon gesichert, nachdem nur der Prompt es gelesen hatte (Konfidenzintervall 84 bis 91 Prozent). [2]"
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren der George Washington University und der University of Southern California kappen gezielt die Aufmerksamkeit auf die Bild-Token: einmal während des Prompts, einmal erst während der Antwortgenerierung. [2] Das Prompt-Blinding senkt die gepoolte Treffergenauigkeit von 52,7 auf 33,6 Prozent; das Generation-Blinding kostet im Mittel nur 2,3 Punkte. [2]"
+  },
+  {
+   "t": "p",
+   "x": "Die Antworten ändern sich trotzdem: 34 Prozent aller Antworten kippen ohne Bildzugriff während der Generierung, doch von den entscheidenden Wechseln verschlechtern 54 Prozent die Antwort und 46 Prozent verbessern sie. [2] Beim Prompt-Blinding sind 73 Prozent der entscheidenden Wechsel Verschlechterungen. [2] Ein Tausch gegen die Schlüssel und Werte eines anderen Bildes kostet auf MMStar 4,5 Punkte, mehr als das Entfernen mit 2,1 Punkten: Die Modelle verarbeiten also, was sie während der Generierung lesen, der Inhalt steht nur meist schon im Prompt. [2]"
+  },
+  {
+   "t": "p",
+   "x": "Der Grad der Redundanz hängt vom Ausgabeformat ab: Auf denselben A-OKVQA-Fragen bleiben bei Multiple Choice rund 100 Prozent des Gewinns am Prompt erhalten, bei freien Kurzantworten 83 Prozent in Modellen mit 7 bis 8 Milliarden Parametern und bis zu 95 Prozent bei 14 Milliarden, bei ausführlichen Beschreibungen nur etwa ein Drittel. [2] Beim Bildbeschreiben vervierfacht sich die Objekt-Halluzination im Mittel. [2] Praktisch: Wer die Bild-Schlüssel nach dem Prompt aus dem KV-Cache entfernt, gibt laut Preprint 69 Prozent des Decoding-Cache frei und verliert 2,1 Punkte Genauigkeit. [2] Die Autoren weisen selbst darauf hin, dass Video, Mehrbild-Eingaben und Ja-oder-Nein-Abfragen ungetestet bleiben und ihre Mechanik-Analysen auf sechs Modelle von 2 bis 8 Milliarden Parametern aus zwei Familien beschränkt sind. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "HarnessKG: Ein Hypergraph als lernendes Gedächtnis"
+  },
+  {
+   "t": "callout",
+   "title": "Bester Schnitt unter den nachgebauten Harness-Optimierern",
+   "x": "Auf drei Benchmarks (Krankheitserkennung S2D, Retrosynthese USPTO-50k, LawBench) kommt HarnessKG laut Preprint im Mittel auf 54,0 Prozent Treffergenauigkeit, vor MCE mit 51,4, Meta-Harness mit 51,7 (ein Seed) und ACE mit 42,6. [3] Gegenüber ACE beträgt der Abstand 11,4 Punkte (Intervall 8,1 bis 14,8); gegenüber MCE sind zwei der drei Aufgaben statistisch unentschieden, und den Gesamtvorsprung von 2,6 Punkten erheben die Autoren ausdrücklich nicht zur Behauptung. [3]"
+  },
+  {
+   "t": "p",
+   "x": "Ein Buildermodell (Claude Sonnet 5) schreibt aus Trainingsdaten eine typisierte Spezifikation, ein deterministischer Compiler baut daraus einen Hypergraph, und eine evolutionäre Suche bewertet die Kandidaten über die Vorhersagen des eingefrorenen Ausführungsmodells gpt-oss-120b auf Validierungsdaten. [3] Testdaten bleiben unberührt, bis das gewählte Gedächtnis eingefroren ist. [3]"
+  },
+  {
+   "t": "p",
+   "x": "Gegenüber dem Modell ohne Gedächtnis (29,3 Prozent im Mittel) sind das 24,7 Punkte mehr. [3] Im Vergleich klassischer Retriever liegt BM25 mit 45,6 Prozent vorn, HarnessKG kommt mit 55,9 Prozent auf den besten Wert jeder Aufgabe; die Suche selbst steuert gegenüber der Anfangsgeneration 3,9 Punkte bei nahezu gleichem Kontextumfang bei (4,30k statt 4,34k Token) und korrigiert bei 412 gemeinsamen Testpunkten 29 Antworten, während 13 kippen. [3] Eine Textvariante desselben Gedächtnisses ohne Hypergraph verliert im Mittel 6,3 Punkte. [3]"
+  },
+  {
+   "t": "p",
+   "x": "Unverändert auf ein zweites eingefrorenes Modell (DeepSeek-V4-Flash) übertragen, hebt das Gedächtnis dessen Schnitt von 32,1 auf 59,0 Prozent, in jeder Aufgabe und jedem Seed; bei LawBench steigt das Mikro-F1 von 0,239 auf 0,728. [3] Grenzen nennen die Autoren: nur drei Seeds auf einer Serving-Lane, ein proprietärer Builder, und der Vorteil gegenüber MCE bleibt auf zwei Aufgaben unaufgelöst; zudem optimierten die nachgebauten Vergleichsmethoden mit dem stärkeren Claude Opus 4.8, was den Baselines nützt. [3]"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist Qwen-Image-2.1 damit das beste Bildmodell überhaupt?",
+   "a": "Nein. Auf den drei genannten Raster-Benchmarks bleibt GPT Image 2 vorn, etwa mit 64,69 gegenüber 60,28 Punkten auf Qwen-Image-Bench. [1] Die Spitzenwerte des Preprints beziehen sich auf den Vergleich unter Open-Source-Modellen. [1]"
+  },
+  {
+   "q": "Brauchen Vision-Sprach-Modelle das Bild während der Antwort gar nicht mehr?",
+   "a": "Das hängt von der Aufgabe ab. Bei Multiple-Choice-Fragen blieb der Gewinn fast vollständig erhalten, bei ausführlichen Beschreibungen ging ohne Bildzugriff etwa zwei Drittel verloren, und die Objekt-Halluzination vervierfachte sich im Mittel. [2]"
+  },
+  {
+   "q": "Lernt HarnessKG neue Modellgewichte?",
+   "a": "Nein. Das Ausführungsmodell bleibt eingefroren; verändert wird nur das externe Gedächtnis, ein Hypergraph, dessen Kandidaten anhand von Validierungstreffern ausgewählt werden. [3]"
+  }
+ ],
+ "title": "Preprints: Qwen-Image-2.1, VLM-Grounding, Hypergraph-Gedächtnis",
+ "hero": {
+  "alt": "Balken zeigen den Anteil des Bildgewinns, der schon am Prompt gesichert ist (A-OKVQA, Modelle mit 7 bis 8 Milliarden Parametern): Multiple Choice 100 Prozent, freie Antwort 83 Prozent, Bildunterschrift 58 Prozent, ausführliche Beschreibung 36 Prozent. [2]",
+  "caption": "VLM-Preprint: Anteil des am Prompt gesicherten Bildgewinns nach Ausgabeformat, Modelle mit 7 bis 8 Milliarden Parametern. [2]",
+  "credit": "Eigene Grafik",
+  "ai_generated": false
+ },
+ "related": [
+  "bildverstaendnis-praxis",
+  "moss-image-4step-lora-analyse"
+ ]
+}
