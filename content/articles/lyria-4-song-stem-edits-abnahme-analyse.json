@@ -1,0 +1,123 @@
+{
+  "slug": "lyria-4-song-stem-edits-abnahme-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Lyria 4: Wie man gezielte Song-Edits abnimmt",
+  "dek": "Lyria 4 bearbeitet einzelne Abschnitte und Instrumentenspuren über mehrere Schritte. Für die Freigabe zählt auch, was sich außerhalb des Ziels ändert.",
+  "published": "2026-12-15T19:05:00+01:00",
+  "modified": "2026-12-15T19:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Lyria 4",
+    "Musik-KI",
+    "Audiobearbeitung",
+    "Stem-Editing",
+    "Produktionsprüfung"
+  ],
+  "key_takeaways": [
+    "Ein Zeitfenster und eine musikalische Spur sind verschiedene Ziele für einen Edit. [2]",
+    "Google dokumentiert einen Stereo-Track pro Aufruf, kein Paket aller Einzelspuren. [2]",
+    "Für eine Bearbeitungskette sind der Ausgangsstand und der Unterschied zur Vorgängerversion getrennt zu prüfen. [2][4]"
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Ein farbig markierter Abschnitt zwischen zwei unveränderten Abschnitten einer schematischen Tonspur.",
+    "caption": "Schematische Illustration: Geprüft werden der Zielabschnitt, die Übergänge und die übrige Spur.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Lyria 4 kann einzelne Zeitfenster neu erzeugen und jeweils eine Instrumenten- oder Gesangsspur ändern. Die API liefert pro Schritt einen Stereo-Track, kein Paket separater Spuren. Für die Abnahme reicht es nicht, die gewünschte Änderung zu hören. Geprüft werden müssen auch Übergänge und Passagen, die laut Auftrag unangetastet bleiben sollen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zeitfenster und musikalische Ebene sind zwei Ziele"
+    },
+    {
+      "t": "p",
+      "x": "Google dokumentiert für Lyria 4 lokale Bearbeitungen nach Zeitfenster, Abschnittsname oder Liedtext. Ein Auftrag kann etwa nur die zweite Strophe betreffen. Beim sogenannten Inpainting soll ein vorhandenes Stück der Aufnahme ersetzt werden. Verlängern oder Voranstellen ist etwas anderes: Neue Musik kommt vor oder hinter die vorhandene Aufnahme, und beim Voranstellen verschieben sich deren Zeitmarken. Ob der Rest wie beschrieben erhalten bleibt, haben wir nicht getestet. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Stem ist eine musikalische Ebene wie Bass, Schlagzeug, Gesang oder Gitarre. Google beschreibt einen gezielten Edit, keinen Mehrspurexport: Lyria 4 soll pro Aufruf eine Spur isolieren, entfernen, ergänzen oder tauschen können. Jede Antwort enthält laut Anleitung einen Stereo-Track. Wer ein Archiv mit sämtlichen separaten Einzelspuren erwartet, sollte die Fähigkeit zum gezielten Edit nicht damit verwechseln. Bei zwei Änderungen an unterschiedlichen Spuren sieht Google verkettete Aufrufe vor. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Den Ausgangspunkt jedes Versuchs festhalten"
+    },
+    {
+      "t": "p",
+      "x": "Für mehrere Schritte kann die Interactions API die Kennung eines früheren Aufrufs als Ausgangspunkt verwenden. Google dokumentiert damit sowohl eine Kette als auch Verzweigungen von einem früheren Stand. Alternativ nennt der Hersteller für generateContent die Rückgabe einer verschlüsselten Signatur, die bei der nächsten Bearbeitung mitgegeben wird. In beiden Fällen ist eine neue Bearbeitungsanweisung kein Ersatz für die Zuordnung zum richtigen Ausgangsmaterial. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Ein brauchbarer Test hält deshalb die erste Version als Hörreferenz fest. Für zwei alternative Bassänderungen sollten beide Varianten vom selben Stand abzweigen. Beim absichtlichen Aufbau mehrerer Schritte geht Variante zwei stattdessen von der angenommenen ersten Änderung aus. Man kann danach sowohl den unmittelbaren Vorgänger als auch die ursprüngliche Fassung abhören. So lässt sich feststellen, ob ein späterer Eingriff eine zuvor abgenommene Änderung wieder verschoben hat."
+    },
+    {
+      "t": "h2",
+      "x": "Die gewünschte Änderung ist nur eine Hälfte der Abnahme"
+    },
+    {
+      "t": "p",
+      "x": "Für eine konkret begrenzte Änderung wie „Bass im zweiten Refrain leiser“ sollten drei Bereiche getrennt geprüft werden: die Zielpassage, die beiden Übergänge und ein Abschnitt außerhalb des Ziels. Das lässt sich auch ohne getrennte Einzelspuren hören. Der Bass soll an der vorgesehenen Stelle zurücktreten, Gesang und Schlagzeug sollen dort nicht unbeabsichtigt wechseln. Vor und nach dem Refrain fällt auf, ob ein Takt verloren geht, der Pegel springt oder der Einsatz verrutscht."
+    },
+    {
+      "t": "p",
+      "x": "Beim Voranstellen neuer Musik wäre ein Vergleich an starren Zeitmarken dagegen falsch. Erst nachdem beide Fassungen am Beginn des ursprünglichen Materials ausgerichtet sind, kann man beurteilen, ob eine alte Passage verändert wurde. Auch ein ungleicher Wiedergabepegel kann täuschen: Die lautere Variante wirkt beim schnellen Umschalten leicht kräftiger, ohne den Auftrag besser zu erfüllen. Für einen Vergleich sollten deshalb die Hörbedingungen und die jeweils geprüfte Zeitlage mit festgehalten werden."
+    },
+    {
+      "t": "p",
+      "x": "Zum Protokoll gehören der Stand vor dem Eingriff, die genaue Anweisung, die betroffene Zeitspanne und die Entscheidung mit Begründung. Führt ein Eingriff versehentlich zu einem neuen Aufbau, würde die Kette sonst auf diesem falschen Stand weiterlaufen. Ein verworfener Bearbeitungsschritt bleibt ein verworfener Versuch, kein Eingang für die nächste Änderung."
+    },
+    {
+      "t": "h2",
+      "x": "Ein abgelaufener Entwurf ist keine schlechtere Bearbeitung"
+    },
+    {
+      "t": "p",
+      "x": "Die Verknüpfung über previous_interaction_id setzt gespeicherte Interaktionen voraus. Laut Musikleitfaden scheitern Folgeaufrufe, wenn eine frühere Instrumentalreferenz über die Files API eingebunden wurde und diese Datei nach 48 Stunden abläuft. Die allgemeine Interactions-Dokumentation beschreibt außerdem einstellbare Aufbewahrungszeiten für bezahlte Projekte. Ein redaktioneller Prüfplan sollte daher getrennt erfassen, ob der alte Stand nicht mehr abrufbar war oder ob ein erfolgreich gerenderter neuer Stand die musikalische Abnahme verfehlt hat. [2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Der API-Start belegt verfügbare Edit-Anweisungen, aber keine Trefferquote und keine bitgenaue Gleichheit außerhalb des bearbeiteten Abschnitts. Wir haben keine Modellaufrufe durchgeführt. Die Abnahmefrage bleibt für jedes Projekt gleich: Ist die gewünschte Änderung hörbar, und kann der restliche Song stehenbleiben? Bei einer Folge von Änderungen gehört diese Prüfung nach jedem angenommenen Schritt dazu, nicht erst beim letzten Export."
+    },
+    {
+      "t": "p",
+      "x": "Zugang, Formate und Grenzen im [Modellporträt zu Lyria 4](/ki-modelle/lyria-4)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemini API: Changelog vom 15. Dezember 2026",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "publisher": "Google AI for Developers",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Gemini API: Musik mit Lyria erzeugen und bearbeiten",
+      "url": "https://ai.google.dev/gemini-api/docs/music-generation",
+      "publisher": "Google AI for Developers",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Gemini API: Modellkarte Lyria 4",
+      "url": "https://ai.google.dev/gemini-api/docs/models/lyria-4",
+      "publisher": "Google AI for Developers",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Gemini API: Interactions, Verkettung und Aufbewahrung",
+      "url": "https://ai.google.dev/gemini-api/docs/interactions",
+      "publisher": "Google AI for Developers",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "related": [
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "kling-4-5-preview-kontinuitaet-evaluation-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
