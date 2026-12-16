@@ -1,0 +1,112 @@
+{
+ "slug": "gemini-live-duplex-1-betriebsgrenzen-analyse",
+ "lang": "de",
+ "section": "praxis",
+ "type": "analysis",
+ "title": "Gemini Live Duplex 1: Betriebsgrenzen mitzählen",
+ "dek": "Duplex 1 kann hören, sehen und sprechen zugleich. Die Dokumentation begrenzt Quote, Sitzungen und Einsatzfeld. Diese Grenzen gehören in die Planung.",
+ "published": "2026-12-16T21:20:00+01:00",
+ "modified": "2026-12-16T21:20:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Gemini Live Duplex 1",
+  "Gemini Live 1",
+  "API-Zugang",
+  "Sprachmodelle"
+ ],
+ "key_takeaways": [
+  "Live 1 ist allgemein verfügbar. Duplex 1 ist Beta: AI Studio verlangt einen bezahlten Schlüssel, die API bietet eine begrenzte Gratis-Testquote. [2][3]",
+  "Google schreibt ausdrücklich: nicht für Anwendungen mit Dauerbetrieb. [2]",
+  "Kapazität mit den dokumentierten Obergrenzen planen, nicht mit dem Bild aus der Ankündigung."
+ ],
+ "hero": {
+  "alt": "Gegenüberstellung der dokumentierten Zugänge und Grenzen von Gemini Live 1 und Gemini Live Duplex 1.",
+  "caption": "Gegenüberstellung der dokumentierten Zugänge und Grenzen von Gemini Live 1 und Gemini Live Duplex 1.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "callout",
+   "title": "Kurzantwort",
+   "x": "Gemini Live Duplex 1 verarbeitet Sprache und Videobilder auf einer durchgehenden Zeitachse. Der Zugang ist aber eine Beta: bezahlter Schlüssel in AI Studio, begrenzte Gratisquote in der API, gestaffelte Obergrenzen für gleichzeitige Sitzungen und ausdrücklich kein Dauerbetrieb. Diese Grenzen gehören in jeden Einsatzplan. [2][3]"
+  },
+  {
+   "t": "h2",
+   "x": "Zwei Modelle, zwei Zugangswege"
+  },
+  {
+   "t": "p",
+   "x": "Die beiden neuen Modelle stehen nicht gleichberechtigt nebeneinander. Gemini Live 1 ist laut den Release Notes allgemein verfügbar, im kostenlosen wie im bezahlten Kontingent der Gemini API. Es läuft über die Live Interactions API per WebRTC oder WebSocket und zusätzlich über BidiGenerateContent, die bisherige WebSocket-Schnittstelle. Google nennt mehr als 70 Sprachen, über 2000 Stimmvorlagen und 128K Kontext. In der Gemini-App rollt das Modell auf Mobilgeräten aus. [1][2][3]"
+  },
+  {
+   "t": "p",
+   "x": "Gemini Live Duplex 1 dagegen erscheint als v1beta und nur über die Live Interactions API. Wer es in Google AI Studio ausprobieren will, braucht einen bezahlten API-Schlüssel; in der Gemini API gibt es eine begrenzte Gratisquote zum Testen. BidiGenerateContent steht für dieses Modell nicht zur Verfügung. Wer also eine bestehende Integration auf der alten Schnittstelle hat, kann Duplex 1 dort nicht einfach als Modellnamen eintragen. [2][3]"
+  },
+  {
+   "t": "p",
+   "x": "Technisch hängt der neue Zugang an der Live Interactions API: Echtzeit-Streams laufen über WebRTC und WebSocket, mit sitzungsbezogenen, kurzlebigen Zugriffstoken und einem eigenen Transport in der Bibliothek @google/genai. Das ist mehr als ein neuer Modellname. Wer Duplex 1 testen will, baut an dieser Schnittstelle, und wer später auf Gemini Live 1 umstellt, kann denselben Weg weiter nutzen. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was full duplex dokumentiert bedeutet"
+  },
+  {
+   "t": "p",
+   "x": "Die Modelldokumentation beschreibt überlappende Sprache, Zuhörsignale, ein sauberes Hereinreden und ein fortlaufendes Videobild mit einem Bild pro Sekunde. Langsame Änderungen an einer Skizze oder am Bildschirm eignen sich eher als Testfall als schnelle Bewegungen. Zwischen zwei übertragenen Bildern kann eine Veränderung unbemerkt bleiben. Wer Szenen mit schneller Bewegung auswerten will, sollte diese Zahl vor der Planung im eigenen Aufbau nachprüfen. Optimiert ist das Modell vorrangig für Englisch; zu anderen Sprachen weist die Dokumentation auf mögliche Unterschiede hin. [3]"
+  },
+  {
+   "t": "p",
+   "x": "Der Ankündigungstext beschreibt das Modell als Gesprächspartner, der mitten im Satz widersprechen kann. Diese Eigenschaft ist in einer Beta zugleich ein Prüfpunkt: Wann ist ein Hereinreden hilfreich, wann stört es? Ein Team, das Duplex 1 in einem echten Ablauf testet, sollte solche Fälle protokollieren, statt nur die gelungenen Beispiele aus der Vorstellung zu wiederholen. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Dokumentierte Grenzen ernst nehmen"
+  },
+  {
+   "t": "p",
+   "x": "Die Release Notes nennen gestaffelte Obergrenzen für gleichzeitige Sitzungen und den ausdrücklichen Hinweis, das Modell sei nicht für Anwendungen mit Dauerbetrieb gedacht. Für eine Abnahme bietet sich deshalb ein klar begrenzter Ablauf an: Sitzungsbeginn, definierte Aufgabe, Sitzungsende. Misslingt der Aufbau bei voller Auslastung, muss die Anwendung diesen Fall sichtbar behandeln, statt eine unbemerkte Warteschlange zu erzeugen. [2]"
+  },
+  {
+   "t": "p",
+   "x": "Für Gemini Live 1 gilt das nicht in dieser Form, doch auch dort gehören die dokumentierten Ratenlimits in die Rechnung. Wer eine Sprachanwendung mit vielen gleichzeitigen Anrufern plant, muss die Staffelung der eigenen Stufe kennen. Eine allgemeine Verfügbarkeit bedeutet Zugang, nicht unbegrenzte Kapazität. [2] In der Ankündigung steht außerdem ein Rabatt von 95 Prozent auf zwischengespeicherte Eingabetokens bei beiden Modellen. Für lange, mehrgeschichtige Sprachsitzungen kann das die Kostenrechnung verändern. Es bleibt eine Herstellerangabe aus der Startwoche; die tatsächlichen Konditionen stehen auf der Preisseite und können sich ändern. [1][2]"
+  },
+  {
+   "t": "p",
+   "x": "Für einen Vergleich können Teams denselben Gesprächsablauf in beiden Modellen testen und zwischen Verbindungsabbruch und missverstandener Aufgabe unterscheiden. Zusätzlich sollten sie mehrere erlaubte Sitzungen gleichzeitig starten und prüfen, ob die Anwendung bei Erreichen der Grenze verständlich reagiert. Das liefert zwei Antworten: Kommt das Modell im Gespräch zurecht, und kann der Dienst die erwartete Zahl an Gesprächen tragen?"
+  },
+  {
+   "t": "h2",
+   "x": "Der Vorgänger bleibt, die Wahl zählt"
+  },
+  {
+   "t": "p",
+   "x": "Gemini 4 Live bleibt laut den Release Notes aktiv, ein Abschaltungsdatum ist für bestehende BidiGenerateContent-Integrationen nicht angekündigt. Niemand muss also über Nacht umstellen. Wer neu baut, wählt zwischen einem allgemein verfügbaren Modell auf zwei Schnittstellen und einer Beta auf einer neuen Schnittstelle mit engeren Grenzen. Diese Entscheidung gehört anhand der dokumentierten Bedingungen getroffen, nicht anhand der Reihenfolge in der Ankündigung. Wir haben keine eigene Sitzung mit den Modellen geführt. [1][2][3]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Google: Startmeldung zu Gemini Live 1 und Gemini Live Duplex 1",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "accessed": "2026-12-16"
+  },
+  {
+   "title": "Gemini API: Release Notes",
+   "publisher": "Google",
+   "url": "https://ai.google.dev/gemini-api/docs/changelog",
+   "accessed": "2026-12-16"
+  },
+  {
+   "title": "Gemini API: Modelle",
+   "publisher": "Google",
+   "url": "https://ai.google.dev/gemini-api/docs/models",
+   "accessed": "2026-12-16"
+  }
+ ],
+ "related": [
+  "api-preise-vergleichen",
+  "function-calling-praxis",
+  "gemini-decision-2-konfidenz-schwellen-analyse"
+ ]
+}
