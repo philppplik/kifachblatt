@@ -2,6 +2,26 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "nem35decision-nvfp4": {
+      "title": "NVIDIA: Modellkarte des NVFP4-Checkpoints",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    },
+    "nem35decision-release": {
+      "title": "NVIDIA: Ankündigung",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "accessed": "2026-12-16"
+    },
+    "nem35decision-preview": {
+      "title": "NVIDIA: API-Katalog und Preview-Modellkarte",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "accessed": "2026-12-16"
+    },
+    "nem35decision-bf16": {
+      "title": "NVIDIA: BF16-Checkpoint",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "accessed": "2026-12-16"
+    },
     "happyoyster15-release": {
       "title": "Alibaba Cloud: Ankündigung von HappyOyster 1.5",
       "url": "https://www.alibabacloud.com/blog/alibaba-unveils-happyoyster-1-5-world-model-and-qwen-audio-3-1-live-voice-model_603892",
@@ -3192,6 +3212,86 @@
     }
   ],
   "models": [
+    {
+      "slug": "nvidia-nemotron-3-5-decision-8b",
+      "name": "NVIDIA Nemotron 3.5 Decision 8B",
+      "company": "nvidia",
+      "initials": "ND",
+      "summary": "Spezialmodell von NVIDIA für Auswahlfragen, Ja oder Nein und geordnete Bewertungsskalen. Es gibt Wahrscheinlichkeiten statt frei formuliertem Text zurück.",
+      "detail": "NVIDIA bietet BF16 und einen gemischtpräzisen NVFP4-Checkpoint an. Die Modellkarte nennt bis zu 131.072 Tokens pro Lesevorgang einschließlich Zustand, Fragen, Optionen und Vorlagen. Server können niedrigere Grenzen setzen. Die gemeinsame Verarbeitung mehrerer Fragen kann Antworten gegenüber der Einzelverarbeitung verändern.",
+      "access": "Gewichte für BF16 und NVFP4 sind separat verlinkt. NVIDIA dokumentiert nvidia/nemotron-3.5-decision-8b als Modellkennung einer gehosteten Vorschau; dafür ist ein freigeschalteter API-Schlüssel nötig. Wir haben den Zugang nicht getestet.",
+      "license": "NVIDIA führt für den NVFP4-Checkpoint OpenMDW 1.1 an. Für die gehostete Vorschau gelten zusätzlich die NVIDIA API Trial Terms of Service.",
+      "limits": "Die NVFP4-Modellkarte nennt Blackwell für native FP4-Ausführung. Die ausgewiesene Konfidenz ist keine kalibrierte Trefferwahrscheinlichkeit. Angaben zum Lastverhalten hängen von Hardware, Präzision, Layout und Anfrage ab.",
+      "published": "2026-12-15",
+      "checked": "2026-12-16",
+      "sources": [
+        "nem35decision-nvfp4",
+        "nem35decision-release",
+        "nem35decision-preview",
+        "nem35decision-bf16"
+      ],
+      "facts": [
+        {
+          "label": "Eingabegrenze pro Lesevorgang",
+          "value": "Bis zu 131.072 Tokens, abhängig von der Serverkonfiguration.",
+          "source": "nem35decision-nvfp4"
+        },
+        {
+          "label": "Antwortformate",
+          "value": "Auswahl, Ja oder Nein und geordnete Bewertungsskala.",
+          "source": "nem35decision-nvfp4"
+        },
+        {
+          "label": "Gehostete Vorschau",
+          "value": "nvidia/nemotron-3.5-decision-8b, separater Vorschauzugang.",
+          "source": "nem35decision-preview"
+        },
+        {
+          "label": "BF16-Checkpoint",
+          "value": "Separater Checkpoint für BF16 und Nachtraining.",
+          "source": "nem35decision-bf16"
+        }
+      ],
+      "rich_model": {
+        "name": "NVIDIA Nemotron 3.5 Decision 8B",
+        "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+        "source": "nem35decision-preview",
+        "checked": "2026-12-16",
+        "date": "2026-12-15",
+        "headline": "Entscheidungen statt frei formuliertem Text",
+        "answer": "Spezialmodell von NVIDIA für Auswahlfragen, Ja oder Nein und geordnete Bewertungsskalen. Es gibt Wahrscheinlichkeiten statt frei formuliertem Text zurück.",
+        "technical": "NVIDIA bietet BF16 und einen gemischtpräzisen NVFP4-Checkpoint an. Die Modellkarte nennt bis zu 131.072 Tokens pro Lesevorgang einschließlich Zustand, Fragen, Optionen und Vorlagen. Server können niedrigere Grenzen setzen. Die gemeinsame Verarbeitung mehrerer Fragen kann Antworten gegenüber der Einzelverarbeitung verändern.",
+        "practical": "NVIDIA bietet BF16 und einen gemischtpräzisen NVFP4-Checkpoint an. Die Modellkarte nennt bis zu 131.072 Tokens pro Lesevorgang einschließlich Zustand, Fragen, Optionen und Vorlagen. Server können niedrigere Grenzen setzen. Die gemeinsame Verarbeitung mehrerer Fragen kann Antworten gegenüber der Einzelverarbeitung verändern.",
+        "sections": [
+          [
+            "Checkpoints und Lizenz",
+            "NVIDIA veröffentlicht getrennte BF16- und NVFP4-Checkpoints. Für NVFP4 nennt die Modellkarte OpenMDW 1.1 und Blackwell für native FP4-Ausführung."
+          ],
+          [
+            "Gehostete Vorschau",
+            "Gewichte für BF16 und NVFP4 sind separat verlinkt. NVIDIA dokumentiert nvidia/nemotron-3.5-decision-8b als Modellkennung einer gehosteten Vorschau; dafür ist ein freigeschalteter API-Schlüssel nötig. Wir haben den Zugang nicht getestet. Für den Dienst gelten die NVIDIA API Trial Terms of Service."
+          ],
+          [
+            "Einzelne oder gemeinsame Verarbeitung",
+            "Der Standard liest den Zustand für jede Frage getrennt. Im Modus für höheren Durchsatz teilen sich mehrere Fragen den Zustand. Das kann Antworten verändern."
+          ],
+          [
+            "Wie sind die Wahrscheinlichkeiten zu lesen?",
+            "NVIDIA warnt, dass die Konfidenz keine kalibrierte Trefferwahrscheinlichkeit ist. Ein Schwellenwert muss daher am vorgesehenen Einsatz geprüft werden."
+          ]
+        ],
+        "faq": [
+          [
+            "Wie viel Eingabe verarbeitet das Modell?",
+            "Laut Modellkarte bis zu 131.072 Tokens je Lesevorgang, einschließlich Zustand, Fragen, Optionen und Vorlagen. Je nach Serverkonfiguration können weniger möglich sein."
+          ],
+          [
+            "Ist die gehostete API als allgemeiner Zugang bestätigt?",
+            "NVIDIA dokumentiert sie als Vorschau mit freigeschaltetem Schlüssel. Wir haben den Zugang nicht getestet."
+          ]
+        ]
+      }
+    },
     {
       "slug": "alibaba-happyoyster-1-5",
       "name": "HappyOyster 1.5",

@@ -1,0 +1,141 @@
+{
+  "slug": "nemotron-3-5-decision-8b-lasttest-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Nemotron 3.5 Decision 8B: Was Lasttests zeigen",
+  "dek": "NVIDIA misst bei Nemotron 3.5 Decision 8B zwei Arten der Verarbeitung. Was Durchsatz und Antwortzeit zeigen und wie man die Genauigkeit getrennt prüft.",
+  "published": "2026-12-16T14:10:43+01:00",
+  "modified": "2026-12-16T14:10:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Nemotron 3.5 Decision 8B",
+    "Dynamo",
+    "Inferenz",
+    "Lasttest"
+  ],
+  "key_takeaways": [
+    "Ein Acht-Fragen-Lasttest misst etwas anderes als die Zeit einer einzelnen Entscheidung. [2][3][4]",
+    "Der NVIDIA-Vergleich auf GB300 zeigt höheren Durchsatz bei gemeinsamer Verarbeitung. [2]",
+    "Eine Umstellung muss die Qualität gesondert prüfen. [1][2]"
+  ],
+  "hero": {
+    "alt": "Schematische Illustration: Dieselben Fragen getrennt oder gemeinsam verarbeiten.",
+    "caption": "Schematische Illustration: Dieselben Fragen getrennt oder gemeinsam verarbeiten.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei Nemotron 3.5 Decision 8B kann eine Anfrage mehrere Fragen zum selben Text gemeinsam oder einzeln verarbeiten. NVIDIA misst bei gemeinsamer Verarbeitung mehr Fragen pro Sekunde. Dabei kann sich aber auch die Antwort ändern. Wer umstellt, sollte beides separat prüfen: die Zeit bis zur vollständigen Antwort und die Qualität der Entscheidungen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Entscheidung im Index ist nicht dieselbe Anfrage"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA beschreibt für Nemotron 3.5 Decision 8B zwei Modi. Standardmäßig liest das Modell den Zustand für jede Frage einzeln. In der gemeinsamen Verarbeitung wird derselbe Zustand nicht für jede Frage erneut eingelesen. Die Fragen können auf den Zustand zugreifen, der Zustand berücksichtigt die Fragen beim Einlesen aber nicht. Das ist eine Änderung der Berechnung und kein reiner Schalter für schnellere Ausführung. Laut Modellkarte können sich dadurch Antworten ändern. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Welche Zeit dabei herauskommt, hängt vom Messverfahren ab. Der NVIDIA-Beitrag nennt rund 18 Millisekunden als Median pro Entscheidung im Decision Index auf einer RTX PRO 6000. Artificial Analysis nennt 98 Millisekunden im Mittel pro Aufgabe auf einem Vorab-Endpunkt von DeepInfra mit NVFP4. Beide Werte stammen aus unterschiedlichen Prüfungen. Der eine ist ein Median, der andere ein Mittelwert. Aus den Zahlen lässt sich daher weder ein Aufschlag für das Hosting noch ein Tempoverhältnis zwischen zwei konkreten Servern berechnen. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Lasttest erlaubt einen engeren Vergleich"
+    },
+    {
+      "t": "p",
+      "x": "Das Dynamo-Rezept von NVIDIA dokumentiert einen Lasttest mit einem künstlichen Zustand von 4.096 Tokens und acht Fragen mit je vier Optionen pro Anfrage. Es wurden pro Messpunkt 512 Anfragen nach 64 Aufwärmanfragen ausgewertet, bei einer Parallelität von 64. Die Antwortzeit umfasst die gesamte Anfrage mit acht Fragen. Die Durchsatzzahl dagegen zählt Fragen pro Sekunde und GPU. Das sind zwei passende Kennzahlen für unterschiedliche Fragen, keine zwei Einheiten für dasselbe Ergebnis. [2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Durchsatz auf einer GB300 mit NVFP4",
+      "caption": "NVIDIA Dynamo: 8 Fragen pro Anfrage, Parallelität 64. Synthetischer Lasttest, keine Genauigkeitsmessung. [2]",
+      "labels": [
+        "Einzeln",
+        "Gemeinsam"
+      ],
+      "series": [
+        {
+          "name": "Durchsatz",
+          "values": [
+            40.26,
+            239.3
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 250,
+      "unit": " Fragen/s",
+      "alt": "Einzeln 40,26 und gemeinsam 239,30 Fragen pro Sekunde auf einer GPU."
+    },
+    {
+      "t": "p",
+      "x": "Auf einer GB300 mit NVFP4 nennt NVIDIA 239,30 Fragen pro Sekunde bei gemeinsamer Verarbeitung und 40,26 bei einzelner Verarbeitung. Die mittlere Position der nach Dauer sortierten Anfragen, der Median, liegt bei 2,048 gegenüber 12,641 Sekunden. Am 99. Perzentil nennt die Tabelle 3,103 gegenüber 13,394 Sekunden. Das ist ein Vergleich auf derselben GPU mit derselben Präzision und Last. Er belegt keine vergleichbare Beschleunigung für eine einzelne kurze Frage. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was von der Messung nicht abgedeckt ist"
+    },
+    {
+      "t": "p",
+      "x": "Dynamo weist ausdrücklich darauf hin, dass die synthetische Lastmessung keine Genauigkeit misst. Die getrennt ausgewiesene Auswertung der öffentlichen Aufgaben des Decision Index 0.3 verwendete die einzelne Verarbeitung. Eine Zahl aus dieser Auswertung lässt sich damit nicht als Qualitätswert neben die Geschwindigkeit der gemeinsamen Verarbeitung setzen. Auch die Ergebnisse für H100 und GB300 vergleichen keine isolierte Hardwareänderung: NVIDIA setzte bei H100 BF16 ein und bei GB300 NVFP4. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Abnahme zählt außerdem der Weg der vollen Anfrage. Das Produkt kann vor der Modellantwort noch Eingaben laden, nach der Modellantwort auf ein anderes System warten oder schwierige Fälle an Menschen weitergeben. Wer nur die interne Modellzeit misst, erfährt damit nicht, wann die Entscheidung für den nächsten Arbeitsschritt tatsächlich vorliegt. Ein eigener Test sollte beide Zeitpunkte sichtbar protokollieren."
+    },
+    {
+      "t": "p",
+      "x": "Zudem gehört der Anteil abgelehnter oder abgebrochener Anfragen in den Bericht. Alte Messungen, die nur erfolgreich beantwortete Anfragen zählen, können eine Umgebung unter hoher Last zu gut aussehen lassen. Im dokumentierten Dynamo-Test waren alle 512 gemessenen Anfragen jedes Messpunkts erfolgreich. Andere Lastprofile können anders aussehen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "So lässt sich der Wechsel im Betrieb prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Für eine eigene Probe müssen Zustand, Fragen und Antwortoptionen zwischen den Modi gleich bleiben. Zuerst lässt sich die Produktionslast mit unterschiedlich langen Zuständen und unterschiedlicher Parallelität nachstellen. Danach können Fachleute prüfen, welche Antworten beim Wechsel kippen. Wenn eine Gruppe häufiger falsch zugeordnet wird, verdient sie einen eigenen Blick, selbst wenn der Durchsatz in der Gesamtmessung steigt."
+    },
+    {
+      "t": "p",
+      "x": "Am Ende sollten die Beteiligten zwei Entscheidungen treffen: ob die Zeitgewinne für ihre Belastung zählen und ob die geänderten Antworten vertretbar sind. Wenn nur der erste Punkt geklärt ist, hat das Team eine Lastmessung, aber keine Freigabe. Die beschriebenen Zahlen kommen aus den geöffneten Quellen. Wir haben keine Modellaufrufe oder Lasttests ausgeführt. [2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA: Modellkarte des NVFP4-Checkpoints",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "NVIDIA Dynamo: Testaufbau und Messergebnisse",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/dynamo/dev/recipes/nemotron-3-5-decision",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "NVIDIA: Ankündigung",
+      "publisher": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Artificial Analysis: eigener Test auf DeepInfra",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "gemini-decision-2-langkontext-belegpruefung-analyse",
+    "kosten-latenz-tuning",
+    "swe-kernel-bench-korrektheit-laufzeit-analyse"
+  ]
+}

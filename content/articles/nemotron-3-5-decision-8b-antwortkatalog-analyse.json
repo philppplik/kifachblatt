@@ -1,0 +1,108 @@
+{
+  "slug": "nemotron-3-5-decision-8b-antwortkatalog-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Nemotron 3.5 Decision 8B: Wenn keine Option passt",
+  "dek": "Nemotron 3.5 Decision 8B bewertet vorgegebene Antworten. Ein Test mit fehlenden Daten zeigt, ob Routing, Rückfrage und Weitergabe sauber getrennt sind.",
+  "published": "2026-12-16T14:10:43+01:00",
+  "modified": "2026-12-16T14:10:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Nemotron 3.5 Decision 8B",
+    "Routing",
+    "Antwortkatalog",
+    "Evaluation"
+  ],
+  "key_takeaways": [
+    "Ein Entscheidungsmodell kann nur die angebotenen Optionen zurückgeben. [1]",
+    "Rückfrage und Nichtzuständigkeit sind unterschiedliche Ergebnisse. [2][3]",
+    "Bei zulässigen Überschneidungen kann mehr als ein Weg korrekt sein."
+  ],
+  "hero": {
+    "alt": "Schematische Auswahl mit eigenem Ausgang für eine Rückfrage.",
+    "caption": "Schematische Auswahl mit eigenem Ausgang für eine Rückfrage.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Nemotron 3.5 Decision 8B wählt bei Auswahlfragen aus vorgegebenen Antworten. Fehlt die passende Antwort, hilft auch eine hohe Bewertung für die beste vorhandene Option nicht. Bei der Abnahme eines Routers sollten daher Fälle enthalten sein, in denen Angaben fehlen, keine Kategorie passt oder zwei Wege zulässig sind. Die Entscheidungen dafür müssen vor dem Test feststehen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Katalog ist Teil der Eingabe"
+    },
+    {
+      "t": "p",
+      "x": "Die NVIDIA-Modellkarte beschreibt, wie das Modell bei einer Auswahlfrage eine ausgewählte Option und die Wahrscheinlichkeiten der angebotenen Optionen zurückgibt. Es erzeugt in diesem Format keinen erklärenden Text. Damit hängt die Bedeutung der Ausgabe auch davon ab, welche Antworten überhaupt enthalten sind und wie die Anwendung sie beschreibt. Zwei scheinbar ähnliche Tabellen mit Kategorien können für dieselbe Eingabe zu unterschiedlichen Entscheidungen führen, weil sie unterschiedliche Ausgänge zulassen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel ist ein Support-Router mit den Wegen Rechnung, Versand und Retouren. Meldet jemand lediglich „Meine Bestellung stimmt nicht“, fehlt die Information, ob eine Rechnung falsch ist oder ein anderes Produkt ankam. Eine Rückfrage ist hier keine vierte Sachkategorie. Sie ist ein eigener nächster Schritt, den der Auswahlsatz ausdrücklich vorsehen kann. Ein Anliegen, das gar nicht in den Zuständigkeitsbereich fällt, braucht dagegen einen anderen Weg als dieselbe Rückfrage."
+    },
+    {
+      "t": "h2",
+      "x": "Rückfrage, Weitergabe und Nichtzuständigkeit trennen"
+    },
+    {
+      "t": "p",
+      "x": "When2Call untersucht genau die benachbarte Frage, wann ein Assistent ein Werkzeug einsetzen oder nicht einsetzen sollte. In der Multiple-Choice-Fassung, die Artificial Analysis verwendet, gibt es vier mögliche Reaktionen: direkt antworten, ein Werkzeug aufrufen, nach weiteren Informationen fragen oder sagen, dass die Frage nicht beantwortet werden kann. Das ist keine Vorlage für die Zuständigkeiten eines beliebigen Teams. Es zeigt aber, warum ein Test verschiedene Arten von Nichtausführung auseinanderhalten sollte. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für den eigenen Katalog sollte jede Kategorie deshalb eine kurze Regel bekommen, die sich prüfen lässt. Bei der Rückfrage muss klar sein, welche Voraussetzung fehlt und wer sie liefern kann. Bei der Weitergabe ist zu klären, ob jemand zuständig ist oder ob der Fall außerhalb des Angebots liegt. Wenn mehrere Teams berechtigt wären, ist eine eindeutige Zuordnung nur dann nötig, wenn der Prozess sie wirklich verlangt. Diese Fälle sollten nicht stillschweigend als Fehler gezählt werden, wenn die Referenz mehrere Wege zulässt."
+    },
+    {
+      "t": "h2",
+      "x": "Was ein Katalogwechsel im Test sichtbar machen sollte"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann eine bestehende und eine überarbeitete Liste anhand derselben Fälle vergleichen. Die erste Gruppe enthält klare Zuordnungen. In der zweiten fehlt gezielt eine entscheidende Angabe. In der dritten hat keine Fachkategorie eine sachlich richtige Antwort. Eine vierte Gruppe enthält zulässige Überschneidungen. Die Wirkung einer neuen Option lässt sich dann daran ablesen, welche Fälle verschoben werden. Eine einzige Trefferquote würde etwa verdecken, dass weniger falsche Zuordnungen mit deutlich mehr unnötigen Weitergaben erkauft wurden."
+    },
+    {
+      "t": "p",
+      "x": "Auch die Benennung einer Option ist eine mögliche Fehlerquelle. Wenn zwei Schaltflächen intern verschiedene Prozesse starten, ihre Beschreibungen aber fast gleich klingen, ist die Zuordnung schwer auswertbar. Beim Gegencheck kann man den Reihenfolgeeffekt getrennt prüfen: dieselben Optionen mit denselben Texten, aber in anderer Reihenfolge. Das protokollierte Ziel sollte jeweils die stabile Kennung der Option sein, nicht ihre Position. Sonst kann eine bloße Umordnung im Bericht wie eine echte Fehlentscheidung aussehen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Probe sollte auch erheben, welche Arbeit nach der ersten Entscheidung übrig bleibt. Eine Rückfrage kann eine klare Zuordnung ermöglichen, kostet aber einen weiteren Kontakt. Eine Weitergabe an die falsche Stelle kann denselben Aufwand erzeugen, ohne den Fall zu klären. Erst wenn die zulässigen Ergebnisse und die Folgen der Fehlzuordnungen vorab feststehen, lässt sich ein Gewinn durch den neuen Katalog sinnvoll beziffern."
+    },
+    {
+      "t": "h2",
+      "x": "Erst den Ablauf bewerten, dann die Zahlen"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA warnt, dass die ausgewiesene Konfidenz keine kalibrierte Trefferwahrscheinlichkeit ist. Für diese Prüfung ist noch etwas anderes entscheidend: Selbst ein gutes Ergebnis auf einem festen Katalog sagt nichts über eine Kategorie aus, die nicht zur Auswahl stand. Eine Freigabe sollte daher neben der Trefferzahl zeigen, wie viele Rückfragen und Weitergaben gerechtfertigt waren. Wir haben keine eigenen Modellausgaben geprüft; die Supportfälle sind Beispiele für eine Abnahme. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA: Modellkarte des NVFP4-Checkpoints",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Artificial Analysis: Methodik des Decision Index",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/methodology/decision-index",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Ross und andere: When2Call, NAACL 2025",
+      "publisher": "ACL Anthology",
+      "url": "https://aclanthology.org/2025.naacl-long.174/",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "t-decision-1-entscheidungsmodelle-analyse",
+    "gemini-decision-2-konfidenz-schwellen-analyse",
+    "agenten-fundamente"
+  ]
+}
