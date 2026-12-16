@@ -1,0 +1,108 @@
+{
+  "slug": "fish-audio-realtime1-mini-sprecherwechsel-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Fish Audio Realtime1-Mini: Wann der Agent stoppen soll",
+  "dek": "Fish Audio trennt Sprecherwechsel von der eigentlichen Antwort. Echte Unterbrechungen, kurze Bestätigungen und Hintergrundstimmen brauchen eigene Tests.",
+  "published": "2026-12-16T19:21:27+01:00",
+  "modified": "2026-12-16T19:21:27+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Fish Audio Realtime1-Mini",
+    "Fish Audio",
+    "Sprecherwechsel",
+    "ATD"
+  ],
+  "key_takeaways": [
+    "Echte Unterbrechungen, Rückmeldungen und fremde Stimmen getrennt zählen. [1][2]",
+    "320 ms ist die Länge eines verarbeiteten Audioabschnitts. [2]",
+    "Die hörbare Reaktion gehört in einen separaten Test."
+  ],
+  "hero": {
+    "alt": "Schematische Audiowellen für drei getrennte Prüffälle, keine Messdaten.",
+    "caption": "Schematische Audiowellen für drei getrennte Prüffälle, keine Messdaten.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Fish Audio ATD prüft beim Realtime1-Mini-System alle 320 Millisekunden einen Audioabschnitt und berücksichtigt, ob der Agent gerade spricht. Ein guter Test trennt echte Unterbrechungen von kurzen Bestätigungen und fremden Stimmen. Eine hohe Trefferquote bei Gesprächsenden sagt noch nicht, ob ein laufender Satz zum richtigen Zeitpunkt gestoppt wird. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Gleichzeitige Stimmen bedeuten nicht dasselbe"
+    },
+    {
+      "t": "p",
+      "x": "Ein Mensch kann mit einem kurzen „mhm“ signalisieren, dass er zuhört. Eine Person, die „Moment, das stimmt nicht“ sagt, möchte dagegen selbst sprechen. In beiden Fällen sind Agent und Anrufer kurz gleichzeitig zu hören. Die Entscheidung ist trotzdem verschieden. Fish Audio beschreibt ATD als separaten Baustein, der neben dem Audiosignal den Wiedergabestatus des Agenten erhält. Laut Modellkarte soll eine kurze Rückmeldung während einer Antwort die Wiedergabe nicht unterbrechen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Probe sollte zusätzlich eine zweite Stimme in der Umgebung enthalten. Ein Satz aus einem laufenden Radio kann ähnlich laut wie der Anrufer sein, ist aber keine neue Anweisung. Wer solche Beispiele mit kurzen Bestätigungen zusammenwirft, erfährt nachher nur, dass der Agent manchmal zu früh stoppt. Ein nach Situationen geordnetes Protokoll zeigt dagegen, ob der Fehler eher bei Hintergrundsprache oder beim Umgang mit dem Gegenüber auftritt."
+    },
+    {
+      "t": "h2",
+      "x": "Den Stopp im abgespielten Audio suchen"
+    },
+    {
+      "t": "p",
+      "x": "Für jede Aufnahme kann ein Team vorab markieren, wann eine echte Unterbrechung beginnt und ob die Wiedergabe an dieser Stelle enden soll. Bewertet wird dann nicht nur das vom Detektor ausgegebene Ereignis, sondern auch der Moment, ab dem der Agent tatsächlich nicht mehr hörbar ist. Ein Wiedergabepuffer kann eine richtige Entscheidung später beim Anrufer ankommen lassen. Die Modellkarte nennt 320 Millisekunden als Länge der Verarbeitungseinheit. Diese Zahl ist keine Zusage, dass ein laufender Satz nach 320 Millisekunden verstummt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Test kann nachsehen, was nach einem Stopp passiert. Wenn ein Anrufer einen Namen korrigiert, sollte die nächste Antwort die neue Information berücksichtigen. Wenn eine fremde Stimme kurz dazwischenruft, sollte der Agent dagegen beim ursprünglichen Gespräch bleiben. In einer Auswertung sind daher die richtige Reaktion, die Zeit bis zum hörbaren Stopp und die korrekte Fortsetzung eigenständige Zeilen."
+    },
+    {
+      "t": "h2",
+      "x": "Fehlstarts und verpasste Übergaben getrennt zählen"
+    },
+    {
+      "t": "p",
+      "x": "Fish Audio beschreibt neben einem bestätigten Gesprächsende ein frühes Signal für den Beginn der Antwortvorbereitung. Die Wiedergabe wird dabei noch zurückgehalten. Spricht der Anrufer weiter, kann der Entwurf laut Anbieter verworfen werden. In einer Probe mit kurzen Denkpausen sollte man deshalb unterscheiden, ob vorzeitig intern ein Entwurf entstand oder ob der Agent tatsächlich hörbar ins Wort fiel. Die beiden Ereignisse sind für den Anrufer nicht gleich. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "In der anderen Richtung kann der Agent zu lange warten. Auch dafür braucht es eigene Beispiele, etwa eine vollständig gestellte Frage, nach der niemand weiterspricht. Eine besonders vorsichtige Regel könnte wenige Fehlstarts produzieren und dennoch wenig brauchbar sein, wenn sie bei klaren Übergaben lange still bleibt. Die zwei Fehlerarten sollten nicht hinter einem Gesamtwert verschwinden. Für jeden einzelnen Fall kann festgehalten werden, ob das erwartete Sprechen oder Schweigen überhaupt eintrat und wie lange es dauerte."
+    },
+    {
+      "t": "p",
+      "x": "Weitere Fehler werden sichtbar, wenn derselbe Gesprächsausschnitt in zwei Zuständen abgespielt wird. Während der Agent spricht, kann eine kurze Bestätigung bedeutungslos für den Sprecherwechsel sein. Nach einer Frage des Agenten kann derselbe Laut dagegen die erwartete Antwort sein. Darum sollte in der Fallliste stehen, welche Rolle der Laut an der Stelle erfüllt. Sonst kann eine Prüfung eine Abweichung melden, obwohl die falsche Erwartung im Prüfprotokoll stand. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Herstellerzahlen nach Messaufbau lesen"
+    },
+    {
+      "t": "p",
+      "x": "Fish Audio meldet 92,5 Prozent F1 für die Erkennung des Gesprächsendes in einem internen englischen Datensatz mit realen Gesprächen. Für Full-Duplex-Bench v1.5 nennt der Anbieter 0,81 für die Reaktion auf eine Unterbrechung und 0,86 bis 0,95 für das Fortsetzen in drei anderen Situationen. Die zweiten Werte stammen aus einem System mit weiteren Komponenten, nicht aus demselben isolierten Test. Ein Vergleich für den eigenen Einsatz sollte diese Ebenen getrennt messen und auch ungewöhnliche Fälle dokumentieren. Wir haben keine Anrufe oder Modellläufe durchgeführt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fish Audio: Ankündigung",
+      "publisher": "Fish Audio",
+      "url": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Fish Audio: Modellkarte ATD",
+      "publisher": "Fish Audio",
+      "url": "https://huggingface.co/fishaudio/realtime1-mini-atd",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Fish Audio: Technischer Bericht",
+      "publisher": "Fish Audio",
+      "url": "https://arxiv.org/abs/2612.21664",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "vapi-sapien-telefon-abnahme-analyse",
+    "inworld-voice-isolator-analyse",
+    "audio-sprach-ki"
+  ]
+}
