@@ -1,0 +1,143 @@
+{
+  "slug": "phonon-mini-fehlerrate-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Phonon Mini-Modelle: Fehlerrate richtig lesen",
+  "dek": "Bei schwierigen Sätzen trennen sich die neuen Phonon-Modelle deutlich, bei Alltagssätzen kaum. Was per Sprachmodell geprüfte Wortfehlerraten aussagen.",
+  "published": "2026-12-16T16:15:00+01:00",
+  "modified": "2026-12-16T16:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gradium Phonon",
+    "On-Device TTS",
+    "Wortfehlerrate",
+    "Evaluation"
+  ],
+  "key_takeaways": [
+    "Auf 500 schwierigen Sätzen führt das 13M-Modell mit 1,83 Prozent vor dem Vorgänger mit 2,08. [1]",
+    "Auf 1.088 Alltagssätzen liegen sechs der sieben Modelle innerhalb eines halben Punkts. [1]",
+    "Ein Sprachmodell als Prüfer ist selbst eine Fehlerquelle; der Datensatz ist öffentlich. [1][2]"
+  ],
+  "hero": {
+    "alt": "Schematische Illustration: Schwierige Sätze unter der Lupe.",
+    "caption": "Schematische Illustration: Schwierige Sätze unter der Lupe.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Gradium misst die Wortfehlerrate mit einem Sprachmodell als Prüfer. Auf 500 schwierigen Sätzen liegt das 13M-Modell mit 1,83 Prozent vor dem größeren Vorgänger mit 2,08. Auf 1.088 Alltagssätzen liegen alle Modelle innerhalb eines halben Punkts. Ein Modell als Prüfer ist selbst eine Fehlerquelle. Die Sätze sind veröffentlicht, eine eigene Stichprobe bleibt sinnvoll. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Testfelder, zwei Aussagen"
+    },
+    {
+      "t": "p",
+      "x": "Die schwierigen Sätze umfassen Zahlen, Daten, Währungen, Abkürzungen und Namen. Sie sind als Datensatz gradium/tts-hard-sentences-202610 auf Hugging Face veröffentlicht, mit 500 Sätzen in 20 Kategorien und fünf Sprachen; für den Test lasen die Modelle Englisch. Niedriger ist besser. Dort erreicht das 13M-Modell 1,83 Prozent Wortfehlerrate, der Vorgänger 2,08, das 6.8M-Modell 2,22, das 4.5M-Modell 3,70, Kokoro 4,17, Kitten TTS 6,40 und Magpie 26,72. Das 13M-Modell liegt damit vor allen genannten Systemen, auch vor den sechs- bis siebenundzwanzigfach größeren. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das zweite Feld ist der englische Testteil von Seed-TTS, eines öffentlichen Vergleichstests, mit 1.088 Alltagssätzen. Dort liegen alle Modelle dicht beieinander: 0,89 Prozent für das 4.5M-Modell, 0,55 für das 6.8M-Modell, 0,44 für das 13M-Modell, 0,53 für den Vorgänger, 0,41 für Kokoro, 0,54 für Kitten TTS und 0,44 für Magpie. Wer nur solche Sätze prüft, sieht zwischen sechs der sieben Modelle keinen belastbaren Unterschied. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Wortfehlerrate auf 500 schwierigen Sätzen",
+      "caption": "Gradium: per Sprachmodell beurteilt, Dezember 2026. Magpie liegt bei 26,72 %, außerhalb der Skala. [1]",
+      "labels": [
+        "Phonon 13M",
+        "Phonon 31M (alt)",
+        "Phonon 6.8M",
+        "Phonon 4.5M",
+        "Kokoro 82M",
+        "Kitten TTS 80M"
+      ],
+      "series": [
+        {
+          "name": "Wortfehlerrate",
+          "values": [
+            1.83,
+            2.08,
+            2.22,
+            3.7,
+            4.17,
+            6.4
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 7,
+      "unit": " %",
+      "alt": "Phonon 13M mit 1,83 Prozent vorn, Kitten TTS mit 6,40 Prozent hinten, Magpie außerhalb der Skala."
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Sätze aufgebaut sind"
+    },
+    {
+      "t": "p",
+      "x": "Der Datensatz führt je Satz eine Kennung, eine von 20 Kategorien, die Sprache und eine Stimmenkennung. Die Kategorien decken etwa Temperaturen, Zeitpunkte und Preise ab. Ein deutscher Beispielsatz lautet: Gerade sind es −3,5 °C. Jeder Satz liegt in Deutsch, Englisch, Spanisch, Französisch und Portugiesisch vor. Damit lässt sich dieselbe Prüfung sprachübergreifend wiederholen, sobald Modelle diese Sprachen sprechen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum beide Felder zusammen gehören"
+    },
+    {
+      "t": "p",
+      "x": "Die beiden Testfelder messen Verschiedenes. Alltagssätze zeigen, ob ein Modell im Normalfall sauber liest. Die schwierigen Sätze zeigen, ob es bei Temperaturen mit Einheiten, Datumsangaben, Preisen, Abkürzungen und Eigennamen stolpert. Wer die Wahl nur auf Alltagssätze stützt, übersieht genau die Stellen, an denen ein Fehler im Produkt auffällt. Eine belastbare Entscheidung braucht beide Angaben nebeneinander. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Prüfer ist selbst ein Modell"
+    },
+    {
+      "t": "p",
+      "x": "Die Wortfehlerrate beurteilte kein Mensch, sondern ein Sprachmodell, gemessen im Dezember 2026. Welches Sprachmodell als Prüfer diente, nennt der Beitrag nicht. Jedes Modell las in seiner Standardstimme. In der Originalgrafik teilen beide Diagramme eine Skala; der Balken von Magpie ist dort abgeschnitten, wir nennen den Wert stattdessen im Text. Ein solcher Prüfer kann systematisch irren, etwa bei ungewöhnlichen Eigennamen oder bei Aussprachevarianten, die er selbst bevorzugt. Solange der Fehler alle Modelle gleich trifft, bleibt die Reihenfolge brauchbar. Ob das hier gilt, lässt sich aus dem Beitrag nicht prüfen. Zudem zählt die Wortfehlerrate jeden Fehler gleich, ob ein Füllwort verschluckt wird oder eine Ziffer im Preis kippt. Ein Blick in die Fehlerart ist deshalb sinnvoll: Bei Ansagen mit Beträgen und Uhrzeiten wiegt ein falsch gelesener Wert schwerer als eine verschluckte Füllung. Die Quote allein bildet diesen Unterschied nicht ab. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der offene Datensatz ermöglicht"
+    },
+    {
+      "t": "p",
+      "x": "Weil die 500 Sätze veröffentlicht sind, kann jede Redaktion und jedes Team die Prüfung mit einem anderen Prüfer oder mit Menschen wiederholen. Der Datensatz deckt fünf Sprachen ab, die neuen Modelle sprechen aber nur Englisch. Wer die deutschen Sätze nutzen will, braucht dafür ein anderes Phonon-Modell. Die Alltagssätze von Seed-TTS sind ebenfalls öffentlich. Beide Bestände erlauben eine Wiederholung ohne Zugang zu internen Daten von Gradium. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung der Ergebnisse"
+    },
+    {
+      "t": "p",
+      "x": "Die Reihenfolge auf den schwierigen Sätzen passt zum blinden Hörtest desselben Beitrags, der die Natürlichkeit bewertete: Das 13M-Modell liegt vorn, der Vorgänger dahinter, die Fremdmodelle weiter hinten. Zwei unabhängige Prüfansätze im selben Beitrag stützen sich so gegenseitig. Beide Prüfungen stammen vom Hersteller und vom selben Tag, dem 15. Dezember 2026. Für die Abnahme im eigenen Produkt zählt eine eigene Liste mit den dort typischen Zahlen, Namen und Abkürzungen. Eine eigene Hörsession mit denselben Sätzen ergänzt die reine Quote um die Klangseite. Die genannten Werte kommen aus den geöffneten Quellen. Wir haben keine Modelle ausgeführt und keine Audiodateien erzeugt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gradium: Vorstellung der drei neuen Phonon-Modelle",
+      "publisher": "Gradium",
+      "url": "https://gradium.ai/blog/phonon-gets-smaller-dec-2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Gradium: Datensatz der 500 schwierigen Sätze",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/datasets/gradium/tts-hard-sentences-202610",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Gradium: Release Notes Dezember 2026",
+      "publisher": "Gradium",
+      "url": "https://docs.gradium.ai/guides/release-notes/2026-12",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "eleven-dubbing-v2-5-wortfehler-abnahme-analyse",
+    "sov-transcribe-1-analyse",
+    "zonos3-mini-analyse"
+  ]
+}

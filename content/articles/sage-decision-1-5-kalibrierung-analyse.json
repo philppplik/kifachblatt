@@ -1,0 +1,151 @@
+{
+  "slug": "sage-decision-1-5-kalibrierung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Sage-Decision 1.5: Kalibrierung der Wahrscheinlichkeiten",
+  "dek": "Jede Größe von Sage-Decision 1.5 hat eine eigene Temperatur, gefittet auf einem Fünftel der Anfragen und geprüft auf dem Rest. Was ECE und NLL aussagen.",
+  "published": "2026-12-16T16:15:00+01:00",
+  "modified": "2026-12-16T16:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-Decision 1.5",
+    "InternLM",
+    "Kalibrierung",
+    "Konfidenz"
+  ],
+  "key_takeaways": [
+    "Jede Größe hat eine eigene, separat gefittete Temperatur. [1][2]",
+    "Beim 27B-Modell sinkt der ECE von 1,22 auf 0,94 Prozent, ohne Trefferquote zu verlieren. [1]",
+    "Kalibrierte Konfidenz ersetzt keine eigene Stichprobe. [1]"
+  ],
+  "hero": {
+    "alt": "Schematische Illustration: Eine Temperatur stimmt die Konfidenz nach.",
+    "caption": "Schematische Illustration: Eine Temperatur stimmt die Konfidenz nach.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "InternLM kalibriert die Wahrscheinlichkeiten jeder Sage-Decision-1.5-Größe mit einer eigenen Temperatur. Gefittet wurde auf einem Fünftel der Index-Anfragen, geprüft auf dem disjunkten Rest. Beim 27B-Modell sinkt der ECE-Wert von 1,22 auf 0,94 Prozent, bei unveränderter Trefferquote. Die Konfidenz bleibt trotzdem ein Modellwert und ersetzt keine eigene Stichprobe. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Durchlauf statt Textgenerierung"
+    },
+    {
+      "t": "p",
+      "x": "Sage-Decision 1.5 ruft nach Angaben der Modellkarte kein generate() auf und zieht keine Stichproben. Die Eingabe besteht aus Zustand, Fragenschema und optionalen Bildern. Das Modell rendert daraus ein JSON-Gerüst mit einem Platzhalter je Feld und liest in einem einzigen Durchlauf die Logits an der Stelle vor jedem Platzhalter. Die 16 vollen Aufmerksamkeitsschichten arbeiten dabei nicht kausal, die 48 Gated-DeltaNet-Schichten bleiben kausal. Die Karte warnt ausdrücklich davor, die Gewichte mit einer rein kausalen Hülle zu betreiben, weil das die Trefferquote verschlechtert. Die Eingabegrenze liegt in der Voreinstellung bei 32.768 Tokens; längere Eingaben werden ohne Kürzung abgewiesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Keine Sampling-Temperatur"
+    },
+    {
+      "t": "p",
+      "x": "Bei Sage-Decision 1.5 entsteht die Antwort nicht durch Textgenerierung. Das Modell bildet pro Frage eine Softmax nur über die Logits der erlaubten Antwortsymbole, also über höchstens 1.203 Kandidaten. Die Kalibrierung teilt danach die Logarithmen dieser Wahrscheinlichkeiten durch eine Temperatur und bildet erneut eine Softmax. Sie verändert die Konfidenz, die Ja-Wahrscheinlichkeit und den erwarteten Punktwert, aber nicht die jeweils höchstbewertete Option. Wer die Rohwerte sehen will, setzt die Temperatur auf eins und erhält die unkalibrierte Verteilung der Kandidaten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dass die höchstbewertete Option gleich bleibt, heißt nicht, dass die Ausgabe unverändert bleibt. Bei Bewertungsfragen kann der gemeldete Erwartungswert zwischen zwei Stufen liegen, und die Konfidenz gehört dort zur wahrscheinlichsten Stufe. Wer Schwellenwerte für eine automatische Weiterleitung nutzt, arbeitet also mit einem nachjustierten Wert, nicht mit der roten Modellauskunft. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Fit und Prüfung sind getrennt"
+    },
+    {
+      "t": "p",
+      "x": "Jede der fünf Größen hat eine eigene Temperatur: 1,153619 beim 0.8B-Modell, 1,178300 beim 2B-Modell, 1,125386 beim 4B-Modell, 1,139244 beim 9B-Modell und 1,134724 beim 27B-Modell. Gefittet wurde jede einzeln durch Minimierung des NLL auf einem deterministischen Fünftel der Quellgruppen, das sind 20.222 Gruppen mit 21.848 Anfragen aus 35 Prüfungen des Public Decision Index 0.3. Die Auswertung lief auf dem restlichen, disjunkten Teil mit 80.890 Gruppen, 87.334 Anfragen und 187.971 beschrifteten Feldern. [1][2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "ECE ohne und mit Kalibrierung",
+      "caption": "InternLM: erwarteter Kalibrierungsfehler im Testteil, Anbieterwerte je Größe. [1]",
+      "labels": [
+        "0,8B",
+        "2B",
+        "4B",
+        "9B",
+        "27B"
+      ],
+      "series": [
+        {
+          "name": "Ohne Kalibrierung",
+          "values": [
+            4.36,
+            4.05,
+            1.88,
+            1.66,
+            1.22
+          ]
+        },
+        {
+          "name": "Mit Kalibrierung",
+          "values": [
+            1.36,
+            1.39,
+            1.21,
+            0.61,
+            0.94
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 5,
+      "unit": " %",
+      "alt": "Der ECE sinkt je Größe, etwa von 4,36 auf 1,36 Prozent beim kleinsten Modell."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Prüfwerte zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Beim 27B-Modell senkt die Kalibrierung den ECE von 1,22 auf 0,94 Prozent und den NLL von 0,4728 auf 0,4691, bei unveränderten 83,67 Prozent gewichteter Trefferquote im Testteil. Beim 0.8B-Modell sinkt der ECE von 4,36 auf 1,36 Prozent, die Trefferquote bleibt bei 66,17 Prozent. Die Trefferquoten der Zwischengrößen liegen bei 72,44, 79,84 und 81,48 Prozent. Die Reihenfolge der zehn besten Treffer in den Rechercheprüfungen ToolRet mit 685 Anfragen und BRIGHT mit 218 gültigen Anfragen blieb laut Karte zu hundert Prozent erhalten. Kalibrierung ordnet die Wahrscheinlichkeiten dort also nur neu, ohne die Auswahl zu verändern. Beim NLL fallen die Schritte je Größe kleiner aus: von 0,8819 auf 0,8750 beim 0.8B-Modell, von 0,7557 auf 0,7462 beim 2B-Modell, von 0,5789 auf 0,5753 beim 4B-Modell und von 0,5304 auf 0,5266 beim 9B-Modell. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ECE und NLL hier bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Der ECE misst, wie gut ausgesagte Wahrscheinlichkeiten mit tatsächlichen Trefferquoten übereinstimmen. Ein niedriger Wert heißt: Wenn das Modell 80 Prozent nennt, liegt es ungefähr in acht von zehn solcher Fälle richtig. Der NLL bestraft hohe Sicherheit bei Fehlern zusätzlich. Beide Werte beziehen sich auf den Testteil der Index-Suite, nicht auf eine beliebige fremde Aufgabenart. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Grenzen liegen"
+    },
+    {
+      "t": "p",
+      "x": "Die Temperatur gilt pro Checkpoint. Die Karte warnt davor, eine Kopie anderer Größe mit derselben Voreinstellung zu betreiben, weil dann die Kalibrierung nicht mehr passt. Außerdem wurde auf Aufgaben der eigenen Suite gefittet. Ein Einsatz mit sehr anderen Texten oder Optionen kann die Verteilung verschieben. Wer eine eigene Temperatur setzt, muss einen endlichen positiven Wert wählen. Für die Abnahme zählt daher eine eigene Stichprobe mit bekanntem Ausgang, ausgewertet als Trefferquote je Konfidenzbereich. Die Zahlen kommen aus den geöffneten Quellen. Wir haben keine Modellaufrufe ausgeführt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "InternLM: Modellkarte des 27B-Checkpoints",
+      "publisher": "InternLM",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "InternLM: Modellkarte des 0.8B-Checkpoints",
+      "publisher": "InternLM",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-0.8B",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "InternLM: Modellkarte des 4B-Checkpoints",
+      "publisher": "InternLM",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-4B",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "gemini-decision-2-konfidenz-schwellen-analyse",
+    "nemotron-3-5-decision-8b-antwortkatalog-analyse",
+    "t-decision-1-entscheidungsmodelle-analyse"
+  ]
+}
