@@ -1,0 +1,108 @@
+{
+  "slug": "langchain-raven-1-trace-format-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "LangChain raven-1: Warum das Trace-Format mitentscheidet",
+  "dek": "raven-1 nimmt fünf Formate für Agentenläufe an. Beim Formatwechsel können entscheidende Ereignisse fehlen, obwohl beide Anfragen gültig sind.",
+  "published": "2026-12-16T20:12:04+01:00",
+  "modified": "2026-12-16T20:12:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LangChain raven-1",
+    "LangChain",
+    "Trace-Formate",
+    "ATIF"
+  ],
+  "key_takeaways": [
+    "LangChain dokumentiert fünf Formate für Agentenläufe. [2]",
+    "Die dokumentierte ATIF-Verarbeitung liest keine verschachtelten Teilagenten. [2]",
+    "Fehlende Ereignisse und abweichende Urteile getrennt ausweisen."
+  ],
+  "hero": {
+    "alt": "Schematische Darstellung eines vollständigen und eines lückenhaften Exports desselben Laufs.",
+    "caption": "Schematische Darstellung eines vollständigen und eines lückenhaften Exports desselben Laufs.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "LangChain dokumentiert fünf Eingabeformate für raven-1. Das heißt nicht, dass das Modell aus jeder Darstellung dieselben Ereignisse liest. In der dokumentierten ATIF-Verarbeitung bleiben verschachtelte Teilagenten unberücksichtigt. Wer Urteile aus verschiedenen Formaten vergleichen will, sollte zuerst denselben Lauf übertragen und prüfen, welche Nachrichten und Werkzeugergebnisse für die Frage tatsächlich erhalten bleiben. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Exporte können denselben Lauf verschieden zeigen"
+    },
+    {
+      "t": "p",
+      "x": "LangChain beschreibt einen Agentenlauf als zeitlich geordnete Folge von Nachrichten, Werkzeugaufrufen und Ergebnissen. Im LangSmith-Format können Gesprächsschlüssel Teile eines Laufs auseinanderhalten. Die OpenRouter-Dokumentation nennt zusätzlich OpenAI Chat Completions, OpenAI Responses, Anthropic Messages und ATIF. Das sind verschiedene Darstellungen. Dass ein Modell einen Export annimmt, sagt erst einmal nur, dass dieser die Eingabeanforderungen erfüllt. Es sagt nicht, dass seine Inhalte aus Sicht des Modells vollständig sind. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei ATIF wird laut Dokumentation aus jedem Schritt eine Nachricht, auf die bei Bedarf Nachrichten für einzelne Werkzeugergebnisse folgen. Verschachtelte Verläufe von Teilagenten liest die Schnittstelle dort nicht. Für einen Lauf, bei dem alle Schritte im Hauptverlauf liegen, kann das unerheblich sein. Bei einem Lauf mit delegierten Prüfungen kann ausgerechnet der Teil fehlen, der eine Frage beantwortet. Ein Urteil ohne diesen Abschnitt sollte nicht zur Bewertung des ursprünglichen, vollständigen Laufs verwendet werden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wesentliche Ereignisse vor dem Vergleich markieren"
+    },
+    {
+      "t": "p",
+      "x": "Ein einfacher Prüffall kann mit einer zwischengespeicherten Datei arbeiten. Der Hauptagent meldet, er habe die Datei geprüft. Ein Teilagent hat zuvor einen Test ausgeführt und das Ergebnis festgehalten. Vor Beginn kann ein Team markieren, welche Ereignisse ein Export enthalten muss, damit die Frage nach dem Testergebnis beantwortbar bleibt. Dazu gehört nicht bloß die Meldung des Hauptagenten. Wichtig sind auch der Prüfauftrag, die dazugehörige Rückgabe und die Zuordnung zum richtigen Lauf."
+    },
+    {
+      "t": "p",
+      "x": "Für den Formatvergleich bleiben Bewertungsfrage und Ausgangsdaten gleich. Einmal wird der vollständige Lauf verwendet, einmal dieselbe Abfolge in einem zweiten Format. Zusätzlich kann ein Kontrollbeispiel bewusst ohne das entscheidende Ereignis erstellt werden. Falls sich das Urteil in dieser Probe ändert, lässt sich der Effekt des fehlenden Ereignisses getrennt betrachten. Falls beide Fassungen dieselbe Antwort liefern, ist das ebenfalls prüfenswert: Das Modell könnte aus der Meldung des Hauptagenten mehr geschlossen haben, als das zweite Protokoll belegt."
+    },
+    {
+      "t": "h2",
+      "x": "Belegpfade innerhalb des jeweiligen Formats lesen"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation zeigt unterschiedliche Pfade für dieselbe Art von Stelle. Bei ATIF beginnt die Referenz beispielsweise bei den Schritten; in einer Chatdarstellung verweist sie unter anderem auf Nachrichten und Inhalte. Ein Vergleich sollte daher nicht verlangen, dass die technische Adresse auf beiden Seiten gleich ist. Stattdessen muss ein Mensch prüfen können, ob beide Adressen zum gleichen Ereignis führen. Wenn zwei gleiche Texte aus verschiedenen Schritten stammen, genügt ein Vergleich der Zitate allein nicht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Außerdem dokumentiert LangChain, dass einzelne Inhaltstypen je nach Format nicht dargestellt oder durch Platzhalter ersetzt werden. Ein Team sollte deshalb vor dem Test festhalten, ob die Frage etwa von einer angehängten Datei abhängt oder allein aus dem Text beantwortet werden kann. Ein Platzhalter belegt, dass ein Anhang vorlag. Er belegt nicht, was darin stand. Dieser Unterschied ist auch bei langen Läufen wichtig: Ein großes Fenster für den Eingang kann keine Information wiederherstellen, die im verwendeten Export gar nicht enthalten ist. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Negativbeispiel kann zeigen, ob der Prüfaufbau funktioniert: Der vollständige Export enthält zwei ähnlich lautende Rückgaben, aber nur eine gehört zur abgefragten Aufgabe. Prüfer sollten deshalb neben dem Text auch festhalten, auf welchen Auftrag sich die Stelle bezieht. Eine Kopie des Satzes in einem anderen Schritt reicht nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Abweichungen nach Ursachen ausweisen"
+    },
+    {
+      "t": "p",
+      "x": "Für einen hilfreichen Prüfbericht sollte es mindestens zwei Zahlen geben. Die erste zählt Fälle, in denen beide Darstellungen alle erforderlichen Informationen enthalten. Die zweite zählt unter diesen Fällen die abweichenden Urteile. Getrennt davon steht, wie oft ein Format die entscheidende Information nicht zeigt. Sonst würde ein Export mit mehr fehlenden Daten wie ein schlechteres Modell aussehen. Welche Darstellung für eine reale Prüfung ausreicht, hängt von der konkreten Frage und vom gespeicherten Lauf ab. Wir haben keine Daten an die Schnittstelle gesendet und keinen Formatvergleich ausgeführt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LangChain: Startmeldung zu raven-1",
+      "publisher": "LangChain",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "LangChain: OpenRouter-Dokumentation",
+      "publisher": "LangChain",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "OpenRouter: Modelleinstieg raven-1",
+      "publisher": "OpenRouter",
+      "url": "https://openrouter.ai/langchain/raven-1",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "fida-bench-agenten-abweichungen-analyse",
+    "syllo-eval-agenten-spuren-evaluierung-analyse"
+  ]
+}

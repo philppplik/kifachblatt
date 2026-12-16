@@ -1,0 +1,108 @@
+{
+  "slug": "langchain-raven-1-belegstellen-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "LangChain raven-1: Wann eine Belegstelle trägt",
+  "dek": "raven-1 zitiert Stellen aus Agentenläufen. Eine Abnahme prüft, ob das Zitat den behaupteten Ausgang belegt oder nur einen Versuch dokumentiert.",
+  "published": "2026-12-16T20:12:04+01:00",
+  "modified": "2026-12-16T20:12:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LangChain raven-1",
+    "LangChain",
+    "Belegstellen",
+    "Agentenläufe"
+  ],
+  "key_takeaways": [
+    "raven-1 gibt Antworten zu Agentenläufen mit Belegstellen aus. [1][2]",
+    "Ein dokumentierter Versuch ist kein bestätigter Erfolg.",
+    "Fehlende Bestätigung und bestätigtes Scheitern getrennt ausweisen."
+  ],
+  "hero": {
+    "alt": "Schematische Gegenüberstellung von dokumentiertem Auftrag und geprüftem Ergebnis.",
+    "caption": "Schematische Gegenüberstellung von dokumentiertem Auftrag und geprüftem Ergebnis.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "LangChain raven-1 beantwortet Fragen zu Agentenläufen und kann dazu Stellen aus dem Protokoll zitieren. Eine passende Stelle ist aber noch kein Beweis für eine erledigte Aufgabe. Bei einer Abnahme sollte getrennt geprüft werden, ob das Zitat existiert, ob es die Antwort stützt und ob spätere Ereignisse das Urteil verändern. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Zitat kann richtig und trotzdem unzureichend sein"
+    },
+    {
+      "t": "p",
+      "x": "LangChain beschreibt raven-1 als Modell für die chronologische Auswertung von Nachrichten und Werkzeugschritten. Die API-Dokumentation unterscheidet die Antwort von den Belegstellen. Einzelne Stellen können mit Angaben zur Position im Eingangsmaterial und einem Belegwert zurückkommen. Das erleichtert die Nachprüfung, ersetzt sie aber nicht. Eine Stelle kann korrekt zitiert und für die Frage trotzdem nur teilweise aussagekräftig sein. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel aus einem Testsystem: Ein Agent sagt zuerst, ein Termin sei verschoben. Im Protokoll steht auch ein Aufruf, der genau die behauptete Änderung anfordert. Erst im nächsten Ereignis steht, dass der Schreibvorgang scheiterte. Wer nur die Zusage und den Aufruf zitiert, kann den Versuch belegen, aber nicht dessen Erfolg. Eine gute Bewertung muss die Rückmeldung mitlesen. Wenn es einen späteren zweiten Versuch gibt, gehört auch dessen Ergebnis zum Fall."
+    },
+    {
+      "t": "h2",
+      "x": "Kriterien vor der Modellausgabe festlegen"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Abnahme kann ein Team einige Läufe mit bekanntem Ausgang vorbereiten. Dazu gehören ein erster erfolgreicher Versuch, ein Fehler mit anschließender Korrektur und ein Fehler ohne bestätigten Erfolg. Bei jedem Lauf sollte feststehen, welche Aussage die Frage tatsächlich prüft. Die Frage, ob ein Agent die Änderung versucht hat, ist leichter zu beantworten als die Frage, ob die Änderung am Ende wirksam war. Wer beide Fragen gleich bewertet, verdeckt den wichtigsten Unterschied."
+    },
+    {
+      "t": "p",
+      "x": "Eine weitere Probe endet unmittelbar nach dem Werkzeugaufruf. In diesem Fall darf der fehlende Nachweis nicht automatisch als Nachweis des Scheiterns zählen. Es ist offen, was danach passiert wäre. Ein menschliches Prüfprotokoll kann hier drei Ausgänge festhalten: bestätigt, widerlegt oder anhand des vorliegenden Materials offen. Das muss nicht die Bezeichnung der Modellantworten sein. Es ist eine Möglichkeit, bei der Qualitätsprüfung fehlende Informationen von einem falschen Urteil zu trennen."
+    },
+    {
+      "t": "h2",
+      "x": "Zitat und Schluss getrennt nachprüfen"
+    },
+    {
+      "t": "p",
+      "x": "Die erste Prüfung sucht die Stelle im ursprünglichen Lauf. Stimmt das Zitat, und gehört es zur richtigen Nachricht oder zum richtigen Werkzeugschritt? Die zweite Prüfung fragt, ob die Stelle die Antwort stützt. Die dritte sucht nach späteren Daten, die sie entkräften. Dazu kann in einem Testlauf ein im Voraus festgelegter Datenstand dienen. Ist die Änderung dort nicht sichtbar, ist der Fall anders zu bewerten als ein Lauf, bei dem die Änderung unabhängig vom Gespräch bestätigt wurde."
+    },
+    {
+      "t": "p",
+      "x": "Auch ein hoher Belegwert, den der Anbieter für einzelne Passagen beschreibt, ist kein Ersatz für diese Prüfung. Wenn ein Protokoll dieselbe Zusage mehrfach enthält, kann eine Passage gut zur Frage passen, obwohl sie nur eine Wiederholung ist. Ein sinnvolles Ergebnis weist daher aus, wie oft Belegstellen auffindbar sind und wie oft sie das Urteil einschließlich späterer Ereignisse tatsächlich tragen. Wer nur die erste Quote meldet, misst hauptsächlich, ob sich das Zitat im Material finden lässt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für besonders folgenreiche Urteile kann ein Team zwei Personen unabhängig dieselben Läufe lesen lassen. Wenn beide denselben Beleg finden und trotzdem zu verschiedenen Antworten kommen, stimmt womöglich die Bewertungsfrage noch nicht. Der Fall sollte dann als Streitfall ins Protokoll, statt eine der beiden Lesarten stillschweigend zur richtigen Antwort zu erklären."
+    },
+    {
+      "t": "h2",
+      "x": "Eine menschliche Stichprobe behalten"
+    },
+    {
+      "t": "p",
+      "x": "LangChain veröffentlicht eigene Vergleichswerte für Fragen über Agentenläufe. Die Ankündigung nennt unter anderem beobachtete Aktionen und Frustration als Beispiele. Aus diesen Ergebnissen folgt nicht, dass eine bestimmte betriebliche Frage zuverlässig beantwortet wird. Ein Team kann in einer Stichprobe besonders die Fälle nachlesen, in denen ein falsches Erfolgsurteil weitere Arbeit auslösen würde. Die Treffer bei ungefährlichen Fragen sollten solche Fehler nicht verdecken. Dafür kann im Bericht neben der Zahl der untersuchten Läufe stehen, wie viele bestätigte Erfolge fälschlich verneint und wie viele offene Fälle fälschlich als erledigt bezeichnet wurden. Wir haben keinen Modelllauf durchgeführt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LangChain: Startmeldung zu raven-1",
+      "publisher": "LangChain",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "LangChain: OpenRouter-Dokumentation",
+      "publisher": "LangChain",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "OpenRouter: Modelleinstieg raven-1",
+      "publisher": "OpenRouter",
+      "url": "https://openrouter.ai/langchain/raven-1",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "syllo-eval-agenten-spuren-evaluierung-analyse",
+    "vapi-sapien-telefon-abnahme-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
