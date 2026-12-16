@@ -1,0 +1,143 @@
+{
+  "slug": "jina-decision-v1-quantisierung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "jina-decision-v1: Was kleinere Gewichte bringen",
+  "dek": "Jina verkleinert die Gewichte mit NVFP4 und MXFP8. Der Bericht misst kleine Indexabstände, liefert aber keine Rechnung für den Betrieb.",
+  "published": "2026-12-16T17:11:36+01:00",
+  "modified": "2026-12-16T17:11:36+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "jina-decision-v1",
+    "Jina AI",
+    "Quantisierung",
+    "Inferenz"
+  ],
+  "key_takeaways": [
+    "Jina nennt 17,50 GB für NVFP4 und 25,98 GB für MXFP8 gegenüber 48,07 GB für BF16. [1]",
+    "Der öffentliche Textindex misst Abstände von 0,21 bzw. 0,01 Punkten zu BF16. [1]",
+    "Das Gewicht auf dem Datenträger beantwortet nicht die Frage nach Speicher und Tempo unter Last. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Balkenvergleich der von Jina angegebenen Größe der Gewichte in Gigabyte. [1]",
+    "caption": "Balkenvergleich der von Jina angegebenen Größe der Gewichte in Gigabyte. [1]",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Jina beziffert die Gewichte von jina-decision-v1 auf 48,07 GB in BF16, 17,50 GB in NVFP4 und 25,98 GB in MXFP8. Im öffentlichen Textindex verliert NVFP4 gegenüber BF16 0,21 Punkte, MXFP8 0,01. Das belegt im Prüfstand einen kleinen Abstand im Mittel. Speicherbedarf, Antwortzeit und veränderte Einzelentscheidungen muss der Betrieb gesondert messen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die kleineren Varianten ändern nicht dieselben Teile"
+    },
+    {
+      "t": "p",
+      "x": "Jina veröffentlicht zwei nachträglich quantisierte Varianten. NVFP4 reduziert laut technischem Bericht die Präzision der gerouteten Experten. MXFP8 erfasst daneben auch die dichten Rechenblöcke und die Aufmerksamkeitsschichten. Die Abkürzungen bezeichnen also nicht einfach zwei Stufen eines identischen Eingriffs. Beide Varianten wurden für die Quantisierung mit 512 Entscheidungszeilen kalibriert. Jina wertete die Varianten im gleichen Prüfaufbau und mit denselben Aufgabenlisten aus. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Gewichte belegen Speicher, sind aber nur ein Teil dessen, was beim Start und unter Last anfällt. Das Modell hält etwa Zwischenergebnisse im Cache, um gemeinsamen Text bei weiteren Fragen nicht vollständig neu berechnen zu müssen. Wie viel Speicher das benötigt, hängt vom Betrieb ab. Deshalb folgt aus 17,50 GB Gewichtsdaten nicht, dass ein Gerät mit 18 GB Grafikspeicher eine nutzbare Last abarbeiten kann. Die Modellkarte unterscheidet außerdem zwischen Speicherkosten für Modellwerte und für reservierte Puffer beim Start. [1][2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Größe der Gewichte laut technischem Bericht",
+      "caption": "Jina AI, in GB. Keine Messung der GPU-Belegung unter Last. [1]",
+      "labels": [
+        "BF16",
+        "NVFP4",
+        "MXFP8"
+      ],
+      "series": [
+        {
+          "name": "Gewichte",
+          "values": [
+            48.07,
+            17.5,
+            25.98
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 50,
+      "unit": " GB",
+      "alt": "BF16 48,07 GB, NVFP4 17,50 GB, MXFP8 25,98 GB."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Vergleich der Indexwerte hergibt"
+    },
+    {
+      "t": "p",
+      "x": "Der öffentliche Textindex liefert 69,81 Punkte in BF16, 69,60 in NVFP4 und 69,80 in MXFP8. Beim getrennten Anbieterindex für Sicherheit nennt Jina 82,3 für BF16 und 82,2 für beide quantisierten Varianten. Die Indizes sind unterschiedlich gebildet. Der erste fasst allgemeine Textaufgaben zusammen; der zweite mittelt die Ergebnisse über 14 Aufgaben aus dem Sicherheitsbereich. Man kann darum die beiden Punktverluste nicht addieren oder gegeneinander aufrechnen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Nähe in der Gesamtsumme bedeutet auch nicht, dass jede Entscheidung gleich bleibt. Manche Fehler können sich im Mittel ausgleichen. In Jinas Texttabelle bleibt die Teilwertung für Werkzeuge bei NVFP4 zum Beispiel bei 0,860, bei Recherche sinkt sie von 0,764 auf 0,761. Das ist ein Hinweis darauf, die Teilwertungen anzusehen. Wie oft sich die konkrete Auswahl pro Fall ändert, lässt sich aus diesen Tabellen nicht ablesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Kleine Dateien garantieren kein höheres Tempo"
+    },
+    {
+      "t": "p",
+      "x": "Die NVFP4-Modellkarte unterscheidet zwei Hardwarepfade: Blackwell führt FP4 nativ aus, Hopper rechnet bei der Matrixmultiplikation nach Umwandlung in BF16. Der Anbieter beschreibt den Vorteil auf Hopper deshalb als Speichergewinn, nicht als Rechengewinn. Für MXFP8 nennt Jina native Blackwell-Pfade und bestätigt in der Modellkarte, dass Laden und Inferenz auch auf einer H100 mit vLLM 0.30.0 liefen. Das ist keine allgemeine Tempoaussage über beide Varianten. Der veröffentlichte Qualitätsvergleich ersetzt keine Messung der Antwortzeit auf der vorgesehenen Hardware. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Messungen vor der Umstellung"
+    },
+    {
+      "t": "p",
+      "x": "Für eine eigene Abnahme bietet sich zuerst ein Vergleich auf derselben Maschine an. Die drei Varianten sollten mit denselben Texten und Fragen laufen. Man misst die Speicherbelegung nach dem Start und bei typischer Last, einschließlich sehr langer Eingaben und mehrerer gleichzeitiger Anfragen. Ein Test, der nur misst, ob sich die Gewichte einmal laden lassen, beantwortet nicht, ob genug Speicher für den Betrieb bleibt."
+    },
+    {
+      "t": "p",
+      "x": "Danach folgt die Zeitmessung: bis zur vollständigen Antwort, bei Einzelanfragen und unter erwarteter Parallelität. Fehlgeschlagene Anfragen gehören mit in das Ergebnis. Ein geringerer Speicherbedarf kann Platz für mehr gleichzeitige Anfragen schaffen, auch wenn die einzelne Anfrage nicht schneller wird. Umgekehrt zählt ein kurzer Bestwert wenig, wenn die Antwortzeit unter Last spürbar ansteigt."
+    },
+    {
+      "t": "p",
+      "x": "Ein Bericht über den Versuch sollte neben der Hardware auch die Version der Laufzeit und die Grenzen für Parallelität und Eingabelänge nennen. Wenn zwei Varianten unterschiedlich viele Anfragen annehmen können, gehört diese Grenze neben die Latenzzahl. Sonst liest sich ein Ergebnis als reiner Tempogewinn, obwohl gerade ein anderer Engpass gemessen wurde."
+    },
+    {
+      "t": "p",
+      "x": "Zuletzt braucht es einen Vergleich der Antworten auf dieselben Eingaben: Welche Entscheidung wechselt, welche Wahrscheinlichkeiten rutschen über eine vorhandene Freigabegrenze, und welche Fälle wären im konkreten Arbeitsablauf ärgerlich? Erst zusammen zeigen diese Messungen, ob die kleineren Gewichte für den vorgesehenen Einsatz reichen. Diese Analyse verwendet veröffentlichte Messwerte; wir haben weder Gewichte geladen noch Modelle ausgeführt. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Krasakis und andere: Technischer Bericht, Tabellen 3 und 6",
+      "publisher": "Jina AI",
+      "url": "https://arxiv.org/abs/2612.23866",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Jina AI: Modellkarte (BF16)",
+      "publisher": "Jina AI",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Jina AI: NVFP4-Modellkarte",
+      "publisher": "Jina AI",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1-nvfp4",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Jina AI: MXFP8-Modellkarte",
+      "publisher": "Jina AI",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1-mxfp8",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "llm-quantisierung-verfahren-grundlagen",
+    "inferenz-server-betrieb",
+    "nemotron-3-5-decision-8b-lasttest-analyse"
+  ]
+}

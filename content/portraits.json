@@ -2,6 +2,36 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "jina-decision-card": {
+      "title": "Jina AI: Modellkarte (BF16)",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-blog": {
+      "title": "Jina AI: Ankündigung vom 15. Dezember",
+      "url": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-paper": {
+      "title": "Krasakis und andere: Technischer Bericht, Tabellen 3 und 6",
+      "url": "https://arxiv.org/abs/2612.23866",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-nvfp4": {
+      "title": "Jina AI: NVFP4-Modellkarte",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1-nvfp4",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-mxfp8": {
+      "title": "Jina AI: MXFP8-Modellkarte",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1-mxfp8",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-org": {
+      "title": "Jina AI: Organisation auf Hugging Face",
+      "url": "https://huggingface.co/jinaai",
+      "accessed": "2026-12-16"
+    },
     "phonon-dec-blog": {
       "title": "Gradium: Vorstellung der drei neuen Phonon-Modelle",
       "url": "https://gradium.ai/blog/phonon-gets-smaller-dec-2026",
@@ -1394,6 +1424,27 @@
     }
   },
   "companies": [
+    {
+      "slug": "jina-ai",
+      "name": "Jina AI",
+      "initials": "JI",
+      "summary": "Entwickler von Modellen für Suche, Textverarbeitung und Entscheidungen.",
+      "detail": "Jina AI veröffentlicht Modellkarten und Gewichte unter dem eigenen Organisationskonto auf Hugging Face.",
+      "limits": "Die Lizenzen und der Zugang unterscheiden sich je Modell.",
+      "published": "2026-12-15",
+      "checked": "2026-12-16",
+      "sources": [
+        "jina-decision-org"
+      ],
+      "facts": [
+        {
+          "label": "Modellkonto",
+          "value": "jinaai auf Hugging Face",
+          "source": "jina-decision-org"
+        }
+      ],
+      "no_pdf": true
+    },
     {
       "slug": "gradium",
       "name": "Gradium",
@@ -3319,6 +3370,87 @@
     }
   ],
   "models": [
+    {
+      "slug": "jina-decision-v1",
+      "name": "jina-decision-v1",
+      "company": "jina-ai",
+      "initials": "JD",
+      "summary": "jina-decision-v1 bewertet vorgegebene Antwortmöglichkeiten zu Text. Es gibt ausgewählte Antworten und Wahrscheinlichkeiten zurück, statt einen Antworttext zu erzeugen.",
+      "detail": "Das Modell baut auf Gemma 4 26B-A4B auf. Insgesamt hat es 25,2 Milliarden Parameter, von denen pro Token 3,8 Milliarden aktiv sind. Es verarbeitet Text und unterstützt Auswahl, Ja oder Nein und geordnete Bewertungen.",
+      "access": "Jina dokumentiert den gehosteten Endpunkt /v1/decisions. Die Gewichte stehen getrennt als BF16, NVFP4 und MXFP8 im Hub. Wir haben den Endpunkt nicht aufgerufen.",
+      "limits": "Die Modellkarte nennt ein Modellfenster von 256K Tokens. Der Startbeitrag nennt 32K für das Serving. Beides ist keine Zusage, dass jeder Endpunkt dieselbe Eingabelänge annimmt.",
+      "license": "Die drei Jina-Checkpoints stehen unter CC BY-NC 4.0. Die Apache-2.0-Lizenz des Gemma-Basismodells gilt nicht für die Jina-Gewichte.",
+      "published": "2026-12-15",
+      "checked": "2026-12-16",
+      "sources": [
+        "jina-decision-card",
+        "jina-decision-blog",
+        "jina-decision-paper",
+        "jina-decision-nvfp4",
+        "jina-decision-mxfp8"
+      ],
+      "facts": [
+        {
+          "label": "Modellbasis",
+          "value": "Gemma 4 26B-A4B",
+          "source": "jina-decision-card"
+        },
+        {
+          "label": "Parameter",
+          "value": "25,2 Milliarden gesamt, 3,8 Milliarden je Token aktiv",
+          "source": "jina-decision-card"
+        },
+        {
+          "label": "Gewichte",
+          "value": "BF16, NVFP4 und MXFP8",
+          "source": "jina-decision-blog"
+        },
+        {
+          "label": "Lizenz der Gewichte",
+          "value": "CC BY-NC 4.0",
+          "source": "jina-decision-card"
+        }
+      ],
+      "rich_model": {
+        "name": "jina-decision-v1",
+        "url": "https://huggingface.co/jinaai/jina-decision-v1",
+        "source": "jina-decision-card",
+        "checked": "2026-12-16",
+        "date": "2026-12-15",
+        "headline": "Vorgegebene Antworten bewerten",
+        "answer": "jina-decision-v1 bewertet vorgegebene Antwortmöglichkeiten zu Text. Es gibt ausgewählte Antworten und Wahrscheinlichkeiten zurück, statt einen Antworttext zu erzeugen.",
+        "technical": "Das Modell baut auf Gemma 4 26B-A4B auf. Insgesamt hat es 25,2 Milliarden Parameter, von denen pro Token 3,8 Milliarden aktiv sind. Es verarbeitet Text und unterstützt Auswahl, Ja oder Nein und geordnete Bewertungen.",
+        "practical": "Die Modellkarte nennt ein Modellfenster von 256K Tokens. Der Startbeitrag nennt 32K für das Serving. Beides ist keine Zusage, dass jeder Endpunkt dieselbe Eingabelänge annimmt.",
+        "sections": [
+          [
+            "Was kommt zurück?",
+            "Eine Auswahl, eine Ja-Wahrscheinlichkeit oder ein erwarteter Wert für eine geordnete Skala. Wahrscheinlichkeiten beziehen sich auf die vorgegebenen Optionen."
+          ],
+          [
+            "Gewichte und gehosteter Zugang",
+            "Jina dokumentiert den gehosteten Endpunkt /v1/decisions. Die Gewichte stehen getrennt als BF16, NVFP4 und MXFP8 im Hub. Wir haben den Endpunkt nicht aufgerufen."
+          ],
+          [
+            "Lizenz für lokale Nutzung",
+            "Die drei Jina-Checkpoints stehen unter CC BY-NC 4.0. Die Apache-2.0-Lizenz des Gemma-Basismodells gilt nicht für die Jina-Gewichte."
+          ],
+          [
+            "Was begrenzt die Eingabe?",
+            "Die Modellkarte nennt ein Modellfenster von 256K Tokens. Der Startbeitrag nennt 32K für das Serving. Beides ist keine Zusage, dass jeder Endpunkt dieselbe Eingabelänge annimmt."
+          ]
+        ],
+        "faq": [
+          [
+            "Kann das Modell Bilder auswerten?",
+            "Jina dokumentiert Texteingaben. Bilder sind für dieses Modell nicht als Eingabe belegt."
+          ],
+          [
+            "Welche Gewichte gibt es?",
+            "Jina bietet BF16, NVFP4 und MXFP8 separat an. Die Modellkarten nennen unterschiedliche Hardwarepfade."
+          ]
+        ]
+      }
+    },
     {
       "slug": "phonon-4-5m-en",
       "name": "Phonon 4.5M",
