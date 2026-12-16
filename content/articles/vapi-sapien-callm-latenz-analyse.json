@@ -1,0 +1,108 @@
+{
+  "slug": "vapi-sapien-callm-latenz-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Vapi Sapien: Warum 240 ms keine hörbare Antwort sind",
+  "dek": "Vapi nennt 240 Millisekunden bis zum ersten Token und 50 Prozent im CALLM-Test. Was diese Zahlen messen und was bei einem echten Anruf noch fehlt.",
+  "published": "2026-12-16T19:15:29+01:00",
+  "modified": "2026-12-16T19:15:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Vapi Sapien",
+    "Vapi",
+    "CALLM",
+    "Latenz"
+  ],
+  "key_takeaways": [
+    "240 ms bis zum ersten Token sind keine gemessene Hörpause. [1][2]",
+    "50 Prozent heißt laut Vapi: in allen fünf Wiederholungen bestanden. [1][2]",
+    "Die Audiokette muss getrennt gemessen werden."
+  ],
+  "hero": {
+    "alt": "Schematische Darstellung eines Modellschritts vor der hörbaren Antwort.",
+    "caption": "Schematische Darstellung eines Modellschritts vor der hörbaren Antwort.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Vapi meldet für Sapien rund 240 Millisekunden bis zum ersten Token. Im externen CALLM-Test bestanden laut Vapi 50 Prozent der Aufgaben bei allen fünf Durchläufen. Die erste Zahl ist keine hörbare Antwortzeit. Die zweite misst Wiederholbarkeit unter festgelegten Bedingungen, nicht den Anteil erfolgreicher Anrufe im späteren Betrieb. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann die Stoppuhr im Test anhält"
+    },
+    {
+      "t": "p",
+      "x": "Sapien sitzt in einer Kette zwischen Spracherkennung und Sprachausgabe. Das Modell bekommt ein Transkript, entscheidet über den nächsten Schritt und kann Werkzeugaufrufe oder Antworttext liefern. Sein erstes Token ist aber noch kein Ton. Wenn es etwa zuerst eine Verfügbarkeit abfragen muss, kommt möglicherweise zunächst ein Teil des Werkzeugaufrufs zurück. Erst danach kann die Synthese den Antworttext in Audio umwandeln. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Vapi nennt rund 240 Millisekunden bei einer Eingabe mit 10.000 Tokens im eigenen Lasttest. Laut Beschreibung laufen gleichzeitige simulierte Anrufe, und Vapi misst die Zeit bis zum ersten Token pro Gesprächsschritt. Für CALLM beschreibt Vapi ebenfalls rund 240 Millisekunden, dort als Median bis zum ersten Text- oder Werkzeug-Token im Streamingbetrieb. Zwei ähnliche Werte in verschiedenen Prüfungen sind keine zweite Messung der Zeit bis zum ersten hörbaren Wort. Wenn ein Team solche Werte vergleicht, muss es den Endpunkt daneben schreiben. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum fünf Versuche strenger sind als einer"
+    },
+    {
+      "t": "p",
+      "x": "Bluejay beschreibt in CALLM 180 feste Aufgaben aus drei fiktiven Einsatzfeldern. Jede wird fünfmal durchgeführt. Ein Durchlauf besteht nur, wenn die geforderten Werkzeugaufrufe, die erwartete Reihenfolge der Übergaben und der Datenbankzustand am Ende stimmen. Ein überzeugend klingender Text oder ein erfolgreiches einzelnes Gespräch genügt für die Hauptwertung nicht. Dafür muss die Aufgabe in allen fünf Durchläufen bestehen. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die 50 Prozent stehen somit für den Anteil der Aufgaben, die laut Vapi fünfmal bestanden wurden. Das ist weder die durchschnittliche Quote je Einzelversuch noch eine Schätzung für künftige Anrufe. Ein fiktives Beispiel: Besteht eine Aufgabe viermal und scheitert einmal, ergibt das 80 Prozent erfolgreiche Durchläufe. Für die strenge Wertung gilt diese Aufgabe trotzdem als nicht bestanden. Die Kennzahl ist nützlich, wenn wiederkehrende Aufgaben auch bei leicht wechselndem Gesprächsverlauf zuverlässig klappen sollen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was CALLM nicht abdeckt"
+    },
+    {
+      "t": "p",
+      "x": "CALLM lässt einen simulierten Anrufer als Text mit dem Modell sprechen. Laut Methodik ist dieser Text so angelegt, dass er auch Fehler einer Spracherkennung enthalten kann. Das prüft weiterhin nicht, wann ein echter Anrufer vom System als fertig erkannt wird, wie schnell die gewählte Stimme ihre ersten Töne liefert oder wie Telefonnetz und Wiedergabe den Anfang verzögern. Dafür braucht man einen Durchlauf, der die ganze Audiokette mitmisst. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Hälfte der beobachteten Modellzeiten liegt oberhalb des Medians, sofern die Werte nicht genau gleich sind. Für den Betrieb ist daher zusätzlich ein Wert für langsame Fälle sinnvoll. Ein Team könnte die Zeit bis zum ersten hörbaren Ton getrennt für kurze Antworten und Antworten mit Werkzeugaufruf ausweisen. Damit bleibt sichtbar, ob lange Pausen nur bei bestimmten Arbeitsschritten auftreten oder aus mehreren Teilen der Pipeline kommen."
+    },
+    {
+      "t": "p",
+      "x": "Eine weitere Besonderheit ist der Unterschied zwischen Modellanfrage und Gesprächsschritt. Ein einziger Gesprächsschritt kann mehrere Modellanfragen umfassen: Das Modell wählt zunächst ein Werkzeug, liest anschließend dessen Ergebnis und formuliert erst dann die Antwort. Ein Durchschnitt pro Modellanfrage würde dabei schnelle und langsame Einzelschritte vermischen. Für die Person am Telefon zählt dagegen die gesamte Pause. Es lohnt sich deshalb, die Messung einmal am Modell zu beginnen und einmal an der tatsächlich empfangenen Sprache des Anrufers. Beide Zeitreihen sollten den gleichen Gesprächsschritten zugeordnet werden."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Kennzahlen, zwei Entscheidungen"
+    },
+    {
+      "t": "p",
+      "x": "Eine Produktprüfung kann einerseits erfassen, wann die Person tatsächlich eine Antwort hört. Andererseits kann sie protokollieren, ob die angeforderte Handlung nach mehreren Durchläufen korrekt abgeschlossen wurde. Beide Messungen müssen sich auf denselben Arbeitsablauf beziehen. Erhält man lediglich früher einen Werkzeugaufruf, hat man möglicherweise einen schnelleren Modellschritt, aber noch keinen hörbaren Vorteil. Schließt der Agent korrekt ab, kann die Pause trotzdem zu lang sein. Diese Fragen verdienen getrennte Ergebniszeilen. Wir haben keine Anrufe ausgelöst und verwenden die Zahlen aus den geöffneten Quellen. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vapi: Ankündigung",
+      "publisher": "Vapi",
+      "url": "https://vapi.ai/blog/introducing-vapi-sapien",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Bluejay: CALLM-Methodik",
+      "publisher": "Bluejay",
+      "url": "https://research.getbluejay.ai/benchmarks/callm/methodology",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Bluejay: Einführung zum CALLM-Benchmark",
+      "publisher": "Bluejay",
+      "url": "https://getbluejay.ai/blog/introducing-callm-the-conversational-ai-llm-bench",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "audio-sprach-ki",
+    "inworld-voice-isolator-analyse",
+    "kosten-latenz-tuning"
+  ]
+}

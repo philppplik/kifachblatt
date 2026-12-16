@@ -1,0 +1,114 @@
+{
+  "slug": "vapi-sapien-telefon-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Vapi Sapien: Wenn Zusage und Buchung auseinandergehen",
+  "dek": "Beim Wechsel zu Sapien kann ein Telefonagent richtig klingen und trotzdem falsch handeln. Eine Abnahme vergleicht Zusagen, Werkzeugaufrufe und Datenstand.",
+  "published": "2026-12-16T19:15:29+01:00",
+  "modified": "2026-12-16T19:15:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Vapi Sapien",
+    "Vapi",
+    "Telefonagenten",
+    "Abnahme"
+  ],
+  "key_takeaways": [
+    "Eine mündliche Zusage belegt keinen Werkzeugaufruf. [1][2]",
+    "Eine richtige Buchung belegt nicht jede Vorprüfung. [2][3]",
+    "Eine Modellsimulation ersetzt keinen Audiotest. [4]"
+  ],
+  "hero": {
+    "alt": "Illustration der drei Prüfspuren in einer fachlichen Telefonabnahme.",
+    "caption": "Illustration der drei Prüfspuren in einer fachlichen Telefonabnahme.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Beim Wechsel auf Vapi Sapien sollte ein Team nicht nur Gesprächsprotokolle lesen. Entscheidend ist auch, ob der Agent die richtigen Werkzeuge in der richtigen Reihenfolge aufruft und ob die zugesagte Änderung im Testsystem vorliegt. Eine getrennte Prüfung dieser drei Spuren erkennt Fälle, in denen eine höfliche Bestätigung eine fehlgeschlagene Aktion verdeckt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Zusage beweist noch keine Aktion"
+    },
+    {
+      "t": "p",
+      "x": "Sapien übernimmt in Vapis Sprachkette den Modellschritt zwischen Abschrift und Sprachausgabe. Ein Telefonagent kann dabei einen Satz erzeugen oder ein Werkzeug mit Daten aufrufen. Das sind zwei verschiedene Ergebnisse. Im Protokoll kann etwa stehen, dass ein Termin gebucht sei. Wenn das Werkzeug einen Fehler meldete oder gar nicht aufgerufen wurde, ist die Buchung nicht bestätigt. Eine Abnahme, die nur das Protokoll liest, kann den Unterschied übersehen. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Vapi empfiehlt in der Migrationsdokumentation, erforderliche Schritte und Werkzeugaufrufe gegeneinander zu prüfen. Bluejay trennt im CALLM-Prüfaufbau Werkzeugaufrufe, Übergaben und Datenzustand. Als Beispiel beschreibt Bluejay eine Abfrage, die keine Änderung an der Datenbank hinterlässt. Ein Agent kann eine Buchung hinterlassen und die notwendige Vorprüfung trotzdem übersprungen haben. Ein Kontrollblick auf die fertige Buchung würde diesen Fehler nicht finden. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Erst festlegen, was wirklich zählen soll"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann für einen Bürotermin drei unterschiedliche Nachweise festlegen. Erstens: Welche Information muss der Agent vor der Aktion vom Anrufer bekommen oder bestätigen lassen? Zweitens: Mit welchen Angaben muss das Werkzeug tatsächlich aufgerufen werden? Drittens: Welcher Termin soll am Ende im getrennten Testkalender stehen? Die drei Fragen lassen sich vor dem Lauf mit konkreten Sollwerten aufschreiben. So wird bei der Nachprüfung nicht erst aus dem plausiblen Gespräch abgeleitet, was als bestanden gelten soll."
+    },
+    {
+      "t": "p",
+      "x": "Auch die Gegenprobe ist wichtig. Wenn der gewünschte Termin nicht frei ist oder das Buchungswerkzeug ausfällt, darf der Agent nicht dieselbe Bestätigung ausgeben wie im Normalfall. Der erwartete Zustand kann daher ausdrücklich lauten, dass nichts geändert worden sein soll. Beim Wiederholen derselben Aufgabe sollte der Testkalender jeweils mit denselben Einträgen starten. Sonst verarbeitet der Agent beim nächsten Versuch womöglich die Spuren seiner vorherigen Buchung."
+    },
+    {
+      "t": "h2",
+      "x": "Die Rückmeldung nach der Aktion prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Vapis Anleitung lenkt den Blick auch auf den Ton und die Reihenfolge gesprochener Sätze. Bei einem Werkzeugfehler reicht es nicht, dass am Ende kein falscher Termin angelegt wird. Der Agent muss zudem klar sagen, dass der Vorgang nicht abgeschlossen ist. Umgekehrt soll eine erfolgreiche Änderung mit dem richtigen Datum wiedergegeben werden. Solche Aussagen lassen sich separat bewerten, damit die Rückmeldung nicht im technischen Ergebnis verschwindet. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für schwierige Fälle ist es sinnvoll, das erwartete Ergebnis nicht auf einen wortgleichen Satz zu reduzieren. Es kann mehrere korrekte Formulierungen geben, während die falsche Behauptung einer Buchung immer ein Fehler bleibt. Im Prüfbericht können daher zwei Spalten stehen: geschäftlicher Endzustand und Richtigkeit der gesprochenen Aussage. Wird am Ende nur eine Zahl genannt, sollte der Bericht trotzdem offenlegen, welche Fälle wegen eines nicht gefundenen Werkzeugs, einer falschen Eingabe oder einer irreführenden Bestätigung scheiterten."
+    },
+    {
+      "t": "p",
+      "x": "Beim Wechsel lässt sich dieselbe Fallliste einmal mit dem bisherigen Modell und einmal mit Sapien abarbeiten. Dafür bleiben die bereitgestellten Daten und Werkzeuge unverändert. Zuerst werden Fälle betrachtet, die vorher funktionierten und nun scheitern. Verschiebt man bei derselben Umstellung auch Gesprächsregeln, sollte die Version dieser Regeln neben dem Modellstand stehen. So bleibt erkennbar, dass eine Änderung im Ergebnis nicht automatisch vom neuen Modell stammt. Mehrere Wiederholungen zeigen zusätzlich, ob ein beobachteter Fehler stabil auftritt oder nur in einzelnen Verläufen sichtbar wird."
+    },
+    {
+      "t": "h2",
+      "x": "Die Simulation als erste Stufe behandeln"
+    },
+    {
+      "t": "p",
+      "x": "Vapis allgemeine Migrationsanleitung weist darauf hin, dass ihre Modellsimulationen keine Unterbrechungen, Erkennung des Gesprächsendes, Antwortzeiten oder Stimmqualität prüfen. Für die fachliche Prüfung ist eine simulierte Datenbank nützlich, weil jedes Szenario auf denselben Ausgangszustand zurückgesetzt werden kann. Eine anschließende Prüfung mit Audio beantwortet eine andere Frage: Kann die Person den Agenten berichtigen und nennt dieser nach einer Unterbrechung immer noch den richtigen Status? Beides gehört in getrennte Teststufen. Wir haben weder Anrufe ausgelöst noch Daten geschrieben. [2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vapi: Ankündigung",
+      "publisher": "Vapi",
+      "url": "https://vapi.ai/blog/introducing-vapi-sapien",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Bluejay: CALLM-Methodik",
+      "publisher": "Bluejay",
+      "url": "https://research.getbluejay.ai/benchmarks/callm/methodology",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Vapi: Sapien-Migration",
+      "publisher": "Vapi",
+      "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Vapi: Modellwechsel und Testgrenzen",
+      "publisher": "Vapi",
+      "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "syllo-eval-agenten-spuren-evaluierung-analyse",
+    "agenten-architekturen"
+  ]
+}

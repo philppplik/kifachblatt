@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "vapisapien-0": {
+      "title": "Vapi: Ankündigung",
+      "url": "https://vapi.ai/blog/introducing-vapi-sapien",
+      "accessed": "2026-12-16"
+    },
+    "vapisapien-1": {
+      "title": "Vapi: Sapien-Migration",
+      "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+      "accessed": "2026-12-16"
+    },
+    "vapisapien-2": {
+      "title": "Bluejay: CALLM-Methodik",
+      "url": "https://research.getbluejay.ai/benchmarks/callm/methodology",
+      "accessed": "2026-12-16"
+    },
     "hy3d36flash-0": {
       "title": "Tencent Cloud: TokenHub-Dokumentation für Flash",
       "url": "https://cloud.tencent.com/document/product/1823/142355",
@@ -1454,6 +1469,27 @@
     }
   },
   "companies": [
+    {
+      "slug": "vapi",
+      "name": "Vapi",
+      "initials": "VA",
+      "summary": "Vapi bietet eine Plattform für Telefon- und Sprachagenten.",
+      "detail": "Vapi bietet eine Plattform für Telefon- und Sprachagenten.",
+      "limits": "Angaben in den verlinkten Quellen.",
+      "published": "2026-12-15",
+      "checked": "2026-12-16",
+      "sources": [
+        "vapisapien-0"
+      ],
+      "facts": [
+        {
+          "label": "Einordnung",
+          "value": "Vapi bietet eine Plattform für Telefon- und Sprachagenten.",
+          "source": "vapisapien-0"
+        }
+      ],
+      "no_pdf": true
+    },
     {
       "slug": "tencent",
       "name": "Tencent",
@@ -3443,6 +3479,76 @@
     }
   ],
   "models": [
+    {
+      "slug": "vapi-sapien",
+      "initials": "VS",
+      "summary": "Vapi Sapien ist ein Sprachmodell für die Text- und Entscheidungsschritte in Telefonagenten. Es arbeitet zwischen Spracherkennung und Sprachausgabe.",
+      "detail": "Sapien erhält laut Vapi ein Transkript, entscheidet über die nächste Aktion und liefert einen Werkzeugaufruf oder Antworttext. Erkennung und Stimme bleiben eigene Teile der Pipeline. Der Anbieter belegt damit kein natives Speech-to-Speech in Sapien.",
+      "access": "Vapi dokumentiert für Kunden den Zugang im Dashboard und per API. In der Migrationsdokumentation lautet die Modellkennung sapien beim Anbieter vapi.",
+      "license": "Ein öffentlich abrufbarer Checkpoint oder eine offene Lizenz sind in den geprüften Quellen nicht belegt.",
+      "limits": "Vapi kennzeichnet den Zugang als Beta. Die Leistung des Sprachmodells ist keine Messung der ganzen Audiokette.",
+      "name": "Vapi Sapien",
+      "company": "vapi",
+      "published": "2026-12-15",
+      "checked": "2026-12-16",
+      "sources": [
+        "vapisapien-0",
+        "vapisapien-1",
+        "vapisapien-2"
+      ],
+      "facts": [
+        {
+          "label": "Zugang",
+          "value": "Vapi-Dashboard und API",
+          "source": "vapisapien-0"
+        },
+        {
+          "label": "Dokumentierte Kennung",
+          "value": "sapien beim Provider vapi",
+          "source": "vapisapien-1"
+        },
+        {
+          "label": "Reifegrad",
+          "value": "Beta",
+          "source": "vapisapien-1"
+        }
+      ],
+      "rich_model": {
+        "name": "Vapi Sapien",
+        "url": "https://vapi.ai/blog/introducing-vapi-sapien",
+        "source": "vapisapien-0",
+        "checked": "2026-12-16",
+        "date": "2026-12-15",
+        "headline": "Das Modell zwischen Transkript und Stimme",
+        "answer": "Vapi Sapien ist ein Sprachmodell für die Text- und Entscheidungsschritte in Telefonagenten. Es arbeitet zwischen Spracherkennung und Sprachausgabe.",
+        "technical": "Sapien erhält laut Vapi ein Transkript, entscheidet über die nächste Aktion und liefert einen Werkzeugaufruf oder Antworttext. Erkennung und Stimme bleiben eigene Teile der Pipeline. Der Anbieter belegt damit kein natives Speech-to-Speech in Sapien.",
+        "practical": "Vapi kennzeichnet den Zugang als Beta. Die Leistung des Sprachmodells ist keine Messung der ganzen Audiokette.",
+        "sections": [
+          [
+            "Was macht Sapien?",
+            "Das Sprachmodell liest das Transkript, wählt bei Bedarf ein Werkzeug und schreibt den Antworttext."
+          ],
+          [
+            "Was bleibt getrennt?",
+            "Vapi dokumentiert eine Kette mit Spracherkennung und Sprachausgabe. Ein nativer Audioeingang und eine native Audioausgabe von Sapien sind nicht belegt."
+          ],
+          [
+            "Wie ist der Zugang beschrieben?",
+            "Im Vapi-Dashboard und in der API. Die Migrationsdokumentation kennzeichnet Sapien als Beta."
+          ]
+        ],
+        "faq": [
+          [
+            "Sind 240 Millisekunden die hörbare Antwortzeit?",
+            "Nein. Vapi nennt die Zeit bis zum ersten Token, nicht bis zum ersten hörbaren Audio."
+          ],
+          [
+            "Gab es einen eigenen Anruftest?",
+            "Nein. Die Angaben stammen aus der geöffneten Herstellerdokumentation und der Methodik des externen Benchmarks."
+          ]
+        ]
+      }
+    },
     {
       "slug": "tencent-hy3d-3-6-flash",
       "initials": "HF",
