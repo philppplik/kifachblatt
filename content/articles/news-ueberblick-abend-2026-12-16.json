@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-16",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-16T16:01:00+01:00",
+  "modified": "2026-12-16T16:01:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Code-Switching Ability Emerges From Bilingual Pre-Training",
+      "publisher": "arXiv; Dries Rooryck et al. (Harvard University; Kempner Institute)",
+      "url": "https://arxiv.org/abs/2612.22901",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "LLM Inference as a Learning Rule: Neural Weight Adaptation from Scalar Feedback",
+      "publisher": "arXiv; Zihe Zhao und Yutao Yue (The Hong Kong University of Science and Technology, Guangzhou)",
+      "url": "https://arxiv.org/abs/2612.22787",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances",
+      "publisher": "arXiv; Hongjun Xu und Jiaxin Bai (Hong Kong Baptist University)",
+      "url": "https://arxiv.org/abs/2612.22033",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Sprachmodelle",
+    "Optimierung",
+    "Agenten"
+  ],
+  "dek": "Drei Preprints zu deutsch-englischen Sprachwechseln, zur Optimierung eines kleinen Netzes und zum Wiederverwenden geprüfter Arbeitsschritte.",
+  "key_takeaways": [
+    "Im Denglisch-Test sagte laut Preprint ein zweisprachig trainiertes Modell mit 232 Millionen Parametern Wörter direkt nach einem Sprachwechsel besser voraus als ein Spezialmodell mit 52 Millionen Parametern, das nur gemischte Texte gesehen hatte. [1]",
+    "Laut Preprint lag der Trainingsfehler am Ende in allen 36 Läufen unter dem Fehler zur Halbzeit und zu Beginn. [2] DeepSeek-V4.1-Flash hatte dafür je Lauf 1.400-mal alle 25 Parameter eines kleinen Netzes vorgeschlagen. [2]",
+    "Auf WorkBench Revisited stieg die Erfolgsquote von Qwen2.5-72B laut Preprint von 9,1 Prozent ohne Beispiele auf 78,1 Prozent mit ausführbaren Beispielen von GLM-5.3. [3] Das adaptive Gesamtsystem lag bei 81,3 Prozent; jede Variante umfasste 828 Versuche. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 16. Dezember 2026, 16:01 Uhr CET. Drei Preprints untersuchen deutsch-englische Sprachwechsel [1], Sprachmodelle als Optimierer für ein kleines Netz [2] und die Wiederverwendung geprüfter Arbeitsschritte. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint: Sprachwechsel auch nach getrenntem Texttraining"
+    },
+    {
+      "t": "callout",
+      "title": "Vorhersage und Sprachgefühl sind zwei verschiedene Tests",
+      "x": "Im Denglisch-Test sagte laut Preprint ein zweisprachig trainiertes Modell mit 232 Millionen Parametern Wörter direkt nach einem Sprachwechsel besser voraus als ein Spezialmodell mit 52 Millionen Parametern, das nur gemischte Texte gesehen hatte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team trainierte Modelle der GPT-2-Familie mit gleich vielen deutschen und englischen Tokens aus getrennt gefilterten Dokumenten. [1] Die Kennzahl Switch BPB bewertet nur das erste Wort nach jedem Sprachwechsel: Je weniger Bits das Modell dafür benötigt, desto besser die Vorhersage. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Beim separaten Test, in dem die Modelle akzeptable von unpassenden Sprachwechseln unterscheiden sollten, blieben Varianten ohne gemischte Trainingsdokumente nahe am Zufall. [1] Gemischte Trainingsdaten verbesserten das Ergebnis in diesem Test. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Versuchsaufbau schließt Sprachkontakt nicht ganz aus: Lehnwörter bleiben in einsprachigen Dokumenten möglich, und der gemeinsame Tokenizer wurde auch an gemischten Texten trainiert. [1] Der Hauptbefund betrifft Deutsch und Englisch; im Zusatzversuch mit Chinesisch und Englisch gelang der Wechsel weniger flüssig. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint: Ein Sprachmodell schreibt die Gewichte eines kleinen Netzes"
+    },
+    {
+      "t": "callout",
+      "title": "Ein Fehlerwert statt Gradienten",
+      "x": "Laut Preprint lag der Trainingsfehler am Ende in allen 36 Läufen unter dem Fehler zur Halbzeit und zu Beginn. [2] DeepSeek-V4.1-Flash hatte dafür je Lauf 1.400-mal alle 25 Parameter eines kleinen Netzes vorgeschlagen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Sprachmodell sah die bisherigen Gewichte samt Fehlerwerten, aber keine Trainingsbeispiele, Zielwerte oder Gradienten. [2] Jeder gültige Vorschlag wurde übernommen und ausgewertet, auch wenn er den Fehler erhöhte. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei der oszillierenden Zielfunktion lag der beste gemessene mittlere quadratische Trainingsfehler der Variante Ledger im Mittel über sechs Starts bei 0,7708. [2] BOBYQA kam auf 0,6690 und L-BFGS auf 0,6019 bei jeweils 1.401 Auswertungen; letzteres nutzte zusätzlich Gradienten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei allen drei synthetischen Zielfunktionen erreichten die stärksten numerischen Methoden niedrigere Fehler als beide Varianten des Sprachmodells. [2] Ob der Ansatz bei größeren Netzen oder verrauschten Fehlerwerten funktioniert, bleibt offen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint: Geprüfte Abläufe als Werkzeuge für spätere Aufgaben"
+    },
+    {
+      "t": "callout",
+      "title": "Erfahrung bleibt mit dem ursprünglichen Test verknüpft",
+      "x": "Auf WorkBench Revisited stieg die Erfolgsquote von Qwen2.5-72B laut Preprint von 9,1 Prozent ohne Beispiele auf 78,1 Prozent mit ausführbaren Beispielen von GLM-5.3. [3] Das adaptive Gesamtsystem lag bei 81,3 Prozent; jede Variante umfasste 828 Versuche. [3]"
+    },
+    {
+      "t": "p",
+      "x": "ExperienceCompiler speichert je gelöster Aufgabe den Anfangszustand, die ausführbare Abfolge und den geprüften Endzustand. [3] Verwandte Beispiele können zu einem Werkzeug gebündelt werden, das gegen die zugrunde liegenden Fälle geprüft wird. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Aus denselben abgerufenen Fällen stellte das Team alternativ nur Text bereit. [3] Damit kam Qwen2.5-72B im selben Benchmark auf 14,4 Prozent; mit ausführbaren Beispielen lag die Quote deutlich höher. [3] Die Werte vergleichen Varianten desselben Benchmarks und sind keine allgemeine Erfolgsquote für Agenten. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die wiederholten Prüfungen setzen zurücksetzbare Arbeitsumgebungen wie CSV- oder JSON-Daten voraus. [3] In einem zweiten Test mit mehrstufigen Kundendienstaufgaben ersetzten die Prüfungen weder Bestätigungen im Gespräch noch die Planung mehrerer Schritte. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was misst Switch BPB?",
+      "a": "Wie gut ein Modell das erste Wort nach einem Sprachwechsel vorhersagt. [1] Ob ein Wechsel für Menschen natürlich klingt, prüft der Preprint getrennt. [1]"
+    },
+    {
+      "q": "Schlägt das Sprachmodell die numerischen Optimierer?",
+      "a": "Nein. Für jedes der drei Testziele erreichte mindestens ein numerisches Verfahren einen niedrigeren Fehler als beide Varianten des Sprachmodells. [2]"
+    },
+    {
+      "q": "Lassen sich die Prüfungen auf beliebige Arbeitsabläufe übertragen?",
+      "a": "Das zeigt der Preprint nicht. Die Wiederholungsprüfungen setzen einen reproduzierbaren, zurücksetzbaren Zustand voraus. [3]"
+    }
+  ],
+  "title": "Preprints: Sprachwechsel, Netzgewichte und geprüfte Abläufe",
+  "related": [
+    "bangla-tokensteuer-kausaltest-analyse",
+    "modelle-und-agenten-evaluieren"
+  ],
+  "hero": {
+    "alt": "Oszillierende Zielfunktion laut Preprint: Ledger 0,7708, BOBYQA 0,6690 und L-BFGS 0,6019. Mittlerer bester quadratischer Trainingsfehler über sechs Starts nach jeweils 1.401 Auswertungen. L-BFGS nutzt Gradienten. [2]",
+    "caption": "Optimierungs-Preprint, Tabelle 1: Vergleich auf der oszillierenden Zielfunktion. Niedrigere Fehler sind besser. [2]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
