@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-16",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-16T09:54:00+01:00",
+  "modified": "2026-12-16T09:54:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "LLM Code Judging Declines Less Than Code Writing in Low-Resource Programming Languages",
+      "publisher": "arXiv; Aayush Neupane und Janak Sharma (University of Kansas)",
+      "url": "https://arxiv.org/abs/2612.22722",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+      "publisher": "arXiv; Jasin Cekinmez, Addison J. Wu, Thomas L. Griffiths, Zhuang Liu und Karthik Narasimhan (Princeton University)",
+      "url": "https://arxiv.org/abs/2612.22831",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "No Forgetting to Recover: A Calibration Battery Dissolves the Apparent Training Dynamics of Iterating Judge-Label DPO",
+      "publisher": "arXiv; Dongwu Qian (Independent Researcher)",
+      "url": "https://arxiv.org/abs/2612.22409",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Code",
+    "Agenten",
+    "Evaluation"
+  ],
+  "dek": "Drei Preprints zur Beurteilung von Code in seltenen Sprachen, zum Tempo wachsender Agententeams und zu einer Kalibrierung, die eine Trainingsgeschichte auflöst.",
+  "key_takeaways": [
+    "In den drei seltensten Sprachen (OCaml, D und Racket) behielt Qwen3.5-9B laut Preprint nur 26 Prozent seiner Python-Schreibgenauigkeit, aber 76 Prozent des Python-Vorsprungs vor dem Zufallsniveau beim Beurteilen (AUROC ab 0,5; HumanEval). [1]",
+    "Auf ConstructionBench beschleunigten größere Teams den Bau laut Preprint mit abnehmendem Gewinn: 1,69-faches Tempo bei der Verdopplung von einem auf zwei Agenten, nur noch 1,43-fach von vier auf acht. [2] Beim größten Puzzle war die Endgenauigkeit mit 32 Agenten niedriger als bei den besten Teams mit 8 bis 16 Agenten. [2]",
+    "Ein einzelner Forscher trainierte drei DPO-Runden mit Richterlabels und maß sie mit zwei Protokollen: Das naive Protokoll zeigte laut Preprint Iteration, Vergessen und Wiederherstellung; die kalibrierte Batterie löste diese Befunde auf. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 16. Dezember 2026, 09:53 Uhr. Drei Preprints zur Beurteilung von Code in seltenen Programmiersprachen [1], zum Zusammenspiel wachsender Agententeams [2] und zu einer Kalibrierung, die eine scheinbar klare Trainingsgeschichte auflöste. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint: Modelle beurteilen Code besser, als sie ihn schreiben"
+    },
+    {
+      "t": "callout",
+      "title": "In den seltensten Sprachen bleibt das Urteil erhalten",
+      "x": "In den drei seltensten Sprachen (OCaml, D und Racket) behielt Qwen3.5-9B laut Preprint nur 26 Prozent seiner Python-Schreibgenauigkeit, aber 76 Prozent des Python-Vorsprungs vor dem Zufallsniveau beim Beurteilen (AUROC ab 0,5; HumanEval). [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Forschenden der University of Kansas prüften sechs offene Modelle von 2 bis 27 Milliarden Parametern auf 151 Aufgaben in 18 Programmiersprachen. [1] Als Richter bewertet jedes Modell nur lauffähige Programme derselben Aufgabe; gemessen wird, ob es das korrekte Programm höher einstuft als das fehlerhafte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Lücke zwischen Urteilen und Schreiben war bei allen sechs Modellen positiv (0,27 bis 0,70) und wiederholte sich auf einem zweiten Aufgabensatz. [1] 57 bis 70 Prozent der in den seltensten Sprachen geschriebenen Programme liefen nicht, gegenüber 7 Prozent bei Python. [1] Auch mit einer korrekten Python-Lösung zum Übersetzen sank dieser Anteil um höchstens 7 Prozentpunkte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Sortierte Qwen3.5-9B zehn eigene Kandidaten nach seinem Urteil, stieg die Trefferquote nach einem Compilerfilter von 27 auf 38 Prozent. [1] Die Autoren warnen vor dem Urteil als alleinigem Gutachten: Selbst der beste Richter stuft manche fehlerhaften Programme höher ein, und das kleinste Modell lag in den seltensten Sprachen nahe am Zufall. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Agenten-Preprint: Mehr Hände bauen schneller, aber immer weniger"
+    },
+    {
+      "t": "callout",
+      "title": "Ab 32 Agenten kippt das Puzzle-Ergebnis",
+      "x": "Auf ConstructionBench beschleunigten größere Teams den Bau laut Preprint mit abnehmendem Gewinn: 1,69-faches Tempo bei der Verdopplung von einem auf zwei Agenten, nur noch 1,43-fach von vier auf acht. [2] Beim größten Puzzle war die Endgenauigkeit mit 32 Agenten niedriger als bei den besten Teams mit 8 bis 16 Agenten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Princeton-Team ließ Teams aus GPT 6.1 Sol, Claude Opus 5.5, Gemini 4 Argon und Kimi K3 in 982 Läufen Puzzles mit 9 bis 324 Teilen und Strukturen aus 36 bis 324 Bausteinen bauen. [2] Die Agenten teilen sich eine Arbeitsfläche und stimmen sich über Nachrichten und eine gemeinsame Tafel ab. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Lösungsquote fiel von 100 Prozent bei 36 Teilen auf 36 Prozent bei 324 Teilen. [2] Strukturen wurden seltener fertig als Puzzles (44 gegenüber 70 Prozent). [2] Mussten Agenten schwere Bausteine gemeinsam heben, dauerte der Bau bis zur Hälfte 1,4-mal so lang, die Endgenauigkeit blieb gleich. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Separat sank beim größten Puzzle der Durchsatz in gelegten Teilen pro Agent und Minute von 0,73 bei vier Agenten auf 0,34 bei 32, während die Fehlversuche pro gelegtem Teil von 9 auf 14 stiegen. [2] Der schmale Turm mit 23 Noppen Rand je Schicht bremste große Teams aus, das Dorf mit 77 profitierte am meisten. [2] Mehr Agenten lösten laut Preprint nicht das Erkennen und Reparieren verbliebener Fehler. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "DPO-Preprint: Kalibrierte Prüfung löst die Trainingsgeschichte auf"
+    },
+    {
+      "t": "callout",
+      "title": "Das vermeintliche Vergessen war ein Messfehler",
+      "x": "Ein einzelner Forscher trainierte drei DPO-Runden mit Richterlabels und maß sie mit zwei Protokollen: Das naive Protokoll zeigte laut Preprint Iteration, Vergessen und Wiederherstellung; die kalibrierte Batterie löste diese Befunde auf. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Richterlabels eines Sprachmodells (GLM-5.3-Flash) dienten direkt als Trainingspaare für ein Modell mit 0,6 Milliarden Parametern für chinesische Schreibtexte. [3] Das erste Protokoll ließ Paare mit bis zu 100 Zeichen Längenunterschied zu; der Richter bevorzugte darin etwa zwei zu eins die kürzere Seite. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Nach dem ersten Protokoll vergaß das Modell beim Training auf einer neuen Textsorte die alte (Siegquote 0,526, ein Unentschieden). [3] Mit längenangepassten Paaren zeigte dieselbe Trainingsrunde einen Gewinn von 0,865, und alle sechs Zellen eines faktoriellen Tests mit gleichem Budget zeigten Gewinne. [3] Bei der erneuten Bewertung der ursprünglichen 93 Paare kippte kein einziger Sieg in eine Niederlage. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Erhalten blieben: Der Gewinn der ersten Runde (0,771 unter beiden Protokollen), und die Zuwächse folgten dem Umfang der Annotationen, nicht der Textsorte. [3] Grenzen: ein einziges Richtermodell, ein kleines Sprachmodell und nur chinesische Texte; andere Richter müssten die Batterie erneut durchlaufen. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann der Code-Richter den Compiler ersetzen?",
+      "a": "Nein. Der Preprint empfiehlt das Urteil zur Sortierung von Kandidaten; Compiler, Tests und menschliche Prüfung bleiben nötig. [1]"
+    },
+    {
+      "q": "Bringen mehr Agenten immer mehr Tempo?",
+      "a": "Nein. Der Gewinn je Verdopplung sank laut Preprint, und beim größten Puzzle lagen Teams mit 32 Agenten am Ende unter denen mit 8 bis 16. [2]"
+    },
+    {
+      "q": "War die Trainingsrunde selbst fehlerhaft?",
+      "a": "Nein. Trainingsläufe, Modelle und Annotationen blieben gleich; nur das Auswertungsprotokoll veränderte den Befund. [3]"
+    }
+  ],
+  "title": "Preprints: Code-Urteile, Agenten-Tempo, Messfehler",
+  "related": [
+    "swe-kernel-bench-korrektheit-laufzeit-analyse",
+    "modelle-und-agenten-evaluieren"
+  ],
+  "hero": {
+    "alt": "Agenten-Preprint ConstructionBench: Lösungsquote der Puzzles nach Teilezahl, 100 Prozent bei 36, 73 Prozent bei 144 und 36 Prozent bei 324 Teilen. [2]",
+    "caption": "Agenten-Preprint: Mit wachsender Teilezahl lösten die Teams immer weniger Puzzles vollständig. [2]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
