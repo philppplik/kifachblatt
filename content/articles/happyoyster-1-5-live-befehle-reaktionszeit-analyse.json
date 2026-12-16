@@ -1,0 +1,114 @@
+{
+  "slug": "happyoyster-1-5-live-befehle-reaktionszeit-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "HappyOyster 1.5: Wann ein Live-Befehl ankommt",
+  "dek": "HappyOyster 1.5 reagiert laut Alibaba binnen Sekunden auf Text. Für die Praxis zählt, wann die richtige Änderung sichtbar wird und wie lange sie hält.",
+  "published": "2026-12-16T13:11:25+01:00",
+  "modified": "2026-12-16T13:11:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "HappyOyster 1.5",
+    "Weltmodelle",
+    "Live-Steuerung",
+    "Latenz"
+  ],
+  "key_takeaways": [
+    "Alibaba beschreibt eine sichtbare Reaktion binnen Sekunden, ohne eine Verteilung anzugeben. [1]",
+    "Eine Prüfung trennt ersten sichtbaren Effekt und vollständige Umsetzung.",
+    "Ausbleibende Reaktionen zählen mit, auch wenn ihre Latenz nicht messbar ist."
+  ],
+  "hero": {
+    "alt": "Schematische Zeitachse vom Befehl zur korrekt sichtbaren Änderung.",
+    "caption": "Schematische Zeitachse vom Befehl zur korrekt sichtbaren Änderung.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "HappyOyster 1.5 soll eine laufende Szene nach einem Textbefehl binnen Sekunden verändern. Der erste sichtbare Unterschied ist aber noch kein Beleg dafür, dass das Modell die richtige Anweisung ausgeführt hat. Ein brauchbarer Test erfasst deshalb drei Dinge getrennt: wann die Szene reagiert, ob der richtige Teil reagiert und ob das Ergebnis bestehen bleibt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Eingabe, mehrere mögliche Endpunkte"
+    },
+    {
+      "t": "p",
+      "x": "Alibaba stellt HappyOyster 1.5 als interaktives Weltmodell vor. Text ergänzt die vorhandenen Eingaben für Bewegung und Kamera. Der Anbieter nennt Änderungen an Figuren, Handlungen und Umgebungen während der laufenden Erzeugung. Der englische Herstellerbeitrag spricht von sichtbaren Änderungen binnen Sekunden, veröffentlicht dafür aber keine Verteilung über mehrere Befehle oder Sitzungen. IT之家 berichtet unter Berufung auf Alibaba von einer Reaktion in nur einer Sekunde im schnellen Fall. Das ist keine Aussage über den typischen Durchlauf oder die langsamsten Fälle. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Je nach Definition kann ein Tester schon die leere Eingabezeile nach dem Absenden als Reaktion sehen. Für die Szene ist das noch keine Änderung. Auch das nächste Videobild zählt nicht: Der Stream kann sich ohnehin weiterbewegen. Die erste relevante Änderung wäre beispielsweise der Beginn der verlangten Bewegung einer bestimmten Figur. Der erste Zeitpunkt, an dem die Bewegung erkennbar richtig ist, kann später liegen. Bei der Anweisung, erst zur Tür und dann zum Fenster zu gehen, ist der richtige Abschluss noch später."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Browser erfasst und was der Zuschauer sieht"
+    },
+    {
+      "t": "p",
+      "x": "Eine Browsermessung kann helfen, den Beginn zu erfassen. Die W3C-Spezifikation für Event Timing trennt Eingabeverzögerung, Verarbeitung des Ereignisses und die Zeit bis zur nächsten Darstellung. Die nächste Darstellung des Dokuments ist aber nicht notwendigerweise das erste Videobild, das den Auftrag korrekt umsetzt. Für die Zuschauerperspektive kann ein Test den Sendezeitpunkt sichtbar mit der Wiedergabe aufzeichnen und beide Ereignisse auf derselben Zeitachse auswerten. Ohne zusätzliche Daten lässt sich daraus keine reine Modelllatenz ableiten. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Eine kurze Messreihe sollte mit einfachen Befehlen anfangen, etwa einer klaren Farbänderung an genau einem Objekt. Für denselben Szenentyp kann ein zweiter Befehl eine Handlung mit mehreren Schritten verlangen. Entscheidend ist, die beiden Gruppen getrennt auszuwerten. Wenn die Farbe des Tisches statt der Lampe wechselt, gab es eine Bildreaktion, aber keinen Erfolg. Wenn sich beide ändern, war die Ausführung nur teilweise richtig. Wenn die Lampe nur in einem Bild grün ist, sollte der Test das als kurzzeitige Änderung erfassen."
+    },
+    {
+      "t": "h2",
+      "x": "Fehlende oder falsche Reaktionen mitzählen"
+    },
+    {
+      "t": "p",
+      "x": "Vor dem Versuch muss feststehen, wie lange eine Änderung bestehen soll und nach welcher Zeit ein Versuch als ohne Ergebnis endet. Wenn der Median nur aus gelungenen Befehlen berechnet wird, kann ein System schnell aussehen, obwohl viele Befehle ignoriert wurden. Deshalb gehören Trefferquote, fehlende Antworten und Zeiten der Treffer zusammen in die Auswertung. Getrennte Durchläufe ohne Befehl helfen dabei, gewöhnliche Bewegungen und Veränderungen der laufenden Szene nicht als Folge einer Eingabe zu verbuchen."
+    },
+    {
+      "t": "p",
+      "x": "Für einen fairen Vergleich sollten die Tests außerdem ähnliche Netzbedingungen und denselben Browser nutzen. Im Protokoll kann man markieren, wenn die Wiedergabe stockt oder das Fenster im Hintergrund war. Eine solche Pause betrifft das Erlebnis der Person am Bildschirm, ist aber nicht ohne Weiteres dem Modell zuzuschreiben. Bei wenigen Wiederholungen sollte man die einzelnen Zeiten zeigen, statt eine scheinbar genaue Obergrenze aus ihnen abzuleiten."
+    },
+    {
+      "t": "p",
+      "x": "Für Arbeit an einem laufenden Entwurf ist außerdem der Unterschied zwischen Einzelbefehlen und einer Folge von Befehlen wichtig. Wer einen zweiten Befehl sendet, bevor die erste Änderung fertig ist, misst, ob sich beide Befehle sauber nacheinander auswirken. Das ist ein anderer Test als die Einzelmessung. In der Auswertung sollte deshalb stehen, ob Befehle bewusst aufeinander gewartet haben oder sich zeitlich überlappten."
+    },
+    {
+      "t": "h2",
+      "x": "Was zur Version bestätigt ist"
+    },
+    {
+      "t": "p",
+      "x": "Die chinesische Website beschreibt die laufende Steuerung von Szenen; IT之家 meldet dort den Webstart von Version 1.5. Das bestätigt weder internationalen Zugang noch einen verfügbaren API-Endpunkt für diese Version oder offene Modellgewichte. Die beschriebene Prüfreihe ist ein Vorschlag für einen erlaubten Zugang. Wir haben keine Sitzung gestartet und keine Reaktionszeit gemessen. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Alibaba Cloud: Ankündigung von HappyOyster 1.5",
+      "publisher": "Alibaba Cloud",
+      "url": "https://www.alibabacloud.com/blog/alibaba-unveils-happyoyster-1-5-world-model-and-qwen-audio-3-1-live-voice-model_603892",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Happy Oyster: chinesische Weboberfläche",
+      "publisher": "Happy Oyster",
+      "url": "https://www.happyoyster.cn/home",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "IT之家: Webstart und Angaben zur Version 1.5",
+      "publisher": "IT之家",
+      "url": "https://www.ithome.com/1/042/270.htm",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "W3C: Event Timing",
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/event-timing/",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "genie-4-weltmodell-analyse",
+    "pixverse-v7-zeitmarken-synchronitaet-analyse",
+    "video-ki"
+  ]
+}
