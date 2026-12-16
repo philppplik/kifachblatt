@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "hydra1-card": {
+      "title": "Perplexity: Modellkarte",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "accessed": "2026-12-16"
+    },
+    "hydra1-cli": {
+      "title": "Perplexity: Hydra-Laufzeit und CLI",
+      "url": "https://github.com/perplexityai/hydra",
+      "accessed": "2026-12-16"
+    },
+    "hydra1-hub": {
+      "title": "Hugging Face: öffentliche Checkpoint-Metadaten",
+      "url": "https://huggingface.co/api/models/perplexity-ai/hydra-1-flash",
+      "accessed": "2026-12-16"
+    },
     "jina-decision-card": {
       "title": "Jina AI: Modellkarte (BF16)",
       "url": "https://huggingface.co/jinaai/jina-decision-v1",
@@ -1424,6 +1439,28 @@
     }
   },
   "companies": [
+    {
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "initials": "PX",
+      "summary": "Entwickler von Modellen und Software für Webrecherche.",
+      "detail": "Perplexity veröffentlicht Hydra für Webrecherche mit einer Instanz oder mit mehreren Beteiligten.",
+      "limits": "Gewichte und Laufzeit sind getrennte Angebote.",
+      "published": "2026-12-16",
+      "checked": "2026-12-16",
+      "sources": [
+        "hydra1-card",
+        "hydra1-cli"
+      ],
+      "facts": [
+        {
+          "label": "Projekt",
+          "value": "Hydra",
+          "source": "hydra1-cli"
+        }
+      ],
+      "no_pdf": true
+    },
     {
       "slug": "jina-ai",
       "name": "Jina AI",
@@ -3370,6 +3407,85 @@
     }
   ],
   "models": [
+    {
+      "slug": "perplexity-hydra-1-flash",
+      "name": "Perplexity Hydra 1 Flash",
+      "company": "perplexity",
+      "initials": "HF",
+      "summary": "Hydra 1 Flash ist ein Modell von Perplexity für Webrecherche. Es kann einzeln arbeiten oder mit weiteren Instanzen desselben Modells Aufgaben verteilen und Zwischenergebnisse austauschen.",
+      "detail": "Perplexity hat GLM-5.3-Flash für Recherche nachtrainiert. Das Modell hat 321 Milliarden Parameter. Pro Token sind laut Modellkarte acht von 288 Experten je Schicht aktiv. In der Hydra-Laufzeit tauschen die Instanzen Nachrichten aus und können getrennt im Web suchen.",
+      "access": "Der Checkpoint perplexity-ai/hydra-1-flash ist ohne separate Freigabe im Hugging-Face-Hub abrufbar. Die Gewichte liegen im Format FP8-GPTQ vor; die Modellkarte beschreibt den Anschluss einer eigenen Inferenzumgebung an die Hydra-Laufzeit.",
+      "limits": "Das Hydra-README nennt den Inferenzzugang über die Kommandozeile mit Perplexity-Schlüssel. Ein separat dokumentierter öffentlicher Hydra-Tarif ist in den geprüften Quellen nicht belegt. Der Hub listet keinen Inference Provider. Wir haben keinen Endpunkt aufgerufen.",
+      "license": "Die Modellkarte nennt MIT für die Gewichte. Das getrennte Hydra-Repository auf GitHub führt Apache 2.0 für die Laufzeit.",
+      "published": "2026-12-16",
+      "checked": "2026-12-16",
+      "sources": [
+        "hydra1-card",
+        "hydra1-cli",
+        "hydra1-hub"
+      ],
+      "facts": [
+        {
+          "label": "Basismodell",
+          "value": "GLM-5.3-Flash",
+          "source": "hydra1-card"
+        },
+        {
+          "label": "Parameter und Experten",
+          "value": "321 Milliarden, acht von 288 Experten pro Token und Schicht aktiv",
+          "source": "hydra1-card"
+        },
+        {
+          "label": "Gewichte",
+          "value": "FP8-GPTQ, MIT",
+          "source": "hydra1-card"
+        },
+        {
+          "label": "Laufzeit",
+          "value": "Separates Hydra-Repository, Apache 2.0",
+          "source": "hydra1-cli"
+        }
+      ],
+      "rich_model": {
+        "name": "Perplexity Hydra 1 Flash",
+        "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+        "source": "hydra1-card",
+        "checked": "2026-12-16",
+        "date": "2026-12-16",
+        "headline": "Webrecherche allein oder im Team",
+        "answer": "Hydra 1 Flash ist ein Modell von Perplexity für Webrecherche. Es kann einzeln arbeiten oder mit weiteren Instanzen desselben Modells Aufgaben verteilen und Zwischenergebnisse austauschen.",
+        "technical": "Perplexity hat GLM-5.3-Flash für Recherche nachtrainiert. Das Modell hat 321 Milliarden Parameter. Pro Token sind laut Modellkarte acht von 288 Experten je Schicht aktiv. In der Hydra-Laufzeit tauschen die Instanzen Nachrichten aus und können getrennt im Web suchen.",
+        "practical": "Das Hydra-README nennt den Inferenzzugang über die Kommandozeile mit Perplexity-Schlüssel. Ein separat dokumentierter öffentlicher Hydra-Tarif ist in den geprüften Quellen nicht belegt. Der Hub listet keinen Inference Provider. Wir haben keinen Endpunkt aufgerufen.",
+        "sections": [
+          [
+            "Was ist bei mehreren Beteiligten anders?",
+            "Die Instanzen verwenden dieselben Modellgewichte und tauschen Nachrichten über ein gemeinsames Nachrichtenbrett aus. Mehr Instanzen sind keine zusätzlichen Modellvarianten."
+          ],
+          [
+            "Öffentlicher Checkpoint",
+            "Der Checkpoint perplexity-ai/hydra-1-flash ist ohne separate Freigabe im Hugging-Face-Hub abrufbar. Die Gewichte liegen im Format FP8-GPTQ vor; die Modellkarte beschreibt den Anschluss einer eigenen Inferenzumgebung an die Hydra-Laufzeit."
+          ],
+          [
+            "Zugang über die Laufzeit",
+            "Das Hydra-README nennt den Inferenzzugang über die Kommandozeile mit Perplexity-Schlüssel. Ein separat dokumentierter öffentlicher Hydra-Tarif ist in den geprüften Quellen nicht belegt. Der Hub listet keinen Inference Provider. Wir haben keinen Endpunkt aufgerufen."
+          ],
+          [
+            "Getrennte Lizenzen",
+            "Die Modellkarte nennt MIT für die Gewichte. Das getrennte Hydra-Repository auf GitHub führt Apache 2.0 für die Laufzeit."
+          ]
+        ],
+        "faq": [
+          [
+            "Wie ist WANDR einzuordnen?",
+            "Die Modellkarte zeigt beim WANDR-Vergleich eine mittlere Bewertung und eine modellierte Latenz. Daraus folgt keine garantierte Wartezeit."
+          ],
+          [
+            "Sind veröffentlichte Testkosten ein API-Tarif?",
+            "Nein. Sie beziehen sich auf die jeweiligen Messläufe. Wir haben keinen Modellaufruf oder Kauf ausgeführt."
+          ]
+        ]
+      }
+    },
     {
       "slug": "jina-decision-v1",
       "name": "jina-decision-v1",

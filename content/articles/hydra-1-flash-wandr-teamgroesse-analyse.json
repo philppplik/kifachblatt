@@ -1,0 +1,118 @@
+{
+  "slug": "hydra-1-flash-wandr-teamgroesse-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Hydra 1 Flash: Was vier Rechercheagenten bringen",
+  "dek": "Perplexity meldet für vier Hydra-Agenten mehr Punkte und kürzere modellierte Laufzeiten als für einen. Was dieser Test zeigt und welche Messungen fehlen.",
+  "published": "2026-12-16T18:11:27+01:00",
+  "modified": "2026-12-16T18:11:27+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Hydra 1 Flash",
+    "Perplexity",
+    "WANDR",
+    "Teamgröße"
+  ],
+  "key_takeaways": [
+    "Perplexity meldet bei vier statt einem Agenten 15,1 Prozentpunkte mehr mittlere Bewertung. [1]",
+    "Die Modellrechnung nennt 69,3 statt 97 Minuten, keine gemessene Wartezeit. [1]",
+    "Eine Abnahme misst Zeit, Summenaufwand und Belege getrennt."
+  ],
+  "hero": {
+    "alt": "Illustration: Ein oder vier Agenten bearbeiten einen Rechercheauftrag.",
+    "caption": "Illustration: Ein oder vier Agenten bearbeiten einen Rechercheauftrag.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Auf Perplexitys Recherchebenchmark WANDR steigt die mittlere Bewertung von Hydra 1 Flash bei gleicher Denkstufe von 65,5 auf 80,6 Prozent, wenn vier statt eines Agenten arbeiten. Die Zeit sinkt laut Modellrechnung von 97 auf 69,3 Minuten. Das ist keine gemessene Wartezeit und sagt nichts über den gesamten Aufwand. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Derselbe Checkpoint, mehr Beteiligte"
+    },
+    {
+      "t": "p",
+      "x": "Hydra 1 Flash verwendet laut Modellkarte für alle Beteiligten dieselben Modellgewichte. Die Beteiligten suchen getrennt im Web und tauschen Nachrichten über ein gemeinsames Nachrichtenbrett aus. Die Laufzeitdokumentation zählt die koordinierende Instanz zu den Beteiligten. Vier Beteiligte bedeuten also nicht vier Rechercheinstanzen plus eine fünfte Koordination. Der Vergleich der Modellkarte hält die Denkstufe bei high konstant. Er ändert die Teamgröße und misst damit eine andere Frage als ein Vergleich zwischen mehreren Modellvarianten. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die mittlere Bewertung nennt Perplexity 65,5 Prozent für eine Instanz und 80,6 Prozent für vier. Das sind 15,1 Prozentpunkte Unterschied. Die Karte nennt die Kennzahl Mean Reward. Sie sagt nicht, dass 80,6 Prozent aller Aufgaben vollständig gelöst oder genau dieser Anteil aller Belege richtig war. Wer den Wert als Trefferquote liest, würde eine Aussage hinzufügen, die die Modellkarte so nicht macht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was auf dem Prüfstand als Recherche gilt"
+    },
+    {
+      "t": "p",
+      "x": "WANDR steht für Wide ANd Deep Research. Die Benchmark-Beschreibung nennt 500 Aufgaben. Sie verlangen Sammlungen von Einträgen, zu denen jeweils weitere Angaben mit Quellen belegt werden sollen. Eine typische Aufgabe aus der Beschreibung verlangt im Median 50 Einträge und vier Angaben pro Eintrag. In so einer Sammlung kann man etwa eine Gruppe von Einträgen getrennt bearbeiten. Andere Arbeitsschritte, etwa die abschließende Kontrolle, ob mehrere Treffer dasselbe bezeichnen, sind nur begrenzt teilbar. [3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Benchmark-Veröffentlichung zeigt außerdem getrennte Kennzahlen für strenge und großzügigere Wertungen. Ihre veröffentlichten F1-Zahlen gehören nicht in dieselbe Tabelle wie die mittlere Bewertung aus der Hydra-Modellkarte. Auch die Zahl von 500 Aufgaben beschreibt den gesamten Benchmark und sollte nicht als nachgewiesene Anzahl der Hydra-Läufe gelesen werden. Für den Vergleich auf der Karte sind die ausgewiesenen Größen und die Bezeichnung der Kennzahl die Referenz. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Weshalb die Minuten keine Stoppuhrwerte sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt 97 gegenüber 69,3 Minuten ausdrücklich als modellierte Latenz. Der Unterschied beträgt 27,7 Minuten in dieser Rechnung. Arbeit, die gleichzeitig geschieht, kann die Zeit bis zum fertigen Ergebnis senken, auch wenn die Summe des Aufwands über alle Beteiligten wächst. Umgekehrt kann die Koordination Zeit kosten, wenn zwei Beteiligte dieselben Quellen prüfen und erst am Ende bemerken, dass ihre Ergebnisse doppelt vorliegen. Welche dieser Effekte in einer eigenen Umgebung überwiegen, ist durch die Modellrechnung nicht bestimmt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für acht und sechzehn Beteiligte spricht Perplexity von Übertragung ohne weiteres Training für diese Teamgrößen. Das ist kein Beleg für einen gleich großen Gewinn bei jeder Verdopplung. Die Gegenüberstellung von eins und vier ist deshalb der klarere Bezugspunkt: Für sie stehen Werte zur Qualität und modellierten Zeit bei gleichem Aufwandmodus nebeneinander. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche drei Dinge eine eigene Abnahme messen müsste"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team könnte denselben Aufgabenbestand mit einer und vier Instanzen wiederholen. Pro Aufgabe zählt erstens die tatsächlich verstrichene Zeit bis zur fertigen Abgabe, einschließlich Zusammenführen und Fehlern. Zweitens gehört der Summenaufwand ins Protokoll, etwa die gesamte Rechenzeit oder der Verbrauch für alle Such- und Modellanfragen. Drittens muss jemand prüfen, wie viele der zusätzlich gefundenen Einträge gültig und mit den geforderten Quellen belegt sind."
+    },
+    {
+      "t": "p",
+      "x": "Für den Vergleich wäre es hilfreich, Ausreißer getrennt zu sehen. Eine Sammlung mit vielen unabhängigen Einträgen stellt andere Anforderungen als eine Frage, deren Antwort an einer einzigen Quelle hängt. Wenn der Zeitgewinn fast nur bei der ersten Aufgabenart auftritt, lohnt sich zusätzliche Parallelität nicht pauschal."
+    },
+    {
+      "t": "p",
+      "x": "Die drei Messungen beantworten unterschiedliche Fragen. Ein breiterer Bericht hilft wenig, wenn er mehr Dubletten als zusätzliche belegte Funde enthält. Ein schnellerer Bericht kann dagegen sinnvoll sein, selbst wenn dieselbe Aufgabe insgesamt mehr Aufwand kostet. Den Preis dieses Tauschs legt der eigene Ablauf fest. Wir haben dafür keine Modelle ausgeführt; die genannten Hydra-Ergebnisse stammen aus den geöffneten Quellen. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Perplexity: Modellkarte",
+      "publisher": "Perplexity",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Perplexity: Hydra-Laufzeit",
+      "publisher": "Perplexity",
+      "url": "https://github.com/perplexityai/hydra",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Perplexity: WANDR-Benchmark",
+      "publisher": "Perplexity",
+      "url": "https://www.perplexity.ai/hub/blog/wandr-benchmark-evaluating-research-agents-that-must-search-wide-and-deep",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Perplexity: WANDR-Fachbericht",
+      "publisher": "Perplexity",
+      "url": "https://arxiv.org/html/2608.14747",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "deep-research-recherche",
+    "agenten-fundamente",
+    "kosten-latenz-tuning"
+  ]
+}
