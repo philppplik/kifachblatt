@@ -1,0 +1,127 @@
+{
+  "slug": "4dcodearena-blender-szenen-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "4DCodeArena: Warum ein gutes Video nicht genügt",
+  "dek": "4DCodeArena bewertet rekonstruierte Blender-Szenen und ihre Fortsetzung getrennt. Hohe Teilpunktzahlen sind kein Beleg für eine fehlerfreie Szene.",
+  "published": "2026-12-16T07:09:05+01:00",
+  "modified": "2026-12-16T07:09:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "4DCodeArena",
+    "Blender",
+    "3D-Szenen",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "4DCodeArena bewertet den räumlichen Aufbau getrennt von seiner Veränderung. [1]",
+    "88,30 Durchschnittspunkte für das bestbewertete System bedeuten nicht, dass 88,30 Prozent seiner Aufgaben fehlerfrei waren. [1]",
+    "Eine zweite Ansicht und eine Prüfung an der Schnittstelle können verschiedene Fehler aufdecken."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Illustration: Ein Ball auf einer Rampe vor und nach der Bewegung.",
+    "caption": "Schematische Illustration: Ein Ball auf einer Rampe vor und nach der Bewegung.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "4DCodeArena verlangt von Coding-Agenten eine bearbeitbare Blender-Szene und eine passende Fortsetzung. Der Benchmark bewertet Aufbau und Bewegung getrennt und vergibt Teilpunkte. Das beste untersuchte System erreicht so im Mittel 88,30 von 100 Punkten. Doch nur 2,5 Prozent seiner Aufgaben erfüllen alle Prüfkriterien. Für die Abnahme ist der Unterschied zwischen beidem entscheidend. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Clip und eine bearbeitbare Szene sind zwei Ergebnisse"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren teilen 158 Aufgaben hälftig in Aufgaben mit Standbild und Aufgaben mit einem Videoanfang. Zu jeder visuellen Vorlage kommt ein Ziel. Bei einem Standbild soll der Agent die Szene räumlich aufbauen und für das Ziel animieren. Bei einem Videoanfang soll er die beobachtete Bewegung nachbauen und anschließend fortsetzen. Die Abgabe umfasst eine bearbeitbare Blender-Datei und eine gerenderte Vorschau. Es reicht nicht, den Originalclip abzuspielen und einen neuen Clip dahinterzuhängen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wie groß der Unterschied ist, lässt sich an einem gedachten Beispiel zeigen. Ein Ball rollt auf eine Rampe zu und soll in der Fortsetzung einen Hebel bewegen. Aus einer einzigen Kameraposition kann eine flache Form wie eine Rampe wirken. Eine zweite Ansicht zeigt, ob der Ball wirklich über derselben Fläche rollt. Umgekehrt kann die Rampe räumlich stimmen, während der Hebel sichtbar zu früh kippt. Die Kameraoptionen in Blender erlauben unterschiedliche Ansichten derselben Szene. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Prüfverfahren auseinanderhält"
+    },
+    {
+      "t": "p",
+      "x": "Der Benchmark unterscheidet den Aufbau der Welt von ihrem Übergang in einen neuen Zustand. Beim Aufbau zählen unter anderem Form, Lage und Abstützung. Beim Übergang zählen Zielerreichung, Bewegung, physikalische Kausalität und der Anschluss an die bereits beobachtete Handlung. Insgesamt nennt das Paper 4.233 Teilprüfungen. Wo passende Programmprüfungen vorliegen, gehen deren gültige Ergebnisse vor. Für die übrigen visuellen und zeitlichen Kriterien prüft ein festgelegtes Modell unter anderem Ansichten aus anderen Kamerawinkeln und eng aufeinanderfolgende Bilder an wichtigen Stellen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Verfahren schreibt keine bestimmte Technik für die Bewegung vor. Blender speichert mit Keyframes Werte zu bestimmten Zeitpunkten und berechnet Zwischenwerte anhand der gewählten Interpolation. Eine mit Keyframes erzeugte Bewegung kann deshalb eine Aufgabe erfüllen, ohne dass ein Physiksolver läuft. Daraus folgt aber keine Garantie, dass ein Objekt auf Änderungen reagiert. Wer die Szene später mit anderer Geschwindigkeit, neuer Masse oder veränderter Geometrie verwenden will, muss diese Anforderung gesondert prüfen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Teilpunkte sagen etwas anderes als fehlerfreie Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "In Tabelle 3 erhält GPT-6.2-Astra im offiziellen Verfahren 88,30 Punkte. Werden nur vollständig erfüllte Einzelkriterien gewertet, bleiben 81,47 Punkte im Mittel. Das sind weiterhin Durchschnittspunkte und keine Quote fehlerfreier Aufgaben. Diese Quote beträgt in derselben Tabelle 2,5 Prozent. Bei der strengeren Auswertung geht es um eine andere Bewertung derselben Einzelurteile, nicht um einen wiederholten Modelllauf. Alle drei Angaben beschreiben also verschiedene Fragen an dieselben Abgaben. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Durchschnittspunkte mit und ohne Teilpunkte",
+      "caption": "GPT-6.2-Astra in Tabelle 3 des 4DCodeArena-Papers. Punkte, nicht Anteil fehlerfreier Aufgaben. [1]",
+      "labels": [
+        "Offizielle Wertung",
+        "Nur volle Einzelpunkte"
+      ],
+      "series": [
+        {
+          "name": "Punkte",
+          "values": [
+            88.3,
+            81.47
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " Pkt.",
+      "alt": "88,30 Punkte mit Teilpunkten und 81,47 ohne Teilpunkte."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann diese Trennung für die eigene Abnahme übernehmen. Bei einer Konzeptvorschau darf etwa ein Material vereinfacht sein. Wenn die Szene von mehreren Kameras aus verwendbar sein soll, darf Geometrie außerhalb des ersten Bildausschnitts dagegen nicht fehlen, sofern sie für die geplanten Ansichten zählt. Für eine Animation, die an eine Vorlage anschließt, lohnt sich außerdem eine Prüfung unmittelbar vor und nach der Schnittstelle: Bleibt ein Ball dasselbe Objekt, bewegt er sich weiter in dieselbe Richtung, und bleiben frühere Zustandsänderungen erhalten?"
+    },
+    {
+      "t": "p",
+      "x": "Dafür lassen sich dieselben Zeitpunkte aus der Ausgangskamera und einer seitlichen Ansicht prüfen. Die Seitenansicht dient nicht dazu, unbekannte Details der Vorlage zu erraten. Sie soll sichtbar machen, ob etwa die Auflagefläche den Ball im Moment der Berührung trägt. Gerade kurze Kontakte zwischen zwei ruhigen Bildern können in einer groben Vorschau verloren gehen. Für solche Stellen braucht die Abnahme mehr als ein Anfangs- und ein Endbild."
+    },
+    {
+      "t": "p",
+      "x": "Eine praktikable Abnahme hält daher die bearbeitbare Arbeitsdatei und die gerenderte Vorschau getrennt fest. Sie notiert, welche Kriterien zwingend erfüllt sein müssen und wo Teilpunkte helfen, den nächsten Arbeitsschritt zu planen. 4DCodeArena liefert dafür ein Prüfmuster, aber keine allgemeine Erfolgsquote für Studioaufträge. Die Autoren bewerten konkrete Aufgaben und Modellkombinationen mit ihrem Verfahren. Wir haben weder eigene Modellläufe durchgeführt noch die Benchmark-Szenen nachgebaut. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "4DCodeArena: Paper, Bewertung und Ergebnisse",
+      "publisher": "Primärquelle",
+      "url": "https://arxiv.org/html/2612.22564",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Blender-Handbuch: Keyframes und Interpolation",
+      "publisher": "Primärquelle",
+      "url": "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Blender-Handbuch: Kameras und Projektion",
+      "publisher": "Primärquelle",
+      "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "seed3d-3-0-bauteile-physik-simulation-analyse",
+    "seed3d-3-0-geometrie-test-analyse",
+    "praxis-1-video-weltmodell-roboter-analyse"
+  ]
+}

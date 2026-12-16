@@ -1,0 +1,131 @@
+{
+  "slug": "swe-kernel-bench-korrektheit-laufzeit-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SWE-KERNEL-BENCH: Korrekt ist noch nicht schnell",
+  "dek": "SWE-KERNEL-BENCH trennt richtige GPU-Ergebnisse von guter Laufzeit. Warum das Ziel an der Hardware hängt und wie Teams eine eigene Abnahme aufsetzen.",
+  "published": "2026-12-16T07:09:05+01:00",
+  "modified": "2026-12-16T07:09:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SWE-KERNEL-BENCH",
+    "GPU-Kernel",
+    "CUDA",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "Der GPU-Benchmark trennt richtige Ergebnisse vom Erreichen der Laufzeitreferenz. [1]",
+    "Die publizierten Referenzmessungen dokumentieren, dass 13 Aufgaben später unter die ursprüngliche Auswahlschwelle fielen. [2]",
+    "Für eine Freigabe zählen die eigenen Eingaben und das Zielgerät."
+  ],
+  "hero": {
+    "ai_generated": false,
+    "alt": "Schematische Illustration: Erst die Ausgabe prüfen, dann die Laufzeit messen.",
+    "caption": "Schematische Illustration: Erst die Ausgabe prüfen, dann die Laufzeit messen.",
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SWE-KERNEL-BENCH prüft GPU-Kernel zuerst auf richtige Ergebnisse und erst danach auf Laufzeit. Im stärksten gemeldeten Lauf waren 92 Prozent der Lösungen korrekt, aber nur 58 Prozent erreichten mindestens die Geschwindigkeit der Referenz. Für die Praxis sind das zwei getrennte Abnahmen: Eine Änderung muss richtig rechnen und auf der vorgesehenen Hardware schnell genug sein. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Referenz ist eine bereits akzeptierte Änderung"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Zwei Prüfungen auf der NVIDIA H100",
+      "caption": "Anteil der Aufgaben im stärksten gemeldeten Lauf. Tempo zählt nur bei korrektem Ergebnis. [1]",
+      "labels": [
+        "Korrekte Ausgabe",
+        "Korrekt und mindestens so schnell wie die Referenz"
+      ],
+      "series": [
+        {
+          "name": "Anteil",
+          "values": [
+            92,
+            58
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "alt": "92 Prozent korrekt; 58 Prozent korrekt und mindestens so schnell wie die Referenz."
+    },
+    {
+      "t": "p",
+      "x": "Die erste Veröffentlichung umfasst 160 Aufgaben aus zehn Repositories. Ausgangspunkt waren Änderungen an GPU-Kernels, die die Projekte übernommen hatten. Für jede Aufgabe extrahierten die Autoren eine Ausgangsfassung und eine optimierte Fassung, im Paper Gold genannt. Beide sollen sich mit denselben Eingaben prüfen lassen. Der Agent erhält die Ausgangsfassung, nicht die optimierte Lösung. Sein Code muss beim Rechnen mit der Referenz übereinstimmen und sich beim Messen mit ihr vergleichen lassen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Ziel ist anspruchsvoller als die Frage, ob ein Agent den Ausgangscode beschleunigen kann. Ein Kandidat kann schneller sein als die Ausgangsfassung und trotzdem langsamer als die bereits veröffentlichte Optimierung. In diesem Fall hat er etwas verbessert, besteht die Geschwindigkeitsprüfung des Benchmarks aber nicht. Umgekehrt kann er mit einem anderen Lösungsweg bestehen: Entscheidend sind Ausgaben und Laufzeiten, nicht die Ähnlichkeit zum veröffentlichten Code. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Erst Zahlen vergleichen, dann Zeiten messen"
+    },
+    {
+      "t": "p",
+      "x": "Im Paper prüft der Treiber je Workload zehn Eingaben innerhalb vorgegebener Toleranzen. Nur wer alle Stichproben für alle Workloads besteht, kommt in die Zeitmessung. Je Workload teilen die Autoren die Laufzeit der Referenz durch die des Kandidaten. Aus diesen Verhältnissen bilden sie je Aufgabe ein geometrisches Mittel. Ein Wert von mindestens eins entspricht dem Referenzziel. Daraus folgt keine Garantie, dass auch jede einzelne Eingabegröße schneller ist: Ein Vorteil bei einer Größe kann im Mittel einen Rückschritt bei einer anderen ausgleichen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren messen auf einer NVIDIA H100. Sie beschreiben Aufwärmläufe, abwechselnde Messungen von Referenz und Kandidat auf denselben Eingaben und einen Median aus den letzten 100 von 101 Messrunden. CUDA-Ereignisse erfassen die Zeiten auf der GPU. Das zählt weder die einmalige Kompilierzeit noch die Gesamtdauer einer Anwendung mit allen vor- und nachgelagerten Arbeitsschritten. NVIDIAs Leitfaden erläutert außerdem, warum der Zeitpunkt eines CPU-Aufrufs und die tatsächliche GPU-Ausführung nicht dasselbe sind. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Referenz ist auch ein Messwert"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository macht eine Abweichung transparent. Die Aufgaben wurden anhand früherer Messungen ausgewählt, die bei denen die optimierte Fassung mindestens so schnell wie die Ausgangsfassung war. In späteren Referenzmessungen, die für das Paper verwendet wurden, war die optimierte Fassung bei 13 Aufgaben langsamer als die Ausgangsfassung. Die Aufgaben blieben im Satz von 160 erhalten. Das macht den Versuchsaufbau nicht wertlos, zeigt aber, warum man bei einem Ergebnis nahe eins wissen muss, aus welchem Messlauf es stammt. Die Veröffentlichung legt damit keinen garantierten Mindestgewinn für jede Referenz fest. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Abweichung ist auch beim Vergleich verschiedener Veröffentlichungen wichtig. Schon eine neue Treiber- oder Bibliotheksversion kann die Referenz verschieben, obwohl der Kandidat unverändert bleibt. Für die eigene Freigabe hilft deshalb ein Vergleich im selben Lauf. Wenn die Entscheidung von einem kleinen Zeitabstand abhängt, sollte das Team die Streuung in mehreren Messläufen zeigen und vorab klären, wie es mit einem Gleichstand umgeht."
+    },
+    {
+      "t": "h2",
+      "x": "Was vor einem Einsatz zusätzlich geprüft werden sollte"
+    },
+    {
+      "t": "p",
+      "x": "Abnahmeteams können zunächst festlegen, welche Datentypen, Eingabegrößen und Grenzfälle für ihren Betrieb zählen. Dann prüfen sie die Ausgabe des Kandidaten gegen eine bekannte Referenz. Erst wenn diese Prüfung bestanden ist, messen sie repräsentative Arbeit auf dem Zielgerät. Gerät, Softwareversion, Eingaben und die Grenzen der Zeitmessung gehören ins Protokoll. Das Team sollte auch vorab entscheiden, welche Größen keinesfalls langsamer werden dürfen, statt nachträglich einen günstigen Durchschnitt auszuwählen."
+    },
+    {
+      "t": "p",
+      "x": "Für interaktive Arbeit kann der erste Aufruf zählen, für einen lange laufenden Dienst eher die Dauer bei aufgewärmtem System. Deshalb lohnt es sich, eine Messung des Kernels neben eine Messung der ganzen Anwendung zu stellen, ohne die beiden zu verrechnen. Das Paper belegt den Abstand zwischen korrekter Ausgabe und Referenztempo für seinen Prüfstand. Es belegt nicht dieselbe Erfolgsquote für eine andere GPU oder die eigene Anwendung. Wir haben keine Kernel ausgeführt. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SWE-KERNEL-BENCH: Paper und Messverfahren",
+      "publisher": "Primärquelle",
+      "url": "https://arxiv.org/html/2612.21630",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "IBM: Datensatz und Referenzmessungen",
+      "publisher": "Primärquelle",
+      "url": "https://github.com/IBM/swe-kernel-bench",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "NVIDIA: CUDA C++ Best Practices Guide, Timing",
+      "publisher": "Primärquelle",
+      "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "aaos-kernel-llm-agenten-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}
