@@ -1,0 +1,108 @@
+{
+  "slug": "hy3d-3-6-flash-wartezeit-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Tencent Hy3D 3.6 Flash: Vom Auftrag bis zum Import",
+  "dek": "Tencent stellt für Hy3D 3.6 Flash kurze Erzeugungszeiten in Aussicht. Was bei der Abnahme ab der Aufgabe bis zur importierten Datei gemessen wird.",
+  "published": "2026-12-16T19:12:51+01:00",
+  "modified": "2026-12-16T19:12:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent Hy3D 3.6 Flash",
+    "Tencent",
+    "Latenz",
+    "3D"
+  ],
+  "key_takeaways": [
+    "Modellzeiten und Wartezeiten sind nicht dasselbe. [1][2]",
+    "TokenHub bearbeitet standardmäßig bis zu drei Aufgaben gleichzeitig. [1]",
+    "Verglichen wird bis zur nutzbaren Datei."
+  ],
+  "hero": {
+    "alt": "Illustration von drei Stationen zwischen Auftrag und importierter 3D-Datei.",
+    "caption": "Illustration von drei Stationen zwischen Auftrag und importierter 3D-Datei.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Für Tencent Hy3D 3.6 Flash wurden 20 Sekunden für Geometrie und 60 Sekunden für Textur gemeldet. TokenHub dokumentiert einen Hintergrundauftrag mit eigener Ergebnisabfrage und standardmäßig drei gleichzeitig laufenden Aufgaben. Die reinen Erzeugungszeiten sind deshalb weder eine Zusage für die Wartezeit noch ein Maß für den Aufwand bis zur nutzbaren Datei. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die gemeldeten Zeiten sind zwei Angaben"
+    },
+    {
+      "t": "p",
+      "x": "Der chinesische Wirtschaftsbericht zur Veröffentlichung am 15. Dezember nennt zwei Zeiten: 20 Sekunden für Geometrie und 60 Sekunden für Textur. Er schreibt auch, Flash benötige weniger als ein Drittel der bisherigen Erzeugungszeit. Welche Eingabe, welche Warteschlange und welche Ausgabeeinstellungen zu diesen Zahlen gehören, geht aus der kurzen Meldung nicht hervor. Es wäre falsch, aus den beiden Zahlen eine pauschale Dauer für einen komplett texturierten Auftrag zu errechnen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Tencent stellt auf seiner Produktseite Flash und das normale Hy3D 3.6 nebeneinander. Dort setzt der Anbieter Flash in erster Linie für schnelle Entwürfe ein und empfiehlt die andere Variante, wenn die Detailqualität wichtiger ist. Die Vergleichsgalerie zeigt Beispiele mit gleichem Eingangsmaterial. Sie nennt jedoch nicht, wie oft ein Lauf beim Import nachbearbeitet werden musste. Die Galerie erklärt damit die geplante Rolle der Varianten und ersetzt keinen Abnahmetest. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Warteschlange gehört zur Messung"
+    },
+    {
+      "t": "p",
+      "x": "Die TokenHub-Dokumentation bezeichnet Flash mit der Kennung hy-3d-3.6-flash. Ein Auftrag liefert zunächst eine Kennung; das Ergebnis wird gesondert abgefragt. Als Beispiel für die erste Antwort führt Tencent den Status queued an. Standardmäßig sind laut Dokumentation drei Aufgaben zur selben Zeit in Bearbeitung. Weitere Aufgaben müssen warten, bis ein Platz frei wird. Eine Sammlung von Aufträgen kann folglich länger dauern, obwohl eine einzelne Erzeugung schnell ist. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Abnahme lassen sich deshalb mehrere Ereignisse getrennt notieren: wann der Auftrag abgeschickt wurde, wann ein abgeschlossenes Ergebnis erstmals gemeldet wurde und wann die Datei in der Zielanwendung geladen war. Der Zeitpunkt der erstmaligen Meldung hängt auch davon ab, in welchem Abstand der Client nachfragt. Ein sparsam eingerichteter Client kann ein bereits fertiges Ergebnis erst später bemerken. Das ist trotzdem echte Wartezeit für die Person, die mit der Datei weiterarbeiten will."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Datei am Ende leisten muss"
+    },
+    {
+      "t": "p",
+      "x": "Wenn ein Team nur die Silhouette beurteilt, kann es auf Texturen verzichten. Tencent dokumentiert dafür den Modus Geometry. Für einen Texturauftrag gelten andere Einstellungen und Standardausgaben. In Geometry ist GLB das Grundformat; im Standardmodus nennt die Anleitung GLB und OBJ. Ein Export in ein weiteres Format kann nach Doku zusätzlich angefordert werden. Wer nur den schnellen Geometrielauf misst, sollte ihn deswegen nicht mit einem Lauf vergleichen, der ein anderes Paket liefern muss. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch ein abgeschlossener Status beweist nicht, dass die Datei für die Aufgabe taugt. Ein Importtest kann prüfen, ob die Zielsoftware das Format öffnet, ob Materialzuordnungen erhalten bleiben und wie viele Korrekturen an Maßstab oder Ausrichtung nötig sind. Die Zeit für solche Korrekturen gehört in eine zweite Messung. Sonst gewinnt womöglich jene Variante, die am schnellsten eine Datei bereitstellt, obwohl die eigentliche Arbeit danach länger dauert."
+    },
+    {
+      "t": "h2",
+      "x": "Den schnelleren Teil richtig zuordnen"
+    },
+    {
+      "t": "p",
+      "x": "Für den Vergleich sollten die gleichen Eingaben und Ausgabeanforderungen in beiden Varianten gelten. Ausgewertet werden getrennt einfache Einzelaufträge und Phasen mit mehreren wartenden Aufgaben. Zudem gehört in den Bericht, wie viele Aufträge abgebrochen wurden, nicht importierbar waren oder erst nach erneuter Erzeugung das brauchbare Ergebnis lieferten. Wenn ein Versuch nur die fertigen Dateien der erfolgreichen Läufe betrachtet, unterschätzt er den Aufwand für die übrigen."
+    },
+    {
+      "t": "p",
+      "x": "Relevant ist auch, ob ein erneuter Lauf mit denselben Einstellungen ähnlich viel Zeit braucht. Am Ende sind die Zahlen für die Erzeugung und für die Abnahme getrennt zu lesen. Flash kann beispielsweise schneller eine brauchbare Vorschau liefern, ohne dass sich bei einem fertigen Modell derselbe Vorteil ergibt. Das ist keine gemessene Aussage über beide Varianten, sondern die Frage, die ein entsprechender Test klären würde. Wir haben keine Aufträge über TokenHub abgeschickt. Die genannten Zeiten und Schnittstellendetails stammen aus den geöffneten Quellen. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tencent Cloud: TokenHub-Dokumentation für Flash",
+      "publisher": "Tencent",
+      "url": "https://cloud.tencent.com/document/product/1823/142355",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "NBD: Meldung vom 15. Dezember",
+      "publisher": "National Business Daily",
+      "url": "https://www.nbd.com.cn/articles/2026-12-15/4678848.html",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Tencent Cloud: Vergleich und Beispiele",
+      "publisher": "Tencent",
+      "url": "https://cloud.tencent.com/act/pro/hy3d-3.6",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "inferenz-server-betrieb",
+    "hydra-1-flash-wandr-teamgroesse-analyse",
+    "kosten-latenz-tuning"
+  ]
+}
