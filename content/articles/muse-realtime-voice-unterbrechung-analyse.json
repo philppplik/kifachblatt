@@ -1,0 +1,104 @@
+{
+  "slug": "muse-realtime-voice-unterbrechung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Muse Realtime Voice: Stoppt der Ton rechtzeitig?",
+  "dek": "Metas Sprachmodell stoppt Antworten bei einer Unterbrechung. Ob am Gerät noch alter Ton läuft, lässt sich nur an der tatsächlichen Wiedergabe prüfen.",
+  "published": "2026-12-17T19:20:30+01:00",
+  "modified": "2026-12-17T19:20:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Muse Realtime Voice",
+    "Sprachdialog",
+    "Unterbrechung",
+    "Audio"
+  ],
+  "key_takeaways": [
+    "Serverabbruch und lokales Ende der Wiedergabe sind getrennte Ereignisse. [1]",
+    "Alten Ton bei Unterbrechungen aus dem lokalen Puffer verwerfen. [1]",
+    "Untertitel getrennt von der tatsächlich hörbaren Ausgabe prüfen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Sprache, Alter Ton.",
+    "caption": "Schematische Prüfgrafik: Sprache, Alter Ton.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Muse Realtime Voice liefert Audio und Transkripte als getrennte Ereignisse. Beginnt der Nutzer während einer Antwort zu sprechen, stoppt der Server laut Meta die Antwort. Die App muss dennoch ihre eigene Wiedergabe beenden und alte Tonpakete verwerfen. [1] [2] Ein guter Test misst deshalb am Gerät, nicht nur am Zeitpunkt des Serverereignisses."
+    },
+    {
+      "t": "p",
+      "x": "In einem Sprachdialog fällt jemand dem Assistenten ins Wort. Der Server bemerkt das und beendet die Antwort. Aus dem Lautsprecher sind trotzdem noch zwei Wörter zu hören. Dieses scheinbare Paradox entsteht, wenn bereits empfangener Ton im Wiedergabepuffer liegt. Das Backend kann korrekt reagieren, während sich die Anwendung für den Nutzer weiter stur anhört. Wer nur protokolliert, wann der Server eine Unterbrechung erkannt hat, sieht diesen Fehler nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Server und Gerät haben verschiedene Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "Meta beschreibt Muse Realtime Voice als Speech-to-Speech-Modell seiner Model API. Audio gelangt über eine WebSocket-Sitzung zum Dienst. Die Antwort kommt als Audio mit einem Transkript. [1] [2] [3] Bei einer Unterbrechung erkennt der Server den Beginn neuer Sprache und stoppt die laufende Antwort. Laut Handbuch kürzt er den unterbrochenen Beitrag im serverseitigen Gespräch. Die App soll daraufhin die lokale Wiedergabe stoppen und gepufferten Ton sowie verspätete Stücke der alten Antwort verwerfen. [1] Die automatische Kürzung ersetzt das lokale Stoppen nicht."
+    },
+    {
+      "t": "p",
+      "x": "Ein Prüfbericht sollte deshalb mindestens drei Zeitpunkte unterscheiden: Beginn des neuen gesprochenen Satzes, Empfang der Unterbrechungsmeldung und Ende des alten Tons am Gerät. Aus dem Abstand zwischen den ersten beiden Zeiten ergibt sich, wann die App die Unterbrechung erkennen konnte. Der Abstand vom Beginn der neuen Sprache bis zum letzten alten Ton beschreibt, was der Mensch tatsächlich erlebt. Für einen Test mit festen Beispielsätzen lässt sich das mit einer lokalen Aufnahme und synchronen Zeitmarken messen. Dafür sind keine echten Nutzergespräche nötig."
+    },
+    {
+      "t": "h2",
+      "x": "Verspätete Pakete sind ein eigener Testfall"
+    },
+    {
+      "t": "p",
+      "x": "Bei guter Verbindung fällt die Lücke zwischen dem Serverereignis und der Wiedergabe womöglich kaum auf. Der Test sollte aber auch eine Antwort enthalten, für die schon mehrere Tonstücke im Puffer liegen. In einem zweiten Fall wird absichtlich verzögert, wann bereits empfangene Tonstücke an den Player übergeben werden. Das Prüfkriterium lautet nicht bloß \"Wiedergabe stoppt\". Nach dem Stoppen darf alter Ton nicht wieder anlaufen, wenn verspätete Stücke verarbeitet werden. Die nächste Antwort soll weiterhin hörbar starten."
+    },
+    {
+      "t": "p",
+      "x": "Der Test muss außerdem zwischen einer gesprochenen Unterbrechung und einem Stoppknopf unterscheiden. Das Handbuch beschreibt für den Knopf eine eigene Abbruchnachricht. [1] Beide Situationen können für Zuhörer ähnlich wirken, nehmen aber unterschiedliche Wege. Zwei getrennte Reihen machen sichtbar, ob eine fehlerhafte Reaktion nur beim automatischen Sprecherwechsel oder auch beim bewussten Abbruch auftritt. Eine stille Pause und ein ungewolltes Geräusch liefern Gegenbeispiele. Nicht jedes Geräusch soll einen laufenden Satz beenden."
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung lohnt es sich, falsche Unterbrechungen genauso zu zählen wie überhörte Unterbrechungen. Ein System, das bei jedem kurzen Geräusch verstummt, kann im Stopptest schnell wirken und im normalen Gespräch trotzdem schlecht abschneiden."
+    },
+    {
+      "t": "h2",
+      "x": "Das fertige Transkript ist eine andere Messung"
+    },
+    {
+      "t": "p",
+      "x": "Meta dokumentiert, dass die endgültige Mitschrift des Nutzers nach dem Start der Antwort eintreffen kann. Audio und Antworttranskript kommen ebenfalls in eigenen Ereignissen. [1] Ein Test der Wiedergabe sollte deshalb nicht die Anzeige des Transkripts als Stellvertreter benutzen. Das Transkript kann bereits Wörter kennen, die am Gerät nie abgespielt wurden. Wenn Untertitel angezeigt werden, lohnt ein Vergleich zwischen dem sichtbaren Text und dem tatsächlich hörbaren Abschnitt. Beide können getrennt scheitern."
+    },
+    {
+      "t": "p",
+      "x": "Für einen ersten Bericht genügen wenige wiederholbare Fälle mit festen Sätzen: unterbrechen, nicht unterbrechen und bewusst stoppen. Ergebnisse aus Kopfhörern und Lautsprechern separat zu lesen schützt davor, Rückkopplung als Eigenschaft des Modells zu verbuchen. Meta weist darauf hin, dass sein Einstiegsbeispiel kein Echo unterdrückt. [1] Die Redaktion hat den Dienst nicht aufgerufen. Die dokumentierten Ereignisse geben eine Prüfreihenfolge vor, keine Zusage zur Reaktionszeit auf einem bestimmten Gerät."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Technischer Leitfaden für Muse Realtime Voice",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Ankündigung vom 17. Dezember",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Übersicht der Modelle und Schnittstellen",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/docs/models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "fish-audio-realtime1-mini-sprecherwechsel-analyse",
+    "audio-sprach-ki",
+    "gemini-live-duplex-1-betriebsgrenzen-analyse"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "muse-realtime-voice-sitzungszeit-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Muse Realtime Voice: Was offene Sitzungen kosten",
+  "dek": "Meta rechnet verbundene Sitzungszeit sekundengenau ab, auch bei Stille. Für eine belastbare Schätzung zählt, wann die Anwendung die Verbindung schließt.",
+  "published": "2026-12-17T19:20:30+01:00",
+  "modified": "2026-12-17T19:20:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Muse Realtime Voice",
+    "API-Kosten",
+    "Sitzungszeit",
+    "WebSocket"
+  ],
+  "key_takeaways": [
+    "Die Uhr läuft auch in Sprechpausen. [1]",
+    "Bei einem Gesprächsende die Verbindung zum Anbieter mit beenden. [2]",
+    "Serverseitig delegierte Modellarbeit hat separate Preise. [1]"
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Sprache, Stille.",
+    "caption": "Schematische Prüfgrafik: Sprache, Stille.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Muse Realtime Voice kostet laut Metas Preisliste 0,02 US-Dollar je verbundener Minute, sekundengenau abgerechnet. Auch Stille zwischen Gesprächsbeiträgen zählt. Serverseitig delegierte Muse-Aufrufe haben eigene Preise. [1] Für eine Kostenprobe sollte die Anwendung daher ihre Verbindungsdauer unabhängig von der Sprachdauer messen und prüfen, ob ein Gesprächsende die teure Verbindung wirklich beendet. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Person öffnet einen Sprachassistenten, stellt zwei kurze Fragen und lässt den Tab noch ein paar Minuten offen. Aus Sicht der Person ist das Gespräch längst vorbei. Für die Abrechnung kann die Sitzung trotzdem weiterlaufen. Wer in seiner Kalkulation nur die Länge der Aufnahmen addiert, blendet die Wartezeit aus. Bei Sprachdiensten ist die erste Frage deshalb nicht, wie viele Wörter gesprochen wurden, sondern was der jeweilige Anbieter als abrechenbare Einheit verwendet."
+    },
+    {
+      "t": "h2",
+      "x": "Der Zähler hängt an der Verbindung"
+    },
+    {
+      "t": "p",
+      "x": "Meta rechnet bei Muse Realtime Voice laut Preisliste die Zeit vom Handshake bis zum Schließen der Verbindung sekundengenau ab. Pro verbundener Minute stehen 0,02 US-Dollar auf der Liste. Zeiten ohne Sprache zählen mit. [1] Zwei Minuten verbundene Sitzungszeit entsprechen damit 0,04 US-Dollar für den Sprachdienst, unabhängig davon, ob innerhalb dieser zwei Minuten zwanzig Sekunden oder fast durchgehend gesprochen wird. Das ist eine Rechnung mit dem Listenpreis, keine beobachtete Abrechnung. Die Ankündigung nennt eine Höchstdauer von 60 Minuten pro Sitzung. [3] Das ist kein sinnvolles Ziel für die eigene Laufzeitbegrenzung."
+    },
+    {
+      "t": "p",
+      "x": "Für einen Prüfbericht ist es hilfreich, je Verbindung eine Start- und Endmarke zu erfassen und nur Testkennung, Beendigungsgrund und Dauer aufzubewahren. Die gesprochene Dauer kann getrennt notiert werden, wenn das Beispielmaterial ohnehin bekannt ist. Eine Voice-Anwendung, die nur Gesprächszeit aus dem Transkript schätzt, kann nicht sagen, wie lang der Server offen blieb. Stille kann ein erwünschter Teil eines Gesprächs sein. Die Kennzahl hilft dann, zwischen einer geplanten Pause und einer unbemerkten Leerlaufzeit zu unterscheiden."
+    },
+    {
+      "t": "h2",
+      "x": "Die Enden des Gesprächs einzeln prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Ende über die Schaltfläche, ein geschlossener Browser-Tab und ein unterbrochenes Netz sehen für das Backend verschieden aus. Metas Leitfaden empfiehlt, bei einer App mit Serververmittlung beide Verbindungen gemeinsam zu schließen, statt auf das Leerlaufende beim Anbieter zu warten. [2] Das lässt sich mit einem Testfall je Grund prüfen. Neben der Zeit bis zum Ende ist interessant, ob nach einem Verbindungsverlust eine neue Sitzung entsteht, bevor die alte nachweislich geschlossen wurde. Eine Prüfung, die nur das normale Ende über den Knopf simuliert, sieht solche Überlappungen nicht."
+    },
+    {
+      "t": "p",
+      "x": "Im Test braucht die Anwendung keine privaten Aufnahmen. Eine kurze, neutrale Phrase und ein bekannter Zeitraum ohne Sprache reichen, um die Zeitachsen vergleichen zu können. Danach kann ein Team prüfen, ob seine eigene Sitzungsschätzung die zugehörige Abrechnung in der Testumgebung erklärt. Wenn sich die Werte unterscheiden, sollten Setup-Zeit, Wiederverbindungen und separat delegierte Vorgänge einzeln verglichen werden. Ein Durchschnitt pro Gespräch verdeckt leicht, dass wenige hängende Sitzungen einen großen Anteil der Kosten verursachen."
+    },
+    {
+      "t": "p",
+      "x": "Eine zweite Kennzahl ist die Restdauer nach dem sichtbaren Gesprächsende. Sie erfasst hängende Verbindungen auch dann, wenn der Dienst später automatisch aufräumt."
+    },
+    {
+      "t": "h2",
+      "x": "Delegation getrennt zählen"
+    },
+    {
+      "t": "p",
+      "x": "Meta erlaubt, bestimmte Arbeit an einen eigenen Agenten oder serverseitig an ein Muse-Modell weiterzugeben. [2] [3] Die Preisliste behandelt beim serverseitigen Weg die Token des gewählten Modells und mögliche Websuche separat. [1] Ein Test der Verbindungskosten sollte daher zunächst ohne diesen Zusatz laufen. Anschließend lässt sich ein kontrollierter Vorgang getrennt zählen. Sonst gibt es am Ende nur eine Gesamtsumme, die weder eine zu lange offene Sitzung noch einen zusätzlichen Modellaufruf zuverlässig erklärt."
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich sollte auf dem eigenen Gesprächsablauf beruhen: Wann darf die nächste Frage noch kommen und wann ist ein klarer Neustart verständlicher? Das Team kann den Unterschied als verbundene Minuten pro abgeschlossenem Testgespräch beobachten. Die Redaktion hat weder eine Sitzung gestartet noch Gebühren ausgelöst. Die Abrechnungseinheit und der Listenpreis sind dokumentiert; wie viele Minuten eine fertige Anwendung dafür tatsächlich benötigt, ist eine eigene Messung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Preise und Abrechnungsregeln",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Technischer Leitfaden für Muse Realtime Voice",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Ankündigung vom 17. Dezember",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "sakana-fugu-max-v2-modellbenchmark-kosten-analyse",
+    "meta-muse-deutschland-start",
+    "inferenz-server-betrieb"
+  ]
+}
