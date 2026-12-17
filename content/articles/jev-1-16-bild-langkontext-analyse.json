@@ -1,0 +1,104 @@
+{
+  "slug": "jev-1-16-bild-langkontext-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Jev 1.16: Bild und Langkontext getrennt abnehmen",
+  "dek": "TypeSafe meldet bessere Bild- und Langkontextverarbeitung, belässt beide aber im Opt-in. Eine Abnahme muss zeigen, welche Fundstellen wirklich zählen.",
+  "published": "2026-12-17T20:20:44+01:00",
+  "modified": "2026-12-17T20:20:44+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Jev 1.16",
+    "TypeSafe AI",
+    "Bildverstehen",
+    "Langkontext"
+  ],
+  "key_takeaways": [
+    "Bild und Langkontext bleiben ausdrücklich optional. [2]",
+    "Jede Eingabeart getrennt und mit widersprüchlichen Hinweisen testen.",
+    "Die Gateway-Aktion belegt keinen dauerhaften Preis. [3]"
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Bild, Text.",
+    "caption": "Schematische Prüfgrafik: Bild, Text.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Jev 1.16 soll laut TypeSafe Bilder und lange Eingaben besser verarbeiten. Beides bleibt ausdrücklich optional und im Bereich Danger Zone. [1] [2] Ein Test sollte Text, Bild und langen Text getrennt bewerten. Entscheidend ist, ob die richtige Information erkannt wird und ob die Anwendung bei fehlender oder widersprüchlicher Evidenz nachprüfen lässt."
+    },
+    {
+      "t": "p",
+      "x": "In einer Anwendung für interne Dokumente steht das gesuchte Merkmal manchmal in einem kurzen Text, manchmal nur in einer Abbildung und manchmal irgendwo in einem umfangreichen Handbuch. Eine richtige Antwort kann in allen drei Fällen gleich aussehen. Sie entsteht aber unter unterschiedlichen Bedingungen. Wenn ein Abnahmetest textliche und visuelle Hinweise immer zusammen einreicht, lässt sich nicht erkennen, ob das Bild tatsächlich nötig war. Und wenn das richtige Ergebnis häufig geraten werden kann, bleibt unklar, ob das Modell den langen Text überhaupt berücksichtigt hat."
+    },
+    {
+      "t": "h2",
+      "x": "Die Eingabeoption ist noch keine Eignungszusage"
+    },
+    {
+      "t": "p",
+      "x": "TypeSafe schreibt, dass Bild- und Langkontextverarbeitung in Jev 1.16 besser geworden seien. Beide Funktionen bleiben laut Changelog in der Danger Zone und müssen eingeschaltet werden. [1] [2] Vercel beschreibt für seinen Zugangsweg PNG oder JPEG in der Eingabe und eine Kontextgrenze von 262K Tokens mit eingeschalteter Langkontextoption. [3] Das belegt eine dokumentierte Eingabemöglichkeit, weder eine garantierte Trefferquote noch eine gemeinsame Freigabe für alle Zugangswege."
+    },
+    {
+      "t": "p",
+      "x": "Für die Abnahme hilft deshalb eine Tabelle mit vier Gruppen: kurzer Text allein, Bild allein, langer Text allein und widersprüchliche Kombinationen. Sie zwingt das Team, vor dem Lauf die richtige Fundstelle zu benennen. In einem Beispiel nennt eine fiktive Inventarliste einen alten Gerätenamen, während das Bildetikett einen neuen zeigt. Die Referenz muss festlegen, welche Quelle gelten soll. Ohne diese Festlegung könnten zwei widersprüchliche Antworten nach dem Lauf gleichermaßen plausibel wirken."
+    },
+    {
+      "t": "h2",
+      "x": "Prüfen, ob die Quelle im Ergebnis eine Rolle spielt"
+    },
+    {
+      "t": "p",
+      "x": "Ein einfacher Kontrollfall ändert genau ein Merkmal. Ein Bild zeigt zuerst einen blauen Aufkleber, dann einen grünen. Der restliche Text bleibt unverändert. Bei langem Text kann die einzige relevante Zeile an unterschiedlichen Stellen stehen, ohne dass sich ihr Inhalt ändert. Anschließend lässt sich beobachten, ob die Entscheidung tatsächlich mit dieser Information wechselt. Bei einem zusätzlichen Fall wird der passende Eintrag entfernt. Der richtige Prüfpfad sollte dann nach einer Fundstelle fragen oder die ungeklärte Entscheidung sichtbar lassen, statt die ähnliche Zeile daneben als Beleg zu behandeln."
+    },
+    {
+      "t": "p",
+      "x": "Für jede Gruppe sollte das Testteam ungültige, fehlende und falsche Antworten getrennt zählen. Eine Antwort kann formal korrekt und inhaltlich falsch sein. Ein geplanter Rückweg zur manuellen Prüfung ist wieder etwas anderes als eine fehlerhafte Ausgabe, die in der Anwendung ungeprüft weiterverarbeitet wird. Das ist vor allem dann wichtig, wenn Eingaben nach einem Fehler automatisch gekürzt oder Bilder aus einer Anfrage entfernt werden. Solche Ersatzwege müssen im Bericht erkennbar sein."
+    },
+    {
+      "t": "p",
+      "x": "Ein Vergleich sollte außerdem dieselben Beispiele mit ausgeschaltetem Opt-in prüfen, soweit das Format diesen Lauf zulässt. Bei einer Bildanfrage wäre ein Textvergleich nur dann fair, wenn im Betrieb eine unabhängige Beschreibung vorliegt. Sonst hat er schlicht eine andere Informationsbasis. Das gehört sichtbar in den Bericht."
+    },
+    {
+      "t": "h2",
+      "x": "Einführungspreis und Prüfkosten auseinanderhalten"
+    },
+    {
+      "t": "p",
+      "x": "Vercel dokumentiert für sein AI Gateway bis einschließlich 31. Dezember 2026 einen Einführungsrabatt von 50 Prozent: 0,021 US-Dollar je Million Eingabetokens, Ausgabe kostenlos. [3] Das ist kein dauerhafter Tarif und kein Beleg dafür, dass ältere Jev-Versionen ihren Preis ändern. Ein Team sollte für einen Vergleich deshalb nicht nur den aktuellen Preis notieren, sondern auch die Anzahl der Eingabetokens und der Wiederholungen. Eine größere Eingabe hilft nur dann, wenn sie den benötigten Hinweis enthält und die Ergebnisse tatsächlich verbessert."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat das Modell nicht ausgeführt. Ob sich das Opt-in lohnt, lässt sich am eigenen Bestand prüfen: Welche Fehler löst die zusätzliche Modalität, welche neuen Fehler entstehen und in welchen Fällen bleibt eine Prüfung nötig? Die bloße maximale Länge oder das akzeptierte Dateiformat beantwortet keine dieser Fragen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jev 1.16: Ankündigung und LTSafe",
+      "publisher": "TypeSafe AI",
+      "url": "https://typesafe.ai/blog/jev-1-16",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Jev 1.16 im Versionsprotokoll",
+      "publisher": "TypeSafe AI",
+      "url": "https://docs.typesafe.ai/changelog",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Jev 1.16 im AI Gateway und Einführungsrabatt",
+      "publisher": "Vercel",
+      "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "gemini-decision-2-langkontext-belegpruefung-analyse",
+    "bildverstaendnis-praxis",
+    "langchain-raven-1-belegstellen-abnahme-analyse"
+  ]
+}

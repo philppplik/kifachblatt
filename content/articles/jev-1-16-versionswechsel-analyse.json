@@ -1,0 +1,110 @@
+{
+  "slug": "jev-1-16-versionswechsel-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Jev 1.16: Modellwechsel ohne stille Regeländerung",
+  "dek": "TypeSafe sagt für Jev 1.16 zwei Jahre Laufzeit zu. Beim Wechsel zählen die Fälle, in denen dieselbe Anwendung mit der neuen Version anders entscheidet.",
+  "published": "2026-12-17T20:20:44+01:00",
+  "modified": "2026-12-17T20:20:44+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Jev 1.16",
+    "TypeSafe AI",
+    "Versionswechsel",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "LTSafe betrifft Verfügbarkeit, nicht gleichbleibende Wahrscheinlichkeiten. [2]",
+    "Alte und neue Modellkennung mit denselben Eingaben vergleichen.",
+    "Die Richtungen geänderter Entscheidungen und den Rückweg vorher festlegen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Alte Version, Neue Version.",
+    "caption": "Schematische Prüfgrafik: Alte Version, Neue Version.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "TypeSafe AI nennt für Jev 1.16 eine garantierte Laufzeit von 24 Monaten und mindestens zwölf Monate Vorankündigung vor der Einstellung. [1] [2] Das schützt vor einem kurzfristig erzwungenen Versionswechsel. Es schützt nicht davor, dass dieselben Eingaben neue Wahrscheinlichkeiten liefern. Ein Parallelvergleich sollte zeigen, wo sich dadurch die Entscheidung der Anwendung ändert."
+    },
+    {
+      "t": "p",
+      "x": "Eine Versionsnummer lässt sich in einer Konfiguration leicht ersetzen. Schwieriger ist zu erkennen, was sich damit im Arbeitsablauf verschiebt. Ein internes Dokument kann mit der alten Version direkt zur Ablage vorgeschlagen werden, mit der neuen dagegen in der manuellen Prüfung landen. Die ursprüngliche Regel ist unverändert: Nur oberhalb einer bestimmten Schwelle wird ein Vorschlag übernommen. Und doch arbeitet die Anwendung nach dem Wechsel anders. Solche Unterschiede sind der Kern einer sinnvollen Abnahme für Jev 1.16."
+    },
+    {
+      "t": "h2",
+      "x": "Die Zusage betrifft Verfügbarkeit, nicht gleiche Antworten"
+    },
+    {
+      "t": "p",
+      "x": "Laut TypeSafe ist Jev 1.16 das erste Modell unter dem Programm LTSafe. Der Anbieter nennt eine garantierte Laufzeit von 24 Monaten sowie mindestens zwölf Monate Vorankündigung vor der Einstellung. Die feste TypeSafe-Modellkennung lautet jev-1.16.0. [1] [2] Vercel führt dieselbe Version unter typesafe-ai/jev-1.16.0 und nennt Unterstützung bis mindestens 16. Dezember 2028. Jev 1.14 und 1.13 waren laut Vercel zum Start weiter über das Gateway erreichbar. [3] Daraus ergibt sich ein dokumentiertes Fenster für einen Vergleich, keine Zusage, dass frühere Versionen genauso lange wie das neue Modell verfügbar bleiben."
+    },
+    {
+      "t": "p",
+      "x": "Die feste Kennung macht einen Unterschied zwischen zwei Läufen nachvollziehbar. Sie sagt nicht, dass ein Modell bei einer Änderung dieselbe Wahrscheinlichkeit liefert. TypeSafe warnt ausdrücklich, dass Antworten und Wahrscheinlichkeiten zwischen Versionen abweichen können. [2] Für einen Wechsel wäre es deshalb zu wenig, nur ein paar offensichtliche Fälle erneut einzureichen. Gerade nahe an der bestehenden Schwelle können kleine Änderungen die nächste Aktion umdrehen."
+    },
+    {
+      "t": "p",
+      "x": "TypeSafes Dokumentation unterscheidet zwischen festen Versionskennungen und Aliasen, deren Ziel sich ändern kann. Die Antwort nennt die Kennung der Version, die den Aufruf bedient hat. [4] Für die Abnahme lohnt sich diese Kennung im Testbericht. Sonst lässt sich ein Wechsel später schlecht von Veränderungen an den Eingaben unterscheiden."
+    },
+    {
+      "t": "h2",
+      "x": "Parallel prüfen, ohne parallel zu handeln"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann die bisherige und die neue Version mit denselben freigegebenen Beispielen vergleichen. Fragen, Antwortoptionen und Nachverarbeitung bleiben dabei gleich. Nur eine Version steuert den laufenden Ablauf; die andere wird zunächst lediglich beobachtet. Offene und abgeschlossene Fälle sollten für einen späteren Vergleich unterscheidbar sein. Anhand vorab geprüfter Referenzfälle lässt sich bewerten, ob der Unterschied eine Verbesserung, eine Verschlechterung oder eine zulässige Abweichung ist."
+    },
+    {
+      "t": "p",
+      "x": "Für einen Bericht ist eine kleine Übergangstabelle nützlicher als nur ein Mittelwert. Wie viele Fälle blieben in derselben Kategorie? Wie viele gingen von einer automatischen Ablage in die manuelle Prüfung? Und wie viele nahmen den umgekehrten Weg? Der letzte Übergang kann schwerer wiegen als der erste, weil eine zusätzliche Sichtprüfung etwas anderes ist als eine fälschlich übersprungene Prüfung. Für diese Gewichtung ist die Anwendung verantwortlich, nicht der Anbieter."
+    },
+    {
+      "t": "h2",
+      "x": "Die Rückkehr vorher beschreiben"
+    },
+    {
+      "t": "p",
+      "x": "Entscheidend ist, welche Veränderung das Team vor dem Wechsel als akzeptabel festlegt. Ändert es gleichzeitig Schwellen, Antwortoptionen und Modellkennung, kann es einen Fehler nachträglich kaum einer Ursache zuordnen. Ein geplanter Wechsel schaltet deshalb zuerst unter denselben Regeln um. Eine spätere Anpassung der Schwelle ist ein eigener Schritt. Wo eine alte Version noch verfügbar ist, kann eine vorher geprüfte Rückkehr helfen, wenn sich der Prüfaufwand unerwartet verschiebt. Wenn sie wegfällt, ist der Ausweg eine manuelle Prüfung oder eine andere bereits geprüfte Version."
+    },
+    {
+      "t": "p",
+      "x": "Eine lange Laufzeitzusage schafft Zeit für diese Arbeit. Sie ersetzt keinen Test und sagt nichts über die Qualität in einem einzelnen Grenzfall. Die Redaktion hat weder TypeSafes Dienst noch das Gateway aufgerufen. Überprüft sind die Zusagen und Hinweise in den veröffentlichten Quellen. Für ein Team ist das beste Signal zur Umstellung ein erklärbarer Vergleich seiner eigenen Entscheidungen, nicht die geringe Änderung der Versionsnummer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jev 1.16: Ankündigung und LTSafe",
+      "publisher": "TypeSafe AI",
+      "url": "https://typesafe.ai/blog/jev-1-16",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Jev 1.16 im Versionsprotokoll",
+      "publisher": "TypeSafe AI",
+      "url": "https://docs.typesafe.ai/changelog",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Jev 1.16 im AI Gateway und Einführungsrabatt",
+      "publisher": "Vercel",
+      "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Modellkennungen, Kontextgrenzen und Preise",
+      "publisher": "TypeSafe AI",
+      "url": "https://docs.typesafe.ai/models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "t-decision-1-entscheidungsmodelle-analyse",
+    "gemini-decision-2-konfidenz-schwellen-analyse",
+    "nemotron-3-5-decision-8b-lasttest-analyse"
+  ]
+}
