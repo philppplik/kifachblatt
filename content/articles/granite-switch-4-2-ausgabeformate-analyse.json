@@ -1,0 +1,104 @@
+{
+  "slug": "granite-switch-4-2-ausgabeformate-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Granite Switch 4.2: Drei Ausgaben getrennt prüfen",
+  "dek": "IBM bündelt Chat, ein JSON-Urteil und Einwort-Probes in einem Checkpoint. Ein Test je Modus zeigt, ob die Anwendung die Ausgabe liest und bewertet.",
+  "published": "2026-12-17T18:23:49+01:00",
+  "modified": "2026-12-17T18:23:49+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "IBM Granite Switch 4.2",
+    "Modellabnahme",
+    "Ausgabeformate",
+    "Shadow Residual"
+  ],
+  "key_takeaways": [
+    "Ein Checkpoint kann drei verschiedene Ausgabeverträge haben. [1] [2]",
+    "Formatfehler getrennt von inhaltlichen Fehlern zählen.",
+    "Für ungültige oder unklare Ausgaben einen eigenen Pfad vorsehen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Chat, Urteil, Label.",
+    "caption": "Schematische Prüfgrafik: Chat, Urteil, Label.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "IBM Granite Switch 4.2 8B Preview vereint ein Basismodell, einen Shadow-Residual-Adapter und elf Probes. [1] [2] Chattext, ein JSON-Urteil und ein einzelnes Label haben unterschiedliche Aufgaben. Für die Abnahme braucht jeder Modus eigene Erwartungen an Ausgabeform und Inhalt. Ein formal korrektes Label bestätigt kein Urteil, das inhaltlich falsch ist."
+    },
+    {
+      "t": "p",
+      "x": "Eine interne Dokumentensuche stellt zwei verschiedene Fragen. Die erste lautet: \"Was steht im Handbuch?\" Die zweite lautet: \"Gibt das Handbuch überhaupt eine Antwort?\" Die erste verlangt einen Text mit nachvollziehbarem Beleg. Die zweite lässt sich als Entscheidung beschreiben. Wenn beide Anfragen an denselben Server gehen, ist für die Anwendung entscheidend, welche Art von Ausgabe sie zurückbekommt. Ein uneingeschränktes Ja oder Nein wäre als Handbuchantwort wertlos; umgekehrt darf ein höflich formulierter Absatz nicht irrtümlich als bestätigtes Prüfurteil gelten."
+    },
+    {
+      "t": "h2",
+      "x": "Eine gemeinsame Datei macht die Moduswahl nicht überflüssig"
+    },
+    {
+      "t": "p",
+      "x": "IBM nennt Granite 4.2 8B als Basis und beschreibt den Preview-Checkpoint als Zusammenstellung mit zwölf Zusatzslots: ein Shadow-Residual-Adapter und elf Aktivierungs-Probes. Die BUILD-Datei ordnet diese Slots dem konkreten Checkpoint zu. [1] [2] Der Basismodus erzeugt normalen Text. Der Adapter guardian-core kann einen Dialog gegen ein vorgegebenes Kriterium prüfen und ein JSON-Urteil mit Ja oder Nein ausgeben. Probes lesen einen internen Modellzustand und liefern genau ein Labelwort aus ihrer jeweiligen Liste. [1] Das sind keine drei unterschiedlich formulierten Namen für denselben Modus."
+    },
+    {
+      "t": "p",
+      "x": "Die Auswahl erfolgt laut Karte pro Anfrage über die Chatvorlage; deren Steuerung unterscheidet den Basis-, Adapter- und Probe-Pfad. [1] Ein Team kann deshalb denselben kurzen, harmlosen Testfall in drei Varianten senden und prüfen, ob das jeweilige Format ankommt. Im Chatpfad ist eine ausformulierte Antwort zu erwarten, beim Adapter maschinenlesbares JSON und bei einer Probe ein Wort aus ihrer eigenen Liste. Diese Prüfung entdeckt etwa eine falsch konfigurierte Vorlage, selbst wenn der Server jede Anfrage mit einem normalen Erfolgsstatus beendet."
+    },
+    {
+      "t": "h2",
+      "x": "Formfehler und falsche Entscheidungen getrennt zählen"
+    },
+    {
+      "t": "p",
+      "x": "Der erste Test zählt nur, ob das Format eingehalten wurde. Ein zweiter Vergleich bewertet die inhaltliche Antwort gegen eine vorab festgelegte Referenz. Bei der Beantwortbarkeitsprobe kann ein Team Texte mit eindeutig vorhandenem Beleg, Texte ohne Beleg und mehrdeutige Texte getrennt auswerten. Beim JSON-Urteil sollte das Prüfkriterium ausdrücklich definiert sein. Ein Wort wie \"ja\" hat erst dann eine feste Bedeutung, wenn klar ist, welche Frage bejaht wird. Sonst können zwei Teams dieselbe Ausgabe gegensätzlich deuten, obwohl das Format in beiden Fällen gültig ist."
+    },
+    {
+      "t": "p",
+      "x": "Für Fälle ohne eindeutiges Urteil braucht die Anwendung einen vorher festgelegten Ausweg. Sie kann eine Fundstelle anfordern oder den Fall zur Prüfung markieren. Ein leeres Ergebnis oder ein unbekanntes Label gehört dabei in die Fehlerspalte, nicht in die Statistik der negativen Entscheidungen. Dasselbe gilt, wenn ein erwartetes JSON-Objekt nicht lesbar ist. Ein unauffälliger Durchschnitt kann sonst schwer erkennen lassen, ob die Fehler im Modell oder bereits im Übergang zur Anwendung liegen."
+    },
+    {
+      "t": "p",
+      "x": "Für diesen Test lohnt sich eine kleine Tabelle mit je einer Spalte für Eingabe, erwarteten Modus und beobachteten Fehler. Dann lassen sich Fälle gezielt wiederholen, statt nur eine Sammelquote zu vergleichen."
+    },
+    {
+      "t": "h2",
+      "x": "Nicht aus der Basisversion auf den zusammengesetzten Dienst schließen"
+    },
+    {
+      "t": "p",
+      "x": "Die IBM-Dokumentation beschreibt Granite 4.2 8B als Teil der Basisfamilie mit 128K Kontext. [3] Die Preview-Karte nennt für den zusammengesetzten Checkpoint 131.072 Tokens und weist auf dessen Vorschau-Status hin. [1] Das legt keine Produktionsreife der Zusatzpfade fest. Ein eigener Test sollte die Kennungen von Checkpoint und Vorlage mitführen und nach einem Update dieselben Fälle erneut durchspielen. Hier sind nur Herstellerquellen ausgewertet; die Redaktion hat das Modell nicht ausgeführt."
+    },
+    {
+      "t": "p",
+      "x": "Der Aufbau ist vor allem dann nützlich, wenn die Anwendung die drei Rollen klar auseinanderhält. Das Basisgespräch beantwortet eine Frage, der Adapter beurteilt ein Kriterium und eine Probe sortiert in eine feste Menge von Klassen. Jede Rolle braucht eine eigene Abnahme. Ein bestandener Chat-Test reicht nicht aus, wenn danach eine Entscheidung maschinell weiterverarbeitet wird."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte von Granite Switch 4.2 8B Preview",
+      "publisher": "IBM Granite",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Zusammensetzung des Checkpoints",
+      "publisher": "IBM Granite",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview/blob/main/BUILD.md",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Granite-4.2-Basisreihe",
+      "publisher": "IBM",
+      "url": "https://www.ibm.com/granite/docs/models/granite4-2",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "guardian-1-decider-fehlalarm-grundrate-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

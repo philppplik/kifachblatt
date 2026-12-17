@@ -1,0 +1,100 @@
+{
+  "slug": "granite-switch-4-2-routing-labels-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Granite Switch 4.2: Ein Label ist keine Freigabe",
+  "dek": "IBMs Routing-Probes wählen aus festen Klassen. Tests für Grenzfälle und eine kontrollierte Weitergabe helfen, falsche Routen zu erkennen.",
+  "published": "2026-12-17T18:23:49+01:00",
+  "modified": "2026-12-17T18:23:49+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "IBM Granite Switch 4.2",
+    "Routing",
+    "Klassifikation",
+    "Modellabnahme"
+  ],
+  "key_takeaways": [
+    "Jede Probe hat eine eigene Ausgabeliste. [1] [2] [3]",
+    "Für gemischte und unpassende Anfragen eine eigene Testgruppe bilden.",
+    "Das Label nicht automatisch als Freigabe behandeln."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Route, Rückfrage.",
+    "caption": "Schematische Prüfgrafik: Route, Rückfrage.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Die Routing-Probes von Granite Switch 4.2 wählen ein Label aus einer vorgegebenen Liste. Die Kategorieprobe hat laut IBM keinen eigenen Ausgang für \"passt nicht\". [1] [2] Für die Abnahme zählen daher Fälle außerhalb der Klassen, Mischaufträge und die Kosten einer Fehlroute. Über eine Weitergabe sollte die Anwendung entscheiden, nicht das Wort allein."
+    },
+    {
+      "t": "p",
+      "x": "Eine Anfrage kann gleichzeitig eine Zusammenfassung, eine kleine Rechnung und die Ausgabe als Tabelle verlangen. Ein Router mit nur einer Kategorie kann davon höchstens einen Teil als Hauptweg benennen. Welcher das sein soll, ist eine Frage des Ablaufs. Ein Team, das auf den ersten Begriff im Satz reagiert, entscheidet vielleicht anders als ein Team, das nach dem am schwersten zu ersetzenden Arbeitsschritt fragt. Eine gute Abnahme legt die beabsichtigte Route vor dem Modelllauf fest und trennt eindeutige Fälle von gemischten Aufgaben."
+    },
+    {
+      "t": "h2",
+      "x": "Die Labels sind an die einzelne Probe gebunden"
+    },
+    {
+      "t": "p",
+      "x": "Die Kategorieprobe nennt sechs mögliche Wörter: reason, math, code, lang, data und follow. [1] [2] Die Mathematikprobe hat dagegen eine eigene Liste, in der unter anderem matrix, stats und none vorkommen. [1] [3] Dass dort none steht, erweitert nicht den Ausgaberaum der Kategorieprobe. In einem einheitlichen Rückgabeformat sollte deshalb neben dem Wort auch stehen, welche Probe es ausgegeben hat. Wer alle Ergebnisse in eine einzige Liste aus Kategorien kippt, kann einer Anwendung aus Versehen ein Wort anbieten, das für diesen Schritt gar nicht vorgesehen ist."
+    },
+    {
+      "t": "p",
+      "x": "IBM weist darauf hin, dass die Routing-Probes aus festen Mengen wählen und daher Fälle außerhalb ihrer Mengen nicht allgemein kennzeichnen können. Die Karte beschreibt außerdem auslesbare Werte für die erlaubten Labels und warnt davor, Probe-Ergebnisse als zertifizierte Einordnung zu behandeln. [1] Ein Abstand zwischen den höchsten Werten kann ein Signal für eine eigene Rückfrage sein. Er belegt aber ohne Prüfung nicht, dass die beste Klasse richtig ist. Gerade bei fremden Aufgabentypen kann ein System eindeutig wirken, obwohl keine seiner Kategorien passt."
+    },
+    {
+      "t": "h2",
+      "x": "Nicht nur Treffer, sondern auch Fehlwege messen"
+    },
+    {
+      "t": "p",
+      "x": "Eine Prüfstichprobe kann aus eindeutigen Aufgaben, Mischaufträgen und Beispielen ohne passende Klasse bestehen. Für jede Gruppe werden die erlaubten Ziele vorher beschrieben. Ein Beispiel mit \"Datei sortieren\" kann eine Textaufgabe meinen oder eine Tätigkeit in einer Anwendung. Wenn die erwartete Kategorie ohne weitere Angaben nicht bestimmbar ist, ist eine Rückfrage im Prüfplan ein zulässiges Ergebnis. Die Referenz darf einen unklaren Fall nicht künstlich zu einer eindeutigen Klasse erklären, nur damit eine Trefferquote leichter berechnet werden kann."
+    },
+    {
+      "t": "p",
+      "x": "Ein Prüfbericht zeigt deshalb neben der Trefferquote, welche Wege verwechselt wurden, wie oft die Anwendung nachfragt und wie oft sie ohne passenden Grund weitergibt. Fehler haben unterschiedliche Folgen. Eine falsche Route zu einer Textzusammenfassung lässt sich anders auffangen als eine Route zu einer Komponente, die Daten verändern dürfte. Für reine Tests genügen harmlose Beispielaufträge und simulierte Ziele. So wird geprüft, wie das Routing ausgeht, ohne dass die Probe tatsächlich eine Änderung auslösen kann."
+    },
+    {
+      "t": "h2",
+      "x": "Die Anwendung entscheidet über die nächste Aktion"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem eindeutigen und zulässigen Ziel kann die Anwendung es zur Bearbeitung anbieten oder nach ihrer eigenen Freigaberegel weiterschicken. Bei niedriger Sicherheit, widersprüchlichen Merkmalen oder fehlender Berechtigung bleibt der Vorgang offen. Damit lässt sich die Probe austauschen, ohne die Freigaberegeln mitzunehmen oder versehentlich zu ändern. Wenn ein Team eine Schwelle einsetzt, sollte es sie auf seinen eigenen Grenzfällen bestimmen und an einem getrennten Satz überprüfen. Eine hohe Übereinstimmung in einfachen Fällen kann sonst ein trügerisches Bild liefern."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat Granite Switch 4.2 nicht ausgeführt. Die dokumentierte Ausgabe als einzelnes Label ist eine klare Schnittstelle, kein Nachweis für richtige Weitergabe. Der entscheidende Test betrachtet das Ergebnis nach der Anwendungskontrolle: Welche Anfragen landeten am richtigen Ort, welche wurden offen gehalten und welche hätten einen unzulässigen oder schlicht unpassenden Weg genommen? Erst das beantwortet, ob der Router für diesen Einsatz taugt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte von Granite Switch 4.2 8B Preview",
+      "publisher": "IBM Granite",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Ausgabeliste der Kategorieprobe",
+      "publisher": "IBM Granite",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview/blob/main/io_configs/category_routing_probe/io.yaml",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Ausgabeliste der Mathematikprobe",
+      "publisher": "IBM Granite",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview/blob/main/io_configs/math_routing_probe/io.yaml",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "gemini-decision-2-konfidenz-schwellen-analyse",
+    "nemotron-3-5-decision-8b-antwortkatalog-analyse",
+    "rag-selbst-bauen"
+  ]
+}
