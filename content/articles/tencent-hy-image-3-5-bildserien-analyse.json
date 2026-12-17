@@ -1,0 +1,116 @@
+{
+  "slug": "tencent-hy-image-3-5-bildserien-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Tencent Hy Image 3.5: Wann eine Bildserie fertig ist",
+  "dek": "Tencent ergänzt Hy Image 3.5 um Gruppenausgabe. In der Abnahme zählt, ob alle bestellten Motive vorhanden sind und wichtige Details gleich bleiben.",
+  "published": "2026-12-17T06:15:41+01:00",
+  "modified": "2026-12-17T06:15:41+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent Hy Image 3.5",
+    "Tencent",
+    "Gruppenbilder",
+    "Bildkonsistenz"
+  ],
+  "key_takeaways": [
+    "Tencent dokumentiert Gruppenausgabe für die stabile Version. [1]",
+    "Mehrere Dateien belegen noch keine vollständige Serie.",
+    "Die stabile TokenHub-API und die Preview haben getrennte Endpunkte. [1]"
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Front, Seite, Offen.",
+    "caption": "Schematische Prüfgrafik: Front, Seite, Offen.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Tencent dokumentiert für das stabile Hy Image 3.5 einen Gruppenmodus, der mehrere Bilder aus einer Anfrage liefern kann. [1] Ob daraus eine brauchbare Serie entsteht, entscheidet eine Prüfung auf Vollständigkeit und Wiedererkennbarkeit. Ein Rückgabewert mit mehreren Bildern reicht nicht aus, wenn ein Motiv fehlt, doppelt vorkommt oder ein Produktmerkmal wechselt."
+    },
+    {
+      "t": "p",
+      "x": "Ein Team bestellt etwa vier gezeichnete Ansichten eines erfundenen Rucksacks: frontal, seitlich, geöffnet und getragen. Die Farbe, die zwei Schnallen und ein asymmetrischer Reißverschluss sollen über alle Ansichten gleich bleiben. Die Gruppenausgabe ist für so einen Auftrag interessant, weil das Team mehrere Motive gemeinsam anfordern kann. Die Antwort selbst weiß aber nicht, was das Team freigeben würde. Vier ausgegebene Dateien können etwa zwei Frontansichten enthalten und trotzdem keine geöffnete Tasche zeigen."
+    },
+    {
+      "t": "h2",
+      "x": "Stabile API und Preview sind zwei Wege"
+    },
+    {
+      "t": "p",
+      "x": "Tencent führt die stabile Kennung hy-image-v3.5 und die Preview-Kennung hy-image-v3.5-preview getrennt auf. Der TokenHub-Leitfaden nennt für beide unterschiedliche Endpunkte. Die stabile Schnittstelle dokumentiert einzelne Anfragen mit Text und optionalen Referenzbildern, den Gruppenmodus und eine 2K-Flächenklasse. Die Preview beschreibt dagegen mehrstufige Bearbeitung mit Verlauf und reicht bis zur 4K-Klasse. [1] [2] Ein Wechsel ist deshalb kein bloßer Austausch der Modellkennung. Wenn ein bestehender Ablauf den bisherigen Dialogverlauf wieder einspielt, muss das Team ihn als eigenen Fall prüfen, statt denselben Ablauf für die stabile Version vorauszusetzen."
+    },
+    {
+      "t": "p",
+      "x": "Für eine gezielte Serienanfrage beschreibt Tencent die Einstellung multi. Lässt eine Anwendung die Auswahl des Gruppenmodus dem Modell, muss sie das ausdrücklich erlauben; selbst dann garantiert Tencent keine Gruppenausgabe. Die Dokumentation nennt außerdem eine interne Höchstzahl von 60 Bildern über bis zu drei Erzeugungsbatches, einschließlich Hilfsbildern. Das ist ausdrücklich keine Zusage für 60 fertige Motive. [1] Auch der Bericht zum Start hebt Gruppenbilder als neue Funktion hervor, liefert damit aber keinen Nachweis für eine bestimmte Zahl brauchbarer Ergebnisse. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Tencents Research-Index führt die Vorstellung der stabilen Fassung am 16. Dezember; IT之家 und InfoQ berichteten am 17. Dezember nach China-Ortszeit. Daraus geht nicht hervor, wann genau der stabile TokenHub-Endpunkt freigeschaltet wurde. Berichte über fortlaufende Bearbeitung in Produkten belegen außerdem keine Mehr-Runden-Schnittstelle für die stabile Kennung. [3] [4] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Jedes Sollmotiv bekommt eine eigene Abnahmeregel"
+    },
+    {
+      "t": "p",
+      "x": "Vor dem Lauf bekommt jedes gewünschte Motiv einen Namen und eine kurze Beschreibung mit einem sichtbaren Prüfkriterium. Die geöffnete Tasche muss etwa das Innenfach zeigen, bei der Seitenansicht soll der asymmetrische Reißverschluss zu sehen sein. Daneben steht eine gemeinsame Liste für die gesamte Serie: Farbe, Zahl der Schnallen und Position des Reißverschlusses. So bleibt ein schönes, aber falsches Bild als Fehler sichtbar, auch wenn es für sich betrachtet gut aussehen mag."
+    },
+    {
+      "t": "p",
+      "x": "Tencent empfiehlt bei Gruppenausgaben, alle Ergebniseinträge mit Bildern zu lesen statt nur den ersten. Die stabilen Ausgaben verweisen laut Leitfaden auf temporäre Bildadressen mit 24 Stunden Gültigkeit. [1] Für die spätere Sichtung sollte die Anwendung deshalb zulässige Dateien und ihre Zuordnung rechtzeitig speichern. Die Originale bleiben getrennt von nachträglich bearbeiteten Fassungen. Ein abgelaufener Link ist ein Fehler im Ablauf und sollte nicht als Fehler der Bildqualität zählen."
+    },
+    {
+      "t": "h2",
+      "x": "Serien gegen Einzelanfragen vergleichen"
+    },
+    {
+      "t": "p",
+      "x": "Wer entscheiden will, ob sich der Modus lohnt, kann dieselbe Motivliste und dieselben erlaubten Vorlagen in einer Gruppenanfrage und in getrennten Einzelanfragen verwenden. Bei beiden Varianten prüft das Team zunächst jedes Bild für sich und dann alle Bilder nebeneinander. Erfasst werden vollständige Serien, fehlende Ansichten, Doppelungen und widersprüchliche Produktdetails. Getrennt davon steht der Aufwand für Nachläufe und Auswahl. Ein Durchschnittswert über einzelne Bilder verschleiert sonst, ob ein einziger fehlender Blickwinkel die ganze Serie unbrauchbar macht."
+    },
+    {
+      "t": "p",
+      "x": "Dabei hilft eine vorher festgelegte Regel für Teiltreffer. Bei einer Kampagne kann ein Team drei Motive schon ausliefern und das vierte später nachreichen. Bei einer Anleitung dagegen kann genau die fehlende Ansicht den Ablauf unverständlich machen. Das Ergebnis des Vergleichs sollte beide Fälle auseinanderhalten. Die Redaktion hat keine Bilder über die API erzeugt. Welche Variante gewinnt, lässt sich erst mit dem eigenen Motivbestand und einem festen Maßstab für die komplette Serie beurteilen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TokenHub-Aufrufleitfaden",
+      "publisher": "Tencent Cloud",
+      "url": "https://cloud.tencent.cn/document/product/1823/135745",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Übersicht der Bildmodelle",
+      "publisher": "Tencent Cloud",
+      "url": "https://www.tencentcloud.com/zh/document/product/1300/83707",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Bericht zur Vorstellung",
+      "publisher": "IT之家",
+      "url": "https://www.ithome.com/1/043/296.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Hunyuan-Research-Index",
+      "publisher": "Tencent",
+      "url": "https://hunyuan.tencent.com/research",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Bericht zur stabilen Version",
+      "publisher": "InfoQ China",
+      "url": "https://www.infoq.cn/article/FtvUuyMoHeWqicIqL840",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "bild-ki-praxis",
+    "muse-image-2-vorlagenkonflikte-analyse",
+    "bildverstaendnis-praxis"
+  ]
+}
