@@ -1,0 +1,100 @@
+{
+  "slug": "mistral-5-preview-kontext-reasoning-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Mistral 5 Preview: Eine Million Tokens abnehmen",
+  "dek": "Flash und Nano nennen denselben Kontext und drei Reasoning-Stufen. Ein gepaarter Test trennt bessere Belege von höherer Wartezeit bei langen Eingaben.",
+  "published": "2026-12-17T18:20:50+01:00",
+  "modified": "2026-12-17T18:20:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mistral 5 Flash Preview",
+    "Mistral 5 Nano Preview",
+    "Kontextfenster",
+    "Reasoning"
+  ],
+  "key_takeaways": [
+    "Eine Million Kontexttokens sagt nicht, ob Belege richtig gelesen werden.",
+    "Die Karten dokumentieren Low, High und Max. [1] [2]",
+    "Belegqualität und Laufzeit bei gleicher Aufgabenlast getrennt messen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Eingabe, Beleg.",
+    "caption": "Schematische Prüfgrafik: Eingabe, Beleg.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Mistral nennt für Flash und Nano Preview jeweils eine Million Kontexttokens sowie die Reasoning-Stufen Low, High und Max. [1] [2] Das beschreibt Eingaberaum und Einstellungen, keine garantierte Belegqualität. Für die Abnahme sollten beide Varianten dieselben Aufgaben lösen. Treffer, belegte Antwort, Zeit bis zur ersten Ausgabe und vollständige Laufzeit sind getrennt zu messen."
+    },
+    {
+      "t": "p",
+      "x": "Ein langes Handbuch kann mehrere Fassungen derselben Regel enthalten. Die Antwort ist erst dann nützlich, wenn das Modell die richtige Fassung findet und sie korrekt belegt. Ein größerer Kontext erlaubt es, mehr Text einzupacken; damit steigt auch die Zahl möglicher falscher Fundstellen. Bei einer falschen Antwort hilft die Unterscheidung: War der Beleg gar nicht im verarbeiteten Kontext, hat das Modell ihn übersehen oder hat es den richtigen Absatz gefunden und falsch ausgelegt?"
+    },
+    {
+      "t": "h2",
+      "x": "Kontextlänge und Denkaufwand nicht gleichzeitig ändern"
+    },
+    {
+      "t": "p",
+      "x": "Beide Preview-Karten nennen rund eine Million Kontexttokens und dokumentieren Low, High und Max, mit High als Voreinstellung. Text und Bilder sind als Eingaben beschrieben, Text als Ausgabe. [1] [2] Das sind zwei unabhängige Hebel für einen Vergleich: Ein Team kann die Länge der Eingabe ändern, ohne die Reasoning-Stufe anzufassen, oder dieselbe Eingabe unter verschiedenen Stufen wiederholen. Werden beide Änderungen vermischt, ist ein Zeitgewinn schwer einzuordnen. Auch ein Unterschied zwischen Flash und Nano lässt sich so nicht sauber der Variante zuschreiben."
+    },
+    {
+      "t": "p",
+      "x": "Ein erster Satz kann mit einem kurzen Grunddokument beginnen. Denselben Beleg setzt das Team bei langen Versionen an verschiedene Stellen und fügt eindeutig als falsch markierte ältere Fassungen oder neutrale Absätze hinzu. Die Frage und die richtige Antwort bleiben gleich. In einer zweiten Gruppe fehlt der Beleg absichtlich. Dort ist eine klar begrenzte Antwort die richtige Reaktion. Der Test sollte nicht nur gelungene Fälle zählen: Ein glatt formulierter Treffer auf die falsche Fassung ist gerade bei langen Akten ein wichtiger Fehler."
+    },
+    {
+      "t": "h2",
+      "x": "Die tatsächlich verarbeitete Eingabe festhalten"
+    },
+    {
+      "t": "p",
+      "x": "Ein Versuch dokumentiert, welche Tokenzahl der Server tatsächlich verarbeitet, wie viel Platz für die Ausgabe blieb und ob der Aufruf abgelehnt oder an einer Grenze gekürzt wurde. Der Referenz-Fork zeigt eine Konfiguration mit maximal 1.048.576 Tokens und weist darauf hin, dass ein niedrigeres Maximum Platz für mehr parallele Anfragen freigeben kann. [3] Ein Ergebnis von einem bestimmten Serverprofil darf deshalb nicht als Nachweis gelten, dass jede Bereitstellung dieselbe Eingabe verarbeitet. Ein Team kann zunächst reine Textfälle messen und Bildfälle separat hinzufügen, damit sich Unterschiede bei der Eingabeform nicht mit der Länge überlagern."
+    },
+    {
+      "t": "p",
+      "x": "Die Auswertung zählt zuerst den richtigen Beleg und danach die richtige Schlussfolgerung. Bei einer fehlenden oder falschen Quellenstelle wird die Antwort nicht durch einen zufällig korrekten Satz gerettet. Dazu werden Zeit bis zum ersten Token, vollständige Dauer und abgebrochene Anfragen erfasst. Ein einziger schneller Lauf reicht nicht. Wiederholungen unter gleicher Last zeigen, ob die Ergebnisse streuen und ob Ausreißer etwa erst bei paralleler Arbeit sichtbar werden. Der Referenz-Fork warnt selbst davor, seine Beispielwerte direkt mit der offiziellen Benchmarkumgebung gleichzusetzen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Betriebsprofil für jede Aufgabe wählen"
+    },
+    {
+      "t": "p",
+      "x": "Das Ergebnis ist keine allgemeine Rangliste. Bei kurzen Anfragen kann ein niedriger Denkaufwand reichen, während ein Vergleich widersprüchlicher Dokumentversionen strengere Mindestwerte verlangt. Ein Team kann für jedes Profil festlegen, wie häufig Belege stimmen müssen und wie viel Wartezeit akzeptabel ist. Auch die Ausgabelänge gehört ins Protokoll: Ein Dienst wirkt sonst langsamer, weil er für dieselbe Aufgabe mehr Text schreibt. Für einen fairen Vergleich bleibt deshalb das gewünschte Antwortformat gleich. Höherer Aufwand lohnt sich dann, wenn er die relevante Fehlerart zuverlässig reduziert. Wenn er bloß die Antworten verlängert, ist er für diesen Ablauf kein Gewinn."
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten datieren beide Initial Releases auf den 17. Dezember 2026. [1] [2] Die Redaktion hat keinen eigenen Lauf durchgeführt. Ein dokumentiertes Kontextlimit, ein Fork-Beispiel und ein veröffentlichter Benchmark sind drei verschiedene Arten von Information. Erst ein gepaarter Vergleich mit dem eigenen Material verbindet sie mit der Auswahl für den konkreten Einsatz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte: Flash Preview",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Modellkarte: Nano Preview",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "vLLM-Referenzfork",
+      "publisher": "Mistral AI",
+      "url": "https://github.com/mistral/Mistral5-NemoChonk-Preview",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "rag-selbst-bauen"
+  ]
+}

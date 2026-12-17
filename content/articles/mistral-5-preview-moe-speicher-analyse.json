@@ -1,0 +1,124 @@
+{
+  "slug": "mistral-5-preview-moe-speicher-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Mistral 5 Preview: Aktive Parameter sind kein RAM-Wert",
+  "dek": "Flash und Nano aktivieren nur einen Teil ihrer Parameter. Für den Betrieb zählen auch Gewichtsdateien, GPU-Verteilung und der Speicher für Anfragen.",
+  "published": "2026-12-17T18:20:50+01:00",
+  "modified": "2026-12-17T18:20:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mistral 5 Flash Preview",
+    "Mistral 5 Nano Preview",
+    "MoE",
+    "GPU-Speicher"
+  ],
+  "key_takeaways": [
+    "Aktive Parameter sind keine Angabe zum gesamten Gewichtsspeicher.",
+    "Der Fork dokumentiert unterschiedliche Hardwarepfade für Flash und Nano. [3]",
+    "Gewichtslizenz und Apache 2.0 des vLLM-Forks sind getrennt. [3] [4] [5]"
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Flash, Nano.",
+    "caption": "Schematische Prüfgrafik: Flash, Nano.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Mistral nennt für Flash Preview 422,1 Milliarden Gesamtparameter und 24,1 Milliarden aktive, für Nano Preview 95,2 und 6,7 Milliarden. [1] [2] Die kleinere Zahl beschreibt nicht den Speicherbedarf des Servers. Für die Hardwarewahl müssen Gewichtsspeicher, Zwischenspeicher für Anfragen und Reserve unter Last getrennt betrachtet werden. Die Referenzkonfiguration ist dafür ein Ausgangspunkt, kein Kapazitätsversprechen."
+    },
+    {
+      "t": "p",
+      "x": "Bei einem Mixture-of-Experts-Modell werden nicht alle spezialisierten Gewichte für jeden Verarbeitungsschritt eingesetzt. Ein Router wählt abhängig von der Eingabe einen Teil aus. Das erklärt, warum Gesamtzahl und aktive Zahl in den Modellkarten weit auseinanderliegen. Es heißt aber nicht, dass der Server die übrigen Gewichte einfach weglassen darf. Andere Eingaben können andere Gruppen ansprechen. Wer die aktive Parameterzahl als Maß für die gesamte Modellablage liest, verwechselt die Arbeit für einen Schritt mit den Gewichten, auf die der Dienst insgesamt Zugriff benötigt."
+    },
+    {
+      "t": "h2",
+      "x": "Die veröffentlichten Pfade sind verschieden"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte von Nano nennt eine H100 oder H200. Der von Mistral gepflegte vLLM-Fork nennt auch eine einzelne Blackwell-GPU und beziffert die ungefähre Größe seines Nano-Checkpoints auf 58 GiB. Für Flash nennt der Fork rund 241 GiB, acht H100 oder vier H200 und für Blackwell mindestens zwei, mit vier als Empfehlung. [1] [2] [3] Die Zahlen sind ungefähre Checkpointgrößen aus der Referenz, keine Messung des GPU-Speichers eines laufenden Dienstes. Auch dieselbe Modellbezeichnung allein legt nicht fest, wie Gewichte abgelegt, aufgeteilt oder geladen werden."
+    },
+    {
+      "t": "p",
+      "x": "Der Fork dokumentiert mehrere Präzisionspfade. Er beschreibt bei Nano einen MXFP8-Hauptteil und bei Flash einen BF16-Hauptteil, jeweils mit MXFP4 für die gerouteten Experten. [3] Die Flash-Modellkarte lässt ihre allgemeine Angabe zur Serving-Präzision offen. [1] Deshalb lässt sich aus dem dokumentierten Fork-Pfad keine allgemeine Präzisionsangabe für jede Flash-Bereitstellung ableiten. Welcher Pfad tatsächlich läuft, sollte im Messprotokoll stehen. Sonst kann ein anderer Kernel oder eine andere Zahlenrepräsentation den Vergleich ändern, obwohl der Modellname gleich bleibt."
+    },
+    {
+      "t": "h2",
+      "x": "Der erste erfolgreiche Start misst nur den Leerlauf"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte sind nur ein Teil der Belegung. Aktive Anfragen brauchen zusätzlich einen Speicher für den bisherigen Kontext. Der Fork dokumentiert dafür eine eigene KV-Cache-Konfiguration und rät, die maximale Kontextlänge bei Bedarf zu reduzieren, um Platz für mehr parallele Anfragen zu lassen. [3] Der passende Grenzwert ergibt sich aus der eigenen Last. Ein Test mit wenigen kurzen Anfragen beweist weder, dass mehrere lange Dokumente gleichzeitig passen, noch dass bei hoher Auslastung die Antwortfristen eingehalten werden."
+    },
+    {
+      "t": "p",
+      "x": "Ein Abnahmeblatt beginnt mit drei Zuständen: Speicher direkt nach dem Start, unter einer langen repräsentativen Anfrage und bei der erwarteten Parallelität. Dazu gehören der tatsächlich verbrauchte Speicher je GPU, die Zeit bis zum ersten ausgegebenen Token, der Durchsatz und abgewiesene Anfragen. Bei Flash ist der Spitzenwert je Gerät nützlicher als die Summe: Wenn ein Gerät zuerst an seine Grenze kommt, hilft dem betroffenen Vorgang ein niedriger Mittelwert nicht. Für die Auswahl kann Nano dort ausreichen, wo ein messbarer Teil der Aufgaben die nötige Qualität erreicht. Flash muss diese Aufgaben unter vergleichbaren Bedingungen nachweislich besser lösen, wenn der zusätzliche Betrieb gerechtfertigt sein soll."
+    },
+    {
+      "t": "p",
+      "x": "Auch die Betriebsart muss im Vergleich stehen. OpenRouter listet Flash und Nano unter eigenen API-Modellkennungen mit Mistral als Anbieter. [6] [7] Das ist ein dokumentiertes gehostetes Angebot. Es belegt nicht, dass dort exakt die Hub-Checkpoints laufen, und sagt nichts über den direkten Zugang über La Plateforme. Die hier genannten Hardwarepfade beziehen sich auf die lokal bereitgestellten Gewichte, nicht auf die Infrastruktur des vermittelten Angebots."
+    },
+    {
+      "t": "h2",
+      "x": "Download und Lizenz sind getrennte Fragen"
+    },
+    {
+      "t": "p",
+      "x": "In beiden Modellkarten steht die Mistral 5 Ecosystem Open-Weight License. Ihre Texte sehen für Anbieter von Model-as-a-Service oder bei einem aggregierten Umsatz von mehr als einer Milliarde US-Dollar innerhalb von zwölf aufeinanderfolgenden Monaten eine separate kommerzielle Lizenz vor; verbundene Unternehmen zählen laut Wortlaut mit. [4] [5] Der vLLM-Fork steht separat unter Apache 2.0. [3] Die Lizenz des Servers ändert die Gewichtslizenz nicht. Vor einem Serververgleich sollte daher klar sein, welcher Gewichtsstand eingesetzt werden darf. Die Redaktion hat weder einen Modelllauf noch einen Speichertest durchgeführt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte: Flash Preview",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Modellkarte: Nano Preview",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "vLLM-Referenzfork",
+      "publisher": "Mistral AI",
+      "url": "https://github.com/mistral/Mistral5-NemoChonk-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Gewichtslizenz: Flash",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Gewichtslizenz: Nano",
+      "publisher": "Mistral AI",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Flash-Endpunkte",
+      "publisher": "OpenRouter",
+      "url": "https://openrouter.ai/api/v1/models/mistralai/mistral-5-flash/endpoints",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Nano-Endpunkte",
+      "publisher": "OpenRouter",
+      "url": "https://openrouter.ai/api/v1/models/mistralai/mistral-5-nano/endpoints",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "inferenz-server-betrieb",
+    "llm-quantisierung-verfahren-grundlagen",
+    "aurora2-400m-moe-analyse"
+  ]
+}
