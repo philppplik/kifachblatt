@@ -1,0 +1,104 @@
+{
+  "slug": "matilda-quokka-1-trainingsaufwand-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Matilda Quokka 1: Was die 8.800 GPU-Stunden messen",
+  "dek": "Maincode setzt zwei Qwen-Vorläufer zusammen. Die gemeldeten GPU-Stunden betreffen den Weg zum Basismodell, nicht die gesamte Vorgeschichte der Gewichte.",
+  "published": "2026-12-17T19:22:54+01:00",
+  "modified": "2026-12-17T19:22:54+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Matilda Quokka 1",
+    "Maincode",
+    "Training",
+    "GPU-Stunden"
+  ],
+  "key_takeaways": [
+    "Maincode übernimmt vortrainierte Schichten aus zwei Qwen-Modellen. [1] [2]",
+    "Die 8.800 GPU-Stunden reichen nur bis zum Basismodell. [2]",
+    "Die Vergleichsrechnung für ein Training von Grund auf ist eine Schätzung. [2]"
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Übernommen, Gemessen.",
+    "caption": "Schematische Prüfgrafik: Übernommen, Gemessen.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Matilda Quokka 1 setzt vortrainierte Schichten aus zwei Qwen-Modellen zusammen und verbindet sie über einen neuen Relay-Übergang. Maincode nennt 8.800 GPU-Stunden für den Weg zum Basismodell. Das spätere Post-Training ist ausgenommen. Die Vergleichszahl für denselben Aufbau ab Zufallsgewichten ist eine Schätzung, kein tatsächlich durchgeführter Gegenlauf. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahl 8.800 ist leicht zu zitieren. Falsch wird sie, wenn aus GPU-Stunden für einen Arbeitsschritt die gesamte Rechenzeit für ein frei herunterladbares Modell wird. Bei Matilda Quokka 1 ist die Unterscheidung besonders wichtig: Das Modell startet nicht mit leeren Gewichten. Maincode übernimmt Teile zweier bereits trainierter Systeme. Wer den Aufwand einordnen will, muss folglich zuerst klären, welcher Teil des Wegs in der Kennzahl steckt."
+    },
+    {
+      "t": "h2",
+      "x": "Ein neues Bindeglied, aber keine neuen Ausgangsgewichte"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt einen dichten Transformer mit 96 Schichten und 39,1 Milliarden Parametern. 40B ist die gerundete Produktbezeichnung. [1] Die Konfigurationsdatei nennt ebenfalls 96 Schichten und den Relay-Übergang. [3] Laut Maincode stammen vordere Schichten von einem bereits trainierten Qwen-Modell und hintere Schichten von einem zweiten. Beide Ausgangsmodelle werden mit 27 Milliarden Parametern angegeben. Der neue Übergang soll die Ausgabe des vorderen Blocks so abbilden, dass der hintere Block damit arbeiten kann. [1] [2] Das Herstellerargument lautet, dass so ein großer Teil bereits geleisteter Arbeit im neuen Modell steckt."
+    },
+    {
+      "t": "p",
+      "x": "In einer Kostenübersicht wäre der Bezugspunkt deshalb nicht die gesamte Geschichte aller Gewichte. Aussagekräftig ist zunächst die betriebliche Frage: Wie viel zusätzlicher Aufwand fiel an, nachdem die zwei Ausgangsmodelle vorhanden waren? Eine zweite Frage lautet, welche Rechenarbeit in diesen Modellen bereits steckt und unabhängig vom neuen Projekt geleistet wurde. Dafür nennt die 8.800-Stunden-Zahl keinen Gesamtbetrag. Beide Fragen sind sinnvoll, aber ihre Antworten gehören nicht in dieselbe Spalte."
+    },
+    {
+      "t": "h2",
+      "x": "Gemessene Stunden und geschätzter Gegenlauf trennen"
+    },
+    {
+      "t": "p",
+      "x": "Maincode bezeichnet die 8.800 GPU-Stunden auf AMD Instinct MI355X als Aufwand bis zum 40B-Basismodell. Das spätere Post-Training zählt nicht mit. Die Kosten des Trainings der beiden Ausgangsmodelle sind darin ebenfalls nicht enthalten. Als Vergleich schätzt Maincode, dass ein Training derselben 39,1-Milliarden-Architektur von zufälligen Gewichten auf derselben Hardware 2,1 bis 5,1 Millionen GPU-Stunden gebraucht hätte. [2] Die Spanne steht für zwei angenommene Trainingsumfänge. Sie beschreibt keinen beobachteten zweiten Lauf."
+    },
+    {
+      "t": "p",
+      "x": "Eine GPU-Stunde ist außerdem nicht dasselbe wie eine Stunde im Kalender. Wenn mehrere Beschleuniger parallel arbeiten, wächst ihre gemeinsame Nutzungszeit schneller als die Wartezeit bis zum fertigen Modell. Maincode nennt ungefähr acht Kalendertage auf dem eigenen Cluster. [2] Die Angabe überträgt sich nicht automatisch auf ein anderes Rechenzentrum. Dasselbe gilt für einen Eurobetrag. Wer dafür keine gemessenen Kosten zu Strom, Auslastung, Personal und Infrastruktur hat, sollte aus der Stundenzahl keinen belastbaren Preis ableiten."
+    },
+    {
+      "t": "p",
+      "x": "Für weitere Vergleiche lohnt es sich, Beginn und Ende jeder gemessenen Phase ausdrücklich zu nennen. Schon die Trennung zwischen Aufbau des Basismodells und anschließender Anpassung verändert die Summe. Ob ein Bericht weitere Versuche oder fehlgeschlagene Läufe mitzählt, ist eine eigene Frage, die sich aus einer einzelnen Stundenzahl nicht beantworten lässt."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Zahl ein Vergleich wirklich braucht"
+    },
+    {
+      "t": "p",
+      "x": "In einer eigenen Bewertung lassen sich gemessene Arbeit, übernommene Vorleistung und geschätzte Gegenrechnung separat aufschreiben. Dazu gehört eine Notiz, welche Leistungsanforderung der Vergleich voraussetzt. Zwei Modelle mit ähnlicher Größe können unterschiedliche Aufgaben zuverlässig lösen. Ein zeitlich günstiger Bauweg würde eine schlechtere Leistung in einer wichtigen Aufgabe nicht ausgleichen. Umgekehrt braucht eine gute Bewertung auf einer kleinen Auswahl von Aufgaben nicht zu beweisen, dass der Bauweg für jedes Modell funktioniert."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat weder trainiert noch die veröffentlichten Gewichte ausgeführt. Der interessante Befund liegt in der klaren Eingrenzung: Maincode beziffert den eigenen Aufwand, um vorhandene Schichten zu einem neuen Basismodell zu verbinden. Das ist ein nützlicher Bezugspunkt, wenn dieselbe Ausgangslage vorliegt. Es ist keine Rechnung für das vollständige Training des fertigen Produkts und kein unabhängig gemessener Abstand zu einem Training von Grund auf."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte von Matilda Quokka 1 40B",
+      "publisher": "Maincode",
+      "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Originalveröffentlichung und Methodik",
+      "publisher": "Maincode",
+      "url": "https://maincode.com/research/matilda-quokka",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Konfiguration des Checkpoints",
+      "publisher": "Maincode",
+      "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/blob/main/config.json",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "wie-ein-sprachmodell-lernt",
+    "inferenz-und-kosten-verstehen",
+    "aurora2-400m-moe-analyse"
+  ]
+}
