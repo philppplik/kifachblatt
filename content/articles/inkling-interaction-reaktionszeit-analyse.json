@@ -1,0 +1,104 @@
+{
+  "slug": "inkling-interaction-reaktionszeit-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Inkling Interaction: Schnell oder im richtigen Moment?",
+  "dek": "Inkling Interaction soll Bild und Ton laufend verarbeiten. Eine Abnahme muss Reaktionszeit, verfrühte Aussagen und die Arbeit des Backends getrennt messen.",
+  "published": "2026-12-17T21:20:45+01:00",
+  "modified": "2026-12-17T21:20:45+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Inkling Interaction",
+    "Thinking Machines Lab",
+    "Livemodelle",
+    "Reaktionszeit"
+  ],
+  "key_takeaways": [
+    "200 Millisekunden beschreiben einen Modellschritt, keine zugesagte Antwortzeit. [1] [2]",
+    "Hörbare Antwort und tatsächlichen Abschluss im Hintergrund separat beobachten.",
+    "Playground-Backend und Anbieterbenchmarks sind getrennt zu lesen. [1]"
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Hinweis, Antwort.",
+    "caption": "Schematische Prüfgrafik: Hinweis, Antwort.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Thinking Machines Lab beschreibt Inkling Interaction als laufend reagierendes Modell, das an ein getrenntes Backend delegieren kann. Im Playground ist das Inkling 2 Small. [1] Für eine Abnahme zählt, wann der entscheidende Hinweis sichtbar war, wann das Modell reagierte und wann ein Hintergrundauftrag abgeschlossen war. Ein früher Kommentar ist nicht automatisch eine richtige Reaktion."
+    },
+    {
+      "t": "p",
+      "x": "In einem Testfilm hält jemand zwei Karten nacheinander ins Bild. Gefragt ist die Farbe der zweiten Karte. Ein Sprachmodell kann sehr schnell reagieren und dennoch versagen, wenn es zuerst die Farbe der ersten Karte nennt. Es kann auch richtig liegen, bevor die zweite Karte überhaupt zu sehen ist. Dann taugt die Antwort nicht als Beleg dafür, dass es das Bild gelesen hat. Bei einer Live-Interaktion gehören deshalb Zeitpunkt und Inhalt zusammen, aber nicht in dieselbe Messzahl."
+    },
+    {
+      "t": "h2",
+      "x": "200 Millisekunden sind ein Verarbeitungsschritt"
+    },
+    {
+      "t": "p",
+      "x": "Thinking Machines Lab beschreibt Inkling Interaction als Modell aus der Inkling-2-Familie mit ungefähr 410 Milliarden Gesamtparametern und 11,6 Milliarden aktiven Parametern. [1] Es verarbeitet nach Anbieterangaben Eingaben und Ausgaben in kurzen Abschnitten, die in der früheren Forschungsbeschreibung 200 Millisekunden umfassen. Die neue Ankündigung nennt dieselbe Rahmengröße. [1] [2] Das ist ein internes Taktmaß, keine zugesagte Wartezeit vom Kamerabild oder Mikrofon bis zur hörbaren Antwort auf einem Gerät."
+    },
+    {
+      "t": "p",
+      "x": "Für einen reproduzierbaren Ablauf lässt sich eine einfache Szene mit zwei visuellen Zuständen vorbereiten. Der Wechsel bekommt eine Zeitmarke in der lokalen Aufnahme. Dann wird getrennt festgehalten, wann zum ersten Mal eine Antwort hörbar ist und ab wann sie den passenden Zustand richtig beschreibt. Eine bewusst nie gezeigte dritte Karte ist ein Gegenversuch. Eine Beschreibung dieser Karte wäre inhaltlich ein Fehler, auch wenn sie im Ton gut klingt. In einem anderen Durchlauf kann dieselbe Information hörbar statt sichtbar sein. So ist klar, ob beide Eingabewege geprüft wurden."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Hintergrundauftrag hat eine eigene Uhr"
+    },
+    {
+      "t": "p",
+      "x": "Inkling Interaction soll laut Anbieter im Hauptstrom weiter zuhören und sprechen, während getrennte Arbeit im Hintergrund läuft. Im Playground übernimmt Inkling 2 Small bei niedriger Reasoning-Stufe diese Rolle. Der Anbieter beschreibt Inkling 2 Small separat als Modell mit 594 Milliarden Gesamtparametern. [1] [3] Die Ankündigung trennt bei den Benchmarks außerdem den Betrieb ohne Backend vom Betrieb mit einem Inkling-2-Backend bei mittlerer Reasoning-Stufe. [1] Der dort beschriebene Messaufbau ist damit nicht einfach mit der Playground-Konfiguration gleichzusetzen."
+    },
+    {
+      "t": "p",
+      "x": "Ein Test mit harmlosen Aufgaben kann drei Beobachtungen festhalten: Eine kurze mündliche Rückmeldung, die erste richtige Antwort auf den sichtbaren Hinweis und das fertige Ergebnis eines getrennten Hintergrundauftrags, etwa eine alphabetische Liste aus einem vorgegebenen Beispielsatz. Eine schnelle Rückmeldung darf nicht als fertige Bearbeitung zählen. Wenn sich die Aufgabe während der Wartezeit ändert, sollte die Oberfläche erkennbar machen, zu welcher Anweisung das Ergebnis gehört. Der Prüfbericht kann alte und aktuelle Ergebnisse separat zählen. Dann wird sichtbar, ob die Anwendung zwischen Gesprächstakt und Auftrag unterscheidet."
+    },
+    {
+      "t": "p",
+      "x": "Falls die erste korrekte Antwort und das fertige Ergebnis im selben Satz auftreten, darf das so im Protokoll stehen. Man sollte aber vor dem Lauf entscheiden, wie beide Zeitpunkte bestimmt werden. Im Nachhinein lassen sie sich sonst zugunsten eines Kandidaten umdeuten."
+    },
+    {
+      "t": "h2",
+      "x": "Erst mit einem Gegenversuch lässt sich Tempo einordnen"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Testlauf entfernt den entscheidenden Hinweis. Dann ist es sinnvoll, eine Rückfrage, ein Abwarten oder einen konkreten Hinweis auf die fehlende Information als korrekt zu werten. Ein solcher Fall misst, ob eine Anwendung zur richtigen Zeit nichts behauptet. Das Gegenstück ist eine leicht sichtbare Änderung, die wirklich eine Reaktion verlangt. Beide Fälle schützen davor, ein System allein für Geschwindigkeit oder allein für Zurückhaltung gut zu bewerten."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat weder den Playground noch eine API-Sitzung gestartet. Die Prüfschritte sind Vorschläge, keine Ergebnisse. Die Herstellerdokumentation gibt einen Grund, im Live-Test mehr als eine Zeit zu notieren: Was konnte das Modell schon beobachten, wann hat es richtig reagiert und wann wurde Arbeit im Hintergrund tatsächlich fertig? Erst zusammen beschreiben diese Messungen den Ablauf."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ankündigung von Inkling Interaction",
+      "publisher": "Thinking Machines Lab",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Forschungsvorschau zu Interaction Models",
+      "publisher": "Thinking Machines Lab",
+      "url": "https://thinkingmachines.ai/blog/interaction-models/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Separates Backend: Inkling 2 Small",
+      "publisher": "Thinking Machines Lab",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "inkling-2-small-analyse",
+    "happyoyster-1-5-live-befehle-reaktionszeit-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
