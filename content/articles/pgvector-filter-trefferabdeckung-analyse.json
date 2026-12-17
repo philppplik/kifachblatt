@@ -1,0 +1,100 @@
+{
+  "slug": "pgvector-filter-trefferabdeckung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "pgvector: Warum Filter nächste Nachbarn kosten",
+  "dek": "Vektorindizes können trotz gültiger Treffer zu kurze Listen liefern. Ein Vergleich mit exakter Suche trennt Filterverluste von echten Lücken im Bestand.",
+  "published": "2026-12-17T07:09:03+01:00",
+  "modified": "2026-12-17T07:09:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "pgvector",
+    "Vektorsuche",
+    "Trefferabdeckung",
+    "Filter"
+  ],
+  "key_takeaways": [
+    "Der approximative Index kann zu wenige Kandidaten für den Filter liefern. [1]",
+    "Eine volle Liste kann trotzdem exakte Spitzentreffer verpassen.",
+    "Abdeckung und Laufzeit für seltene Filter separat vergleichen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Kandidaten, Filter, Treffer.",
+    "caption": "Schematische Prüfgrafik: Kandidaten, Filter, Treffer.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei einem approximativen Index kann pgvector den Filter erst auf gefundene Kandidaten anwenden. [1] Eine kurze Trefferliste bedeutet deshalb nicht automatisch, dass im gewünschten Bestand nichts Weiteres liegt. Die Abnahme vergleicht dieselbe Anfrage mit einer exakten Suche unter demselben Filter und misst Trefferabdeckung und Antwortzeit getrennt nach Filtergruppe."
+    },
+    {
+      "t": "p",
+      "x": "Eine interne Suche soll die zehn ähnlichsten Handbuchabschnitte der freigegebenen Version liefern. Ungefiltert stehen viele ältere Ausgaben weit oben, weil ihr Wortlaut ähnlich ist. Nach einem Versionsfilter bleiben vielleicht drei Treffer. Das kann heißen, dass genau drei Abschnitte der aktuellen Ausgabe gespeichert sind. Es kann aber auch heißen, dass der Index vor allem alte Abschnitte gefunden und zu wenig passende Kandidaten für die aktuelle Ausgabe gesehen hat. Die nächsten Maßnahmen unterscheiden sich: Im einen Fall fehlen Inhalte, im anderen muss der Abruf anders konfiguriert werden."
+    },
+    {
+      "t": "h2",
+      "x": "Was nach dem Indexscan passiert"
+    },
+    {
+      "t": "p",
+      "x": "Das README von pgvector erklärt die Reihenfolge für approximative Indizes: Der Filter greift nach dem Indexscan. Als Beispiel nennt es einen Filter, der auf zehn Prozent der Zeilen zutrifft, und einen HNSW-Kandidatenumfang von 40 in der Standardeinstellung. Im Durchschnitt entspräche das vier Treffern, wenn der Anteil im Kandidatensatz dem Anteil im Bestand ähnelt. [1] Das ist weder eine Erwartung für jede einzelne Abfrage noch eine feste Obergrenze von vier. Wenn ältere Abschnitte systematisch ähnlicher sind, kann der Kandidatensatz einen deutlich kleineren Anteil aktueller Inhalte enthalten."
+    },
+    {
+      "t": "p",
+      "x": "Seit pgvector 0.8.0 können iterative Indexscans weitere Kandidaten suchen, wenn der erste Durchlauf nicht genügend Treffer liefert. Das gilt laut Veröffentlichung für HNSW und IVFFlat, mit eigenen veränderbaren Grenzen. [2] Bei HNSW nennt die Dokumentation neben einer streng nach Distanz sortierten auch eine gelockerte Reihenfolge. [1] Strenge Reihenfolge sortiert die gefundenen Treffer, macht die Suche aber nicht exakt. Deshalb ist eine vollständig gefüllte und sauber sortierte Liste allein noch kein Beleg, dass die tatsächlich besten Treffer darin stehen."
+    },
+    {
+      "t": "h2",
+      "x": "Eine exakte Referenz für dieselbe Frage einfrieren"
+    },
+    {
+      "t": "p",
+      "x": "Die Referenz nutzt denselben Bestand, Anfragevektor, Filter, Distanzmaß und dieselbe gewünschte Trefferzahl. Nur das Abrufverfahren ändert sich: Die Referenz bewertet die Distanz für alle zulässigen Zeilen. PostgreSQLs Ausführungsplan hilft zu prüfen, ob der vermeintlich exakte Vergleich tatsächlich den approximativen Index umgeht. Für lesende Testanfragen zeigt EXPLAIN ANALYZE die wirkliche Ausführung mit Zeilenzahlen und Zeiten; je nach Plan sieht man auch, wie viele Zeilen ein Filter entfernt. [3] Wer Zeitgrenzen für Nutzer festlegt, sollte zusätzlich die Ende-zu-Ende-Zeit in der Anwendung messen, nicht nur die Zeiten im Datenbankplan."
+    },
+    {
+      "t": "p",
+      "x": "Zwei Kennzahlen halten die Fehlerbilder auseinander. Die erste ist die Zahl ausgelieferter Treffer gegenüber der Zahl, die in der exakten Liste tatsächlich verfügbar ist. Die zweite ist der Anteil der exakten Spitzentreffer, der auch im approximativen Ergebnis vorkommt. Beispiel mit zehn exakten Treffern: Die approximative Suche liefert zehn Einträge, davon sechs mit denselben Kennungen. Die Liste ist voll, die Abdeckung beträgt trotzdem nur 60 Prozent. Liefert die exakte Suche selbst bloß drei Treffer, sollte sich der Vergleich auf diese drei beziehen. Gleichstände behandelt das Team nach einer vorher vereinbarten Regel, etwa über eine stabile Artikelkennung als zweites Sortierkriterium."
+    },
+    {
+      "t": "h2",
+      "x": "Seltene Filter nicht im Durchschnitt verstecken"
+    },
+    {
+      "t": "p",
+      "x": "Für die Abnahme sollten breite und enge Filter getrennt ausgewertet werden, etwa häufige Produktfamilien und seltene Kombinationen aus Produkt, Sprache und Versionsstand. Für jede Gruppe stehen Abdeckung, Anteil zu kurzer Listen und das 95. Perzentil der Antwortzeit nebeneinander. Mehr Kandidaten können sonst den Durchschnitt verbessern, während gerade seltene Anfragen langsam bleiben. Ein exakter Vergleich für kleine Teilmengen ist ebenfalls eine mögliche Variante: Das pgvector-README empfiehlt, bei selektiven Filtern zuerst einen Index auf der Filterspalte zu erwägen. [1] Ob das im eigenen Datenbestand schneller ist, entscheidet der gemessene Plan."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat keinen pgvector-Leistungstest durchgeführt. Für einen Versuch reicht ein klarer Startpunkt: erst Referenz und Ist-Zustand mit denselben Fragen vergleichen, dann jeweils nur eine Einstellung ändern. Der fachliche Filter bleibt dabei erhalten. Fehlende Treffer lassen sich vorübergehend offen melden, statt zur Füllung der Liste ältere oder nicht freigegebene Dokumente einzumischen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "pgvector 0.8.2: Filtering und Iterative Index Scans",
+      "publisher": "pgvector",
+      "url": "https://github.com/pgvector/pgvector/blob/v0.8.2/README.md",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "pgvector 0.8.0 Released",
+      "publisher": "PostgreSQL",
+      "url": "https://www.postgresql.org/about/news/pgvector-080-released-2952/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Using EXPLAIN",
+      "publisher": "PostgreSQL",
+      "url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "embeddings-verstehen",
+    "rag-selbst-bauen",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "sqlite-fts5-suchindex-aktualitaet-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SQLite FTS5: Wenn der Suchindex Änderungen verpasst",
+  "dek": "Eine Quellzeile in SQLite kann sichtbar sein, obwohl FTS5 sie bei einer Textsuche übersieht. Ein Versuch zeigt, wie sich Index und Quelle prüfen lassen.",
+  "published": "2026-12-17T07:09:03+01:00",
+  "modified": "2026-12-17T07:09:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SQLite FTS5",
+    "Volltextsuche",
+    "Suchindex",
+    "Quellenprüfung"
+  ],
+  "key_takeaways": [
+    "Eine direkte Abfrage beweist nicht, dass der Volltextindex die Zeile findet. [1]",
+    "Trigger indexieren beim Anlegen keine bereits vorhandenen Zeilen. [1]",
+    "Der lokale Versuch prüft Neuaufbau, Änderung, Löschung und Rollback."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Quelle, Index.",
+    "caption": "Schematische Prüfgrafik: Quelle, Index.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei SQLite FTS5 mit externer Inhaltstabelle muss der Volltextindex zur Quelltabelle passen. [1] Eine direkte Abfrage kann eine Zeile zeigen, während MATCH sie nicht findet. Für beleggestützte Suche gehören deshalb Bestandssuche, echte Volltextabfragen und Stichproben nach Änderungen zusammen. Ein gefundener Ausschnitt ersetzt die Prüfung der aktuellen Dokumentfassung nicht."
+    },
+    {
+      "t": "p",
+      "x": "Eine interne Wissenssuche zeigt bei einer Anfrage eine markierte Stelle aus einer Arbeitsanleitung. Wenn diese Anleitung später geändert oder zurückgezogen wird, soll die Suche die aktuelle Fassung finden und die alte nicht mehr anbieten. Die Frage ist dann nicht nur, wie gut der Suchbegriff gewählt ist. Es muss auch klar sein, ob der Index und die Texte, aus denen die Anwendung Belege baut, auf demselben Stand sind. Ein Blick in die Tabelle kann einen falschen Eindruck geben, wenn die Volltextsuche einen anderen Weg nimmt."
+    },
+    {
+      "t": "h2",
+      "x": "Warum dieselbe Zeile da sein und fehlen kann"
+    },
+    {
+      "t": "p",
+      "x": "Im Modus mit externer Inhaltstabelle verwaltet FTS5 den Volltextindex und holt den Text bei Bedarf über die Zeilenkennung aus der Inhaltstabelle. Für eine Abfrage ohne MATCH oder gleichwertige Volltextsyntax beschreibt SQLite eine Abkürzung: Die Abfrage wird praktisch an die Inhaltstabelle weitergereicht. Bei einer Volltextabfrage bestimmt dagegen der Index die passenden Zeilen. [1] Wer bei der Abnahme bloß Zeilen zählt oder die erste Zeile ausgibt, prüft damit nicht, ob der Index diesen Text findet."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat den Unterschied lokal mit SQLite 3.37.2 in einer leeren In-Memory-Datenbank nachvollzogen. Die Quelltabelle enthielt bereits die Zeile mit \"Kessel blau\", bevor die externe FTS5-Tabelle und ihre Trigger angelegt wurden. Die Abfrage ohne MATCH gab die Zeile aus; die Suche nach \"blau\" lieferte nichts. Erst nach einem Neuaufbau des Index fand die Volltextabfrage die Zeile. Das ist ein Funktionsversuch mit einem künstlichen Beispiel, keine Aussage zu Durchsatz, Fremdsystemen oder zur Qualität einer späteren Antwort."
+    },
+    {
+      "t": "h2",
+      "x": "Änderungen brauchen einen eigenen Abnahmetest"
+    },
+    {
+      "t": "p",
+      "x": "Die SQLite-Dokumentation zeigt Trigger für Einfügen, Löschen und Ändern. Sie weist darauf hin, dass das Anlegen solcher Trigger bereits vorhandene Zeilen nicht nachträglich indexiert. Dafür ist in diesem Aufbau der FTS5-Befehl rebuild vorgesehen. [1] Trigger werden für die betreffenden Tabellenereignisse ausgeführt. SQLite warnt bei BEFORE-Triggern, die die betroffene Zeile selbst verändern oder löschen, vor undefiniertem Verhalten und empfiehlt im Zweifel AFTER. [2] Entscheidend für die Abnahme ist aber das sichtbare Ergebnis, nicht die bloße Existenz der Trigger."
+    },
+    {
+      "t": "p",
+      "x": "Im Versuch ersetzte eine Änderung \"blau\" durch \"gelb\". Innerhalb der Transaktion verschwand der blaue Treffer und der gelbe erschien. Ein Rollback stellte den blauen Treffer wieder her. Nach einer festgeschriebenen Änderung blieb nur der gelbe Treffer; nach der Löschung fand die Suche keinen der beiden Begriffe. Neue Zeilen wurden gefunden. Die Transaktionsdokumentation beschreibt BEGIN, COMMIT und ROLLBACK. [3] Prüfen sollte man solche Übergänge mit den Schreibwegen der Anwendung, etwa Einzeländerung und Sammelimport, statt nur mit einem manuellen Eingriff."
+    },
+    {
+      "t": "table",
+      "head": [
+        "Treffer im Test",
+        "blau",
+        "gelb"
+      ],
+      "rows": [
+        [
+          "Vor Neuaufbau",
+          "0",
+          "0"
+        ],
+        [
+          "Nach Neuaufbau",
+          "1",
+          "0"
+        ],
+        [
+          "Vor Rollback",
+          "0",
+          "1"
+        ],
+        [
+          "Nach Rollback",
+          "1",
+          "0"
+        ],
+        [
+          "Nach Commit",
+          "0",
+          "1"
+        ],
+        [
+          "Nach Löschung",
+          "0",
+          "0"
+        ],
+        [
+          "Nach neuem Eintrag",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Suchvorschau und Beleg getrennt bewerten"
+    },
+    {
+      "t": "p",
+      "x": "FTS5 stellt mit snippet eine Funktion für kurze markierte Ausschnitte bereit. [1] Der Ausschnitt erklärt, warum man auf einen Treffer klicken könnte. Er muss nicht den ganzen Satz, eine Einschränkung im nächsten Absatz oder den Freigabestand zeigen. Eine beleggestützte Anwendung sollte die aktuelle Fassung an der Quelle öffnen, bevor sie einen Ausschnitt als Nachweis ausgibt. Eine stabile Dokumentkennung erleichtert das Wiederfinden; bei häufigen Änderungen hilft zusätzlich eine Versionskennung oder ein festgehaltener Änderungsstand."
+    },
+    {
+      "t": "p",
+      "x": "SQLite dokumentiert außerdem integrity-check, bei externem Inhalt mit dem Wert 1 für die Spalte rank für den Vergleich zwischen Index und Inhaltstabelle. [1] Im kleinen Versuch erkannte diese Prüfung die Lücke vor dem Neuaufbau. Nach den getesteten Änderungen und dem neuen Eintrag meldete SQLite keinen Fehler. Der technische Abgleich ersetzt keine Stichprobe bis zur Antwort: Ein indexierter Absatz kann im Suchausschnitt noch immer aus dem Zusammenhang geraten. Für die Freigabe zählen daher zwei getrennte Nachweise: Die richtigen Fassungen sind auffindbar, und die gezeigte Fundstelle stützt die Antwort tatsächlich."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SQLite FTS5 Extension",
+      "publisher": "SQLite",
+      "url": "https://sqlite.org/fts5.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "CREATE TRIGGER",
+      "publisher": "SQLite",
+      "url": "https://sqlite.org/lang_createtrigger.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Transaction",
+      "publisher": "SQLite",
+      "url": "https://sqlite.org/lang_transaction.html",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "cohere-parse-5-1-tabellenbelege-analyse",
+    "quellen-pruefen-zitieren",
+    "dokumentenanalyse-ki"
+  ]
+}
