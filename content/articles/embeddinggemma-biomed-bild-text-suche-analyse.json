@@ -1,0 +1,104 @@
+{
+  "slug": "embeddinggemma-biomed-bild-text-suche-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "EmbeddingGemma for Biomedicine: Treffer prüfen",
+  "dek": "Medizinische Bilder und Texte liegen im selben Vektorraum. Für die Abnahme zählen getrennte Trefferquoten und die Frage, wann die Suche leer bleiben soll.",
+  "published": "2026-12-17T18:26:43+01:00",
+  "modified": "2026-12-17T18:26:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EmbeddingGemma for Biomedicine",
+    "Multimodale Suche",
+    "Embeddings",
+    "Recall"
+  ],
+  "key_takeaways": [
+    "Bilder und Texte lassen sich im selben Vektorraum vergleichen. [1] [2]",
+    "Suchrichtungen getrennt messen und mehrere passende Quellen berücksichtigen.",
+    "Auch prüfen, wann die Anwendung keinen passenden Treffer anzeigen sollte."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Bild, Text.",
+    "caption": "Schematische Prüfgrafik: Bild, Text.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "EmbeddingGemma for Biomedicine bildet medizinische Bilder und Texte als Vektoren im selben Raum ab. [1] [2] Ein Suchtest sollte Bild- und Textanfragen getrennt auswerten, pro Anfrage eine überprüfbare Referenz festlegen und Fälle ohne passenden Eintrag einplanen. Die Modellkarte misst Suchtreffer unter bestimmten Bedingungen. Das ist kein Nachweis für eine Diagnose."
+    },
+    {
+      "t": "p",
+      "x": "Wer nach dem zu einer Lehrabbildung gehörenden Begleittext sucht, erwartet eine andere Leistung als jemand, der zu einem Stichwort passende Abbildungen finden möchte. Beide wollen eine Quelle wiederfinden, aber Anfrage und Treffer tauschen die Rollen. Eine gemeinsame Repräsentation macht beide Wege möglich. Sie erzwingt jedoch nicht, dass beide gleich gut abschneiden. Eine Abnahme, die alles zu einer Zahl zusammenrechnet, kann einen schlechten Suchweg hinter einem starken verstecken."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Blickrichtungen ergeben zwei Tests"
+    },
+    {
+      "t": "p",
+      "x": "Google DeepMind beschreibt das Modell als Embedding-Modell. Für die Suche werden Eingaben in Zahlenvektoren abgebildet. Medizinische Bilder und Texte lassen sich in einem gemeinsamen Raum mit 768 Dimensionen vergleichen. Laut Modellkarte hat der vollständige Checkpoint 740 Millionen Parameter. Für Text und Bild nennt Google 440 Millionen aktive Parameter, für reinen Text 270 Millionen. [1] [2] Das sind Angaben zum Modellbetrieb, keine Garantien für Suchqualität oder Antwortzeiten."
+    },
+    {
+      "t": "p",
+      "x": "Ein Test kann eine freigegebene Sammlung von Lehrbildern, Begleittexten und öffentlich zugänglichen Dokumenten verwenden. Eine Gruppe von Anfragen sucht den Text zu einem Bild; eine zweite Gruppe startet mit einer Textanfrage und sucht Bilder. Bei einer dritten Gruppe sucht Text nach Text. Für jede Anfrage sollte vor dem Lauf dokumentiert sein, welche Fundstellen passen. Sind mehrere Fassungen desselben Dokuments vorhanden, muss die Referenz sagen, welche Fassung zählt. Sonst wirkt ein Dublettentreffer wie ein Erfolg, obwohl der gesuchte Stand fehlt. Für die Nutzung des Modells gelten die HAI-DEF-Bedingungen. [2] [3] Davon getrennt ist die Frage, welche Bilder und Dokumente das Testteam verwenden darf."
+    },
+    {
+      "t": "h2",
+      "x": "Was Recall@5 zeigt und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte unterscheidet die Suchrichtung und den Platz im Ranking. Für größere Bild-Text-Sammlungen verwendet sie Recall@5; andere Benchmarks berichten Recall@1. [1] Die einfachste betriebliche Frage dazu lautet: Wie oft steht mindestens eine vorab als passend markierte Fundstelle unter den ersten fünf? Diese Quote sollte das Team für jeden Suchweg getrennt berichten. Schon wenn ein System in einer Ansicht nur den ersten Treffer anzeigt, ist eine gute Fünferliste zu wenig: Ein passendes Ergebnis auf Platz fünf hilft dort nicht."
+    },
+    {
+      "t": "p",
+      "x": "Ein sauberer Vergleich hält die Suchsammlung gleich. Dann kann ein Team bei den Textanfragen dieselbe Stichprobe mit einer Stichwortsuche vergleichen und bei Bild-Text-Anfragen vorhandene Bildbeschreibungen als gemeinsamen Ausgangspunkt nutzen, sofern diese im späteren Ablauf auch vorhanden wären. Doppelte und fast gleiche Einträge gehören beim Aufteilen der Tests zusammen. Sonst würde dieselbe Quelle in zwei Fassungen den Vergleich leichter machen. Eine kleine Kontrollgruppe mit wechselnder Dokumentlänge oder Bildqualität kann Unterschiede zeigen, die der Mittelwert verdeckt."
+    },
+    {
+      "t": "p",
+      "x": "Sind mehrere Fundstellen als relevant markiert, beantwortet die Trefferquote eine andere Frage als Recall@5: Die eine zählt Anfragen mit mindestens einem Treffer, der andere den Anteil der relevanten Einträge auf den ersten fünf Plätzen."
+    },
+    {
+      "t": "h2",
+      "x": "Fehlende Treffer gehören in die Abnahme"
+    },
+    {
+      "t": "p",
+      "x": "Eine Testsammlung sollte auch Dinge abfragen, die sie bewusst nicht enthält. Eine Suche nach dem Begleittext zu einem unbekannten Lehrbild darf nicht deshalb als Treffer zählen, weil das System einen ähnlichen Text auf Platz eins setzt. Bei solchen Anfragen ist zu prüfen, ob die Anwendung Unsicherheit ausdrückt oder eine leere Auswahl anzeigen kann. Eine Schwelle kann man zunächst an einem getrennten Entwicklungssatz bestimmen. Erst ein frischer Testsatz zeigt, ob die Regel auch bei schwereren Fällen hilft."
+    },
+    {
+      "t": "p",
+      "x": "Google warnt in der Modellkarte davor, öffentliche Benchmarks als Nachweis für die Übertragbarkeit auf den eigenen Bestand zu lesen. Das Modell liefert keine Texte und ist außerhalb einer passenden Validierung und Anpassung nicht für den unmittelbaren Einsatz vorgesehen. [1] Die Redaktion hat den Checkpoint nicht ausgeführt. Ein sinnvoller Prüfbericht endet deshalb nicht mit einer pauschalen Eignungsaussage: Er nennt Suchrichtung, Quelle, Rang und die Fälle, in denen der richtige Eintrag nicht gefunden wurde."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte: EmbeddingGemma for Biomedicine",
+      "publisher": "Google DeepMind",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Ankündigung vom 16. Dezember",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Health AI Developer Foundations Terms of Use",
+      "publisher": "Google",
+      "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "embeddings-verstehen",
+    "mistral-multimodal-embed-1b-analyse",
+    "bildverstaendnis-praxis"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "embeddinggemma-biomed-quellennachweis-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "EmbeddingGemma for Biomedicine: Quellen sehen",
+  "dek": "Die Vektorsuche schlägt ähnliche Dokumente vor. Für den Beleg zählen die Originalstelle, ihr Versionsstand und ein klares Signal, wenn die Quelle fehlt.",
+  "published": "2026-12-17T18:26:43+01:00",
+  "modified": "2026-12-17T18:26:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EmbeddingGemma for Biomedicine",
+    "Quellenprüfung",
+    "Informationssuche",
+    "Zugriffsschutz"
+  ],
+  "key_takeaways": [
+    "Ein Vektor ist keine Fundstelle und kein Text. [1]",
+    "Originalstelle und Versionsstand im Suchergebnis erhalten.",
+    "Eine nicht auffindbare oder nicht belegte Stelle als solche anzeigen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Quelle, Version.",
+    "caption": "Schematische Prüfgrafik: Quelle, Version.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "EmbeddingGemma for Biomedicine liefert numerische Vektoren, keine Texte und keine klinischen Empfehlungen. [1] Ein Suchdienst sollte jeden Treffer mit sichtbarer Originalstelle und Dokumentversion anzeigen. Bei fehlenden oder widersprüchlichen Quellen braucht er eine klare Meldung. Lokaler Betrieb ist möglich, ersetzt aber weder Zugriffsschutz noch die Prüfung der Nutzungsbedingungen. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Suche kann eine ältere und eine neue Version desselben Handbuchs dicht nebeneinander platzieren. Für das Modell sind beide Texte ähnlich. Für einen Menschen, der die Ausgabe prüfen soll, ist gerade der Unterschied wichtig. Wenn die Oberfläche den Stand der Quelle abschneidet, kann der erste Treffer verlässlicher wirken, als er ist. Die Abnahme eines Suchdienstes endet deshalb nicht bei einer guten Rangfolge. Sie endet erst dort, wo eine Person den Treffer in seinem Zusammenhang prüfen kann."
+    },
+    {
+      "t": "h2",
+      "x": "Der Vektor ist eine Adresse für die Suche, kein Beleg"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte von Google DeepMind beschreibt ein Modell ohne Textdecoder. Es erzeugt Zahlenvektoren, aus denen ein Suchsystem ähnliche Einträge bestimmen kann. [1] Was der Treffer tatsächlich aussagt, kommt aus der Quelle. Für ein Dokument kann die Oberfläche Titel, Fassung, Abschnitt und einen Link auf den Originaltext anzeigen. Für ein freigegebenes Lehrbild kann sie die Abbildung samt Bildunterschrift, Dokumentkennung und Fundstelle zeigen. Der Ähnlichkeitswert selbst gehört nicht an die Stelle dieser Angaben."
+    },
+    {
+      "t": "p",
+      "x": "Ein Abnahmetest kann ein veröffentlichtes Dokument und eine ältere Fassung mit fast identischem Titel in den Index legen. Dann wird geprüft, ob beide Versionen eindeutig angezeigt werden und die Suchansicht die richtige Stelle öffnet. Weniger offensichtliche Fälle sind Dokumente mit gleicher Überschrift, fehlende Bildunterschriften und Treffer, die in ganzen Absätzen nur ein passendes Stichwort enthalten. Diese Beispiele brauchen keine Patientendaten. Sie reichen aus, um zu prüfen, ob Quellen und Versionsstände im Produkt verlässlich erscheinen."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Lücke sichtbar machen, statt sie auszuschmücken"
+    },
+    {
+      "t": "p",
+      "x": "Ist der gesuchte Abschnitt nicht enthalten, kann eine Suche trotzdem eine Rangliste erstellen. Platz eins bedeutet für sich genommen nur, dass dieser Eintrag unter den verfügbaren am höchsten liegt. Die Oberfläche sollte deshalb zwischen einer passenden Fundstelle, mehreren widersprüchlichen Fundstellen und fehlender belastbarer Fundstelle unterscheiden können. Bei Stichproben ist nachzusehen, ob ein Treffer wirklich den gesuchten Sachverhalt enthält oder nur verwandte Begriffe. Ein Team kann Fehlanzeigen getrennt von leeren, aber zutreffenden Ergebnissen zählen."
+    },
+    {
+      "t": "p",
+      "x": "Das gilt auch, wenn später ein getrenntes Sprachmodell die gefundenen Passagen zusammenfasst. Dann sollten Prüfer vom Satz zurück zur konkreten Passage gelangen und erkennen, welche Aussage keine Stütze hat. Ein einfacher Test entzieht dem System die einzige passende Passage und beobachtet, ob die Ausgabe ihre Grenzen offenlegt. Google berichtet in seiner Ankündigung über eigene Tests einer Kombination mit MedGemma 2. Diese Herstellerdaten sind kein Beleg dafür, dass eine eigene Zusammenfassung dieselben Ergebnisse erzielt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zugriff auf das Modell ist nicht Zugriff auf die Dokumente"
+    },
+    {
+      "t": "p",
+      "x": "Google nennt Hugging Face unter den Bezugswegen. Die Hub-Metadaten markieren das öffentliche Modellrepo mit automatischer Freigabe nach Zugangsanforderung. Google nennt die HAI-DEF-Nutzungsbedingungen; diese binden eine eigene Richtlinie für ausgeschlossene Nutzungen ein. [2] [3] [4] [5] Die Möglichkeit, das Modell offline auszuführen, sagt nichts darüber, welche Dokumente ein Team indexieren darf. In einem lokalen Test sollten Zugriffsregeln auch für Suchtreffer, Vorschauen und abgespeicherte Ergebnisse gelten. Ein Dokument darf nicht allein deshalb auffindbar werden, weil sein Vektor bereits im Index liegt."
+    },
+    {
+      "t": "p",
+      "x": "Auch der Zugriffstest braucht einen Gegenversuch: dieselbe fiktive Suche einmal mit und einmal ohne Berechtigung für ein Testdokument. Der Unterschied muss im Ergebnis sichtbar sein, ohne dass die unberechtigte Ansicht Titel oder Auszüge verrät."
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte schließt aus, dass unveränderte Ausgaben unmittelbar für klinische Entscheidungen gedacht sind. [1] Die Redaktion hat weder den Checkpoint noch einen gehosteten Dienst getestet. Für die hier beschriebene Informationssuche bleibt der Maßstab eng: Ist die Stelle in der richtigen Fassung sichtbar, und bleibt eine fehlende Quelle eine erkennbare Lücke? Alles Weitere wäre eine getrennt zu prüfende Anwendung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte: EmbeddingGemma for Biomedicine",
+      "publisher": "Google DeepMind",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Ankündigung vom 16. Dezember",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Health AI Developer Foundations Terms of Use",
+      "publisher": "Google",
+      "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Hub-Metadaten zum Checkpoint",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/google/embeddinggemma-biomed",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Zugang zu gated Modellen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/docs/hub/models-gated",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "cohere-parse-5-1-tabellenbelege-analyse",
+    "langchain-raven-1-belegstellen-abnahme-analyse",
+    "rag-selbst-bauen"
+  ]
+}
