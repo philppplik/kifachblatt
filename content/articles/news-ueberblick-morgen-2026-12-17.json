@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-17",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-17T06:42:26+01:00",
+  "modified": "2026-12-17T06:42:26+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Repair or Recall? Measuring Document Faithfulness with Counterfactual PDF Perturbations",
+      "publisher": "arXiv; Kenan E. Ak et al. (Amazon)",
+      "url": "https://arxiv.org/abs/2612.24622",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Scaling Laws for Speech-Only Language Models",
+      "publisher": "arXiv; Adel Moumen et al. (University of Cambridge; Apple)",
+      "url": "https://arxiv.org/abs/2612.24604",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
+      "publisher": "arXiv; Walter Simoncini et al. (University of Amsterdam; TNO, Intelligent Imaging)",
+      "url": "https://arxiv.org/abs/2612.25139",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Dokumentenanalyse",
+    "Audio",
+    "Bildgenerierung"
+  ],
+  "dek": "Drei Preprints darüber, wie Modelle PDF-Tabellen lesen, direkt aus Audiodaten lernen und bei der Bildgenerierung mit weniger Rechenoperationen auskommen.",
+  "key_takeaways": [
+    "Auf zufällig ausgewählten Wikipedia-Artikeln fiel die Genauigkeit laut Preprint im Mittel über acht Modelle von 73,5 Prozent auf unveränderten PDF-Seiten auf 44,0 Prozent, wenn die Antwortzelle ein entstelltes Wort enthielt. [1]",
+    "In einem Versuch mit englischen Gesprächsaufnahmen wich der vorhergesagte Validierungsfehler für Audiomodelle mit rund einer bis sieben Milliarden Parametern laut Preprint im Mittel relativ um 0,251 Prozent ab. [2]",
+    "Mit BanDiT erreichte ein eingefrorenes DiT-XL/2 auf ImageNet bei 256 × 256 Pixeln laut Preprint einen FID von 2,32, obwohl über die Bildgenerierung 40 Prozent der Rechenoperationen entfielen. [3] Das unveränderte Ausgangsmodell lag bei 2,28; niedriger ist besser. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 17. Dezember 2026, 06:39 Uhr CET. Drei Preprints untersuchen verfälschte PDF-Tabellen [1], das Training von Modellen mit Audio [2] und das Kürzen von Bildmodellen während der Generierung. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Amazon-Preprint: Verfälschte Wörter im PDF werden häufiger falsch gelesen"
+    },
+    {
+      "t": "callout",
+      "title": "Der angezeigte Wert zählt",
+      "x": "Auf zufällig ausgewählten Wikipedia-Artikeln fiel die Genauigkeit laut Preprint im Mittel über acht Modelle von 73,5 Prozent auf unveränderten PDF-Seiten auf 44,0 Prozent, wenn die Antwortzelle ein entstelltes Wort enthielt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team wandelte Wikipedia-Artikel in mehrseitige PDFs um und stellte Fragen zu einzelnen Tabellenzellen. [1] Als richtig galt der angezeigte Wert, nicht der Originalwert aus dem Artikel. [1] Der Austausch gegen einen anderen gültigen Wert ergab im gleichen Test im Mittel 71,8 Prozent richtige Antworten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In einem separaten Test ohne PDF prüfte das Team, ob die Modelle dieselbe Frage beantworten konnten. [1] Bei entstellten Wörtern gaben die Modelle zu 20,4 Prozent den ursprünglichen Wert aus, wenn ihnen die Antwort im Test ohne PDF nicht gelang; nach einer richtigen Antwort ohne PDF waren es 39,7 Prozent. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team wertet den ersten Befund als Hinweis, dass Modelle auffällige Zeichenfolgen auch ohne nachweisbaren Abruf des Fakts korrigieren. [1] Der Test ohne PDF misst einen Abruf unter diesen Bedingungen und schließt gespeichertes Wissen nicht aus. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint: Modelle lernen Sprachmuster auch direkt aus Audio"
+    },
+    {
+      "t": "callout",
+      "title": "Ein Skalierungstest ohne Texttraining",
+      "x": "In einem Versuch mit englischen Gesprächsaufnahmen wich der vorhergesagte Validierungsfehler für Audiomodelle mit rund einer bis sieben Milliarden Parametern laut Preprint im Mittel relativ um 0,251 Prozent ab. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Forschenden trainierten die Modelle von Grund auf mit Audio-Tokens, ohne ihnen die zugehörigen Transkripte als Lernziel zu geben. [2] In den Tests sollten Modelle unter anderem plausible Satzfolgen erkennen und die Konsistenz der Stimme in Audiobeispielen unterscheiden. [2]"
+    },
+    {
+      "t": "p",
+      "x": "In der Testreihe erkannte das Audiomodell mit 1,61 Milliarden Parametern in sBLiMP 60,9 Prozent der korrekten Varianten; das textinitialisierte Llama-Mimi-8B kam auf 58,0 Prozent. [2] Beim zusammengefassten SALMon-Test lag das textinitialisierte Modell dagegen mit 73,4 gegenüber 70,4 Prozent vorn. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Im direkten Vergleich mit reinen Textmodellen, die auf Transkripten desselben Korpus trainiert wurden, lagen die Textmodelle bei gleichem Rechenaufwand in den untersuchten Sprachtests vorn. [2] Die Ergebnisse gelten für englische Gesprächsaufnahmen, den Mimi-Tokenizer und die getestete Architektur. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "BanDiT-Preprint: Das Verfahren kürzt das Netz je Bildschritt unterschiedlich stark"
+    },
+    {
+      "t": "callout",
+      "title": "Je Schritt unterschiedlich stark kürzen",
+      "x": "Mit BanDiT erreichte ein eingefrorenes DiT-XL/2 auf ImageNet bei 256 × 256 Pixeln laut Preprint einen FID von 2,32, obwohl über die Bildgenerierung 40 Prozent der Rechenoperationen entfielen. [3] Das unveränderte Ausgangsmodell lag bei 2,28; niedriger ist besser. [3]"
+    },
+    {
+      "t": "p",
+      "x": "BanDiT ordnet Aufmerksamkeitseinheiten und Neuronen danach, wie stark ihr Weglassen das fertige Bild verändert. [3] Die Gewichte des Ausgangsmodells bleiben unverändert; ein kleiner trainierter Adapter passt das Modell an den jeweiligen Schritt und die Stärke der Kürzung an. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Im Versuch entfiel der größte Teil der Kürzungen auf die frühen, stärker verrauschten Schritte. [3] Bei 50 Schritten und vergleichbarer Gesamtkürzung lag der FID mit gleichmäßiger Kürzung bei 7,37 und mit wechselnder Kürzung bei 2,32, jeweils mit eigener optimierter Guidance-Einstellung. [3]"
+    },
+    {
+      "t": "p",
+      "x": "FID vergleicht die Verteilungen erzeugter Bilder und Referenzbilder; der Wert beurteilt nicht jedes einzelne Motiv. [3] Das Verfahren behält alle Gewichte, um zwischen Kürzungsstufen wechseln zu können. [3] Laut Preprint verringert es daher die Rechenarbeit, nicht aber den Speicherbedarf der Gewichte. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was zählt im PDF-Test als richtige Antwort?",
+      "a": "Was in der PDF-Tabelle steht, auch wenn es vom ursprünglichen Eintrag abweicht. [1]"
+    },
+    {
+      "q": "Braucht das Audiomodell Transkripte für das Training?",
+      "a": "Nicht bei den von Grund auf mit Audio trainierten Modellen in dieser Studie. Die Transkripte dienten dem Training separater Textmodelle für den Vergleich. [2]"
+    },
+    {
+      "q": "Senkt BanDiT auch den Speicherbedarf der Gewichte?",
+      "a": "Laut Preprint nicht: Die Gewichte bleiben gespeichert, damit das Modell in jedem Schritt eine andere Teilmenge nutzen kann. [3]"
+    }
+  ],
+  "title": "Preprints: PDF-Lesefehler, Audiotraining und Bildgenerierung",
+  "related": [
+    "dokumentenanalyse-ki",
+    "wie-bildmodelle-lernen"
+  ],
+  "hero": {
+    "alt": "BanDiT laut Preprint: FID-50k von 7,37 bei gleichmäßiger Kürzung gegenüber 2,32 bei wechselnder Kürzung, DiT-XL/2 auf ImageNet 256 × 256 bei 50 Schritten und eigener optimierter Guidance je Variante. [3]",
+    "caption": "BanDiT-Preprint, Tabelle 1: Unterschiedliche Verteilung der Kürzung über 50 Schritte, bei gleicher Gesamtkürzung. Niedrigerer FID ist besser. [3]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
