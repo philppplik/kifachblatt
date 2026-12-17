@@ -1,0 +1,108 @@
+{
+  "slug": "edgein-omni-2b-unterbrechungen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "EdgeIn-Omni-2B: Wann das Modell aufhört zu reden",
+  "dek": "EdgeInstant meldet 86 Prozent korrekt behandelte Unterbrechungen. Für einen eigenen Test zählen auch falsche Stopps, Echo und der Wechsel zur neuen Frage.",
+  "published": "2026-12-18T00:23:20+01:00",
+  "modified": "2026-12-18T00:23:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EdgeIn-Omni-2B",
+    "EdgeInstant",
+    "Vollduplex",
+    "Sprachmodelle"
+  ],
+  "key_takeaways": [
+    "86 Prozent stammen aus einer definierten Anbieteraufgabe. [2]",
+    "Den hörbaren Stopp und den Inhalt der Korrektur getrennt prüfen.",
+    "Lautsprecher und Kopfhörer sind getrennte Bedingungen. [3]"
+  ],
+  "hero": {
+    "alt": "Zwei sich kreuzende Audiospuren markieren eine Unterbrechung.",
+    "caption": "Zwei sich kreuzende Audiospuren markieren eine Unterbrechung.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "EdgeIn-Omni-2B hört laut Anbieter auch während seiner eigenen Sprachausgabe zu. Die gemeldeten 86 Prozent gelten für die Unterbrechungsaufgabe eines Anbieterbenchmarks. Im eigenen Aufbau zählt, ob das Modell bei einer Korrektur hörbar stoppt und richtig weiterarbeitet, ohne bei einem kurzen Zustimmungslaut oder beim Echo vorschnell abzubrechen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Stopp ist noch keine verstandene Korrektur"
+    },
+    {
+      "t": "p",
+      "x": "Eine Person lässt sich von einem Assistenten zwei Abfahrtszeiten vorlesen. Noch während er die erste nennt, sagt sie: „Warte, ich meinte Samstag.“ Das System muss jetzt mindestens dreierlei leisten: die Unterbrechung erkennen, die alte Sprachausgabe beenden und die richtige Information für Samstag liefern. Wenn es sofort verstummt, dann aber die ursprüngliche Frage weiter beantwortet, ist der erste Teil gelungen und der letzte gescheitert. Wenn es die Korrektur erst nach dem letzten Satz einarbeitet, ist der Inhalt besser, der Dialog aber kaum flüssiger."
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant beschreibt genau für diese Situation einen Vollduplexbetrieb. In der Anbieterarchitektur verarbeitet das Modell weitere Sprache während der Ausgabe und entscheidet, ob es weiterspricht, abbricht oder auf eine neue Frage antwortet. Daraus ergibt sich ein anderer Test als beim abwechselnden Sprechen und Zuhören. Ein leerer Audiopuffer und die erste Ausgabezeit nach einer ungestörten Frage sagen allein wenig darüber, wie gut zwei sich überlappende Stimmen verarbeitet werden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was hinter der Zahl steckt"
+    },
+    {
+      "t": "p",
+      "x": "Im Full-Duplex-Bench v1.5 meldet der Anbieter 86 Prozent richtig behandelte Unterbrechungen, gegenüber 72 Prozent für Sophon-Realtime-4B und 56 Prozent für MiniCPM-o 4.5. Die Testbeschreibung nennt vier Situationen während laufender Ausgabe und verwendet für die Bewertung der Vollduplexantworten ein weiteres Modell. Das ist ein Vergleich nach einem beschriebenen Verfahren, kein unabhängiger Nachweis für jede Sprache, jedes Mikrofon oder jedes akustische Umfeld. Die Quote sagt auch nicht, nach wie vielen Millisekunden die alte Stimme tatsächlich verstummt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine interne Abnahme lassen sich zwei verschiedene Fragen nebeneinander stellen. Erstens: Hat die Person den Assistenten tatsächlich unterbrochen? Zweitens: Hat die neue Antwort die gewünschte Änderung enthalten? Das Paar ist aussagekräftiger als ein einzelner Erfolgswert. Ein schneller Stopp sollte nicht für sachlich falschen Inhalt belohnt werden. Eine richtige Antwort sollte nicht kaschieren, dass die alte Empfehlung noch hörbar zu Ende lief. Die beiden Ergebnisse gehören getrennt in dasselbe Versuchsprotokoll."
+    },
+    {
+      "t": "h2",
+      "x": "Akustik als eigene Testbedingung"
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant dokumentiert, dass das Modell während der Ausgabe nur das Mikrofonsignal erhält, ohne Lautsprecherreferenz und ohne eigene Echounterdrückung. Die Demo fordert die Echounterdrückung des Browsers an. Der Anbieter empfiehlt Kopfhörer oder Echounterdrückung am Gerät beziehungsweise im Browser. Ein Aufbau mit Kopfhörern ist damit ein nützlicher Ausgangspunkt, aber kein Ersatz für den Test am später verwendeten Lautsprecher. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein brauchbarer kleiner Test umfasst echte Korrekturen, neue Fragen, ein kurzes „mhm“ ohne Redewunsch und Rauschen ohne Worte. Jede Aufnahme bekommt vor dem Versuch eine erwartete Aktion. Für jeden Fall werden der hörbare Beginn der Nutzeräußerung, das Ende der alten Ausgabe und der erste hörbare Teil der neuen Antwort markiert. Läuft das Experiment lokal, kann eine getrennte Aufnahme des tatsächlich wiedergegebenen Tons helfen: Ein serverseitiges Stoppsignal beendet nicht zwingend das, was schon im Audiopuffer des Clients liegt. Sensible oder fremde Stimmen sind dafür nicht nötig."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Entscheidung der Test trägt"
+    },
+    {
+      "t": "p",
+      "x": "Die Ergebnisse sollten nach Aufnahmesituation getrennt bleiben. Wenn Kopfhörer bei Korrekturen gut funktionieren, ein Lautsprecher aber regelmäßig den falschen Stopp auslöst, liegt der nächste Versuch bei der Audioverarbeitung oder beim Gesprächsdesign. Scheitert die Semantik schon mit sauberem Mikrofonsignal, löst ein besseres Mikrofon das Problem dagegen nicht. Für die Freigabe lässt sich vorher festhalten, welche Fehler besonders teuer sind: etwa ein fortgesetzter Hinweis nach ausdrücklichem Stopp gegenüber einer kleinen Wartezeit nach einer gewöhnlichen Frage."
+    },
+    {
+      "t": "p",
+      "x": "Ein Einzelfall, in dem die Demo überzeugend stoppt, belegt daher nur diese eine Situation. Eine kleine wiederholbare Stichprobe mit dokumentierten Fehlstopps und Inhaltsfehlern zeigt, ob Vollduplex in der eigenen Umgebung hilft. Die Anbieterwerte geben einen Ausgangspunkt für die Fälle vor. Ergebnis und Grenzwerte für den vorgesehenen Einsatz müssen aus der eigenen Abnahme kommen. [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EdgeIn-Omni-2B: Modellkarte",
+      "publisher": "EdgeInstant",
+      "url": "https://huggingface.co/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Anbieterevaluation",
+      "publisher": "EdgeInstant",
+      "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B/blob/main/docs/release/evaluation.md",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Dokumentation zum Vollduplexbetrieb",
+      "publisher": "EdgeInstant",
+      "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B/blob/main/docs/release/duplex.md",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "inkling-interaction-reaktionszeit-analyse",
+    "gemini-live-duplex-1-betriebsgrenzen-analyse",
+    "happyoyster-1-5-live-befehle-reaktionszeit-analyse"
+  ]
+}

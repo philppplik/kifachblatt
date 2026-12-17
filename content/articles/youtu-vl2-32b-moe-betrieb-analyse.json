@@ -1,0 +1,108 @@
+{
+  "slug": "youtu-vl2-32b-moe-betrieb-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Youtu-VL2.0: 4B aktiv sind kein Ladeschema",
+  "dek": "Tencents 32B-Basismodell aktiviert pro Token rund 4B Parameter. Für den Betrieb zählen die gesamten Gewichte, der Inferenzpfad und die Lizenzbedingungen.",
+  "published": "2026-12-18T00:23:20+01:00",
+  "modified": "2026-12-18T00:23:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Youtu-VL2.0",
+    "Tencent",
+    "Mixture of Experts",
+    "Modelllizenzen"
+  ],
+  "key_takeaways": [
+    "32B gesamt und rund 4B aktiv beschreiben unterschiedliche Größen. [1]",
+    "Text- und Bildanfragen separat abnehmen. [1]",
+    "Die eigene Youtu-VL-Lizenz enthält eine EU-Klausel. [2]"
+  ],
+  "hero": {
+    "alt": "Eine schematische Auswahl hebt genutzte Experten aus einem größeren Bestand hervor.",
+    "caption": "Eine schematische Auswahl hebt genutzte Experten aus einem größeren Bestand hervor.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei Youtu-VL2.0-32B-A4B-Base sind laut Tencent rund vier Milliarden Parameter pro Token aktiv, insgesamt sind es 32 Milliarden. Der aktive Anteil ist weder eine Gewichtsgröße noch ein Speicherbedarf. Vor einem Betrieb sind der konkrete Text- und Bildpfad, der Speicher unter Last und Tencents separate Lizenz mit EU-Klausel zu prüfen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine aktive Zahl über Betrieb verrät"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt ein Mixture-of-Experts-Modell. Nach einer ersten dichten Schicht leiten spätere Schichten jedes Token an acht von 128 auswählbaren Experten weiter; dazu kommen nach Modalität ausgewählte gemeinsame Experten. Die Angabe von etwa vier Milliarden aktiven Parametern je Token sagt damit etwas über die Auswahl bei der Berechnung. Welcher Experte für das nächste Token benötigt wird, ist davon nicht vorab ablesbar. Der Betreiber muss also eine Lade- und Verteilstrategie für die benötigten Gewichte vorsehen. Vier Milliarden aktive Parameter bedeuten nicht, dass man nur vier Milliarden Parameterdateien laden muss. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt bfloat16 und der Fließtext 32 Milliarden Gesamtparameter. Daneben weist die Hugging-Face-Oberfläche 40B als Modellgröße aus. Die Karte beschreibt außerdem rund acht Milliarden Lookup-Werte des textselektiven Engram. Ob die 40B-Anzeige genau aus der Addition folgt, geht aus der Karte nicht hervor. Keine der Angaben liefert eine Speicherrechnung für einen bestimmten Server. Für ein Angebot sind deshalb die tatsächlich zu ladenden Dateien und der Speicherbedarf des verwendeten Tools wertvoller als eine Ableitung aus einer der großen Zahlen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei kleine Tests vor der Lastprobe"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint ist laut Tencent ein Basismodell für rohe Texteingaben beziehungsweise Fortsetzungen mit wenigen Beispielen; das mitgelieferte Chat-Template ist kein Nachweis für das Verhalten eines nachtrainierten Chatmodells. Die Modellkarte dokumentiert für Transformers eigenen Modellcode und für Bildanfragen einen anderen Eingabepfad als für reine Textfortsetzung. Auch die Serving-Anleitung arbeitet mit rohen Anfragen. Für die technische Abnahme sind deshalb eine kurze Textfortsetzung und eine kleine Bildfrage zwei getrennte Tests. Wer den Modellcode lädt, sollte den freigegebenen Stand und seine Abhängigkeiten vor dem Betrieb prüfen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Bildtest sind zwei fast gleiche Bilder mit unterschiedlichen Zahlen nützlich. Kommt trotz Bildtausch dieselbe Zahl, sollte zunächst geprüft werden, ob die Bilddaten und ihre Markierungen tatsächlich verarbeitet werden. Das ist noch kein Beweis für eine allgemeine Modellschwäche. Im Texttest lässt sich separat prüfen, ob das Modell im vereinbarten Format fortsetzt. Gerade ein Basismodell kann ansonsten ein Frage-Antwort-Muster weiterführen, obwohl ein nachgeschalteter Parser nur eine Zahl erwartet. Eine definierte Beispielausgabe macht einen solchen Integrationsfehler schneller sichtbar."
+    },
+    {
+      "t": "h2",
+      "x": "Latenz gilt für den beschriebenen Aufbau"
+    },
+    {
+      "t": "p",
+      "x": "Tencents Latenzvergleich verwendet laut Modellkarte einen Knoten mit acht GPUs, BF16, SGLang mit Tensor- und Expert-Parallelisierung über alle acht Karten und jeweils eine Anfrage mit 256 erzeugten Token. Das trägt keinen Grenzwert für eine einzelne GPU oder einen Dienst mit parallelen Anfragen. Für eine eigene Messung interessieren Spitzenverbrauch, Zeit bis zum ersten Token und Gesamtdauer bei der üblichen Eingabe und unter der erwarteten Last. Ergebnisse für Text und Bild sollten getrennt berichtet werden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine erste Lastprobe bietet sich eine Matrix an: kurze und lange Eingabe, jeweils mit und ohne Bild, zuerst einzeln und dann mit der geplanten Zahl gleichzeitiger Anfragen. Misslingt schon ein kurzer Bildfall, ist eine teurere Lastprobe verfrüht. Passt die Ausführung, aber nicht der Speicher, kann die Verteilung der Gewichte als eigene Stellschraube betrachtet werden."
+    },
+    {
+      "t": "h2",
+      "x": "Was in die Freigabe gehört"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte sind auffindbar, werden aber unter Tencents eigener Youtu-VL-Lizenz angeboten. Sie nennt Rechte für Code und Gewichte, enthält eine Pflicht zur Beibehaltung der Hinweise und führt unter den Bedingungen den Satz „Youtu-VL IS NOT INTENDED FOR USE WITHIN THE EUROPEAN UNION.“ Für einen Betrieb in der EU sollte diese Klausel ausdrücklich geklärt werden. Aus einem herunterladbaren Repository folgt keine uneingeschränkte EU-Freigabe. Das ist keine Rechtsberatung. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Erst wenn die Rechte, der tatsächliche Ladepfad und die Messung unter der geplanten Last geklärt sind, lässt sich das Angebot gegen eine alternative Lösung abwägen. Eine günstige Rechnung, die nur auf vier Milliarden aktiven Parametern beruht, trägt diese Entscheidung nicht. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Youtu-VL2.0-32B-A4B-Base: Modellkarte",
+      "publisher": "Tencent",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "License Term of Youtu-VL",
+      "publisher": "Tencent",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base/resolve/main/LICENSE.txt",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Youtu-VL 2.0: Technischer Bericht",
+      "publisher": "Youtu Foundation Model Team",
+      "url": "https://arxiv.org/html/2611.40926",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "mistral-5-preview-moe-speicher-analyse",
+    "aurora2-400m-moe-analyse",
+    "inferenz-und-kosten-verstehen"
+  ]
+}

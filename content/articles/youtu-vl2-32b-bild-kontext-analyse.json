@@ -1,0 +1,108 @@
+{
+  "slug": "youtu-vl2-32b-bild-kontext-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Youtu-VL2.0: Was 256K bei Bild und Text bedeuten",
+  "dek": "Tencent nennt 262.144 Token für Youtu-VL2.0-32B-A4B-Base. Ob das Modell bei langen Bild-Text-Eingaben den richtigen Beleg findet, ist eine eigene Frage.",
+  "published": "2026-12-18T00:23:20+01:00",
+  "modified": "2026-12-18T00:23:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Youtu-VL2.0",
+    "Tencent",
+    "Langkontext",
+    "Multimodalität"
+  ],
+  "key_takeaways": [
+    "262.144 Token beschreiben das Fenster, keine Belegtreue. [1]",
+    "Latenzpunkte oberhalb des Trainingsfensters belegen keine Genauigkeit. [1]",
+    "Kurze und lange Fassungen mit identischer Belegfrage prüfen."
+  ],
+  "hero": {
+    "alt": "Ein hervorgehobener Abschnitt steht für einen Beleg in einer längeren Eingabe.",
+    "caption": "Ein hervorgehobener Abschnitt steht für einen Beleg in einer längeren Eingabe.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Tencent dokumentiert für Youtu-VL2.0-32B-A4B-Base einen Kontext von 262.144 Token. Das ist eine Längenangabe, keine Trefferquote für die Suche nach einer Zahl oder einer Bildregion. Wer lange Eingaben prüfen will, sollte Textbelege, Bildbelege und widersprüchliche Fundstellen separat testen. Kurze und lange Fälle bleiben nur vergleichbar, wenn die eigentliche Aufgabe gleich bleibt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Fenster ist groß, aber kein Qualitätswert"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt ein Trainingsprogramm mit Kontexten bis 256K und nennt als exakte Länge 262.144 Token. Es geht um das Konto des Modells, nicht um Seiten, Bilder oder Wörter. Wer eine Dokumentenstrecke plant, sollte ihre Eingabe nach Aufbereitung und Tokenisierung messen. Ein zwanzigseitiger Bericht mit Text und extrahierten Diagrammen kann eine andere Eingabe ergeben als dieselben Seiten als Bilder. Die maximale Länge allein verspricht deshalb keine feste Zahl akzeptierter Seiten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer konkreten Aufgabe sind schon drei Ergebnisse auseinanderzuhalten. Die Anfrage wird angenommen. Das Modell nennt die richtige Zahl. Es zeigt die Quelle, aus der die Zahl stammt. Eine Ausgabe kann die ersten beiden Punkte erfüllen und sich trotzdem auf die falsche Fassung einer Tabelle beziehen. Ein Prüfer sollte daher vorab eine Fundstelle samt Seite, Abschnitt oder Bildkennung notieren und die Belegtreue getrennt von der inhaltlichen Antwort zählen. So fliegen zufällig richtige Treffer nicht als sauber belegt durch."
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Tabellen verschiedene Dinge zeigen"
+    },
+    {
+      "t": "p",
+      "x": "In der Modellkarte erreicht der Checkpoint bei RULER 94,55 in der Gruppe bis 32K und 83,94 bei 256K. Bei MRCR v2 stehen 41,69 bis 32K und 28,58 in der Gruppe von 128K bis 256K. Das sind getrennte Skalen und Aufgaben. Die Zahlen lassen sich nur innerhalb des jeweiligen Benchmarks vergleichen, nicht zu einer neuen gemeinsamen Trefferquote verrechnen. Sie sind laut Modellkarte aus dem technischen Bericht übernommen und keine eigene Prüfung der Redaktion. Auch lässt sich daraus nicht ablesen, wie zuverlässig ein bestimmter Beleg in einem eingescannten deutschen Bericht gefunden wird. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte zeigt daneben Latenzpunkte bei 512K und einer Million Token und grenzt diese ausdrücklich von Genauigkeitsaussagen jenseits des Trainingsfensters ab. Wer diese Punkte als zugesicherte Arbeitslänge liest, vermischt zwei Tests. Eine Latenzkurve kann zeigen, wie lange ein Aufbau für eine Anfrage braucht. Sie sagt für sich genommen nichts darüber, ob die Antwort auf dem richtigen Absatz oder der richtigen Bildstelle beruht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine kontrollierbare Belegprobe"
+    },
+    {
+      "t": "p",
+      "x": "Für eine kleine Belegprobe genügt ein synthetischer Bericht mit einer bestätigten Zahl, einer abweichenden alten Fassung und einer Grafik mit ähnlicher Achsenbeschriftung. Die kurze Fassung enthält nur den gültigen Ausschnitt. Längere Fassungen fügen Material hinzu, ohne den gültigen Ausschnitt oder die Frage zu ändern. In einer zweiten Reihe wechselt die gültige Fundstelle vom Anfang in die Mitte und ans Ende. Damit wird sichtbar, ob zusätzliche Länge und Position die Leistung verändern oder das Modell schon an der kurzen Aufgabe scheitert."
+    },
+    {
+      "t": "p",
+      "x": "Die Eingaben sollten eindeutig markierte Belege und mindestens einen Fall ohne gültige Antwort enthalten. Die Auswertung kann vier Felder erfassen: Verarbeitbarkeit, richtige Angabe, korrekte Fundstelle und angemessenes Nichtwissen. Separat folgt ein Lauf mit nur dem vorausgewählten Ausschnitt. Wenn dieser zuverlässig die richtige Fundstelle liefert und der Gesamtbericht nicht, ist eine vorgelagerte Auswahl der relevanten Passagen eine prüfbare Alternative. Die Auswahl selbst braucht wiederum einen Test, damit der gesuchte Abschnitt nicht schon vor der Modellanfrage verloren geht."
+    },
+    {
+      "t": "h2",
+      "x": "Wann die größere Eingabe hilft"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint ist laut Anbieter ein Basismodell für rohe Eingaben oder Fortsetzungen mit wenigen Beispielen. Gleichbleibende Aufgabenformulierung und dasselbe Ausgabeformat sind also Teil des Versuchs. Wenn die neue Variante bei ähnlicher Fehlerquote mehr relevante Belege gleichzeitig verarbeiten kann, ist das größere Fenster nützlich. Wenn vor allem irrelevante Textmenge wächst und mehr Fundstellen erfunden werden, sind kleinere Eingaben die bessere Vergleichsbasis. Die Entscheidung hängt an der geprüften Aufgabe, nicht an der größten Zahl in der Modellkarte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Lizenz des Checkpoints enthält zudem eine EU-Klausel. Diese Nutzungsfrage ist getrennt von der technischen Belegprobe zu klären. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Youtu-VL2.0-32B-A4B-Base: Modellkarte",
+      "publisher": "Tencent",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Youtu-VL 2.0: Technischer Bericht",
+      "publisher": "Youtu Foundation Model Team",
+      "url": "https://arxiv.org/html/2611.40926",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "License Term of Youtu-VL",
+      "publisher": "Tencent",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base/resolve/main/LICENSE.txt",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "jev-1-16-bild-langkontext-analyse",
+    "gemini-decision-2-langkontext-belegpruefung-analyse",
+    "dokumentenanalyse-ki"
+  ]
+}

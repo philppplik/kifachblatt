@@ -1,0 +1,114 @@
+{
+  "slug": "edgein-omni-2b-lokal-lizenz-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "EdgeIn-Omni-2B: Was lokal wirklich verfügbar ist",
+  "dek": "Die Rockchip-Werte stammen aus chipoptimierten Programmen. Das öffentliche Paket enthält Gewichte und eine NVIDIA-Referenzruntime mit getrennten Lizenzen.",
+  "published": "2026-12-18T00:23:20+01:00",
+  "modified": "2026-12-18T00:23:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EdgeIn-Omni-2B",
+    "EdgeInstant",
+    "Lokale Inferenz",
+    "Modelllizenzen"
+  ],
+  "key_takeaways": [
+    "Die öffentliche Referenzruntime ist für NVIDIA beschrieben. [1]",
+    "INT8 hat einen engeren Softwarepfad als das Vollpaket. [2] [3]",
+    "Apache 2.0 für Code und CC BY-NC-SA 4.0 für Gewichte getrennt lesen. [2] [4]"
+  ],
+  "hero": {
+    "alt": "Die Grafik trennt Code und Gewichte für die Einsatzprüfung.",
+    "caption": "Die Grafik trennt Code und Gewichte für die Einsatzprüfung.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "EdgeIn-Omni-2B ist als lokales Modell mit herunterladbaren Gewichten dokumentiert. Die günstigen Rockchip-Boards aus der Ankündigung nutzen laut Anbieter chipoptimierte Programme. Die öffentliche Referenzruntime ist für NVIDIA beschrieben. Die Gewichte stehen unter CC BY-NC-SA 4.0, der Code unter Apache 2.0. Beides getrennt prüfen, bevor ein Team Hardware oder Produkteinsatz plant. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Hardwarefragen statt einer Kaufempfehlung"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt auf dem RK3576 durchschnittlich 0,8 bis 1,4 Sekunden Verzögerung, auf dem RK3588 0,5 bis 0,7 Sekunden. EdgeInstant nennt dazu Richtpreise für die Geräte und erklärt, dass die getesteten Plattformen chipoptimierte Programme nutzen. Das öffentliche Paket enthält laut derselben Modellkarte die Gewichte und eine Referenzruntime für NVIDIA-GPUs. Wer ein bestimmtes Board kaufen will, braucht daher vor allem einen belegten Softwarepfad für dieses Board. Aus einem Messwert folgt nicht, dass der öffentlich beschriebene Schnellstart auf derselben Hardware funktioniert. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch der Richtpreis ist nicht der Preis eines fertigen Geräts. Für eine eigene Rechnung gehören gegebenenfalls Stromversorgung, Mikrofon, Lautsprecher, Gehäuse und Integrationsaufwand in separate Zeilen. Ein vorhandener NVIDIA-Rechner kann für einen ersten Vergleich nützlich sein, ohne dem späteren eingebetteten Gerät zu entsprechen. Die erste Frage lautet also, ob sich die Architektur mit dem verfügbaren Paket ausprobieren lässt. Die zweite lautet, welche Verzögerung, Stabilität und Leistungsaufnahme am Zielgerät herauskommen. Den ersten Test als Beleg für den zweiten zu verwenden, würde die Entscheidung verzerren."
+    },
+    {
+      "t": "h2",
+      "x": "Dateigröße ist nicht Arbeitsspeicher"
+    },
+    {
+      "t": "p",
+      "x": "Das GitHub-README nennt für das Vollpaket 6,9 GB Größe und 7,5 GB Speicher. Für das separate INT8-Paket stehen dort 3,5 GB Größe und 5,7 GB Speicher. Diese Angaben sind nicht austauschbar. Das README nennt für beide Varianten insgesamt 3,0 Milliarden Parameter, davon 0,4 Milliarden für die Spracherzeugung. Der Name „2B“ ersetzt die dokumentierte Gesamtzahl nicht. Laut Anbieter funktioniert INT8 nur mit der gebündelten Runtime, nicht mit Transformers oder vLLM. Wer ein bestehendes Backend weiterverwenden will, kann deshalb nicht allein nach der kleinsten Datei auswählen. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein eigener Prüfzettel sollte den exakten Checkpoint, die verwendete Runtime und die tatsächlich benötigte Modalität festhalten. Wer nur Sprache prüft, kann daraus keine Aussage über gleichzeitige Videoeingabe ableiten. Für ein kurzes Gespräch und ein lang laufendes Gespräch gehören die Messwerte in getrennte Zeilen. Zu erfassen sind etwa der Spitzenverbrauch nach dem Start und während der geplanten Sitzung, Aussetzer bei paralleler Ein- und Ausgabe und die Zeit bis zur hörbaren Reaktion. Die Herstellerwerte dienen als Vergleichspunkte, nicht als zugesicherter Wert des eigenen Aufbaus."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Code erlaubt und was die Gewichte erlauben"
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant unterscheidet im README ausdrücklich zwischen Apache 2.0 für den Code und CC BY-NC-SA 4.0 für die Gewichte. Creative Commons erläutert für letztere Lizenz unter anderem nichtkommerzielle Nutzung, Namensnennung und Weitergabe von Bearbeitungen unter derselben Lizenz. Ein Apache-Hinweis auf der GitHub-Seite macht die separat angebotenen Gewichte nicht kommerziell frei. Für einen geplanten kommerziellen Betrieb sollte das verantwortliche Team die Rechte für das konkrete Vorhaben vor dem Einsatz klären. Die Analyse ersetzt keine Rechtsberatung. [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "„Lokal“ ist außerdem zunächst eine Aussage über den beschriebenen Rechenpfad. Wenn eine Integration Gesprächsdaten protokolliert oder Ergebnisse an andere Komponenten weitergibt, muss der tatsächliche Datenfluss separat geprüft werden. Ein Abnahmetest sollte festhalten, ob alle für die gewünschte Funktion nötigen Komponenten ohne externe Verbindung arbeiten. Er sollte dabei Start, normalen Betrieb und optionale Erweiterungen getrennt betrachten. Eine Offline-Demo allein erklärt nicht, was die spätere Anwendung speichert oder überträgt."
+    },
+    {
+      "t": "p",
+      "x": "Getrennte Ergebnisse erleichtern spätere Vergleiche. Ein erfolgreicher Textlauf auf einer Workstation und ein erfolgreicher Sprachanruf auf dem Zielgerät belegen unterschiedliche Dinge; erst ein Test der vorgesehenen Kombination schließt diese Lücke."
+    },
+    {
+      "t": "h2",
+      "x": "Die Reihenfolge für eine belastbare Entscheidung"
+    },
+    {
+      "t": "p",
+      "x": "Zuerst die Gewichtsrechte und den verfügbaren Softwarepfad für das geplante Gerät klären. Danach die benötigten Funktionen mit genau dieser Kombination testen. Erst dann lassen sich Hardwarebudget und gewünschte Antwortzeit gegeneinander abwägen. Wenn eine dieser Voraussetzungen offen bleibt, ist ein erfolgreicher Versuch auf einem anderen Rechner noch kein Grund für einen Kauf oder eine Produktfreigabe. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EdgeIn-Omni-2B: Modellkarte",
+      "publisher": "EdgeInstant",
+      "url": "https://huggingface.co/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "EdgeIn-Omni-2B: Referenzcode und Gewichte",
+      "publisher": "EdgeInstant",
+      "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "EdgeIn-Omni-2B-INT8: Modellkarte",
+      "publisher": "EdgeInstant",
+      "url": "https://huggingface.co/EdgeInstant/EdgeIn-Omni-2B-INT8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "CC BY-NC-SA 4.0: Lizenzübersicht",
+      "publisher": "Creative Commons",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "inferenz-server-betrieb",
+    "inkling-interaction-playground-grenzen-analyse",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
