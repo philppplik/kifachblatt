@@ -1,0 +1,108 @@
+{
+  "slug": "guardian-1-decider-log-datenminimierung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Guardian 1 Decider: Schwärzungen paarweise prüfen",
+  "dek": "In Sicherheitslogs stehen oft mehr Daten als nötig. Ein paarweiser Vergleich zeigt, welche Schwärzungen die defensive Vorprüfung tatsächlich verändern.",
+  "published": "2026-12-17T01:14:50+01:00",
+  "modified": "2026-12-17T01:14:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Perplexity Guardian 1 Decider",
+    "Perplexity",
+    "Datenminimierung",
+    "Sicherheitsprotokolle"
+  ],
+  "key_takeaways": [
+    "Nur zugelassene Fassungen desselben Falls vergleichen.",
+    "Die Prüffrage bleibt gleich, auch wenn Felder entfallen.",
+    "Ein stabiler Bezug kann genügen, ohne dass der Name übermittelt wird."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Felder kürzen, Bezüge erhalten, Urteil vergleichen.",
+    "caption": "Schematische Prüfgrafik: Felder kürzen, Bezüge erhalten, Urteil vergleichen.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Vor dem Einsatz von Guardian 1 Decider sollte ein Team klären, welche Teile eines Protokolls für die Prüfentscheidung nötig sind. Ein Vergleich zweier zulässiger Fassungen desselben Falls zeigt, ob Schwärzungen das Urteil verändern. Wichtig ist auch der Gegenfall: Liefert ein zusätzliches Feld keinen erkennbaren Nutzen, muss es nicht mitgeschickt werden. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Frage braucht welche Daten?"
+    },
+    {
+      "t": "p",
+      "x": "Guardian 1 Decider beantwortet strukturierte Fragen zu übergebenen Inhalten. Perplexity nennt umfangreiche Sicherheitsprotokolle als Anwendungsfall. Bei einem gehosteten Dienst ist trotzdem getrennt zu klären, welche Angaben das Team an den Anbieter geben darf und welche das Modell für die konkrete Aufgabe braucht. Aus der technischen Fähigkeit, einen großen Eingabetext zu lesen, ergibt sich keine Freigabe für dessen Übermittlung. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel aus der defensiven Vorprüfung: Eine Prüffrage betrifft zwei zusammengehörige Einträge aus demselben Vorgang. Dafür kann ein stabiles Kürzel genügen, das in beiden Zeilen gleich ist. Der tatsächliche Name der Person oder der vollständige Dateiname sind womöglich nicht nötig. Für andere Prüffragen kann dagegen die Reihenfolge der Ereignisse wichtig sein. Dann wäre es sinnvoller, absolute Zeitstempel durch Abstände zu ersetzen, wenn genau diese Abstände für die Aufgabe genügen. Das sind Vorschläge für Testdaten, keine Aussagen über nachgewiesene Ergebnisse des Modells."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Fassungen desselben Falls vergleichen"
+    },
+    {
+      "t": "p",
+      "x": "Für einen kleinen Test erstellt das Team zu jedem Fall zwei zulässige Fassungen. Die erste enthält alle Felder, die für den Vergleich freigegeben sind. In der zweiten werden ausgewählte Felder gelöscht, gekürzt oder durch stabile Kürzel ersetzt. Die Prüffrage bleibt gleich. Auch Modellkennung und Auswertungsschwelle bleiben fest. Wenn beides nicht verglichen werden darf, wird der Test mit künstlichen Datensätzen oder in einer ausdrücklich dafür freigegebenen Umgebung vorbereitet. Reale unbereinigte Protokolle sind keine Voraussetzung."
+    },
+    {
+      "t": "p",
+      "x": "Die Auswertung betrachtet jedes Paar einzeln. Hat sich die Wahrscheinlichkeit verschoben, ohne dass das Prüfurteil kippt? Oder fällt ein zuvor richtiger Fall durch die Schwelle? Besonders hilfreich sind Fälle, in denen der menschliche Befund in beiden Fassungen gleich bleibt. Wenn auch die Prüfer ohne das Feld sachlich nicht mehr entscheiden können, ist das keine geeignete Probe für einen angeblichen Modellfehler. Dann hat die Kürzung den verfügbaren Beleg tatsächlich entfernt."
+    },
+    {
+      "t": "h2",
+      "x": "Namen entfernen, Zusammenhänge erhalten"
+    },
+    {
+      "t": "p",
+      "x": "Schwärzen allein löst nicht jede Aufgabe. Wenn zwei Einträge derselben Person einmal als Person A und einmal als Person B bezeichnet werden, geht eine Verbindung verloren, die für eine berechtigte Prüfung nötig sein könnte. Umgekehrt sollte ein Kürzel nur so lange stabil bleiben, wie der Vergleich es verlangt. Eine dauerhaft wiederverwendete Zuordnung verbindet Protokolle, die für die Prüffrage gar nicht zusammengeführt werden müssen. Welche Auflösung zulässig ist, entscheidet die zuständige Stelle vor dem Test."
+    },
+    {
+      "t": "p",
+      "x": "Für ein Team mit mehreren Prüffragen lohnt es sich, die Felder nicht pauschal für alle Fragen freizugeben. Eine Frage zur Reihenfolge braucht vielleicht Zeitabstände, eine Frage zur Zuordnung dagegen nur ein Vorgangskürzel. Sind beide Antworten Teil eines Berichts, können die Ergebnisse am Ende zusammengeführt werden, ohne für beide Fragen denselben vollständigen Eingabetext zu verwenden."
+    },
+    {
+      "t": "p",
+      "x": "Außerdem sollte das Team einen eigenen Fall für abgeschnittene oder unvollständige Einträge vorsehen. Ein fehlender Wert ist etwas anderes als ein ausdrücklich verneinter Sachverhalt. Das Prüfprotokoll hält deshalb fest, ob der Modellwert angesichts der verbleibenden Hinweise überhaupt auswertbar war. Eine niedrige Wahrscheinlichkeit bei fehlenden Daten ist kein Nachweis dafür, dass der Vorgang unbedenklich war."
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse als Eingaberegel festhalten"
+    },
+    {
+      "t": "p",
+      "x": "Am Ende steht eine Liste je Prüffrage: Was bleibt erhalten, was darf weg und wann braucht ein Mensch die Originalunterlagen? Eine Entscheidung, die ohne ein bestimmtes Feld häufig kippt, ist ein Grund, die Aufgabe oder den Zugriff neu zu prüfen. Sie ist kein Grund, das Feld stillschweigend an einen Dienst zu senden. Und wenn die reduzierte Fassung in einer unabhängigen Stichprobe vergleichbar gut funktioniert, bekommt der Betrieb eine konkrete Grundlage, weniger Daten zu übermitteln. Wir haben keine Protokolle an das Modell übergeben. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ankündigung und Auswertung",
+      "publisher": "Perplexity",
+      "url": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Decisions API",
+      "publisher": "Perplexity",
+      "url": "https://docs.perplexity.ai/docs/decisions/decisions",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Guardian 1 Decider",
+      "publisher": "OpenRouter",
+      "url": "https://openrouter.ai/perplexity/guardian-1-decider",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "datenschutz-schule",
+    "t-decision-1-entscheidungsmodelle-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

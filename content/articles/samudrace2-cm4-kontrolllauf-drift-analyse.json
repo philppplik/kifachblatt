@@ -1,0 +1,108 @@
+{
+  "slug": "samudrace2-cm4-kontrolllauf-drift-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SamudrACE2-CM4: Drift im Kontrolllauf erkennen",
+  "dek": "Ai2 koppelt Atmosphäre, Ozean und Meereis. Ein Kontrolllauf zeigt, ob sich ihre Mittelwerte über lange Zeit vom physikalischen Vorbild entfernen.",
+  "published": "2026-12-17T01:15:04+01:00",
+  "modified": "2026-12-17T01:15:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SamudrACE2-CM4",
+    "Ai2",
+    "Kontrolllauf",
+    "Klimasimulation"
+  ],
+  "key_takeaways": [
+    "Im Kontrollszenario ändert sich die CO₂-Vorgabe nicht. [1]",
+    "Globale Mittelwerte können regionale Unterschiede verdecken.",
+    "Ozean und Meereis getrennt über vergleichbare Zeitfenster prüfen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Atmosphäre, Ozean, Meereis.",
+    "caption": "Schematische Prüfgrafik: Atmosphäre, Ozean, Meereis.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SamudrACE2-CM4 bildet ein physikalisches Klimamodell nach. Im vorindustriellen Kontrollszenario bleibt die CO₂-Vorgabe auf dem Ausgangsniveau. Zur Abnahme lohnt es sich, den Verlauf von Temperatur, Ozean und Eis gemeinsam zu prüfen: Ein plausibler globaler Mittelwert kann gegenläufige Abweichungen verdecken, und natürliche Schwankungen sind noch keine systematische Drift. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Kontrolllauf kontrolliert"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 beschreibt SamudrACE2-CM4 als Emulator des Climate Model v4 des Geophysical Fluid Dynamics Laboratory. Er koppelt eine nachgebildete Atmosphäre samt Landoberfläche an einen Ozean- und Meereis-Emulator. Die Modellkarte nennt ein Raster von einem Grad und stellt ein Kontrollszenario mit vorindustrieller CO₂-Vorgabe bereit. Das bedeutet nicht, dass die simulierte Temperatur von Jahr zu Jahr gleich bleibt. Es bedeutet, dass der veränderte CO₂-Verlauf aus den anderen Szenarien hier nicht als Ursache hinzukommt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Abnahme sollte das Team daher zunächst die Bezugsgröße notieren: Verglichen wird mit einem passenden Kontrolllauf des physikalischen Referenzmodells, nicht mit der tatsächlich beobachteten Wetterentwicklung. Beide Reihen sollten mit demselben Gebietsausschnitt, denselben Zeiteinheiten und einer vergleichbaren Auswertungsperiode gelesen werden. Sonst können Unterschiede aus der Verarbeitung statt aus dem Modell kommen. Das gilt etwa dann, wenn die eine Auswertung alle Monate gleich gewichtet, die andere aber ein Jahresmittel aus Tageswerten bildet."
+    },
+    {
+      "t": "h2",
+      "x": "Wo sich Veränderungen ausgleichen können"
+    },
+    {
+      "t": "p",
+      "x": "Ein globaler Mittelwert kann eine langsame Abweichung verdecken. Wenn eine Region im Emulator wärmer und eine andere kälter wird als in der Referenz, können sich die Unterschiede im Mittel aufheben. Deshalb lohnt es sich, die Zeitreihen nach Land und Ozean zu trennen und mindestens eine eigene Eisgröße zu führen. Auch die Ozeanoberfläche und eine tiefer liegende Schicht sollten nicht vorschnell zu einer Zahl zusammengefasst werden. Dieser Vorschlag beschreibt eine Prüfung, keine bei SamudrACE2-CM4 beobachtete Drift."
+    },
+    {
+      "t": "p",
+      "x": "Für Meereis ist außerdem der Zeitpunkt relevant. Eine ähnliche mittlere Ausdehnung kann entstehen, obwohl der Emulator das saisonale Minimum systematisch zu früh oder zu spät erreicht. Eine geeignete Prüfung beschreibt daher getrennt den Jahresgang und die Änderung über mehrere Jahre. In einer Tabelle können die Prüfer festhalten, ob ein Befund nur in einer Jahreszeit, nur in einer Region oder im gesamten Lauf zu sehen ist. Ein sichtbarer Unterschied ist zunächst ein Ort zum Nachlesen, keine Erklärung seiner Ursache."
+    },
+    {
+      "t": "h2",
+      "x": "Schwankungen von Drift trennen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vergleich zweier Einzeljahre reicht nicht aus. Das Referenzmodell kann über mehrere Jahre in dieselbe Richtung schwanken, ohne dass es langfristig weiter abweicht. Eine einfache Sichtung beginnt daher mit Jahreswerten und mehreren gleich langen Zeitabschnitten. Bleibt der Unterschied auch dann sichtbar, wenn man die Grenzen zwischen den Abschnitten verschiebt? Läuft die Abweichung über mehrere Abschnitte in dieselbe Richtung? Wer mehr simulierte Verläufe hat, kann außerdem prüfen, ob der Befund in mehreren Läufen wiederkehrt."
+    },
+    {
+      "t": "p",
+      "x": "Ein Protokoll sollte auch benennen, welche Regionen wegen fehlender oder anders definierter Daten aus einem Vergleich herausfallen. Eine Karte ohne diese Kennzeichnung lässt leicht den falschen Eindruck entstehen, die Werte seien an jeder Stelle gleich gut geprüft. Fehlende Flächen gehören deshalb getrennt ausgewiesen und nicht als Null in den Mittelwert."
+    },
+    {
+      "t": "p",
+      "x": "Wenn der Emulator nur in einem Lauf auffällt, heißt das nicht automatisch, dass der Unterschied harmlos ist. Umgekehrt ist eine klare Abweichung in einem Ozeanwert noch kein Nachweis für einen Fehler an einer bestimmten Kopplungsstelle. Dafür wären gezielte Diagnosen nötig, etwa ein Vergleich der Wärmeflüsse an der Oberfläche mit dem Wärmeinhalt im Wasser. Die Richtung und der Beginn der Abweichung liefern dafür Hinweise; die Mittelwerte allein reichen nicht für eine Ursachenzuschreibung."
+    },
+    {
+      "t": "h2",
+      "x": "Das Ergebnis auf den Test begrenzen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte benennt Referenzdaten und Dateien für das Kontrollszenario. Wer einen Lauf auswertet, sollte die verwendete Version, die Startbedingungen und die Auswertungsfenster festhalten. Dann kann ein anderes Team denselben Vergleich nachvollziehen, ohne aus einer allgemeinen Bewertung erst die genaue Versuchsanordnung erraten zu müssen. Ein unauffälliger Kontrolllauf ist ein Befund unter der konstanten CO₂-Vorgabe. Er belegt nicht, dass der Emulator auch auf einen plötzlichen Sprung genauso reagiert wie sein Vorbild. Wir haben keinen Lauf ausgeführt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte und Szenarien",
+      "publisher": "Ai2",
+      "url": "https://huggingface.co/allenai/SamudrACE2-CM4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Physikalisches Referenzmodell CM4",
+      "publisher": "NOAA GFDL",
+      "url": "https://www.gfdl.noaa.gov/coupled-physical-model-cm4/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Hub-Metadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/allenai/SamudrACE2-CM4",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "timeh2o-v1-zeitreihen-prognose-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}
