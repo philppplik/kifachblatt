@@ -1,108 +1,108 @@
 {
-  "slug": "guardian-1-decider-fehlalarm-grundrate-analyse",
-  "lang": "de",
-  "section": "evals",
-  "type": "analysis",
-  "title": "Guardian 1 Decider: Was ein Fehlalarm kostet",
-  "dek": "Ein guter Modellwert reicht für die Logprüfung nicht. Entscheidend ist, wie viele echte Fälle und Fehlalarme bei der Grundrate auf dem Tisch landen.",
-  "published": "2026-12-17T01:14:50+01:00",
-  "modified": "2026-12-17T01:14:50+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "Perplexity Guardian 1 Decider",
-    "Perplexity",
-    "Fehlalarme",
-    "Grundrate"
-  ],
-  "key_takeaways": [
-    "Eine kleine Fehlalarmquote kann viele Fälle pro Schicht bedeuten.",
-    "Die Stichprobe muss auch nicht markierte Fälle enthalten.",
-    "SecDetect ist laut Perplexity ein interner Test. [1]"
-  ],
-  "hero": {
-    "alt": "Schematische Prüfgrafik: Routine, Treffer, Übersehen.",
-    "caption": "Schematische Prüfgrafik: Routine, Treffer, Übersehen.",
-    "ai_generated": false,
-    "credit": "Eigene Grafik (Redaktion)"
+ "slug": "guardian-1-decider-fehlalarm-grundrate-analyse",
+ "lang": "de",
+ "section": "evals",
+ "type": "analysis",
+ "title": "Guardian 1 Decider: Was ein Fehlalarm kostet",
+ "dek": "Ein guter Modellwert reicht für die Logprüfung nicht. Entscheidend ist, wie viele echte Fälle und Fehlalarme bei der Grundrate auf dem Tisch landen.",
+ "published": "2026-12-17T01:18:34+01:00",
+ "modified": "2026-12-17T01:18:34+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Perplexity Guardian 1 Decider",
+  "Perplexity",
+  "Fehlalarme",
+  "Grundrate"
+ ],
+ "key_takeaways": [
+  "Eine kleine Fehlalarmquote kann viele Fälle pro Schicht bedeuten.",
+  "Die Stichprobe muss auch nicht markierte Fälle enthalten.",
+  "SecDetect ist laut Perplexity ein interner Test. [1]"
+ ],
+ "hero": {
+  "alt": "Schematische Prüfgrafik: Routine, Treffer, Übersehen.",
+  "caption": "Schematische Prüfgrafik: Routine, Treffer, Übersehen.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "callout",
+   "title": "Kurzantwort",
+   "x": "Guardian 1 Decider liefert Wahrscheinlichkeiten zu Fragen über Sicherheitsereignisse. Für die Abnahme zählt, wie viele echte Fälle eine Prüfschicht findet und wie viele Fehlalarme sie dafür sichten muss. Das lässt sich nur mit einer Stichprobe abschätzen, die auch unauffällige Fälle enthält und ungefähr zum eigenen Betrieb passt. [1][2][3]"
   },
-  "body": [
-    {
-      "t": "callout",
-      "title": "Kurzantwort",
-      "x": "Guardian 1 Decider liefert Wahrscheinlichkeiten zu Fragen über Sicherheitsereignisse. Für die Abnahme zählt, wie viele echte Fälle eine Prüfschicht findet und wie viele Fehlalarme sie dafür sichten muss. Das lässt sich nur mit einer Stichprobe abschätzen, die auch unauffällige Fälle enthält und ungefähr zum eigenen Betrieb passt. [1][2][3]"
-    },
-    {
-      "t": "h2",
-      "x": "Rangliste und Schicht beantworten verschiedene Fragen"
-    },
-    {
-      "t": "p",
-      "x": "Perplexity stellt Guardian 1 Decider als Modell zur defensiven Prüfung von Sicherheitsereignissen vor. Für eine Ja-Nein-Frage liefert die Decisions API eine Wahrscheinlichkeit für Ja. Der Anbieter beschreibt, wie solche Werte anhand einer Schwelle Fälle für eine menschliche Prüfung auswählen können. Die Schwelle ist damit Teil des Verfahrens. Ein Vergleich zweier Modelle ohne die gewählte Schwelle sagt noch nicht, wie groß die Prüfliste wird. [1][2]"
-    },
-    {
-      "t": "p",
-      "x": "In der Ankündigung unterscheidet Perplexity den eigenen, internen Test SecDetect von externen Maßstäben. Das ist für die Einordnung wichtig, weil die Zusammensetzung eines Tests von der eines realen Eingangs abweichen kann. Ein Datensatz, der zu gleichen Teilen aus relevanten und unauffälligen Vorgängen besteht, erleichtert etwa die Auswertung beider Gruppen. Er ergibt aber keine Prognose für einen Betrieb, in dem die meisten Vorgänge harmlos sind. [1]"
-    },
-    {
-      "t": "h2",
-      "x": "Eine niedrige Fehlalarmquote kann dennoch Arbeit machen"
-    },
-    {
-      "t": "p",
-      "x": "Ein Rechenbeispiel, kein Modellergebnis: In 10.000 anonymisierten Vorgängen seien 50 prüfungswürdige Fälle enthalten. Ein Verfahren finde 40 davon und markiere zusätzlich 100 Routinevorgänge. Damit übersieht es zehn echte Fälle und legt 140 Vorgänge zur Prüfung vor. Etwa 29 Prozent dieser Prüfliste sind echte Treffer. Der Anteil der fälschlich markierten Routinevorgänge liegt dagegen nur bei rund einem Prozent. Beide Zahlen beschreiben dieselbe Lage, aber nur die erste beantwortet, wie oft ein Mensch in der Prüfliste einen echten Fall vorfindet."
-    },
-    {
-      "t": "p",
-      "x": "Wenn die Grundrate zwischen zwei Schichten stark schwankt, sollte der Vergleich beide getrennt ausweisen. Ein Team kann zum Beispiel ruhige und arbeitsreiche Phasen getrennt abbilden und dafür angeben, wie viele Vorgänge überhaupt eingegangen sind. So wird deutlich, ob die Schlange wegen einer schlechteren Auswahl wächst oder einfach mehr Vorgänge zu prüfen sind."
-    },
-    {
-      "t": "p",
-      "x": "Eine Schicht, die 60 Vorgänge bearbeiten kann, wäre im Beispiel überlastet. Das Problem verschwindet nicht, wenn im Bericht nur die Fehlalarmquote genannt wird. Wer dagegen einfach die Schwelle erhöht, bekommt womöglich eine kürzere Liste und übersieht mehr echte Fälle. Für die Entscheidung braucht das Team deshalb eine Tabelle mit Schwelle, echten Treffern, verpassten Fällen und Umfang der Prüfliste. Ein Richtwert für die Kapazität gehört daneben, nicht erst in die nachträgliche Auswertung."
-    },
-    {
-      "t": "h2",
-      "x": "Auch nicht markierte Fälle prüfen"
-    },
-    {
-      "t": "p",
-      "x": "Für einen ersten Vergleich kann das Team die Schwelle an einem älteren Bestand wählen und sie an einem anderen Zeitraum unverändert prüfen. Die Prüfer ziehen dort eine Stichprobe aus den markierten und den nicht markierten Fällen. Wer nur die markierte Liste liest, kann die Zahl der Fehlalarme schätzen, nicht aber zuverlässig die Zahl der verpassten Fälle. Wenn Gruppen absichtlich unterschiedlich stark beprobt werden, müssen die Ergebnisse für die Schätzung auf den ursprünglichen Umfang zurückgerechnet werden."
-    },
-    {
-      "t": "p",
-      "x": "Noch wichtiger ist die Definition eines echten Treffers. Ein auffälliger Eintrag kann plausibel sein und sich bei Sichtung späterer Unterlagen trotzdem als Routine herausstellen. Für solche Fälle sollte der Prüfplan im Voraus festlegen, welche Nachweise zählen und welche Urteile offen bleiben. Sonst vergleicht die Auswertung einen festen Modellwert mit wechselnden menschlichen Maßstäben. Ein Teil der Stichprobe kann von zwei Personen getrennt gelesen werden, um genau diese Unstimmigkeiten sichtbar zu machen."
-    },
-    {
-      "t": "h2",
-      "x": "Eine Freigabe gilt für genau diesen Aufbau"
-    },
-    {
-      "t": "p",
-      "x": "Perplexity weist darauf hin, dass sich die Ergebnisse bei einzelner und gebündelter Verarbeitung durch kleine Rundungsunterschiede unterscheiden können. Das ist nahe einer Schwelle besonders wichtig. Für die Abnahme sollte das Team daher dieselbe Verarbeitung prüfen, die es später verwendet, und Werte nahe der Schwelle als Grenzfälle kennzeichnen. Eine Entscheidung über einen einzelnen Vorgang bleibt bei den dafür zuständigen Menschen. Wir haben keinen Modelllauf durchgeführt. [1][2][3]"
-    }
-  ],
-  "sources": [
-    {
-      "title": "Ankündigung und Auswertung",
-      "publisher": "Perplexity",
-      "url": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
-      "accessed": "2026-12-17"
-    },
-    {
-      "title": "Decisions API",
-      "publisher": "Perplexity",
-      "url": "https://docs.perplexity.ai/docs/decisions/decisions",
-      "accessed": "2026-12-17"
-    },
-    {
-      "title": "Guardian 1 Decider",
-      "publisher": "OpenRouter",
-      "url": "https://openrouter.ai/perplexity/guardian-1-decider",
-      "accessed": "2026-12-17"
-    }
-  ],
-  "related": [
-    "sicherheit-fuer-agenten-systeme",
-    "gemini-decision-2-konfidenz-schwellen-analyse",
-    "nemotron-3-5-decision-8b-lasttest-analyse"
-  ]
+  {
+   "t": "h2",
+   "x": "Rangliste und Schicht beantworten verschiedene Fragen"
+  },
+  {
+   "t": "p",
+   "x": "Perplexity stellt Guardian 1 Decider als Modell zur defensiven Prüfung von Sicherheitsereignissen vor. Für eine Ja-Nein-Frage liefert die Decisions API eine Wahrscheinlichkeit für Ja. Der Anbieter beschreibt, wie solche Werte anhand einer Schwelle Fälle für eine menschliche Prüfung auswählen können. Die Schwelle ist damit Teil des Verfahrens. Ein Vergleich zweier Modelle ohne die gewählte Schwelle sagt noch nicht, wie groß die Prüfliste wird. [1][2]"
+  },
+  {
+   "t": "p",
+   "x": "In der Ankündigung unterscheidet Perplexity den eigenen, internen Test SecDetect von externen Maßstäben. Das ist für die Einordnung wichtig, weil die Zusammensetzung eines Tests von der eines realen Eingangs abweichen kann. Ein Datensatz, der zu gleichen Teilen aus relevanten und unauffälligen Vorgängen besteht, erleichtert etwa die Auswertung beider Gruppen. Er ergibt aber keine Prognose für einen Betrieb, in dem die meisten Vorgänge harmlos sind. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Eine niedrige Fehlalarmquote kann dennoch Arbeit machen"
+  },
+  {
+   "t": "p",
+   "x": "Ein Rechenbeispiel, kein Modellergebnis: In 10.000 anonymisierten Vorgängen seien 50 prüfungswürdige Fälle enthalten. Ein Verfahren finde 40 davon und markiere zusätzlich 100 Routinevorgänge. Damit übersieht es zehn echte Fälle und legt 140 Vorgänge zur Prüfung vor. Etwa 29 Prozent dieser Prüfliste sind echte Treffer. Der Anteil der fälschlich markierten Routinevorgänge liegt dagegen nur bei rund einem Prozent. Beide Zahlen beschreiben dieselbe Lage, aber nur die erste beantwortet, wie oft ein Mensch in der Prüfliste einen echten Fall vorfindet."
+  },
+  {
+   "t": "p",
+   "x": "Wenn die Grundrate zwischen zwei Schichten stark schwankt, sollte der Vergleich beide getrennt ausweisen. Ein Team kann zum Beispiel ruhige und arbeitsreiche Phasen getrennt abbilden und dafür angeben, wie viele Vorgänge überhaupt eingegangen sind. So wird deutlich, ob die Schlange wegen einer schlechteren Auswahl wächst oder einfach mehr Vorgänge zu prüfen sind."
+  },
+  {
+   "t": "p",
+   "x": "Eine Schicht, die 60 Vorgänge bearbeiten kann, wäre im Beispiel überlastet. Das Problem verschwindet nicht, wenn im Bericht nur die Fehlalarmquote genannt wird. Wer dagegen einfach die Schwelle erhöht, bekommt womöglich eine kürzere Liste und übersieht mehr echte Fälle. Für die Entscheidung braucht das Team deshalb eine Tabelle mit Schwelle, echten Treffern, verpassten Fällen und Umfang der Prüfliste. Ein Richtwert für die Kapazität gehört daneben, nicht erst in die nachträgliche Auswertung."
+  },
+  {
+   "t": "h2",
+   "x": "Auch nicht markierte Fälle prüfen"
+  },
+  {
+   "t": "p",
+   "x": "Für einen ersten Vergleich kann das Team die Schwelle an einem älteren Bestand wählen und sie an einem anderen Zeitraum unverändert prüfen. Die Prüfer ziehen dort eine Stichprobe aus den markierten und den nicht markierten Fällen. Wer nur die markierte Liste liest, kann die Zahl der Fehlalarme schätzen, nicht aber zuverlässig die Zahl der verpassten Fälle. Wenn Gruppen absichtlich unterschiedlich stark beprobt werden, müssen die Ergebnisse für die Schätzung auf den ursprünglichen Umfang zurückgerechnet werden."
+  },
+  {
+   "t": "p",
+   "x": "Noch wichtiger ist die Definition eines echten Treffers. Ein auffälliger Eintrag kann plausibel sein und sich bei Sichtung späterer Unterlagen trotzdem als Routine herausstellen. Für solche Fälle sollte der Prüfplan im Voraus festlegen, welche Nachweise zählen und welche Urteile offen bleiben. Sonst vergleicht die Auswertung einen festen Modellwert mit wechselnden menschlichen Maßstäben. Ein Teil der Stichprobe kann von zwei Personen getrennt gelesen werden, um genau diese Unstimmigkeiten sichtbar zu machen."
+  },
+  {
+   "t": "h2",
+   "x": "Eine Freigabe gilt für genau diesen Aufbau"
+  },
+  {
+   "t": "p",
+   "x": "Perplexity weist darauf hin, dass sich die Ergebnisse bei einzelner und gebündelter Verarbeitung durch kleine Rundungsunterschiede unterscheiden können. Das ist nahe einer Schwelle besonders wichtig. Für die Abnahme sollte das Team daher dieselbe Verarbeitung prüfen, die es später verwendet, und Werte nahe der Schwelle als Grenzfälle kennzeichnen. Eine Entscheidung über einen einzelnen Vorgang bleibt bei den dafür zuständigen Menschen. Wir haben keinen Modelllauf durchgeführt. [1][2][3]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Ankündigung und Auswertung",
+   "publisher": "Perplexity",
+   "url": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Decisions API",
+   "publisher": "Perplexity",
+   "url": "https://docs.perplexity.ai/docs/decisions/decisions",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Guardian 1 Decider",
+   "publisher": "OpenRouter",
+   "url": "https://openrouter.ai/perplexity/guardian-1-decider",
+   "accessed": "2026-12-17"
+  }
+ ],
+ "related": [
+  "sicherheit-fuer-agenten-systeme",
+  "gemini-decision-2-konfidenz-schwellen-analyse",
+  "nemotron-3-5-decision-8b-lasttest-analyse"
+ ]
 }
