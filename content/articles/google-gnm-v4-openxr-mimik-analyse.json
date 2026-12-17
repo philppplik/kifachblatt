@@ -1,0 +1,100 @@
+{
+  "slug": "google-gnm-v4-openxr-mimik-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Google GNM v4.0: Mimik am Zielrig prüfen",
+  "dek": "Googles Expression Mapper überträgt Mimik auf OpenXR-Parameter. Für eine Abnahme zählen Kanäle, sichtbare Bewegung am Zielrig und Laufzeit der Kette.",
+  "published": "2026-12-17T12:19:26+01:00",
+  "modified": "2026-12-17T12:19:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GNM v4.0",
+    "Google",
+    "OpenXR",
+    "Avatar-Mimik"
+  ],
+  "key_takeaways": [
+    "383 Eingabewerte werden auf 68 OpenXR-Gewichte abgebildet. [1]",
+    "Acht Blickkanäle bleiben null. [1]",
+    "Zielrig und vollständige Laufzeit getrennt vom Mapper prüfen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Ausdruck, Rig.",
+    "caption": "Schematische Prüfgrafik: Ausdruck, Rig.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Der GNM Expression Mapper v4 wandelt 383 Ausdruckskoeffizienten in 68 OpenXR-Gewichte um. Acht Blickkanäle bleiben laut Google null. [1] Ein schneller Modelllauf reicht deshalb nicht, um einen Avatar freizugeben. Prüfen sollte man Kanalreihenfolge, Mund- und Lidbewegung am konkreten Rig sowie die Zeit vom Kamerabild bis zum Rendern."
+    },
+    {
+      "t": "p",
+      "x": "Ein Avatar hebt beim Sprechen eine Mundseite, doch im fertigen Rendering bewegt sich die andere. Die Zahlen aus dem Modell können dabei korrekt sein, wenn das Zielrig die Kanäle falsch zuordnet. Ebenso kann ein Rig trotz korrekter Zuordnung kaum sichtbare Silben formen, wenn der Ausschlag seiner Verformungen zu klein ist. Deshalb sollte die Abnahme Eingabe, Zahlen am Ausgang und Bewegung der Figur nebeneinander betrachten. Ein plausibler Zahlenbereich allein sagt wenig darüber, was ein Betrachter sieht."
+    },
+    {
+      "t": "h2",
+      "x": "Der Mapper ist eine Übersetzung und keine Kamera"
+    },
+    {
+      "t": "p",
+      "x": "Google beschreibt den Mapper als kleines TFLite-Netz, das einen vollständigen Ausdrucksvektor aus der GNM-v4.0-HEAD-Basis erwartet. Es konvertiert nicht direkt ein Gesichtsfoto und es akzeptiert laut Modellkarte keine anderen Versionen oder Modellbasen ohne Umrechnung. Die 68 Werte liegen zwischen null und eins und folgen der Reihenfolge der Android-Erweiterung für OpenXR. 63 Kanäle betreffen das Gesicht und fünf die Zunge. [1] Khronos listet die Namen der Parameter im zugehörigen Enum. [2] Ein Zahlenvektor gleicher Länge genügt nicht, wenn die Bedeutung seiner Positionen nicht stimmt."
+    },
+    {
+      "t": "p",
+      "x": "GMR kann die passenden 383 Ausdruckskoeffizienten aus einem Gesichtsausschnitt liefern. Die Modellkarte von GMR nennt daneben Ausgaben für Kopfform, Gelenkrotationen und Lage. [3] Diese anderen Ausgaben werden nicht allein dadurch Teil des Mapper-Ergebnisses, dass die Modelle aus derselben Familie stammen. Ein Team sollte den Weg von der Bildquelle über die Ausdrucksschätzung zum Zielrig markieren und separat festhalten, wo Kopfhaltung und Blick herkommen. Sonst fällt erst in einer fertigen Szene auf, dass ein Teil der Bewegung nie übertragen wurde."
+    },
+    {
+      "t": "h2",
+      "x": "Mit wenigen eindeutigen Bewegungen beginnen"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Abnahme sind kurze, unterscheidbare Bewegungen sinnvoll: nur links blinzeln, nur rechts blinzeln, den Kiefer öffnen und anschließend in die neutrale Lage zurückkehren. Die Reihenfolge bleibt für alle Varianten gleich. Die Abnahme schaut zuerst auf die benannten Kanäle, dann auf die tatsächlich sichtbare Bewegung. Beispiele mit absichtlich asymmetrischer Bewegung zeigen Vertauschungen leichter als ein gleichmäßiges Grinsen. Eine neutrale Phase zwischen zwei Bewegungen hilft, ungewollte Ausschläge und verzögerte Rückkehr sichtbar zu machen."
+    },
+    {
+      "t": "p",
+      "x": "Acht Blickkanäle liefert der Mapper laut Google immer als null. [1] Ein Nullwert aus diesem Block ist deshalb kein Beleg für einen geraden Blick. Fehlt die getrennte Blickquelle, sollte die Anwendung diesen Teil ausdrücklich als nicht verfolgt behandeln oder eine feste Darstellungsregel nutzen. Ein Test mit Kopfstillstand und verändertem Blick hält diese Prüfung von der Mimik getrennt. Wird der Blick anderweitig ergänzt, gehört auch dieser Weg in die Abnahme."
+    },
+    {
+      "t": "h2",
+      "x": "Laufzeit ist eine Eigenschaft der ganzen Anwendung"
+    },
+    {
+      "t": "p",
+      "x": "Google nennt für den Mapper bei vier CPU-Threads 0,046 Millisekunden Median und 0,060 Millisekunden P95. Das ist laut Modellkarte eine Messung des TFLite-Bausteins auf einem AMD EPYC 7B13 mit XNNPACK, ohne den Zusatzaufwand der Python-Schnittstelle. [1] Kamerazugriff, Ausschnitt, Ausdrucksschätzung, Weitergabe und Rendering sind in diesen Zahlen nicht enthalten. Aus der Modellkarte lässt sich deshalb nicht ableiten, welche Bildrate eine Anwendung auf einem bestimmten Headset erreicht oder wie lange ein Sprecher auf die Bewegung seines Avatars wartet."
+    },
+    {
+      "t": "p",
+      "x": "Auf dem Zielgerät sind zwei Zeiten nützlich: die Laufzeit des Mappers als einzelner Schritt und die Dauer vom erfassten Bild bis zur sichtbaren Ausgabe. Hinzu kommen längere Ausreißer und übersprungene Frames. So bleibt sichtbar, ob etwa die Eingangsverarbeitung stockt, während der Mapper selbst schnell läuft. Bei einer längeren Probe kann das Team außerdem prüfen, ob Aussetzer gehäuft auftreten, etwa wenn das Gerät zeitgleich eine Szene rendert. Die Redaktion hat keinen eigenen Modelllauf durchgeführt. Ob ein konkretes Rig geeignet ist, entscheidet erst der Test der sichtbaren Bewegung und der vollständigen Kette auf dem Zielgerät."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte: GNM Expression Mapper v4",
+      "publisher": "Google",
+      "url": "https://huggingface.co/google/gnm-expression-mapper-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Parameterreihenfolge XR_ANDROID_face_tracking",
+      "publisher": "Khronos",
+      "url": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrFaceParameterIndicesANDROID.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Modellkarte: GMR v4",
+      "publisher": "Google",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "longcat-video-avatar-1-6-analyse",
+    "muse-video-2-schnitt-ton-abnahme-analyse",
+    "doubao-seed-2-2-turbo-bildparameter-analyse"
+  ]
+}

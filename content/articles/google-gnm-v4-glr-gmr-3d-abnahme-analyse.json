@@ -1,0 +1,100 @@
+{
+  "slug": "google-gnm-v4-glr-gmr-3d-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Google GNM v4.0: 2D-Punkte sind kein 3D-Kopf",
+  "dek": "Googles GLR schätzt Bildpunkte, GMR schätzt Kopfparameter. Eine getrennte Abnahme zeigt, wann eine gute Bildprojektion die räumliche Form nicht belegt.",
+  "published": "2026-12-17T12:19:26+01:00",
+  "modified": "2026-12-17T12:19:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GNM v4.0",
+    "Google",
+    "Gesichtslandmarken",
+    "3D-Rekonstruktion"
+  ],
+  "key_takeaways": [
+    "GLR schätzt Bildpunkte, GMR schätzt räumliche Kopfparameter. [1] [2]",
+    "Pixelwerte aus verschiedenen Modellaufgaben bilden keine gemeinsame Rangliste.",
+    "Bildprojektion, Raumform und Stabilität getrennt prüfen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: 2D-Punkte, 3D-Kopf.",
+    "caption": "Schematische Prüfgrafik: 2D-Punkte, 3D-Kopf.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "GLR v4 markiert Punkte im 2D-Gesichtsausschnitt, GMR v4 schätzt Parameter für einen 3D-Kopf. [1] [2] Ein niedriger Pixelfehler beweist deshalb keine passende Form in der Tiefe. Wer einen Avatar aus Aufnahmen erstellt, sollte Bildkoordinaten, räumliche Form und zeitliche Stabilität mit getrennten Referenzen abnehmen, statt Modellkartenwerte in eine Rangliste zu stellen."
+    },
+    {
+      "t": "p",
+      "x": "In einer Animation stimmt die Position der Mundwinkel aus Sicht der Kamera. Sobald sich der virtuelle Kopf dreht, wirkt die Wange zu flach oder der Mund sitzt zu weit vorn. Das muss kein Widerspruch sein: Verschiedene räumliche Formen können aus einer einzelnen Ansicht ähnlich aussehen. Wer Gesichtspunkte als Zwischenprodukt braucht, stellt daher eine andere Qualitätsfrage als ein Team, das einen Kopf aus mehreren Blickrichtungen zeigen will. Google dokumentiert für diese Aufgaben zwei unterschiedliche Bausteine der GNM-Familie."
+    },
+    {
+      "t": "h2",
+      "x": "Bildkoordinaten und Kopfparameter auseinanderhalten"
+    },
+    {
+      "t": "p",
+      "x": "GLR erhält ein einzelnes zugeschnittenes RGB-Gesicht mit 448 mal 448 Pixeln und schätzt 729 zweidimensionale Punkte. Darunter sind 663 Gesichtspunkte und 66 Zungenpunkte. Dazu kommt eine geschätzte Varianz je Punkt in Quadratpixeln. Koordinaten beziehen sich zunächst auf den Ausschnitt und können bei Punkten außerhalb des Bildes über dessen Grenzen hinausgehen. Google beschreibt eine kleine und eine große Variante, beide als TFLite-Datei. [1] Die Varianz ist eine Modellschätzung. Sie ist kein Beweis dafür, dass ein Punkt tatsächlich sichtbar ist oder dass die Unsicherheit in jedem Aufnahmeszenario gleich gut eingeschätzt wird."
+    },
+    {
+      "t": "p",
+      "x": "GMR nimmt laut Modellkarte einen RGB-Ausschnitt mit 252 mal 252 Pixeln. Die Ausgaben beschreiben Kopfform, Mimik, Gelenkrotationen und die Position des Wurzelpunkts relativ zur Kamera. Google dokumentiert zwei Eingabevarianten: nur Bild oder Bild mit passenden Kameraintrinsiken im Koordinatensystem des Ausschnitts. [2] Das ist kein fertig gerendertes Bild. Die Parameter werden erst im Kopfmodell zu einer Oberfläche. Der technische GNM-Bericht erklärt die Rolle der getrennten Form- und Ausdrucksbasen; er dient hier als Hintergrund für das Modellprinzip, nicht als Nachweis für einen neuen v4-Leistungswert. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei ähnliche Kennzahlen beantworten nicht dieselbe Frage"
+    },
+    {
+      "t": "p",
+      "x": "Google bewertet GLR laut Karte anhand des Bildfehlers einzelner Landmarken auf Ebene einzelner Frames. Bei GMR vergleicht Google unter anderem die auf die Bildebene projizierten Punkte des rekonstruierten Netzes auf Sequenzebene und nennt zusätzlich einen räumlichen Fehler in Millimetern. [1] [2] Dass in beiden Karten Pixelwerte stehen, macht die Zahlen nicht zu einem direkten Vergleich. Die Ziele, die betrachteten Punkte und die Art der Zusammenfassung unterscheiden sich. Auch ein geringer Fehler in einer Projektion reicht nicht aus, um Tiefe oder Form von einer anderen Kameraseite abzunehmen."
+    },
+    {
+      "t": "p",
+      "x": "Für einen 2D-Auftrag genügt als Referenz ein Satz markierter Punkte in passenden Ansichten. Die Anwendung sollte dabei Ausschnitt, Rücktransformation und Punkte am Bildrand getrennt prüfen. Für 3D ist eine unabhängig bekannte räumliche Referenz wertvoll, etwa eine freigegebene synthetische Szene mit zwei passenden Ansichten. Ein Team kann die Oberfläche aus der Eingabeperspektive und aus einer seitlichen Ansicht beurteilen und danach getrennt ausweisen, wo der Fehler auftritt. Eine gute Vorderansicht kann dann nicht mehr alle anderen Fehler verdecken. Wichtig ist eine getrennte Fehlerliste für Augen, Mund und seitliche Kontur."
+    },
+    {
+      "t": "h2",
+      "x": "Für Bewegung reicht ein sauberer Einzelrahmen nicht"
+    },
+    {
+      "t": "p",
+      "x": "GLR und GMR arbeiten laut den Karten auf einzelnen Ausschnitten ohne eingebaute zeitliche Glättung. [1] [2] Eine kurze Abnahmesequenz sollte daher Stillstand, Kopfwendung und einen Moment mit teilweise verdecktem Gesicht enthalten. Ein Team kann dabei getrennt notieren, ob ein Punkt springt, die räumliche Form wechselt oder die nachgelagerte Glättung zu spät reagiert. Jeder dieser Fehler führt zu einer anderen Änderung im Produktionsablauf. Daten für solche Prüfungen sollten synthetisch sein oder mit Einwilligung für genau diesen Zweck vorliegen."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat die Modelle nicht ausgeführt. Für die Auswahl zählt der geplante Ausgang: GLR für Bildpunkte, GMR für Kopfparameter und erst der fertige Avatar für die sichtbare Bewegung. Eine Fehlergrenze gehört zu dem Ergebnis, das später verwendet wird. Eine Zahl aus der Modellkarte allein beantwortet diese Abnahmefrage nicht."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modellkarte: GLR v4",
+      "publisher": "Google",
+      "url": "https://huggingface.co/google/glr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Modellkarte: GMR v4",
+      "publisher": "Google",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Technischer Bericht zum GNM-Kopfmodell",
+      "publisher": "Google",
+      "url": "https://arxiv.org/html/2607.23687",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "visually-grounded-reasoning-boxen-test-analyse",
+    "bildverstaendnis-praxis",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
