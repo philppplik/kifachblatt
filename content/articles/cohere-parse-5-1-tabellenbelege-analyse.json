@@ -1,0 +1,112 @@
+{
+  "slug": "cohere-parse-5-1-tabellenbelege-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Cohere Parse 5.1: Wie Tabellenbelege erhalten bleiben",
+  "dek": "Cohere Parse 5.1 macht aus Seitenbildern Markdown. Wer damit Tabellen durchsucht, sollte prüfen, ob Wert, Einheit und Fundstelle zusammenbleiben.",
+  "published": "2026-12-17T02:13:42+01:00",
+  "modified": "2026-12-17T02:13:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Cohere Parse 5.1",
+    "Cohere",
+    "Tabellenbelege",
+    "Dokumenten-Parsing"
+  ],
+  "key_takeaways": [
+    "Die API dokumentiert Markdown und ein Blockformat mit Koordinaten, wo verfügbar. [2]",
+    "Tabellenkopf, Einheit und Originalseite gehören zum Beleg.",
+    "Parser, Suchtreffer und Antwort lassen sich getrennt prüfen."
+  ],
+  "hero": {
+    "alt": "Schematische Prüfgrafik: Seite, Tabelle, Beleg.",
+    "caption": "Schematische Prüfgrafik: Seite, Tabelle, Beleg.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Cohere Parse 5.1 liefert aus Seitenbildern Markdown; die API beschreibt auch ein Blockformat mit Koordinaten, wo verfügbar. [1] [2] Für belastbare Tabellenbelege reicht eine gefundene Zahl nicht. Ein Test muss zeigen, ob Überschrift, Einheit, Zeile und Fundstelle gemeinsam bis in die Suchantwort erhalten bleiben. Ein Koordinatenrahmen ist keine Qualitätsnote."
+    },
+    {
+      "t": "p",
+      "x": "Ein Geschäftsbericht kann dieselbe Zahl in zwei Spalten führen, einmal als Vorjahreswert und einmal als aktuelles Ergebnis. Eine lesbare Ausgabe ist dann noch kein brauchbarer Beleg. Verliert die Suche den Spaltenkopf oder eine Fußnote zur Einheit, sieht die spätere Antwort plausibel aus und ist dennoch falsch. Wer den Parser für eine beleggestützte Suche einsetzt, sollte deshalb nicht nur die Ausgabe des Parsers prüfen, sondern auch den Ausschnitt, den die Suche an das Antwortmodell weitergibt."
+    },
+    {
+      "t": "h2",
+      "x": "Text, Tabelle und Fundstelle sind drei verschiedene Dinge"
+    },
+    {
+      "t": "p",
+      "x": "Cohere beschreibt im Changelog Markdown und Koordinaten für visuelle Elemente. Die API-Referenz unterscheidet zwei Ausgabeformen: Im Standardformat Markdown werden Tabellen als HTML eingebettet und Bilder referenziert; im Blockformat liefert die API geordnete Text-, Bild- und Tabellenblöcke, mit Koordinaten, wo verfügbar. [1] [2] Der Quickstart zeigt solche Koordinaten am Beispiel eines Tabellenblocks. [3] Daraus folgt nicht, dass jede Tabellenzelle eine eigene Box hat. Ein Rahmen um die Tabelle zeigt, wo man nachsehen kann. Ob die Zahl unter der richtigen Überschrift steht, ist eine andere Frage."
+    },
+    {
+      "t": "p",
+      "x": "Für die Anwendung kann es reichen, beim Indexieren die Dokumentkennung, die Originalseite und einen verfügbaren Koordinatenrahmen am Tabellenabschnitt zu speichern. Der ganze Tabellenkopf muss dort erhalten bleiben, wo die Unterteilung in Suchabschnitte sonst seinen Bezug zur Zahl zerstört. Bei zusammengezogenen Zellen helfen mehrstufige Überschriften nur, wenn der Inhalt der übergeordneten Zeile mitgeführt wird. Erstreckt sich die Tabelle über mehrere Seiten, sollte die Anwendung den Bezug erst dann übernehmen, wenn die Fortsetzung im Original eindeutig ist."
+    },
+    {
+      "t": "h2",
+      "x": "So lässt sich die Fehlerstelle finden"
+    },
+    {
+      "t": "p",
+      "x": "Ein kleiner Abnahmesatz enthält sowohl einfache Tabellen als auch Seiten mit mehrstufigen Spaltenköpfen, Fortsetzungen und Fußnoten. Ein Mensch notiert vorab die richtige Antwort, ihre Einheit, die Spalten- und Zeilenüberschrift sowie die genaue Fundstelle im Seitenbild. Für die Negativfälle kommen Fragen hinzu, deren Antwort nicht im Dokument steht. Sonst lernt das Team aus dem Test nur, wie häufig die Suche eine Zahl findet, nicht wie häufig sie eine unbelegte Antwort verhindern kann."
+    },
+    {
+      "t": "p",
+      "x": "Die Prüfung läuft an drei Stellen. Zuerst wird das Parsingergebnis mit der Vorlage verglichen: Sind Kopf und Daten korrekt zugeordnet? Danach wird der Treffer im Suchindex geöffnet: Stehen Einheit und Überschrift noch bei der Zeile? Zuletzt wird geprüft, ob die Antwort ihre Fundstelle korrekt verlinkt und ob ein Leser sie dort nachvollziehen kann. Ein Fehler erhält die erste Stufe, an der er auftritt. Dadurch muss ein Team nicht den Parser wechseln, wenn tatsächlich erst die Unterteilung in Suchabschnitte die Tabelle beschädigt."
+    },
+    {
+      "t": "h2",
+      "x": "Der Anbieterwert ersetzt die Abnahme nicht"
+    },
+    {
+      "t": "p",
+      "x": "Cohere weist im eigenen ParseBench-2-Vergleich 87,4 von 100 Punkten für Tabellen aus; der dort berichtete Gesamtwert von 88,1 mittelt vier Dimensionen und lässt Layout und Diagramme unbewertet. [4] Das ParseBench-Projekt führt Layout und Diagramme als eigene Dimensionen. [5] Der Wert im Blog ist deshalb weder ein Trefferanteil für eigene Tabellen noch ein Nachweis, dass sichtbare Fundstellen stimmen. Cohere nennt außerdem 80 unterstützte Sprachen. [1] Wer mehrsprachige Dokumente verarbeitet, sollte Zahlenformat, Schreibrichtung und Tabellenkopf in den tatsächlich genutzten Sprachen getrennt prüfen, statt von der Sprachenliste auf gleiche Qualität zu schließen."
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat keinen eigenen Modelllauf durchgeführt. Eine sinnvolle Freigaberegel für einen konkreten Einsatz lautet: Ein Treffer ist erst ein Beleg, wenn Wert, Bezug und Seite ohne Raten am Original überprüfbar sind. Fehlt die Fundstelle oder lässt sich eine Einheit nicht sicher zuordnen, bleibt die Antwort für diesen Fall offen. So kann eine Suche nützliche Hinweise liefern, ohne eine richtige Zahl an der falschen Stelle als Beweis auszugeben."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Changelog zu Parse 5.1",
+      "publisher": "Cohere",
+      "url": "https://docs.cohere.com/changelog/parse-v5-1",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Parse API-Referenz",
+      "publisher": "Cohere",
+      "url": "https://docs.cohere.com/reference/parse",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Parse Quickstart",
+      "publisher": "Cohere",
+      "url": "https://docs.cohere.com/docs/parse-quickstart",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Ankündigung und Anbieterbenchmarks",
+      "publisher": "Cohere",
+      "url": "https://cohere.com/blog/parse-5-1",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "ParseBench 2",
+      "publisher": "LlamaIndex",
+      "url": "https://github.com/run-llama/parsebench",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "related": [
+    "dokumentenanalyse-ki",
+    "quellen-pruefen-zitieren",
+    "ocria-1-analyse"
+  ]
+}
