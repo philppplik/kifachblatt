@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-18",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-18T16:04:55+01:00",
+  "modified": "2026-12-18T16:04:55+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "CodeWeave: Code-Driven Data Synthesis for Interleaved Reasoning in Unified Multimodal Models",
+      "publisher": "arXiv; Jing Jin et al. (Tsinghua University; Meituan Inc; Central South University; Peking University; Zhejiang University)",
+      "url": "https://arxiv.org/abs/2612.28943",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Audio-NSP: Data-Centric Semi-Autoregressive Generation for Large Audio-Language Models",
+      "publisher": "arXiv; Liang Cao et al. (Shenzhen International Graduate School, Tsinghua University; Zhejiang University; Tencent)",
+      "url": "https://arxiv.org/abs/2612.28142",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "On the Bias of Sparse Attention Prefilling: Where the Question Sits Decides the Score",
+      "publisher": "arXiv; Quang Nguyen und Cong Tran (Posts and Telecommunications Institute of Technology)",
+      "url": "https://arxiv.org/abs/2612.28503",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Multimodalität",
+    "Audio",
+    "Langkontext"
+  ],
+  "dek": "Drei Preprints untersuchen Spielbilder als Trainingsdaten, parallele Token-Ausgabe bei Audio-Modellen und die Position von Fragen im langen Kontext.",
+  "key_takeaways": [
+    "Im CodeWeave-Preprint steigt die über 23 Spiele gleich gewichtete Antwortgenauigkeit auf CodeWeave-Bench von 33,61 Prozent beim Basismodell BAGEL-7B-MoT auf 58,23 Prozent nach Training mit den aufbereiteten Spieldaten. [1]",
+    "Auf LibriSpeech-clean erzeugt Audio-NSP laut Preprint mit dem nachtrainierten VITA-Modell im Mittel 3,42 Tokens pro Modelldurchlauf. [2] Gegenüber der unveränderten VITA-Basis steigt die Wortfehlerrate dabei von 2,00 auf 2,88 Prozent. [2]",
+    "Im Preprint erreicht Place mit Text nach der Frage bei gleicher Aufmerksamkeitsdichte im Mittel 94 Prozent des Werts voller Aufmerksamkeit auf Qwen2.5-7B und 102 Prozent auf GLM-4-9B. [3] Die jeweils beste Vergleichsmethode kommt auf 68 beziehungsweise 92 Prozent. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 18. Dezember 2026, 16:00 Uhr CET. Drei Preprints prüfen Spielbilder als Trainingsdaten, [1] die Ausgabe von Token-Blöcken [2] und die Position der Frage in langen Eingaben. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "CodeWeave-Preprint: Spielregeln liefern Trainingsbilder [1]"
+    },
+    {
+      "t": "callout",
+      "title": "BAGEL-7B-MoT im Test über 23 Spiele",
+      "x": "Im CodeWeave-Preprint steigt die über 23 Spiele gleich gewichtete Antwortgenauigkeit auf CodeWeave-Bench von 33,61 Prozent beim Basismodell BAGEL-7B-MoT auf 58,23 Prozent nach Training mit den aufbereiteten Spieldaten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Programme erzeugen Aufgaben, Referenzantworten und Bilder von Spielzuständen aus denselben Regeln. [1] Ein Bildsprachmodell überarbeitet die protokollierten Lösungswege und wählt aus den vorhandenen Bildern passende Zwischenstände aus. [1] Nach der Filterung blieben 81.808 Trainingsbeispiele aus 16 Spielen übrig. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Test umfasst 1.760 neu erzeugte Fragen aus 23 Spielen. [1] Sieben Spiele blieben beim Nachtraining außen vor; das Vortraining war dadurch nicht eingeschränkt. [1] Auf diesen sieben Spielen erzielt der Versuch mit zusätzlichen allgemeinen Bild-Text-Daten 52,45 Prozent, gegenüber 50,60 Prozent nach Training nur mit CodeWeave. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Zustandsfolgen vertrauter Spiele schnitt die separat trainierte Textvariante ohne Zwischenbilder besser ab als CodeWeave; beide Varianten erhielten ein Startbild. [1] Bei Planung und visuellen Regeln lag im selben Teiltest die Variante mit Zwischenbildern vorn. [1] Die Testergebnisse für allgemeine Bildaufgaben sind gemischt: ChartQA legte zu, MathVista blieb unter dem Basiswert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Audio-NSP-Preprint: Das Modell nimmt mehrere Tokens an [2]"
+    },
+    {
+      "t": "callout",
+      "title": "Spracherkennung: LibriSpeech-clean mit VITA-Audio-Plus",
+      "x": "Auf LibriSpeech-clean erzeugt Audio-NSP laut Preprint mit dem nachtrainierten VITA-Modell im Mittel 3,42 Tokens pro Modelldurchlauf. [2] Gegenüber der unveränderten VITA-Basis steigt die Wortfehlerrate dabei von 2,00 auf 2,88 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team trainiert VITA-Audio-Plus-Vanilla darauf, mehrere Positionen eines kurzen Blocks gemeinsam vorherzusagen. [2] Bei der Ausgabe übernimmt das Modell einen variablen Anfangsteil des Blocks und verwirft den Rest. [2] Die Schwelle für Audio-Tokens ist niedriger als die für Text, weil das Modell bei Audio die Wahrscheinlichkeiten breiter über mögliche nächste Tokens verteilt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Im selben Erkennungstest lag die Wortfehlerrate von VITA-Audio-Plus-Boost, der Vergleichsvariante mit Mehrtoken-Vorhersage, bei 3,13 Prozent. [2] Auf WenetSpeech-meeting lagen Boost und Audio-NSP mit 9,38 und 9,39 Prozent fast gleichauf, beide oberhalb der Basis mit 7,12 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "In der Sprachsynthese reichte die gemessene Token-Ausbeute je Durchlauf in Tabelle 1 von 1,88 bis 2,01. [2] Diese Kennzahl misst weder Sekunden noch Ende-zu-Ende-Latenz. [2] Ob die Methode auf einer bestimmten Hardware entsprechend Zeit spart, ist damit offen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint: Text nach der Frage ändert den Langkontext-Test [3]"
+    },
+    {
+      "t": "callout",
+      "title": "Gleiche Aufmerksamkeitsdichte, Text hinter der Frage",
+      "x": "Im Preprint erreicht Place mit Text nach der Frage bei gleicher Aufmerksamkeitsdichte im Mittel 94 Prozent des Werts voller Aufmerksamkeit auf Qwen2.5-7B und 102 Prozent auf GLM-4-9B. [3] Die jeweils beste Vergleichsmethode kommt auf 68 beziehungsweise 92 Prozent. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Sparse Attention lässt beim Einlesen nicht alle möglichen Token-Paare miteinander verrechnen. [3] Einige der untersuchten Verfahren wählen die berücksichtigten Tokens anhand des Endes der Eingabe aus. [3] Im Experiment blieben Daten und Frage gleich, während in den Hauptvergleichen 1.000 oder 4.000 Tokens hinter die Frage gesetzt wurden. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Werte beziehen sich auf dieselben Aufgabenvarianten je Modell und auf die jeweilige volle Aufmerksamkeit als Referenz. [3] Die Autoren verwendeten Modelle für bis zu eine Million Tokens, testeten hier aber Suchaufgaben bei rund 128.000 Tokens. [3] Beim Schlüsselwert-Test blieb Place auf Qwen unter dem Ergebnis voller Aufmerksamkeit; für GLM fiel der Teiltest aus dem Vergleich, weil bereits die volle Aufmerksamkeit nicht zuverlässig genug war. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei gleicher Aufmerksamkeitsdichte war Place langsamer als die verglichenen Sparse-Verfahren. [3] Wenn die Zeit bis zum ersten Token angeglichen wurde, blieb ein kleinerer Vorteil bei den mittleren Ergebnissen bestehen. [3] Der Test umfasst Suchaufgaben, keine vollständigen Anwendungen und keine Anordnung mit den entscheidenden Belegen hinter der Frage. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss CodeWeave bei jeder Aufgabe Zwischenbilder ausgeben?",
+      "a": "Nein. Die Textvariante erhielt dasselbe Startbild und verfolgte Zustandsfolgen in den vertrauten Spielen sogar besser. In anderen Aufgaben halfen Zwischenbilder. [1]"
+    },
+    {
+      "q": "Sind 3,42 Tokens pro Durchlauf 3,42-mal weniger Wartezeit?",
+      "a": "Das lässt sich aus der Messung nicht ableiten. Die Kennzahl aus LibriSpeech-clean zählt ausgegebene Tokens pro Modelldurchlauf, nicht die Wartezeit in Sekunden. [2]"
+    },
+    {
+      "q": "Sind 102 Prozent die absolute Trefferquote von Place?",
+      "a": "Nein. Auf GLM setzt der Preprint den Wert voller Aufmerksamkeit in jeder verglichenen Testvariante als Referenz; 102 Prozent ist deren gemittelter relativer Wert. [3]"
+    }
+  ],
+  "title": "Preprints: Spielbilder, Audio-Blöcke und lange Eingaben",
+  "related": [
+    "multimodale-modelle",
+    "audio-sprach-ki"
+  ],
+  "hero": {
+    "alt": "Audio-NSP-Preprint: Auf LibriSpeech-clean liegt die Wortfehlerrate bei 2,00 Prozent für VITA-Base, 2,88 Prozent für Audio-NSP und 3,13 Prozent für VITA-MTP. [2]",
+    "caption": "Audio-NSP-Preprint, Tabelle 1: Wortfehlerrate auf LibriSpeech-clean. Die Balken zeigen Fehler, keine Latenz. [2]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
