@@ -1,0 +1,108 @@
+{
+  "slug": "relic-y2k-wissensstichtag-ruecktest-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Relic-Y2K: Was der Stichtag 1999 wirklich testet",
+  "dek": "Ein historischer Trainingskorpus macht spätere Ergebnisse zu Testfällen. Ob Relic sie errät, erklärt oder aus einer Quelle übernimmt, bleibt zu prüfen.",
+  "published": "2026-12-18T13:32:00+01:00",
+  "modified": "2026-12-18T13:32:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Relic-Y2K",
+    "General Reasoning",
+    "Wissensstichtag",
+    "Historische Rücktests"
+  ],
+  "key_takeaways": [
+    "Der Wissensstichtag ist keine Garantie für zeitgenössisch richtige Antworten. [1] [2]",
+    "Basismodell, Chatmodell und Suchumgebung als getrennte Bedingungen behandeln. [1]",
+    "Belege und Begründung getrennt vom späteren Trefferwert prüfen."
+  ],
+  "hero": {
+    "alt": "Eine Zeitlinie trennt den historischen Stichtag von der späteren Auswertung.",
+    "caption": "Eine Zeitlinie trennt den historischen Stichtag von der späteren Auswertung.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "General Reasoning nennt für Relic-Y2K den 31. Dezember 1999 als Wissensstichtag. Das erlaubt Versuche mit später bestätigten Ereignissen, macht aber nicht jede Ausgabe historisch korrekt. Für belastbare Tests müssen Teams das veröffentlichte Chatmodell, seine Suchumgebung und den Bewertungsmaßstab festhalten. Ergebnisse des Basismodells dürfen nicht stellvertretend für die Chatversion stehen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Datum einen Test möglich macht"
+    },
+    {
+      "t": "p",
+      "x": "Eine Prognose wird erst durch ein später bekanntes Ergebnis überprüfbar. Wenn ein heutiges Modell dieses Ergebnis schon gelernt hat, kann eine richtige Antwort Abruf statt Prognose sein. Relic-Y2K soll diese beiden Dinge leichter trennbar machen. General Reasoning beschreibt einen historischen Vortrainingskorpus und nutzt darauf aufbauend spätere Ereignisse für Versuche. Das ist eine Methode für historische Rücktests. Sie verspricht nicht, dass das Modell zu jedem Thema so argumentiert, wie eine Fachperson Ende 1999 argumentiert hätte. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte benennt mehrere Möglichkeiten, wie spätere Informationen in alte Texte gelangen können. Ein Dokument kann falsch datiert sein oder nachträglich eingefügte Abschnitte enthalten. Der Anbieter nennt unter anderem Herkunftsdaten, einen Klassifikator und Stichproben als Gegenmaßnahmen. Für eine weitere Trainingsphase weist er zudem von modernen Modellen erzeugte Lösungsverläufe zu Aufgaben aus der Zeit vor 2000 aus. Diese Verläufe wurden laut Modellkarte auf Anachronismen geprüft. Das ist nicht dasselbe wie ein Training ausschließlich mit Originaltexten, die bis 1999 verfasst wurden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der getestete Checkpoint gehört neben das Ergebnis"
+    },
+    {
+      "t": "p",
+      "x": "Im Launch-Beitrag verwendet General Reasoning für einige Experimente das Basismodell, etwa für die Messung, wie unerwartet Text zu späteren Ereignissen ist. Veröffentlicht wird im verlinkten Gewichtsrepository dagegen Relic-Y2K-20B-Chat. Im Versuch zur erwarteten Higgs-Masse unterscheidet der Anbieter zusätzlich Ausgaben mit und ohne historische Suche. Beim nachtrainierten Modell landeten laut Bericht ohne Suche 29 Prozent im verwendeten historischen Referenzbereich, mit Suche 45 Prozent. Die Anteile sind Werte für genau diese Frage, dieses Vorgehen und diese Auswahl wiederholter Stichproben. Sie sind keine allgemeine Trefferquote für historische Forschung. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch ein Treffer im Referenzbereich kann unterschiedliche Ursachen haben. Ein Modell kann eine Quelle mit einem plausiblen Bereich finden. Es kann eine bekannte Zahl wiederholen. Oder es kann mehrere damalige Befunde verknüpfen. Im Anbieterbericht hatte ein Modell als Auswerter die Aufgabe, die Begründungen der Antworten zu klassifizieren. Dieser Schritt ist eine weitere Quelle möglicher Fehler. Wer die Herleitung bewerten will, sollte eine Stichprobe der Quellen und Schlussfolgerungen selbst prüfen, statt nur den zusammengefassten Wert zu verwenden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich ein kleiner Rücktest sauber anlegen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Prüfprotokoll beginnt mit Fragen, die bereits aus damaliger Sicht sinnvoll gestellt werden konnten. Es legt vorab fest, welche Quellen zum Stichtag verfügbar waren, welches spätere Ergebnis zur Bewertung dient und ob eine Zahl, eine Spanne oder eine begründete Unsicherheit erwartet wird. Dasselbe Protokoll enthält mindestens einen Fall, in dem die damaligen Informationen keine klare Entscheidung tragen. So erhält ein Modell keinen Vorteil allein dafür, in jedem Fall selbstsicher eine Antwort zu geben."
+    },
+    {
+      "t": "p",
+      "x": "Danach folgen getrennte Läufe ohne Suche und mit einem eingefrorenen historischen Suchbestand. Die späteren Ergebnisse bleiben im Bewertungssatz, nicht in Prompts oder Suchquellen. Aufgezeichnet werden die Antwort, die gezeigten Belege und die zulässige Zeitgrenze. Eine Aussage, die das spätere Ergebnis trifft, aber nur eine nachträgliche Quelle nennt, zählt anders als eine gute zeitgenössische Herleitung. Für Wiederholungen bleiben Frageformulierung und Bewertungsregeln dokumentiert. Die pro Frage angegebene Anzahl der Stichproben gehört zur Einordnung, weil eine einzelne zufällige richtige Antwort sonst zu leicht überbewertet wird."
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung ist auch ein Vergleich mit einer einfachen historischen Baseline sinnvoll, etwa einer zeitgenössischen Schätzung. Wenn das Modell sie nur wiederholt, kann der Treffer nützlich sein, ist aber kein Beleg für eine neue Schlussfolgerung."
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Relic bietet ein Werkzeug für solche Rücktests. Die Modellkarte ersetzt keine Prüfung auf Datenlecks und der Anbieterbericht keine unabhängige Wiederholung. Ein Ergebnis trägt erst dann eine Schlussfolgerung, wenn sowohl der Informationsstand als auch die Gründe für die Antwort sichtbar sind. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Relic: Ankündigung und Experimente",
+      "publisher": "General Reasoning",
+      "url": "https://www.gr.inc/releases/relic",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Relic-Y2K-20B-Chat: Modellkarte",
+      "publisher": "General Reasoning",
+      "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Unabhängiger Bericht zur Relic-Veröffentlichung",
+      "publisher": "ExplainX",
+      "url": "https://explainx.ai/blog/relic-y2k-20b-chat-general-reasoning-open-model-knowledge-cutoff-1999-december-2026",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "quellen-pruefen-zitieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "timeh2o-v1-zeitreihen-prognose-analyse"
+  ]
+}

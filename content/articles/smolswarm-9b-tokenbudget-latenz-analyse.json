@@ -1,0 +1,108 @@
+{
+  "slug": "smolswarm-9b-tokenbudget-latenz-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SmolSwarm-9B: Was Parallelität wirklich kostet",
+  "dek": "Das gemeinsame Board kann Arbeit verteilen, braucht aber zusätzliche Token. Simulierte Latenz und reale Antwortzeit gehören in getrennte Vergleiche.",
+  "published": "2026-12-18T13:32:00+01:00",
+  "modified": "2026-12-18T13:32:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SmolSwarm-9B",
+    "Hugging Face",
+    "Tokenbudget",
+    "Latenzmessung"
+  ],
+  "key_takeaways": [
+    "Das Tokenbudget umfasst auch die Nachrichten aller Instanzen. [1]",
+    "Rekonstruierte Latenz ist keine reale Server-Wandzeit. [1] [2]",
+    "Parallelität und Qualität der tatsächlich ausgelieferten Antwort zusammen messen."
+  ],
+  "hero": {
+    "alt": "Vier schematische Arbeitsverläufe haben unterschiedliche Längen und teilweise Abhängigkeiten.",
+    "caption": "Vier schematische Arbeitsverläufe haben unterschiedliche Längen und teilweise Abhängigkeiten.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SmolSwarm-9B wurde auf Zusammenarbeit über ein gemeinsames Nachrichtenboard nachtrainiert. Hugging Face zählt in seinen Auswertungen die Ausgabetoken aller Instanzen einschließlich ihrer Nachrichten. Die angegebene Latenz rekonstruiert einen Abhängigkeitspfad mit festen Inferenzraten. Für den Betrieb muss ein Team zusätzlich reale Wartezeit, Gesamttoken und Qualität der ausgelieferten Antwort bei gleicher Aufgabe messen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Board ist Teil des Systems"
+    },
+    {
+      "t": "p",
+      "x": "SmolSwarm-9B ist ein nachtrainiertes Qwen3.5-9B. Der Anbieter beschreibt eine Umgebung, in der mehrere Instanzen dieselbe Aufgabe erhalten und auf ein gemeinsames Nachrichtenboard zugreifen. Ein Download der Gewichte liefert zunächst den Modellcheckpoint. Die Umgebung, in der Nachrichten ausgetauscht, gelesen und in spätere Antworten übernommen werden, ist ein eigener Teil des dokumentierten Versuchs. Eine einzelne Modellanfrage bildet ihn nicht nach. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Hauptfrage für den Betrieb lautet, ob Kommunikation tatsächlich Arbeit spart. Wenn zwei Instanzen unterschiedliche Lösungswege prüfen, kann ein kurzer Hinweis unnütze Wiederholung vermeiden. Wenn alle dieselbe Rechnung teilen und die anderen nur zustimmen, entstehen Token ohne zusätzliche Prüfung. Der Blog misst deshalb auch Verhalten auf dem Board, etwa wie viele Instanzen nie posten. Eine höhere Zahl von Nachrichten ist für sich kein Erfolg: Sie kann Zusammenarbeit, Wiederholung oder bloßes Kopieren bedeuten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Rechenbudget und Wartezeit sind verschiedene Dinge"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face summiert die Ausgabetoken aller Instanzen einschließlich ihrer Kommunikation. Der Vergleich mit einem einzelnen Lauf kann dasselbe Gesamtbudget bekommen. Ein einzelner Lauf nutzt diese Token hintereinander, während mehrere Instanzen sich Arbeit zeitlich teilen können. Wenn sie aber auf eine Nachricht warten, wächst die Kette abhängiger Arbeit. Deshalb darf man die ideale Latenz nicht aus Gesamtzahl geteilt durch Teamgröße ableiten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die ausgewiesene abgeleitete Latenz setzt der Blog 15.000 Eingabetoken pro Sekunde für Prefill und 50 Ausgabetoken pro Sekunde für Decode an. Die gemessenen Werkzeuglaufzeiten bleiben in der Rekonstruktion erhalten. Jede Instanz hat dabei eine eigene Uhr; die längste Kette abhängiger Arbeit entscheidet. Auf AoPS-400 nennt die Modellkarte 10,5 Minuten für das Viererteam und 25,8 Minuten für den budgetangepassten Einzelversuch. Das sind rekonstruierte Werte, keine Prognose derselben Minuten auf einem anderen Server. Warteschlangen und wechselnde Auslastung sind nicht Teil dieser Gegenüberstellung. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Messung unter echter Last"
+    },
+    {
+      "t": "p",
+      "x": "Ein aussagekräftiger Versuch vergleicht mindestens eine einzelne Instanz und das Team beim gleichen Aufgabenbestand. Modellstand, Budget, Erfolgskriterium und die maximale erlaubte Zeit bleiben fest. Gemessen werden erzeugte Token über alle Instanzen, Beginn und Ende aus Sicht des Aufrufers sowie der Anteil der Aufgaben mit verwertbarer Antwort. Beim Team bleiben Nachrichten und abschließende Antworten in der Auswertung unterscheidbar. So zeigt sich, ob zusätzliche Kommunikation die Lösung verbessert oder nur mehr Ausgabe produziert."
+    },
+    {
+      "t": "p",
+      "x": "Dazu passen einzelne und gleichzeitig eintreffende Anfragen. Bei niedriger Last können mehrere Instanzen wirklich parallel laufen; bei einem voll ausgelasteten Rechner können sie sich gegenseitig Zeit wegnehmen. Die Auswertung weist deshalb sowohl mittlere Zeiten als auch langsamere Fälle aus. Wer später nur eine Antwort ausliefert, legt außerdem offen, welche Auswahlregel diese Antwort bestimmt. Der niedrigste mittlere Zeitwert hilft nicht, wenn die langsamsten Fälle das eigentliche Problem für die Nutzer sind."
+    },
+    {
+      "t": "p",
+      "x": "Für eine kleine Nachrechnung bietet sich die Trennung zwischen Kommunikation und Lösungstext an. Wenn das Team mehr interne Nachrichten erzeugt, aber weniger erneute Bearbeitungen braucht, kann der Gesamtaufwand trotzdem sinken. Wenn mit steigender Last hauptsächlich die Wartezeit wächst, testet man zuerst weniger gleichzeitige Fälle, bevor man den Checkpoint wechselt. Die Gründe lassen sich nur unterscheiden, wenn die Zähler je Lauf erfasst werden."
+    },
+    {
+      "t": "h2",
+      "x": "Wo der Versuch enden sollte"
+    },
+    {
+      "t": "p",
+      "x": "Die öffentlichen Gewichte unter Apache 2.0 und die Angaben zur Versuchsumgebung erlauben einen eigenen Vergleich. In den geprüften Quellen ist kein API-Preis für diesen Modellcheckpoint ausgewiesen. Die Kosten pro geeigneter Antwort lassen sich erst mit dem eigenen Laufzeitaufwand, den ausgegebenen Token und der Erfolgsquote beurteilen. Der Anbieterversuch liefert einen Anhaltspunkt, aber die Freigabe hängt an der passenden Last und Ausgaberegel. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SmolSwarm: Training und Auswertung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "SmolSwarm-9B: Modellkarte",
+      "publisher": "HuggingFaceSwarms",
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "SmolSwarm: Projekt-Repository",
+      "publisher": "Hugging Face",
+      "url": "https://github.com/huggingface/smol-swarm",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "kosten-latenz-tuning",
+    "kosten-pro-aufgabe-messen"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "smolswarm-9b-team-metrik-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SmolSwarm-9B: Was die 76 Prozent im Team messen",
+  "dek": "Vier trainierte Instanzen erzielen im Anbieter-Eval 76,0 Prozent Team@4. Die Metrik mittelt einzelne Antworten, statt eine Teamantwort zu wählen.",
+  "published": "2026-12-18T13:32:00+01:00",
+  "modified": "2026-12-18T13:32:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SmolSwarm-9B",
+    "Hugging Face",
+    "Team@4",
+    "Mathematik-Evaluation"
+  ],
+  "key_takeaways": [
+    "Team@4 mittelt individuelle Beiträge, nicht die Mehrheit des Teams. [1] [2] [3]",
+    "76,0 gegen 67,7 Prozent ist der Vergleich zweier Viererteams auf AoPS-400. [2]",
+    "Den separaten Vergleich von vier mit 16 Instanzen nicht in dieselbe Auswertung mischen. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Die Grafik zeigt die Anbieterwerte der beiden Viererteams auf AoPS-400.",
+    "caption": "Die Grafik zeigt die Anbieterwerte der beiden Viererteams auf AoPS-400.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Hugging Face meldet auf AoPS-400 für vier SmolSwarm-9B-Instanzen 76,0 Prozent Team@4, gegenüber 67,7 Prozent bei vier Instanzen des unveränderten Qwen3.5-9B. Team@4 mittelt die individuellen Antworten eines kommunizierenden Teams. Es zählt weder Mehrheitsentscheidungen noch den besten Einzelfall. Der Wert misst Wettbewerbsaufgaben aus Mathematik, nicht die Verlässlichkeit anderer Aufgaben oder eines gehosteten Dienstes. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Aufgabe, vier Antworten"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem klassischen Mehrheitsentscheid bearbeitet jede Instanz die Aufgabe unabhängig. Die häufigste Antwort wird ausgewählt und erst dann bewertet. Im veröffentlichten SmolSwarm-Versuch arbeiten vier Instanzen mit Zugriff auf ein gemeinsames Nachrichtenboard. Jede reicht am Ende ihre eigene Antwort ein. Wenn drei richtig liegen und eine falsch, ergibt das für diese Aufgabe in der Team-Metrik rechnerisch 75 Prozent. Ein Mehrheitsverfahren könnte dieselbe Aufgabe dagegen als vollständig richtig zählen. Der Unterschied entsteht durch die Frage, die der Messwert beantwortet. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Beispiel zeigt, weshalb die 76 Prozent nicht als Anteil gelöster Aufgaben eines Systems mit einer einzelnen Endantwort gelesen werden sollten. Der Wert beschreibt, wie oft ein einzelnes Teammitglied im Mittel richtig antwortet. Für ein Produkt, das dem Nutzer nur eine Antwort zeigt, braucht es eine Auswahlregel und eine gesonderte Prüfung dieser endgültigen Antworten. Die Auswahl kann in dieselbe Richtung weisen wie der Mittelwert, muss es aber nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Was sich mit den 67,7 Prozent vergleichen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte zeigt eine Tabelle für AoPS-400, in der sowohl der trainierte Checkpoint als auch das unveränderte Qwen3.5-9B in einem Viererteam gemessen werden. Dort stehen 76,0 und 67,7 Prozent. Die Differenz beträgt 8,3 Prozentpunkte. Das ist der passende Zahlenvergleich für diese Frage. Für SmallMath-600 nennt dieselbe Tabelle 85,2 gegen 80,5 Prozent. Die Autoren berichten, dass auf AoPS-Aufgaben trainiert wurde, und bewerten SmallMath separat. Das ist eine weitere Beobachtung aus Wettbewerbs-Mathematik, keine Prüfung völlig anderer Domänen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Kurve, in der vier trainierte Instanzen mit 16 unveränderten Instanzen verglichen werden, stammt laut Modellkarte aus einem separaten Lauf mit unterschiedlichen Teamgrößen. Die Punkte für vier Instanzen weichen deshalb leicht von der Haupttabelle ab. Wer Tokenaufwand und Teamgröße vergleicht, muss die zusammengehörigen Werte aus dieser Kurve verwenden. Wer den Effekt im Viererteam beschreibt, bleibt bei 76,0 gegen 67,7. Die Übernahme eines Punktes aus jeder Grafik würde einen Vergleich erzeugen, der so nicht gemessen wurde. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein eigener Versuch braucht eine feste Ausgaberegel"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann zunächst dieselben Aufgaben jeweils als Einzelversuch, mit vier voneinander getrennten Antworten und mit einem gemeinsamen Board ausführen. Dokumentiert werden Modellrevision, Laufzeitgrenzen und das gesamte Ausgabetokenbudget. Wenn eine gemeinsame Antwort erforderlich ist, wird die Auswahlregel vor dem ersten Lauf festgelegt. Wer nachträglich aus vier Antworten immer die richtige herausgreift, misst einen Vorteil, der im späteren Betrieb ohne ein externes Lösungswissen nicht vorhanden ist. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Protokoll gehören auch Fälle, in denen mehrere Instanzen dieselbe falsche Idee übernehmen. Vier identische Begründungen sind kein Beleg für vier unabhängige Prüfungen. Ein kleiner zweiter Satz mit Fragen, die sich auf verschiedene Arten lösen lassen, kann zeigen, ob eine geteilte Nachricht zu einer anderen Herleitung führt. Diese Prüfung macht aus einer Zahl noch keinen allgemeinen Nachweis, liefert aber einen besseren Hinweis auf den Nutzen der Zusammenarbeit."
+    },
+    {
+      "t": "p",
+      "x": "Für Vergleiche zwischen zwei Teams sollte außerdem die Zahl der zuerst ausgewerteten und der unbewertbaren Antworten offengelegt werden. Es macht einen Unterschied, ob ein Zeitlimit zum Verlust eines einzelnen Teambeitrags führt oder ob eine ganze Aufgabe aus der Rechnung fällt. Genau dafür hilft eine Liste je Aufgabe mit den Ergebnissen der vier Instanzen und gegebenenfalls der ausgelieferten Antwort. Sie ist leichter nachzuprüfen als ein nachträglich geglätteter Mittelwert."
+    },
+    {
+      "t": "h2",
+      "x": "Wofür der Anbieterwert taugt"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahl macht den Viererteamvergleich auf dem benannten Mathetest greifbar. Sie trägt keine Auskunft über die endgültige Antwort in einem anders aufgebauten System. Dafür sind ein eigener Test und eine Auswertung der tatsächlich ausgelieferten Antworten nötig. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SmolSwarm: Training und Auswertung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "SmolSwarm-9B: Modellkarte",
+      "publisher": "HuggingFaceSwarms",
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "SmolSwarm: Dokumentation der Auswertung",
+      "publisher": "Hugging Face",
+      "url": "https://github.com/huggingface/smol-swarm/blob/main/evaluation/README.md",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "cumath-numina-hard-guess-analyse",
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
