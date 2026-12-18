@@ -1,0 +1,134 @@
+{
+  "slug": "streamduo-video-erinnerung-bilddetails-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "StreamDuo: Was aus dem Videogedächtnis fällt",
+  "dek": "StreamDuo behält aktuelle Bilder und verdichtet ältere Szenen zu Text. Das hilft bei Rückfragen, kann aber später wichtige Bilddetails kosten.",
+  "published": "2026-12-18T18:29:02+01:00",
+  "modified": "2026-12-18T18:29:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "StreamDuo",
+    "PolyU VCLab",
+    "Videoverständnis",
+    "Gedächtnis"
+  ],
+  "key_takeaways": [
+    "Aktuelle Bilder und alte Beschreibungen sind getrennte Eingaben. [1]",
+    "Ohne ältere Originalbilder lassen sich ausgelassene Details nicht zurückholen. [1]",
+    "Modellgewichte, Code und Daten getrennt lizenzieren und prüfen. [2] [5] [6]"
+  ],
+  "hero": {
+    "alt": "Die Grafik zeigt alte Szenen als Beschreibungen und die jüngsten Bilder als Bildeingabe.",
+    "caption": "Die Grafik zeigt alte Szenen als Beschreibungen und die jüngsten Bilder als Bildeingabe.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "StreamDuo kombiniert vier jüngste Videobilder mit knappen Beschreibungen älterer Szenen. So kann es vergangene Ereignisse berücksichtigen, ohne alle früheren Bilder in die aktuelle Frage einzubauen. Wenn die Beschreibung ein später wichtiges Detail auslässt, kann das Modell es nicht aus den entfernten Bildern zurückholen. Die Autoren veröffentlichen zwei Qwen3-VL-Varianten, kein System zur Videogenerierung. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Wege vom Video zur Antwort"
+    },
+    {
+      "t": "p",
+      "x": "Ein Videostrom hat kein praktisches Ende, auf das die Anwendung mit jeder Frage warten kann. StreamDuo arbeitet mit dem Teil des Videos, der zum Fragezeitpunkt bereits sichtbar war. Die Bilder der jüngsten Sekunden bleiben als Bildeingabe erhalten. Ältere Abschnitte werden für das Gedächtnis in einzelne Beschreibungen überführt. Im Aufbau des Papers liest das Antwortmodell vier aktuelle Bilder und Beschreibungen, für die bis zu 16 frühere Bilder verwendet wurden. Das ist ein Versuchsaufbau, keine Obergrenze für alle denkbaren Streaming-Anwendungen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren erstellen die Beschreibungen je Ausschnitt unabhängig voneinander. Dadurch wird ein früher Fehler nicht automatisch als Textvorgabe in die Beschreibung des nächsten Ausschnitts kopiert. Frühe Beschreibungen lassen sich für spätere Fragen wiederverwenden. Das verhindert jedoch nicht, dass eine Beschreibung selbst falsch ist oder etwas weglässt, das in diesem Moment unauffällig wirkt. Der Kanal speichert eine Deutung der Szene und nicht die ursprünglichen Bildpunkte. Das kann nützlich sein, macht die Herkunft eines Details aber wichtiger. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was beim Training getrennt wird"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper trennt zwei Lehreransichten. Eine sieht nur die jüngsten Bilder, die andere nur die Beschreibungen früherer Szenen. Je nach Frage und verfügbarer Evidenz liefert eine oder liefern beide Ansichten das Trainingssignal für ein gemeinsames Modell. Das auslieferbare Modell beantwortet Fragen mit der Kombination aus aktuellen Bildern und beschriebener Historie. Für Leserinnen und Leser ist der Unterschied wichtig: Zwei Lehrer im Training bedeuten nicht zwei gleichzeitig antwortende Modelle im Betrieb. Die vollständigen 4B- und 8B-Gewichte gehen auf Qwen3-VL-4B-Instruct und Qwen3-VL-8B-Instruct zurück. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein einfacher Praxistest zeigt das Problem. Im ersten Teil eines Videos steht ein Messgerät kurz auf einem Tisch. Später wird nach einer kleinen Anzeige auf seiner Rückseite gefragt. Wenn die ältere Beschreibung nur Gerät und Tisch erwähnt, kann das Modell keine abgesicherte Zahl liefern. Der Test ist damit etwas anderes als eine Frage danach, ob irgendwann ein Gerät im Bild war. Die Forscher zeigen dieselbe Art Abhängigkeit im Paper mit einer ausgetauschten Objektbezeichnung: Die Antwort kippt, obwohl die aktuellen Bilder gleich bleiben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Offene Gewichte sind ein Teil der Veröffentlichung"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt listet BF16-Gewichte als Safetensors, rund 8,3 GiB für 4B und 16,3 GiB für 8B. Beide Modell-Repositories sind ohne Zugangsfreigabe zu finden und tragen eigene Apache-2.0-Lizenzdateien; für den Projektcode nennt das Team MIT. Das Projekt weist bei Daten und Medien auf die Bedingungen der Drittanbieter hin. Die 56.081 Trainingsfragen liegen laut Projekt getrennt von den Videos vor. Eine Modelllizenz beantwortet daher nicht, welche Originalaufnahmen man für einen eigenen Fall verwenden oder veröffentlichen darf. [2] [3] [4] [5] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Betriebsversuch sollten Fragen zur aktuellen Szene und zur älteren Erinnerung getrennt sein. Dazu gehören bewusst unlösbare Fragen, bei denen die Information im Zeitfenster fehlt. Wer eine visuelle Entscheidung später belegen muss, sollte den Originalausschnitt nach eigenen Aufbewahrungsregeln zugänglich halten und die Antwort anhand der Aufnahme prüfen. Ein Modell, das eine plausible Erinnerung formuliert, ist noch kein Archiv."
+    },
+    {
+      "t": "p",
+      "x": "Wer die Veröffentlichung einordnet, sollte auch die Quellenzeiten auseinanderhalten: Die vollständigen Gewichts-Commits sind vom 15. Dezember. Der arXiv-Versionsverlauf nennt den 16. Dezember für die Einreichung und erste Fassung. Eine genaue öffentliche Freischaltzeit folgt daraus nicht. [1] [7] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Eine sinnvolle Prüfung setzt außerdem voraus, dass das System offenlegt, welche Quelle es verwendet: ein aktuelles Bild, eine alte Beschreibung oder keine davon. Der neuartige Teil ist die Aufteilung dieser Eingaben. Die Grenze folgt aus derselben Entscheidung: Eine knappe Erinnerung ist leicht mitzunehmen, aber sie kann ein später relevantes Detail nicht mehr herbeizaubern. Für einen produktiven Einsatz zählt deshalb auch, ob das System Unsicherheit rechtzeitig anzeigt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "StreamDuo: Paper, Tabellen und Grenzen",
+      "publisher": "Chen, Zhang, Qi und Zhang",
+      "url": "https://arxiv.org/html/2612.26075",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StreamDuo: Code, Checkpoints und Daten",
+      "publisher": "PolyU VCLab",
+      "url": "https://github.com/PolyU-VCLab/StreamDuo",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StreamDuo-4B: Gewichtsmetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/VCLab-PolyU/StreamDuo-4B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StreamDuo-8B: Gewichtsmetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/VCLab-PolyU/StreamDuo-8B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StreamDuo-4B: Apache-2.0-Lizenz",
+      "publisher": "PolyU VCLab",
+      "url": "https://huggingface.co/VCLab-PolyU/StreamDuo-4B/blob/main/LICENSE",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StreamDuo-8B: Apache-2.0-Lizenz",
+      "publisher": "PolyU VCLab",
+      "url": "https://huggingface.co/VCLab-PolyU/StreamDuo-8B/blob/main/LICENSE",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StreamDuo-4B: Commit-Verlauf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/VCLab-PolyU/StreamDuo-4B/commits/main",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StreamDuo-8B: Commit-Verlauf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/VCLab-PolyU/StreamDuo-8B/commits/main",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "video-ki",
+    "gemini-helium-pdf-video-kontext-analyse",
+    "offene-gewichte-vs-open-source"
+  ]
+}
