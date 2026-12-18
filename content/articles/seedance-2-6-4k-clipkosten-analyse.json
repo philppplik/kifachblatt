@@ -1,0 +1,104 @@
+{
+  "slug": "seedance-2-6-4k-clipkosten-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Seedance 2.6: Warum 4K trotz niedrigerem Satz mehr kostet",
+  "dek": "Bei BytePlus ist der Tokenpreis für 4K niedriger als für 1080p. Für die Cliprechnung zählen aber Pixel, Videodauer, Referenzvideo und Mindestverbrauch.",
+  "published": "2026-12-18T15:28:16+01:00",
+  "modified": "2026-12-18T15:28:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Seedance 2.6",
+    "BytePlus",
+    "4K",
+    "API-Kosten"
+  ],
+  "key_takeaways": [
+    "4K kostet im BytePlus-Beispiel pro Clip mehr, obwohl der Satz pro Million Tokens niedriger ist. [1]",
+    "Mit Eingangsvideo zählen Eingangsdauer und Mindestverbrauch. [1]",
+    "BytePlus USD und Beijing Yuan als getrennte Katalogangaben behandeln. [1] [3]"
+  ],
+  "hero": {
+    "alt": "BytePlus-Schätzungen für fünf Sekunden in 16:9 ohne Videoeingabe: 3,110 Dollar bei 1080p und 5,054 Dollar bei 4K.",
+    "caption": "BytePlus-Schätzungen für fünf Sekunden in 16:9 ohne Videoeingabe: 3,110 Dollar bei 1080p und 5,054 Dollar bei 4K.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei BytePlus kostet Seedance 2.6 ohne Videoeingabe pro Million Tokens 12,80 US-Dollar für 1080p und 5,20 für 4K. Ein gleich langer 4K-Clip kostet trotzdem mehr, weil viermal so viele Pixel in die Rechnung eingehen. Mit Referenzvideo gelten andere Sätze, die Eingabedauer zählt mit, und ein Mindestverbrauch kann greifen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Million Tokens ist nicht der fertige Clip"
+    },
+    {
+      "t": "p",
+      "x": "Die Preistabelle für die Standardversion `dreamina-seedance-2-6-261215` unterscheidet zwei Fälle. Ohne Video in der Eingabe stehen für 720p, 1080p und 4K der Reihe nach 11,70, 12,80 und 5,20 US-Dollar je Million Tokens. Mit Video in der Eingabe sind es 7,00, 7,70 und 3,20 US-Dollar. Die Rollen der Tabellen sind im offiziellen Markdown ausdrücklich überschrieben. „Ohne Video“ schließt Bildreferenzen nicht begrifflich aus; gezählt wird in dieser Unterscheidung, ob ein Video eingeht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Preisformel multipliziert die geschätzte Tokenmenge mit dem jeweiligen Satz. Für diese Menge rechnet BytePlus Eingabevideodauer plus Ausgabevideodauer, multipliziert mit Ausgabebreite, Ausgabehöhe und Bildrate und geteilt durch 1024. Bei einem 16:9-Clip misst 1080p nach der API-Tabelle 1920 mal 1080 Pixel, 4K dagegen 3840 mal 2160. Bei gleicher Dauer und Bildrate vervierfacht sich damit die geschätzte Menge. Der geringere 4K-Satz reicht nicht, um diesen Faktor auszugleichen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Beispielrechnung sichtbar macht"
+    },
+    {
+      "t": "p",
+      "x": "BytePlus nennt für fünf Sekunden in 16:9 ohne Videoeingabe geschätzte Clippreise von 1,264 Dollar in 720p, 3,110 Dollar in 1080p und 5,054 Dollar in 4K. Der letzte Preis liegt im Beispiel rund 63 Prozent über 1080p. Die Zahlen sind Anbieterbeispiele, keine abgerechneten Testclips und keine Zusage für andere Seitenverhältnisse. Eine andere Länge verändert den Verbrauch. Die Abrechnung richtet sich laut BytePlus nach den tatsächlich ausgewiesenen `usage.completion_tokens`. Fehlgeschlagene Generierungen werden nach der Preisregel nicht berechnet. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei vorhandenem Eingangsvideo kommt dessen Länge zur Ausgabedauer. Die Dokumentation nennt außerdem einen Mindestverbrauch, der von Auflösung, Seitenverhältnis und Ausgabedauer abhängt. So kann der nominell günstigere Satz trotzdem zu einer höheren Cliprechnung führen. Im Anbieterbeispiel mit fünf Sekunden Ausgabe und zwischen zwei und 30 Sekunden Eingangsvideo nennt BytePlus für 1080p eine Spanne von 3,368 bis 13,098 Dollar. Auch mehrere verworfene, aber erfolgreich erzeugte Clips bleiben etwas anderes als technisch fehlgeschlagene Aufträge. Für den Produktionspreis sollten sie nicht aus der Rechnung fallen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Modellwechsel und Region nicht vermischen"
+    },
+    {
+      "t": "p",
+      "x": "Die entsprechenden BytePlus-Sätze für Seedance 2.5 ohne Videoeingabe betragen 10,70, 11,70 und 4,70 Dollar, mit Videoeingabe 6,40, 7,00 und 2,90 Dollar. Das sind die derzeit gelisteten Sätze zweier Standardmodelle und kein Beleg, dass BytePlus den Preis von 2.5 erhöht hat. Ein Umstieg lohnt sich wirtschaftlich erst, wenn ein neues Modell am Ende mehr brauchbare Clips pro Budget liefert. Ohne eigene Qualitätsmessung lassen sich die Listenpreise vergleichen, aber keine Mehrkosten pro brauchbarem Ergebnis versprechen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Beijing-Katalog von Volcano Engine ist eine separate Preisauskunft für `doubao-seedance-2-6-261215`. Dort stehen für 720p, 1080p und 4K 70, 77 und 31 Yuan je Million Tokens. Diese Katalogangaben sollte man weder als BytePlus-Dollarpreise lesen noch ohne Prüfung der dortigen Preisbedingungen auf jeden Eingabefall übertragen. Die bereits gelisteten Flash-Zeilen sind ebenfalls keine buchbare Standardalternative: Bei BytePlus stehen Aufrufe für diese Variante laut API-Referenz noch aus. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Aktivierungsvoraussetzung ist ein anderer Posten: Ein Guthaben oder eine vorhandene Quote sagt nichts darüber, wie viele bearbeitete Clips daraus tatsächlich entstehen. Für ein Angebot sind belegter Verbrauch und eigene Abnahmekriterien aussagekräftiger als ein pauschaler Betrag pro Versuch. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer ein Produktionsbudget plant, sollte für jeden tatsächlich benutzten Modus Dauer, Auflösung und Referenztyp getrennt ansetzen und den Verbrauch der ersten abgeschlossenen Versuche dagegenhalten. Dazu gehört ein zweiter Wert: Wie viele erzeugte Clips mussten verworfen werden, bevor einer die Abnahme bestand? Ein günstiger Millionensatz hilft wenig, wenn mehrere Fassungen nötig sind oder ein Ausgabeformat nachbearbeitet werden muss. Die wichtige Zahl ist deshalb der Preis je abgenommenem Clip, nicht der niedrigste Wert in der Tabelle."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ModelArk: Preise und Abrechnung",
+      "publisher": "BytePlus",
+      "url": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ModelArk: API-Referenz für Videogenerierung",
+      "publisher": "BytePlus",
+      "url": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Volcano Engine: Modellkatalog Beijing",
+      "publisher": "Volcano Engine",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "kosten-pro-aufgabe-messen",
+    "inferenz-und-kosten-verstehen",
+    "kling-4-5-preview-draft-kosten-pipeline-analyse"
+  ]
+}
