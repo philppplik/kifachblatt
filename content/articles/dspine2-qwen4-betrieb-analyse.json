@@ -1,0 +1,120 @@
+{
+  "slug": "dspine2-qwen4-betrieb-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "DSpine2: Warum der Entwurf nicht allein läuft",
+  "dek": "Der 0,6B-Checkpoint ergänzt ein bestimmtes Qwen4-Zielmodell. Vor dem Einsatz zählen die passende Modellrevision, der Plugin-Stand und Speicher unter Last.",
+  "published": "2026-12-18T08:30:00+01:00",
+  "modified": "2026-12-18T08:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DSpine2",
+    "Qwen4",
+    "SGLang",
+    "Inferenzbetrieb"
+  ],
+  "key_takeaways": [
+    "DSpine2-b8 ergänzt Qwen4-35B-A3B-FP8, es ersetzt das Zielmodell nicht. [1]",
+    "Die 1,22 GB bezeichnen die Gewichtsdatei des Entwurfs. [2]",
+    "Für diesen Checkpoint gilt der dokumentierte SGLang-Pfad, nicht jede DSpine-Integration. [1] [4]"
+  ],
+  "hero": {
+    "alt": "Zwei unterschiedliche Modelle übernehmen Entwurf und Prüfung.",
+    "caption": "Zwei unterschiedliche Modelle übernehmen Entwurf und Prüfung.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Tencent veröffentlicht DSpine2 als Entwurfscheckpoint, nicht als eigenständiges Basismodell oder gehosteten Chatdienst. Der dokumentierte Betrieb verbindet das 0,6B-Modell mit Qwen4-35B-A3B-FP8 und einem fest angegebenen SGLang-Plugin-Stand. Die 1,22 GB der Gewichtsdatei beschreiben den Download. Für die Abnahme zählen Speicher und Verhalten der vollständigen Kombination auf der vorgesehenen Hardware. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Modelle mit verschiedenen Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "Auf der Modellkarte heißt der Tencent-Checkpoint `tencent/Qwen4-35B-A3B-DSpine2-b8`. Der Schnellstart führt daneben `Qwen/Qwen4-35B-A3B-FP8` als eigenes Zielmodell. Dieser Unterschied ist für die Praxis wichtiger als die Größe der Gewichtsdatei: Der erste Checkpoint schlägt Token vor, der zweite entscheidet, welche davon verwendet werden. Wer den Entwurf in einer Liste auswählt, als könne er das Zielmodell ersetzen, testet nicht mehr das dokumentierte System. Der Download lässt sich also nicht als kleine, allein lauffähige Qwen4-Variante einordnen. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt, dass der Entwerfer auf Zustände des Zielmodells zurückgreift. Genannt werden der KV-Cache der sparsamen Aufmerksamkeit und zusätzliche Informationen aus Gated-DeltaNet-Zuständen. Das liefert einen konkreten Grund, Kompatibilität nicht allein aus Namen oder Parameterzahl abzuleiten. Ein anderes Modell mit ähnlicher Größe ist kein belegtes Ziel. Ebenso ist eine andere Quantisierung nicht schon dadurch freigegeben, dass der Familienname stimmt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Repository wirklich belegt"
+    },
+    {
+      "t": "p",
+      "x": "Als Einstieg dokumentiert Tencent Python ab 3.11, eine CUDA-GPU mit FP8-Unterstützung und ein Plugin auf einem bestimmten Commit. Die Karte nennt SGLang 1.0.0 für diesen Pfad und zeigt Einstellungen für Ein- und Mehr-GPU-Betrieb. Das allgemeine DSpine-Repository zeigt daneben Beispiele für andere Ziele und Laufzeiten. Aus diesen älteren Beispielen ergibt sich kein Nachweis, dass der neue Checkpoint auf demselben Weg mit vLLM oder MLX läuft. Für eine erste Abnahme ist die aktuelle DSpine2-Modellkarte der Bezugspunkt, nicht eine allgemeine Überschrift zu DSpine. [1] [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Für ein Team ist der nächste Schritt eine kleine Inventarliste. Darauf stehen beide Modellrevisionen, die Runtime und deren Abhängigkeiten, GPU und Treiber sowie die maximale gleichzeitige Last und die vorgesehene Kontextlänge. Das Beispiel der Modellkarte verwendet externen Modellcode. Vor einem Lauf sollte das Team den geprüften Codezustand und die freigegebenen Abhängigkeiten erfassen. Ein Versuch mit öffentlichen Testdaten genügt für die erste Funktionsprobe; echte Nutzereingaben sind dafür nicht nötig. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Datei, Arbeitsspeicher und Auslastung getrennt halten"
+    },
+    {
+      "t": "p",
+      "x": "Die Dateiübersicht nennt 1,22 GB für die Safetensors-Datei des Entwurfs. Das ist die Größe des herunterzuladenden Gewichtsartefakts. Im Betrieb kommt das Zielmodell hinzu, dazu Speicher für Zustände laufender Anfragen und die Runtime. Eine genaue Obergrenze für einen bestimmten Rechner folgt aus der Datei allein nicht. Das Team sollte zuerst einen erfolgreichen Start mit kleinem Kontext dokumentieren und dann Kontext und Parallelität getrennt erhöhen. So lässt sich erkennen, ob eine einzige lange Anfrage oder erst mehrere gleichzeitige Anfragen die Konfiguration an ihre Grenzen bringen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Downloadseite nennt Apache 2.0 für den Entwurf und weist keinen von Hugging Face bereitgestellten Inferenzanbieter aus. Im geprüften Veröffentlichungsumfang ist daher kein API-Preis dokumentiert. Das bedeutet weder kostenlose Rechenleistung noch einen verfügbaren Dienst. Für die Kalkulation zählen eigene Geräte oder Mietkosten, die erwartete Nutzung und der Aufwand, zwei Modellstände zusammen zu betreiben. Bei einer Laborkonfiguration mit geringer Auslastung kann dieser Aufwand schwerer wiegen als ein möglicher Zeitgewinn. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Betriebsteam kann die Ergebnisse in zwei Zeilen abnehmen: erst das Paar aus Ziel und Entwerfer mit dem erwarteten Ausgabeformat, dann dasselbe Paar unter der vorgesehenen Last. Ein Fehler beim Laden lässt sich so von einem Engpass im laufenden Dienst unterscheiden. Eine funktionierende Installation ersetzt die zweite Zeile nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Die kleinste sinnvolle Freigabe"
+    },
+    {
+      "t": "p",
+      "x": "Zuerst die exakte Kombination zum Laufen bringen und eine kleine Menge gültiger Antworten bestätigen. Danach getrennt messen, wie sie sich bei längeren Eingaben und gleichzeitigen Anfragen verhält. Eine Betriebsfreigabe kann zunächst nur für die tatsächlich geprüften Revisionen und Lastgrenzen gelten. Wenn schon diese enge Kombination den Einsatz nicht trägt, ist der Entwurfsdownload zwar verfügbar, aber keine belastbare Lösung für diesen Dienst. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DSpine2-b8: Modellkarte",
+      "publisher": "Tencent",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Gewichtsdatei des DSpine2-b8-Checkpoints",
+      "publisher": "Tencent",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/tree/main",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Qwen4-35B-A3B-FP8: Modellkarte des Zielmodells",
+      "publisher": "Qwen",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "DSpine: in der Modellkarte genannter Commit",
+      "publisher": "Tencent",
+      "url": "https://github.com/Tencent/DSpine/tree/eeca6fc78f8fa7ef184bda90a2d478ed6db0733c",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "DSpine: Code-Repository",
+      "publisher": "Tencent",
+      "url": "https://github.com/Tencent/DSpine",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "qwen4-35b-a3b-analyse",
+    "inferenz-server-betrieb",
+    "mistral-5-preview-moe-speicher-analyse"
+  ]
+}
