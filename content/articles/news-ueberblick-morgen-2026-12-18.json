@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-18",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-18T06:40:00+01:00",
+  "modified": "2026-12-18T06:40:00+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "publisher": "arXiv; Jin Hyeon Kim et al. (KAIST; Seoul National University; MAUM.AI; Georgia Institute of Technology; Seoul National University of Science and Technology; University of Texas at Austin; Stanford University; ETH Zurich)",
+      "url": "https://arxiv.org/abs/2612.27404",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Filtered Gumbel Sampling: Accelerating Reproducible Token Selection in Large Language Models",
+      "publisher": "arXiv; Pengwei Xing (Nanyang Technological University)",
+      "url": "https://arxiv.org/abs/2612.26706",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "UE-Edit: Engine-Rendered High-Consistency Pairs for Instruction-Based Video Editing",
+      "publisher": "arXiv; Yangyi Cao et al. (Communication University of China; National University of Singapore)",
+      "url": "https://arxiv.org/abs/2612.21694",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Robotik",
+    "Inferenz",
+    "Video"
+  ],
+  "dek": "Drei Preprints zu Küchenrobotern im Team, zur schnelleren Token-Auswahl in einem GPU-Test und zu gerenderten Trainingspaaren für Videoänderungen.",
+  "key_takeaways": [
+    "Im COOK-E-Preprint lag die mittlere Teameffizienz in 39 von 40 real getesteten Kombinationen aus Sprachmodell als Robotersteuerung, Kommunikationseinstellung und Küchenaufgabe unter der einer allein arbeitenden Person. [1]",
+    "Filtered Gumbel Sampling verkürzte laut Preprint auf einer NVIDIA H100 bei Stapelgröße 128 die gemessene vLLM-Token-Auswahl von 77,28 auf 66,27 Mikrosekunden je Stapel. [2]",
+    "Für Trainingspaare mit 81 Einzelbildern pro Video meldet der UE-Edit-Preprint auf einer NVIDIA RTX 4090 im Mittel 12,47 Sekunden pro Video, gegenüber 558,04 Sekunden für die verglichene VACE-1.3B-Pipeline. [3] Pro Methode gingen 1.000 Videos in den Test ein. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 18. Dezember 2026, 06:35 Uhr CET. Drei Preprints messen die Zusammenarbeit in einer Testküche, [1] die Token-Auswahl von Sprachmodellen [2] und die Produktion von Trainingspaaren für Videoänderungen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "COOK-E-Preprint: Küchenteams meist unter Solo-Vergleich [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Fast alle getesteten Kombinationen unter dem Solo-Vergleich",
+      "x": "Im COOK-E-Preprint lag die mittlere Teameffizienz in 39 von 40 real getesteten Kombinationen aus Sprachmodell als Robotersteuerung, Kommunikationseinstellung und Küchenaufgabe unter der einer allein arbeitenden Person. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Test umfasst fünf Küchenaufgaben mit unterschiedlichen Anforderungen, etwa parallel Canapés zuzubereiten oder Arbeitsschritte für ein Sandwich aufeinander abzustimmen. [1] In der Simulation steuert ein Bildsprachmodell mit einer Zustandsmaschine den menschlichen Partner; im realen Versuch übernehmen Teilnehmende diese Rolle. [1] Die 40 Kombinationen beziehen sich auf die vier im Hauptvergleich getesteten Sprachmodelle, nicht auf sämtliche Versuchsdurchläufe und nicht auf die zusätzlich getesteten Robotikmodelle. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Ausnahme gab es laut Preprint beim Aufräumen mit GPT-6 Astra und eingeschalteter Kommunikation. [1] Über alle fünf Aufgaben und beide Kommunikationseinstellungen hinweg lag aber auch dieses Modell unter dem Solo-Vergleich. [1] Ein von einem Menschen ferngesteuerter Roboter schnitt in derselben Auswertung besser ab als der Solo-Vergleich. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In den realen Versuchen wurden Wartezeiten für Modellantworten mitgezählt; die Roboterarme blieben während der Abfragen aus Sicherheitsgründen stehen. [1] Das Fazit gilt für den verwendeten Aufbau mit fünf Küchenaufgaben und fünf Teilnehmenden, nicht für Küchenroboter allgemein. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "FGS-Preprint: Token-Auswahl im großen Stapel schneller [2]"
+    },
+    {
+      "t": "callout",
+      "title": "Die Messung beginnt bei den berechneten Token-Werten",
+      "x": "Filtered Gumbel Sampling verkürzte laut Preprint auf einer NVIDIA H100 bei Stapelgröße 128 die gemessene vLLM-Token-Auswahl von 77,28 auf 66,27 Mikrosekunden je Stapel. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei dieser Art der Zufallsauswahl erhalten die möglichen nächsten Tokens Zufallswerte, die mit den Modellwerten verrechnet werden. [2] Der Filter berechnet zunächst eine Obergrenze und prüft genauer nur, was noch gewinnen kann. [2] Wenn die kurze Suche keinen Gewinner feststellt, werden alle Kandidaten der Gruppe vollständig berechnet. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Im Vergleich mit der ursprünglichen vLLM-Routine blieben bei 5.120 wiederholten Entscheidungen mit realen Modellausgaben und 2.048 konstruierten knappen Entscheidungen sämtliche gewählten Tokens gleich. [2] Die Vergleiche verwenden jeweils dieselbe Zuordnung der Zufallsziehungen zu den Tokens. [2] Das Ergebnis belegt keine Übereinstimmung mit anderen Bibliotheken bei gleichem Startwert. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Stapelgröße eins war die ursprüngliche vLLM-Routine auf derselben GPU insgesamt etwas schneller. [2] Die Zeitmessung in der Grafik beginnt erst nach der Berechnung der Modellwerte und erfasst nur die Auswahl, nicht die ganze Textgenerierung. [2] Der Gewinn im vollständigen Serverbetrieb bleibt laut Preprint offen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "UE-Edit-Preprint: Trainingspaare aus gerenderten Szenen [3]"
+    },
+    {
+      "t": "callout",
+      "title": "Schnellere Datenerzeugung im Vergleich auf einer RTX 4090",
+      "x": "Für Trainingspaare mit 81 Einzelbildern pro Video meldet der UE-Edit-Preprint auf einer NVIDIA RTX 4090 im Mittel 12,47 Sekunden pro Video, gegenüber 558,04 Sekunden für die verglichene VACE-1.3B-Pipeline. [3] Pro Methode gingen 1.000 Videos in den Test ein. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für das Training besteht ein Beispiel aus Ausgangsvideo, Änderungsanweisung und Zielvideo. [3] Die Forschenden rendern eine Szene und ändern dann gezielt etwa Kamera oder Beleuchtung, während die anderen Einstellungen gleich bleiben. [3] Verglichen wurde die Herstellung solcher Datensätze, nicht die Bearbeitung eines beliebigen Nutzervideos. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Nach Angaben des Teams enthält UE-Edit-410K insgesamt 410.445 solcher Tripel über 41 Szenen und 42 Bearbeitungsarten. [3] Die Vergleichspipeline erstellt dagegen eine Maske für den zu ändernden Bereich und erzeugt damit das Zielvideo. [3] Die im Preprint genannte Beschleunigung um den Faktor 44,8 gilt für den beschriebenen Produktionsvergleich. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Gerenderte Szenen sehen nicht zwangsläufig aus wie echte Aufnahmen. [3] Für den Übertrag auf reale Videos trennt das Team das Lernen des Szenenstils vom Lernen der Bearbeitungsaufgabe und passt das Modell zusätzlich an reale Videos an. [3] Ein Teil der Qualitätsbewertung stammt von einem Bildsprachmodell und ist kein Urteil menschlicher Prüfer. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Waren das echte Küchenversuche oder Simulationen?",
+      "a": "Beides. Das Team testete mit einem simulierten Partner und separat mit realen Teilnehmenden. Die 39 von 40 Kombinationen beziehen sich auf den realen Versuch. [1]"
+    },
+    {
+      "q": "Beschleunigt FGS den gesamten Textgenerator?",
+      "a": "Das ist nicht belegt. Die vLLM-Zeit im Vergleich betrifft nur die Token-Auswahl, und bei Stapelgröße eins war die Referenz etwas schneller. [2]"
+    },
+    {
+      "q": "Ist UE-Edit ein schnellerer Editor für echte Videos?",
+      "a": "Die genannten Zeiten messen die Herstellung von Trainingsdaten in dem beschriebenen Vergleich. Sie messen nicht das Bearbeiten eines beliebigen echten Videos. [3]"
+    }
+  ],
+  "title": "Preprints: Küchenroboter, Token-Auswahl und Video-Edits",
+  "related": [
+    "inferenz-server-betrieb",
+    "video-ki"
+  ],
+  "hero": {
+    "alt": "FGS-Preprint, NVIDIA H100 und Stapelgröße 128: 77,28 Mikrosekunden für die ursprüngliche vLLM-Token-Auswahl gegenüber 66,27 Mikrosekunden mit FGS. Keine Messung des gesamten Decodings. [2]",
+    "caption": "FGS-Preprint, Tabelle 2B: Zeit der vLLM-Token-Auswahl auf einer H100 bei Stapelgröße 128, in Mikrosekunden je Stapel. [2]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
