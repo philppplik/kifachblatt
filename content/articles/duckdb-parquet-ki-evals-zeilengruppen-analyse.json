@@ -1,0 +1,114 @@
+{
+  "slug": "duckdb-parquet-ki-evals-zeilengruppen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "DuckDB und Parquet: Schnellere Auswertung von KI-Tests",
+  "dek": "Selektive Abfragen können Zeilengruppen überspringen. Ob das bei KI-Tests hilft, zeigt ein Vergleich derselben Daten, auch bei einem Lauf über alle Zeilen.",
+  "published": "2026-12-18T07:31:00+01:00",
+  "modified": "2026-12-18T07:31:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DuckDB",
+    "Apache Parquet",
+    "KI-Evaluation",
+    "Datenlayout"
+  ],
+  "key_takeaways": [
+    "DuckDB kann unbenötigte Spalten auslassen. [1]",
+    "Enge Wertebereiche können mehr Zeilengruppen überspringbar machen. [2]",
+    "Die gezielte Abfrage und den Vollscan getrennt messen. [4]"
+  ],
+  "hero": {
+    "alt": "Schematische Zeilengruppen, von denen eine die gesuchte Laufkennung enthält.",
+    "caption": "Schematische Zeilengruppen, von denen eine die gesuchte Laufkennung enthält.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "DuckDB kann beim Lesen von Parquet unbenötigte Spalten auslassen und anhand vorhandener Statistiken ganze Zeilengruppen überspringen. Für wiederkehrende KI-Auswertungen lohnt sich ein Versuch mit sortierten und unsortierten Kopien. Beide müssen dieselben Ergebnisse liefern. Gemessen werden getrennt eine gezielte Abfrage für einen Lauf und die Auswertung über alle Läufe. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine langsame Abfrage ist nicht gleich ein langsamer Eval"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team prüft nach jeder Modelländerung, wie viele Aufgaben in der Kategorie Bildtext fehlschlagen. Im Archiv liegen Ergebnisse vieler Läufe: Laufkennung, Aufgabe, Ergebnis, Dauer und eine lange Antwortspalte. Für die tägliche Frage genügen Kennung, Kategorie und Ergebnis. Dass beim letzten Durchlauf alle Antworten gespeichert wurden, heißt nicht, dass die tägliche Auswertung sie erneut lesen muss. Entscheidend ist, wie die Datei vorliegt und welche Spalten die Abfrage tatsächlich verlangt."
+    },
+    {
+      "t": "p",
+      "x": "Apache Parquet organisiert Zeilen in Gruppen. Innerhalb einer Gruppe liegen die Daten jeder Spalte in eigenen Spaltenblöcken. DuckDB dokumentiert, dass der Leser nur die für eine Abfrage benötigten Spalten aus der Datei liest. Zusätzlich kann er Filter in den Scan übernehmen und geeignete Dateiteile überspringen, wenn vorhandene Statistiken das erlauben. Das sind zwei getrennte Ersparnisse: Die eine lässt lange Antworttexte weg, die andere vermeidet Gruppen, die für den ausgewählten Lauf nicht infrage kommen. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann die Sortierung den Unterschied macht"
+    },
+    {
+      "t": "p",
+      "x": "Angenommen, jede Zeilengruppe enthält Einträge für fast jeden Modelllauf. Dann umfassen Minimum und Maximum der Laufkennung in vielen Gruppen große, überlappende Bereiche. Ein Filter auf eine einzelne Kennung kann so kaum etwas ausschließen. Werden dieselben Zeilen vor dem Schreiben nach der Laufkennung sortiert, können die Gruppen engere Wertebereiche bekommen. Genau diese Möglichkeit nennt DuckDB in seinen Parquet-Hinweisen. Das bringt vor allem etwas, wenn die typische Abfrage nach dieser Kennung filtert. Bei einem monatlichen Vergleich, der ohnehin alle Läufe umfasst, hilft die Sortierung unter Umständen wenig. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Größe einer Zeilengruppe wirkt in zwei Richtungen. Kleinere Gruppen können einen gezielten Filter besser abgrenzen und in DuckDB unabhängig voneinander gelesen werden. Größere Gruppen bieten laut Dokumentation mehr Raum für Kompression, weil diese je Gruppe angewandt wird. Eine andere Gruppengröße kann deswegen den Vollscan, die Dateigröße oder den Speicherbedarf beim Schreiben verändern. Die Wahl sollte nicht nach einer allgemeinen Faustregel fallen, sondern nach den tatsächlich häufigen Abfragen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Test, der Inhalt und Layout auseinanderhält"
+    },
+    {
+      "t": "p",
+      "x": "Zuerst werden zwei Kopien derselben Testdaten erzeugt, eine in der bisherigen und eine in der nach Laufkennung sortierten Reihenfolge. Beide nutzen dieselbe Kompression und dieselbe Zielgröße für Zeilengruppen. Eine kurze Prüfung vergleicht Zeilenzahl und Zusammenfassungen je Lauf und Kategorie. Eine schnelle Abfrage mit fehlenden Zeilen wäre ein Fehler, keine Optimierung. Erst danach folgen die Zeiten für einen gezielten Fehlerbericht und eine Auswertung über alle Läufe. Läufe mit seltenen und häufigen Kennungen sollten separat gemessen werden, damit eine einzelne günstige Verteilung nicht das Ergebnis bestimmt."
+    },
+    {
+      "t": "p",
+      "x": "DuckDB führt die Anfrage bei `EXPLAIN ANALYZE` tatsächlich aus und zeigt ausgegebene Zeilen und Laufzeit je Operator. Die aktuelle Dokumentation zeigt an Scan-Operatoren auch die Zahl gelesener Gruppen. Wenn die installierte Ausgabe dieses Detail nicht liefert, kann das Team den Scanplan und die Endzeit getrennt festhalten, ohne sich eine Zahl für ausgelassene Gruppen auszudenken. Zeiten parallel arbeitender Operatoren sollte es nicht zur Gesamtdauer zusammenaddieren. Abwechselnde Wiederholungen und ein markierter erster Lauf machen sichtbarer, ob wiederholte Dateizugriffe das Ergebnis beeinflussen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dauer des Dateiimports und die Größe der Kopien sind ebenfalls nützlich. Wer fast immer Listen einzelner Fehler zieht, bewertet eine andere Mischung als ein Team, das täglich alle Ergebnisse neu zusammenfasst. Beides bleibt im selben Abnahmeprotokoll unterscheidbar."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Entscheidung tragen sollte"
+    },
+    {
+      "t": "p",
+      "x": "Wenn der Fehlerbericht regelmäßig schneller wird, der Vollscan aber etwas verliert, entscheidet die Häufigkeit beider Aufgaben. Eine Änderung am Layout lohnt sich nur, wenn der Gewinn im üblichen Arbeitsablauf auch den Schreibaufwand ausgleicht. Bleiben beide Fälle praktisch gleich, genügt die bestehende Ablage womöglich weiterhin. Wichtig ist, dass die Entscheidung auf identischen Ergebnissen und dem Verhalten der eigenen Abfragen beruht. [1] [2] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Parquet-Übersicht und Pushdown",
+      "publisher": "DuckDB",
+      "url": "https://duckdb.org/docs/stable/data/parquet/overview.html",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Tipps für Parquet-Dateien",
+      "publisher": "DuckDB",
+      "url": "https://duckdb.org/docs/stable/data/parquet/tips.html",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Spezifikation des Dateiformats",
+      "publisher": "Apache Parquet",
+      "url": "https://parquet.apache.org/docs/file-format/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Profiling mit EXPLAIN ANALYZE",
+      "publisher": "DuckDB",
+      "url": "https://duckdb.org/docs/stable/guides/meta/explain_analyze.html",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}

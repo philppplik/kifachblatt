@@ -1,0 +1,114 @@
+{
+  "slug": "vllm-praefix-cache-treffer-messen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "vLLM: Wann ein Prefill-Cache im Betrieb hilft",
+  "dek": "Der Präfix-Cache kann den Start der Antwort beschleunigen. Wie Teams mit Token-Treffern und Ersttoken-Latenz prüfen, ob ihre Anfragen davon profitieren.",
+  "published": "2026-12-18T07:31:00+01:00",
+  "modified": "2026-12-18T07:31:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "vLLM",
+    "Präfix-Caching",
+    "Inferenz",
+    "Latenzmessung"
+  ],
+  "key_takeaways": [
+    "vLLM verwendet vollständige Blöcke eines passenden Anfangs wieder. [1]",
+    "Die Cache-Counter messen Token, keine Anfragen. [2]",
+    "Ersttoken-Latenz und Decode-Zeit getrennt auswerten. [2] [3]"
+  ],
+  "hero": {
+    "alt": "Zwei Tokenfolgen haben denselben Anfang und verschiedene Enden.",
+    "caption": "Zwei Tokenfolgen haben denselben Anfang und verschiedene Enden.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "vLLM kann vorberechnete KV-Blöcke für identische Anfrageanfänge wiederverwenden. Ein Treffer spart Arbeit bei der Eingabe, macht aber die anschließende Ausgabe nicht automatisch schneller. Für eine Betriebsentscheidung zählen getrennte Messungen mit kaltem und warmem Cache, ein realistischer Anfragemix und die Zeit bis zum ersten Token bei gleicher Last. [1] [2] [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Reihenfolge des Prompts zählt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Dienst beantwortet Fachfragen über ein langes Handbuch. In der ersten Fassung steht vor dem Handbuch eine wechselnde Vorgangsnummer; in der zweiten bleibt am Anfang alles gleich und die Vorgangsnummer steht später. Für einen Menschen sehen die beiden Anfragen fast gleich aus. Für vLLMs automatischen Präfix-Cache entscheidet aber der identische Anfang auf Tokenebene. Gleiches Material weiter hinten hilft weniger, wenn davor schon eine Abweichung liegt. Der Cache ist an die Position des gemeinsamen Präfixes gebunden, nicht an eine Textähnlichkeit. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Grund steckt im Aufbau. vLLM erfasst für einen Block dessen Token, den Hash des Vorgängerblocks und bei Bedarf zusätzliche Kennzeichen. Es speichert nur vollständige Blöcke. Eine Änderung mitten im Prompt beendet daher in der Regel den gemeinsamen Anfang an dieser Stelle; ein gleichlautender Abschnitt danach stellt ihn nicht wieder her. Beim Versuch sollte das Team den tatsächlich gerenderten Modellprompt vergleichen, nicht nur die Vorlage. Was beim Rendern ergänzt wird, kann die Reihenfolge verändern. Bei Bildanfragen nennt die Dokumentation außerdem Bild-Hashes als Teil der Kennung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Messung mit klarer Bezugsgröße"
+    },
+    {
+      "t": "p",
+      "x": "Für den ersten Versuch genügt ein eigener Testdienst und eine feste Sammlung synthetischer Anfragen. Zuerst läuft ein Satz mit unterschiedlichen Anfängen. Danach wird derselbe inhaltliche Test mit stabilem Präfix und variierendem Ende wiederholt. Modell, Tokenizer, Ausgabelimit, Parallelität und Reihenfolge der Fälle bleiben dokumentiert. Ein Aufwärmlauf mit denselben Anfängen ist als solcher zu markieren. In die Messreihe gehören beide Varianten, weil ein warmer Test sonst mehr Nutzen vortäuschen kann, als ein selten benutzter Dienst tatsächlich hat."
+    },
+    {
+      "t": "p",
+      "x": "Die vLLM-Nutzungstabelle beschreibt die Counter `vllm:prefix_cache_hits` und `vllm:prefix_cache_queries` in Token, nicht in Anfragen. Für denselben Messzeitraum sollte das Team die Zuwächse beider Counter vergleichen. Als Rechenbeispiel ergeben 12.000 zusätzliche Treffer-Token bei 20.000 zusätzlich abgefragten Token 60 Prozent. Das bedeutet weder, dass 60 Prozent der Anfragen getroffen haben, noch, dass 60 Prozent der Wartezeit verschwinden. Bei einem Neustart sind rohe Differenzen über den Zählerreset hinweg ungeeignet. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Treffer und Tempo sind zwei verschiedene Achsen"
+    },
+    {
+      "t": "p",
+      "x": "Die Metrik für die Zeit bis zum ersten Token lässt sich getrennt von der Decode-Zeit auswerten. Wenn die Trefferquote steigt und die ersten Token früher kommen, der laufende Ausgabetext aber gleich schnell erscheint, entspricht das dem beschriebenen Mechanismus. Wenn die Trefferquote steigt, ohne dass sich die Ersttoken-Latenz im Test erkennbar verbessert, kann der Engpass woanders liegen. Ein erster Blick gilt dann der Warteschlange und dem Anteil der Eingabeverarbeitung an der Gesamtdauer. Ein brauchbares Protokoll trennt mindestens Ersttoken und Gesamtdauer und zeigt neben dem Median einen oberen Perzentilwert. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Lauf mischt häufig wiederkehrende mit seltenen und mit langen individuellen Anfragen. Ein Cache kann ältere, nicht mehr benutzte Blöcke bei Bedarf verdrängen. Deshalb beweist ein guter Effekt bei fünf direkt aufeinanderfolgenden Wiederholungen nicht, dass der Anfang noch verfügbar ist, nachdem viele andere Anfragen eingetroffen sind. Für einen geteilten Dienst gehört außerdem in die Planung, welche Anfragen überhaupt gemeinsam wiederverwenden dürfen; vLLM dokumentiert eine optionale Trennung der Wiederverwendung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine falsche Schlussfolgerung wäre, die Testlast nachträglich so zu sortieren, dass alle gleichen Präfixe unmittelbar aufeinanderfolgen. Das kann als Obergrenze dienen. Für die Planung zählt daneben die zeitliche Folge, die der Dienst später wirklich sieht."
+    },
+    {
+      "t": "h2",
+      "x": "Wann sich die Änderung lohnt"
+    },
+    {
+      "t": "p",
+      "x": "Kurze, überwiegend einmalige Anfragen sind kein guter Prüfstein für dieselbe Investition wie lange, oft wiederkehrende Unterlagen. Ein stabiles Präfix lohnt sich im eigenen Betrieb, wenn die Ersttoken-Latenz in der realistischen Stichprobe fällt und die Ausgabequalität nach einer etwaigen Umstellung der Promptreihenfolge stabil bleibt. Wenn nur der Trefferzähler wächst, bleibt die praktische Frage offen. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Automatic Prefix Caching: Funktionsweise",
+      "publisher": "vLLM",
+      "url": "https://docs.vllm.ai/en/stable/design/prefix_caching/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Metriken der Produktionsumgebung",
+      "publisher": "vLLM",
+      "url": "https://docs.vllm.ai/en/stable/usage/metrics/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Design: Produktionsmetriken",
+      "publisher": "vLLM",
+      "url": "https://docs.vllm.ai/en/stable/design/metrics/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Automatic Prefix Caching: Einsatz und Grenzen",
+      "publisher": "vLLM",
+      "url": "https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "kv-cache-kompression-deepseek-analyse",
+    "inferenz-server-betrieb",
+    "kosten-latenz-tuning"
+  ]
+}
