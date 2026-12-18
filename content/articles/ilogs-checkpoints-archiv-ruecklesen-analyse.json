@@ -1,0 +1,122 @@
+{
+  "slug": "ilogs-checkpoints-archiv-ruecklesen-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "ilogs: Warum das Modell zum Rücklesen gehört",
+  "dek": "Zwei kleine Sprachmodelle helfen ilogs beim verlustfreien Packen. Entscheidend für Archive ist, ob Checkpoint und Decoder gemeinsam wieder verfügbar sind.",
+  "published": "2026-12-18T14:29:19+01:00",
+  "modified": "2026-12-18T14:29:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ilogs",
+    "Voyage AI",
+    "Ganzzahlinferenz",
+    "Archivwiederherstellung"
+  ],
+  "key_takeaways": [
+    "Die zwei Checkpoints sind für Kompression ausgelegt, nicht für Chat. [2] [3]",
+    "Die Variante mit 13 Schichten ist Standard, die mit 20 Schichten packt im Anbietertest dichter. [1] [2] [3]",
+    "Beide Modellgewichte sind ohne Zugangsfreigabe unter Apache 2.0 erhältlich. [4] [6]"
+  ],
+  "hero": {
+    "alt": "Die schematische Grafik zeigt Archiv und passenden Decoder mit Modell als Voraussetzung für die Originalbytes.",
+    "caption": "Die schematische Grafik zeigt Archiv und passenden Decoder mit Modell als Voraussetzung für die Originalbytes.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "ilogs nutzt zwei von Qwen3-0.6B-Base abgeleitete Checkpoints für verlustfreie Textkompression. Die Variante mit 13 Schichten ist Standard, die mit 20 Schichten packt im Anbietertest dichter. Beide sind als Dateien unter Apache 2.0 erhältlich. Ein Archiv braucht den passenden Decoder und das richtige Modell, nicht einen allgemeinen Chatdienst. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Modell, das keine Antworten schreibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Sprachmodell kann den nächsten Textbaustein vorhersagen, ohne daraus eine Antwort für Menschen zu erzeugen. ilogs verwendet die Wahrscheinlichkeiten als Eingabe für arithmetische Kodierung. Beim Rücklesen müssen Modell und Decoder dieselbe Wahrscheinlichkeitsverteilung liefern wie beim Schreiben. Ist das der Fall, kann der Decoder den ursprünglichen Text bytegenau rekonstruieren. Die Modellkarten beschreiben ein eigenes Ganzzahlformat mit festen Skalen und Nachschlagetabellen. Die benötigten Dateien sind in Safetensors verpackt, aber nicht als gewöhnliche Checkpoints für Transformers gedacht. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Standard ilogs-lm behält laut Modellkarte 13 der 28 Schichten von Qwen3-0.6B-Base und zählt 368 Millionen Parameter. ilogs-lm-long behält 20 Schichten und zählt 470 Millionen Parameter. Längere Aufmerksamkeitsfenster in der zweiten Variante geben ihr mehr Kontext und ändern die Rechenkosten. Es sind zwei Varianten eines Werkzeugs, keine zwei getrennten Anwendungen. Beide Modellseiten und die Repository-Metadaten waren ohne Zugangsfreigabe auffindbar. In den gelesenen Quellen ist kein gesonderter API-Preis belegt. [1] [2] [3] [4] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Teile das Archiv braucht"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation beschreibt, dass das Archiv das benötigte Modell benennt; die Bibliothek prüft nach Angaben der Modellkarten die Gewichte und einen Selbsttest mit bekannten Archiven. Für ein kurzlebiges Experiment ist das bequem. Für Archivbetrieb kommt es darauf an, ob sich dieselbe Version nach Monaten oder Jahren noch beschaffen lässt. Wer auf dauerhafte Lesbarkeit angewiesen ist, sollte Modellprüfung, Paketversion und einen Rücklesetest zusammen dokumentieren. Eine abgesicherte Referenzkopie hilft gegen einen verlegten Download, eine still geänderte Dateiversion oder eine Umgebung, die nach einem Upgrade nicht mehr startet. [2] [3] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Ganzzahlarithmetik soll Plattformunterschiede von der kodierten Darstellung fernhalten. Voyage berichtet, auf einem M5 Max und mit einer H100 in sieben Testfällen dieselben Archive erzeugt und sie exakt wieder entpackt zu haben. Das unterstützt die Idee, einen Beschleuniger beim Packen zu verwenden und später auf anderer Hardware zu lesen. Es ist kein Zertifikat für jedes Betriebssystem und jede Bibliotheksversion. Die Modellkarten nennen auch CPU-Ausführung; das bedeutet keine gleiche Geschwindigkeit. Ein Rücklesetest auf der tatsächlich vorgesehenen Ersatzmaschine ist wesentlich aussagekräftiger als ein Haken bei „CPU unterstützt“. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die richtige Variante für den Ernstfall"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem geplanten Archiv sollten beide Checkpoints gegen das vorhandene Verfahren antreten. Das Entscheidungsblatt enthält komprimierte Größe, Packzeit, Rücklesezeit, Bedarf an Speicher und den Ausfallweg. Erst dann fällt die Wahl zwischen Standard und Long. Eine strengere Vorgabe für Rücklesezeit kann den größeren Checkpoint ausschließen, auch wenn seine Archive kleiner sind. Bei einem selten geöffneten Stapelarchiv kann die Bewertung umgekehrt ausfallen. Größere Dateien sind für eine Vergleichsreihe wichtig, weil bei kleinen Dateien der Startaufwand einen großen Anteil einnimmt. [2] [3] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Noch ein Unterschied ist im Betrieb leicht zu übersehen: Ein korrekt entpacktes Archiv schützt die Inhalte nicht vor unbefugtem Lesen. Logs können personenbezogene Daten oder Geheimnisse enthalten; Kompression ist weder Schwärzung noch Verschlüsselung. Ein Archivprozess braucht dieselben klaren Regeln für Zugriff und Aufbewahrung wie die Rohdaten. Solche Prozesse lassen sich mit unkritischen Testdateien überprüfen, bevor echte Archive in ein neues Format umziehen."
+    },
+    {
+      "t": "p",
+      "x": "Sinnvoll ist zusätzlich ein absichtlich gestörter Wiederherstellungstest, etwa auf einem zweiten Rechner ohne vorgefüllten Modellcache. Erst dann zeigt sich, ob der dokumentierte Bezug der richtigen Gewichte im Notfall trägt."
+    },
+    {
+      "t": "p",
+      "x": "Unterm Strich ist das Modell hier ein Teil des Archivformats. Eine kleinere Datei ist erst dann ein Gewinn, wenn ein anderes System sie im vorgesehenen Zeitfenster zuverlässig und bytegenau zurücklesen kann. Die öffentliche Verfügbarkeit beider Gewichte erleichtert diesen Test. Die eigentliche Absicherung ist aber ein erfolgreicher Rückleselauf mit festgehaltenen Versionen und überprüfter Wiederherstellung, nicht das Vorhandensein des Downloadknopfs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ilogs: Ankündigung und Auswertung",
+      "publisher": "Voyage AI",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm: Modellkarte",
+      "publisher": "Voyage AI",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm-long: Modellkarte",
+      "publisher": "Voyage AI",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm: Lizenz und Dateiliste",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs: Leitfaden",
+      "publisher": "Voyage AI",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm-long: Lizenz und Dateiliste",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "llm-quantisierung-verfahren-grundlagen",
+    "inferenz-server-betrieb",
+    "offene-gewichte-vs-open-source"
+  ]
+}

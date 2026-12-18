@@ -1,0 +1,106 @@
+{
+  "slug": "ilogs-kompression-tempo-vergleich-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "ilogs: Was Voyages 26-fach-Vergleich misst",
+  "dek": "Voyage AI vergleicht ilogs mit dem dichten Packer paq8px. Bei gzip und zstd ist die Praxisfrage anders: Wie viel Packzeit lohnt sich für weniger Speicher?",
+  "published": "2026-12-18T14:29:19+01:00",
+  "modified": "2026-12-18T14:29:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ilogs",
+    "Voyage AI",
+    "Verlustfreie Kompression",
+    "Kompressionsbenchmarks"
+  ],
+  "key_takeaways": [
+    "Die 26-fache Geschwindigkeit bezieht sich auf paq8px -8 im Herstellervergleich. [1]",
+    "Packen und Rücklesen getrennt bewerten; GB-Angaben sind kalibrierte Schätzungen. [1] [2] [3]",
+    "Für eigene Daten zusätzlich einen schnellen klassischen Packer testen."
+  ],
+  "hero": {
+    "alt": "Voyage AI meldet im Herstellervergleich 26-faches Tempo gegen paq8px -8, nicht gegen gzip.",
+    "caption": "Voyages Herstellervergleich für Agentenlogs und Wikipedia, kein Vorsprung gegenüber gzip.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Voyage AI meldet 26-faches Tempo und 1,4-fache Kompression gegenüber paq8px -8 auf einer Mischung aus Agentenlogs und Wikipedia. Das ist kein Vorsprung gegenüber gzip. Die Angaben pro Gigabyte beruhen auf kalibrierten Schätzungen für einen konkreten Aufbau. Für Archive zählen zusätzlich Rücklesezeit, Kosten und die eigenen Daten. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der Name des Vergleichsprogramms zählt"
+    },
+    {
+      "t": "p",
+      "x": "ilogs sagt mit einem kleinen Sprachmodell voraus, wie Text wahrscheinlich weitergeht. Ein arithmetischer Kodierer übersetzt diese Wahrscheinlichkeiten in eine verlustfreie Darstellung. Häufig erwartete Fortsetzungen kosten so weniger Bits. Das Verfahren arbeitet anders als schnelle Standardwerkzeuge, die vor allem Wiederholungen aufspüren. Voyage AI hat Modell und Kompressionsprogramm gemeinsam optimiert und zwei unterschiedliche Checkpoints veröffentlicht. Wer die Überschrift mit 26-fachem Tempo liest, muss trotzdem zuerst nach dem Vergleichsprogramm fragen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahl bezieht sich auf paq8px mit Stufe -8, einen auf hohe Kompressionsdichte ausgerichteten Packer. Voyage nennt ihn als stärkste klassische Referenz im gewählten Vergleich und schreibt zugleich, dass ilogs gegenüber gzip deutlich langsamer bleibt. „Schneller“ und „kleiner“ haben also nur zusammen mit Referenz, Einstellung und Datensatz eine eindeutige Bedeutung. Der Bericht verwendet acht CPU-Kerne mit 16 Threads für den Vergleich und zusätzlich eine Nvidia H100 für die Sprachmodellmethoden. Ein Vergleich nach Minuten ist mit diesem Aufbau möglich, ein Vergleich nach Kosten daraus noch nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Gigabyte-Tabelle ausdrückt"
+    },
+    {
+      "t": "p",
+      "x": "Der öffentliche Vergleich enthält sechs längere Coding-Agentensitzungen, von denen jeweils ein Ausschnitt in die Auswertung kommt, sowie Ausschnitte aus enwik8. Die drei Agentenquellen fließen zu insgesamt drei Vierteln ein; Wikipedia zählt zu einem Viertel. Die Autoren rechnen die Zeit auf ein Gigabyte hoch, unter Einbezug weiterer Messungen und einmaliger Kosten wie Modellladen. Die Verhältnisse sind damit dokumentierte Werte für einen Mischtest. Die Zeitangaben sollte man als kalibrierte Schätzungen weitergeben und nicht als Messprotokoll eines eigenen Gigabyte-Laufs. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten geben für den Standardcheckpoint bei Segmenten der Einstellung 16K eine Kompressionsrate von 12,7 zu 1 an. Dazu kommen im H100-Aufbau geschätzt acht Minuten zum Packen und zwölf zum Entpacken je GB. Für ilogs-lm-long stehen 14,6 zu 1, 27 Minuten zum Packen und 1,7 Stunden zum Entpacken. Bei modellhaft gleicher Eingabemenge bedeutet der Wechsel von 12,7 zu 14,6 etwa 13 Prozent weniger Archivbytes; dafür steigt in diesem Vergleich die Rücklesezeit deutlich. Das ist eine eigene Abwägung und nicht der paq8px-Vergleich. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein Vergleich auf eigenen Dateien aussehen kann"
+    },
+    {
+      "t": "p",
+      "x": "Eine unabhängige Einzelmessung auf einem M5 Max liefert dazu eine Warnung vor direkter Übertragung. Dort erreichte die lange Variante bei einem kleinen Wikipedia-Text 9,40 zu 1 nach gut 16 Minuten, während der Standard in etwa 30 Sekunden 8,47 zu 1 erreichte. Das ist ein einzelner Lauf auf einem rund ein Megabyte großen Text, einschließlich Modellladen. Er ist weder ein Gegenbeweis zur H100-Tabelle noch ein brauchbarer Preis für eine andere Maschine. Er zeigt, welchen Unterschied Textsorte, Dateigröße und gewählte Variante im Betrieb machen können. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Vergleich eignen sich repräsentative Dateien nach Größe, Art und Rücklesehäufigkeit. Alle Varianten erhalten dieselben Bytes. Kompressionsgrad, Zeit für Packen und Rücklesen und ein Bytevergleich nach dem Entpacken werden pro Datei dokumentiert. Ein Lauf mit kaltem Start und ein Lauf mit bereits verfügbarem Modell trennen Einmalkosten vom Datendurchsatz. Dazu gehört mindestens ein üblicher schneller Packer in der gegenwärtigen Konfiguration, nicht nur der stärkste Gegenkandidat aus dem Artikel."
+    },
+    {
+      "t": "p",
+      "x": "Wenn selten zurückgelesene Textarchive einen großen Teil der Rechnung ausmachen, kann ein kleineres Archiv mehr wert sein als ein schneller Erstlauf. Wenn Logs dagegen regelmäßig abgefragt werden oder ein Restore innerhalb eines engen Fensters liegen muss, entscheidet eher die gemessene Rücklesezeit. ilogs ist insofern kein pauschaler Ersatz für gzip oder zstd. Der Ansatz erweitert die Auswahl für eine bestimmte Art von Archiv, sofern die eigenen Tests den Vorteil bestätigen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ilogs: Ankündigung und Auswertung",
+      "publisher": "Voyage AI",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm: Modellkarte",
+      "publisher": "Voyage AI",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm-long: Modellkarte",
+      "publisher": "Voyage AI",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Einzeltest von ilogs auf M5 Max",
+      "publisher": "500x Engineer",
+      "url": "https://www.500xengineer.com/blog/ai-compression-mac-test",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "kosten-pro-aufgabe-messen",
+    "inferenz-und-kosten-verstehen",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}

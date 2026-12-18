@@ -1,0 +1,100 @@
+{
+  "slug": "nibbling-inkling-2-small-ausgabetokens-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Nibbling: Was 35 Prozent weniger Tokens belegen",
+  "dek": "Base Labs misst kürzere Ausgaben fast ohne Verlust im Mittel über 15 Benchmarks. Der größere Treffergewinn stammt aus einem anderen Versuchsaufbau.",
+  "published": "2026-12-18T14:29:18+01:00",
+  "modified": "2026-12-18T14:29:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Nibbling",
+    "Base Labs",
+    "Ausgabetokens",
+    "Modellevaluation"
+  ],
+  "key_takeaways": [
+    "35 Prozent weniger Ausgabetokens bei 44,5 statt 45,0 Punkten auf 15 Benchmarks mit der Einstellung „high“. [2]",
+    "Die 74,0 statt 62,0 Punkte stammen aus zurückgehaltenen Aufgaben der Trainingsumgebungen. [2]",
+    "Kürzere Ausgaben nicht mit gemessenen End-to-End-Kosten verwechseln."
+  ],
+  "hero": {
+    "alt": "Der Anbieter vergleicht Ausgabetokens bei gleicher Einstellung. Inkling 2 Small bildet die Bezugsgröße von 100 Prozent.",
+    "caption": "Der Anbieter vergleicht Ausgabetokens bei gleicher Einstellung. Inkling 2 Small bildet die Bezugsgröße von 100 Prozent.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Nibbling erzeugt bei der Einstellung „high“ laut Base Labs 35 Prozent weniger Ausgabetokens als Inkling 2 Small und erreicht auf 15 Benchmarks 44,5 statt 45,0 Punkte. Das spricht für kürzere Ausgaben bei ähnlichem Durchschnitt. Die oft zusammen genannten 74,0 statt 62,0 Punkte stammen aus separaten Aufgaben der Trainingsumgebungen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Versuche, zwei Fragen"
+    },
+    {
+      "t": "p",
+      "x": "Base Labs hat Inkling 2 Small nicht durch ein kleineres Modell ersetzt. Das Forschungsteam trainierte drei spezialisierte Varianten für Softwareentwicklung, Wissensarbeit sowie wissenschaftliches und visuelles Schlussfolgern. Das abschließende Modell lernte von allen drei Lehrern. Die Länge ging bereits beim Training der Lehrer als Strafterm ein. Die Architektur und der Tokenizer blieben laut Modellkarte gleich. Dadurch beantwortet der Vergleich eine konkrete Frage: Wie viel kürzer kann das gleiche Grundmodell nach dem Nachtraining arbeiten? [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die 15 öffentlichen Benchmarks sind laut Modellkarte Aufgabenreihen, auf denen keiner der drei Lehrer trainiert wurde. Bei „high“ steht der Ausgangswert von 45,0 Punkten neben 44,5 für Nibbling. Bei „xhigh“ kehrt sich die Reihenfolge um: 45,3 für Nibbling gegenüber 44,4 für Inkling 2 Small; die Ausgaben sind in diesem Vergleich 36 Prozent kürzer. Der Vorzeichenwechsel spricht gegen eine platte Erzählung vom allgemeinen Qualitätsgewinn oder Qualitätsverlust. Die Zahlen geben einen Mittelwert über diese Auswahl wieder und sagen für sich genommen nichts über die Streuung und Fehlertypen einzelner Aufgaben. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die zweite Auswertung verwendet zurückgehaltene Aufgaben aus den zehn Umgebungen, die im Training vorkamen. „Zurückgehalten“ heißt hier nicht „aus fremden Umgebungen“. Bei „high“ erreicht Nibbling dort laut Modellkarte 74,0 statt 62,0 Punkte. Die mittlere Ausgabe geht zugleich von 30.700 auf 18.500 Tokens zurück, also um ungefähr 40 Prozent. Der Test ist für die Frage nützlich, ob das Modell innerhalb des geübten Aufgabentyps weitere Aufgaben löst. Für die Übertragung auf unbekannte Arbeitsabläufe ist er der schwächere Beleg. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Grafik aus dem Blog nicht ersetzen kann"
+    },
+    {
+      "t": "p",
+      "x": "Die Launch-Grafik zeigt sechs ausgewählte Benchmarks; die Tabelle der Modellkarte enthält den Mittelwert über 15. Auch die Vergleichspunkte sind nicht immer dieselben. Wenn der Blog „high“ bei Nibbling mit „xhigh“ bei Inkling vergleicht, ist das ein Vergleich entlang einer Kostenkurve, nicht der 35-Prozent-Vergleich bei gleicher Einstellung. Beide Sichtweisen sind brauchbar, solange die Vergleichsachse sichtbar bleibt. Für eine reproduzierbare Schlagzeile gehören mindestens Modellpaar, Auswertungsmenge, Aufwandseinstellung und gezählte Tokenart in dieselbe Aussage. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Redaktion, die an einem Workflow mit langen Werkzeugketten arbeitet, ist ein Beispiel hilfreich: Ein Modell kann seinen letzten Text kürzen, aber mehr Zeit in Werkzeugaufrufen verbringen. Umgekehrt kann eine knappere Lösung einen langen Reparaturschritt einsparen. Die veröffentlichte Ausgabemenge allein beantwortet diese Frage nicht. Eingabetokens, Ausgabetokens, Werkzeuglaufzeiten und wiederholte Versuche gehören in getrennte Spalten. Dann lässt sich sehen, ob der Tokengewinn auch die Kosten je erledigter Aufgabe verändert oder nur einen einzelnen Zähler drückt."
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein fairer Nachtest aussieht"
+    },
+    {
+      "t": "p",
+      "x": "In einem zulässigen Forschungstest würde ich die identischen Aufgaben mit beiden Modellen und denselben Werkzeugen durchlaufen lassen. Aufwandseinstellung, maximale Laufzeit, Abbruchregeln und Promptvorlage bleiben dabei gleich. Ein parallel erhobener Vergleich bei gleicher erzielter Trefferquote ist aufwendig, aber als zweite Sicht sinnvoll. Zusätzlich gehören Resultate pro Aufgabe in die Auswertung: Ein kürzerer Erfolg und ein kürzerer Abbruch sollen nicht in derselben Sammelzahl verschwinden. Wenn nur ein Mittelwert von einigen Dutzend heterogenen Aufgaben vorliegt, sollten auffällige Unterschiede anhand konkreter Fälle nachgesehen werden."
+    },
+    {
+      "t": "p",
+      "x": "Der stärkste Befund aus dem Launch ist deshalb enger als die breiteste Lesart: Das Nachtraining verkürzte nach Herstellerangaben die Ausgaben auch in der breiteren Vergleichsreihe. Ein deutlich besseres Ergebnis bei ähnlichen Aufgaben gibt es in einer anderen Reihe. Ob sich beides auf eine neue Aufgabengruppe überträgt, bleibt offen. Wer den Ansatz übernehmen will, hat mit jeweils einer eigenen Qualitäts- und Aufwandsmessung mehr gewonnen als mit einem einzigen zusammengezogenen Effizienzwert."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nibbling: Technischer Bericht",
+      "publisher": "Base Labs",
+      "url": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Nibbling: Modellkarte",
+      "publisher": "Base Labs",
+      "url": "https://huggingface.co/baselabs/nibbling",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Nibbling: Ankündigung",
+      "publisher": "Baseten",
+      "url": "https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "inkling-2-small-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "kosten-pro-aufgabe-messen"
+  ]
+}
