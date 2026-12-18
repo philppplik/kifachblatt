@@ -1,0 +1,122 @@
+{
+  "slug": "muse-glimmer-1-5-download-speicher-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Muse Glimmer 1.5: Was die Downloads nicht verraten",
+  "dek": "Metas offenes 30B-Modell kommt in mehreren Formaten. Was Downloadgröße, Laufzeit und Kontextfenster für den Betrieb auf dem eigenen Rechner bedeuten.",
+  "published": "2026-12-18T22:31:43+01:00",
+  "modified": "2026-12-18T22:31:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Muse Glimmer 1.5",
+    "Meta",
+    "Offene Gewichte",
+    "Quantisierung"
+  ],
+  "key_takeaways": [
+    "Meta listet BF16, NVFP4, GGUF und gepacktes INT4 als Downloads. [2]",
+    "Die Downloadgröße ist keine Zusage zum Arbeitsspeicher. [2] [3]",
+    "Mehr als eine Million Tokens sind eine Modellangabe, kein Startwert für jedes Gerät. [1] [3]"
+  ],
+  "hero": {
+    "alt": "Metas vier Downloadgrößen im Vergleich. Die Zahlen geben keinen Arbeitsspeicherbedarf an.",
+    "caption": "Metas vier Downloadgrößen im Vergleich. Die Zahlen geben keinen Arbeitsspeicherbedarf an.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Muse Glimmer 1.5 30B ist ein offenes Modell von Meta für Textausgaben aus Text, Bildern oder Video. Meta bietet BF16 und mehrere kleinere Downloads an. Die Angaben von 17,4 bis 59,6 GB beziehen sich auf Dateien. Für den lokalen Betrieb zählen zusätzlich Laufzeit, Kontext, Bildverarbeitung und gegebenenfalls ein Begleitmodell. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Modell, mehrere Wege zum Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Im offiziellen Hugging-Face-Repository ist der Release-Commit mit den Dateien auf den 18. Dezember 2026 um 21:07:25 UTC datiert. Das belegt den Zeitpunkt des Commits, nicht die Minute, zu der Außenstehende die Dateien erstmals laden konnten. Die Modellkarte beschreibt einen dichten Transformer mit rund 29,6 Milliarden Parametern einschließlich Wahrnehmungsencoder. Getrennte Repositories für Gewichte und Begleitmodelle machen daraus keine getrennten Modellstarts. Die Karte nennt Apache 2.0; das BF16-Repository enthält die dazugehörige Lizenzdatei. [1] [4] [5] [6]"
+    },
+    {
+      "t": "p",
+      "x": "BF16 ist mit 59,6 GB der größte Download in Metas Übersicht und unter anderem für Transformers und Nachtraining aufgeführt. Für NVIDIA Blackwell nennt die Dokumentation 17,4 GB in NVFP4 und verweist auf vLLM und SGLang. Das GGUF-Repository mit insgesamt 19,2 GB ist für llama.cpp gedacht. Die gepackten INT4-Dateien mit 18,2 GB dokumentiert Meta als Format für Konvertierung und Forschung. Wer nur nach der kleinsten Zahl sortiert, kann ein Paket wählen, das nicht zur vorgesehenen Laufzeit oder Hardware passt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Bei GGUF steckt mehr als das Textmodell im Repository"
+    },
+    {
+      "t": "p",
+      "x": "Meta listet für GGUF ein Textmodell von 15,7 GB, einen Bildprojektor von 1,7 GB und ein DFlash2-Begleitmodell von 1,9 GB. Diese Angaben sind gerundet. Für eine erste Einordnung ist wichtiger, welche Dateien zur Aufgabe gehören: Ein Texttest und ein Bildtest laden nicht dieselben Komponenten. Das Begleitmodell ist für spekulatives Dekodieren vorgesehen und ist keine zusätzliche Modellversion. Ob es sich lohnt, gehört in einen eigenen Geschwindigkeitsvergleich mit und ohne diese Komponente. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das gilt auch beim Vergleich der Speicheranzeigen. Ein Download kann auf den Datenträger passen, während der Arbeitsspeicher einer Sitzung trotzdem knapp wird. Im Betrieb kommen unter anderem der Zwischenspeicher für den bisherigen Kontext und Platz für weitere laufende Sitzungen hinzu. Meta dokumentiert für seine Laufzeit eigene Einstellungen für Kontext, Parallelität und den Cache. Ein Test sollte deshalb für jede Konfiguration getrennt erfassen, welche Dateien installiert sind und wie viel Speicher der laufende Prozess unter Last belegt. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Als Ausgangspunkt bietet sich die Frage an, ob ein Rechner seinen Speicher mit anderen Anwendungen teilt. Der freie Speicher vor dem Start ist eine bessere erste Prüfziffer als die Nennkapazität des Geräts. Wird ein Teil des Modells auf Hauptspeicher oder Prozessor ausgelagert, ist außerdem entscheidend, ob Antworten noch schnell genug eintreffen. Erfolgreiches Laden belegt zunächst nur, dass der Start gelingt. Ob die Konfiguration bei längeren Eingaben oder zwei parallelen Sitzungen brauchbar bleibt, ist ein separater Test."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Million Tokens ist kein Startwert"
+    },
+    {
+      "t": "p",
+      "x": "Das Kontextfenster gibt die Modellkarte mit mehr als einer Million Tokens an. Das ist eine Angabe zum Modell, keine Zusage, dass diese Länge mit jedem Format und auf jeder Grafikkarte nutzbar ist. Meta weist ausdrücklich darauf hin, dass mehr Kontext mehr Speicher braucht. Ein sinnvoller Test beginnt mit der tatsächlichen Arbeitslänge, etwa einigen Dateien oder einem typischen Bild, und steigert sie bis zu den größten Aufgaben, die im Alltag vorkommen. Erst wenn Zeit und Speicher bei dieser Last passen, sagt die Konfiguration etwas über den geplanten Betrieb aus. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Woran ein eigener Test zu erkennen wäre"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Vergleich sollten Modellversion, Gewichtspaket, Laufzeit und Gerätekonfiguration feststehen. Ein erster Lauf kann eine kurze Textantwort liefern, der zweite dieselbe Aufgabe mit mehr Kontext und der dritte eine Bildaufgabe. Neben dem Speicherspitzenwert sind die Zeit bis zur sichtbaren Antwort und die Qualität des Ergebnisses getrennt festzuhalten. Wer nur die Ausgabe-Rate eines kurzen reinen Textlaufs misst, hat damit noch keine Aussage über ein langes Bild- oder Videogespräch. Die Werte hier kommen aus der Dokumentation, nicht aus einem eigenen Lauf. Metas Downloadseite belegt lokale Gewichte, keinen Preis für einen gehosteten Meta-Endpunkt dieses Modells. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Muse Glimmer 1.5: Modellkarte",
+      "publisher": "Meta",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Muse Glimmer: Gewichtsformate und Downloads",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/get-the-model",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Muse Inference: Kontext und Laufzeit",
+      "publisher": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/muse-inference",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "BF16: Dateiverzeichnis",
+      "publisher": "Meta",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/main",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "BF16: Commit-Verlauf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B/commits/main",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "BF16: Apache-2.0-Lizenzdatei",
+      "publisher": "Meta",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/LICENSE",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "llm-quantisierung-verfahren-grundlagen",
+    "offene-gewichte-vs-open-source",
+    "muse-modellfamilie-wonder-spark-ember"
+  ]
+}
