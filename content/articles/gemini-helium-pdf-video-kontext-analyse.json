@@ -1,0 +1,110 @@
+{
+  "slug": "gemini-helium-pdf-video-kontext-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Gemini Helium: Was sich bei PDF und Video ändert",
+  "dek": "Helium übernimmt Aufgaben von Hydrogen, ändert aber Standards für PDF und Video. Wer nur die Modell-ID tauscht, kann andere Ergebnisse bekommen.",
+  "published": "2026-12-18T17:29:17+01:00",
+  "modified": "2026-12-18T17:29:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gemini Helium",
+    "Google",
+    "PDF",
+    "Videoverarbeitung"
+  ],
+  "key_takeaways": [
+    "PDF-Seitenbilder sind Standard, extrahierter Text muss eigens angefordert werden. [1] [3]",
+    "Der automatische Videomodus entscheidet zwischen statischer und agentischer Verarbeitung. [1]",
+    "64K für Denken und Ausgabe sind die Voreinstellung, nicht das Kontextfenster. [2] [4]"
+  ],
+  "hero": {
+    "alt": "Die Grafik unterscheidet PDF-Seitenbilder im Standard von automatisch gerouteter Videoverarbeitung.",
+    "caption": "Die Grafik unterscheidet PDF-Seitenbilder im Standard von automatisch gerouteter Videoverarbeitung.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Gemini Helium ist laut Google allgemein in AI Studio und der Gemini API verfügbar. Die Vorgaben für Dokumente und Videos ändern sich: PDFs liefern standardmäßig gerenderte Seitenbilder, zusätzlich extrahierter Text wird berechnet. Automatische Videoverarbeitung wählt zwischen statischem und agentischem Weg. Das gemeinsame Kontextfenster von rund einer Million Tokens ist nicht das voreingestellte Ausgabelimit. [1] [2] [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Neue Modell-ID, bekannte Zugänge"
+    },
+    {
+      "t": "p",
+      "x": "Google nennt `gemini-helium` als Nachfolger von Gemini 4 Hydrogen. Die Freigabe vom 18. Dezember gilt laut Release Notes für den kostenlosen und den bezahlten Tarif in Google AI Studio und der Gemini API, sowohl für Interactions als auch für `generateContent`. Das Changelog belegt keinen unmittelbaren Abschalttermin für Hydrogen. Anders als Gemini Live 1 oder Gemini Live Duplex 1 ist Helium in der Modellübersicht nicht für die Live API angegeben. Verarbeitung eines Videos führt nicht automatisch zu einer laufenden Live-Unterhaltung. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Migration sollte die vorhandene Eingabe nicht ungeprüft als unverändert gelten. Bei PDFs bleibt das Layout nach Dokumentation sichtbar, weil Helium gerenderte Seitenbilder liest. Anders als bei zuvor beschriebenen Gemini-Modellen kommt eingebetteter Text aber standardmäßig nicht noch als getrennte Ebene hinzu. Inhalte können weiterhin visuell lesbar sein. Maschinenlesbar extrahierter Text ist jedoch eine andere Repräsentation, etwa wenn ein Prüfablauf kleine Zahlen aus dicht gesetzten Tabellen herauszieht oder Text mit einer internen Stichwortliste abgleicht. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Textschicht ist eine bewusste Wahl"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation unterscheidet `page_image` für Seitenbilder und `page_text` für extrahierten Text. Beide Ebenen lassen sich gemeinsam anfordern. Nur `page_text` lässt die gerenderten Seitenbilder weg. Google weist ausdrücklich darauf hin, dass angeforderter extrahierter Text bei Helium als Tokens in die Abrechnung eingeht. Der Unterschied betrifft also sowohl die Interpretation als auch die Eingaberechnung. Eine PDF mit einem Sprung in der Spaltenreihenfolge und ein sauber gesetztes Textdokument sollten im Test getrennt auftauchen. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Video hat eine andere Art von Standard. Unterstützte Versionen des Google GenAI SDK verwenden bei Helium standardmäßig den automatischen Modus. Der Server verarbeitet kürzere Videos statisch und längere agentisch, also mit einer Auswahl und Untersuchung von Stellen statt ausschließlich einer festen Durchsicht. Die Release Notes beschreiben das Routing, belegen aber keinen konstanten Zeit- oder Kostenvorteil für alle Clips. Beim Test sollte die SDK-Version festgehalten werden. Bei Bedarf gehört ein bewusst gesetzter Verarbeitungsmodus in die Vergleichsgruppe. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein großer Kontext ist kein Freifahrtschein für Ausgabe"
+    },
+    {
+      "t": "p",
+      "x": "Google dokumentiert 1.048.576 Tokens gemeinsamen Kontext und standardmäßig bis zu 65.536 Tokens für Denken und Ausgabe pro Antwort. Bei entsprechender Konfiguration erlaubt Long Decode mehr; Eingabe, Denken und Ausgabe teilen sich trotzdem dasselbe Fenster. Ein langer Kontext wird also nicht zusätzlich zu einer gleich großen Ausgabe bereitgestellt. Für einen Job, der bereits einen großen Dokumentstapel einliest, kann dies sehr viel wichtiger sein als die gerundete Million in der Übersicht. [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Nachtest eignen sich Beispiele, deren richtige Antwort bereits feststeht: ein Dokument mit kleiner Fußnote, eine Tabelle mit verschobener Spaltenreihenfolge, ein Video mit einem relevanten Moment zwischen langen ruhigen Abschnitten. Bei PDFs sollte man Seitenbild und kombinierten Modus getrennt messen. Bei Videos sind nicht nur die Antwort, sondern auch der richtige Zeitbezug und die Wartezeit zu erfassen. Wer nur die mittlere Genauigkeit eines Mischtests betrachtet, kann das neue Verhalten an genau den Dateien übersehen, die für den eigenen Prozess am wichtigsten sind."
+    },
+    {
+      "t": "p",
+      "x": "Bei Dokumenten mit farbigen Legenden, Randnotizen oder Querformat ist zusätzlich die Belegstelle selbst wichtig. Ein formal korrektes Zitat aus der extrahierten Ebene kann die Bedeutung einer Grafik verfehlen. Die Auswahl der Ebene sollte also von der Aufgabe abhängen, nicht vom Dateiformat allein."
+    },
+    {
+      "t": "p",
+      "x": "Die sinnvolle Reihenfolge besteht darin, Modell und Verarbeitungsoptionen getrennt umzustellen. Erst ein Vergleich bei gleichbleibender Darstellung zeigt, was am Modell liegt. Danach folgt eine zweite Reihe für die neuen Standards. So kann ein Team eine bessere Textauswertung übernehmen, ohne eine unbemerkte Änderung bei Video oder PDF zugleich in die Produktion zu tragen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemini API: Release Notes",
+      "publisher": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Gemini Helium: Modellübersicht",
+      "publisher": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Gemini API: PDF- und Dokumentverarbeitung",
+      "publisher": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/document-processing",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Gemini API: Long Decode und Limits",
+      "publisher": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/long-decode",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "gemini-4-carbon-analyse",
+    "gemini-decision-2-langkontext-belegpruefung-analyse",
+    "quellen-pruefen-zitieren"
+  ]
+}

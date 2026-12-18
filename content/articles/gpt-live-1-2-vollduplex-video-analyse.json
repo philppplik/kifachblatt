@@ -1,0 +1,104 @@
+{
+  "slug": "gpt-live-1-2-vollduplex-video-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "GPT-Live-1.2: Was Vollduplex mit Video ändert",
+  "dek": "OpenAI ergänzt sein Sprachmodell um laufendes Kamerabild. Für Supportteams zählt, ob es eine Änderung im Bild bemerkt, während es noch spricht.",
+  "published": "2026-12-18T17:29:16+01:00",
+  "modified": "2026-12-18T17:29:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GPT-Live-1.2",
+    "OpenAI",
+    "Vollduplex",
+    "Livevideo"
+  ],
+  "key_takeaways": [
+    "Livevideo ist Eingabe, die Antwort bleibt Audio oder Text. [2]",
+    "ChatGPT-Tarife und API-Zugang getrennt prüfen. [1] [2]",
+    "Bei einem Bildwechsel Zeitpunkt, Reaktion und Inhalt separat bewerten."
+  ],
+  "hero": {
+    "alt": "Die Grafik zeigt Kamera als Eingabe neben Zuhören und Sprechen.",
+    "caption": "Die Grafik zeigt Kamera als Eingabe neben Zuhören und Sprechen.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "GPT-Live-1.2 nimmt in einer Sprachsitzung laufend Video entgegen und kann zugleich zuhören und sprechen. Das ist keine Videoausgabe und keine Garantie für richtige oder rechtzeitige Hinweise. OpenAI bestätigt die API und mobiles Livevideo für ausgewählte ChatGPT-Tarife. Die günstigeren Free- und Go-Tarife erhalten Quip als Standardstimme, nicht nachweislich denselben Videozugang. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein laufendes Gespräch statt einzelner Bilder"
+    },
+    {
+      "t": "p",
+      "x": "Ein Foto als Anhang beantwortet eine Frage über einen Zeitpunkt. Livevideo verändert diese Annahme. Während jemand erklärt, was auf einem Bildschirm zu sehen ist, kann sich der Bildschirm bereits ändern. OpenAI beschreibt GPT-Live-1.2 als Erweiterung seiner Vollduplex-Audioarchitektur um laufende Videobilder. Das Modell verarbeitet Sprache und Bilder parallel und entscheidet, wann es spricht oder einen aufwendigeren Auftrag weitergibt. Das Modellblatt führt Video ausdrücklich nur als Eingabe; die Antwort kommt als Audio oder Text. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen technischen Supportfall bedeutet das zum Beispiel: Ein Mitarbeiter teilt eine Anwendungsansicht und springt während der Antwort in ein anderes Menü. Eine brauchbare Assistenz sollte den Wechsel früh genug bemerken, die alte Anleitung unterbrechen und erst dann einen neuen Hinweis geben. Die Eigenschaft, Eingaben während eigener Sprachausgabe annehmen zu können, ermöglicht diesen Ablauf. Ob er fehlerfrei gelingt, ist eine separate Frage. Netzverzögerung, Bildschirmwechsel und die Verständlichkeit der gesprochenen Korrektur können jeweils den Eindruck bestimmen."
+    },
+    {
+      "t": "h2",
+      "x": "Was tatsächlich freigegeben ist"
+    },
+    {
+      "t": "p",
+      "x": "OpenAI stellt `gpt-live-1.2` Entwicklern in der API zur Verfügung. Der Launch-Artikel ist auf den 18. Dezember datiert; aus dem Artikel folgt keine genaue Freischaltminute. In ChatGPT ist das Modell laut OpenAI die Standardstimme für Plus, Pro, Business und Enterprise. Für diese Tarife nennt OpenAI mobiles Livevideo und Bildschirmfreigabe auf iOS und Android. Free und Go erhalten GPT-Live-1.2 Quip als Standardstimme. Daraus lässt sich weder eine eigene Quip-API-ID noch entsprechender mobiler Videozugang für diese Tarife ableiten. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das spielt für die Auswertung eines Piloten eine Rolle. Eine Demonstration in ChatGPT belegt nicht, dass eine eigene WebRTC-Oberfläche dieselben Kameraereignisse, Bedienelemente oder Datenschutzsignale zuverlässig abbildet. OpenAI dokumentiert in der API-Anleitung Kamera und Mikrofon über dieselbe WebRTC-Verbindung. Die eigene Anwendung bleibt für Freigaben und den Umgang mit dem Backend verantwortlich. Wird ein Auftrag delegiert, kann das Backend während einer Unterbrechung weiterarbeiten; die Anwendung entscheidet, ob es beendet oder abgebrochen wird. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Messung hilfreicher ist als ein Showclip"
+    },
+    {
+      "t": "p",
+      "x": "OpenAI berichtet in seiner eigenen Auswahl, bei vier von fünf Video-Benchmarks die weiteren getesteten Modelle geschlagen oder deren Wert erreicht zu haben. Das ist eine Herstellerangabe, kein eigener Test dieser Redaktion. Für die Wahl einer Oberfläche ist eine getrennte Messung wichtiger: Erstens, was zeigt das Eingabebild zu einem bestimmten Zeitpunkt? Zweitens, wann reagiert das Modell? Drittens, stimmt die Handlungsempfehlung zum dann sichtbaren Bild? Ein schlechter Wert in einer dieser Spalten verschwindet sonst hinter einem flüssigen Gespräch. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine brauchbare Testreihe kombiniert klare Fälle mit gezielten Wechseln: dieselbe Oberfläche vor und nach einem Klick, dieselbe Frage bei abgeschalteter Kamera sowie eine Unterbrechung mitten in einer Antwort. Für jeden Fall sollten Fehlhinweise und ausbleibende Hinweise getrennt erfasst werden. Die Schnittstelle sollte den Zustand der Freigabe auch anzeigen, während eine verzögerte Antwort noch läuft. Es empfiehlt sich, nur freigegebene Testansichten ohne echte Kundendaten zu teilen. Vor einem produktiven Einsatz helfen außerdem Abbruchregeln, damit eine alte Aktion nicht ausgeführt wird, nachdem der Benutzer sie bereits widerrufen hat."
+    },
+    {
+      "t": "p",
+      "x": "Ein weiteres Kriterium ist die Wiederaufnahme nach ausgeschalteter Kamera. Ein Hinweis, der sich auf einen alten Bildstand stützt, muss als solcher erkennbar bleiben. Die Zeit zwischen Abschalten und letzter visuell begründeter Aussage gehört deshalb ins Testprotokoll."
+    },
+    {
+      "t": "p",
+      "x": "Das neue Modell ist deshalb vor allem dort interessant, wo sich ein sichtbarer Kontext während der Unterhaltung tatsächlich bewegt. Bei einer Frage zu einem unveränderten Dokument genügt mitunter der einzelne Screenshot. Soll die Anwendung Zwischenstände erkennen, braucht sie klare Testfälle für Zeitpunkt, Bildinhalt und die daraus folgende Ansage, statt nur zu prüfen, ob überhaupt eine Stimme antwortet."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GPT-Live-1.2: Ankündigung und Evaluation",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "GPT-Live-1.2: API-Modellkarte",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "GPT-Live API: Sitzung und Delegation",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/live",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "gemini-live-duplex-1-betriebsgrenzen-analyse",
+    "muse-realtime-voice-unterbrechung-analyse",
+    "video-ki"
+  ]
+}

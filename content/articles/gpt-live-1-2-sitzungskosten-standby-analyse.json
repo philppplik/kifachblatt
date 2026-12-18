@@ -1,0 +1,110 @@
+{
+  "slug": "gpt-live-1-2-sitzungskosten-standby-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "GPT-Live-1.2: Was eine offene Sitzung kostet",
+  "dek": "OpenAI rechnet die Live-API nach Sekunden ab. Kamera, aktives Warten und Standby verändern die Rechnung; Backend und Werkzeuge kommen separat hinzu.",
+  "published": "2026-12-18T17:29:16+01:00",
+  "modified": "2026-12-18T17:29:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GPT-Live-1.2",
+    "OpenAI",
+    "Standby",
+    "API-Kosten"
+  ],
+  "key_takeaways": [
+    "0,05 Dollar für aktives Audio, 0,07 mit Video und 0,02 im Standby je Minute. [1]",
+    "Stille und stummes Mikrofon sind kein Beleg für Standby. [2]",
+    "Backend-Modell und Tools separat einrechnen. [1] [2] [3]"
+  ],
+  "hero": {
+    "alt": "Je Minute der Live-Sitzung, sekundengenau abgerechnet. Backend und Werkzeuge sind nicht enthalten.",
+    "caption": "Je Minute der Live-Sitzung, sekundengenau abgerechnet. Backend und Werkzeuge sind nicht enthalten.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "GPT-Live-1.2 kostet laut OpenAI je aktive Minute 0,05 US-Dollar mit Audio oder 0,07 mit Audio plus geteiltem Video. Im konfigurierten WebRTC-Standby sind es 0,02 Dollar pro Minute, sekundengenau abgerechnet. Stille oder ein stummes Mikrofon sind nicht automatisch Standby. Backend-Modell und Werkzeuge kommen separat hinzu. Ein belastbarer Preisvergleich mit 1.1 fehlt in der aktuellen Live-Tabelle. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Zeitarten in einem Gespräch"
+    },
+    {
+      "t": "p",
+      "x": "In einer typischen Supportanwendung kann ein Anruf mit Audio beginnen, beim Teilen des Bildschirms auf Audio plus Video wechseln und später in Standby gehen. Die Preistabelle nennt für `gpt-live-1.2` die drei Sätze. Der Videoaufschlag von 0,02 Dollar in der aktiven Minute gilt nur, solange der Anrufer Video teilt. Der Abrechnungstakt ist eine Sekunde, obwohl die Liste die Sätze je Minute ausweist. Das ist für ein Kostenmodell handlicher als ein pauschaler Mittelwert für alle Anrufe. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Entscheidend ist die Definition von aktiv. Laut OpenAI zählt nicht nur gesprochene Zeit: Auch Stille vor dem Leerlaufzeitlimit und Warten auf einen delegierten Auftrag bleiben aktiv, solange die Inferenz läuft. Stummschalten betrifft den Mikrofoneingang, nicht den Abrechnungszustand. Den Standby-Satz setzt der Anbieter erst an, wenn die Inferenz in einer dafür konfigurierten WebRTC-Sitzung pausiert. Ein Anruf mit drei stillen Minuten kann also ganz anders kosten als einer mit drei tatsächlich pausierten Minuten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine einfache Beispielrechnung"
+    },
+    {
+      "t": "p",
+      "x": "Ein rein rechnerischer Vier-Minuten-Anruf besteht aus zwei Minuten aktivem Audio, einer aktiven Minute mit Kamera und einer Minute Standby. Für die Stimme ergeben sich 0,10 plus 0,07 plus 0,02 Dollar, zusammen 0,19 Dollar. Vier durchgehend aktive Audiominuten würden 0,20 Dollar kosten. Dass hier trotz Video ein Cent weniger herauskommt, liegt an der einen Standby-Minute, nicht an einem Rabatt auf das Kamerabild. Dieses Rechenbeispiel ist keine Rechnung aus einem Test und enthält weder Modellaufrufe im Backend noch Werkzeugkosten. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation nennt zusätzlich einen Startpunkt, den man leicht doppelt zählt. Beim standardmäßigen Anlegen einer WebRTC-Sitzung berechnet OpenAI zunächst 15 Sekunden Sprachdauer; nach Beginn der Sitzung werden sie gegen die laufende Dauer angerechnet. Eine laufende Sitzung von 90 Sekunden bekommt deshalb in der Schätzung nicht noch einmal 15 Sekunden obenauf. Anwendungspläne mit vielen neu angelegten Verbindungen oder abgebrochenen Starts sollten den Start trotzdem gesondert beobachten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Konversation und Arbeit getrennt abrechnen"
+    },
+    {
+      "t": "p",
+      "x": "GPT-Live kann ein Backend-Modell bitten, während des Gesprächs eine Aufgabe zu bearbeiten. Ein solcher Aufruf hat seine eigene Rechnung; verwendete Werkzeuge können weitere Posten erzeugen. Die Sprachkosten sind damit kein Gesamtpreis eines Supportfalls. Um einen Kanal zu bewerten, gehören Sitzungsdauer und delegierte Arbeit in dieselbe Auswertung, aber in getrennte Spalten. Kosten pro Minute beschreiben den Tarif. Kosten pro abgeschlossenem Fall berücksichtigen zusätzlich Wiederanrufe, abgebrochene Fälle und Aufgaben, die anschließend bei einem Menschen landen. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die aktuelle Live-Tabelle nennt GPT-Live-1.2. Aus einem fehlenden 1.1-Eintrag lässt sich weder ein Rabatt noch eine Preiserhöhung ableiten. Ebenso wenig sind dies Tarife für ChatGPT-Abos, in denen das Modell als Standardstimme genannt wird. Eine Einkaufsrechnung muss zwischen der API-Abrechnung des Teams und dem Zugang für ChatGPT-Nutzer unterscheiden. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem Anruf, der überwiegend aus Warten besteht, sollte ein Team die Zustandserfassung vor der eigentlichen Preisrechnung prüfen. Die Dauer der Verbindung bekommt dabei einen eigenen Zeitstempel neben dem Beginn und Ende der Inferenzpause. Erst mit beiden Werten lässt sich eine unerwartete Differenz zwischen Protokoll und Sitzungspreis erklären."
+    },
+    {
+      "t": "p",
+      "x": "Für einen ersten Pilot ist daher ein Protokoll pro Sitzung sinnvoll: aktiv ohne Kamera, aktiv mit Kamera, pausiert, beendet sowie die eingesetzten Backend-Aufrufe und Werkzeuge. Verglichen werden Gespräche mit demselben Ziel. Eine aggressivere Beendigung kann Kosten sparen und mehr Rückrufe auslösen. Eine längere Pause kann sinnvoll sein, solange die Rückkehr zuverlässig klappt. Ohne diese Gegenprobe misst die günstigere Verbindung womöglich nur mehr Unterbrechungen, während die erfolgreich abgeschlossene Arbeit unverändert teuer bleibt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenAI API: Live-Sitzungspreise",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "GPT-Live: Kosten und Sitzungszustände",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/voice-latency-cost?voice-api=live",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "GPT-Live API: Sitzung und Delegation",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/live",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "GPT-Live-1.2: Ankündigung und Evaluation",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "muse-realtime-voice-sitzungszeit-analyse",
+    "kosten-latenz-tuning",
+    "kosten-pro-aufgabe-messen"
+  ]
+}
