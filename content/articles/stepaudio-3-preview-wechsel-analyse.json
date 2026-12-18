@@ -1,0 +1,126 @@
+{
+  "slug": "stepaudio-3-preview-wechsel-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "StepAudio 3: Was beim Preview-Wechsel zählt",
+  "dek": "StepFun gibt vier Audio-APIs frei. Wer von der Preview umstellt, muss neben den Modell-IDs auch die Unterschiede zwischen den Schnittstellen beachten.",
+  "published": "2026-12-18T19:31:00+01:00",
+  "modified": "2026-12-18T19:31:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "StepAudio 3",
+    "StepFun",
+    "Audio-API",
+    "Migration"
+  ],
+  "key_takeaways": [
+    "Vier stabile Modell-IDs ersetzen vier Preview-IDs. [1] [2]",
+    "Music erwartet model_id, die drei übrigen Schnittstellen erwarten model. [1]",
+    "TTS bleibt bei stepaudio-3-tts. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Die Vorschau-IDs entfallen. Das Feld für die Music-ID unterscheidet sich von den anderen.",
+    "caption": "Die Vorschau-IDs entfallen. Das Feld für die Music-ID unterscheidet sich von den anderen.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "StepFun hat vier Varianten von StepAudio 3 am 18. Dezember 2026 nach Pekinger Zeit allgemein verfügbar gemacht: Realtime, Chat, Gen und Music. Die vier Preview-IDs fallen laut Anbieter am 31. Dezember nach derselben Zeitzone weg. Bei Music steht die neue ID in model_id, bei den anderen in model. TTS behält seine ID. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Familie, vier verschiedene Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem Papier sieht der Wechsel einfach aus: Das Suffix -preview entfällt. Hinter den vier Namen stehen aber unterschiedliche Schnittstellen. Realtime hält eine WebSocket-Verbindung für ein wechselseitiges Sprachgespräch offen. Chat nimmt Sprach- oder Texteingaben pro Gesprächsschritt per HTTP entgegen und antwortet mit Text. Wer ein eingesprochenes Anliegen als Text beantworten oder klassifizieren will, braucht dafür keinen laufenden Audiokanal. Wer eine gesprochene Antwort aus Chat braucht, muss sie separat erzeugen. [1] [3] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Gen und Music liefern beide Audio, sind aber keine austauschbaren Ausgänge. Gen kann Sprache, Geräusche und Hintergrundmusik in einem Clip zusammenführen. Music ist für musikalische Stücke gedacht und akzeptiert je nach Aufgabe beispielsweise Liedtext, Gesang oder Referenzaudio. Wer eine Szene mit Sprechertext und Umgebungston produziert, hat also eine andere Aufgabe als jemand, der Begleitmusik zu einer Gesangsspur erzeugt. Die Anbieterbeschreibung ist kein Nachweis, dass jedes gewünschte Arrangement oder jede Stimme zuverlässig gelingt. [4] [5] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Feld prüfen, nicht nur das Suffix"
+    },
+    {
+      "t": "p",
+      "x": "Die Wechsel sind in der Anbieterankündigung einzeln aufgeführt: Realtime nutzt stepaudio-3-realtime, Chat Completions stepaudio-3-chat und Audio Generation stepaudio-3-gen, jeweils im Feld model. Music Generation erwartet stepaudio-3-music in model_id. Eine Konfiguration mit nur einem gemeinsamen Feld für alle vier Schnittstellen kann deshalb trotz korrekter neuer ID den falschen Request bauen. Für bestehende Projekte lohnt es sich, das erzeugte Request-Objekt pro Schnittstelle zu prüfen, nicht nur den Text in der Konfigurationsdatei. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "StepFun nennt den 31. Dezember als Abschalttag der Preview-IDs, jedoch keine genaue Stunde. Das ist kein Grund, den Wechsel bis Silvesterabend in Berlin zu schieben. Für den Betrieb ist der Unterschied zwischen einem Datum und einem belastbaren Zeitfenster wichtig: Ein Rückfall auf die Preview kann in der Übergangsphase noch funktionieren, taugt nach deren Abschaltung aber nicht als Ersatz. Als Rückweg sollten Betreiber eine weiterhin verfügbare Integration vorsehen oder die Audiofunktion vorübergehend abschaltbar machen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was nach dem Tausch getestet werden sollte"
+    },
+    {
+      "t": "p",
+      "x": "Für Realtime sind das Öffnen und Wiederaufbauen der Verbindung, Gesprächspausen und eine Unterbrechung mitten in der Antwort sinnvolle Prüffälle. Zu messen ist dabei die Zeit, bis der Mensch den ersten brauchbaren Ton hört, nicht bloß die Zeit bis zum ersten Serverereignis. Die Dokumentation beschreibt die Streaming-Verbindung, beantwortet aber nicht, wie sich Echo, Hintergrundgeräusche oder Leitungsschwankungen in einer konkreten Anwendung auswirken. Bei Chat ist ein eigener Fall für eine Eingabe mit Hintergrundgeräusch sinnvoll. Entscheidend ist, ob der Text korrekt ist und die Anwendung ihn sinnvoll weiterverarbeitet. [3] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Gen und Music würde ich zusätzlich prüfen, ob fertige Dateien tatsächlich abspielbar sind und ob das Ergebnis den beabsichtigten Aufbau trifft. Wer Referenzaufnahmen an Music sendet, sollte vor dem Test klären, ob die nötigen Rechte an Stimme, Werk und Aufnahme vorliegen. Ein Wechsel zur stabilen Modell-ID ändert daran nichts. Die Tests sollten außerdem getrennt protokolliert werden: Ein erfolgreicher Chat-Aufruf sagt nichts über einen funktionierenden Musikauftrag aus. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein weiterer Check betrifft Vorlagen und Warteschlangen. Wer Aufträge vorab speichert und erst später ausführt, kann dort noch Preview-IDs haben, auch wenn neue Anfragen schon auf die stabilen IDs zeigen. Ein Blick in die tatsächlich abgearbeiteten Aufträge deckt solche Altbestände besser auf als eine Stichprobe im frisch geöffneten Client."
+    },
+    {
+      "t": "h2",
+      "x": "Was bewusst nicht umgestellt wird"
+    },
+    {
+      "t": "p",
+      "x": "TTS bekommt laut StepFun zusätzliche Stimmen und Änderungen am Sprachausdruck, behält aber stepaudio-3-tts. Eine pauschale Suche und Ersetzung über alle Audio-Einträge wäre somit unnötig. Wer eine bestimmte Sprecherwirkung in einer Anwendung beibehalten will, kann trotzdem eine Stichprobe mit denselben Texten und Stimmeinstellungen vergleichen. Die ASR-Modelle erscheinen in den Preis- und Modelllisten, gehören aber nicht zu den vier hier angekündigten Preview-Wechseln. Die Ankündigung belegt die Freigabe und die IDs, nicht die Qualität einer individuellen Installation. Für diese Analyse wurden keine API-Aufrufe durchgeführt. [1] [2] [6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Offizielle Ankündigung international",
+      "publisher": "StepFun",
+      "url": "https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Offizielle Ankündigung China",
+      "publisher": "StepFun",
+      "url": "https://platform.stepfun.com/docs/zh/announcements/stepaudio-3-release",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Realtime und Chat: Schnittstellen",
+      "publisher": "StepFun",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StepAudio 3 Gen",
+      "publisher": "StepFun",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-gen",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StepAudio 3 Music",
+      "publisher": "StepFun",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-music",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Audio-Modellübersicht international",
+      "publisher": "StepFun",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/audio",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "related": [
+    "audio-sprach-ki",
+    "muse-realtime-voice-unterbrechung-analyse",
+    "gemini-live-duplex-1-betriebsgrenzen-analyse"
+  ]
+}
