@@ -1,0 +1,108 @@
+{
+  "slug": "intellect-4-kontext-verdichtung-harness-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "INTELLECT-4: Was nach einer Million Tokens bleibt",
+  "dek": "Prime Intellect trennt Kontextfenster und Arbeitsdauer. Was beim Verdichten erhalten bleibt und warum Modell und Agentengerüst getrennt zu prüfen sind.",
+  "published": "2026-12-19T07:34:34+01:00",
+  "modified": "2026-12-19T07:34:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "INTELLECT-4",
+    "Prime Intellect",
+    "Kontextverdichtung",
+    "Agentengerüst"
+  ],
+  "key_takeaways": [
+    "Das native Kontextfenster beträgt eine Million Tokens. [1] [2] [3]",
+    "Längere Aufgaben laufen über Übergaben und erhaltenen Arbeitszustand. [1] [2]",
+    "Die Anbieterwerte hängen auch vom verwendeten Agentengerüst ab. [2]"
+  ],
+  "hero": {
+    "alt": "Die Illustration zeigt die Übergabe aus dem alten in einen frischen Kontext.",
+    "caption": "Die Illustration zeigt die Übergabe aus dem alten in einen frischen Kontext.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "INTELLECT-4 hat laut Prime Intellect ein Kontextfenster von einer Million Tokens. Bei längeren Aufgaben kann die zugehörige Arbeitsumgebung den bisherigen Verlauf verdichten und mit einer Übergabe in einem neuen Kontext weiterarbeiten. Das ist kein unbegrenztes natives Fenster. Die Anbieterbenchmarks prüfen teilweise unterschiedliche Agentengerüste; ihre Ergebnisse gelten für die jeweiligen Aufbauten. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Kontextfenster ist nicht die Arbeitsdauer"
+    },
+    {
+      "t": "p",
+      "x": "Prime Intellect beschreibt INTELLECT-4 als Textmodell auf Basis von DeepSeek-V4-Flash-Base. Der Anbieter hat es für längere Aufgaben mit seinem Agentengerüst nachtrainiert. Dieses Gerüst hält den Arbeitsablauf zusammen und kann Zwischenergebnisse außerhalb des jeweils sichtbaren Verlaufs behalten. Ein einzelner API-Aufruf mit der Modellkennung ist deshalb etwas anderes als ein kompletter Arbeitslauf, in dem die Umgebung über viele Schritte hinweg Zustand speichert. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Im technischen Bericht schreibt das Modell kurz vor der Kontextgrenze eine Übergabe. Die Arbeit geht mit dieser Zusammenfassung in einem frischen Kontext weiter. Dateien und der bisherige Gesprächsverlauf bleiben in der beschriebenen Umgebung erhalten; der gesamte alte Verlauf steht dem Modell aber nicht automatisch in jeder neuen Eingabe zur Verfügung. Ein weggelassener Vorbehalt muss bei Bedarf erneut nachgesehen werden. Ob das gelingt, hängt davon ab, ob das Gerüst den relevanten Zwischenstand vorhält und ob das Modell ihn wiederfindet. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was beim Übergang schiefgehen kann"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer längeren Auswertung mehrerer Dokumente kann die Übergabe zum Beispiel den Hauptbefund behalten, aber offenlassen, auf welche Fassung einer Tabelle er sich bezog. Ein ausschließlich auf das Endergebnis gerichteter Test merkt das erst, wenn der Bericht eine falsche Zahl verwendet. Für eine belastbare Probe sollte auch geprüft werden, ob die Belege nach dem Übergang noch auffindbar sind und ob das Modell widersprüchliche Notizen bemerkt. Dafür eignet sich ein kurzer Vergleich vor und nach einer Verdichtung mit denselben bekannten Fragen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein frischer Kontext ist auch kein zusätzlicher Anspruch auf unbegrenzte Zeit oder Ausgabe. Die Autoren beschreiben für ihre Läufe weiterhin ein Tokenbudget. Für den Betrieb sind Abschluss, Abbruch und Wiederaufnahme getrennte Prüffälle. Eine Umgebung kann nach dem Übergang weiter antworten, ohne dass sie die Aufgabe korrekt fortsetzt. Ein verlässliches Ergebnis braucht deshalb einen überprüfbaren Zwischenstand, nicht nur eine lange Folge erfolgreicher Modellaufrufe. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Prüfung kann ein Team vorgeben, dass jede wichtige Angabe im Endergebnis einen Verweis auf die ursprüngliche Quelle braucht. So lässt sich zwischen korrekt übernommener Information und einer nur plausiblen Ergänzung unterscheiden. Der gleiche Prüfmaßstab sollte auch für einen Lauf gelten, der ganz ohne Verdichtung auskommt."
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks messen auch die Arbeitsumgebung"
+    },
+    {
+      "t": "p",
+      "x": "Prime Intellect nennt für INTELLECT-4 74,5 Prozent auf AutomationBench v1.0.6 und 64,3 Prozent bei APEX-Agents 1.1 als Pass-at-1-Wert. Bei DeepSWE 1.1 stehen 58,0 Prozent gegenüber 72,1 für Inkling 2 Small. Der Anbieter nutzt für INTELLECT-4 Prime Agent, für Vergleichsmodelle je nach Modell andere Gerüste. Wo ein veröffentlichter Wert und ein eigener Lauf vorlagen, berichtet er den höheren. Daher lassen sich die Punktdifferenzen nicht allein den Gewichten zuschreiben. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht enthält einen zweiten Vergleich, in dem die Autoren dieselben INTELLECT-4-Gewichte in drei Gerüsten prüfen. In dem ausgewiesenen Terminal-Bench-Teilausschnitt nennen sie 71,6 Prozent mit Prime Agent, 66,7 mit Claude Code und 63,0 mit Pi. Das zeigt in diesem Anbieteraufbau, wie unterschiedlich die Ergebnisse bei gleichen Gewichten ausfallen können. Eine Aussage über alle Werkzeuge, alle Aufgaben oder die Qualität bei einer anderen Konfiguration ist es nicht. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was für einen eigenen Vergleich zählt"
+    },
+    {
+      "t": "p",
+      "x": "Für ein Team, das längere Dokumentaufgaben bearbeiten will, sind zwei Vergleiche getrennt sinnvoll. Zunächst lassen sich zwei Modelle bei gleichbleibender Umgebung prüfen. Dann kann dasselbe Modell mit verändertem Gerüst getestet werden. In beiden Fällen sollten die Prüffragen, verfügbaren Quellen, Zeitgrenzen und Regeln für einen Erfolg vorher feststehen. Besonders nützlich ist eine Aufgabe, die nach einem Übergang auf eine frühe Quelle zurückgreifen muss. So fällt auf, ob der Zusammenfassungsmechanismus lediglich Fortschritt meldet oder die richtige Begründung tatsächlich erhält. Der technische Bericht liefert dafür einen Versuchsaufbau, keinen eigenen Leistungstest dieser Redaktion. [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "INTELLECT-4: Veröffentlichung und Vergleichstabelle",
+      "publisher": "Prime Intellect",
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "INTELLECT-4: Technischer Bericht",
+      "publisher": "Prime Intellect",
+      "url": "https://www.primeintellect.ai/papers/intellect-4.pdf",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "INTELLECT-4: Modellkarte und Lizenz",
+      "publisher": "Prime Intellect",
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "related": [
+    "lhtb-2-langzeit-agenten-benchmark",
+    "closed-book-thinking-notizen-decodezeit-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
