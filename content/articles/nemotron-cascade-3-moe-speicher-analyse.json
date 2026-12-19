@@ -1,0 +1,114 @@
+{
+  "slug": "nemotron-cascade-3-moe-speicher-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Cascade-3: Warum 3B aktiv nicht 3B Speicher heißt",
+  "dek": "NVIDIAs Cascade-3 aktiviert pro Token nur einen Teil seiner rund 30 Milliarden Parameter. Für den lokalen Betrieb zählt trotzdem mehr als die Zahl 3B.",
+  "published": "2026-12-19T04:34:00+01:00",
+  "modified": "2026-12-19T04:34:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Cascade-3",
+    "NVIDIA",
+    "Mixture of Experts",
+    "Lokaler Betrieb"
+  ],
+  "key_takeaways": [
+    "Rund 30 Milliarden Parameter, davon rund drei Milliarden aktiv. [1] [2]",
+    "63,2 GB sind die Repository-Größe, kein gemessener Grafikspeicherbedarf. [3]",
+    "NVIDIA nennt OpenMDW 1.1 für die Nutzung. [2]"
+  ],
+  "hero": {
+    "alt": "Die Grafik trennt die rund drei Milliarden aktiven Parameter von den 63,2 GB an Dateien im Repository.",
+    "caption": "Die Grafik trennt die rund drei Milliarden aktiven Parameter von den 63,2 GB an Dateien im Repository.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Nemotron-Labs Cascade-3 ist ein offenes Modell von NVIDIA mit rund 30 Milliarden Parametern und rund drei Milliarden aktiven Parametern. Die aktiven Parameter beschreiben den Rechenpfad, nicht die Größe des vollständigen Checkpoints oder den Speicherbedarf. Hugging Face zeigt 63,2 GB für das Repository. Die Gewichte stehen unter OpenMDW 1.1. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Zahlen für drei verschiedene Fragen"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA gibt in der Modellkarte gut 31,5 Milliarden Parameter anhand des Checkpoint-Index an und rundet im Modellnamen auf 30B. Die Bezeichnung A3B meint ungefähr drei Milliarden aktivierte Parameter. In den Expertenschichten stehen laut Karte 128 auswählbare Experten bereit, von denen der Router sechs je Token auswählt. Dazu kommt ein geteilter Experte. Die Karte nennt außerdem Mamba- und Aufmerksamkeitsblöcke. Das Modell ist damit weder ein dichtes 3B-Modell noch eine Sammlung voneinander unabhängiger Sprachmodelle. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Was gerade aktiv ist, hängt vom Token und von der jeweiligen Schicht ab. Dass ein Experte im ersten Schritt nicht gebraucht wird, bedeutet nicht, dass er für die nächste Eingabe gelöscht werden kann. Für die Bereitstellung ist daher zu klären, wo die Gewichte des vollständigen Modells liegen und wie die Laufzeit an die benötigten Teile kommt. Liegen nicht alle Gewichte im schnellen Speicher, kann das Laden oder Übertragen zusätzlicher Teile die Antwortzeit beeinflussen. Die Zahl der aktiven Parameter beantwortet diese Betriebsfrage nicht. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die 63,2 GB sagen"
+    },
+    {
+      "t": "p",
+      "x": "Das Hugging-Face-Dateiverzeichnis weist für das Repository 63,2 GB aus und listet 13 Safetensors-Teile für die Gewichte. Das ist die Größe der bereitgestellten Dateien samt übriger Repo-Inhalte, keine Messung des belegten Grafikspeichers. Eine Laufzeit kann Gewichte anders ablegen, auf mehrere Geräte verteilen oder Teile auslagern. Zusätzlich fallen je nach Laufzeit Speicher für Zwischenergebnisse und Platz für weitere Anfragen an. Für den Kauf einer Grafikkarte ist die Repository-Größe daher ebenso wenig ein ausreichender Anhaltspunkt wie A3B. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Server in NVIDIAs Anleitung ist eine lokale Bereitstellung mit einer OpenAI-kompatiblen Schnittstelle. Kompatibel bedeutet hier, dass ein Client die dokumentierte Schnittstelle ansprechen kann. Daraus folgt weder, dass NVIDIA diesen Modellendpunkt betreibt, noch dass es einen veröffentlichten Preis je Million Tokens gibt. Bei einem eigenen Betrieb gehören Strom, Hardware und der Aufwand für Aufsetzen und Wartung in die Kalkulation. Das sind eigene Kosten, keine API-Tarife von NVIDIA. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Mit tatsächlicher Last testen"
+    },
+    {
+      "t": "p",
+      "x": "Die Konfiguration führt 1.048.576 Tokens als Kontextgrenze. Das ist kein Nachweis, dass diese Länge mit jeder Laufzeit, auf einer bestimmten Grafikkarte oder unter mehreren gleichzeitigen Anfragen beherrschbar ist. Wer Cascade-3 für Coding prüft, sollte mit einem typischen Arbeitsfall beginnen: einem Projekt, den benötigten Dateien und einer kurzen Änderung. Danach lassen sich Länge und Zahl der gleichzeitigen Aufgaben steigern. Sinnvolle Messwerte sind der höchste belegte Speicher, die Zeit bis zur ersten brauchbaren Ausgabe und die Zahl der Änderungen, die die vorhandenen Tests bestehen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Schritte beantworten verschiedene Fragen. Das bloße Laden beweist, dass die gewählte Konfiguration starten kann. Ein kurzer Lauf zeigt, ob sich einfache Eingaben verarbeiten lassen. Erst längere, realistische Aufgaben zeigen, ob der Betrieb unter der gewünschten Last für den Zweck brauchbar ist. Leistungsversprechen für ein bestimmtes Gerät lassen sich weder aus der Lizenz noch aus dem Modellnamen ableiten. Für diese Analyse wurden keine Modellgewichte geladen und keine Läufe auf eigener Hardware durchgeführt."
+    },
+    {
+      "t": "p",
+      "x": "Für einen Pilotbetrieb sollten Pilotdauer und Hardwarekonfiguration festgehalten werden. Wenn unter Last mehr Speicher nötig wird als geplant, lässt sich dann nachvollziehen, ob vor allem die Eingaben länger wurden, mehrere Sitzungen gleichzeitig liefen oder eine andere Laufzeit mit anderen Voreinstellungen zum Einsatz kam."
+    },
+    {
+      "t": "h2",
+      "x": "Veröffentlichung und Lizenz getrennt einordnen"
+    },
+    {
+      "t": "p",
+      "x": "Die Forschungsseite trägt den 18. Dezember 2026. Der Gewichte-Commit ist auf den 18. Dezember um 23:14:08 UTC datiert, in Berlin also auf den 19. Dezember um 00:14:08 Uhr. Eine genaue öffentliche Freischaltminute lässt sich daraus nicht ableiten. NVIDIA nennt OpenMDW 1.1 für die Nutzung des Modells. Wer die Gewichte weitergeben oder das Modell anbieten will, sollte die zugehörigen Bedingungen prüfen, statt die Regeln einer vertrauten anderen Lizenz zu übertragen. [1] [2] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cascade-3: Veröffentlichung",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Cascade-3: Modellkarte und Evaluation",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Cascade-3: Dateiverzeichnis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/main",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Cascade-3: Commit-Verlauf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commits/main",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "related": [
+    "mistral-5-preview-moe-speicher-analyse",
+    "youtu-vl2-32b-moe-betrieb-analyse",
+    "llm-quantisierung-verfahren-grundlagen"
+  ]
+}

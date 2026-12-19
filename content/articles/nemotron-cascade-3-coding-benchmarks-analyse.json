@@ -1,0 +1,108 @@
+{
+  "slug": "nemotron-cascade-3-coding-benchmarks-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Cascade-3: Was NVIDIAs Coding-Werte belegen",
+  "dek": "Cascade-3 erzielt in NVIDIAs Tabelle hohe Coding-Werte. Wo der Vergleich trägt, welche Werte fehlen und warum das Testgerüst zur Auswertung gehört.",
+  "published": "2026-12-19T04:34:00+01:00",
+  "modified": "2026-12-19T04:34:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Cascade-3",
+    "NVIDIA",
+    "Coding-Benchmarks",
+    "Agentengerüst"
+  ],
+  "key_takeaways": [
+    "NVIDIA nennt 75,7 bei SWE Verified und 55,4 bei DeepSWE v1.1. [1]",
+    "95,3 bei SWE Pro V2 steht ohne Vergleichswerte in derselben Zeile. [1]",
+    "Die Version des Tests und das Agentengerüst gehören zur Messung. [1]"
+  ],
+  "hero": {
+    "alt": "95,3 ist der Wert für Cascade-3 bei SWE Pro V2. NVIDIA nennt für die übrigen Modelle in der Zeile keine Werte.",
+    "caption": "95,3 ist der Wert für Cascade-3 bei SWE Pro V2. NVIDIA nennt für die übrigen Modelle in der Zeile keine Werte.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "NVIDIA meldet für Cascade-3 unter anderem 75,7 bei SWE Verified, 79,2 bei SWE Pro V2 Hard und 55,4 bei DeepSWE v1.1. Je nach Test liegen einzelne Vergleichsmodelle laut derselben Tabelle davor. Fehlende Vergleichszellen sind keine Nullwerte. Dazu kommen unterschiedliche Agentengerüste für die Aufgaben. Die Tabelle zeigt Herstellerwerte, keinen unabhängigen Vergleich. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welcher Wert zu welcher Aufgabe gehört"
+    },
+    {
+      "t": "p",
+      "x": "Auf SWE Verified nennt NVIDIA 75,7 für Cascade-3 und 79,2 für Inkling 2 Mini im angegebenen Loop-Setup. In der Zeile SWE Pro V2 Hard stehen in diesen Spalten 79,2 und 77,9. Je nachdem, welche Zeile betrachtet wird, ändert sich also die Reihenfolge. Der Wert 95,3 für Cascade-3 in SWE Pro V2 steht in einer anderen Zeile als die 79,2 für den Hard-Test. In der 95,3-Zeile fehlen die Werte aller fünf Vergleichsmodelle. Sie liefert damit ein Ergebnis für Cascade-3, aber keinen gemessenen Vorsprung vor diesen Modellen im selben Test. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei DeepSWE v1.1 gibt NVIDIA 55,4 für Cascade-3 an. Die Karte listet 61,8 für Qwen4 35B-A3B, 48,2 für Inkling 2 Mini und 42,2 für Qwen3.8 27B. Auch hier sind zwei Zellen ohne Wert. Man kann die vorhandenen Messpunkte beschreiben, aber daraus keine vollständige Rangliste bilden. Die Zeilen einer Tabelle zu zählen, in denen ein Modell vorne liegt, wäre besonders irreführend, wenn die Spalten je nach Test unterschiedlich vollständig sind. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Version des Terminaltests gehört zur Zahl"
+    },
+    {
+      "t": "p",
+      "x": "Bei Terminal Bench 2.1 stehen Cascade-3 und Qwen4 35B-A3B in NVIDIAs Tabelle bei 85,3 und 85,7. Bei Terminal Bench 4.1 sind es 18,5 und 21,2. Aus dem niedrigeren Wert in der jüngeren Testversion folgt nicht, dass das Modell im Laufe der Zeit schlechter wurde. Die Zeilen bezeichnen verschiedene Testversionen. Ebenso wäre es falsch, die Punktedifferenz zwischen zwei Versionen als Verbesserung oder Verlust in Prozent auszugeben. Der belastbare Vergleich beginnt mit derselben Zeile, derselben Aufgabe und dem dokumentierten Verfahren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Agentengerüst ist Teil der Messung"
+    },
+    {
+      "t": "p",
+      "x": "Für SWE nennt die Modellkarte mini-swe-agent 2.1.0 mit Temperatur 1,0 und top-p 0,95. Für Terminaltests führt sie mini-swe-agent 2.4.6 und Claude Code 2.1.332 mit denselben Sampling-Werten an. Ein Agentengerüst bestimmt mit, wie aus einer Aufgabe Schritte und Werkzeugaufrufe werden und wie Antworten zurück ins Modell gelangen. Selbst wenn die Modellgewichte gleich bleiben, kann sich bei einem anderen Gerüst ändern, welche Dateien im Kontext landen oder wann der Lauf abbricht. Aus den angegebenen Einstellungen für Cascade-3 folgt auch nicht, dass alle Vergleichsspalten unter einem identischen Aufbau entstanden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA beschreibt Cascade-3 als nachtrainierte Variante auf derselben Nemotron-3-Nano-Basis wie Cascade-2. Die Forschungsseite nennt einen späteren technischen Bericht für Details zu Datenaufbereitung und Training. Die derzeitige Tabelle beweist nicht, mit welcher einzelnen Änderung sich die Resultate erklären lassen. Wer Fortschritte dem Training, dem Gerüst oder dem Ausgabebudget zuschreiben will, braucht dafür einen kontrollierten Vergleich, den die veröffentlichte Gegenüberstellung allein nicht liefert. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Zahl für ein eigenes Projekt zählt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vergleich im eigenen Projekt kann klein beginnen. Beide Modelle erhalten denselben Projektstand, dieselben ausgewählten Aufgaben und dieselben Vorgaben zu Werkzeugen, Zeit und Wiederholungen. Als Erfolg gilt dann eine Änderung, die die vorab festgelegten Tests besteht. Zusätzlich lohnt es sich zu erfassen, wie oft der Lauf ohne Änderung endet und wie viel Zeit ein brauchbares Ergebnis kostet. Das trennt die Qualität einer fertigen Lösung von der Frage, ob ein Modell unter dem vorhandenen Zeitbudget überhaupt so weit kommt."
+    },
+    {
+      "t": "p",
+      "x": "Zur Einordnung gehört auch, welche Aufgaben gar nicht im Test lagen. Ein guter Wert bei kleinen Änderungen lässt beispielsweise offen, wie gut ein Modell Abhängigkeiten über mehrere Pakete verfolgt oder mit schlecht dokumentierten Schnittstellen umgeht."
+    },
+    {
+      "t": "p",
+      "x": "Für Cascade-3 liefern NVIDIAs Zahlen eine Grundlage für die Auswahl solcher Aufgaben. Sie ersetzen die Prüfung mit eigenem Zeitlimit und eigener Laufzeit nicht. Eine veröffentlichte Punktzahl enthält auch keinen Preis für den Betrieb. Für diese Analyse wurden keine Anbieterwerte als eigener Modelltest wiederholt. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cascade-3: Modellkarte und Evaluation",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Cascade-3: Veröffentlichung",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Cascade-2: NVIDIA Research",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-2/",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "muse-glimmer-1-5-benchmarks-denkstufen-analyse",
+    "inkling-2-mini-analyse"
+  ]
+}
