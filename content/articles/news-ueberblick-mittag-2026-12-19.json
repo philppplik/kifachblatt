@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-19",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-19T09:54:24+01:00",
+  "modified": "2026-12-19T09:54:24+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems",
+      "publisher": "arXiv; Alexander Jiang et al. (University of California, Berkeley; Texas A&M University; University of Washington; Carnegie Mellon University; Anyscale; Tile-AI)",
+      "url": "https://arxiv.org/abs/2612.27534",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
+      "publisher": "arXiv; Ming Xu et al. (Tencent)",
+      "url": "https://arxiv.org/abs/2612.28220",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
+      "publisher": "arXiv; Subrata Ashe et al. (Meta)",
+      "url": "https://arxiv.org/abs/2612.29403",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Nachtraining",
+    "Inferenz",
+    "Benchmarks"
+  ],
+  "dek": "Drei Preprints prüfen, wann Tokenwerte übereinstimmen, welche Aufgaben von kürzeren Antworten profitieren und was Schrittbewertungen messen.",
+  "key_takeaways": [
+    "Mit IsoExec stimmen laut Preprint in sechs RL-Workloads über alle 220 untersuchten Trainingsschritte die Log-Wahrscheinlichkeiten der gezogenen Token zwischen Ausgabesystem und Trainer bitgenau überein. [1] In der jeweiligen nativen Vergleichsausführung gab es in jedem Schritt mindestens eine Abweichung. [1]",
+    "Laut SelfLoop-RL-Preprint steigt bei Ouro-2.6B die mittlere Trefferquote in den 110 von 500 Aufgaben, bei denen die Basis in mindestens zwei von vier separaten Versuchen das Limit von 4.096 Ausgabetoken erreichte, um 18,64 Prozentpunkte. [2] Die übrigen 390 Aufgaben liefern 72,3 Prozent der insgesamt eingesparten Token. [2]",
+    "Im Preprint von Ashe und Kollegen erreicht eine Regel, die nur den Herkunftsdatensatz kennt und keinen Text liest, im getrennten Testbestand eine gemeinsame AUROC von 0,9228. [3] Die angepasste Gemma-4-31B-Variante erreicht 0,9151 unter denselben fortgeschriebenen Fehlerlabels. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 19. Dezember 2026, 09:49 Uhr CET. Drei Preprints prüfen übereinstimmende Tokenwerte beim Nachtraining, [1] kürzere Modellausgaben [2] und die Bewertung von Lösungsschritten. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "IsoExec-Preprint: Gleiche Tokenwerte für Training und Ausgabe [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Stichprobe aus sechs RL-Trainingsläufen",
+      "x": "Mit IsoExec stimmen laut Preprint in sechs RL-Workloads über alle 220 untersuchten Trainingsschritte die Log-Wahrscheinlichkeiten der gezogenen Token zwischen Ausgabesystem und Trainer bitgenau überein. [1] In der jeweiligen nativen Vergleichsausführung gab es in jedem Schritt mindestens eine Abweichung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Nachtraining mit bestärkendem Lernen erzeugt ein Ausgabesystem Antworten, deren Token-Wahrscheinlichkeiten der Trainer anschließend nachrechnet. [1] Rechnen beide Zwischensummen in anderer Reihenfolge aus oder runden sie an anderen Stellen, können selbst bei gleichen Modellgewichten und Token-Präfixen verschiedene Werte entstehen. [1] IsoExec schreibt die für das Ergebnis wichtigen Rechenschritte vor und lässt etwa die Platzierung auf Geräten frei, soweit sie die Zahlen nicht ändert. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für DeepSeek-V4.1-Flash im dreiknotigen SkyRL-Versuch mit je acht B200-GPUs sinkt die gemessene Zeit pro 1.000 erzeugte Token über den gesamten Trainingsschritt von 9,57 auf 6,82 Sekunden. [1] Die Systeme nutzen dabei unterschiedliche Präzision im Trainer: Die native Variante nutzt BF16, IsoExec verwendet im Vorwärtslauf dieselben niedrigpräzisen Kerne wie bei der Ausgabe. [1] Das ist kein isolierter Effekt der Bitgleichheit. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Qwen3.8-27B-Versuch mit SkyRL wird die Erzeugungsphase für dieselbe Bezugsgröße dagegen um 7,7 Prozent langsamer, obwohl der ganze Trainingsschritt schneller ist. [1] In einem eigenen BF16-Versuch mit Qwen3.8-27B reproduziert Megatron auf vier B200-GPUs die Log-Wahrscheinlichkeiten aller 106.008 Token, die vLLM auf vier H100-GPUs erzeugte. [1] Der Versuch belegt keine Bitgleichheit für beliebige Hardware oder die Wiederholung des gesamten Trainings. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "SelfLoop-RL-Preprint: Kürzere Antworten helfen nicht überall [2]"
+    },
+    {
+      "t": "callout",
+      "title": "Ouro-2.6B auf MATH-500 mit 4.096 Ausgabetoken Limit",
+      "x": "Laut SelfLoop-RL-Preprint steigt bei Ouro-2.6B die mittlere Trefferquote in den 110 von 500 Aufgaben, bei denen die Basis in mindestens zwei von vier separaten Versuchen das Limit von 4.096 Ausgabetoken erreichte, um 18,64 Prozentpunkte. [2] Die übrigen 390 Aufgaben liefern 72,3 Prozent der insgesamt eingesparten Token. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team trainiert das Modell darauf, unter den korrekten, abgeschlossenen Lösungen kürzere zu bevorzugen, ohne die Zahl der wiederholten Modelldurchläufe pro Token zu ändern. [2] Vier separate Antworten des Basismodells teilen die Aufgaben nach Häufigkeit der Limit-Treffer ein. [2] Andere Antworten von Basis und nachtrainiertem Modell liefern die Trefferquote, als Mittel über die Versuche und nicht als bestes Ergebnis aus mehreren Antworten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Verwendet man dieselbe Basisantwort zum Einteilen und Bewerten, kann das sogar das Vorzeichen ändern. [2] In der Stichprobe liegt die geschätzte Änderung für Basisantworten unter dem Limit bei minus 1,61 Prozentpunkten, mit unveränderter Gruppierung und Bewertung anhand anderer Basisantworten bei plus 0,70. [2] Bei der getrennten Einteilung auf Aufgabenebene liegt die Änderung für die 390 seltener begrenzten Aufgaben bei minus 0,13 Prozentpunkten, mit einem Intervall, das null einschließt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei 16.384 erlaubten Ausgabetoken und einer Auswahl des jeweils wahrscheinlichsten nächsten Tokens schreibt dieselbe nachtrainierte Variante auf MATH-500 im Mittel 31,7 Prozent weniger Token, liegt aber beobachtet 1,8 Prozentpunkte unter der Basis. [2] Das Intervall schließt null ein. [2] Pro Trainingsvariante gab es nur einen Lauf, und Tokenzahl ist keine Laufzeitmessung. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint: Die Herkunft eines Schritts kann den Prüfwert verzerren [3]"
+    },
+    {
+      "t": "callout",
+      "title": "AUROC über gemischte Quellen mit fortgeschriebenen Fehlerlabels",
+      "x": "Im Preprint von Ashe und Kollegen erreicht eine Regel, die nur den Herkunftsdatensatz kennt und keinen Text liest, im getrennten Testbestand eine gemeinsame AUROC von 0,9228. [3] Die angepasste Gemma-4-31B-Variante erreicht 0,9151 unter denselben fortgeschriebenen Fehlerlabels. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die gemeinsame AUROC wird jeweils ein als falsch markierter Schritt mit einem als korrekt markierten Schritt verglichen. [3] 93,84 Prozent dieser Paare stammen im Testbestand aus unterschiedlichen Datensätzen. [3] Je nach Quelle kommen Fehlerlabels unterschiedlich häufig vor; wenn auch alle Schritte nach dem ersten Fehler als falsch gelten, verrät zudem die Position etwas über das Label. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die alternative Kennzahl schneidet Schritte nach dem ersten Fehler ab. [3] Sie vergleicht einen ersten Fehler nur mit einem korrekten Schritt an derselben Position, aus derselben Quelle und aus einer gleich langen erfassten Lösung. [3] Eine Regel, die nur diese drei Merkmale kennt, kommt dadurch exakt auf 0,5; die beiden nachtrainierten Bewerter mit gespeicherten Schrittscores liegen im Test darüber. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die neue Kennzahl prüft eine Rangfolge zwischen einzelnen Schritten, nicht ob ein Modell den ersten Fehler in einer konkreten Lösung genau markiert. [3] In einem Gemma-Trainingslauf stiegen die Rangwerte, während die Trefferquote für die genaue Position des ersten Fehlers nach der Regel mit dem höchsten Fehlerscore fiel. [3] Auch im zusätzlichen Test zur Auswahl von Endantworten schnitt die neue Kennzahl gegenüber einer über Datensätze getrennt gemittelten AUROC mit ursprünglichen Labels nicht erkennbar besser ab. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist mit IsoExec das gesamte Training reproduzierbar?",
+      "a": "Geprüft wurden die Token-Log-Wahrscheinlichkeiten im Vorwärtslauf bei gleichem Modellstand und gleichem Präfix. [1] Das ist kein Test zweier vollständig wiederholter Trainingsläufe. [1]"
+    },
+    {
+      "q": "Sind 72,3 Prozent die Verkürzung einer einzelnen Antwort?",
+      "a": "Nein. Das ist der Anteil der 390 seltener begrenzten Aufgaben an allen eingesparten Ausgabetoken im Stichprobenvergleich bei einem Limit von 4.096. [2]"
+    },
+    {
+      "q": "Was misst die gemeinsame AUROC aus dem Meta-Preprint?",
+      "a": "Sie misst, wie oft ein als falsch markierter Schritt über einem als richtig markierten Schritt rangiert, mit halbem Gewicht für Gleichstände. [3] Sie misst weder den Anteil vollständig richtiger Lösungen noch direkt den Ort des ersten Fehlers. [3]"
+    }
+  ],
+  "title": "Preprints: Bitgleichheit, Tokenlimits und Fehlermessung",
+  "related": [
+    "deepseek-deepinfer-inferenzframework",
+    "test-time-compute-reasoning-modelle-analyse"
+  ],
+  "hero": {
+    "alt": "SelfLoop-RL-Preprint: Mit Ouro-2.6B auf MATH-500 bei 4.096 Ausgabetoken stieg die mittlere Trefferquote für die 110 Aufgaben mit mindestens zwei Limit-Treffern in vier separaten Basisversuchen um 18,64 Prozentpunkte. Die anderen 390 Aufgaben lagen bei minus 0,13 Prozentpunkten. [2]",
+    "caption": "SelfLoop-RL-Preprint, Tabelle 1: Veränderung der Trefferquote bei Ouro-2.6B auf MATH-500, Stichproben bei einem Limit von 4.096 Ausgabetoken. Die Gruppen stammen aus vier getrennten Basisantworten je Aufgabe. [2]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
