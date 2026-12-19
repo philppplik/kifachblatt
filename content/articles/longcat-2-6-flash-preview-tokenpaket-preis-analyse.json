@@ -1,0 +1,114 @@
+{
+  "slug": "longcat-2-6-flash-preview-tokenpaket-preis-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "LongCat 2.6 Flash: Was der Faktor 0,5 bedeutet",
+  "dek": "Meituan nennt einen niedrigeren Verbrauch im Tokenpaket. Warum daraus kein halber API-Preis folgt und welche Dokumente unterschiedliche Angaben machen.",
+  "published": "2026-12-19T06:35:45+01:00",
+  "modified": "2026-12-19T06:35:45+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LongCat 2.6 Flash",
+    "Meituan",
+    "Tokenpakete",
+    "API-Preise"
+  ],
+  "key_takeaways": [
+    "Faktor 0,5 gilt für den Abzug vom Tokenpaket. [1]",
+    "Die Pay-as-you-go-Dokumentation nennt nur LongCat-2.5. [2]",
+    "Preiszahlen in API-Beispielen sind kein bestätigter neuer Tarif. [3] [4]"
+  ],
+  "hero": {
+    "alt": "Der Faktor 0,5 bezieht sich auf das Tokenpaket, nicht auf einen Preis pro Aufruf.",
+    "caption": "Der Faktor 0,5 bezieht sich auf das Tokenpaket, nicht auf einen Preis pro Aufruf.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Meituans Produktseite nennt für LongCat-2.6-Flash-Preview einen Verbrauchsfaktor von 0,5 im Tokenpaket. Das beschreibt den Abzug vom Paketkontingent. Die Pay-as-you-go-Dokumentation listet weiterhin nur LongCat-2.5. Die Preisfelder in einem Modell-API-Beispiel genügen daher nicht für einen eigenen Listenpreis der Preview. Auch ein kostenloser Zugang oder eine Halbierung des Geldpreises folgt daraus nicht. [1] [2] [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Faktor für das Kontingent, kein neuer Betrag"
+    },
+    {
+      "t": "p",
+      "x": "Meituan unterscheidet Tokenpakete und ein aufgeladenes Guthaben für einzeln berechnete Aufrufe. Ein Tokenpaket stellt nach der Dokumentation ein festes Kontingent bereit, das beim Verbrauch sinkt. Der Faktor 0,5 erscheint in der Produktbeschreibung für die Nutzung der Preview aus so einem Paket. Bei sonst gleichem abrechenbarem Verbrauch würden rechnerisch für 100.000 Einheiten 50.000 vom Kontingent abgezogen. Das ist ein Beispiel für die Regel, kein beobachteter Kontostand und kein Betrag in Dollar. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Paketgröße und die Laufzeit zählen daneben weiter. Der Anbieter beschreibt Tokenpakete in seinem Abrechnungsleitfaden als einmalige Käufe mit fester Menge und einer Gültigkeit von 30 Tagen. Ein ungenutzter Rest macht den Faktor für ein Team weniger wichtig als für ein Team, das sein Paket regelmäßig ausschöpft. Die realen Kosten pro Aufgabe hängen deshalb auch davon ab, wie viel des gekauften Kontingents überhaupt verwendet wird. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum das API-Beispiel keinen Tarif festlegt"
+    },
+    {
+      "t": "p",
+      "x": "Die chinesische und die englische Modelldetailseite zeigen die neue ID jeweils in einer Beispielantwort mit Preisfeldern. In beiden Beispielen stehen dieselben Werte. Zugleich nennt die gesonderte Pay-as-you-go-Dokumentation aktuell nur LongCat-2.5 als unterstütztes Modell. Das reicht nicht aus, um der Preview einen belastbaren Preis für nicht gecachte Eingabe, Cache-Treffer oder Ausgabe zuzuordnen. Ein Beispiel für die Struktur einer Antwort und eine aktuell geltende Tarifliste erfüllen verschiedene Aufgaben. [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Auch auf der Produktseite stehen die Angaben in getrennten Abschnitten: Der Modellname steht bei der Paketregel, während die angezeigten Dollarpreise für Guthaben nicht ausdrücklich als separate Sätze der Preview belegt sind. Ein Budget sollte deshalb nicht aus den bekannten 2.5-Preisen und dem Faktor 0,5 zusammengebaut werden. Diese Rechnung hätte zwar eine Zahl, würde aber zwei Abrechnungssysteme vermischen. Paketkontingent und Guthaben werden laut Dokumentation getrennt geführt und sind nicht austauschbar. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Cache-Treffer separat ausweisen"
+    },
+    {
+      "t": "p",
+      "x": "Die Produktseite sagt, dass Cache-Treffer das Paketkontingent nicht belasten. Dadurch hängt der gemessene Verbrauch auch davon ab, wie viel einer Anfrage tatsächlich aus dem Cache kommt. Wer zwei Modelle vergleicht, sollte Anfragen mit einem wiederkehrenden Prompt von Anfragen ohne wiederverwendeten Inhalt trennen. Andernfalls lässt sich aus der Differenz im Kontingent kaum erkennen, welchen Anteil der Paketfaktor hatte und welchen Anteil der Cache. Eine errechnete Ersparnis in einem stark wiederholten Test beschreibt keinen einmaligen Auftrag mit anderem Eingabetext. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein brauchbares Pilotprotokoll erfasst Modell-ID, abgerechnete Eingabe, Cache-Treffer, Ausgabe und den tatsächlich gebuchten Paketabzug. Anschließend lässt sich prüfen, wie viele brauchbare Antworten das gekaufte Paket geliefert hat. Für einen Vergleich mit einer Geldabrechnung braucht es zusätzlich einen für dieses Modell bestätigten Tarif und eine passende Abrechnungsbeobachtung. Auf ähnliche Antwortlängen zu achten ist sinnvoll: Eine doppelt so lange Antwort kann mehr Einheiten verbrauchen, auch wenn jede Einheit im Paket geringer gewichtet wird. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Beschaffung eines Pakets und die Auswahl des Modells sind außerdem zwei verschiedene Entscheidungen. Für die Paketauswahl lohnt es sich, den Bedarf in der Gültigkeitsdauer und mögliche nicht genutzte Einheiten aufzuschreiben. Für die Modellwahl ist zu prüfen, wie viele Versuche bis zu einem akzeptablen Ergebnis nötig sind. Ein Modell, das häufiger neu angesetzt werden muss, kann seinen Vorteil beim Abzug teilweise verlieren. Einen Überblick schaffen Monatsmengen und Verbrauch pro abgeschlossener Aufgabe, getrennt in zwei Spalten."
+    },
+    {
+      "t": "h2",
+      "x": "Was sich jetzt kalkulieren lässt"
+    },
+    {
+      "t": "p",
+      "x": "Für die Preview kann ein Team vorerst ein vorhandenes Paketkontingent als Rechengröße verwenden. Für den Betrieb nach Paketablauf sollte es keinen Preis aus der 2.5-Liste ansetzen, solange die Zuordnung für die neue Kennung nicht geklärt ist. Diese Analyse stützt sich auf die Preisunterlagen und API-Beispiele. Sie umfasst keine Testrechnung, keinen Kauf und keinen bezahlten Aufruf. Der Paketfaktor ist dokumentiert, ein eindeutiger neuer Pay-as-you-go-Listenpreis nicht. [1] [2] [3] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LongCat: Tokenpakete und Verbrauchsfaktor",
+      "publisher": "Meituan",
+      "url": "https://longcat.ai/platform/product",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "LongCat: Pay-as-you-go-Abrechnung",
+      "publisher": "Meituan",
+      "url": "https://longcat.ai/platform/docs/api-pay-as-you-go",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Modelldetails: chinesisches API-Beispiel",
+      "publisher": "Meituan",
+      "url": "https://longcat.com/platform/docs/zh/api/model",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Modelldetails: englisches API-Beispiel",
+      "publisher": "Meituan",
+      "url": "https://longcat.ai/platform/docs/api/model",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "related": [
+    "api-preise-vergleichen",
+    "stepaudio-3-audio-api-kosten-analyse",
+    "gemini-helium-tokenpreise-denkstufen-analyse"
+  ]
+}
