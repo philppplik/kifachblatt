@@ -1,0 +1,141 @@
+{
+  "slug": "closed-book-thinking-notizen-decodezeit-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Closed-Book Thinking: Was Notizen beim Decoding sparen",
+  "dek": "Ein Preprint blendet lange Dokumente nach dem Notieren aus. Die dadurch modellierte Decoding-Zeit sinkt stärker als die Zeit für die gesamte Anfrage.",
+  "published": "2026-12-19T07:10:53+01:00",
+  "modified": "2026-12-19T07:10:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Closed-Book Thinking",
+    "Langkontext",
+    "KV-Cache",
+    "Decoding"
+  ],
+  "key_takeaways": [
+    "Das Modell notiert Belege, bevor der Dokumentzugriff endet. [1] [2]",
+    "0,17 gilt für die modellierte Decoding-Zeit, 0,80 für die modellierte gesamte Einzelanfrage. [2]",
+    "Der Dokument-Cache bleibt belegt; Prefill bleibt unverändert. [2]"
+  ],
+  "hero": {
+    "alt": "Das Modell notiert Belege, bevor der Dokumentteil für die weitere Antwort ausgeblendet wird.",
+    "caption": "Das Modell notiert Belege, bevor der Dokumentteil für die weitere Antwort ausgeblendet wird.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei Closed-Book Thinking liest das Modell zuerst den vollständigen Text, schreibt Notizen und rechnet danach ohne Zugriff auf die Dokumentblöcke weiter. Für Qwen3.6-27B im Thinking-Modus schätzen die Autoren 0,17-mal so viel Decoding-Zeit wie im Standardlauf, aber 0,80-mal so viel für die gesamte Einzelanfrage. Es sind modellierte Werte, keine gemessenen Antwortzeiten. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein langer Text nach dem Lesen noch Arbeit macht"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell verarbeitet einen langen Prompt zuerst in der Eingabephase, dem Prefill. Danach erzeugt es die Antwort Schritt für Schritt. Bei Zugriff auf den Dokumentkontext sind Teile des Schlüssel-Wert-Speichers in diesen späteren Schritten weiter relevant. Ein kürzerer Antworttext spart Schritte, aber die verbleibenden Schritte können weiterhin den langen Dokumentkontext lesen. Der Preprint prüft deshalb einen zweiten Hebel: Wann muss die Laufzeit den Dokumentkontext überhaupt noch berücksichtigen? [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren lassen das Modell beim Lesen relevante Informationen in einem Werkzeugaufruf notieren. Nach Abschluss dieses Aufrufs ist der Dokumentteil für die folgenden Schritte nicht mehr sichtbar; die Laufzeit überspringt die zugehörigen Cache-Blöcke. Die Antwort entsteht danach aus den Notizen und dem übrigen sichtbaren Kontext. Der Ansatz ist damit nicht dasselbe wie ein vorgeschalteter Filter, der das Modell von Anfang an nur Ausschnitte lesen lässt. Hier wird das vollständige Dokument beim Prefill verarbeitet. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die 0,17 gelten für eine Phase"
+    },
+    {
+      "t": "p",
+      "x": "Tabelle 1 weist für Qwen3.6-27B im Thinking-Modus 87,3 Prozent für den Standardlauf und 87,7 Prozent für das trainierte Closed-Book-Verfahren aus. Die modellierte Decoding-Zeit liegt relativ zum Standardlauf bei 0,17. Für Gemma-4-31B stehen im Thinking-Modus 86,9 gegenüber 88,7 Prozent und ein Verhältnis von 0,20. Die Arbeit bewertet Antworten anhand von Rubriken mit einem weiteren Modell. Die Gesamtwerte gewichten die einzelnen Datenquellen gleich. Sie sind keine Aussage über jede einzelne Aufgabenart. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für dieselbe Qwen-Konfiguration nennt der Anhang bei einer Einzelanfrage mit erneutem Prefill 0,80 für die modellierte Gesamtzeit. Der Unterschied erklärt sich daraus, dass das Verfahren den vollständigen Prompt weiterhin verarbeitet und nur in der Ausgabephase weniger Cache-Daten lesen soll. Wenn ein bereits vorbereiteter Dokumentkontext bei vielen Fragen wiederverwendet wird, kann sich das Verhältnis der Phasen ändern. Das Paper legt dafür keine allgemeingültige Antwortzeit vor. [2]"
+    },
+    {
+      "t": "p",
+      "x": "In einem System mit langen Eingaben hilft diese Trennung bei der Wahl des nächsten Tests. Dominiert die Eingabephase, sollte eine kürzere Antwort an der gemessenen Gesamtdauer nur einen Teil ändern. Dominiert die Ausgabephase, kann ein anderer Umgang mit dem Dokument einen größeren Unterschied machen."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Modellierte Zeit relativ zum Standardlauf",
+      "alt": "Qwen3.6-27B mit Thinking: Decoding 0,17; gesamte Einzelanfrage 0,80; jeweils Standardlauf 1,00.",
+      "caption": "Autorenmodell für Qwen3.6-27B mit Thinking, keine Zeitmessung. Die Einzelanfrage verarbeitet das ganze Dokument erneut. Tabelle 1 und Anhang C.1. [2]",
+      "labels": [
+        "Decoding",
+        "Gesamte Einzelanfrage"
+      ],
+      "series": [
+        {
+          "name": "Standardlauf",
+          "values": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Closed-Book Thinking",
+          "values": [
+            0.17,
+            0.8
+          ]
+        }
+      ],
+      "y_label": "Verhältnis zum Standardlauf",
+      "x": "Messumfang"
+    },
+    {
+      "t": "h2",
+      "x": "Gleicher Mittelwert heißt nicht gleich gute Notizen"
+    },
+    {
+      "t": "p",
+      "x": "In ZeroSCROLLS fällt der Wert für die trainierte Qwen-Variante mit Thinking von 72,7 auf 67,4 Prozent, obwohl der Gesamtwert leicht steigt. Das ist für die Praxis wichtiger als eine pauschale Aussage über Trefferquoten: Sobald der Text ausgeblendet ist, kann ein nicht notierter Vorbehalt nicht direkt nachgelesen werden. Bei Fragen mit mehreren zusammenhängenden Stellen sollte ein Test deshalb erfassen, welche Belege in den Notizen landen und wo die Antwort ein falsches Detail ergänzt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren trainieren das Notieren und berücksichtigen Cache-Lesekosten im Training. Auch beim gleichen Trainingsansatz für das Standardverfahren und die Notizvariante unterscheidet sich, was die Laufzeit pro Schritt lesen muss. Eine Anweisung wie „mach dir Notizen und fasse dich kurz“ allein reproduziert die Methode nicht. Dazu muss die Laufzeit tatsächlich verhindern, dass weitere Schritte die ausgeblendeten Dokumentblöcke lesen. Die Code-Veröffentlichung unterscheidet die Trainings- und Auswertungsbestandteile. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich vor einem Einsatz messen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren modellieren die Kosten mit einem Roofline-Ansatz für große Batches. Sie messen keine Zeit von der Anfrage bis zur Antwort. Die ausgeblendeten Cache-Blöcke bleiben außerdem belegt. Wer die Idee in eine eigene Laufzeit überträgt, sollte daher mindestens Prefill, Decoding, gesamte Wartezeit und Speicher getrennt erfassen. Ein zusätzlicher Vergleich mit und ohne Wiederverwendung des Dokuments zeigt, wie viel Nutzen nach der Eingabephase übrig bleibt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Als Gegenprobe eignen sich Fragen, deren Antworten Ausnahmen und Zahlen an verschiedenen Stellen im Dokument zusammenführen müssen. So bleibt sichtbar, ob schnellere Antworten auf Kosten belegbarer Details entstehen. Für diese Analyse wurden keine Laufzeit oder Modelle ausgeführt. Die Arbeit liefert eine prüfbare Hypothese für langes Decoding, keinen gemessenen Geschwindigkeitsgewinn auf einem bestimmten Rechner. [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Closed-Book Thinking: Abstract und Einreichung",
+      "publisher": "Li et al.",
+      "url": "https://arxiv.org/abs/2612.28085",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Closed-Book Thinking: Tabellen, Methode und Grenzen",
+      "publisher": "Li et al.",
+      "url": "https://arxiv.org/pdf/2612.28085",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Closed-Book Thinking: Projekt und Auswertung",
+      "publisher": "Li et al.",
+      "url": "https://github.com/TiezMind/Closed-Book-Thinking",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "related": [
+    "kosten-latenz-tuning",
+    "gemini-decision-2-langkontext-belegpruefung-analyse",
+    "rag-selbst-bauen"
+  ]
+}

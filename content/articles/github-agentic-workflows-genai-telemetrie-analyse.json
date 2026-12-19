@@ -1,0 +1,112 @@
+{
+  "slug": "github-agentic-workflows-genai-telemetrie-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "GitHub-Agenten: Wenn ein Telemetrie-Update Zahlen kippt",
+  "dek": "Die Preview von GitHub Agentic Workflows ändert Spans und Tokenzähler. Was Teams in Dashboards, Alarmen und Kostenberichten vorab prüfen sollten.",
+  "published": "2026-12-19T07:10:53+01:00",
+  "modified": "2026-12-19T07:10:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GitHub Agentic Workflows",
+    "OpenTelemetry",
+    "Spans",
+    "Tokenverbrauch"
+  ],
+  "key_takeaways": [
+    "Die Vorabversion ändert den JavaScript-Export nach dem Neukompilieren. [1] [2]",
+    "Agentenspan und Abschlussspan stehen nebeneinander. [1] [3]",
+    "Cache-Eingabetokens sind in der bekannten Gesamteingabe enthalten. [1] [3]"
+  ],
+  "hero": {
+    "alt": "Beim neuen JavaScript-Export steht der Agentenspan neben dem Abschlussspan.",
+    "caption": "Beim neuen JavaScript-Export steht der Agentenspan neben dem Abschlussspan.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Die Vorabversion 1.4.15 von GitHub Agentic Workflows stellt die JavaScript-Telemetrie nach dem Neukompilieren auf die neueren OpenTelemetry-Konventionen für GenAI um. Alte Abfragen können Agentenläufe übersehen oder Cache-Tokens doppelt zählen. Wer das Update prüft, sollte einen Lauf vor und nach dem Wechsel vergleichen und dabei Agentenspans, Erfolgsstatus und Eingabetokens separat ansehen. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein neuer Export kann wie ein Dienstfehler aussehen"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt meldet für die Vorabversion vom 18. Dezember eine neue Voreinstellung für die eingebaute Agententelemetrie. Die Änderung wird für betroffene Workflows wirksam, wenn sie mit der neuen Version kompiliert werden. Dass die bisherigen Dashboards noch geöffnet werden können, sagt nichts darüber, ob sie die neuen Ereignisse treffen. Wenn ein Team etwa Agentenspans anhand des alten Namens sucht, kann eine leere Kurve auf eine veraltete Abfrage statt auf einen ausgefallenen Workflow hinweisen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Span beschreibt einen Abschnitt eines Laufs. Beim neuen JavaScript-Export trägt der Agentenspan den Namen invoke_agent mit dem Workflownamen und die Art INTERNAL. Er steht im Trace neben dem Abschlussspan und ist nicht dessen Kind. Wer früher vom Abschluss aus zu den Agentendaten navigierte, kann dadurch Modell und Ergebnis falsch zuordnen. Die Dokumentation nennt eine Ausnahme: Fehlt ein eigener Agentenspan, trägt der Abschlussspan die entsprechenden Agentenattribute. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Erfolgsstatus und Chat nicht global umbenennen"
+    },
+    {
+      "t": "p",
+      "x": "Erfolgreiche JavaScript-Spans verwenden nun laut dem Projekt UNSET statt OK. Eine Alarmregel, die nur OK als Erfolg zählt, sollte die neue Bedeutung in diesem Export berücksichtigen. Umgekehrt ist UNSET allein kein Ersatz für die Prüfung, ob ein Workflow sein fachliches Ziel erreicht hat. Wer die Zahl erfolgreich erstellter Ergebnisse wissen will, braucht dafür eine eigene Beobachtung neben dem technischen Status des Traces. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch der Vorgangsname hat einen begrenzten Geltungsbereich. Der Name chat kann weiter zu Modellclient-Spans gehören; die Umstellung auf invoke_agent betrifft den Agentenabschnitt. Eine globale Ersetzung kann deshalb legitime Modellaufrufe aus einer Grafik entfernen. Der Go-Exporter für die Arbeitswarteschlange und das MCP-Gateway sind getrennt instrumentiert. Man sollte die Änderung des JavaScript-Runtime-Exports also nicht als Zusage für jedes Ereignis lesen, das im selben Backend auftaucht. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Beim Cache ändert sich die Rechenregel"
+    },
+    {
+      "t": "p",
+      "x": "Im neuen Modus zählt input_tokens die Cache-Lese- und Schreibanteile bereits mit, wenn die Gesamteingabe bekannt ist. Eine Abfrage, die die Cache-Anteile ein zweites Mal hinzurechnet, kann den Verbrauch nach dem Update künstlich erhöhen. Sind die nötigen Angaben unbekannt, kann das Eingabefeld in der neuen Telemetrie fehlen. Das ist kein gemessener Nullverbrauch. Die getrennten Cache-Zähler bleiben nützlich für einen Preisvergleich, wenn ein Modellanbieter je nach Cache-Nutzung andere Sätze abrechnet. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die ältere Gesamtzahl total_tokens hat laut Projekt keinen direkten Standardersatz. Für einen Kostenbericht ist das ein Anlass, den Rechenweg aufzuschreiben: Welche Werte beschreiben Eingabe, welche Ausgabe und welche sind nur Untergruppen? Historische Daten werden nicht umgeschrieben. Für Berichte über die Umstellung hinweg sollte die alte und die neue Form erkannt werden, ohne beide Darstellungen eines Ereignisses zusammenzuzählen. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Testlauf vor dem Umschalten reicht als Start"
+    },
+    {
+      "t": "p",
+      "x": "Vor dem Neukompilieren bietet sich eine Liste der betroffenen Abfragen an: Agentenläufe pro Workflow, Fehlerquote, Wartezeit und Tokenkosten. Dann lässt sich mit einem kleinen bekannten Lauf prüfen, ob Agentenspan und Abschluss noch richtig zusammengehören und ob Cache-Eingaben einmal zählen. Eine zweite Probe mit einem erwarteten Fehler prüft, ob Alarme weiterhin reagieren. Ein Rückgang in einem Dashboard oder eine auffällige Differenz im Kostenbericht sollte zuerst mit dem unveränderten Testfall abgeglichen werden, bevor jemand ihn dem Modell zuschreibt. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei mehreren Teams sollte feststehen, aus welchem Exporter und welcher Version die Probe stammt. Zwei identische Workflows können während eines gestaffelten Updates unterschiedliche Spanformen liefern. Ein kleines Beispiel je Form gibt später eine Referenz dafür, ob der Filter alte und neue Daten korrekt trennt."
+    },
+    {
+      "t": "p",
+      "x": "Für noch nicht migrierte Abfragen dokumentiert das Projekt vorübergehend den Kompatibilitätsmodus gen_ai_compat für die JavaScript-Ausgabe. Das ist ein Aufschub, kein neuer dauerhafter Standard. Die upstream verwendeten GenAI-Konventionen sind nach Angaben des Projekts noch experimentell. Deshalb gehört die Version der exportierenden Laufzeit zur Erklärung eines Berichts. Für diese Analyse wurde kein Workflow aktualisiert oder ausgeführt. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GitHub Agentic Workflows: Änderungen an der Telemetrie",
+      "publisher": "GitHub",
+      "url": "https://github.github.com/gh-aw/blog/2026-12-18-opentelemetry-genai-semantic-conventions/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "GitHub Agentic Workflows: Vorabversion 1.4.15",
+      "publisher": "GitHub",
+      "url": "https://github.com/github/gh-aw/releases/tag/v1.4.15",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "GitHub Agentic Workflows: Migrationsleitfaden",
+      "publisher": "GitHub",
+      "url": "https://github.github.com/gh-aw/guides/opentelemetry-genai-migration/",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "related": [
+    "llm-betrieb-monitoring",
+    "langchain-raven-1-trace-format-analyse",
+    "api-preise-vergleichen"
+  ]
+}
