@@ -2,6 +2,41 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "meta-gslm2-202612-1": {
+      "title": "GSLM2: Forschungsbericht und Tabellen",
+      "url": "https://arxiv.org/html/2611.01143",
+      "accessed": "2026-12-20"
+    },
+    "meta-gslm2-202612-2": {
+      "title": "GSLM2 6.5B: Modellkarte und Einheiten",
+      "url": "https://huggingface.co/facebook/gslm2-6.5b",
+      "accessed": "2026-12-20"
+    },
+    "meta-gslm2-202612-3": {
+      "title": "SpidR 2.0: Encoder-Modellkarte",
+      "url": "https://huggingface.co/facebook/spidr-2.0",
+      "accessed": "2026-12-20"
+    },
+    "meta-gslm2-202612-4": {
+      "title": "GSLM2: Sammlung der Modellgewichte",
+      "url": "https://huggingface.co/collections/facebook/gslm2",
+      "accessed": "2026-12-20"
+    },
+    "meta-gslm2-202612-5": {
+      "title": "CC BY-NC 4.0: Namensnennung und nicht kommerzielle Nutzung",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "accessed": "2026-12-20"
+    },
+    "meta-gslm2-202612-6": {
+      "title": "GSLM2 6.5B: Spezifikation der Spracheinheiten",
+      "url": "https://huggingface.co/facebook/gslm2-6.5b/resolve/main/units.json",
+      "accessed": "2026-12-20"
+    },
+    "meta-gslm2-202612-7": {
+      "title": "GSLM2 6.5B: Release-Commit",
+      "url": "https://huggingface.co/api/models/facebook/gslm2-6.5b/commits/main",
+      "accessed": "2026-12-20"
+    },
     "sabi-noema-1-5-202612-1": {
       "title": "Sabi-Noema-1.5: Veröffentlichung, Architektur und Messungen",
       "url": "https://sabi.com/blog/sabi-noema-1-5",
@@ -4973,6 +5008,68 @@
     }
   ],
   "models": [
+    {
+      "slug": "meta-gslm2",
+      "name": "GSLM2",
+      "company": "meta",
+      "initials": "GS",
+      "summary": "GSLM2 ist eine Forschungsfamilie von Meta für gesprochene Sprache. Die vier veröffentlichten Größen von 90M bis 6,5B verarbeiten diskrete Spracheinheiten aus dem separaten Encoder SpidR 2.0.",
+      "detail": "GSLM2 modelliert sechs zeitlich ausgerichtete Folgen aus den Encoder-Schichten fünf bis zehn. Eine eigene Synthesestufe ist nötig, um aus Einheiten hörbares Audio zu erzeugen.",
+      "access": "Vier öffentliche Sprachmodell-Checkpoints als model.pt und der getrennte SpidR-2.0-Encoder als final.pt. Alle fünf Karten nennen CC BY-NC 4.0. Kein gehostetes API-Angebot oder Preis belegt.",
+      "license": "CC BY-NC 4.0, nicht kommerziell.",
+      "limits": "Der Release-Commit des 6,5B-Pakets ist vom 18. Dezember 2026 um 19:15:34 UTC (20:15:34 MEZ). Eine genaue öffentliche Freischaltminute ist nicht belegt. Die Studie misst Forschungstests und keine Consumer-Sprachfunktion.",
+      "published": "2026-12-18",
+      "checked": "2026-12-20",
+      "sources": [
+        "meta-gslm2-202612-1",
+        "meta-gslm2-202612-2",
+        "meta-gslm2-202612-3",
+        "meta-gslm2-202612-4",
+        "meta-gslm2-202612-5",
+        "meta-gslm2-202612-6",
+        "meta-gslm2-202612-7"
+      ],
+      "facts": [
+        {
+          "label": "Modellgrößen",
+          "value": "90M / 300M / 1,2B / 6,5B",
+          "source": "meta-gslm2-202612-4"
+        },
+        {
+          "label": "Eingabe",
+          "value": "Sechs Folgen diskreter Einheiten",
+          "source": "meta-gslm2-202612-2"
+        }
+      ],
+      "rich_model": {
+        "name": "GSLM2",
+        "api": "Forschungsgewichte unter CC BY-NC 4.0",
+        "url": "https://huggingface.co/collections/facebook/gslm2",
+        "source": "meta-gslm2-202612-4",
+        "date": "2026-12-18",
+        "checked": "2026-12-20",
+        "headline": "Gesprochene Sprache als sechs Folgen von Einheiten",
+        "answer": "GSLM2 ist eine Forschungsfamilie von Meta für gesprochene Sprache. Die vier veröffentlichten Größen von 90M bis 6,5B verarbeiten diskrete Spracheinheiten aus dem separaten Encoder SpidR 2.0.",
+        "technical": "GSLM2 modelliert sechs zeitlich ausgerichtete Folgen aus den Encoder-Schichten fünf bis zehn. Eine eigene Synthesestufe ist nötig, um aus Einheiten hörbares Audio zu erzeugen.",
+        "practical": "Der Release-Commit des 6,5B-Pakets ist vom 18. Dezember 2026 um 19:15:34 UTC (20:15:34 MEZ). Eine genaue öffentliche Freischaltminute ist nicht belegt. Die Studie misst Forschungstests und keine Consumer-Sprachfunktion.",
+        "sections": [
+          [
+            "Wie ist GSLM2 erhältlich?",
+            "Vier öffentliche Sprachmodell-Checkpoints als model.pt und der getrennte SpidR-2.0-Encoder als final.pt. Alle fünf Karten nennen CC BY-NC 4.0. Kein gehostetes API-Angebot oder Preis belegt."
+          ],
+          [
+            "Was messen die Sprachtests?",
+            "Paaraufgaben messen, ob das passendere gesprochene Beispiel höher bewertet wird. Die Studie prüft außerdem erzeugte Fortsetzungen anhand ihrer Transkripte."
+          ]
+        ],
+        "faq": [
+          [
+            "Ist SpidR 2.0 ein fünftes Sprachmodell?",
+            "Nein. SpidR 2.0 ist der separate Encoder, der für die vier GSLM2-Modelle Spracheinheiten bereitstellt."
+          ]
+        ]
+      }
+    },
     {
       "slug": "sabi-noema-1-5",
       "name": "Sabi-Noema-1.5",

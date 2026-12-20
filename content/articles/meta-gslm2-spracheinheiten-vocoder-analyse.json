@@ -1,0 +1,130 @@
+{
+  "slug": "meta-gslm2-spracheinheiten-vocoder-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Meta GSLM2: Was sechs Ströme aus Sprache machen",
+  "dek": "GSLM2 setzt auf sechs Folgen diskreter Spracheinheiten. Was der Encoder liefert und warum aus den Modellgewichten noch keine hörbare Antwort entsteht.",
+  "published": "2026-12-20T12:45:32+01:00",
+  "modified": "2026-12-20T12:45:32+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "GSLM2",
+    "SpidR 2.0",
+    "Spracheinheiten"
+  ],
+  "key_takeaways": [
+    "GSLM2 erhält sechs ausgerichtete Folgen von Spracheinheiten. [1] [2]",
+    "Für hörbares Audio ist eine eigene Synthesestufe nötig. [1] [7]",
+    "Die vier Checkpoints und der Encoder stehen unter CC BY-NC 4.0. [2] [3] [4] [5]"
+  ],
+  "hero": {
+    "alt": "Die Illustration zeigt schematisch sechs ausgerichtete Folgen von Spracheinheiten.",
+    "caption": "Die Illustration zeigt schematisch sechs ausgerichtete Folgen von Spracheinheiten.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SpidR 2.0 zerlegt Audio für GSLM2 in sechs zeitlich ausgerichtete Folgen diskreter Einheiten. Das Sprachmodell sagt weitere Einheiten voraus, keine Wörter und keine fertige Tonspur. Erst eine getrennte Synthesestufe kann daraus wieder Audio machen. Die Veröffentlichung umfasst vier Modellgrößen und einen Encoder unter CC BY-NC 4.0 für nicht kommerzielle Nutzung. [1] [2] [3] [4] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Von der Aufnahme zum Eingabevertrag"
+    },
+    {
+      "t": "p",
+      "x": "SpidR 2.0 ist laut Modellkarte ein Encoder mit zwölf Schichten. Für GSLM2 werden sechs davon als Quellen für diskrete Einheiten genutzt: die Schichten fünf bis zehn. Bei 16 kHz liegen zwischen zwei Encoder-Schritten 320 Abtastwerte, also 20 Millisekunden. Das Modell erhält pro Schritt ein Bündel von sechs Kennungen, keine sechs separaten Tonspuren. Die Einheiten sind auch nicht mit Wörtern einer Transkription gleichzusetzen. Laut Forschungsbericht soll der Zugriff auf mehrere Schichten Informationen unterschiedlicher Art erhalten, die eine einzelne Schicht nicht im gleichen Maß zusammenfasst. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Konfigurationsdatei des 6,5B-Pakets nennt pro Strom 256 mögliche Rohcodes. In der Eingabe des Sprachmodells liegen diese Werte wegen eines Versatzes bei 2 bis 257; 0 und 1 sind reserviert. Dazu kommt die Reihenfolge der Ströme. Eine Datei mit sechs Spalten ist deshalb noch kein gültiger Eingang, wenn die Reihenfolge oder der Versatz nicht stimmen. Für wiederkehrende Versuche lohnt sich ein kleiner bekannter Audioclip, bei dem ein Team diese Eigenschaften vor dem eigentlichen Modelltest kontrolliert. [2] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Länge einer Sequenz ist nicht fest mit der Dauer der Aufnahme verbunden. Der Encoder liefert die Einheiten zunächst im 20-Millisekunden-Raster. Im Forschungsaufbau wird ein aufeinanderfolgend identischer Sechserzustand zusammengefasst. Sobald sich an einer Position auch nur ein Strom ändert, bleibt das neue Bündel erhalten. Damit hängt die Länge nach der Zusammenfassung davon ab, wann sich die Kennungen ändern. Aus dem Raster allein lässt sich deshalb kein fester Durchsatz des Sprachmodells in Audiosekunden ableiten. [1] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Sprachmodell ist nicht die Tonspur"
+    },
+    {
+      "t": "p",
+      "x": "Das Sprachmodell setzt die Folgen von Kennungen fort. Für eine hörbare Fortsetzung unterscheidet der Forschungsbericht diese Vorhersage von einer Synthesestufe mit einem Vocoder. Der Encoder ist dabei auch kein Ersatz für diese Stufe: Er bildet Audio auf Einheiten ab, der Vocoder erzeugt aus den Einheiten wieder Audio. Wer nur das Sprachmodell an einem bekannten Eingabebeispiel prüft, hat noch keinen vollständigen Audiolauf überprüft. Für eine hörbare Anwendung muss die Synthese separat eingeplant und mit dem verwendeten Aufbau getestet werden. [1] [3] [7]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Veröffentlichung praktisch bereitstellt"
+    },
+    {
+      "t": "p",
+      "x": "Die Sammlung führt vier GSLM2-Stände: 90M, 300M, 1,2B und 6,5B. Das jeweilige Sprachmodell wird als model.pt beschrieben, der getrennte Encoder als final.pt. Dessen Modellkarte nennt eine begleitende Konfiguration; bei den Sprachmodellen legt units.json das Einheitenformat fest. Die Modellkarten nennen CC BY-NC 4.0. Öffentlich abrufbare Gewichte bedeuten keine kommerzielle Freigabe, und die Sammlung ist kein Angebot für einen gehosteten Sprachassistenten. Für den 6,5B-Stand ist am 18. Dezember 2026 um 19:15:34 UTC ein Release-Commit dokumentiert. Das ist keine nachgewiesene öffentliche Freischaltminute. [2] [3] [4] [5] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Die Größenbezeichnungen stammen aus der Studie und sind nicht in jedem Fall die exakte Zahl der Modellparameter. Für den 6,5B-Stand listet die Modellkarte rund 6,48 Milliarden Parameter und nennt 7B als Namen der zugrunde liegenden OPT-Voreinstellung. Das sind verschiedene Beschreibungen desselben Pakets. Der Forschungsbericht ist zudem älter als der Release-Commit auf Hugging Face. Für reproduzierbare Vergleiche hilft ein Verweis auf die konkrete Karte und den Dateistand mehr als die bloße Angabe einer Größenklasse. [1] [2] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Eine sinnvolle Abnahme beginnt mit drei getrennten Ergebnissen: Sind die Einheiten des Encoders korrekt ausgerichtet, setzt das Sprachmodell genau dieses Format fort, und liefert die Audiostufe eine verständliche Probe? Ein gutes Ergebnis in einer Stufe gleicht einen Fehler in einer anderen nicht aus. Wenn das Ausgangsmaterial sich gut anhört, kann die Vorhersage trotzdem am falschen Format scheitern. Und ein korrekt aufgebauter Zeichensatz garantiert keinen verständlichen Ton. Für eine konkrete Nutzung sollten daher neben der Lizenz auch die benötigten Pakete und die Ausgabeform vor dem Test feststehen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GSLM2: Forschungsbericht und Tabellen",
+      "publisher": "Meta Research",
+      "url": "https://arxiv.org/html/2611.01143",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "GSLM2 6.5B: Modellkarte und Einheiten",
+      "publisher": "Meta",
+      "url": "https://huggingface.co/facebook/gslm2-6.5b",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "SpidR 2.0: Encoder-Modellkarte",
+      "publisher": "Meta",
+      "url": "https://huggingface.co/facebook/spidr-2.0",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "GSLM2: Sammlung der Modellgewichte",
+      "publisher": "Meta",
+      "url": "https://huggingface.co/collections/facebook/gslm2",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "CC BY-NC 4.0: Namensnennung und nicht kommerzielle Nutzung",
+      "publisher": "Creative Commons",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "GSLM2 6.5B: Spezifikation der Spracheinheiten",
+      "publisher": "Meta",
+      "url": "https://huggingface.co/facebook/gslm2-6.5b/resolve/main/units.json",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "GSLM2: Forschungsrepo und Audiokette",
+      "publisher": "Meta Research",
+      "url": "https://github.com/facebookresearch/gslm2",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "GSLM2 6.5B: Release-Commit",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/facebook/gslm2-6.5b/commits/main",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "related": [
+    "audio-sprach-ki",
+    "fish-audio-realtime1-mini-sprecherwechsel-analyse",
+    "offene-gewichte-vs-open-source"
+  ]
+}
