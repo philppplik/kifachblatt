@@ -1,0 +1,112 @@
+{
+  "slug": "docling-pdf-textebene-ocr-reparatur-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Docling: Wenn die PDF-Textebene nicht lesbar ist",
+  "dek": "Ein PDF kann korrekt aussehen und beim Kopieren falsche Zeichen liefern. Wie Docling defekte Textebenen erkennt und wann ein zweiter OCR-Lauf sinnvoll ist.",
+  "published": "2026-12-20T07:31:31+01:00",
+  "modified": "2026-12-20T07:31:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Docling",
+    "PDF",
+    "OCR",
+    "Dokumentenprüfung"
+  ],
+  "key_takeaways": [
+    "Docling kann eine als defekt erkannte Textebene auf einzelnen Seiten neu lesen. [1]",
+    "Unauffällige falsche Zeichen können die automatische Prüfung passieren. [1]",
+    "Ganzseiten-OCR ist eine zweite Lesart, keine Garantie für richtige Werte. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Die Illustration trennt das sichtbare PDF vom ausgelesenen Text.",
+    "caption": "Die Illustration trennt das sichtbare PDF vom ausgelesenen Text.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Docling kann eine als defekt erkannte PDF-Textebene seitenweise durch optische Zeichenerkennung ersetzen. Die Option ist laut Projektdokumentation standardmäßig aus. Sie erkennt bestimmte Zeichenfehler, aber keinen beliebig verfälschten Text. Für die Abnahme sollten Teams den extrahierten Inhalt mit dem sichtbaren Original vergleichen und verdächtige Seiten bei Bedarf getrennt mit Ganzseiten-OCR prüfen. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein lesbares Dokument kann schlechten Text liefern"
+    },
+    {
+      "t": "p",
+      "x": "Ein PDF-Programm kann die auf der Seite gezeichneten Zeichen richtig anzeigen und beim Kopieren andere Zeichen ausgeben. Docling beschreibt als Beispiel eine Schrift, deren gezeichnete Formen nicht den richtigen Zeichen zugeordnet sind. Damit unterscheidet sich der Fehler von einem Scan, bei dem für den abgebildeten Text von Anfang an keine brauchbare Textebene vorliegt. Auch in einem Dokument mit vielen richtigen Seiten kann eine einzelne fehlerhafte Seite vorkommen. Ein kurzer Blick auf die Vorschau und die Frage, ob sich überhaupt Text markieren lässt, reichen für die Abnahme nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die dokumentierte Option \"replace_broken_text_layer\" arbeitet seitenweise. Sie nutzt Hinweise wie Steuerzeichen, das Unicode-Ersatzzeichen oder Zeichen aus dem Privatbereich. Für Texte mit lateinischen Buchstaben nennt die Dokumentation auch ungewöhnlich wenige Vokale als Anhaltspunkt. Bei einer erkannten defekten Seite verwendet Docling OCR; andere Seiten behalten bei dieser Reparatur ihren PDF-Text. Ein einzelnes defektes Textfeld in einer ansonsten unauffälligen Seite löst laut Projekt nicht den Austausch der gesamten Seite aus. Das schützt die guten Seiten vor unnötiger Neuerkennung, lässt aber punktuelle Fehler zu. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Schalter von einer Ganzseiten-OCR unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Die Reparatur setzt voraus, dass OCR eingeschaltet und ein passender Erkenner konfiguriert ist. Die Option ändert, welche problematischen Seiten ganz neu gelesen werden. Im Ganzseitenmodus wird dagegen jede Seite optisch gelesen. Das offizielle Beispiel bezeichnet den Weg als häufig langsamer als die gemischte Erkennung. Daraus folgt keine feste Zeitdifferenz: Ohne dasselbe Dokument, dieselbe Hardware und denselben Erkenner ist ein Vergleich wenig aussagekräftig. Die Ganzseiten-OCR liefert zudem eine zweite Lesart, keine Garantie für korrekte Zeichen oder Layout. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Der Release v2.144.0 vom 28. Oktober 2026 führt den Reparaturschalter als neue Funktion. Die Beschreibung hier folgt der aktuellen Dokumentation. Im aktuellen Quellcode ist außerdem eine Unterscheidung sichtbar: Bei der automatischen Reparatur können unsichtbare PDF-Textzellen erhalten bleiben; der Ganzseitenmodus verwendet dagegen OCR-Zellen. „Ersetzen“ bedeutet darum nicht in jedem Fall, dass sämtliche ursprünglichen Zellen verworfen werden. Bei PDF-Dateien mit einer unsichtbaren Ebene aus einem früheren Scanlauf sollte dieser Unterschied in die Stichprobe eingehen. [1] [3] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen weiteren Grenzfall warnt die Dokumentation ausdrücklich: Wenn falsche Buchstaben aus dem richtigen Alphabet stammen, kann die automatische Prüfung die Seite übersehen. Bei Zahlendrehern ist eine inhaltliche Kontrolle daher ebenfalls nötig. Und eine reparierte Seite kann laut Docling einen niedrigen \"parse_score\" behalten, weil der Wert die ursprüngliche PDF-Textebene beschreibt. Er ist kein Urteil darüber, ob die neu erkannten Wörter stimmen. Eine automatische Freigabe oder Ablehnung sollte deshalb nicht von diesem einen Wert abhängen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Stichprobe für die eigene Dokumentstrecke"
+    },
+    {
+      "t": "p",
+      "x": "Als erster Test eignen sich bekannte Seiten aus verschiedenen Quellen: normaler PDF-Text, ein Scan und eine Seite, die korrekt gerendert wird, beim Kopieren aber Zeichenmüll liefert. Dazu gehört ein Mischfall mit nur einem beschädigten Feld. Alle Varianten sollten dieselbe OCR-Engine, Sprache und installierte Docling-Version nutzen. Den ersten Lauf mit den üblichen Einstellungen kann ein Team gegen denselben Lauf mit aktivierter Reparatur und gegen Ganzseiten-OCR vergleichen. Die Dokumentation auf dem Hauptzweig ersetzt dabei nicht die Prüfung, ob die installierte Version die Option kennt. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Sichtprobe zählen nicht nur Fließtext oder die Anzahl gefundener Wörter. Für Rechnungen oder Bestandslisten sind etwa Kennungen, Beträge, Dezimaltrennzeichen und die Zuordnung zur richtigen Tabellenzeile wichtiger. Vorab festgelegte Sollwerte machen sichtbar, ob eine Variante einen Fehler behebt oder neue Fehler einführt. Für die Laufzeit sollten Zeit pro Seite und Zahl nachzuprüfender Felder getrennt erfasst werden. Eine sparsame Reparatur kann bei weitgehend guten Quellen passen. Wenn gerade die unauffälligen Zeichenfolgen falsche Ergebnisse liefern, ist eine zweite Lesart gezielt auf den betroffenen Seiten sinnvoller als blindes Vertrauen in die automatische Erkennung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OCR in Docling: Defekte PDF-Textebenen",
+      "publisher": "Docling",
+      "url": "https://github.com/docling-project/docling/blob/main/docs/concepts/OCR.md",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Beispiel für Ganzseiten-OCR",
+      "publisher": "Docling",
+      "url": "https://docling-project.github.io/docling/_generated/examples/full_page_ocr/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Quellcode: OCR-Modi und Zusammenführung",
+      "publisher": "Docling",
+      "url": "https://github.com/docling-project/docling/blob/main/docling/models/base_ocr_model.py",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Referenz: Pipeline-Optionen",
+      "publisher": "Docling",
+      "url": "https://docling-project.github.io/docling/reference/pipeline_options/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Release v2.144.0: Reparatur von PDF-Textebenen",
+      "publisher": "Docling",
+      "url": "https://github.com/docling-project/docling/releases/tag/v2.144.0",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "related": [
+    "dokumentenanalyse-ki",
+    "granite-docling-v2-2b-analyse",
+    "cohere-parse-5-1-tabellenbelege-analyse"
+  ]
+}

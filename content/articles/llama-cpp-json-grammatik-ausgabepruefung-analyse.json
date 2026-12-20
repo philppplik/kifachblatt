@@ -1,0 +1,106 @@
+{
+  "slug": "llama-cpp-json-grammatik-ausgabepruefung-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "llama.cpp: Wo eine JSON-Grammatik nicht ausreicht",
+  "dek": "llama.cpp kann Ausgaben mit einer Grammatik einschränken. Was bei der Umwandlung von JSON Schema verloren gehen kann und wie sich die Ausgabe prüfen lässt.",
+  "published": "2026-12-20T07:31:31+01:00",
+  "modified": "2026-12-20T07:31:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "llama.cpp",
+    "JSON Schema",
+    "GBNF",
+    "Strukturierte Ausgabe"
+  ],
+  "key_takeaways": [
+    "llama.cpp setzt nur einen Teil von JSON Schema in eine Ausgabegrammatik um. [1]",
+    "Zusätzliche Objektfelder und eindeutige Listeneinträge brauchen eigene Tests. [1] [2] [4]",
+    "Form, fachliche Richtigkeit und Laufzeit lassen sich getrennt abnehmen."
+  ],
+  "hero": {
+    "alt": "Die Illustration unterscheidet gültiges JSON, Schema und fachlichen Inhalt.",
+    "caption": "Die Illustration unterscheidet gültiges JSON, Schema und fachlichen Inhalt.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Eine Grammatik kann llama.cpp beim Erzeugen einer Ausgabe auf bestimmte Formen beschränken. Die Umwandlung aus JSON Schema deckt laut Projekt aber nur einen Teil des Standards ab. Eine lesbare JSON-Datei kann daher gegen das ursprüngliche Schema verstoßen. Für die Weiterverarbeitung sollten Anwendungen das Ergebnis erneut am Schema und getrennt davon am Eingabedokument prüfen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine erlaubte Form ist keine richtige Antwort"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt beschreibt GBNF als sein Format für formale Ausgaberegeln. Beim Erzeugen der Antwort kann die Laufzeit Fortsetzungen ausschließen, die nicht zur Grammatik passen. Damit lässt sich etwa eine Liste von Objekten statt freier Prosa verlangen. Ob in einem solchen Objekt das richtige Datum oder der richtige Betrag aus einem Dokument steht, ist eine andere Frage. Die Grammatik prüft den Zusammenhang mit der Vorlage nicht. Und ein abgebrochener Lauf ist keine fertige Ausgabe, selbst wenn jeder erzeugte Teil bis zum Abbruch zulässig war. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei der normalen Schema-Umwandlung kommt ein weiterer Unterschied hinzu: Laut Projekt wird das JSON Schema nicht in den Prompt übernommen. Die Grammatik begrenzt die Form, erklärt dem Modell aber nicht die Bedeutung der Felder. Wenn eine Anwendung etwa zwischen dem Eingang eines Dokuments und seinem Ausstellungsdatum unterscheiden muss, gehört diese Anweisung in den Prompt. Der Projekthinweis nimmt Werkzeugaufrufe davon ausdrücklich aus, weil dort Schemata in die Eingabe eingebunden werden. Die Aussagen über die gewöhnliche strukturierte Antwort sollten daher nicht ungeprüft auf Werkzeugaufrufe übertragen werden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Regeln auseinanderlaufen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel ist die Frage nach zusätzlichen Feldern. JSON Schema erlaubt sie bei einem Objekt standardmäßig, wenn sie nicht ausdrücklich eingeschränkt werden. Der Konverter von llama.cpp behandelt die ausgelassene Einstellung \"additionalProperties\" dagegen laut Dokumentation standardmäßig als \"false\". Ein Feld, das das ursprüngliche Schema erlaubt, kann damit schon bei der Erzeugung ausgeschlossen sein. Wer solche Felder erwartet, sollte diese Entscheidung im Schema ausdrücklich festhalten und das Ergebnis mit einer positiven Probe kontrollieren. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "In die andere Richtung kann eine Vorgabe wegfallen. Die Dokumentation warnt, dass nicht unterstützte Funktionen bei der Umwandlung still übersprungen werden können. Als Beispiel nennt sie \"uniqueItems\". Ein Testergebnis, das lediglich zeigt, dass die Liste gültiges JSON ist und die Einträge vom richtigen Typ sind, beantwortet deshalb nicht, ob dieselbe Einheit mehrfach vorkommt. Wenn Eindeutigkeit für den nächsten Arbeitsschritt zählt, muss sie der Schema-Validator prüfen. Fachliche Eindeutigkeit kann darüber hinaus eigene Regeln brauchen. Zwei Schreibweisen können etwa dieselbe interne Kennung meinen, obwohl ihre Zeichenfolgen verschieden sind. [1] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich Form, Inhalt und Tempo getrennt abnehmen lassen"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Abnahme eignen sich kleine Beispiele, bei denen erwartete Annahme und Ablehnung vorab feststehen. Neben einer gültigen Liste gehören ein verbotenes Zusatzfeld, ein verlorener Pflichtwert und ein doppelter Eintrag in die Stichprobe. Ein Abbruch mitten im Objekt sollte separat behandelt werden. Erst wenn eine vollständige Antwort lesbar ist und dem Originalschema entspricht, folgt die fachliche Probe: Stimmen übernommene Werte mit dem Beleg überein, und gibt die Anwendung fehlende Angaben als unbekannt weiter? Das Projekt empfiehlt bei der Umwandlung zudem, Warnungen des Python-Konverters und die entstehende Grammatik zu prüfen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für das Tempo ist wichtig, welche Grammatik tatsächlich ausgeführt wird. Die Projektdokumentation warnt vor einer langen Reihe einzeln optionaler Wiederholungen. Sie empfiehlt eine begrenzte Wiederholung in einer Regel. Beide Varianten können dieselbe Form beschreiben und trotzdem unterschiedlich viel Aufwand beim Sampling verursachen. Der zugehörige Änderungsvorschlag dokumentiert den Umbau für Wiederholungen; daraus folgt keine allgemeine Beschleunigung für beliebige Schemata. In einem eigenen Vergleich sollten Modell, Hardware, Eingaben und Ausgabelänge gleich bleiben. Zeit bis zum ersten Token und Zeit pro weiterem Token lassen sich getrennt messen. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Entscheidung zählt schließlich der konkrete Fehlerfall. Muss ein System ein Dokument nur vorstrukturieren, kann es unklare Felder für eine menschliche Prüfung markieren. Werden Zahlen später automatisch verbucht, sollte die Anwendung bei einer fehlgeschlagenen Prüfung keine halbfertigen Datensätze übernehmen. Derselbe Grammatiktest kann in beiden Abläufen erfolgreich sein. Die Freigabe hängt dennoch davon ab, was ein falscher Wert im jeweiligen Ablauf auslöst."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GBNF Guide: Grammatiken und Schema-Konvertierung",
+      "publisher": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Objekte und zusätzliche Eigenschaften",
+      "publisher": "JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Konverter: Wiederholungen und Grenzen",
+      "publisher": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/6555",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Arrays und Eindeutigkeit",
+      "publisher": "JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/array",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "related": [
+    "function-calling-praxis",
+    "llm-apis-praxis",
+    "llm-betrieb-monitoring"
+  ]
+}
