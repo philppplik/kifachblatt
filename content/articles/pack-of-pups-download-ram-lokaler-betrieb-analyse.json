@@ -1,0 +1,112 @@
+{
+  "slug": "pack-of-pups-download-ram-lokaler-betrieb-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Pack of Pups: Was 16,05 GB für den Betrieb bedeuten",
+  "dek": "Loyal AI bietet ein ternäres Modell mit 35 Milliarden Parametern an. Warum Downloadgröße, Arbeitsspeicher und Tempo im lokalen Betrieb auseinanderfallen.",
+  "published": "2026-12-20T02:43:21+01:00",
+  "modified": "2026-12-20T02:43:21+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pack of Pups",
+    "Loyal AI",
+    "Quantisierung",
+    "Lokale KI"
+  ],
+  "key_takeaways": [
+    "16,05 GB sind die Downloadgröße einschließlich der Engram-Tabelle. [1] [2]",
+    "Loyal AI meldet 3,4 GB in einem bestimmten SSD-gestützten CPU-Modus. [1]",
+    "Die Modellkarte nennt rund 112 GB zusätzlichen Platz für den vLLM-Entpackweg. [2]"
+  ],
+  "hero": {
+    "alt": "Die Grafik zeigt die Bestandteile des 16,05-GB-Downloads proportional zur veröffentlichten Dateigröße.",
+    "caption": "Die Grafik zeigt die Bestandteile des 16,05-GB-Downloads proportional zur veröffentlichten Dateigröße.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Pack of Pups belegt laut Loyal AI 16,05 GB als Download. In einem Versuch auf einem MacBook Pro mit M5 Max nutzte der Anbieter 3,4 GB im CPU-Modus mit Nachladen von SSD. Das ist kein allgemeiner Mindestbedarf. Wer die Modellkarte für einen Start mit vLLM nutzt, muss zusätzlich Platz zum Entpacken einplanen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Größen, drei verschiedene Aussagen"
+    },
+    {
+      "t": "p",
+      "x": "Pack of Pups basiert laut Modellkarte auf Qwen4-35B-A3B; Loyal AI hat die Gewichte verändert und die Bildverarbeitung weggelassen. Die 35 Milliarden Parameter beschreiben das Textmodell. Pro Token sind davon etwa drei Milliarden aktiv. Die Konfiguration nennt 40 Textschichten, 256 wählbare Experten, acht davon pro Token, und einen separaten Eintrag für die Größe eines geteilten Experten. Laut Modellkarte arbeitet der geteilte Experte immer mit. Die Produktseite nennt neun aktive Experten pro Schicht, ohne an dieser Stelle die Zählweise mit der Modellkarte ausdrücklich abzugleichen. Für ein Laufzeitprofil sollte deshalb der Aufbau des konkret getesteten Stands dokumentiert sein. [1] [2] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Nur einen Teil der Gewichte pro Token zu nutzen, sagt noch nicht, wie viele Bytes das Paket belegt oder wann sie im Arbeitsspeicher liegen. Loyal AI speichert die Gewichte der wählbaren Experten mit drei möglichen Werten: minus eins, null und plus eins. Laut Tabelle entfallen 8,71 GB auf diese Expertendaten und 2,92 GB auf Attention, geteilte Schichten und Tokenizer. Zusammen sind das 11,63 GB, in der Modellkarte gerundet 11,6 GB. Dazu kommen 4,42 GB für Engram. Das ist eine separate Nachschlagetabelle, die das Modell mit Hilfe der letzten Tokens abfragt. So ergeben sich in der Anbietertabelle 16,05 GB. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Gegenrechnung mit 111,04 GB betrachtet laut Anbieter dieselben Bestandteile bei 16 Bit und enthält Engram. Sie ist kein Vergleich mit der tatsächlich angebotenen Downloadgröße eines beliebigen Qwen-Pakets. Sie sagt auch nicht, wie viel nutzbarer Arbeitsspeicher beim Start beider Modelle frei sein müsste. Wer zwei lokale Optionen auswählt, braucht die jeweiligen Dateien und das tatsächliche Laufzeitprofil statt eines Vergleichs unterschiedlicher Rechenweisen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Weniger im Speicher, mehr Zugriffe auf die SSD"
+    },
+    {
+      "t": "p",
+      "x": "Loyal AI beschreibt zwei CPU-Varianten auf einem MacBook Pro mit M5 Max. Ohne Expertencache nennt die Produktseite 3,4 GB sowie 14 Ausgabetokens pro Sekunde bei einer kurzen Frage. Mit Cache nennt sie 3,9 GB und 18 Ausgabetokens pro Sekunde. Die zweite Variante behält kürzlich verwendete Experten im Speicher. In diesem Aufbau braucht sie mehr Platz, muss Teile aber seltener von der SSD lesen. Die Zahlen sind Herstellerwerte für diese Konfiguration, keine Messung der Redaktion. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer Eingabe von rund tausend Tokens meldet Loyal AI 3,6 beziehungsweise 4,1 GB für diese beiden CPU-Modi und langsamere Ausgabe danach. Die Anbieterseite zählt im CPU-Modus die Modelldatei mit; für die GPU-Modi nennt sie dagegen den eigenen Speicher der Anwendung. Die angezeigten Speicherwerte sind damit keine einheitliche Messreihe. Auch die 108 Ausgabetokens pro Sekunde in der schnellsten gezeigten Variante gehören zu einem anderen Aufbau: Dort hält die Laufzeit alle Experten und Engram im Speicher. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor dem ersten Test auf die Checkliste gehört"
+    },
+    {
+      "t": "p",
+      "x": "Das öffentliche Dateiverzeichnis und die Modellkarte belegen den Download unter Apache 2.0. Die Modellkarte beschreibt als separaten Weg, die Dateien für vLLM in ein 16-Bit-Verzeichnis zu entpacken. Dafür nennt sie etwa 112 GB zusätzlichen freien Platz neben dem Download. Wer nur Platz für die 16,05 GB hat, kann daher nicht allein aus der Downloadgröße ableiten, dass dieser Startweg möglich ist. Die Vorführung des Herstellers mit SSD-Nachladen ist auch keine Zusage für den Speicherbedarf jeder anderen Laufzeit. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine eigene Probe lohnt es sich, Zielgerät und Laufzeit zuerst festzulegen. Dann sollten belegter Plattenplatz, Spitzenwert im Speicher und Dauer bis zur ersten Ausgabe getrennt erfasst werden, einmal mit kurzer und einmal mit der typischen langen Eingabe. Ein Neustart ohne vorgewärmten Cache hilft, den ersten Lauf von späteren Anfragen zu unterscheiden. Bleibt nur wenig Arbeitsspeicher frei, ist auch eine Probe parallel zu den Programmen sinnvoll, die im Alltag offen sind. Das liefert eine Entscheidung für das eigene Gerät und nicht nur eine kleinere Zahl auf dem Datenblatt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pack of Pups: Produktvorstellung und Messwerte",
+      "publisher": "Loyal AI",
+      "url": "https://loyal.ai/packofpups",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Pack of Pups: Modellkarte und Factuality-Revision",
+      "publisher": "Loyal AI",
+      "url": "https://huggingface.co/LoyalAI/Pack-of-Pups",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Pack of Pups: Öffentliches Dateiverzeichnis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/LoyalAI/Pack-of-Pups/tree/main",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Pack of Pups: Apache-Lizenz",
+      "publisher": "Loyal AI",
+      "url": "https://huggingface.co/LoyalAI/Pack-of-Pups/blob/main/LICENSE",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Pack of Pups: Modellkonfiguration",
+      "publisher": "Loyal AI",
+      "url": "https://huggingface.co/LoyalAI/Pack-of-Pups/resolve/main/config.json",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "related": [
+    "llm-quantisierung-verfahren-grundlagen",
+    "nemotron-cascade-3-moe-speicher-analyse",
+    "offene-gewichte-vs-open-source"
+  ]
+}
