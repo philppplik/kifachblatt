@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-20",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-20T09:56:30+01:00",
+  "modified": "2026-12-20T09:56:30+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
+      "publisher": "arXiv; Arnav Mantro und Leslie Barrett",
+      "url": "https://arxiv.org/abs/2612.29410",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding",
+      "publisher": "arXiv; Tommaso Galliena, Austin T. Wang und Angel X. Chang",
+      "url": "https://arxiv.org/abs/2612.29421",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+      "publisher": "arXiv; Shravan Venkatraman et al.",
+      "url": "https://arxiv.org/abs/2612.29447",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Quellenprüfung",
+    "Punktwolken",
+    "Bildmodelle",
+    "Benchmarks"
+  ],
+  "dek": "Drei Preprints untersuchen, wie Modelle Aussagen gegen Belege prüfen, 3D-Punktwolken aufteilen und Bildmerkmale mit vielen Nulleinträgen lernen.",
+  "key_takeaways": [
+    "Bei RoBERTa-L aus dem MNLI-Vergleich steigt der Makro-F1 auf drei Testbeständen außerhalb der Trainingsdomäne von 73,1 in der üblichen Beleg-zuerst-Reihenfolge auf 78,4 bei Kombination beider Reihenfolgen. [1]",
+    "Bei ScanNet20 erreicht die ATOM-Variante mit durchschnittlich 336 Token je ScanNet-Szene 74,9 Prozent mIoU; Volt-B kommt mit rund 8.700 Token auf 80,5 Prozent. [2]",
+    "Auf ImageNet-1K mit ResNet-50 und etwa 95 Prozent Nullen in der Projektor-Ausgabe erreicht der eingefrorene Encoder nach 100 Epochen mit S2-JEPA 62,35 Prozent Klassifikationsgenauigkeit statt 52,35 beim festen Ziel. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 20. Dezember 2026, 09:52 Uhr CET. Drei Preprints prüfen, ob Quellen Aussagen stützen, [1] wie Modelle Punktwolken einteilen [2] und wie Bilddarstellungen mit vielen Nullen trainiert werden. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ask Twice-Preprint: Aussagen und Belege in beiden Reihenfolgen prüfen"
+    },
+    {
+      "t": "callout",
+      "title": "Reihenfolge macht einen Unterschied",
+      "x": "Bei RoBERTa-L aus dem MNLI-Vergleich steigt der Makro-F1 auf drei Testbeständen außerhalb der Trainingsdomäne von 73,1 in der üblichen Beleg-zuerst-Reihenfolge auf 78,4 bei Kombination beider Reihenfolgen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Arnav Mantro und Leslie Barrett von Bloomberg bewerten jeweils eine Behauptung und einen zugeordneten Beleg. [1] Ihr Ansatz gibt beide Texte in wechselnder Reihenfolge in dasselbe Modell ein und kombiniert die beiden Bewertungen. [1] Das Gewicht wird an Entwicklungsdaten bestimmt und bleibt bei den getrennten Tests fest. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei RoBERTa-L lag die weniger übliche Reihenfolge mit der Behauptung zuerst bei 60,8 Makro-F1. [1] Der Zugewinn fällt nicht bei jedem Modell ähnlich aus: Beim auf die Aufgabe nachtrainierten MiniLM-L6 steigt der Wert gegenüber der Vorwärtsreihenfolge von 81,9 auf 82,0. [1] Die Ergebnisse beziehen sich auf BEGIN, AttrScore-GenSearch und HAGRID im AttributionBench. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Geprüft wird, ob der vorgelegte Text eine Aussage trägt. [1] Die Methode recherchiert nicht, ob die Quelle selbst stimmt, und wurde nicht zur Erkennung beliebiger Fehler oder Verzerrungen entwickelt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "ATOM-Preprint: Punktwolken nach Inhalt statt allein nach Geometrie teilen"
+    },
+    {
+      "t": "callout",
+      "title": "Weniger Token, etwas schwächere Segmentierung",
+      "x": "Bei ScanNet20 erreicht die ATOM-Variante mit durchschnittlich 336 Token je ScanNet-Szene 74,9 Prozent mIoU; Volt-B kommt mit rund 8.700 Token auf 80,5 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Tommaso Galliena vom Italian Institute of Technology sowie Austin T. Wang und Angel X. Chang von der Simon Fraser University teilen dreidimensionale Punktwolken in unterschiedlich große Einheiten. [2] Ein Modell sagt unter anderem Farben und Oberflächenausrichtungen verdeckter Punkte voraus. [2] Starke Änderungen zwischen benachbarten Vorhersagen sowie gemessene Unterschiede in der Ausrichtung helfen, die Grenzen der Einheiten zu setzen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Tabelle 1 weist für die 336-Token-Variante im Mittel 467 GFLOPs pro ScanNet-Szene aus, für Volt-B 4.483. [2] Eine feinere ATOM-Variante mit durchschnittlich 1.578 Token erreicht auf ScanNet20 77,4 Prozent mIoU bei 793 GFLOPs pro Szene. [2] Die Kennzahl mIoU misst die mittlere Überlappung der vorhergesagten mit den markierten Bereichen über die Klassen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahlen zeigen einen Zielkonflikt, keinen allgemeinen Genauigkeitsvorsprung. [2] Die Autoren nennen es zudem schwierig, aus großen, unregelmäßigen Token Details innerhalb eines Tokens zurückzugewinnen. [2] Auch das Maskieren bei der Anwendung verlangt zusätzliche Verarbeitung. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "S2-JEPA-Preprint: Viele Nullen in der Darstellung, bessere Bildmerkmale"
+    },
+    {
+      "t": "callout",
+      "title": "Gleiche Sparsitätsstufe, anderes Training",
+      "x": "Auf ImageNet-1K mit ResNet-50 und etwa 95 Prozent Nullen in der Projektor-Ausgabe erreicht der eingefrorene Encoder nach 100 Epochen mit S2-JEPA 62,35 Prozent Klassifikationsgenauigkeit statt 52,35 beim festen Ziel. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Shravan Venkatraman von der Mohamed bin Zayed University of AI und Kollegen untersuchen, wie sich viele Nullen in gelernten Bilddarstellungen auf die Qualität der Merkmale auswirken. [3] S2-JEPA verändert während des Trainings, wie schnell die Darstellung sparsamer werden soll. [3] Die Methode kann außerdem die Stärke der Modellaktualisierung anpassen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die 62,35 Prozent stammen aus einem Test, bei dem nur ein linearer Klassifikator auf den eingefrorenen Encoder gesetzt wird. [3] Die Referenz mit dichterer Darstellung hatte rund 20 Prozent Nullen in der Projektor-Ausgabe und lag beim Encoder noch 1,3 Prozentpunkte vor S2-JEPA. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Nullen betreffen die ausgegebenen Projektorwerte, nicht den Anteil entfernter Modellgewichte. [3] Auch lässt sich der Mechanismus zur Anpassung der Modellaktualisierung laut Autoren nicht ohne Weiteres auf stochastischen Gradientenabstieg übertragen. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was prüft Ask Twice?",
+      "a": "Der Test bewertet, ob eine Aussage durch einen vorgelegten Beleg gedeckt ist. [1] Er stellt nicht fest, ob die Weltbeschreibung der Quelle stimmt. [1]"
+    },
+    {
+      "q": "Machen weniger Token ATOM genauer?",
+      "a": "Nicht pauschal. [2] In Tabelle 1 verwendet die sparsamste ATOM-Variante deutlich weniger Token als Volt-B, erreicht aber auch einen niedrigeren mIoU-Wert auf ScanNet20. [2]"
+    },
+    {
+      "q": "Sind bei S2-JEPA 95 Prozent der Modellgewichte null?",
+      "a": "Nein. Die rund 95 Prozent beziehen sich im genannten Versuch auf die Einträge der Projektor-Ausgabe für die Testbilder. [3]"
+    }
+  ],
+  "title": "Preprints zu Belegen, 3D-Token und sparsamen Bildmerkmalen",
+  "related": [
+    "wie-bildmodelle-lernen",
+    "quellen-pruefen-zitieren"
+  ],
+  "hero": {
+    "alt": "ImageNet-1K, ResNet-50 nach 100 Epochen: 52,35 Prozent Encoder-Genauigkeit beim festen Ziel, 62,35 mit S2-JEPA, jeweils rund 95 Prozent Nullen im Projektor.",
+    "caption": "S2-JEPA: linearer Test des eingefrorenen Encoders auf ImageNet-1K nach 100 Epochen. Rund 95 Prozent Nullen in der Projektor-Ausgabe. [3]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
