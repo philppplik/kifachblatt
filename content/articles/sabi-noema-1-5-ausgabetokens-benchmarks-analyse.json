@@ -1,0 +1,100 @@
+{
+  "slug": "sabi-noema-1-5-ausgabetokens-benchmarks-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Sabi-Noema-1.5: Was kürzere Antworten wirklich belegen",
+  "dek": "Sabi meldet bei ausgewählten Aufgaben weniger Ausgabetokens. Der Befund bedeutet weder automatisch kürzere Arbeitsläufe noch bessere Ergebnisse insgesamt.",
+  "published": "2026-12-20T11:44:52+01:00",
+  "modified": "2026-12-20T11:44:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sabi-Noema-1.5",
+    "Ausgabetokens",
+    "Benchmarks",
+    "Latenz"
+  ],
+  "key_takeaways": [
+    "Sabi meldet bei ausgewählten Aufgaben 34 bis 57 Prozent weniger Ausgabetokens im Median. [1]",
+    "Die BF16-Werte zeigen Vor- und Nachteile gegenüber Qwen3.8-27B je nach Test. [1] [2]",
+    "Die separate GGUF-Prüfung mit 48 Decode-Schritten ersetzt keinen vollständigen Benchmark. [3]"
+  ],
+  "hero": {
+    "alt": "Die Grafik zeigt den berichteten Unterschied bei der Ausgabelänge, nicht bei der gesamten Arbeitsdauer.",
+    "caption": "Die Grafik zeigt den berichteten Unterschied bei der Ausgabelänge, nicht bei der gesamten Arbeitsdauer.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Sabi berichtet für Sabi-Noema-1.5 je nach Aufgabenbereich 34 bis 57 Prozent weniger Ausgabetokens im Median gegenüber den dort gewählten offenen Vergleichsmodellen. Das misst weder die gesamte Laufzeit eines Agenten noch einen Vorteil bei jeder Aufgabe. In der BF16-Benchmarktabelle wechselt die Rangfolge schon im Vergleich mit dem eigenen Qwen-Basismodell je nach Test. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Median sagt, wie viel das Modell ausgibt"
+    },
+    {
+      "t": "p",
+      "x": "Sabi fasst im Produktbericht 677 Aufgaben aus mehreren Gruppen zusammen. Die Grafik vergleicht je Benchmark die mittlere Position der Ausgabelänge mit dem dort gewählten Vergleichsmodell; die 34 bis 57 Prozent beschreiben die ausgewiesene Spanne der Medianunterschiede. Daneben zeigt Sabi die Lösungsquote bei einem festen Budget an Tokens pro Aufgabe. Das sind getrennte Aussagen: Weniger ausgegebene Tokens sind nur dann ein praktischer Gewinn, wenn das Ergebnis die Anforderungen weiterhin erfüllt. Ein Median verdeckt außerdem einzelne besonders lange Läufe. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb fehlt mit der Tokenzahl noch die Zeitmessung. Zwei Modelle können unterschiedlich viele Tokens erzeugen und zugleich unterschiedlich schnell pro Token sein. Dazu kommen das Einlesen der Eingabe, Werkzeugaufrufe und gegebenenfalls weitere Versuche. Auch die zusätzliche Berechnung in den mittleren Schichten von Noema ist eine andere Größe als die Länge seiner Antwort. Wer auf eine kürzere Wartezeit hofft, sollte deshalb vom Eingang der Aufgabe bis zum geprüften Ergebnis messen und die Ausgabelänge als mögliche Erklärung danebenstellen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Ergebnisse sich mit der Baseline vergleichen lassen"
+    },
+    {
+      "t": "p",
+      "x": "Sabi nennt für Sabi-Noema-1.5 und die Basis Qwen3.8-27B bei Terminal-Bench 2.1 Werte von 78,7 und 73,0. In DeepSWE sind es 50,4 und 42,5. Es gibt aber Gegenbeispiele: In LiveCodeBench v6 stehen 87,4 gegen 90,3 und in IFBench 79,3 gegen 83,7. Der Vorteil wechselt also mit der Aufgabe. Der Vergleich von zwei fertigen Modellen isoliert auch nicht, welcher Teil eines Unterschieds auf LoopRes, auf den trainierten Router oder auf das übrige Nachtraining zurückgeht. Dafür wäre ein gesonderter Kontrollvergleich nötig. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Laut Anbieter liefen die meisten Modelle pro Benchmark in derselben Testumgebung. Für Gemma 4 31B und Beam 1.0 stammen Werte aus anderen Modellkarten; Sabi weist auf Unterschiede im Aufbau hin. Die Gesamtzahl der behaupteten Siege wird hier nicht übernommen, da Modellkarte und Blog unterschiedlich viele Benchmarkzeilen auflisten. Für die berichteten BF16-Ergebnisse ist außerdem kein vollständiger GGUF-Nachtest dokumentiert. Die separate GGUF-Prüfung vergleicht 48 Schritte einer Ausgabe mit Cache: Q8_0 trifft laut Karte in 48 Fällen dieselbe erste Tokenwahl, Q4_K_M in 47. Das sagt nicht, dass die Varianten dieselben Aufgaben gleich gut lösen. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann weniger Tokens für einen Arbeitsablauf zählen"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer eigenen Probe sollten dieselben Aufgaben, Werkzeuge und Erfolgskriterien für alle Modelle gelten. Je Aufgabe lassen sich Ergebnis, Ausgabelänge und Zeit getrennt festhalten. Für die Entscheidung sind auch nicht abgeschlossene Versuche wichtig: Wenn ein Modell früh aufgibt, wirkt sein Lauf kürzer, ohne dass die Aufgabe erledigt ist. Eine getrennte Auswertung erfolgreicher und gescheiterter Läufe verhindert, dass bloßes Aufgeben als Vorteil zählt. Für die Praxis lohnt sich zudem ein Blick auf die langsamsten Fälle. Wenn der Einsatz eine bestimmte Frist hat, sollte zusätzlich die Zahl der innerhalb dieser Frist vollständig gelösten Aufgaben ausgewiesen werden. Das ist für die Planung aussagekräftiger als eine schnellere Einzelantwort."
+    },
+    {
+      "t": "p",
+      "x": "Sabi zeigt getrennt davon eine Messreihe für den Ausgabeschritt mit spekulativem Dekodieren. Im Mittel nennt der Anbieter auf einer B200 mit BF16 einen Faktor von 2,95 für eine einzelne Anfrage und einen Durchsatzfaktor von 2,10 bei 16 gleichzeitigen Anfragen. Das sind unterschiedliche Messgrößen für denselben Zusatz, keine Faktoren für die Gesamtdauer eines Arbeitslaufs. Ein Vergleich der Ausgabelänge sollte deshalb festhalten, ob beide Läufe denselben Dekodierpfad nutzen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Sabi beschreibt zwei besonders lange Terminal-Beispiele, für die die übliche Grenze von zwei Stunden aufgehoben wurde. Diese Läufe zeigen, dass der Anbieter in einzelnen Fällen unter einem anderen Zeitbudget weitergearbeitet hat. Sie sind kein Maß dafür, wie schnell Aufgaben mit der üblichen Grenze erledigt werden. Aussagen über sparsame Ausgaben, erfolgreiche lange Läufe und kurze Wartezeiten brauchen daher jeweils passende Messungen. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sabi-Noema-1.5: Veröffentlichung, Architektur und Messungen",
+      "publisher": "Sabi",
+      "url": "https://sabi.com/blog/sabi-noema-1-5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Sabi-Noema-1.5: BF16-Modellkarte",
+      "publisher": "Sabi",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Sabi-Noema-1.5: GGUF-Modellkarte und Laufzeithinweise",
+      "publisher": "Sabi",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5-GGUF",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "closed-book-thinking-notizen-decodezeit-analyse",
+    "nemotron-cascade-3-coding-benchmarks-analyse"
+  ]
+}

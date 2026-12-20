@@ -1,0 +1,128 @@
+{
+  "slug": "sabi-noema-1-5-loopres-gguf-laufzeit-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Sabi-Noema-1.5: Wann der zweite Durchlauf aktiv ist",
+  "dek": "Der Download bringt LoopRes-Gewichte und einen Router. Warum Dateiformat, Laufzeit und Kontextgrenze getrennt geprüft werden müssen, bevor ein Test zählt.",
+  "published": "2026-12-20T11:44:52+01:00",
+  "modified": "2026-12-20T11:44:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sabi-Noema-1.5",
+    "LoopRes",
+    "GGUF",
+    "Lokale KI"
+  ],
+  "key_takeaways": [
+    "Zwei Durchläufe durch die Mitte ergeben 96 Aufrufe aus 64 gespeicherten Schichten. [1]",
+    "GGUF oder BF16 allein belegt keinen aktiven zweiten Durchlauf. [2] [3]",
+    "Das native Fenster beträgt 256K; die konfigurierte Laufzeitgrenze kann darunter liegen. [1] [3]"
+  ],
+  "hero": {
+    "alt": "Die Grafik unterscheidet gespeicherte Schichten von Schichtaufrufen je Token.",
+    "caption": "Die Grafik unterscheidet gespeicherte Schichten von Schichtaufrufen je Token.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Sabi-Noema-1.5 verwendet bei LoopRes dieselben mittleren Schichten zweimal. Die zweite Runde braucht eigenen Laufzeitzustand, obwohl kein zweiter Satz dieser Gewichte geladen wird. Sabi warnt, dass unveränderte Laufzeiten den zweiten Durchlauf überspringen können. Ein geladener GGUF- oder BF16-Download belegt daher noch nicht, dass die veröffentlichte Architektur tatsächlich läuft. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "64 gespeicherte Schichten, 96 Aufrufe pro Token"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell baut auf Qwen3.8-27B auf. Sabi beschreibt 64 gespeicherte Schichten: Ein Token durchläuft die ersten 16 einmal, die mittleren 32 zweimal und die letzten 16 einmal. Daraus ergeben sich 96 Schichtaufrufe. Die mittleren Gewichte werden wiederverwendet; der zweite Durchlauf speichert also keine Kopie dieser Schichten im Modell. Aus der Zahl der Aufrufe folgt aber keine feste Verzögerung pro Token. Sie sagt, wie die Berechnung aufgebaut ist, nicht wie lange eine bestimmte Laufzeit auf einem Gerät dafür braucht. [1] [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Sabi trainierte einen Router, der Zustände aus dem ersten Durchlauf in den zweiten einmischt, und beschreibt beaufsichtigtes Nachtraining sowie ein anschließendes Zusammenführen von Modellständen. Das unterscheidet die Veröffentlichung von einem bloßen Export oder einer Quantisierung des Basismodells. Die Modellkarte nennt 23 Router-Tensoren in FP32. Für den zweiten Durchlauf braucht die Laufzeit außerdem getrennte Zustände für den KV-Cache und die rekurrenten Gated-DeltaNet-Schichten. Wiederverwendete Gewichte sind daher kein Beleg für einen unveränderten Speicherbedarf. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "GGUF und BF16 sind unterschiedliche Startpunkte"
+    },
+    {
+      "t": "p",
+      "x": "Das BF16-Repository listet zwölf Safetensors-Teile und ein separates Adapterverzeichnis; die Dateiansicht weist 54,8 GB für das Repository aus. Das getrennte GGUF-Angebot führt unter anderem Q4_K_M mit rund 16 GB, Q8_0 mit rund 27 GB und BF16 mit rund 51 GB auf. Ein zusätzlicher Bildprojektor wird separat genannt. Das sind Größen der angebotenen Dateien beziehungsweise des Repositorys. Sie geben weder den tatsächlich freien Arbeitsspeicher vor noch beantworten sie, ob eine geplante Kontextgröße zusammen mit mehreren Anfragen hineinpasst. [2] [3] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Laut Modellkarten kann eine unveränderte Laufzeit die gespeicherten Schichten nur einmal ausführen. Für BF16 dokumentiert Sabi einen Zusatz für vLLM beziehungsweise eine angepasste SGLang-Fassung. Für GGUF nennt der Anbieter eine angepasste llama.cpp-Fassung, die beide Durchläufe unterstützt und die zusätzlichen Zustände anlegt. Entscheidend ist also nicht allein das Kürzel GGUF oder BF16, sondern welche Laufzeit mit welchem Modellstand verbunden ist. Die genannten Entwicklungen sind Teil der Herstellerdokumentation; die Redaktion hat sie für diese Analyse weder installiert noch ausgeführt. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein eigener Abnahmetest festhalten sollte"
+    },
+    {
+      "t": "p",
+      "x": "Sabi nennt 256K als natives Kontextfenster. Ein Startbeispiel für GGUF setzt die Laufzeit dagegen ausdrücklich auf 32.768 Tokens. Ein erfolgreicher Start mit dieser Einstellung belegt nicht, dass das Zielgerät auch das native Fenster bereitstellen kann. Wer lange Eingaben plant, sollte die konfigurierte Grenze und den Speicherbedarf unter realer Last separat erfassen. Dabei lohnt sich ein kurzer Versuch mit einer Anfrage vor einer längeren oder parallelen Probe. So lässt sich ein Problem des Kontextbudgets vom bloßen Startfehler unterscheiden. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für ein Testprotokoll gehört zuerst der genaue Dateistand in die Notizen. Danach sollten die verwendete Laufzeit, das Vorhandensein des Adapters oder der Router-Tensoren und ein Nachweis für zwei aktive Durchläufe feststehen. Erst dann ist ein Vergleich mit der Modellkarte sinnvoll. Eine plausible Antwort auf eine einzige Frage kann auch ein Lauf mit nur einem Durchlauf liefern. Sie bestätigt deshalb weder die Architektur noch die angegebene Leistung. Wer ein anderes Dateiformat oder eine andere Laufzeit testet, sollte das Ergebnis getrennt dokumentieren. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem fehlgeschlagenen Start helfen unterschiedliche Befunde bei der Fehlersuche. Ein nicht gefundenes Adapterverzeichnis ist etwas anderes als eine laufende Ausgabe ohne zweite Runde. In einem sauberen Protokoll sollten Start, Durchlauf und Qualität deshalb getrennte Prüfpunkte sein. Dann bleibt auch nach einem Wechsel der Quantisierung nachvollziehbar, welche Messung später zu welchem Aufbau gehört und was wirklich miteinander verglichen wurde."
+    },
+    {
+      "t": "p",
+      "x": "Der dokumentierte BF16-Gewichte- und Adapter-Commit stammt vom 16. Dezember 2026 um 05:05:50 UTC. Das öffentliche Repository hat ältere Einträge; dieser Zeitstempel betrifft die LoopRes-Dateien und belegt nicht die genaue öffentliche Freischaltung. Die offen zugänglichen Gewichte sind laut Modellkarte und Lizenzdatei unter Apache 2.0 verfügbar. [2] [6] [7]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sabi-Noema-1.5: Veröffentlichung, Architektur und Messungen",
+      "publisher": "Sabi",
+      "url": "https://sabi.com/blog/sabi-noema-1-5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Sabi-Noema-1.5: BF16-Modellkarte",
+      "publisher": "Sabi",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Sabi-Noema-1.5: GGUF-Modellkarte und Laufzeithinweise",
+      "publisher": "Sabi",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5-GGUF",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Loop Residuals: Forschungsarbeit",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.31094",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Sabi-Noema-1.5: Dateiverzeichnis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/tree/main",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Sabi-Noema-1.5: Commit-Verlauf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/sabicap/sabi-noema-1.5/commits/main",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Sabi-Noema-1.5: Apache-Lizenz",
+      "publisher": "Sabi",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/blob/main/LICENSE",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "related": [
+    "pack-of-pups-download-ram-lokaler-betrieb-analyse",
+    "llm-quantisierung-verfahren-grundlagen",
+    "offene-gewichte-vs-open-source"
+  ]
+}
