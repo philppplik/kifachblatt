@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-20",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-20T15:56:19+01:00",
+  "modified": "2026-12-20T15:56:19+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+      "publisher": "arXiv; Konstantinos Kalyfommatos et al.",
+      "url": "https://arxiv.org/abs/2612.29450",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+      "publisher": "arXiv; Umair Nawaz et al.",
+      "url": "https://arxiv.org/abs/2612.29444",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Benchmarking Embodied Fluid Intelligence",
+      "publisher": "arXiv; Boyang Deng et al.",
+      "url": "https://arxiv.org/abs/2612.29393",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Text-Embeddings",
+    "Video-Weltmodelle",
+    "Benchmarks"
+  ],
+  "dek": "Drei Preprints testen kürzere Textvektoren, weniger Modellaufrufe bei der Videogenerierung und die Lösung virtueller Rätsel aus der Ichperspektive.",
+  "key_takeaways": [
+    "Im MTEB-Vergleich mit vier Einbettungsmodellen bleiben bei nur zwei Dimensionen selbst in den stärksten Konfigurationen rund 35 bis 38 Prozent des ursprünglichen Gesamtwerts. [1]",
+    "Auf einer H200 benötigt SANA-WM im SANA-Bench laut Preprint mit DARC 431,7 statt 986,2 Sekunden pro Video, jeweils für den vollständigen Generierungsablauf. [2]",
+    "Auf 331 von allen sechs verglichenen Modellen gelösten Flint-Varianten brauchten sie im Median 20 bis 41 Aufrufe, um alle Teile der Referenzlösung zu bedienen, danach je nach Modell weitere 6 bis 119. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 20. Dezember 2026, 15:53 Uhr CET. Drei Preprints zeigen, was nach dem Kürzen von Textvektoren bleibt, [1] wie Videomodelle Rechenzeit sparen [2] und wo Modelle bei virtuellen Rätseln länger brauchen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "GeoPres-Preprint: Was beim Kürzen von Textvektoren bleibt"
+    },
+    {
+      "t": "callout",
+      "title": "Zwei Dimensionen reichen für die Suche nicht",
+      "x": "Im MTEB-Vergleich mit vier Einbettungsmodellen bleiben bei nur zwei Dimensionen selbst in den stärksten Konfigurationen rund 35 bis 38 Prozent des ursprünglichen Gesamtwerts. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Konstantinos Kalyfommatos von der National and Kapodistrian University of Athens und der Universität Zürich sowie seine Mitautoren vergleichen Verfahren, die fertige Textvektoren verkürzen, ohne das Ausgangsmodell neu zu trainieren. [1] GeoPres lernt dafür eine lineare Abbildung, die die Abstände zwischen den ursprünglichen Vektoren möglichst gut erhält. [1]"
+    },
+    {
+      "t": "p",
+      "x": "GeoPres schneidet im Mittel bei fast allen getesteten Kürzungsstufen am besten ab; die Hauptkomponentenanalyse bleibt eine starke Vergleichsmethode. [1] Bei der extremen Reduktion auf zwei Dimensionen sinkt die Suchleistung in der Testreihe praktisch auf null, während die Klassifikation grob 65 bis 82 Prozent ihres Ausgangswerts hält. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wie gut die Rangfolge der Ähnlichkeiten erhalten bleibt, hängt im Versuch eng mit dem mittleren MTEB-Ergebnis zusammen (Spearman-Korrelation 0,9360). [1] Das ist kein Nachweis dafür, dass die Rangfolge allein die Leistung bestimmt. [1] Die Autoren haben das Verfahren nur mit englischen Texten trainiert und warnen vor pauschalen Schlüssen für andere Sprachen, Fachgebiete und die Suche in langen Dokumenten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "DARC-Preprint: Videomodelle müssen nicht bei jedem Schritt neu rechnen"
+    },
+    {
+      "t": "callout",
+      "title": "Die Rechenzeit sinkt, das Bild bleibt eine Näherung",
+      "x": "Auf einer H200 benötigt SANA-WM im SANA-Bench laut Preprint mit DARC 431,7 statt 986,2 Sekunden pro Video, jeweils für den vollständigen Generierungsablauf. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Umair Nawaz und Kollegen von der Mohamed bin Zayed University of Artificial Intelligence und der Universität Linköping bewahren die letzten beiden vollständig berechneten Modellausgaben auf. [2] Daraus schätzt DARC die Ausgabe für ausgewählte Zwischenschritte, ohne das Videomodell neu zu trainieren oder die Schritte des numerischen Verfahrens zu streichen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem frischen Modellaufruf vergleicht DARC das Ergebnis mit seiner Vorhersage. [2] Die Abweichung und der aktuelle Zustand bestimmen mit, wann erneut vollständig gerechnet wird. [2] Auf derselben H200 sinkt der VBench-I2V-Gesamtwert von SANA-WM dabei von 87,6 auf 87,4; das ist ein anderer Test als der Laufzeitvergleich auf SANA-Bench. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Fehlerabschätzung liefert keine garantierte Obergrenze für die Abweichung des fertigen Videos. [2] Laut Preprint können längere Sequenzen von der Referenz wegdriften; harte Szenenschnitte waren in den Benchmarks nicht enthalten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Flint-Preprint: Virtuelle Rätsel trennen Suchen und Anwenden"
+    },
+    {
+      "t": "callout",
+      "title": "Der Unterschied zeigt sich nach dem ersten Ausprobieren",
+      "x": "Auf 331 von allen sechs verglichenen Modellen gelösten Flint-Varianten brauchten sie im Median 20 bis 41 Aufrufe, um alle Teile der Referenzlösung zu bedienen, danach je nach Modell weitere 6 bis 119. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Boyang Deng und Mitautoren von Apple und der Stanford University stellen Flint vor, einen Test mit 283 simulierten Rätselumgebungen. [3] Die Modelle sehen ihre Umgebung aus der Ichperspektive, haben keine Karte und müssen das Ziel meist aus dem Raum und der Wirkung ihrer Aktionen ableiten. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modellaufruf kann mehrere Aktionen auslösen. [3] Bei den 331 gemeinsam gelösten Varianten benötigte Gemini 4 Argon nach der ersten Bedienung aller relevanten Teile im Median noch 6 Aufrufe, Claude Opus 5 noch 119. [3] In einem separaten Mechanikquiz beantwortete Claude Opus 5.5 vor dem ersten Blick 27 Prozent der Fragen richtig, nach dem ersten Blick 44 Prozent und nach dem Spielen 73 Prozent. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufrufvergleich enthält nur gemeinsam gelöste Varianten; er erfasst nicht, wie lange Modelle bei ungelösten Rätseln hängen bleiben. [3] Der Test findet in einer Simulation statt und belegt keine vergleichbare Leistung bei Aufgaben mit realen Robotern. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss das Einbettungsmodell für GeoPres neu trainiert werden?",
+      "a": "Nein. Das Einbettungsmodell bleibt unverändert; trainiert wird die lineare Abbildung, die seine Vektoren verkürzt. [1]"
+    },
+    {
+      "q": "Streicht DARC Schritte aus der Videogenerierung?",
+      "a": "DARC ersetzt ausgewählte vollständige Modellaufrufe durch geschätzte Ausgaben. [2] Das numerische Verfahren führt weiterhin jeden vorgesehenen Schritt aus. [2]"
+    },
+    {
+      "q": "Erhält das Modell bei Flint eine Lösungsskizze?",
+      "a": "Nein. Es sieht die Umgebung aus der Ichperspektive und bekommt die Bedienung erklärt, aber in der Regel kein ausdrücklich genanntes Ziel und keine Karte. [3]"
+    }
+  ],
+  "title": "Preprints zu Textvektoren, Video-Weltmodellen und 3D-Rätseln",
+  "related": [
+    "embeddings-verstehen",
+    "praxis-1-video-weltmodell-roboter-analyse"
+  ],
+  "hero": {
+    "alt": "Flint-Mechanikquiz mit Claude Opus 5.5: 27 Prozent richtige Antworten ohne Ansicht, 44 Prozent nach dem ersten Blick, 73 Prozent nach dem Spielen.",
+    "caption": "Claude Opus 5.5 im Flint-Mechanikquiz: Anteil richtiger Antworten an drei Zeitpunkten, auf denselben Varianten. Abbildung 6 und Abschnitt 6.2. [3]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
