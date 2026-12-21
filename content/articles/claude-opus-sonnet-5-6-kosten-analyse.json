@@ -1,0 +1,110 @@
+{
+  "slug": "claude-opus-sonnet-5-6-kosten-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Claude Opus und Sonnet 5.6: Was der Einsatz kostet",
+  "dek": "Anthropic bringt Opus und Sonnet 5.6 zum bisherigen API-Preis. Gleicher Kontext heißt nicht gleiche Kosten: Rechenbeispiele für die Modellauswahl.",
+  "published": "2026-12-21T20:59:51+01:00",
+  "modified": "2026-12-21T20:59:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6",
+    "API-Kosten",
+    "Anthropic"
+  ],
+  "key_takeaways": [
+    "Opus kostet 4 USD für Eingabe und 20 USD für Ausgabe, Sonnet 2 und 10 USD je Million Tokens. [1] [2]",
+    "Beide Modelle haben ein Kontextfenster von 1 Million Tokens und bis zu 128.000 Ausgabetokens. [3]",
+    "Wenn Opus für bestimmte Daten nicht freigegeben ist, hilft sein Preisvergleich bei diesen Aufgaben nicht. [4]"
+  ],
+  "hero": {
+    "alt": "Zwei Preisschilder vergleichen Eingabe und Ausgabe je Million Tokens für Claude Opus und Sonnet 5.6.",
+    "caption": "Zwei Preisschilder vergleichen Eingabe und Ausgabe je Million Tokens für Claude Opus und Sonnet 5.6.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Anthropic hat Claude Opus 5.6 und Sonnet 5.6 zu den bisherigen Standardpreisen ihrer jeweiligen Vorgänger veröffentlicht. Beide bieten gleich viel Kontext und dieselbe maximale Ausgabelänge. Bei identischem Tokenverbrauch kostet Opus doppelt so viel wie Sonnet. Für die Praxis zählt jedoch, wie viele Versuche und wie viel Nacharbeit bis zu einer brauchbaren Lösung nötig sind. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Modellnamen auf der Rechnung bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Die offiziellen API-Kennungen lauten `claude-opus-5-6` und `claude-sonnet-5-6`. Auf der Claude API kostet Opus 4 USD pro Million Eingabetokens und 20 USD pro Million Ausgabetokens. Sonnet kostet 2 beziehungsweise 10 USD. Anthropic nennt im Changelog neben der Claude API auch Claude Platform on AWS, das von Anthropic verwaltete Google-Cloud-Angebot und Microsoft Foundry. Für ein konkretes Cloud-Konto gelten dessen eigene Bedingungen; die Rechnung hier nutzt nur Anthropics Standardpreisliste. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei 50.000 Eingabe- und 15.000 Ausgabetokens ergibt sich für Opus rechnerisch ein Preis von 0,50 USD und für Sonnet 0,25 USD. Schon in diesem Beispiel ist die Ausgabe trotz weniger Tokens der größere Posten. Veröffentlicht ein Team nur den Eingabepreis, fehlen deshalb wesentliche Kosten. Für eine vergleichbare Auswertung sollten pro Aufgabe die tatsächlich abgerechneten Eingabe- und Ausgabetokens, Cachepositionen und Wiederholungsversuche protokolliert werden. Das Beispiel enthält keine weiteren Dienste oder Steuern. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Budgetplanung lässt sich das Rechenbeispiel skalieren: Tausend Aufgaben mit genau demselben Tokenprofil ergeben ohne Rabatte 500 USD bei Opus und 250 USD bei Sonnet. Wenn die Eingabe dagegen gleich bleibt und die Ausgabe halb so lang ausfällt, sinkt der Einzelpreis auf 0,35 beziehungsweise 0,175 USD. Das zeigt, wie stark der Auftrag selbst die Rechnung beeinflusst. Wer ein Modell für längere Antworten auswählt, sollte deshalb neben dem Modell auch die gewünschte Ausgabelänge festlegen und beides dokumentieren. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann ein Millionenkontext wirklich hilft"
+    },
+    {
+      "t": "p",
+      "x": "Beide Modelle haben laut Übersicht 1 Million Tokens Kontext und maximal 128.000 Ausgabetokens. Das erste Limit beschreibt den verfügbaren Kontext, das zweite die maximale Ausgabe. Es ist keine Zusage, dass ein Modell mit sehr langen Unterlagen jede wesentliche Stelle findet. Ein kurzer Test mit verteilten Fundstellen kann zeigen, ob die zusätzliche Eingabe die Antwort verbessert oder nur den Preis erhöht. Der [Leitfaden zu API-Preisen](/api-preise-vergleichen) hilft, die Abrechnungseinheiten auseinanderzuhalten. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für längere Projekte kann derselbe Dokumentbestand bei mehreren Anfragen wiederkehren. Anthropic listet getrennte Raten für das Schreiben in den Cache und das Lesen daraus. Ein Rechenbeispiel zum Standardtarif lässt sich daher nicht einfach auf jeden Durchlauf einer langen Sitzung übertragen. Bevor du aus einer Einsparung im Test ein Budget ableitest, kontrolliere, ob die späteren Aufrufe denselben Anteil wiederkehrender Eingaben haben. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die bessere Kennzahl ist der Preis pro gelöster Aufgabe"
+    },
+    {
+      "t": "p",
+      "x": "Sonnet ist bei identischer Abrechnung günstiger. Wenn bei bestimmten Aufgaben regelmäßig ein zweiter oder dritter Versuch nötig ist, schrumpft dieser Vorsprung. Lege vor dem Test fest, was eine verwertbare Lösung ausmacht: etwa korrekte Belegstellen, bestandene Tests und keine Korrektur an der falschen Datei. Erst dann lässt sich der Aufwand je erfolgreichem Ergebnis vergleichen. Der [Leitfaden zu Kosten pro Aufgabe](/kosten-pro-aufgabe-messen) zeigt, wie sich diese Kennzahl erheben lässt."
+    },
+    {
+      "t": "p",
+      "x": "Für sensible Arbeitsdaten sollte die Einsatzfreigabe vorher geklärt sein. Laut Anthropic verlangt Opus 5.6 eine Aufbewahrung von 30 Tagen, sofern die Organisation keine passende Ausnahme zur Nullspeicherung hat. Eine bestehende Vereinbarung reicht nicht automatisch; Anthropic unterscheidet unter anderem nach Kontotyp, Plattform und Freigabe. Teste mit nicht vertraulichen Daten, bis der konkrete Einsatzweg geklärt ist. Welche bestehenden API-Abläufe außerdem geprüft werden müssen, steht in der [Migrationsanalyse zu Claude 5.6](/claude-5-6-api-migration-analyse). [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Wir haben die veröffentlichten Tarife und technischen Grenzen geprüft und daraus die Rechenbeispiele abgeleitet. Es gab keinen bezahlten Test. Aussagen über Kosten pro Erfolg, Latenz und Trefferquoten lassen sich daher erst nach einem Vergleich am eigenen Material treffen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Changelog: Veröffentlichung am 21. Dezember",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "API-Preise",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Modellübersicht und Limits",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "API und Datenspeicherung",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "claude-5-6-api-migration-analyse",
+    "api-preise-vergleichen",
+    "kosten-pro-aufgabe-messen"
+  ]
+}

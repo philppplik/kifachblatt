@@ -1,0 +1,118 @@
+{
+  "slug": "claude-5-6-api-migration-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Claude 5.6: Was beim API-Wechsel brechen kann",
+  "dek": "Bei Opus und Sonnet 5.6 kann Anthropics API alte Sitzungsabläufe ablehnen. Welche Tests geänderte Prompts, Denkmodus und Fortschrittsanzeigen abdecken.",
+  "published": "2026-12-21T20:59:51+01:00",
+  "modified": "2026-12-21T20:59:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6",
+    "API-Migration",
+    "Sitzungstests"
+  ],
+  "key_takeaways": [
+    "Anthropic warnt bei beiden Modellen vor Brüchen, wenn bestehender Code alte Nachrichten, den Systemprompt oder Werkzeuge ändert. [1] [2] [3]",
+    "Bei Sonnet 5.6 ist Thinking immer aktiv; der Standardaufwand wechselt von high auf medium. [1] [3]",
+    "Beide Modelle liefern Denkzusammenfassungen erst nach dem Denkprozess. [1]"
+  ],
+  "hero": {
+    "alt": "Eine gezeichnete Sitzung zeigt, weshalb das nachträgliche Ändern früherer Nachrichten beim Wechsel auf Claude 5.6 getestet werden sollte.",
+    "caption": "Eine gezeichnete Sitzung zeigt, weshalb das nachträgliche Ändern früherer Nachrichten beim Wechsel auf Claude 5.6 getestet werden sollte.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Claude Opus 5.6 und Sonnet 5.6 lassen sich nicht in jedem bestehenden API-Ablauf durch einen bloßen Modellwechsel einsetzen. Anthropic warnt vor nachträglichen Änderungen an früheren Nachrichten, Werkzeugen oder dem Systemprompt. Bei Sonnet ist Thinking nun immer aktiv und der Standardaufwand sinkt. Tests sollten deshalb ganze Gespräche abdecken, nicht bloß einzelne Anfragen. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Der erste Aufruf kann funktionieren, der fünfte scheitern"
+    },
+    {
+      "t": "p",
+      "x": "Eine Testsuite mit einzelnen Fragen kann einen Wechsel als erfolgreich erfassen, obwohl spätere Schritte Fehler liefern. Ein möglicher Fall ist ein Assistent, der nach jedem Werkzeugaufruf den Gesprächsverlauf neu zusammensetzt. Ein anderer ist ein Dienst, der seine Werkzeugliste nach Beginn einer Sitzung austauscht. Anthropic nennt für beide 5.6-Modelle nachträglich geänderte frühere Nachrichten, Systemanweisungen und Werkzeuge als Ursachen möglicher Brüche. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für den ersten Durchlauf lohnt es sich, eine repräsentative Sitzung unverändert wiederzugeben: Start, Werkzeugaufruf, Wartezeit und Fortsetzung. Danach verändere einzeln die Stellen, die deine Anwendung im Alltag tatsächlich umschreibt. Vergleiche mit dem bisherigen Modell und speichere, welcher Aufruf erstmals anders reagiert. Nutze dafür künstliche Eingaben statt echter Kundendaten. So lassen sich Fehler auf die Änderung eingrenzen, bevor mehrere Anpassungen am selben Ablauf vorgenommen werden."
+    },
+    {
+      "t": "h2",
+      "x": "Sonnet ändert nicht nur die Modellnummer"
+    },
+    {
+      "t": "p",
+      "x": "Bei Sonnet 5.6 bleibt Thinking laut Changelog immer aktiv. Ältere Aufrufe, die es abschalten, können daher scheitern. Gleichzeitig wechselt der Standardwert für den Denkaufwand von `high` bei Sonnet 5.5 zu `medium`. Wer bisherigen und neuen Standard gegeneinander hält, misst möglicherweise eine Mischung aus Modell- und Konfigurationswechsel. Anthropic empfiehlt, bei Abhängigkeit vom alten Standard mehrere Stufen zu testen und den gewählten Wert ausdrücklich zu setzen. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Dafür reichen zunächst zwei getrennte Vergleiche: einmal die alten und neuen Standardeinstellungen als Abbild des aktuellen Produkts, einmal klar dokumentierte Einstellungen für eine gezielte Untersuchung. Prüfe nicht nur Antwortzeit, sondern auch die Zahl der brauchbaren Resultate und die dabei abgerechneten Tokens. [Kosten und Latenz abstimmen](/kosten-latenz-tuning) zeigt, warum die schnellste Einstellung nicht automatisch die günstigste ist."
+    },
+    {
+      "t": "h2",
+      "x": "Die Fortschrittsanzeige braucht ein eigenes Signal"
+    },
+    {
+      "t": "p",
+      "x": "Bei beiden Modellen treffen die Thinking-Zusammenfassungen laut Anthropic erst ein, nachdem der Denkprozess endet. Eine Oberfläche, die ausschließlich an diesen Ereignissen erkennt, dass das Modell noch arbeitet, kann zwischenzeitlich hängen geblieben wirken. Die Anwendung sollte den laufenden Auftrag unabhängig anzeigen und die Zeit bis zum ersten Ergebnis getrennt von der Gesamtdauer erfassen. Das lässt sich auch ohne Zugriff auf interne Denkschritte testen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein guter Prüffall ist ein absichtlich langsamer, aber gültiger Auftrag. Unterbrich die Verbindung während der Wartezeit und prüfe, ob die App Wiederaufnahme, Abbruch und Fehlermeldung unterscheidet. Bei Aufrufen, die eine Änderung auslösen, muss ein Wiederholungsversuch erkennbar machen, ob der ursprüngliche Auftrag bereits erfolgreich war. Der [Artikel zu Versionswechseln](/jev-1-16-versionswechsel-analyse) behandelt die Prüfung von neuem Verhalten an bekannten Beispielen."
+    },
+    {
+      "t": "p",
+      "x": "Setze bei der Abnahme auch eine Grenze für Fehlversuche. Wenn ein Gespräch nach dem ersten problematischen Ereignis rückwärts neu aufgebaut wird, teste, ob der nächste Aufruf dieselben älteren Einträge enthält. Halte die tatsächlich gesendeten Felder mit bereinigten Testdaten fest. So kannst du später unterscheiden, ob sich der Modellaufruf geändert hat oder lediglich die Anwendung ihren Zustand anders anzeigt."
+    },
+    {
+      "t": "h2",
+      "x": "Wann die Migration bereit ist"
+    },
+    {
+      "t": "p",
+      "x": "Für Opus gehört die Prüfung der Aufbewahrung zum Rollout: 30 Tage sind laut Anthropic vorgeschrieben, außer die Organisation darf das Modell unter ZDR, also ohne entsprechende Datenspeicherung beim Anbieter, nutzen. Die genaue Handhabung hängt vom Zugang ab. Preise und Kontextgrößen stehen im separaten [Vergleich von Opus und Sonnet 5.6](/claude-opus-sonnet-5-6-kosten-analyse). [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Für die technische Freigabe sollten mindestens ein vollständiger Gesprächsverlauf, ein gezielter Test der nachträglichen Änderungen, die Thinking-Einstellung und die Anzeige eines lang dauernden Auftrags geprüft sein. Die Dokumentation zeigt, was sich ändert. Ob das eigene System diesen Wechsel verträgt, lässt sich nur mit den eigenen Abläufen feststellen. Wir haben keinen API-Aufruf ausgeführt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Changelog: API-Änderungen",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Migrationsleitfaden zu Opus 5.6",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Migrationsleitfaden zu Sonnet 5.6",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "API und Datenspeicherung",
+      "publisher": "Claude / Anthropic",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "claude-opus-sonnet-5-6-kosten-analyse",
+    "kosten-latenz-tuning",
+    "jev-1-16-versionswechsel-analyse"
+  ]
+}
