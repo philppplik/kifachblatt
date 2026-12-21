@@ -1,0 +1,108 @@
+{
+  "slug": "finerich-frbench-bildbelege-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "FineRich: Richtige Antwort, falsche Belegstelle?",
+  "dek": "FRBench trennt Textverständnis, Abschrift und Fundstelle. Was die FineRich-Werte über kleine Schrift verraten und wie ein eigener Test Fehler zeigt.",
+  "published": "2026-12-21T14:57:34+01:00",
+  "modified": "2026-12-21T14:57:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FineRich",
+    "FRBench",
+    "Dokumentanalyse",
+    "Visuelle Belegstellen"
+  ],
+  "key_takeaways": [
+    "FRBench umfasst laut Paper 2.190 Aufgabenbeispiele aus 876 Bildern. [1]",
+    "FineRich-27B erreicht im Autorentest 78,07 Gesamtpunkte, aber 60,25 beim Ortungswert IoU. [1]",
+    "Ein eigener Vergleich sollte Antwort und Belegstelle getrennt prüfen."
+  ],
+  "hero": {
+    "alt": "Ein Beispieldokument enthält zwei ähnliche Beträge. Nur die markierte Zeile belegt die gesuchte Antwort.",
+    "caption": "Ein Beispieldokument enthält zwei ähnliche Beträge. Nur die markierte Zeile belegt die gesuchte Antwort.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "FineRich kann auf Dokumenten und Diagrammen Text lesen und passende Bildstellen markieren. FRBench misst diese Fähigkeiten getrennt. Die Autoren berichten für FineRich-27B 78,07 Gesamtpunkte und 60,25 im Ortungsmaß IoU. Für die Praxis zählt deshalb nicht nur eine plausible Antwort, sondern auch, ob die markierte Stelle exakt auf den Beleg zeigt. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür FRBench die richtige Frage stellt"
+    },
+    {
+      "t": "p",
+      "x": "Wenn ein Modell die Gesamtsumme eines Angebots nennt, lässt sich die Zahl schnell mit der Vorlage vergleichen. Schwieriger ist zu prüfen, woher sie stammt. Der gleiche Betrag könnte an mehreren Stellen stehen oder mit einer Zwischensumme verwechselt werden. Für eine Freigabe macht es einen Unterschied, ob die richtige Zeile markiert ist oder ob das Modell eine formal passende Zahl aus einer anderen Spalte geholt hat. Das Beispiel ist schematisch, kein Ergebnis eines eigenen Tests."
+    },
+    {
+      "t": "p",
+      "x": "FRBench kombiniert sechs Bildtypen, fünf Aufgaben und drei Größenstufen für die Belegregionen. Die Autoren melden 90 abgedeckte Kombinationen und 2.190 geprüfte Beispiele auf 876 Bildern. Manche Aufgaben fragen nach der Bedeutung eines Ausschnitts, andere nur nach seiner Position. Bei der Abschrift wird das Gebiet im Bild vorgegeben. Eine weitere Aufgabe gibt dessen Koordinaten als Text an. Beim Parsing geht es um Struktur und Reihenfolge, etwa bei einer Tabelle. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was 60,25 IoU bedeutet und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "IoU misst die Überlappung zwischen vorhergesagter und erwarteter Box: die Schnittfläche geteilt durch die Vereinigungsfläche, bei der die Überlappung nur einmal zählt. Eine Box kann den gesuchten Betrag enthalten und dennoch schlechter abschneiden, wenn sie eine ganze Seite statt einer Zeile umrahmt. Ein präziser Textwert und eine präzise Box messen damit Verschiedenes. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "In der Ergebnistabelle stehen für FineRich-4B 70,39 Gesamtpunkte und 42,22 IoU. FineRich-8B erreicht 71,71 Gesamtpunkte, aber nur 38,54 IoU. FineRich-27B kommt auf 78,07 und 60,25. Die mittlere Variante liegt in dieser Tabelle also im Gesamtergebnis vor der kleinen, in der Ortungsmetrik dahinter. 60,25 ist hier kein Anteil komplett richtiger Antworten. Genauso wenig lässt sich aus 78,07 eine Fehlerrate für den eigenen Posteingang ableiten. Wir haben den Test nicht nachgestellt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum das Training und der Test zusammen gedacht werden müssen"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren benutzen HTML, um textreiche Vorlagen zu verändern und erneut zu rendern. Aus den Elementen der gerenderten Seiten lassen sich zugehöriger Text und Koordinaten ableiten. Beim ersten Trainingsschritt sieht ein eingefrorenes Lehrermodell den markierten Ausschnitt, während das lernende Modell das ganze Bild bekommt. Ein zweiter Schritt nutzt aufgabenspezifische Belohnungen. Das macht nachvollziehbar, warum das Modell auf kleine, lokal relevante Details zugeschnitten wurde. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die kontrollierte Erzeugung schafft saubere Belege, bildet aber nicht automatisch jede reale Vorlage ab. Ein scanbedingter Schatten, verzogene Zeilen oder ein Stempel über einer Zahl stellen andere Anforderungen als ein gerendertes Layout. Die Autoren berichten auch Resultate für weitere Benchmarks. Die hier zitierten Zahlen bleiben dennoch Ergebnisse des Entwicklerteams auf FRBench. Der Leitfaden zu [Herstellerbenchmarks](/hersteller-benchmarks-vergleichbarkeit-analyse) erklärt, was beim Vergleich mit anderen Modelltests schiefgehen kann. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein eigener Praxistest aussehen kann"
+    },
+    {
+      "t": "p",
+      "x": "Stelle eine kleine, vorab markierte Stichprobe aus typischen Vorlagen zusammen. Nimm Seiten mit mehrfach vorkommenden Beträgen, gedrehten Scans, ähnlichen Diagrammlegenden und gemischten Sprachen auf. Der [Praxisleitfaden zum Bildverständnis](/bildverstaendnis-praxis) hilft bei der Vorauswahl. Trenne vorher die Fälle, bei denen eine exakte Ziffernfolge zählt, von solchen, bei denen du auch Einheit und Spaltenkopf brauchst. Prüfe dann jeweils den gelesenen Wert, die richtige Einheit und ob die Box die Stelle verständlich belegt. Fälle ohne eindeutige Antwort gehören ebenfalls in die Stichprobe."
+    },
+    {
+      "t": "p",
+      "x": "Berichte mindestens zwei Fehlerquoten: eine für die Antwort, eine für den Beleg. Besonders wichtig sind korrekte Antworten mit falscher Fundstelle. Sie würden in einem reinen Textvergleich durchgehen, helfen bei einer späteren Kontrolle aber nicht. Die [Analyse zu Boxen beim visuellen Schlussfolgern](/visually-grounded-reasoning-boxen-test-analyse) zeigt weitere Prüffälle. Welche FineRich-Pakete herunterladbar sind und warum das noch keine Aussage über Nutzungsrechte ist, steht im [Gewichte- und Lizenzcheck](/finerich-gewichte-lizenz-analyse)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FineRich: Paper, FRBench und Ergebnistabelle",
+      "publisher": "FineRich-Autoren",
+      "url": "https://arxiv.org/abs/2612.11339",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich: Projekt und Auswertungsdokumentation",
+      "publisher": "inclusionAI",
+      "url": "https://github.com/inclusionai/FineRich",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich-27B: Modellkarte und Boxformat",
+      "publisher": "inclusionAI",
+      "url": "https://huggingface.co/inclusionAI/finerich_27B",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "finerich-gewichte-lizenz-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "visually-grounded-reasoning-boxen-test-analyse"
+  ]
+}

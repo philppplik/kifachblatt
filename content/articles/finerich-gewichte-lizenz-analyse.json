@@ -1,0 +1,138 @@
+{
+  "slug": "finerich-gewichte-lizenz-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "FineRich: Drei Downloads, eine offene Lizenzfrage",
+  "dek": "inclusionAI stellt FineRich mit 4B, 8B und 27B bereit. Dateigrößen, Modellgrundlagen und die Grenzen der Apache-Lizenz im Projektcode.",
+  "published": "2026-12-21T14:57:34+01:00",
+  "modified": "2026-12-21T14:57:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FineRich",
+    "inclusionAI",
+    "Modellgewichte",
+    "Lizenzen"
+  ],
+  "key_takeaways": [
+    "Drei FineRich-Varianten sind öffentlich und ohne Zugangsgenehmigung abrufbar. [1] [2] [3]",
+    "Die BF16-Dateien umfassen rund 8,88, 17,53 und 54,71 GB. [1] [2] [3]",
+    "Apache 2.0 ist für das Code-Repository ausgewiesen, nicht für die FineRich-Gewichte. [1] [2] [3] [4]"
+  ],
+  "hero": {
+    "alt": "Die Illustration zeigt drei unterschiedlich große Gewichte-Pakete und trennt sie von der Lizenz des Projektcodes.",
+    "caption": "Die Illustration zeigt drei unterschiedlich große Gewichte-Pakete und trennt sie von der Lizenz des Projektcodes.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "inclusionAI hat drei FineRich-Modelle für textreiche Bilder als Gewichte veröffentlicht. Die Pakete belegen rund 8,88, 17,53 und 54,71 GB. Das GitHub-Projekt nennt Apache 2.0 für den Code. In den Modellmetadaten fehlt dagegen eine ausdrückliche Lizenz für die Gewichte. Der öffentliche Download beantwortet daher nicht die Frage nach der kommerziellen Nutzung. [1] [2] [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Dateien seit dem 21. Dezember vorliegen"
+    },
+    {
+      "t": "p",
+      "x": "Im Upload-Verlauf von Hugging Face stehen die Gewichte für FineRich-27B ab 10:14 Uhr MEZ, für 4B ab 11:08 Uhr und für 8B ab 11:11 Uhr am 21. Dezember 2026. Das sind die Minuten der Gewichte-Commits, keine separat belegten Freischaltzeiten. Beim 27B-Modell folgte später eine Änderung an der Modellkarte. Wer nur auf das Datum der letzten Änderung schaut, würde deshalb den Zeitpunkt des Gewichte-Uploads falsch ansetzen. [5] [6] [7]"
+    },
+    {
+      "t": "p",
+      "x": "Die kleinste Variante verteilt sich auf zwei Safetensors-Dateien, die mittlere auf vier und die größte auf zwölf. Hugging Face meldet 4,44, 8,77 und 27,36 Milliarden gespeicherte BF16-Parameter. 4B, 8B und 27B sind also die Namen der Varianten, keine exakten Zahlen für alle gespeicherten Parameter. Für die Planung sind die tatsächlichen Dateigrößen nützlicher als diese Namen. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Variante für einen ersten Versuch taugt"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Modellgrundlagen stehen im Paper: Bei 4B und 8B verwenden die Autoren Qwen3-VL in der jeweiligen Größe. Für 27B nennen sie Qwen3.6-27B. Die Plattformmetadaten weisen für das große Paket die Transformers-Klasse Qwen3_5ForConditionalGeneration aus, für die anderen Qwen3VLForConditionalGeneration. Klassenname und im Paper genannter Ausgangscheckpoint beschreiben unterschiedliche Dinge. Prüfe bei der Integration die Modellkonfiguration und die passende Bibliotheksversion, statt die Startkonfiguration einfach von einer Variante auf die andere zu kopieren. [1] [2] [3] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Die Paketgröße ist keine fertige Empfehlung für den Grafikspeicher. Neben den Parametern brauchen die Bildverarbeitung, Zwischenzustände und laufende Generierung eigenen Platz. Eine große Seite mit kleinen Beschriftungen kann mehr Bilddaten erfordern als ein komprimierter Ausschnitt. Ob ein Paket ins eigene System passt und bei sinnvoller Auflösung schnell genug antwortet, muss ein eigener Versuch zeigen. Wir haben die Modelle nicht ausgeführt und keine Angaben zu belegtem Speicher, Tempo oder maximal nutzbarer Auflösung ermittelt."
+    },
+    {
+      "t": "p",
+      "x": "Für einen Vergleich lohnt es sich, dieselben Seiten mit derselben Bildaufbereitung an beide Kandidaten zu geben. Beginne nach der Lizenzprüfung mit dem kleinsten Paket und protokolliere getrennt, ob der ausgegebene Text stimmt und ob die markierte Bildstelle ihn tatsächlich stützt. Wenn vor allem die Verortung misslingt, bringt eine höhere Leserate allein wenig. Die [Analyse zu FineRich und FRBench](/finerich-frbench-bildbelege-analyse) zeigt, warum diese Fehler getrennt gezählt werden sollten."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Freigabe noch fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Das GitHub-Repository ist als Apache 2.0 gekennzeichnet und dokumentiert die Auswertung. In den drei geprüften öffentlichen Modellmetadaten fehlt eine entsprechende Angabe für die Checkpoints. Auch der Umstand, dass die Modelle auf Qwen basieren, ersetzt keine eindeutige Aussage zu diesen konkreten Paketen. Eine fehlende Aussage ist weder die Freigabe für jede Nutzung noch ein Beleg für ein pauschales Verbot. [1] [2] [3] [4] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Wenn Gewichte in ein Kundenprodukt, in einen verteilten Container oder in einen internen Dienst sollen, dokumentiere zuerst den genauen Checkpoint samt Revision. Kläre mit dem Anbieter, welche Bedingungen für Nutzung, Anpassung und Weitergabe genau dieses Pakets gelten. Die Antworten können für unterschiedliche Arbeitsschritte relevant sein. Der Artikel zu [offenen Gewichten und Open Source](/offene-gewichte-vs-open-source) erklärt die Begriffe. Ein Preis oder eine gehostete Anbieter-API ist für diese Veröffentlichung nicht verifiziert. Aus dem freien Zugriff auf die Dateien lässt sich kein kostenloser Betrieb ableiten."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Launch tatsächlich ändert"
+    },
+    {
+      "t": "p",
+      "x": "Die Dateiverzeichnisse machen nun einen direkten Vergleich der drei Varianten möglich, sobald die Nutzungsbedingungen für den konkreten Einsatz geklärt sind. Für die Auswahl zählt danach eine eigene Stichprobe aus den Dokumenten, die später wirklich verarbeitet werden: beispielsweise dicht beschriftete Diagramme, mehrspaltige Seiten und Tabellen mit schwer erkennbaren Einheiten. Der [Praxisleitfaden zum Bildverständnis](/bildverstaendnis-praxis) hilft, die Bewertung zu strukturieren."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FineRich-4B: Öffentliche Modellmetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/finerich_4B",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich-8B: Öffentliche Modellmetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/finerich_8B",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich-27B: Öffentliche Modellmetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/finerich_27B",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich: Projektcode und Lizenz",
+      "publisher": "inclusionAI",
+      "url": "https://github.com/inclusionai/FineRich",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich-27B: Gewichte-Commit",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/finerich_27B/commits/main",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich-4B: Gewichte-Commit",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/finerich_4B/commits/main",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich-8B: Gewichte-Commit",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/finerich_8B/commits/main",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "FineRich: Paper und Modellgrundlagen",
+      "publisher": "FineRich-Autoren",
+      "url": "https://arxiv.org/abs/2612.11339",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "finerich-frbench-bildbelege-analyse",
+    "offene-gewichte-vs-open-source",
+    "bildverstaendnis-praxis"
+  ]
+}
