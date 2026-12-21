@@ -125,25 +125,39 @@ def favicon(key):
             'width="22" height="22" alt="" loading="lazy" decoding="async">')
 
 
-def source_box(key, rows, featured=False):
+def source_box(key, rows):
     label = NEWS_FEEDS[key][0]
     icon = favicon(key)
     links = ''.join(f'<li><a rel="external" href="{escape(r["u"], quote=True)}">{icon}'
                     f'<span>{escape(r["t"])}<span aria-hidden="true">&nbsp;↗</span></span></a></li>' for r in rows)
-    classes = 'kfb-rss-source' + (' kfb-news-rss-lead' if featured else '')
-    return f'<div class="{classes}"><h3>{escape(label)}</h3><ul>{links}</ul></div>'
+    return f'<div class="kfb-rss-source"><h3>{escape(label)}</h3><ul>{links}</ul></div>'
+
+
+def news_entries(feeds):
+    """Keep the source quotas, but spread IW evenly through a mixed list."""
+    iw = [('iw', row) for row in feeds.get('iw', [])[:6]]
+    others = {key: feeds.get(key, [])[:2] for key in NEWS_FEEDS if key != 'iw'}
+    keys = sorted((key for key in others if others[key]), key=lambda key: (-others[key][0]['ts'], key))
+    rest = [(key, others[key][i]) for i in range(2) for key in keys if i < len(others[key])]
+    total = len(iw) + len(rest)
+    first, second = iter(iw), iter(rest)
+    return [next(first if (i + 1) * len(iw) // total > i * len(iw) // total else second)
+            for i in range(total)]
 
 
 def news_section(feeds):
-    order = ('iw', 'bair', 'apple', 'hf', 'pytorch')
-    boxes = [source_box(key, feeds[key][:(6 if key == 'iw' else 2)], featured=key == 'iw')
-             for key in order if feeds.get(key)]
-    if not boxes:
+    entries = news_entries(feeds)
+    if not entries:
         return ''
+    links = ''.join(
+        f'<li><a rel="external" href="{escape(row["u"], quote=True)}">{favicon(key)}'
+        f'<span><span class="kfb-news-rss-title">{escape(row["t"])}<span aria-hidden="true">&nbsp;↗</span></span>'
+        f'<small>{escape(NEWS_FEEDS[key][0])}</small></span></a></li>'
+        for key, row in entries)
     return ('<section class="kfb-rss kfb-news-rss" aria-labelledby="kfb-news-rss-title">'
             '<h2 id="kfb-news-rss-title">Aktuell aus den RSS-Quellen</h2>'
             '<p>Externe Meldungen und Analysen zur KI. Die Titel verlinken direkt zum Original.</p>'
-            '<div class="kfb-rss-grid">' + ''.join(boxes) + '</div></section>')
+            '<ul class="kfb-news-rss-mixed">' + links + '</ul></section>')
 
 
 def shelf(feeds, homepage=False):
