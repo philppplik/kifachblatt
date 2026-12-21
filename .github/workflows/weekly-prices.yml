@@ -1,0 +1,56 @@
+name: API-Preise wöchentlich prüfen
+on:
+  schedule:
+    - cron: '37 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weekly-prices.yml'
+      - 'tools/weekly_prices.py'
+
+concurrency:
+  group: weekly-prices
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  prices:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anbieter und EZB prüfen
+        run: python3 tools/weekly_prices.py --write
+      - name: Rechner und Preisimport testen
+        run: python3 -m unittest discover -s tests -p 'test_llm*.py'
+      - name: Geprüfte Daten veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- data/llm-api-preise.json llm-kostenrechner.html
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "API-Preise und EZB-Kurs geprüft ($(date -u +%F))"
+            git push origin HEAD:main
+          fi
+          # Pushes with GITHUB_TOKEN do not trigger a branch-based Pages build.
+          url="https://kifachblatt.de/data/llm-api-preise.json?v=$(git rev-parse HEAD)"
+          current() {
+            curl -fsSL --max-time 15 "$url" | cmp -s - data/llm-api-preise.json
+          }
+          if current; then exit 0; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in {1..24}; do
+            sleep 15
+            if current; then exit 0; fi
+          done
+          echo "::error::Preisdatei auf kifachblatt.de weicht vom Commit ab"
+          exit 1

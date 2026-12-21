@@ -56,7 +56,8 @@ class Datenmodell(unittest.TestCase):
 
 
 class Rechenlogik(unittest.TestCase):
-    """Referenzwerte gegen die JS-Logik (per node) prüfen."""
+    """Stabile Referenzfälle, unabhängig vom wöchentlichen Marktpreis."""
+    reference = json.loads((ROOT / "tests/reference-rates.json").read_text(encoding="utf8"))
 
     def _js_cost(self, model_id, inp, out, cache=0, batch=False, offpeak=False, today='2026-12-21'):
         harness = """
@@ -71,7 +72,7 @@ console.log(JSON.stringify(costPerRequest(m, s)));
 """
         # Logikteil extrahieren: priceSet + costPerRequest + currentProvider
         logic = JS[JS.index('function priceSet'):JS.index('/* ---------- Formatierung')]
-        full = harness % (today, json.dumps(DATA), logic, model_id, inp, out, cache,
+        full = harness % (today, json.dumps(self.reference), logic, model_id, inp, out, cache,
                           'true' if batch else 'false', 'true' if offpeak else 'false')
         r = subprocess.run(['node', '-e', full], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
