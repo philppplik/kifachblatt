@@ -48,6 +48,7 @@
 
   /* ---------- Preis-Logik ---------- */
   function priceSet(model, inputTokens, offpeak) {
+    if (model.scheduled && model.scheduled.date <= new Date().toISOString().slice(0, 10)) return model.scheduled;
     // DeepSeek-Nebenzeit
     if (offpeak && model.offpeak) return model.offpeak;
     // Staffelpreise nach Anbietergrenze nach Eingabegröße
@@ -144,7 +145,7 @@
     var upcoming = [];
     DATA.providers.forEach(function (prov) {
       prov.models.forEach(function (m) {
-        if (m.scheduled) upcoming.push({ prov: prov, m: m });
+        if (m.scheduled && priceSet(m, 0, false) !== m.scheduled) upcoming.push({ prov: prov, m: m });
       });
     });
     if (upcoming.length) {

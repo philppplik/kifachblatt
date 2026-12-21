@@ -4,10 +4,20 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import company_rich as c,portrait_snapshots as s
 class RichTests(unittest.TestCase):
- def test_all_three_profiles(self):
-  d=json.loads((ROOT/'content/portraits.json').read_text())
-  for x in d['companies'][:3]:
-   h=c.render(x,d,ROOT.name=='kfb');self.assertEqual(h.count('class="co-block"'),len(x['rich']['sections'])+len(x['rich'].get('offerings',[])));self.assertIn('role="img"',h);self.assertIn('co-layers-text',h);self.assertIn('Snapshot abgerufen',h)
+ def test_all_company_profiles(self):
+  d=json.loads((ROOT/'content/portraits.json').read_text(encoding='utf8'))
+  profiles={x['slug']:x for x in d['companies'] if x.get('rich')}
+  self.assertTrue({'openai','anthropic','google-deepmind'} <= profiles.keys())
+  for slug,x in profiles.items():
+   with self.subTest(company=slug):
+    p=x['rich']
+    h=c.render(x,d,True)
+    self.assertEqual(h.count('class="co-block"'),len(p['sections'])+len(p.get('offerings',[])))
+    if p.get('layers'):
+     self.assertIn('role="img"',h)
+     self.assertIn('co-layers-text',h)
+    snapshots=ROOT/'content/portrait-snapshots'/('github-'+p['repo'])
+    self.assertEqual('Snapshot abgerufen' in h,any(snapshots.glob('*.json')))
  def test_all_portraits_archived(self):
   current=json.loads((ROOT/'content/portraits.json').read_text());self.assertTrue(any(json.loads(p.read_text())==current for p in (ROOT/'content/portrait-snapshots/editorial').glob('*.json')))
  def test_append_only(self):

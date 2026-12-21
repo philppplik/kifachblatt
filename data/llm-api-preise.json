@@ -1,83 +1,100 @@
 {
   "version": 1,
-  "stand": "2026-11-23",
+  "stand": "2026-12-21",
   "unit": "USD pro 1 Mio. Tokens",
   "fx": {
-    "usd_per_eur": 1.099,
-    "stand": "2026-11-20",
+    "usd_per_eur": 1.0704,
+    "stand": "2026-12-18",
     "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
   },
   "providers": [
     {
       "id": "openai",
       "name": "OpenAI",
-      "stand": "2026-11-23",
+      "stand": "2026-12-21",
       "source": {
         "url": "https://developers.openai.com/api/docs/pricing",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-21"
       },
       "batch_discount": 0.5,
       "notes": [
         "Standard-Texttoken. Bis einschließlich 272.000 Eingabe-Token gilt die kurze Kontextstufe; darüber gilt die höhere Stufe für die gesamte Anfrage.",
-        "Batch: 50 % der Standardraten. Cache-Schreibvorgänge und Werkzeuge sind nicht enthalten.",
-        "GPT-5.6 Sol: Standardtarif seit 01.12.2026 laut OpenAI-Modellkarte.",
-        "Regionale Verarbeitung kann 10 % Aufschlag kosten."
+        "Batch: 50 % der Standardraten. Cache-Schreibvorgänge und Werkzeuge sind nicht enthalten."
       ],
       "models": [
         {
-          "id": "gpt-5.6-sol",
-          "name": "GPT-5.6 Sol",
-          "tier": "Flagship",
-          "tiers": [
-            {
-              "max_input_tokens": 272000,
-              "input": 5.0,
-              "output": 30.0,
-              "cached_input": 0.5
-            },
-            {
-              "max_input_tokens": null,
-              "input": 10.0,
-              "output": 45.0,
-              "cached_input": 1.0
-            }
-          ]
-        },
-        {
-          "id": "gpt-5.6-terra",
-          "name": "GPT-5.6 Terra",
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
           "tier": "Standard",
           "tiers": [
             {
               "max_input_tokens": 272000,
-              "input": 2.0,
-              "output": 12.0,
-              "cached_input": 0.2
+              "input": 8,
+              "output": 40,
+              "cached_input": 0.4
             },
             {
               "max_input_tokens": null,
-              "input": 4.0,
-              "output": 18.0,
-              "cached_input": 0.4
+              "input": 16,
+              "output": 60.0,
+              "cached_input": 0.8
             }
           ]
         },
         {
-          "id": "gpt-5.6-luna",
-          "name": "GPT-5.6 Luna",
-          "tier": "Mini",
+          "id": "gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "tier": "Standard",
           "tiers": [
             {
               "max_input_tokens": 272000,
-              "input": 0.2,
-              "output": 1.2,
-              "cached_input": 0.02
+              "input": 2,
+              "output": 10,
+              "cached_input": 0.1
             },
             {
               "max_input_tokens": null,
-              "input": 0.4,
-              "output": 1.7999999999999998,
-              "cached_input": 0.04
+              "input": 4,
+              "output": 15.0,
+              "cached_input": 0.2
+            }
+          ]
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
+          "tier": "Standard",
+          "tiers": [
+            {
+              "max_input_tokens": 272000,
+              "input": 1,
+              "output": 5,
+              "cached_input": 0.05
+            },
+            {
+              "max_input_tokens": null,
+              "input": 2,
+              "output": 7.5,
+              "cached_input": 0.1
+            }
+          ]
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "tier": "Standard",
+          "tiers": [
+            {
+              "max_input_tokens": 272000,
+              "input": 0.1,
+              "output": 0.5,
+              "cached_input": 0.01
+            },
+            {
+              "max_input_tokens": null,
+              "input": 0.2,
+              "output": 0.75,
+              "cached_input": 0.02
             }
           ]
         }
@@ -86,10 +103,10 @@
     {
       "id": "anthropic",
       "name": "Anthropic",
-      "stand": "2026-11-23",
+      "stand": "2026-12-21",
       "source": {
         "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-21"
       },
       "batch_discount": 0.5,
       "notes": [
@@ -99,6 +116,30 @@
         "Regionale Endpunkte: +10 %; inference_geo 'us' (ab Claude 4.6): Faktor 1,1."
       ],
       "models": [
+        {
+          "id": "claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "tier": "Standard",
+          "input": 8,
+          "output": 40,
+          "cached_input": 0.2
+        },
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "tier": "Standard",
+          "input": 4,
+          "output": 20,
+          "cached_input": 0.2
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "tier": "Standard",
+          "input": 2,
+          "output": 10,
+          "cached_input": 0.1
+        },
         {
           "id": "claude-fable-5-1",
           "name": "Claude Fable 5.1",
@@ -152,27 +193,16 @@
     {
       "id": "google",
       "name": "Google (Gemini API)",
-      "stand": "2026-12-01",
+      "stand": "2026-12-21",
       "source": {
         "url": "https://ai.google.dev/gemini-api/docs/pricing",
-        "retrieved": "2026-12-01"
+        "retrieved": "2026-12-21"
       },
       "batch_discount": 0.5,
       "notes": [
-        "Paid Tier, Standard-Verarbeitung. Batch und Flex: 50 % Rabatt.",
-        "Grounding mit Google Search: 5.000 Anfragen/Monat frei (geteilt über alle Gemini-3- und neueren Modelle), danach 14 $ pro 1.000 Anfragen - im Rechner nicht enthalten.",
-        "Ausgabepreise inklusive Thinking-Tokens.",
-        "Nur Texttoken-Preise. Cache-Speicherdauer und Werkzeuggebühren fehlen in der Modellrechnung."
+        "Texttarife der Gemini API. Für Flash 3.8 und 3.6 gilt bis 31.12.2026 der Einführungspreis."
       ],
       "models": [
-        {
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
-          "tier": "Flagship",
-          "input": 4.0,
-          "cached_input": 0.2,
-          "output": 20.0
-        },
         {
           "id": "gemini-3.8-flash",
           "name": "Gemini 3.8 Flash",
@@ -181,7 +211,8 @@
             "date": "2027-01-01",
             "input": 1.5,
             "output": 7.5,
-            "note": "Einführungspreis endet: ab 1.1.2027 dann 1,50 $ / 7,50 $."
+            "cached_input": 0.15,
+            "note": "Ab 01.01.2027 gelten 1,50 $ Eingabe, 0,15 $ Cache und 7,50 $ Ausgabe."
           },
           "input": 0.75,
           "cached_input": 0.075,
@@ -195,7 +226,8 @@
             "date": "2027-01-01",
             "input": 1.5,
             "output": 7.5,
-            "note": "Einführungspreis endet: ab 1.1.2027 dann 1,50 $ / 7,50 $."
+            "cached_input": 0.15,
+            "note": "Ab 01.01.2027 gelten 1,50 $ Eingabe, 0,15 $ Cache und 7,50 $ Ausgabe."
           },
           "input": 0.75,
           "cached_input": 0.075,
@@ -222,72 +254,65 @@
     {
       "id": "mistral",
       "name": "Mistral AI",
-      "stand": "2026-11-23",
+      "stand": "2026-12-21",
       "source": {
         "url": "https://docs.mistral.ai/inference/pricing",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-21"
       },
       "batch_discount": 0.5,
       "notes": [
-        "Standard-Texttoken; Batch: 50 % Rabatt.",
-        "Large 3 und Medium 3.5 sind seit 31.10.2026 deprecated, laut Modellkarten Abschaltung am 30.04.2027. Keine Empfehlung für neue Integrationen.",
-        "Cache-Rabatte nur bei aktuell belegter Rate; fehlende Cache-Preise werden nicht geschätzt. OCR und Audio sind nicht enthalten."
+        "Standardtarif ohne regionalen Zuschlag. Cache-Rabatt nur bei ausgewiesenem Preis."
       ],
       "models": [
         {
           "id": "mistral-large-4",
           "name": "Mistral Large 4",
-          "tier": "Flagship",
-          "input": 0.7,
-          "cached_input": 0.07,
-          "output": 2.1
-        },
-        {
-          "id": "mistral-large-3",
-          "name": "Mistral Large 3",
-          "tier": "Flagship",
-          "input": 0.5,
-          "output": 1.5
-        },
-        {
-          "id": "mistral-medium-3-5",
-          "name": "Mistral Medium 3.5",
           "tier": "Standard",
-          "input": 1.5,
-          "output": 7.5
+          "input": 0.7,
+          "output": 2.1,
+          "cached_input": 0.07
         },
         {
           "id": "mistral-small-4",
           "name": "Mistral Small 4",
-          "tier": "Mini",
+          "tier": "Standard",
           "input": 0.15,
-          "cached_input": 0.015,
-          "output": 0.6
+          "output": 0.6,
+          "cached_input": null
         },
         {
-          "id": "codestral",
-          "name": "Codestral",
-          "tier": "Code",
-          "input": 0.3,
-          "output": 0.9
+          "id": "ministral-3-14b",
+          "name": "Ministral 3 (14B)",
+          "tier": "Standard",
+          "input": 0.2,
+          "output": 0.2,
+          "cached_input": null
         },
         {
           "id": "ministral-3-8b",
-          "name": "Ministral 3 8B",
-          "tier": "Mini",
+          "name": "Ministral 3 (8B)",
+          "tier": "Standard",
           "input": 0.15,
-          "cached_input": 0.015,
-          "output": 0.15
+          "output": 0.15,
+          "cached_input": null
+        },
+        {
+          "id": "ministral-3-3b",
+          "name": "Ministral 3 (3B)",
+          "tier": "Standard",
+          "input": 0.1,
+          "output": 0.1,
+          "cached_input": null
         }
       ]
     },
     {
       "id": "deepseek",
       "name": "DeepSeek",
-      "stand": "2026-11-23",
+      "stand": "2026-12-21",
       "source": {
         "url": "https://api-docs.deepseek.com/quick_start/pricing/",
-        "retrieved": "2026-11-23"
+        "retrieved": "2026-12-21"
       },
       "batch_discount": null,
       "offpeak": {
@@ -302,7 +327,7 @@
       "models": [
         {
           "id": "deepseek-flash",
-          "name": "DeepSeek-V4.1-Flash",
+          "name": "DeepSeek-V4.1-Flash-1214",
           "tier": "Standard",
           "context": 1000000,
           "input": 0.3,
@@ -333,76 +358,23 @@
     {
       "id": "xai",
       "name": "xAI",
-      "stand": "2026-11-23",
+      "stand": "2026-12-21",
       "source": {
-        "url": "https://docs.x.ai/docs/models",
-        "retrieved": "2026-11-23"
+        "url": "https://docs.grok.com/developers/models/grok-4.7",
+        "retrieved": "2026-12-21"
       },
       "batch_discount": null,
       "notes": [
-        "Staffelpreise nach Prompt-Größe: ab 200.000 Eingabe-Tokens pro Anfrage gilt der höhere Satz.",
-        "Bild-, Video- und Voice-Modelle sind anders bepreist und nicht Teil des Rechners."
+        "Standardtarif für Text ohne zusätzliche Werkzeuge."
       ],
       "models": [
         {
-          "id": "grok-4.6",
-          "name": "Grok 4.6",
-          "tier": "Flagship",
-          "context": 500000,
-          "tiers": [
-            {
-              "max_input_tokens": 199999,
-              "input": 2.0,
-              "cached_input": 0.5,
-              "output": 6.0
-            },
-            {
-              "max_input_tokens": null,
-              "input": 4.0,
-              "cached_input": 1.0,
-              "output": 12.0
-            }
-          ]
-        },
-        {
-          "id": "grok-4.3",
-          "name": "Grok 4.3",
+          "id": "grok-4.7",
+          "name": "Grok 4.7",
           "tier": "Standard",
-          "context": 1000000,
-          "tiers": [
-            {
-              "max_input_tokens": 199999,
-              "input": 1.25,
-              "cached_input": 0.2,
-              "output": 2.5
-            },
-            {
-              "max_input_tokens": null,
-              "input": 2.5,
-              "cached_input": 0.4,
-              "output": 5.0
-            }
-          ]
-        },
-        {
-          "id": "grok-build-0.1",
-          "name": "Grok Build 0.1",
-          "tier": "Code",
-          "context": 256000,
-          "tiers": [
-            {
-              "max_input_tokens": 199999,
-              "input": 1.0,
-              "cached_input": 0.2,
-              "output": 2.0
-            },
-            {
-              "max_input_tokens": null,
-              "input": 2.0,
-              "cached_input": 0.4,
-              "output": 4.0
-            }
-          ]
+          "input": 2,
+          "output": 6,
+          "cached_input": 0.5
         }
       ]
     }

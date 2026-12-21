@@ -54,6 +54,9 @@ def load_logos(root):
             raw = open(os.path.join(d, e['file']), 'rb').read()
         except (OSError, KeyError):
             continue
+        # The manifest hashes the repository bytes, before Windows checkout conversion.
+        if e['file'].endswith('.svg'):
+            raw = raw.replace(b'\r\n', b'\n')
         if hashlib.sha256(raw).hexdigest() != e.get('sha256'):
             continue
         mime = 'image/svg+xml' if e['file'].endswith('.svg') else 'image/png'
