@@ -1,0 +1,136 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-21",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-21T09:54:57+01:00",
+  "modified": "2026-12-21T09:54:57+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "CaRP: Confidence and Reliability in Parsing",
+      "publisher": "arXiv; Morgan Fung, Mohammed Wazir Adain und Ritvik Pandey",
+      "url": "https://arxiv.org/abs/2612.31361",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Content or Position? How Task Sharing Changes State Tracking Inside Language Models",
+      "publisher": "arXiv; Xin Zhang et al.",
+      "url": "https://arxiv.org/abs/2612.31118",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Hardware-aware language model quantization for a many-core AI inference accelerator",
+      "publisher": "arXiv; Muhammad Ahmad et al.",
+      "url": "https://arxiv.org/abs/2612.31117",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "OCR",
+    "Sprachmodelle",
+    "Quantisierung",
+    "Benchmarks"
+  ],
+  "dek": "Drei Preprints prüfen Vertrauenswerte für erkannte Wörter in PDFs, den Einfluss der Satzposition und Zahlenformate für einen KI-Beschleuniger.",
+  "key_takeaways": [
+    "Im CaRP-Test blieben bei einer Prüfgrenze von 0,95 für GPT-6.2-sol 96,05 Prozent und für Pulse Ultra OCR 16,82 Prozent der beobachteten Wortfehler unmarkiert. [1]",
+    "Im Test mit zwei Personen sinkt Llama 3.2 3B nach einem Satztausch von 91 auf 21 Prozent richtige Antworten, wenn alle statt keiner Zusatzfragen im Training das Zielobjekt betreffen. [2]",
+    "Auf ET-SoC-1 liefert Qwen3.5 4B mit der neuen Mischung 13,5 statt 9,4 Token pro Sekunde gegenüber Q4_K_M, bei jeweils gerundet 2,74 GB für die Modellgewichte. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 21. Dezember 2026, 09:50 Uhr CET. Drei Preprints vergleichen Vertrauenswerte für erkannte Wörter, [1] die Rolle der Satzposition [2] und Zahlenformate für einen KI-Chip. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "CaRP-Preprint: Ein hoher Wert findet nicht jeden Lesefehler"
+    },
+    {
+      "t": "callout",
+      "title": "Gleiche Prüfschwelle, andere Fehlerquote",
+      "x": "Im CaRP-Test blieben bei einer Prüfgrenze von 0,95 für GPT-6.2-sol 96,05 Prozent und für Pulse Ultra OCR 16,82 Prozent der beobachteten Wortfehler unmarkiert. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Morgan Fung, Mohammed Wazir Adain und Ritvik Pandey von Pulse AI vergleichen Systeme auf 300 PDFs mit 644 Seiten. [1] Pulse entwickelt selbst einen der getesteten Parser. [1] Bei Wörtern prüfen die Forschenden nach Normalisierung und Zuordnung, ob das ganze Wort mit dem Referenztext übereinstimmt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei derselben Grenze wären 0,19 Prozent der ausgewerteten Wörter bei GPT-6.2-sol zur Nachprüfung markiert worden, bei Pulse Ultra OCR dagegen 36,17 Prozent. [1] Beim mittleren Kalibrierungsfehler lagen beide mit 1,82 und 1,95 Prozentpunkten dicht beieinander. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Fehleranteile beziehen sich auf Wörter mit gültigem Vertrauenswert und prüfbarem Referenztext. [1] Fehlende Wörter ohne solchen Wert werden separat erfasst, und fehlerhafte Zuordnungen können die Auswertung beeinflussen. [1] Die Werte sind keine Prognose für beliebige Dokumente. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint zur Zustandsverfolgung: Lesen Modelle den Inhalt oder die Position?"
+    },
+    {
+      "t": "callout",
+      "title": "Gleiche Geschichten, vertauschte Sätze",
+      "x": "Im Test mit zwei Personen sinkt Llama 3.2 3B nach einem Satztausch von 91 auf 21 Prozent richtige Antworten, wenn alle statt keiner Zusatzfragen im Training das Zielobjekt betreffen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Xin Zhang und Mitautoren von der Texas Tech University trainieren mit erzeugten Geschichten über Personen und Gegenstände. [2] Die Hauptfrage bleibt gleich; die Zusatzfragen betreffen entweder den Halter des abgefragten Gegenstands oder den Halter eines anderen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Im Training stand der Satz zum Zielobjekt in dieser Aufgabe an erster Stelle. [2] Für den Vergleich vertauschten die Forschenden die Einführungssätze und werteten Geschichten aus, bei denen beide Gegenstände zunächst verschiedene Halter hatten. [2] Bei der ursprünglichen Satzreihenfolge beantworteten die berücksichtigten Läufe die Hauptfrage durchweg korrekt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "In einer zweiten Aufgabe mit zufälliger Startbox folgten alle sieben ausgewerteten Modelle dem Schlüssel unabhängig vom Anteil geteilter Zusatzfragen. [2] Die Studie zeigt einen möglichen Positionskurzschluss unter kontrollierten Bedingungen; Fehlversuche beim Training wurden nicht ausgewertet. [2] Außerdem änderte sich mit dem Anteil der Zusatzfragen auch, wie oft das Modell das Zielobjekt im Training beantworten musste. Diese Effekte lassen sich nicht trennen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Quantisierungs-Preprint: Weniger Bits allein machen die Ausgabe nicht schneller"
+    },
+    {
+      "t": "callout",
+      "title": "Das Zahlenformat muss zum Chip passen",
+      "x": "Auf ET-SoC-1 liefert Qwen3.5 4B mit der neuen Mischung 13,5 statt 9,4 Token pro Sekunde gegenüber Q4_K_M, bei jeweils gerundet 2,74 GB für die Modellgewichte. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Muhammad Ahmad und Mitautoren von 10xEngineers testen unterschiedliche Zahlenformate für Modellgewichte auf einem KI-Beschleuniger. [3] Ihre Methode wählt pro Gewichtstensor ein Format aus und berücksichtigt sowohl die Speichergröße als auch die gemessene Ausführungszeit von Rechenkernen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für Qwen3.5 4B erreicht die Mischung beim Q4_K_M-Speicherbudget im Mittel 99,3 Prozent der BF16-Genauigkeit über sieben Benchmarks, gegenüber 97,8 Prozent für das Vergleichsprofil. [3] Die Ausgabe wurde über 256 erzeugte Token gemessen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Nicht jede Referenz ist langsamer: Beim anderen Vergleichsprofil Q4_0 plus Q8_0 lag Qwen3.5 4B mit der neuen Mischung bei 13,8 statt 14,2 Token pro Sekunde. [3] Die Rangfolge hängt vom Gerät, dem Format und den verwendeten Rechenkernen ab. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum reicht gute Kalibrierung beim Dokumentlesen nicht aus?",
+      "a": "Sie beschreibt, ob ähnlich bewertete Wörter im Mittel so oft stimmen wie angegeben. [1] Das garantiert nicht, dass die Werte gerade die falsch erkannten Wörter gut herausfiltern. [1]"
+    },
+    {
+      "q": "Was änderte sich im Satztausch-Test?",
+      "a": "Nur die Reihenfolge der beiden Sätze über die anfänglichen Halter änderte sich. [2] Wer den Zielgegenstand hält, blieb gleich. [2]"
+    },
+    {
+      "q": "Gelten die gemessenen Tokenraten auch auf anderen Chips?",
+      "a": "Die Messwerte gelten für ET-SoC-1 und die getesteten Rechenkerne. [3] Andere Beschleuniger können dieselben Zahlenformate anders verarbeiten. [3]"
+    }
+  ],
+  "title": "Preprints zu PDF-Lesefehlern, Satzposition und Quantisierung",
+  "related": [
+    "docling-pdf-textebene-ocr-reparatur-analyse",
+    "llm-quantisierung-verfahren-grundlagen"
+  ],
+  "hero": {
+    "alt": "Llama 3.2 3B im Satztausch-Test: 91, 79 und 21 Prozent richtige Antworten bei 0, 50 und 100 Prozent Zusatzfragen zum Zielobjekt im Training.",
+    "caption": "Preprint zur Zustandsverfolgung: Llama 3.2 3B nach Satztausch, auf Geschichten mit verschiedenen anfänglichen Haltern. Tabelle 3. [2]",
+    "credit": "Eigene Grafik",
+    "ai_generated": false
+  }
+}
