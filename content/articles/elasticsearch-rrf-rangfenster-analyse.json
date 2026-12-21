@@ -1,0 +1,106 @@
+{
+  "slug": "elasticsearch-rrf-rangfenster-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Elasticsearch: Warum das RRF-Suchfenster mitentscheidet",
+  "dek": "Elasticsearch führt Suchlisten nach Rang zusammen. Warum ein Treffer am Rand des Fensters die Reihenfolge ändern kann und wie sich das prüfen lässt.",
+  "published": "2026-12-21T07:07:37+01:00",
+  "modified": "2026-12-21T07:07:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Elasticsearch",
+    "Reciprocal Rank Fusion",
+    "Hybride Suche",
+    "Suchbewertung"
+  ],
+  "key_takeaways": [
+    "RRF verwendet Rangplätze statt ursprünglicher Trefferwerte. [1]",
+    "Ein verändertes Rangfenster kann den ersten Treffer ändern. [1] [2]",
+    "Nicht bewertete Treffer sollten getrennt ausgewiesen werden. [4]"
+  ],
+  "hero": {
+    "alt": "Das Rechenbeispiel zeigt, wie sich die Reihenfolge von A und B mit dem Rangfenster ändert.",
+    "caption": "Das Rechenbeispiel zeigt, wie sich die Reihenfolge von A und B mit dem Rangfenster ändert.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Reciprocal Rank Fusion verbindet Suchlisten anhand der Plätze, nicht anhand der ursprünglichen Trefferwerte. In Elasticsearch bestimmt das Rangfenster, wie viele Treffer je Suchpfad mitgezählt werden. Liegt ein Dokument in einem Pfad außerhalb dieses Fensters, fehlt sein Beitrag aus dieser Liste. Das kann selbst die ersten Treffer ändern, obwohl gleich viele Ergebnisse angefordert werden. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Listen, ein gemeinsamer Rang"
+    },
+    {
+      "t": "p",
+      "x": "Eine Anwendung kann Schlagwortsuche und Vektorsuche getrennt ausführen. Beide liefern Listen, aber ihre Trefferwerte müssen nicht dieselbe Bedeutung haben. Reciprocal Rank Fusion, kurz RRF, behandelt daher ihre Rangplätze als Ausgangspunkt. Für jeden enthaltenen Treffer kommt aus einer Liste der Kehrwert von Rang plus Rangkonstante hinzu. Taucht ein Dokument in zwei Listen auf, werden die Beiträge addiert. Ein Wert von null aus einer Liste heißt in dieser Rechnung nicht, dass das Dokument dort als irrelevant bewertet wurde. Es kann schlicht nicht in den berücksichtigten Treffern enthalten sein. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Rangfenster begrenzt in Elasticsearch die Ergebnisse jedes Suchpfads vor dem Zusammenführen. Die Ausgabegröße beschreibt dagegen, wie viele Dokumente nachher angezeigt werden. Elastic beschreibt für eine Vektorsuche zusätzlich die Begrenzung durch deren k: Ist k kleiner als das Rangfenster, wird die Liste dadurch nicht länger. Wer eine Änderung am Rangfenster bewertet, sollte deshalb auch die tatsächliche Zahl der Treffer aus jedem Pfad erfassen. Sonst ist nicht klar, ob ein größeres Fenster zusätzliche Kandidaten einbezogen hat oder ob schon vorher ein anderes Limit griff. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie eine einzige Position den ersten Treffer ändert"
+    },
+    {
+      "t": "p",
+      "x": "Ein vereinfachtes Rechenbeispiel mit Rangkonstante 10: Dokument A steht in der Schlagwortliste auf Rang eins und taucht in der zweiten Liste nicht auf. Dokument B steht auf Rang zwei der Schlagwortliste und Rang drei der Vektorliste. Bei einem Fenster von zwei erhält A rund 0,0909 Punkte, B rund 0,0833. Bei einem Fenster von drei kommt für B der zweite Beitrag hinzu; sein Wert steigt auf rund 0,1603. A bleibt bei 0,0909. Unter diesen beiden Dokumenten führt dann B. Das ist eine eigene Rechnung anhand der dokumentierten Formel, kein gemessener Vorteil für eine echte Suche. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch auf weiteren Ergebnisseiten sollte das Fenster bei einer Vergleichsmessung gleich bleiben. Elastic erklärt, dass sich eine stabile Reihenfolge über Seiten nur innerhalb eines gleichbleibenden Fensters beurteilen lässt. Wenn eine Anwendung beim Blättern das Rangfenster vergrößert, kann ein zusätzlicher Beitrag bereits zuvor sichtbare Treffer umsortieren. Wer dieses Verhalten als sprunghafte Suche beobachtet, sollte deshalb vor dem Ändern von Gewichten oder Suchanfragen prüfen, ob die Kandidatengrenzen zwischen den Aufrufen gleich blieben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie Teams den Unterschied prüfen können"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Versuch sind drei Listen nützlich: Schlagworttreffer, Vektortreffer und zusammengeführte Treffer. Beide Einzelsuchen bilden eine Vergleichsbasis. Die Auswertung sollte dieselben Anfragen und zunächst dieselbe Ausgabelänge verwenden. Dann lässt sich das Rangfenster getrennt verändern. Neben der Reihenfolge lohnt sich die Frage, welche relevanten Dokumente in welchem Pfad überhaupt in den sichtbaren Bereich gelangten. Eine Zusammenführung kann ein Dokument nicht nach oben bringen, wenn keiner der berücksichtigten Pfade es geliefert hat. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Stichprobe sollte verschiedene Gründe für eine Suche abdecken. Bei einer exakten Produktnummer kann der erste Treffer entscheidend sein; bei einer offenen Frage können mehrere brauchbare Dokumente helfen. Wer nur einen gemeinsamen Mittelwert berichtet, kann Verbesserungen in der zweiten Gruppe sehen und Verschlechterungen in der ersten übersehen. Dieselben Anfragen sollten beim nächsten Vergleich erneut enthalten sein, damit nicht ein veränderter Testmix als Fortschritt ausgegeben wird."
+    },
+    {
+      "t": "p",
+      "x": "Elastic beschreibt für die Bewertung typische Anfragen mit vorab beurteilten Dokumenten. Der Kehrwert des ersten relevanten Rangs passt zu einer Suche, bei der ein Treffer genügt. Andere Maße bewerten mehrere Ergebnisse oder verschiedene Stufen der Relevanz. Nicht bewertete Dokumente verdienen einen eigenen Blick: Ein vergrößertes Fenster kann neue Dokumente nach oben bringen, für die noch kein Urteil vorliegt. Die Bewertungs-API listet solche Treffer getrennt. Wer sie ungeprüft wie bekannte Fehltreffer behandelt, kann eine interessante Änderung übersehen. Für eine Entscheidung sollten Teams außerdem die Wartezeit und die tatsächlich sichtbaren Verbesserungen gemeinsam berichten. [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Reciprocal Rank Fusion: Formel und Rangfenster",
+      "publisher": "Elastic",
+      "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "RRF Retriever: Parameter",
+      "publisher": "Elastic",
+      "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrievers/rrf-retriever",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Reciprocal Rank Fusion: Forschungsarbeit",
+      "publisher": "Cormack, Clarke und Büttcher",
+      "url": "https://research.google/pubs/reciprocal-rank-fusion-outperforms-condorcet-and-individual-rank-learning-methods/",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Ranking evaluation: Metriken und bewertete Treffer",
+      "publisher": "Elastic",
+      "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "rag-selbst-bauen",
+    "pgvector-filter-trefferabdeckung-analyse",
+    "sqlite-fts5-suchindex-aktualitaet-analyse"
+  ]
+}

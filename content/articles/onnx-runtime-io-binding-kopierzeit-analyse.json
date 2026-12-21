@@ -1,0 +1,116 @@
+{
+  "slug": "onnx-runtime-io-binding-kopierzeit-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "ONNX Runtime: Wo die Zeit für Tensoren bleibt",
+  "dek": "ONNX Runtime kann Ein- und Ausgaben an ein Gerät binden. Welche Kopien dabei anfallen und wie sich ihre Dauer von der reinen Modellzeit trennen lässt.",
+  "published": "2026-12-21T07:07:37+01:00",
+  "modified": "2026-12-21T07:07:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ONNX Runtime",
+    "I/O Binding",
+    "Tensoren",
+    "Latenz"
+  ],
+  "key_takeaways": [
+    "Ein Modellaufruf kann auch Kopierzeit enthalten. [1] [2]",
+    "I/O Binding legt fest, wo Ein- und Ausgabe liegen. [1]",
+    "Anwendungszeit und reine Modellzeit brauchen getrennte Messgrenzen."
+  ],
+  "hero": {
+    "alt": "Die Grafik trennt Eingabe, Modellrechnung und nutzbares Ergebnis.",
+    "caption": "Die Grafik trennt Eingabe, Modellrechnung und nutzbares Ergebnis.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ein Aufruf von ONNX Runtime kann neben der Modellrechnung auch Kopien zwischen Arbeitsspeicher und Beschleuniger enthalten. Mit I/O Binding lässt sich festlegen, wo Ein- und Ausgabe liegen. Das kann Kopien vermeiden, wenn die Daten ohnehin dort weiterverarbeitet werden. Für einen fairen Vergleich müssen Anfang und Ende der gemessenen Strecke in beiden Varianten gleich sein. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der normale Aufruf mitmisst"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation beschreibt für Anbieter auf anderen Geräten als der CPU einen üblichen Pfad: Liegt die Eingabe noch im Arbeitsspeicher, kann ONNX Runtime sie beim Ausführen auf das Zielgerät kopieren. Liegt kein Ausgabeziel auf dem Gerät vor, kann die Ausgabe vor der Rückgabe wieder im Arbeitsspeicher landen. Eine Stoppuhr um den Aufruf erfasst dann Datenbewegung und Modellrechnung zusammen. Das ist ein sinnvoller Wert für einen Dienst, der genau so arbeitet. Er ist aber kein reiner Maßstab dafür, wie schnell der Beschleuniger die Operationen des Modells ausführt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "I/O Binding macht den Ort der Ein- und Ausgabe ausdrücklich. Eine vorgelagerte Stufe kann einen Tensor schon auf dem Zielgerät bereitstellen. Die Ausgabe kann dort bleiben, wenn sie der nächste Schritt am selben Ort braucht. Kommen die Daten zunächst von der CPU und werden nach der Rechnung dort gebraucht, verschwindet dieser Bedarf nicht. Die Kopie kann lediglich vor oder nach die gemessene Zeile rücken. Eine kleinere Zeit nur um den Modellaufruf darf dann nicht als derselbe Vorteil für die ganze Anwendung ausgegeben werden. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Unbekannte Ausgabegrößen brauchen keinen geratenen Puffer"
+    },
+    {
+      "t": "p",
+      "x": "Die I/O-Binding-Dokumentation unterscheidet zwei Arten von Ausgabezielen. Wenn die Form des Ergebnisses feststeht, kann ein dafür vorgesehener Tensor eingebunden und für weitere Aufrufe wiederverwendet werden. Kann die Form erst aus den Daten bestimmt werden, lässt sich stattdessen das Zielgerät angeben und die Laufzeit den passenden Tensor anlegen. Diese Fälle sollten nicht in eine einzige Messung gemischt werden. Bei wiederverwendeter Ausgabe fällt ein Teil der Vorbereitung anders aus als bei einem neuen Ergebnis mit wechselnder Größe. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein aktivierter Beschleuniger heißt außerdem nicht, dass jede Operation dort läuft. ONNX Runtime teilt Knoten oder Teilgraphen anhand der verfügbaren Anbieter zu. Das Python-Handbuch beschreibt ihre Reihenfolge als Priorität: Wenn der zuerst genannte Anbieter eine Operation nicht unterstützt, kann der nächste übernehmen. Deshalb sollte ein Bericht nicht allein aus dem Vorhandensein eines GPU-Anbieters auf den tatsächlichen Rechenort schließen. Auch das Binden einer Ausgabe sagt für sich genommen nicht, wo jede Zwischenoperation verarbeitet wurde. [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie eine aussagekräftige Messung aussieht"
+    },
+    {
+      "t": "p",
+      "x": "Eine Probe kann mit drei getrennten Zeiten beginnen. Die erste umfasst Eingang bis zum für die Anwendung nutzbaren Ergebnis. Die zweite misst nur den fertigen, bereits vorbereiteten Modellaufruf. Die dritte erfasst Übertragung und Aufbereitung gesondert. Bleibt eine Ausgabe auf dem Gerät, gehört entweder ihr tatsächlicher Verbraucher in die erste Messung oder es muss ausdrücklich angegeben werden, dass dort kein CPU-Ergebnis mehr erwartet wird. Damit ist sichtbar, ob die Verbesserung aus einer vermiedenen Übertragung oder aus einem engeren Zeitfenster kommt."
+    },
+    {
+      "t": "p",
+      "x": "Für beide Varianten sollten dieselben Eingaben, dasselbe Modell und dieselben Sitzungsoptionen gelten. Ein erster kalter Lauf und mehrere spätere Wiederholungen sollten separat ausgewiesen werden. Das Profil von ONNX Runtime kann ergänzend Details pro Operator und zur Thread-Ausführung als JSON ausgeben. Es hilft beim Erklären einer unerwarteten Wartezeit; eine getrennte Messung aus Sicht der Anwendung bleibt trotzdem nötig. Auch die Ergebnisse beider Varianten sollten geprüft werden, damit eine kürzere Zeit nicht bloß von einem anderen Ausgabeformat oder einem ausgelassenen Schritt herrührt. [3] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Leistungsmessung sollte zudem bei einer asynchronen Ausführung erst enden, wenn das Ergebnis wirklich verfügbar ist. Je nach Aufbau kann ein Aufruf sonst früher zurückkehren, obwohl noch Arbeit auf dem Gerät wartet. Die Dokumentation zu Gerätetensoren behandelt diese Fälle getrennt und nennt Profiling als Möglichkeit, Ausführung und Synchronisierung zu prüfen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die richtige Frage lautet damit: Welche Daten liegen vor dem Aufruf wo, und wo werden sie danach tatsächlich gebraucht? Wird die Ausgabe auf dem Gerät direkt weiterverarbeitet, passt I/O Binding gut zur Datenstrecke. Muss dieselbe Ausgabe am Ende wieder auf die CPU, sollte auch die Zeit bis dorthin berichtet werden. Die Redaktion nennt keine eigene Beschleunigungszahl; der Nutzen hängt vom Aufbau der Anwendung ab. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "I/O Binding: Ein- und Ausgabe auf dem Zielgerät",
+      "publisher": "ONNX Runtime",
+      "url": "https://onnxruntime.ai/docs/performance/tune-performance/iobinding.html",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Device tensors: Datenbewegung und Ablauf",
+      "publisher": "ONNX Runtime",
+      "url": "https://onnxruntime.ai/docs/performance/device-tensor.html",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Execution Providers: Zuordnung des Graphen",
+      "publisher": "ONNX Runtime",
+      "url": "https://onnxruntime.ai/docs/execution-providers/",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Python API: Reihenfolge der Execution Providers",
+      "publisher": "ONNX Runtime",
+      "url": "https://onnxruntime.ai/docs/api/python/api_summary.html",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Profiling tools: Laufzeitspuren pro Operator",
+      "publisher": "ONNX Runtime",
+      "url": "https://onnxruntime.ai/docs/performance/tune-performance/profiling-tools.html",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "inferenz-server-betrieb",
+    "llm-betrieb-monitoring",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
