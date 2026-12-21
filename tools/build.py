@@ -19,6 +19,7 @@ REQ = ['slug', 'title', 'dek', 'section', 'type', 'published', 'modified', 'auth
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from share import share_block, SHARE_CSS
 import mdpages
+import search_rss
 import report as kreport
 errors = []
 def err(slug, msg): errors.append('%s: %s' % (slug, msg))
@@ -462,17 +463,19 @@ def glossary_docs():
              'x': re.sub(r'[*_`]', '', x.get('usage', '')), 'ts': 0, 'dt': ''} for x in terms]
 
 def build_search(arts, shell_top, shell_bottom, now):
+    feeds = search_rss.refresh('.', int(now.timestamp()))
     docs = [article_doc(a) for a in arts] + legacy_article_docs({a['slug'] for a in arts}) + glossary_docs()
     docs += [{'t': t, 'u': u, 'k': k, 'd': d, 'g': '', 'x': '', 'ts': 0, 'dt': ''} for t, u, k, d in SEARCH_PAGES]
+    docs += search_rss.index_docs(feeds)
     json.dump({'generated': now.isoformat(timespec='seconds'), 'docs': docs}, open('search-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'search.js'), encoding='utf-8').read()
     inner = ('<div class="legal"><div class="kicker">Suche</div><h1>Beiträge durchsuchen</h1>'
-             '<p>Alle Beiträge und Glossar-Begriffe des KI Fachblatts. Die Suche läuft lokal in deinem Browser, ohne Tracking. Umlaute und kleine Tippfehler sind egal.</p>'
+             '<p>Beiträge und Glossar des KI Fachblatts sowie ausgewählte externe RSS-Titel. Die Suche läuft lokal in deinem Browser, ohne Tracking.</p>'
              '<form class="searchbox" role="search" action="/suche" method="get"><label for="sq">Suchbegriff</label><div class="searchrow"><input id="sq" name="q" type="search" placeholder="Agenten, Kosten, RAG …" autocomplete="off"><button class="btn" type="submit">Suchen</button></div></form>'
              '<p id="sstatus" class="searchstatus" role="status"></p><ul id="sresults" class="searchresults"></ul>'
              '<noscript><p>Für die Suche wird JavaScript benötigt. Alle Beiträge stehen in der <a href="/#themen">Artikelübersicht der Startseite</a>.</p></noscript></div>'
              '<script>' + js + '</script>')
-    open('suche.html', 'w', encoding='utf-8').write(simple_page('Suche | KI Fachblatt', 'Alle Beiträge und Glossar-Begriffe des KI Fachblatts durchsuchen: lokal im Browser, ohne Tracking.', BASE + '/suche', inner, shell_top, shell_bottom))
+    open('suche.html', 'w', encoding='utf-8').write(simple_page('Suche | KI Fachblatt', 'KI Fachblatt und ausgewählte externe RSS-Titel durchsuchen: lokal im Browser, ohne Tracking.', BASE + '/suche', inner, shell_top, shell_bottom))
     return len(docs)
 
 def main():
@@ -631,6 +634,8 @@ if __name__ == '__main__':
     build_news_pages()
     from search_focus import install as install_search_focus
     print('Search recommendations:', install_search_focus('.', arts, now))
+    with open('data/search-rss.json', encoding='utf-8') as _rss:
+        search_rss.install('.', json.load(_rss))
     # Final isolated pass: advertising pages, consent UI and activation gates (no third-party code by default).
     import subprocess, sys
     subprocess.check_call([sys.executable, str(__import__('pathlib').Path(__file__).with_name('monetization.py')), '.'])
