@@ -1,0 +1,118 @@
+{
+  "slug": "voxtral-3-1-realtime-latenz-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Voxtral 3.1: Wie viel bringen 500 Millisekunden?",
+  "dek": "Voxtral 3.1 kann laufende Transkripte auf Abruf liefern. Warum Mistrals Latenzangabe nicht fürs ganze Gespräch gilt und was Teams messen sollten.",
+  "published": "2026-12-21T15:59:22+01:00",
+  "modified": "2026-12-21T15:59:22+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voxtral 3.1",
+    "Echtzeit-Transkription",
+    "Sprachassistenten",
+    "Latenz"
+  ],
+  "key_takeaways": [
+    "Mistral nennt unter 500 ms für Realtime-Transkription, nicht für ein komplettes Gespräch. [1]",
+    "Die Schnittstelle signalisiert Gesprächsenden und bietet einen expliziten Flush. [1]",
+    "Tests sollten frühe Textausgabe, stabile Abschrift und Antwortbeginn getrennt messen."
+  ],
+  "hero": {
+    "alt": "Eine Zeitachse trennt Transkription, Antwort und Sprachausgabe. Die 500-Millisekunden-Angabe betrifft nur die Transkription.",
+    "caption": "Eine Zeitachse trennt Transkription, Antwort und Sprachausgabe. Die 500-Millisekunden-Angabe betrifft nur die Transkription.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Mistral nennt für Voxtral Mini Transcribe Realtime 3.1 weniger als 500 Millisekunden. Die Angabe betrifft laut Release Notes die laufende Transkription, nicht die Zeit bis zur gesprochenen Antwort eines Assistenten. Neu sind eine Möglichkeit, Text auf Abruf auszugeben, und mehr Kontrolle über die Sprachauswahl. Im Praxistest sollten diese Funktionen getrennt gemessen werden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die erste Teilantwort ist nicht das Gesprächsende"
+    },
+    {
+      "t": "p",
+      "x": "Ein Sprachassistent muss zunächst Audio empfangen und Sprache in Text umsetzen. Danach muss er erkennen, dass die Person fertig gesprochen hat, eine Antwort bilden und diese hörbar ausgeben. Netzwerkwege und Puffer können an mehreren Stellen Zeit kosten. Deshalb darf die Zahl aus den Release Notes nicht als Obergrenze für die ganze Kette verstanden werden. Die Ankündigung erklärt nicht, welcher Messpunkt und welche Last der Zahl genau zugrunde liegen. Wir haben selbst nicht gemessen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch ein schnell sichtbares Wort reicht nicht für alle Aufgaben. Bei Live-Untertiteln ist der erste lesbare Text wertvoll. Für eine Eingabe wie „Nicht fünfzehn, sondern fünfzig“ kann ein zu früh verarbeiteter Teiltext den Sinn verdrehen. Das System sollte für Aktionen einen stabilen Satz oder eine Bestätigung abwarten. Der Leitfaden zu [Latenz und Kosten](/kosten-latenz-tuning) erklärt, warum Durchschnittswerte allein solche Fehler verdecken."
+    },
+    {
+      "t": "h2",
+      "x": "Was der neue Flush ändert"
+    },
+    {
+      "t": "p",
+      "x": "Laut Mistral unterstützt der Realtime-Dienst die Erkennung des Gesprächsendes und ein explizites Anfordern der Ausgabe. Die Release Notes nennen dafür das Ereignis `input_audio.flush_now`; die Gegenseite meldet `transcription.flush_done`. Der explizite Abruf ist etwa bei einer Oberfläche mit Sprechtaste interessant: Die Anwendung kann auf deren Loslassen reagieren, statt allein auf eine akustische Pause zu warten. Das ist ein möglicher Integrationsansatz. Die Ankündigung gibt keine höhere Transkriptqualität oder eine garantierte Gesamtlatenz für diesen Ablauf an. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei freiem Sprechen ist eine andere Abwägung nötig. Eine kurze Pause vor einer Telefonnummer oder einem Nachsatz ist nicht zwingend das Ende des Gesprächsbeitrags. Teste daher sowohl frühe Abschlüsse, bei denen der Nachsatz verloren geht, als auch lange Wartezeiten nach einem klaren Ende. Wo eine falsche Aktion Konsequenzen hätte, sollte eine schnelle Transkription eine Bestätigung nicht ersetzen. Im [Überblick zu KI für Audio und Sprache](/audio-sprach-ki) stehen weitere Bausteine der Verarbeitung."
+    },
+    {
+      "t": "p",
+      "x": "Die Streaming-Dokumentation empfiehlt 480 Millisekunden als Startwert für die einstellbare Transkriptverzögerung. Die Entscheidung über das Gesprächsende hat eine eigene Mindestpause. Diese Größen erfüllen unterschiedliche Aufgaben. Wer eine Datei zum Test nutzt, sollte laut Mistral ihre Abschnitte im Tempo der Aufnahme schicken. Ein Upload ohne Wartezeit bildet kein Live-Gespräch ab. [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Spracheinstellung Teil des Tests ist"
+    },
+    {
+      "t": "p",
+      "x": "Für die Transkription nennt Mistral Kantonesisch und eine Liste aus zwei bis fünf Kandidatensprachen. Das kann nützlich sein, wenn etwa Deutsch und Englisch zu erwarten sind, die Sprache pro Aufnahme aber nicht feststeht. Die Ankündigung belegt dadurch noch nicht, dass jede Mischung innerhalb desselben Satzes zuverlässig erkannt wird. Vergleiche feste, eingeschränkte und unveränderte Voreinstellungen auf denselben Aufnahmen. Nimm auch Eigennamen und fremdsprachige Produktnamen in die Stichprobe auf. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "So lassen sich die Verzögerungen auseinanderhalten"
+    },
+    {
+      "t": "p",
+      "x": "Miss die Zeit von der Eingabe bis zum ersten sichtbaren Text, vom tatsächlichen Sprachende bis zum fertigen Transkript und vom Sprachende bis zum ersten hörbaren Antwortton. Protokolliere jeweils den typischen Wert und einen Wert für langsamere Fälle, etwa das 95. Perzentil. Führe die Messung bei vergleichbarer Netzverbindung und mit den gleichen Aufnahmen durch. Erfasse zusätzlich Korrekturen im Verlauf: Ein sehr früher Wortfetzen hat wenig Wert, wenn er kurz darauf ersetzt werden muss."
+    },
+    {
+      "t": "p",
+      "x": "Notiere auch, wann ein menschlicher Prüfer eingreifen musste und wie lange die Korrektur dauerte. Als kleiner Test reichen zunächst saubere Aufnahmen, reale Hintergrundgeräusche und Beispiele mit unerwarteten Pausen. Vergleiche anschließend, ob der explizite Flush bei Sprechtaste tatsächlich Wartezeit spart. Entscheidend ist, ob der Vorsprung unter den eigenen Bedingungen bis zur Ausgabe erhalten bleibt. Wer die Funktion nicht während der Aufnahme braucht, findet im [Tarifvergleich der Voxtral-Familie](/voxtral-3-1-api-kosten-analyse) die günstigeren Dateimodelle. Mistral führt die Realtime-Variante in öffentlicher Vorschau, nicht als bestätigte Zusage für eine bestimmte Produktionslast. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die vier Audiomodelle und ihre Vorschau-Funktionen stehen im [Modellporträt zu Voxtral 3.1](/ki-modelle/voxtral-3-1)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voxtral 3.1: Release Notes",
+      "publisher": "Mistral AI",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Inference Pricing: Voxtral 3 und 3.1",
+      "publisher": "Mistral AI",
+      "url": "https://docs.mistral.ai/inference/pricing",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Realtime transcription: Streaming-Verzögerung",
+      "publisher": "Mistral AI",
+      "url": "https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Turn detection: Schwellen und Pausen",
+      "publisher": "Mistral AI",
+      "url": "https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "voxtral-3-1-api-kosten-analyse",
+    "kosten-latenz-tuning",
+    "audio-sprach-ki"
+  ]
+}
