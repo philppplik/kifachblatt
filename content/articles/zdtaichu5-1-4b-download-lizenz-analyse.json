@@ -1,0 +1,134 @@
+{
+  "slug": "zdtaichu5-1-4b-download-lizenz-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "ZDTaichu5.1-4B: Was im Download steckt",
+  "dek": "Die Modellkarte nennt einen Sprachdecoder und einen Bildencoder. Was die öffentlichen Dateien belegen und warum ihre Lizenz getrennt zu lesen ist.",
+  "published": "2026-12-21T05:52:13+01:00",
+  "modified": "2026-12-21T05:52:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ZDTaichu5.1-4B",
+    "TaichuAI",
+    "Modellgewichte",
+    "Lizenzen"
+  ],
+  "key_takeaways": [
+    "4B im Namen ist nicht die Gesamtzahl der Parameter in den Safetensors. [1] [2]",
+    "Die Dateien sind öffentlich und ungegatet, aber nicht pauschal Apache 2.0. [1] [2] [3]",
+    "Projektcode, Gewichte und Daten sind getrennt zu prüfen. [3]"
+  ],
+  "hero": {
+    "alt": "Die Grafik unterscheidet die Bezeichnung 4B von der Parameterzahl der gespeicherten Dateien laut Hugging Face.",
+    "caption": "Die Grafik unterscheidet die Bezeichnung 4B von der Parameterzahl der gespeicherten Dateien laut Hugging Face.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Taichu stellt ZDTaichu5.1-4B ohne Zugangsfreigabe auf Hugging Face bereit. Die Bezeichnung 4B steht im Modellnamen und beim Sprachdecoder; Hugging Face zählt rund 5,65 Milliarden BF16-Parameter in den Safetensors. Die Modellkarte verweist auf unterschiedliche Bedingungen für Sprach- und Bildkomponenten. Ein Apache-Hinweis zum Sprachmodell oder zum Code ist keine pauschale Lizenz für die Gewichte. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Name ist keine vollständige Inventarliste"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt zwei Hauptteile: einen Sprachdecoder auf Basis von Qwen3.5-4B und den Bildencoder C-RADIOv4-H. Der Encoder liefert eine Darstellung von Bildern für den Decoder. Die Karte nennt Text, einzelne oder mehrere Ansichten und Video als Eingaben. Sie gibt außerdem ein Kontextfenster von bis zu 256K Tokens an. Das beschreibt die dokumentierte Modellgrenze. Wie viele Bilder oder wie viel Video in einen konkreten Lauf passen, ist damit nicht gemessen. Auflösung, Verarbeitung und Einstellungen der Laufzeit sind davon getrennt. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Abgleich der Größen hilft die Dateiebene. Der Name enthält 4B, die Konfiguration führt das als Größenlabel. Die Metadaten von Hugging Face weisen dagegen 5.652.353.536 BF16-Parameter in den Safetensors des Pakets aus. Das ist eine Angabe für die gespeicherten Dateien, keine eigene Zählung der Redaktion. Daraus lässt sich ohne eine gesonderte Aufschlüsselung nicht ableiten, wie viele Parameter in jedem Baustein liegen oder bei einer bestimmten Eingabe gebraucht werden. Beide Zahlen können im selben Text stehen, wenn klar bleibt, was sie jeweils beschreiben. [1] [2] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Das Dateiverzeichnis zeigt drei nummerierte Safetensors-Teile und ein separates Video-Safetensors. Die Plattformmetadaten nennen zusammen rund 11,3 GB für die Safetensors. Dieser Wert beschreibt die Dateigröße, nicht den freien Arbeitsspeicher für eine Anfrage. Ein vollständiger Lauf enthält auch Eingabeverarbeitung und Zwischenergebnisse. Für einen späteren Kapazitätstest sollten Teams daher die gespeicherten Dateien und den Spitzenbedarf unter den vorgesehenen Eingaben getrennt erfassen. [2] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Code, Gewichte und Daten haben eigene Bedingungen"
+    },
+    {
+      "t": "p",
+      "x": "Im GitHub-Repository unterscheidet Taichu ausdrücklich zwischen Projektcode, Modellgewichten und Datenpaketen. Für den eigenen Repository-Code nennt das Projekt Apache 2.0, mit fortgeltenden Hinweisen für eingebundene Komponenten. Für die Gewichte nennt die Modellkarte Apache 2.0 bei Qwen3.5 und das NVIDIA Open Model License Agreement beim Bildencoder. Sie verweist beim Einsatz der Gewichte auf die Bedingungen und Hinweise dieser Komponenten. Auch die zwei im Projekt genannten Datensätze haben eigene, als CC BY-NC 4.0 bezeichnete Bedingungen und zusätzliche Hinweise zu den zugrunde liegenden Quellen. Die Lizenz des Codes beantwortet deshalb nicht die Lizenzfrage für ein anderes Paket. [1] [3] [7]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis ist es sinnvoll, die gewünschten Dateien zuerst einzeln zu benennen: Gewichte, Code und gegebenenfalls Daten. Danach lässt sich prüfen, welche Hinweise für die geplante Verwendung oder Weitergabe gelten. Die öffentliche Abrufbarkeit ersetzt diesen Schritt nicht. Ebenso ist ein vom Anbieter beschriebener selbst betriebener Server kein Beleg für einen von Taichu angebotenen API-Dienst oder einen Preis. Die Redaktion hat keinen solchen Tarif verifiziert und keine Gewichte oder Laufzeit geladen. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welches Datum zum Download gehört"
+    },
+    {
+      "t": "p",
+      "x": "Das Commit-Verzeichnis von Hugging Face führt den Initial-release-Commit am 21. Dezember 2026 um 02:00:41 UTC, entsprechend 03:00:41 MEZ. Die Repository-Metadaten nennen ein früheres Anlagedatum. Weder die Anlage des Repositorys noch der Commit belegt rückwirkend die Minute, ab der die Dateien öffentlich heruntergeladen werden konnten. Für den geprüften Stand weisen die Plattformmetadaten das Paket als öffentlich und ungegatet aus. Das ist der Befund, den ein Leser vom Zeitstempel trennen sollte. [2] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Eine weitere Trennung betrifft den Umfang der Veröffentlichung. Die Dateien belegen, dass ein allgemeiner multimodaler Stand bereitsteht. Die Projektseite zeigt aber auch Ergebnisse eines anderen Stands, dessen Gewichte nicht veröffentlicht wurden. Wenn eine Beschreibung Ergebnisse und Download nebeneinander aufführt, sollte daher der konkrete Dateistand zu jedem Ergebnis passen. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Vergleich reicht der Name im Dateinamen folglich nicht. Ein Protokoll sollte den tatsächlich verwendeten Dateistand, die Eingabeart und die Laufzeit festhalten. Nur dann bleibt beispielsweise nach einer Änderung am Bildteil nachvollziehbar, worauf sich ein älteres Ergebnis bezog. Solche Angaben sind auch hilfreich, wenn die öffentlich sichtbare Modellkarte später angepasst wird, ohne dass sich die Gewichte ändern."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ZDTaichu5.1-4B: Modellkarte",
+      "publisher": "TaichuAI",
+      "url": "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "ZDTaichu5.1-4B: Öffentliche Metadaten und Safetensors",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/TaichuAI/ZDTaichu5.1-4B",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "ZDTaichu5.1-4B: Projektcode und Lizenzhinweise",
+      "publisher": "Taichu-AI",
+      "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "ZDTaichu5.1-4B: Projektseite und Vergleichstabellen",
+      "publisher": "TaichuAI",
+      "url": "https://taichu-ai.github.io/ZDTaichu5.1-4B",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "ZDTaichu5.1-4B: Modellkonfiguration",
+      "publisher": "TaichuAI",
+      "url": "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B/resolve/main/config.json",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "ZDTaichu5.1-4B: Öffentliches Dateiverzeichnis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B/tree/main",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "C-RADIOv4-H: Modellkarte und Lizenz",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/C-RADIOv4-H",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "ZDTaichu5.1-4B: Commit-Verlauf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/TaichuAI/ZDTaichu5.1-4B/commits/main",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "related": [
+    "offene-gewichte-vs-open-source",
+    "bildverstaendnis-praxis",
+    "youtu-vl2-32b-bild-kontext-analyse"
+  ]
+}
