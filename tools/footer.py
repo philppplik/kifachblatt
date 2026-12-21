@@ -2,12 +2,17 @@
 """Footer redesign: brand block + three link columns + notice. Idempotent.
 
 Rewrites the legacy KFB footer in every HTML page (run from the repo root, after build and
-portraits). All former footer links are kept. Usage: python3 tools/footer.py [root]
+portraits), and removes retired cross-promotion blocks from existing footers.
+Usage: python3 tools/footer.py [root]
 """
 import glob, os, re, sys
 
 OLD = re.compile(r'<footer>(?:(?!</footer>).)*?<div class="wrap"><div><h4>KI Fachblatt</h4>.*?</footer>', re.S)
 PORT = re.compile(r'<div class="wrap" data-portrait-footer>.*?</div>', re.S)
+FOOTER = re.compile(r'<footer\b[^>]*>.*?</footer>', re.S)
+RETIRED = re.compile(r'<p class="proj"><b>(?:Schwesterseite:|Projekte von Philipp Paulik:)</b>'
+                     r'(?:(?!</p>).)*</p>', re.S)
+
 
 def render(port, year):
     p = ''
@@ -23,8 +28,6 @@ def render(port, year):
         '<div><h4>Redaktion</h4><a href="/ueber">Über das Magazin</a><a href="/redaktion">Redaktion</a><a href="/transparenz">KI-Transparenz</a><a href="/korrekturen">Korrekturen</a><a href="/quellen">Quellen</a></div>'
         '<div><h4>Rechtliches</h4><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://philipp-paulik.de">Philipp Paulik</a></div>'
         '</div></div>'
-        '<p class="proj"><b>Schwesterseite:</b> <a href="https://intelligenz-welt.de">Intelligenz Welt (intelligenz-welt.de), deutschsprachiges KI-Magazin</a></p>'
-        '<p class="proj"><b>Projekte von Philipp Paulik:</b> <a href="https://pblock.philipp-paulik.de">pBlock</a> · <a href="https://custmtab.philipp-paulik.de">cust*m Tab</a> · <a href="https://zwep.philipp-paulik.de">ZWEP</a> · <a href="https://flower.philipp-paulik.de">Flower</a> · <a href="https://ct.philipp-paulik.de">ct</a> · <a href="https://plane.philipp-paulik.de">plane</a></p>'
         '<p class="note">Beiträge entstehen mit KI-Unterstützung und sind bewusst allgemein gehalten. Preise, Versionen und Rechtslage ändern sich: Prüfe wichtige Angaben bei der Quelle. © %s Philipp Paulik</p></div></footer>' % year)
 
 def main(root='.'):
@@ -32,13 +35,20 @@ def main(root='.'):
     for f in glob.glob(os.path.join(root, '**/*.html'), recursive=True):
         rel = os.path.relpath(f, root).split(os.sep)[0]
         if rel in ('content', 'tools', 'docs', 'tests', 'authorpage'): continue
-        t = open(f, encoding='utf-8').read()
+        with open(f, encoding='utf-8', newline='') as src:
+            old = src.read()
+        t = old
         m = OLD.search(t)
-        if not m: continue
-        port = PORT.search(m.group(0))
-        y = re.search(r'© (\d{4})', m.group(0))
-        t = t[:m.start()] + render(port, y.group(1) if y else '2026') + t[m.end():]
-        open(f, 'w', encoding='utf-8').write(t); n += 1
+        if m:
+            port = PORT.search(m.group(0))
+            y = re.search(r'© (\d{4})', m.group(0))
+            t = t[:m.start()] + render(port, y.group(1) if y else '2026') + t[m.end():]
+        if 'class="proj"' in t:
+            t = FOOTER.sub(lambda footer: RETIRED.sub('', footer.group(0)), t)
+        if t != old:
+            with open(f, 'w', encoding='utf-8', newline='') as dst:
+                dst.write(t)
+            n += 1
     print('KFB footer: %d pages' % n)
 
 if __name__ == '__main__': main(*sys.argv[1:])
