@@ -71,6 +71,26 @@ def render(brand, kind, date_label, ac, dk, soft, line, logo_svg, title, subtitl
 
 def to_pdf(html_path, pdf_path):
     chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
+    if os.name == 'nt':
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        edge = Path(os.environ.get('ProgramFiles(x86)', '')) / 'Microsoft/Edge/Application/msedge.exe'
+        if not edge.is_file(): return False
+        from daily_archive import valid_pdf
+        with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            dest = Path(folder) / 'print.pdf'
+            subprocess.run([str(edge), '--headless', '--disable-gpu', '--no-pdf-header-footer',
+                            '--user-data-dir=' + folder, '--print-to-pdf=' + str(dest),
+                            Path(html_path).resolve().as_uri()], capture_output=True, timeout=60)
+            # The Windows launcher exits before the browser finishes writing.
+            import time
+            deadline = time.monotonic() + 15
+            while not valid_pdf(str(dest)):
+                if time.monotonic() >= deadline:
+                    return False
+                time.sleep(.15)
+            shutil.copyfile(dest, pdf_path)
+            return True
     if not chrome: return False
     if os.path.exists(pdf_path + '.tmp'): os.remove(pdf_path + '.tmp')
     subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' + os.path.abspath(pdf_path + '.tmp'), 'file://' + os.path.abspath(html_path)], capture_output=True)

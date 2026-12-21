@@ -1,0 +1,56 @@
+.body .story-grid,.body .gallery>div{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;align-items:start;gap:24px;margin:1.75em 0}
+.body .story-grid.left{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.body .story-grid.right{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.body .story-grid>div>*:first-child{margin-top:0}
+.body .story-grid>div>*:last-child{margin-bottom:0}
+.body .gallery{margin:2em 0}
+.body .gallery>div{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 12px}
+.body .gallery .fig{margin:0}
+.body .story-media :is(video,audio,img){display:block;width:100%;height:auto;max-width:100%;border-radius:3px}
+.body .story-media audio{height:54px}
+.body :is(.story-media,.gallery,.pull,.process) figcaption,.body .story-media details{font:400 14px/1.5 var(--sans);color:var(--mute);margin-top:10px}
+.body .story-media summary,.body .explain summary,.body .chart summary{font:650 15px/1.5 var(--sans);padding-block:12px;cursor:pointer;color:var(--ink)}
+.body .explain{margin:26px 0;padding:8px 18px;background:#f4f2fb}
+.body .explain p{margin:4px 0 14px}
+.body .stat{display:grid;align-content:start;gap:8px;background:#edf2ff;padding:22px;font:550 16px/1.35 var(--sans);min-height:152px}
+.body .stat strong{font:680 clamp(28px,3vw,44px)/1.07 var(--serif);letter-spacing:-.04em;color:#1c45b1}
+.body .stat small{font-weight:400;color:var(--mute)}
+.body .story-grid>div:nth-child(2) .stat{background:#fff0eb}
+.body .story-grid>div:nth-child(2) .stat strong{color:#aa2b22}
+.body .story-grid>div:nth-child(3) .stat{background:#fff4d8}
+.body .story-grid>div:nth-child(3) .stat strong{color:#884800}
+.body .pull{margin:2em 0;max-width:32em}
+.body .pull blockquote{font:600 clamp(28px,3.2vw,43px)/1.14 var(--serif);letter-spacing:-.04em;color:var(--ink);border:0;margin:0;padding:0}
+.body .pull blockquote:before{content:'„';color:var(--purple)}
+.body .pull blockquote:after{content:'“';color:var(--purple)}
+.body .process{margin:2em 0}
+.body .process figcaption b{display:block;color:var(--ink);font:650 24px/1.25 var(--serif);margin-bottom:4px}
+.body .process ol{list-style:none;padding:0;font:400 16px/1.45 var(--sans);margin-top:18px;counter-reset:step}
+.body .process li{position:relative;padding:14px 0 14px 22px;margin:0;border-left:1px solid var(--line)}
+.body .process li:before{content:'';position:absolute;left:-5px;top:20px;width:10px;height:10px;background:var(--purple);border-radius:50%}
+.body .process li b{display:block;margin-bottom:4px}
+.body .flow ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:24px}
+.body .flow li{background:var(--bg2);border:0;padding:18px;counter-increment:step}
+.body .flow li:before{content:counter(step,decimal-leading-zero);position:static;background:none;display:block;width:auto;height:auto;color:#254db9;font-weight:700;margin-bottom:14px}
+.body .flow li:not(:last-child):after{content:'→';position:absolute;right:-20px;top:40%;color:var(--mute)}
+.body .chart{font:400 15px/1.4 var(--sans);padding:22px;background:#fff;margin-inline:0;overflow:auto}
+.body .chart .ch-title{font:650 23px/1.25 var(--serif);letter-spacing:-.02em}
+.body .chart .ch-bar{min-width:0}
+.body .ch-plot{overflow:auto}
+.body .chart .ch-svg{min-width:440px}
+.body .ring{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.body .ring svg{width:min(185px,100%);height:auto}
+.body .ring ul{padding:0;list-style:none;margin:0}
+.body .ring i{display:inline-block;width:11px;height:11px;margin-right:8px}
+.body .stacked>div{display:flex;margin:6px 0;height:24px}
+.body .stacked small{display:block;font-size:14px;margin-bottom:16px}
+.workshop [data-manual]{background:var(--bg2);display:grid;place-items:center;min-height:96px;margin:2em 0}
+.workshop [data-manual]:after{content:'Anzeige · Vorschau';color:var(--mute);font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){
+ .body .story-grid,.body .story-grid.left,.body .story-grid.right,.body .gallery>div,.body .flow ol{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:16px}
+ .body .flow ol{gap:26px}
+ .body .flow li:not(:last-child):after{content:'↓';right:50%;top:auto;bottom:-24px}
+ .body .chart{padding:14px}
+ .body .stat{min-height:0}
+ .body .ring{gap:12px;justify-content:center}
+}

@@ -18,6 +18,7 @@ SITEMAP_NEWS_TYPES = {'news', 'analysis'}
 REQ = ['slug', 'title', 'dek', 'section', 'type', 'published', 'modified', 'author', 'tags', 'key_takeaways', 'hero', 'body', 'sources']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from share import share_block, SHARE_CSS
+import article_blocks as blocks
 import mdpages
 import search_rss
 import report as kreport
@@ -110,14 +111,11 @@ def load_articles(now):
                 if (w, hh) != (1600, 900): err(s, 'hero must be 1600x900 (is %dx%d)' % (w, hh))
                 if os.path.getsize(ip) > 350 * 1024: err(s, 'hero larger than 350 KB')
             except Exception as e: err(s, 'hero unreadable: %s' % e)
-        for b in a['body']:
-            if b.get('t') == 'chart':
-                if not (b.get('alt') and b.get('caption') and b.get('labels') and b.get('series')): err(s, 'chart needs alt, caption, labels, series')
-            elif b.get('t') == 'figure':
-                fp = 'content/images/' + b.get('file', '')
-                if not os.path.exists(fp): err(s, 'missing figure file ' + fp)
-                if not b.get('alt') or not b.get('caption'): err(s, 'figure needs alt and caption')
-            elif b.get('t') not in ('p', 'h2', 'h3', 'ul', 'ol', 'quote', 'table', 'callout', 'code', 'chart'): err(s, 'unknown block type %r' % b.get('t'))
+        try:
+            if 'thumbnail' in a: blocks.check_asset(a['thumbnail'],'image')
+            blocks.validate(a['body'])
+        except ValueError as exc:
+            err(s, str(exc))
         if pub.tzinfo and pub > now: print('skip (scheduled):', s); continue
         a['_pub'], a['_mod'] = pub, mod
         arts.append(a)
@@ -125,11 +123,10 @@ def load_articles(now):
     return arts
 
 
-PALETTE = ['#7040cd', '#169a86', '#e08a1e', '#3b7dd8', '#c0396b']
+PALETTE = blocks.COLORS
 def _num(v): return ('%.2f' % v).rstrip('0').rstrip('.').replace('.', ',') if isinstance(v, (int, float)) else str(v)
 def chart_html(b, idx, slug):
     kind = b.get('kind', 'bar'); labels = b['labels']; series = b['series']; unit = b.get('unit', '')
-    if kind not in ('bar', 'column', 'line'): err(slug, 'chart kind must be bar|column|line')
     for sr in series:
         if len(sr['values']) != len(labels): err(slug, 'chart %d: series "%s" length != labels' % (idx, sr.get('name'))); return ''
     vals = [v for sr in series for v in sr['values'] if v is not None]
@@ -139,18 +136,22 @@ def chart_html(b, idx, slug):
         raw = (vmax - min(0, min(vals) if vals else 0)) / 4; mag = 10 ** math.floor(math.log10(raw)); step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
         vmax = math.ceil(vmax / step - 1e-9) * step
     vmin = min(0, min(vals)) if kind != 'line' else b.get('min', min(0, min(vals)))
+    if kind in ('bar','column'): vmax = max(0,vmax)
     if vmax == vmin: vmax = vmin + 1
     leg = ''
     if len(series) > 1: leg = '<ul class="ch-leg">%s</ul>' % ''.join('<li><i style="background:%s"></i>%s</li>' % (PALETTE[i % 5], esc(sr['name'])) for i, sr in enumerate(series))
-    if kind == 'bar':
+    if kind in ('donut', 'stacked'):
+        body = blocks.proportions(b, _num)
+    elif kind == 'bar':
         rows = ''
         for j, lab in enumerate(labels):
             bars = ''
             for i, sr in enumerate(series):
                 v = sr['values'][j]
                 if v is None: continue
-                w = max(0.5, (v - vmin) / (vmax - vmin) * 100)
-                bars += '<span class="ch-bar" style="width:%.1f%%;background:%s" title="%s: %s%s"></span><span class="ch-val">%s%s</span>' % (w, PALETTE[i % 5], esc(sr['name']), _num(v), esc(unit), _num(v), esc(unit))
+                w = abs(v) / (vmax - vmin) * 100
+                offset = (min(v,0)-vmin) / (vmax - vmin) * 100
+                bars += '<span class="ch-bar" style="width:%.1f%%;margin-left:%.1f%%;background:%s" title="%s: %s%s"></span><span class="ch-val">%s%s</span>' % (w, offset, PALETTE[i % 5], esc(sr['name']), _num(v), esc(unit), _num(v), esc(unit))
             rows += '<div class="ch-row"><span class="ch-lab">%s</span><span class="ch-trk">%s</span></div>' % (inline(lab), bars)
         body = '<div class="ch-bars" role="img" aria-label="%s">%s</div>' % (esc(b['alt']), rows)
     else:
@@ -182,16 +183,21 @@ def chart_html(b, idx, slug):
                 marks += '<polyline fill="none" stroke="%s" stroke-width="2.5" points="%s"/>' % (PALETTE[i % 5], ' '.join('%.1f,%.1f' % (px, py) for px, py, _, _ in pts))
                 marks += ''.join('<circle cx="%.1f" cy="%.1f" r="4.5" fill="%s" class="ch-m" tabindex="0"><title>%s, %s: %s%s</title></circle>' % (px, py, PALETTE[i % 5], esc(l), esc(sr['name']), _num(v), esc(unit)) for px, py, v, l in pts)
         yl = '<text x="%d" y="12" class="ch-t">%s</text>' % (L, esc(b.get('y_label', unit))) if b.get('y_label', unit) else ''
-        body = '<svg class="ch-svg" viewBox="0 0 %d %d" role="img" aria-label="%s" preserveAspectRatio="xMidYMid meet">%s%s%s</svg>' % (W, H, esc(b['alt']), g, marks, yl)
+        body = '<div class="ch-plot"><svg class="ch-svg" viewBox="0 0 %d %d" role="img" aria-label="%s" preserveAspectRatio="xMidYMid meet">%s%s%s</svg></div>' % (W, H, esc(b['alt']), g, marks, yl)
     head_ = ''.join('<th scope="col">%s</th>' % esc(x) for x in [b.get('x_label', '')] + [sr['name'] for sr in series])
     trs = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (inline(l), ''.join('<td>%s%s</td>' % (_num(sr['values'][j]) if sr['values'][j] is not None else '–', esc(unit) if sr['values'][j] is not None else '') for sr in series)) for j, l in enumerate(labels))
     tbl = '<details class="ch-data"><summary>Daten als Tabelle</summary><div class="table-scroll"><table class="data"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></details>' % (head_, trs)
     src = '<p class="ch-src">Quelle: %s</p>' % inline(b['source']) if b.get('source') else ''
     return '<figure class="chart" id="chart-%d"><figcaption class="ch-title">%s</figcaption>%s%s%s%s<p class="ch-cap">%s</p></figure>' % (idx, cites(esc(b.get('title', b['caption']))), leg, body, tbl, src, cites(esc(b['caption'])))
 
-def body_html(a):
+def body_html(a, children=None, chart_ids=None):
+    if chart_ids is None:
+        from itertools import count
+        chart_ids = count(1)
+    def nested(col):
+        return body_html(a, col, chart_ids)[0]
     out, toc, n = [], [], 0
-    for b in a['body']:
+    for b in a['body'] if children is None else children:
         t = b['t']
         if t == 'p': out.append('<p>%s</p>' % inline(b['x']))
         elif t in ('h2', 'h3'):
@@ -204,17 +210,19 @@ def body_html(a):
             out.append('<blockquote><p>%s</p>%s</blockquote>' % (inline(b['x']), c))
         elif t == 'table':
             cap = '<caption>%s</caption>' % cites(esc(b['caption'])) if b.get('caption') else ''
-            th = ''.join('<th scope="col">%s</th>' % inline(c) for c in b['head'])
-            rows = ''.join('<tr>%s</tr>' % ''.join('<td%s>%s</td>' % (' class="nw"' if len(str(c)) <= 18 else '', inline(c)) for c in r) for r in b['rows'])
+            th = ''.join('<th scope="col">%s</th>' % inline(str(c)) for c in b['head'])
+            rows = ''.join('<tr>%s</tr>' % ''.join('<td%s>%s</td>' % (' class="nw"' if len(str(c)) <= 18 else '', inline(str(c))) for c in r) for r in b['rows'])
             out.append('<div class="table-scroll"><table class="data">%s<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (cap, th, rows))
         elif t == 'callout': out.append('<aside class="callout"><b>%s</b><p>%s</p></aside>' % (esc(b.get('title', 'Hinweis')), inline(b['x'])))
         elif t == 'code': out.append('<pre><code%s>%s</code></pre>' % (' class="language-%s"' % esc(b['lang']) if b.get('lang') else '', esc(b['x'])))
         elif t == 'chart':
-            nch = locals().get('nch', 0) + 1; out.append(chart_html(b, nch, a['slug']))
+            out.append(chart_html(b, next(chart_ids), a['slug']))
         elif t == 'figure':
             w, h = jpeg_size('content/images/' + b['file'])
             cap = cites(esc(b['caption'])) + (' · Illustration: KI-generiert' if b.get('ai_generated') and 'KI' not in b['caption'] else '')
             out.append('<figure class="fig"><img src="/assets/articles/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (esc(b['file']), esc(b['alt']), w, h, cap))
+        else:
+            out.append(blocks.render(b, inline, nested))
     return '\n'.join(out), toc
 
 def jsonld(a):
@@ -227,7 +235,7 @@ def jsonld(a):
              'creditText': credit, 'copyrightNotice': '© %s KI Fachblatt (Philipp Paulik)' % a['published'][:4], 'license': BASE + '/redaktion#bilder-und-bildrechte', 'acquireLicensePage': BASE + '/redaktion#bilder-und-bildrechte'}
     if h.get('ai_generated'):
         image['digitalSourceType'] = 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
-    body_text = ' '.join(re.sub(r'<[^>]+>', '', x.get('x', '')) for x in a['body'] if x['t'] in ('p',))
+    body_text = ' '.join(re.sub(r'<[^>]+>', '', x.get('x', '')) for x in blocks.walk(a['body']) if x['t'] in ('p',))
     art = {'@type': TYPES[a['type']], '@id': url + '#article', 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'url': url,
            'headline': a['title'], 'description': a['dek'], 'inLanguage': 'de-DE', 'datePublished': a['published'], 'dateModified': a['modified'],
            'author': {'@type': 'Person', '@id': PERSON, 'name': 'Philipp Paulik', 'url': AUTHOR_URL}, 'publisher': {'@id': ORG},
@@ -242,7 +250,14 @@ def jsonld(a):
                  {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': url}]}]
     if a.get('faq'):
         graph.append({'@type': 'FAQPage', '@id': url + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in a['faq']]})
-    return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
+    for block in blocks.walk(a['body']):
+        if block['t'] in ('video','audio'):
+            media = {'@type':block['t'].title()+'Object', 'contentUrl':BASE+block['src'],
+                     'name':block['caption'], 'description':block['transcript']}
+            if block.get('poster'):
+                media['thumbnailUrl'] = BASE + block['poster']
+            art.setdefault(block['t'], []).append(media)
+    return json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', r'\u003c')
 
 def head(title, desc, canon, extra='', og_type='website', image=None, ld=None, robots='index,follow,max-image-preview:large,max-snippet:-1'):
     image = image or 'https://kifachblatt.de/assets/kifachblatt-og.png'
@@ -261,7 +276,7 @@ def article_page(a, shell_top, shell_bottom, arts):
     CITE.update(n=len(a['sources']), ids={}, seq=0)
     _tl = ''.join('<li>%s</li>' % inline(k) for k in a['key_takeaways'])
     body, toc = body_html(a)
-    words = len(' '.join(x.get('x', '') for x in a['body']).split()) + sum(len(' '.join(x.get('items', [])).split()) for x in a['body'])
+    words = sum(len(part.split()) for b in blocks.walk(a['body']) for part in blocks.text_parts(b))
     mins = max(1, round(words / 200))
     pub, mod = a['_pub'], a['_mod']
     img = '/assets/articles/%s.jpg' % s
@@ -280,6 +295,7 @@ def article_page(a, shell_top, shell_bottom, arts):
     out.append('<div class="tldr"><b>Kurz gesagt</b><ul>%s</ul></div>' % _tl)
     tocs = ''.join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in toc)
     extra_toc = '<a href="#quellen">Quellen</a>' + ('<a href="#faq">Häufige Fragen</a>' if a.get('faq') else '')
+    out.append(blocks.GUIDE.format(slug=s))
     out.append('<div class="art"><aside class="toc" aria-label="Inhalt"><b>Inhalt</b>%s%s</aside><div class="body" itemprop="articleBody">%s' % (tocs, extra_toc, body))
     if a.get('method') or a.get('limitations'):
         m = ''
@@ -303,7 +319,8 @@ def article_page(a, shell_top, shell_bottom, arts):
             '<article class="card"><div class="kicker">%s</div><h3><a href="/%s">%s</a></h3><p>%s</p><a class="more" href="/%s">Lesen →</a></article>' % (SECTIONS[r['section']], r['slug'], esc(r['title']), esc(r['dek']), r['slug']) for r in rel))
     out.append('</div></main>')
     out.append(shell_bottom)
-    return '\n'.join(out)
+    from quellen import install as render_citations
+    return render_citations('\n'.join(out), a['sources'])
 
 def simple_page(title, desc, canon, inner, shell_top, shell_bottom, ld=None):
     return '\n'.join([head(title, desc, canon, ld=ld), shell_top, '<main id="main"><div class="wrap">%s</div></main>' % inner, shell_bottom])
@@ -444,10 +461,8 @@ def legacy_article_docs(gen_slugs):
 
 def article_doc(a):
     parts = list(a.get('key_takeaways', []))
-    for b in a['body']:
-        if b.get('x'): parts.append(b['x'])
-        parts.extend(b.get('items', []) or [])
-        for r in b.get('rows', []) or []: parts.extend(str(c) for c in r)
+    for b in blocks.walk(a['body']):
+        parts.extend(blocks.text_parts(b))
     for q in a.get('faq', []) or []: parts += [q.get('q', ''), q.get('a', '')]
     text = re.sub(r'[*_`]', '', re.sub(r'\[\^(\d+)\]', r'[\1]', re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', r'\1', ' '.join(parts))))
     return {'t': a['title'], 'u': '/' + a['slug'], 'k': SECTIONS[a['section']], 'd': a['dek'],
@@ -499,7 +514,7 @@ def main():
                 from PIL import Image
                 Image.open('content/images/%s.jpg' % a['slug']).convert('RGB').resize((800, 450), Image.LANCZOS).save(tp, quality=82, optimize=True, progressive=True)
             except ImportError: pass
-        for b in a['body']:
+        for b in blocks.walk(a['body']):
             if b['t'] == 'figure': shutil.copyfile('content/images/' + b['file'], 'assets/articles/' + b['file'])
         open(a['slug'] + '.html', 'w', encoding='utf-8').write(article_page(a, shell_top, shell_bottom, arts))
     sections = sorted({a['section'] for a in arts})
@@ -551,7 +566,6 @@ def main():
     for k in sections: gen.append('<url><loc>%s/thema/%s</loc><lastmod>%s</lastmod></url>' % (BASE, k, max(a['modified'] for a in arts if a['section'] == k)))
     gen.append('<url><loc>%s/berichte</loc><lastmod>%s</lastmod></url>' % (BASE, now.date().isoformat()))
     gen.append('<url><loc>%s/lernpfade</loc><lastmod>%s</lastmod></url>' % (BASE, now.date().isoformat()))
-    gen.append('<url><loc>%s/suche</loc><lastmod>%s</lastmod></url>' % (BASE, now.date().isoformat()))
     for k in pages: gen.append('<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>' % (BASE, k, now.date().isoformat()))
     open('sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(static + gen) + '</urlset>\n')
     # news sitemap (last 2 days)
@@ -677,3 +691,8 @@ if __name__ == '__main__':
 if __name__ == '__main__':
     from wordmark import main as normalize_wordmark
     normalize_wordmark('.')
+
+# Run after all generators, including the author and archive pages.
+if __name__ == '__main__':
+    from magazin import install
+    install()

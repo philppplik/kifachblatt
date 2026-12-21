@@ -20,7 +20,8 @@ LOGO_EN = {
     'Gemini-Familienlogo, kein eigenes Argon-Logo': 'Gemini family logo, not a model-specific Argon logo',
 }
 def fdate(iso):
-    return datetime.date.fromisoformat(str(iso)).strftime('%B %-d, %Y')
+    day = datetime.date.fromisoformat(str(iso))
+    return day.strftime('%B ') + str(day.day) + day.strftime(', %Y')
 def mark(x):
     lg = x.get('logo')
     if not lg or not lg.get('asset'):

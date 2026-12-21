@@ -18,11 +18,30 @@ def chart(title,description,labels,series,maxv,unit,anchor):
  legend='<div class="hv-legend">'+''.join('<span><i style="background:%s"></i>%s</span>'%(colors[i],E(n)) for i,(n,_) in enumerate(series))+'</div>'
  table='<details class="hv-data"><summary>Alle Werte als Text</summary><ul>'+''.join('<li>'+E(l)+': '+ '; '.join(E(n)+' '+dec(v[i])+E(unit) for n,v in series)+'</li>' for i,l in enumerate(labels))+'</ul></details>'
  return '<article class="hv-card"><div class="hv-kicker">Herstellerbericht · Nemotron 3.5 Super</div><h3>'+title+'</h3><p>'+description+'</p>'+legend+'<figure>'+''.join(svg)+'</figure>'+table+'<p class="hv-source"><a href="'+SOURCE+'">Quelle: NVIDIA Research</a> · geprüft 19.10.2026. Kein eigener Test. Die Setups gelten nur für diesen Bericht.</p><a class="hv-more" href="/nemotron-3-5-super-lightning-analyse">Analyse mit Methode &amp; Grenzen ↗</a></article>'
-def card(a,lead=False):
- image=a.get('image');media='<img src="%s" alt="%s" width="800" height="450" loading="lazy" decoding="async">'%(E(image),E(a.get('alt',''))) if image else '<div class="hc-abstract" aria-hidden="true"><span>'+E(a['topic'])+'</span><b>'+E(a.get('initial','KI'))+'</b></div>'
- return '<article class="hc-card%s" data-topic="%s"><a class="hc-media" href="/%s" tabindex="-1" aria-hidden="true">%s</a><div class="hc-copy"><div class="hc-meta"><span>%s</span><span>%s</span></div><h3><a href="/%s">%s</a></h3><p>%s</p><a class="hc-read" href="/%s">Analyse lesen <span aria-hidden="true">↗</span></a></div></article>'%(' hc-lead' if lead else '',E(a['topic']),a['slug'],media,E(a['topic']),E(a['date']),a['slug'],E(a['title']),E(a['dek']),a['slug'])
+def card(a):
+ image=a.get('image')
+ media=(f'<img src="{E(image)}" alt="" width="800" height="450" loading="lazy" decoding="async">' if image
+        else f'<span class="hc-abstract">{E(a.get("initial","KI"))}</span>')
+ return (f'<article class="hc-card" data-topic="{E(a["topic"])}"><a href="/{E(a["slug"])}">'
+         f'<div class="hc-media">{media}</div><div class="hc-copy"><div class="hc-meta">'
+         f'<span>{E(a["topic"])}</span><span>{E(a["date"])}</span></div>'
+         f'<h3>{E(a["title"])}</h3></div></a><p>{E(a["dek"])}</p></article>')
+
+
+def merge_dossiers(cards):
+ dossiers=json.loads((ROOT/'content/dossiers.json').read_text(encoding='utf8'))
+ # The first five articles also supply the news rail. Page one includes all of them.
+ results=list(cards)
+ for pos,i in enumerate((1,2,3,4,5,0)):
+  d=dossiers[i]
+  img=d.get('cover','bild-'+str(d['image'])) if i else 'titel-720'
+  results.insert(3*pos,dict(slug='thema/'+d['slug'],topic='Dossier',date=d['name'],
+                 title=d['title'],dek=d['intro'],image='/assets/magazin/'+img+'.webp',alt=d.get('alt','')))
+ return results
+
+
 PAGE_SIZE = 12
-FEATURED = 3
+FEATURED = 5
 STYLE = '<link rel="stylesheet" href="/assets/home-editorial.css?v=2">'
 SEARCH_SCRIPT = '<script src="/assets/home-archive-search.js" defer></script>'
 
@@ -40,28 +59,25 @@ def render(arts=None):
  for a in arts:
   image='/assets/articles/'+a['slug']+'-800.jpg'
   if not (ROOT/image.lstrip('/')).exists():image='/assets/articles/'+a['slug']+'.jpg'
-  topic={'modelle':'Modelle','evals':'Evaluation'}.get(a['section'],a['section'].capitalize())
+  if a.get('thumbnail'):
+   image=a['thumbnail']
+  topic={'modelle':'Modelle','evals':'Evaluation','ueberblick':'Überblick'}.get(a['section'],a['section'].capitalize())
   d=datetime.date.fromisoformat(a['published'][:10]).strftime('%d.%m.%Y')
-  cards.append(dict(slug=a['slug'],title=a['title'],dek=a['dek'],topic=topic,date=d,image=image,alt=a['hero']['alt']))
+  cards.append(dict(slug=a['slug'],title=a['title'],dek=a['dek'],topic=topic,date=d,image=image,alt=a['hero']['alt'],custom=bool(a.get('thumbnail'))))
  seen={a['slug'] for a in cards}
  cards += [a for a in json.loads((ROOT/'content/home-legacy.json').read_text(encoding='utf-8')) if a['slug'] not in seen]
- featured=cards[:FEATURED]
- rest=cards[FEATURED:]
+ rest=merge_dossiers(cards)
  chunks=[rest[i:i+PAGE_SIZE] for i in range(0,len(rest),PAGE_SIZE)] or [[]]
  total=len(chunks)
- topics=sorted({x['topic'] for x in cards})
- controls=('<div class="hc-controls" id="home-filter" hidden><label>Alle Analysen durchsuchen<input id="archive-search" type="search" placeholder="Modell, Thema oder Begriff …" autocomplete="off"></label>'
+ topics=sorted({x['topic'] for x in rest})
+ controls=('<div class="hc-controls" id="home-filter" hidden><label>Magazin durchsuchen<input id="archive-search" type="search" placeholder="Modell, Thema oder Begriff …" autocomplete="off"></label>'
            '<label>Thema<select id="archive-topic"><option value="">Alle Themen</option>'+''.join('<option>'+E(t)+'</option>' for t in topics)+'</select></label><span id="archive-count" role="status"></span></div>')
- lead=card(featured[0],lead=True) if featured else ''
- briefs=''.join(f'<a href="/{E(a["slug"])}"><div class="hc-meta"><span>{E(a["topic"])}</span><span>{E(a["date"])}</span></div><strong>{E(a["title"])}</strong></a>' for a in featured[1:])
- cover='<div class="hc-cover" id="home-cover">'+lead+'<aside class="hc-cover-brief" aria-label="Ebenfalls aktuell"><p class="hv-kicker">Ebenfalls aktuell</p>'+briefs+'</aside></div>' if featured else ''
  def card_section(rows,n):
   return ('<div class="hc-grid" id="archive-cards">'+''.join(card(a) for a in rows)+'</div>'
-          '<p id="archive-empty" hidden>Keine Analyse gefunden. Versuche einen anderen Suchbegriff.</p>'+pager(n,total))
- intro=('<div class="hc-section-head"><div><div class="hv-kicker">Die aktuelle Ausgabe</div><h2>Analysen mit Substanz.</h2></div><p>Modelle einordnen. Zahlen nachrechnen.<br>Grenzen sichtbar machen.</p></div>')
- listing=('<div class="hc-list-head" id="archiv"><h3 id="home-list-title">Weitere Analysen</h3><a href="/suche">Zur Volltextsuche ↗</a></div>')
- end='<p class="hc-method">Quellen, Methode und Grenzen stehen in jeder Analyse. Redaktionell eingeordnete Beiträge, keine ungeprüfte Live-Bestenliste.</p>'
- editorial='<section class="home-editorial" id="themen"><div class="wrap">'+intro+cover+listing+controls+card_section(chunks[0],1)+end+'</div></section>'
+          '<p id="archive-empty" hidden>Kein Beitrag gefunden. Versuche einen anderen Suchbegriff.</p>'+pager(n,total))
+ listing='<div class="hc-list-head" id="archiv"><h2 id="home-list-title">Im Magazin</h2><a href="/suche">Volltextsuche ↗</a></div>'
+ end='<div class="desk"><strong>Werkzeuge</strong><a href="/llm-kostenrechner">Kosten berechnen</a><a href="/modell-atlas">Modelle vergleichen</a><a href="/berichte">Tagesbericht lesen</a><a href="/lernpfade">Lernpfad wählen</a></div>'
+ editorial='<section class="home-editorial" id="themen"><div class="wrap">'+listing+controls+card_section(chunks[0],1)+end+'</div></section>'
  p=ROOT/'index.html';s=p.read_text(encoding='utf-8')
  s,n=re.subn(r'<section class="(?:block|home-editorial)" id="themen">.*?</section>',lambda _:editorial,s,count=1,flags=re.S)
  if n!=1:raise RuntimeError('Homepage editorial anchor not found')
@@ -69,7 +85,7 @@ def render(arts=None):
  s=s.replace('</head>',STYLE+'</head>',1)
  if SEARCH_SCRIPT not in s:s=s.replace('</body>',SEARCH_SCRIPT+'</body>',1)
  p.write_text(s,encoding='utf-8')
- data=[{k:a.get(k,'') for k in ('slug','topic','title','dek','date','image','alt','initial')} for a in cards]
+ data=[{k:a.get(k,'') for k in ('slug','topic','title','dek','date','image','alt','initial','custom')} for a in rest]
  index=ROOT/'thema'/'archiv'/'index.json'
  index.parent.mkdir(parents=True,exist_ok=True)
  index.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
@@ -79,12 +95,12 @@ def render(arts=None):
  # Do not copy the homepage-only search hook to archive pages.
  bottom=bottom.replace(SEARCH_SCRIPT,'')
  def page(n,rows):
-  title=f'Analysearchiv · Seite {n}'
-  desc=f'Ältere redaktionelle Analysen des KI Fachblatts, Seite {n} von {total}.'
-  inner='<section class="home-editorial" id="archiv">'+archive_intro('KI Fachblatt',title,desc)+'<div class="hc-list-head"><h2>Analysen dieser Seite</h2><a href="/suche">Zur Volltextsuche ↗</a></div>'+card_section(rows,n)+end+'</section>'
+  title=f'Magazin · Seite {n}'
+  desc=f'Beiträge und Dossiers des KI Fachblatts, Seite {n} von {total}.'
+  inner='<section class="home-editorial" id="archiv">'+archive_intro('KI Fachblatt',title,desc)+'<div class="hc-list-head"><h2>Beiträge dieser Seite</h2><a href="/suche">Volltextsuche ↗</a></div>'+card_section(rows,n)+end+'</section>'
   return simple_page(title+' | KI Fachblatt',desc,BASE+route(n),inner,top,bottom).replace('</head>',STYLE+'</head>',1)
  write_pages(ROOT,chunks[1:],page)
- print(f'home editorial: {len(cards)} cards across {total} pages')
+ print(f'home editorial: {len(rest)} cards across {total} pages')
  return total
 
 if __name__=='__main__':render()

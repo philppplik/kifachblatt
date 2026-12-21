@@ -164,7 +164,7 @@ def shelf(feeds, homepage=False):
     groups = [source_box(key, feeds[key][:2]) for key in FEEDS if feeds.get(key)]
     if not groups:
         return ''
-    title = 'Weitere Analysen' if homepage else 'Aus externen RSS-Quellen'
+    title = 'Aus anderen Redaktionen' if homepage else 'Aus externen RSS-Quellen'
     return (f'<section class="kfb-rss" id="kfb-rss" aria-labelledby="kfb-rss-title"><div class="wrap">'
             f'<h2 id="kfb-rss-title">{title}</h2><p>Externe Beiträge. Die Links führen direkt zur Quelle.</p>'
             '<div class="kfb-rss-grid">' + ''.join(groups) + '</div></div></section>')

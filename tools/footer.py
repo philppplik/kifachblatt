@@ -1,54 +1,54 @@
-#!/usr/bin/env python3
-"""Footer redesign: brand block + three link columns + notice. Idempotent.
+"""Shared publication footer. Generated for all magazine pages."""
+import re
+from pathlib import Path
 
-Rewrites the legacy KFB footer in every HTML page (run from the repo root, after build and
-portraits), and removes retired cross-promotion blocks from existing footers.
-Usage: python3 tools/footer.py [root]
-"""
-import glob, os, re, sys
-
-OLD = re.compile(r'<footer>(?:(?!</footer>).)*?<div class="wrap"><div><h4>KI Fachblatt</h4>.*?</footer>', re.S)
-PORT = re.compile(r'<div class="wrap" data-portrait-footer>.*?</div>', re.S)
-FOOTER = re.compile(r'<footer\b[^>]*>.*?</footer>', re.S)
-RETIRED = re.compile(r'<p class="proj"><b>(?:Schwesterseite:|Projekte von Philipp Paulik:)</b>'
-                     r'(?:(?!</p>).)*</p>', re.S)
+PATTERN = re.compile(r'<footer (?:class="kfbf"|class="publisher" data-kfbf)[^>]*>.*?</footer>', re.S)
 
 
-def render(port, year):
-    p = ''
-    if port:
-        links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', port.group(0))
-        p = '<div><h4>Verzeichnis</h4>' + ''.join('<a href="%s">%s</a>' % l for l in links) + '</div>'
-    return ('<footer class="kfbf" data-portrait-footer-done><div class="wrap"><div class="kfbf-top"><div class="kfbf-brand">'
-        '<a class="kfbf-logo" href="/"><img class="logo-mark" src="/assets/logo-mark-white.svg" alt="" width="22" height="22">KIFachblatt</a>'
-        '<p>Einordnen statt Hype. Ein deutschsprachiges Fachmagazin über künstliche Intelligenz, von Philipp Paulik.</p></div>'
-        '<div class="kfbf-cols">'
-        '<div><h4>Lesen</h4><a href="/glossar">Glossar</a><a href="/llm-kostenrechner">LLM-Kostenrechner</a><a href="/berichte">KI-Tagesbericht (PDF)</a><a href="/feed.xml">RSS-Feed</a><a href="/api/">API-Dokumentation</a><a href="/llms.txt">llms.txt</a></div>'
-        + p +
-        '<div><h4>Redaktion</h4><a href="/ueber">Über das Magazin</a><a href="/redaktion">Redaktion</a><a href="/transparenz">KI-Transparenz</a><a href="/korrekturen">Korrekturen</a><a href="/quellen">Quellen</a></div>'
-        '<div><h4>Rechtliches</h4><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://philipp-paulik.de">Philipp Paulik</a></div>'
-        '</div></div>'
-        '<p class="note">Beiträge entstehen mit KI-Unterstützung und sind bewusst allgemein gehalten. Preise, Versionen und Rechtslage ändern sich: Prüfe wichtige Angaben bei der Quelle. © %s Philipp Paulik</p></div></footer>' % year)
+def render():
+    return '''<footer class="publisher" data-kfbf id="verlag" data-portrait-footer-done>
+<div class="dispatch"><div class="wrap"><div><strong>Das Fachblatt im Postfach</strong>
+<p>Der tägliche KI-Bericht und auf Wunsch der Wochenrückblick. Kostenlos per E-Mail.</p></div>
+<a href="/newsletter">Zum Newsletter <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap">
+<div class="pub-grid"><div class="pub-intro">
+<a href="/" class="pub-logo"><img src="/assets/logo-mark-white.svg" width="46" height="46" alt="">KI Fachblatt</a>
+<p>Einordnen statt Hype.<br>Ein deutschsprachiges Fachmagazin über künstliche Intelligenz.</p>
+<div class="ink-strip" aria-hidden="true"></div></div>
+<nav aria-label="Magazin im Footer"><h2>Magazin</h2>
+<a href="/#archiv">Alle Beiträge</a><a href="/news/">KI-News</a><a href="/themen">Dossiers</a>
+<a href="/berichte">KI-Tagesbericht</a><a href="/glossar">Glossar</a><a href="/lernpfade">Lernpfade</a>
+<a href="/llm-kostenrechner">Kostenrechner</a></nav>
+<nav aria-label="Fachwissen"><h2>Verzeichnis</h2>
+<a href="/modell-atlas">Modell-Atlas</a><a href="/ki-modelle">KI-Modelle</a><a href="/unternehmen">Unternehmen</a>
+<a href="/benchmarks">Benchmarks</a><a href="/feed.xml">RSS-Feed</a><a href="/api/">API-Dokumentation</a><a href="/llms.txt">llms.txt</a></nav>
+<nav aria-label="Verlag"><h2>Verlag</h2>
+<a href="/ueber">Über das Magazin</a><a href="/redakteur/">Redaktion &amp; Mitwirken</a>
+<a href="/redaktion">Grundsätze</a><a href="/quellen">Quellen</a><a href="/korrekturen">Korrekturen</a>
+<a href="/transparenz">KI-Transparenz</a><a href="/werben">Werben &amp; Kooperationen</a></nav></div>
+<div class="pub-legal"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a>
+<a href="/werbung">Werbung &amp; Affiliate</a><a href="/cookies">Cookies</a>
+<button type="button" class="kfb-consent-open" data-kfb-consent-open>Datenschutzeinstellungen</button>
+<span id="kfb-consent-status" class="kfb-sr" role="status"></span></div>
+<p class="pub-note">Beiträge entstehen mit KI-Unterstützung. Preise, Versionen und Rechtslage können sich ändern. Prüfe wichtige Angaben bei der Quelle.</p>
+<p class="pub-copy">© 2026–2027 KI Fachblatt Verlagsgruppe, ein Teil der Gogure Interactive Media</p></div>
+<div class="pub-type" aria-hidden="true"></div></footer>'''
+
+
+def replace(text):
+    return PATTERN.sub(lambda _: render(), text, count=1)
+
 
 def main(root='.'):
-    n = 0
-    for f in glob.glob(os.path.join(root, '**/*.html'), recursive=True):
-        rel = os.path.relpath(f, root).split(os.sep)[0]
-        if rel in ('content', 'tools', 'docs', 'tests', 'authorpage'): continue
-        with open(f, encoding='utf-8', newline='') as src:
-            old = src.read()
-        t = old
-        m = OLD.search(t)
-        if m:
-            port = PORT.search(m.group(0))
-            y = re.search(r'© (\d{4})', m.group(0))
-            t = t[:m.start()] + render(port, y.group(1) if y else '2026') + t[m.end():]
-        if 'class="proj"' in t:
-            t = FOOTER.sub(lambda footer: RETIRED.sub('', footer.group(0)), t)
-        if t != old:
-            with open(f, 'w', encoding='utf-8', newline='') as dst:
-                dst.write(t)
-            n += 1
-    print('KFB footer: %d pages' % n)
+    for path in Path(root).rglob('*.html'):
+        if path.relative_to(root).parts[0] in ('content','tools','docs','tests'):
+            continue
+        old = path.read_text(encoding='utf8')
+        new = replace(old)
+        if old != new:
+            path.write_bytes(new.encode('utf8'))
 
-if __name__ == '__main__': main(*sys.argv[1:])
+
+if __name__ == '__main__':
+    import sys
+    main(*sys.argv[1:])

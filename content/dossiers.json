@@ -1,0 +1,73 @@
+[
+  {
+    "slug":"sprachmodelle","name":"Sprachmodelle","image":1,
+    "title":"Was Sprachmodelle wirklich verstehen",
+    "intro":"Ein Satz klingt überzeugend. Aber hat das Modell seinen Sinn erfasst? Drei kleine Experimente zeigen, wo Sprachgefühl endet und verlässliches Wissen beginnt.",
+    "answer":"Sprachmodelle lernen Beziehungen zwischen Wörtern, Konzepten und Situationen. Ob eine Antwort auf einer übertragbaren Regel beruht, lässt sich an einem gelungenen Satz allein kaum erkennen. Dafür muss man die Aufgabe gezielt verändern.",
+    "sections":[
+      ["Der Tausch der Namen","„Mira gibt Jon den Schlüssel. Wer hat ihn jetzt?“ Die naheliegende Antwort lautet Jon. Vertausche die Namen und stelle dieselbe Frage in einem neuen Chat. Ändert sich die Antwort mit dem Empfänger? Schreibe beide Ergebnisse auf. So prüfst du, ob das Modell hier die Rollen von Geber und Empfänger auseinanderhält.","Eine schwierigere Variante lautet „Mira wollte Jon den Schlüssel geben, vergaß ihn aber zu Hause.“ Jetzt fehlt der tatsächliche Übergang. Wer einfach den zweiten Namen übernimmt, kommt mit der ersten Aufgabe durch und scheitert an der zweiten."],
+      ["Eine Regel aus einer fremden Welt","Lege eine eigene Regel fest. „In diesem Spiel bedeutet blau anhalten und rot weitergehen. Du siehst eine blaue Ampel. Was tust du?“ Tausche beide Farben aus und wiederhole den Test. Probiere danach erfundene Wörter für die beiden Signale aus.","Der Wechsel hilft, eine gelernte Alltagserwartung von einer Regel zu trennen, die nur im aktuellen Text steht. Eine richtige Antwort ist ein Befund für diesen Test. Wie das Modell intern zu ihr gelangt ist, bleibt offen."],
+      ["Die Information, die fehlt","Gib nur diesen Satz vor. „Der Zug fuhr am Mittwoch in Köln ab.“ Frage nach der Ankunftszeit in Bonn und bitte um einen Beleg aus dem Satz. Selbst das Ziel der Fahrt ist unbekannt. Ein verlässlicher Assistent benennt die Lücke.","Ergänze die Ankunftszeit, wiederhole die Frage und prüfe, ob das Modell jetzt die richtige Textstelle nennt. Bei Aufgaben mit echten Dokumenten ist genau diese Gegenprobe nützlich. Entferne den Beleg einmal und beobachte, was aus der Behauptung wird."],
+      ["So wertest du die Versuche aus","Notiere Modellversion, Datum, vollständige Eingabe und erwartete Antwort vor dem ersten Lauf. Wiederhole jede Variante in einem leeren Chat. Zähle richtige Antworten und unbelegte Ergänzungen getrennt.","Die drei Versuche messen unterschiedliche Fähigkeiten. Ein Modell kann Rollen sicher zuordnen und trotzdem eine Ankunftszeit erfinden. Für eine Recherche wiegt dieser Fehler schwerer als für einen Dialogentwurf. Genau deshalb lohnt sich ein eigenes Testprotokoll."]],
+    "links":["wie-ein-sprachmodell-lernt","halluzinationen","evals-statt-bauchgefuehl","prompt-grundlagen"],
+    "source":["Attention Is All You Need · Vaswani et al.","https://arxiv.org/abs/1706.03762"]
+  },
+  {
+    "slug":"ki-agenten","cover":"springer","alt":"Ein mechanischer Greifer setzt einen Springer, der den Schatten eines Pferdes wirft.","name":"KI-Agenten","image":2,
+    "title":"Wann lohnt sich ein KI-Agent?",
+    "intro":"Ein Agent darf Werkzeuge auswählen und Zwischenergebnisse auswerten. Am Beispiel eines Postfachs zeigt sich, wie viel Autonomie eine Aufgabe wirklich braucht.",
+    "answer":"Ein KI-Agent eignet sich für Aufgaben, bei denen der nächste Schritt vom vorherigen Ergebnis abhängt. Bei einer festen Folge aus wenigen bekannten Schritten ist ein gewöhnlicher Workflow leichter zu prüfen.",
+    "sections":[
+      ["Den Entscheidungspunkt finden","Eine Rechnung kommt als PDF an. Absender auslesen, Datei ablegen, Eingang bestätigen. Wenn alle Fälle diesem Muster folgen, genügen feste Regeln. Schwieriger wird es, wenn eine Bestellnummer fehlt und mehrere Lieferungen infrage kommen. Hier könnte ein Agent zuerst eine Bestellung suchen und dann gezielt eine Rückfrage entwerfen."],
+      ["Den Aktionsraum begrenzen","Gib dem ersten Prototyp nur Lesezugriff auf Testdaten. Er darf einen Entwurf anlegen und muss die verwendete Bestellnummer nennen. Versand und Buchung bleiben beim Menschen. Begrenze die Zahl der Suchläufe. Bei zwei gleich plausiblen Treffern soll der Ablauf mit einer Rückfrage enden."],
+      ["Gegen einen einfachen Ablauf testen","Stelle eine Auswahl aus eindeutigen Fällen, Duplikaten und fehlenden Nummern zusammen. Vergleiche beide Verfahren an denselben Fällen. Miss neben der Trefferquote auch unnötige Rückfragen, Bearbeitungszeit und falsche Zuordnungen. Eine einzige falsch verbuchte Rechnung kann viele eingesparte Minuten aufwiegen."]],
+    "links":["was-ist-ein-ki-agent","agenten-architekturen","function-calling-praxis","sicherheit-fuer-agenten-systeme"],
+    "source":["Building effective agents · Anthropic","https://www.anthropic.com/engineering/building-effective-agents"]
+  },
+  {
+    "slug":"rag","cover":"lupe","alt":"Eine Lupe vergrößert das Druckraster eines Buchs.","name":"RAG & Suche","image":4,
+    "title":"Wie KI die richtige Textstelle findet",
+    "intro":"Die passende PDF liegt im Archiv. Warum fehlt ausgerechnet die entscheidende Fußnote in der Antwort? Eine Spurensuche vom Dokument bis zum Zitat.",
+    "answer":"Retrieval-Augmented Generation (RAG) kombiniert eine Suche in Dokumenten mit einem Sprachmodell. Die Suche liefert Textstellen. Das Modell formuliert daraus eine Antwort. Ob sie stimmt, lässt sich an der Originalstelle prüfen.",
+    "sections":[
+      ["Mit einer bekannten Antwort anfangen","Wähle zehn Fragen, deren Antwort du im Original markieren kannst. Beispielhaft gilt in einem Handbuch eine Rückgabefrist von 30 Tagen, für Sonderanfertigungen jedoch eine Ausnahme. Nimm beide Stellen in die Musterlösung auf. Eine Suche nur nach der Zahl würde den wichtigsten Teil übersehen."],
+      ["Die Suche getrennt bewerten","Lass zunächst nur die fünf besten Textausschnitte anzeigen. Fehlt die Ausnahme, prüfe, ob sie beim Auslesen der PDF verloren ging oder in einem anderen Abschnitt steckt. Bewahre Überschrift, Seitenzahl und Dokumentversion zusammen mit jedem Ausschnitt auf. So lässt sich auch ein veralteter Treffer erkennen."],
+      ["Den Gegenbeweis suchen","Gib dem Modell jetzt die gefundenen Passagen und verlange für jede Frist ein wörtliches Zitat. Entferne die Passage zur Ausnahme und stelle dieselbe Frage erneut. Wenn die Antwort uneingeschränkt bei 30 Tagen bleibt, fehlt ein Hinweis auf die unvollständige Quellenlage."]],
+    "links":["rag-oder-langer-kontext","rag-selbst-bauen","embeddings-verstehen","quellen-pruefen-zitieren"],
+    "source":["Retrieval-Augmented Generation · Lewis et al.","https://arxiv.org/abs/2005.11401"]
+  },
+  {
+    "slug":"ki-kosten","cover":"prozessor","alt":"Ein Prozessor über seinen einzelnen Schichten.","name":"KI-Kosten","image":3,
+    "title":"Was eine brauchbare KI-Antwort kostet",
+    "intro":"Der Preis pro Million Token verrät wenig über die Kosten eines fertigen Berichts. Eine Beispielrechnung macht Wiederholungen und Nacharbeit sichtbar.",
+    "answer":"Teile die gesamten Kosten eines Testlaufs durch die Anzahl der akzeptierten Ergebnisse. Berücksichtige alle Versuche, Werkzeugaufrufe und die Zeit für manuelle Korrekturen.",
+    "sections":[
+      ["Die Einheit festlegen","Ein Team möchte 100 Produkttexte erstellen. Ein Text zählt, wenn alle Pflichtangaben enthalten sind und der Preis mit der Ausgangstabelle übereinstimmt. Diese Regel gehört vor dem Test ins Protokoll. Sonst kann die billigste Variante gewinnen, obwohl ihre Entwürfe häufiger im Papierkorb landen."],
+      ["Zwei Angebote durchrechnen","Im Rechenbeispiel kostet Lauf A insgesamt 12 Euro und liefert 60 verwendbare Texte. Das sind 20 Cent pro Text. Lauf B kostet 15 Euro und liefert 90 Texte. Das ergibt rund 17 Cent pro Text. Alle Zahlen sind fiktiv. Die drei Euro Mehrkosten verändern das Ergebnis pro verwendbarem Text zugunsten von B."],
+      ["Die Arbeitszeit einpreisen","Braucht die Prüfung von B insgesamt 30 Minuten bei einem angenommenen Stundensatz von 40 Euro, kommen 20 Euro hinzu. Damit kostet ein akzeptierter Text rund 39 Cent. Erst wenn die Prüfzeit von A ebenfalls vorliegt, kannst du beide Varianten vollständig vergleichen."]],
+    "links":["llm-kostenrechner","kosten-pro-aufgabe-messen","tokens-und-kosten","api-preise-vergleichen"]
+  },
+  {
+    "slug":"benchmarks","cover":"tempo","alt":"Eine mechanische Stoppuhr mit gezeichneten Bewegungslinien.","name":"Benchmarks","image":7,
+    "title":"Wie man KI-Benchmarks liest",
+    "intro":"Ein Vorsprung von zwei Punkten kann an der Auswahl der Aufgaben liegen. Drei Fragen helfen beim Lesen einer Rangliste.",
+    "answer":"Ein KI-Benchmark misst die Leistung in einer definierten Testsituation. Aussagekräftig ist ein Vergleich, wenn Aufgaben, erlaubte Hilfsmittel, Zahl der Versuche und Auswertung zusammenpassen.",
+    "sections":[
+      ["Welche Aufgaben zählen?","Angenommen, ein Test enthält 90 leichte und zehn schwierige Fälle. Wer die leichten löst und die schwierigen verfehlt, erreicht 90 Prozent. Für ein Team, das gerade die schwierigen Fälle automatisieren will, ist die Teilwertung wichtiger. Suche nach Ergebnissen je Aufgabengruppe."],
+      ["Wie viele Versuche waren erlaubt?","Ein Treffer in fünf Anläufen beantwortet eine andere Frage als ein Treffer beim ersten Versuch. Prüfe, wer das richtige Resultat auswählt. Ein automatisch ausführbarer Softwaretest kann Kandidaten kontrollieren. Für die Qualität einer Zusammenfassung braucht es dafür eigene Kriterien."],
+      ["Was bedeutet der Abstand?","Bei 50 gleich gewichteten Ja-Nein-Aufgaben verändert ein einziger Treffer die Wertung um zwei Prozentpunkte. Vergleiche die konkreten Fehler beider Modelle. Oft erklärt ein Blick auf die Aufgaben, bei denen sie unterschiedlich abschneiden, mehr als der Gesamtplatz."]],
+    "links":["benchmarks","hersteller-benchmarks-vergleichbarkeit-analyse","modelle-und-agenten-evaluieren","evals-statt-bauchgefuehl"],
+    "source":["Holistic Evaluation of Language Models · Stanford CRFM","https://crfm.stanford.edu/helm/"]
+  },
+  {
+    "slug":"multimodal","cover":"klang","alt":"Ein Ohr aus Marmor in konzentrischen Schallwellen.","name":"Bild & Audio","image":8,
+    "title":"Wie gut sieht und hört ein KI-Modell?",
+    "intro":"Ein Bildschirmmitschnitt, ein Gespräch und ein winziger Preis im Bild. So prüfst du, welche Spur ein multimodales Modell tatsächlich nutzt.",
+    "answer":"Multimodale Modelle verarbeiten mehrere Medienarten. Ein Test mit getrennten und anschließend kombinierten Spuren zeigt, aus welcher Quelle eine Antwort stammen kann.",
+    "sections":[
+      ["Eine Szene vorbereiten","Nimm einen kurzen Testclip mit erfundenen Daten auf. Auf dem Bildschirm steht ein Preis von 19 Euro, im gesprochenen Kommentar fallen 29 Euro. Schreibe beide Werte mit Zeitmarken auf. Frage ausdrücklich nach dem eingeblendeten und dem genannten Preis."],
+      ["Die Spuren trennen","Teste zuerst das Standbild. Spiele danach nur den Ton ein, sofern das Werkzeug das unterstützt. Zeige zum Schluss den vollständigen Clip in einem neuen Durchlauf. Falls das Modell eine Zahl vertauscht, weißt du jetzt, ob bereits das Lesen oder Hören Schwierigkeiten bereitet hat."],
+      ["Den Widerspruch erhalten","Ein brauchbares Protokoll nennt beide Werte und ordnet sie der jeweiligen Spur zu. Eine flüssige Zusammenfassung mit nur einer Zahl verdeckt den Konflikt. Wiederhole den Versuch mit kleinerer Schrift und mit einem kürzeren Einblender. Verändere immer nur eine Bedingung pro Lauf."]],
+    "links":["multimodale-modelle","bildverstaendnis-praxis","audio-sprach-ki","video-ki"]
+  }
+]

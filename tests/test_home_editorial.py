@@ -9,5 +9,12 @@ class EditorialTests(unittest.TestCase):
  def test_legacy_records(self):
   d=json.loads((ROOT/'content/home-legacy.json').read_text());self.assertEqual(len(d),6);self.assertEqual(len({x['slug'] for x in d}),6)
  def test_home_has_no_analysis_table(self):
-  text=(ROOT/'index.html').read_text();self.assertNotIn('id="articles"',text);self.assertEqual(text.count('class="hv-card"'),3);expected=len(list((ROOT/'content/articles').glob('*.json')))+len(json.loads((ROOT/'content/home-legacy.json').read_text()));self.assertEqual(text.count('data-topic='),expected);self.assertIn(str(expected)+' Beiträge',text)
+  text=(ROOT/'index.html').read_text(encoding='utf8')
+  self.assertNotIn('id="articles"',text)
+  self.assertEqual(text.count('class="lead-story"'),1)
+  self.assertEqual(text.count('class="stamp"'),m.FEATURED)
+  self.assertEqual(text.count('data-topic='),m.PAGE_SIZE)
+  records=json.loads((ROOT/'thema/archiv/index.json').read_text(encoding='utf8'))
+  self.assertEqual(len([c for c in records if c['topic']=='Dossier']),6)
+  self.assertTrue(all('/'+row['slug'] in text for row in records[:m.PAGE_SIZE]))
 if __name__=='__main__':unittest.main()

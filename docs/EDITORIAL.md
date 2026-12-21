@@ -1,10 +1,12 @@
 # Editorial pipeline (kifachblatt.de)
 
+The [German block reference](ARTIKEL.md) and [working example](beispiel.json) cover charts, columns, diagrams, multimedia, captions and manual ad slots. The optional `thumbnail` path points to a separate local image for editorial cards. See the [art direction guide](THUMBNAILS.md).
+
 Articles are JSON files in `content/articles/<slug>.json`, hero images in `content/images/<slug>.jpg`
 (1600x900 JPEG, max 350 KB, "KI-generiert" burned into the pixels for AI images).
 
 Build: `python3 tools/build.py` (stdlib only). It validates every article, then writes
-`<slug>.html`, `thema/<section>.html`, `redaktion.html`, `assets/articles/*`, the article table in
+`<slug>.html`, `thema/<section>.html`, `redaktion.html`, `assets/articles/*`, the magazine grid in
 `index.html`, `sitemap.xml` (incl. image entries, namespace sitemap-image/1.1), `news-sitemap.xml`
 (articles of the last 48 h, news and analysis only), `feed.xml`, `llms.txt` and `robots.txt`.
 It also builds the site search: `suche.html` plus `search-index.json` (all articles incl. the hand-written

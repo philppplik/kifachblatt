@@ -47,6 +47,9 @@ def _article(text):
         return orig, False
     body = text[start:end]
     spots = [m.end() for m in re.finditer(r'</p>', body) if _NEXT_OK.match(body, m.end())]
+    # Manual placements survive every build and suppress automatic inline slots.
+    if ' data-manual' in body:
+        spots = []
     n = len(spots)
     picks = []
     if n >= 4:

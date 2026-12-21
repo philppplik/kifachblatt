@@ -14,7 +14,7 @@
   function reset(){
     if(cover) cover.classList.remove('hc-filtered');
     if(pager) pager.hidden=false;
-    empty.hidden=true;title.textContent='Weitere Analysen';status.textContent='';target.replaceChildren(...initial);
+    empty.hidden=true;title.textContent='Im Magazin';status.textContent='';target.replaceChildren(...initial);
   }
   function elem(tag, cls, text){
     const node=document.createElement(tag);
@@ -24,19 +24,19 @@
   }
   function card(a){
     const row=elem('article','hc-card');
-    const link=elem('a','hc-media');
-    const href='/'+encodeURIComponent(a.slug);
-    link.href=href;link.tabIndex=-1;link.setAttribute('aria-hidden','true');
-    if(/^\/assets\/[a-zA-Z0-9/_-]+\.(?:jpg|png|webp)$/.test(a.image)){
-      const img=elem('img');img.src=a.image;img.alt=a.alt||'';img.width=800;img.height=450;
-      img.loading='lazy';img.decoding='async';link.append(img);
+    const link=elem('a'), media=elem('div','hc-media');
+    link.href='/'+a.slug.split('/').map(encodeURIComponent).join('/');
+    if(/^\/assets\/[a-zA-Z0-9/_-]+\.(?:jpg|jpeg|png|avif|webp)$/.test(a.image)){
+      const img=elem('img');img.src=a.image;img.alt='';img.width=800;img.height=450;
+      img.loading='lazy';img.decoding='async';media.append(img);
     }else{
-      const abstract=elem('div','hc-abstract');abstract.append(elem('span','',a.topic),elem('b','',a.initial||'KI'));link.append(abstract);
+      media.append(elem('span','hc-abstract',a.initial||'KI'));
     }
     const copy=elem('div','hc-copy'), meta=elem('div','hc-meta');
     meta.append(elem('span','',a.topic),elem('span','',a.date));
-    const headline=elem('h3'), textlink=elem('a','',a.title);textlink.href=href;headline.append(textlink);
-    copy.append(meta,headline);row.append(link,copy);return row;
+    copy.append(meta,elem('h3','',a.title));
+    link.append(media,copy);
+    row.append(link,elem('p','',a.dek));return row;
   }
   async function update(){
     const now=++seq, q=input.value.trim().toLocaleLowerCase('de'), t=topic.value;
