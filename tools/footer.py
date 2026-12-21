@@ -15,7 +15,7 @@ def render(port, year):
         links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', port.group(0))
         p = '<div><h4>Verzeichnis</h4>' + ''.join('<a href="%s">%s</a>' % l for l in links) + '</div>'
     return ('<footer class="kfbf" data-portrait-footer-done><div class="wrap"><div class="kfbf-top"><div class="kfbf-brand">'
-        '<a class="kfbf-logo" href="/"><img class="logo-mark" src="/assets/logo-mark-white.svg" alt="" width="22" height="22">KI<span>·</span>Fachblatt</a>'
+        '<a class="kfbf-logo" href="/"><img class="logo-mark" src="/assets/logo-mark-white.svg" alt="" width="22" height="22">KIFachblatt</a>'
         '<p>Einordnen statt Hype. Ein deutschsprachiges Fachmagazin über künstliche Intelligenz, von Philipp Paulik.</p></div>'
         '<div class="kfbf-cols">'
         '<div><h4>Lesen</h4><a href="/glossar">Glossar</a><a href="/llm-kostenrechner">LLM-Kostenrechner</a><a href="/berichte">KI-Tagesbericht (PDF)</a><a href="/feed.xml">RSS-Feed</a><a href="/api/">API-Dokumentation</a><a href="/llms.txt">llms.txt</a></div>'

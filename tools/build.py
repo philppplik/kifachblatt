@@ -666,3 +666,8 @@ if __name__ == '__main__':
         ads_slots.main('.')
     except Exception as _e:
         print('ads slots skipped:', _e)
+
+# Normalize the brand after all static and generated pages have been rendered.
+if __name__ == '__main__':
+    from wordmark import main as normalize_wordmark
+    normalize_wordmark('.')
