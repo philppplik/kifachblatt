@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
 
-from search_rss import FEEDS, install, parse, refresh
+from search_rss import FEEDS, NEWS_FEEDS, index_docs, install, news_section, parse, refresh
 
 NOW = 1797836400  # 2026-12-21 07:00 UTC
 GOOD_URL = 'https://intelligenz-welt.de/artikel/test/'
@@ -28,6 +28,16 @@ class TitleOnlyFeedTest(TestCase):
         self.assertEqual(rows[0]['u'], GOOD_URL)
         self.assertEqual(rows[0]['t'], '<em>A&B</em>')
         self.assertEqual(set(rows[0]), {'u', 't', 'ts'})
+
+    def test_news_prioritizes_iw_and_keeps_new_sources_out_of_search(self):
+        feeds = {key: [{'u': f'https://{host}{prefix}{i}', 't': f'{name} {i}', 'ts': NOW - i}
+                        for i in range(10)] for key, (name, _, host, prefix) in NEWS_FEEDS.items()}
+        html = news_section(feeds)
+        self.assertEqual(html.count('rel="external"'), 14)
+        self.assertLess(html.index('Intelligenz Welt'), html.index('Berkeley AI Research'))
+        self.assertEqual(html.count('/assets/search-rss/iw.png'), 6)
+        self.assertEqual(html.count('/assets/search-rss/apple.png'), 2)
+        self.assertEqual({row['k'] for row in index_docs(feeds)}, {f[0] for f in FEEDS.values()})
 
     def test_feed_dtd_is_not_allowed(self):
         with self.assertRaises(ValueError):

@@ -15,6 +15,13 @@ FEEDS = {
     'hf': ('Hugging Face Blog', 'https://huggingface.co/blog/feed.xml', 'huggingface.co', '/blog/'),
     'pytorch': ('PyTorch Blog', 'https://pytorch.org/feed/', 'pytorch.org', '/blog/'),
 }
+# The News page adds research sources without changing search or the homepage.
+NEWS_ONLY = {
+    'bair': ('Berkeley AI Research', 'https://bair.berkeley.edu/blog/feed.xml', 'bair.berkeley.edu', '/blog/'),
+    'apple': ('Apple Machine Learning Research', 'https://machinelearning.apple.com/rss.xml',
+              'machinelearning.apple.com', '/research/'),
+}
+NEWS_FEEDS = {**FEEDS, **NEWS_ONLY}
 LIMIT = 24
 MAX_BYTES = 2_000_000
 MAX_AGE = 45 * 86400
@@ -42,7 +49,7 @@ def download(url):
 
 
 def clean_rows(rows, key, now):
-    _, _, host, prefix = FEEDS[key]
+    _, _, host, prefix = NEWS_FEEDS[key]
     good = {}
     for row in rows:
         if not isinstance(row, dict):
@@ -93,7 +100,7 @@ def refresh(root, now, fetch=download):
 
     def get(key):
         try:
-            rows = parse(fetch(FEEDS[key][1]), key, now)
+            rows = parse(fetch(NEWS_FEEDS[key][1]), key, now)
             if rows:
                 return key, rows
         except (OSError, URLError, ValueError, ET.ParseError) as exc:
@@ -101,28 +108,46 @@ def refresh(root, now, fetch=download):
         cached = previous.get(key)
         return key, clean_rows(cached if isinstance(cached, list) else [], key, now)
 
-    with ThreadPoolExecutor(max_workers=len(FEEDS)) as pool:
-        feeds = dict(pool.map(get, FEEDS))
+    with ThreadPoolExecutor(max_workers=len(NEWS_FEEDS)) as pool:
+        feeds = dict(pool.map(get, NEWS_FEEDS))
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(feeds, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     return feeds
 
 
 def index_docs(feeds):
-    return [{**r, 'ext': True, 'k': FEEDS[key][0], 'i': f'/assets/search-rss/{key}.png'}
+    return [{**r, 'ext': True, 'k': NEWS_FEEDS[key][0], 'i': f'/assets/search-rss/{key}.png'}
             for key in FEEDS for r in feeds.get(key, [])]
 
 
+def favicon(key):
+    return (f'<img class="kfb-rss-icon" src="/assets/search-rss/{key}.png" '
+            'width="22" height="22" alt="" loading="lazy" decoding="async">')
+
+
+def source_box(key, rows, featured=False):
+    label = NEWS_FEEDS[key][0]
+    icon = favicon(key)
+    links = ''.join(f'<li><a rel="external" href="{escape(r["u"], quote=True)}">{icon}'
+                    f'<span>{escape(r["t"])}<span aria-hidden="true">&nbsp;↗</span></span></a></li>' for r in rows)
+    classes = 'kfb-rss-source' + (' kfb-news-rss-lead' if featured else '')
+    return f'<div class="{classes}"><h3>{escape(label)}</h3><ul>{links}</ul></div>'
+
+
+def news_section(feeds):
+    order = ('iw', 'bair', 'apple', 'hf', 'pytorch')
+    boxes = [source_box(key, feeds[key][:(6 if key == 'iw' else 2)], featured=key == 'iw')
+             for key in order if feeds.get(key)]
+    if not boxes:
+        return ''
+    return ('<section class="kfb-rss kfb-news-rss" aria-labelledby="kfb-news-rss-title">'
+            '<h2 id="kfb-news-rss-title">Aktuell aus den RSS-Quellen</h2>'
+            '<p>Externe Meldungen und Analysen zur KI. Die Titel verlinken direkt zum Original.</p>'
+            '<div class="kfb-rss-grid">' + ''.join(boxes) + '</div></section>')
+
+
 def shelf(feeds, homepage=False):
-    groups = []
-    for key, (label, _, _, _) in FEEDS.items():
-        rows = feeds.get(key, [])[:2]
-        if not rows:
-            continue
-        icon = f'<img class="kfb-rss-icon" src="/assets/search-rss/{key}.png" width="22" height="22" alt="" loading="lazy" decoding="async">'
-        links = ''.join(f'<li><a rel="external" href="{escape(r["u"], quote=True)}">{icon}'
-                        f'<span>{escape(r["t"])}<span aria-hidden="true">&nbsp;↗</span></span></a></li>' for r in rows)
-        groups.append(f'<div class="kfb-rss-source"><h3>{escape(label)}</h3><ul>{links}</ul></div>')
+    groups = [source_box(key, feeds[key][:2]) for key in FEEDS if feeds.get(key)]
     if not groups:
         return ''
     title = 'Weitere Analysen' if homepage else 'Aus externen RSS-Quellen'

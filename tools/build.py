@@ -631,11 +631,12 @@ if __name__ == '__main__':
     render_modell_atlas('.')
     import footer; footer.main('.')
     from news_pages import build as build_news_pages
-    build_news_pages()
+    with open('data/search-rss.json', encoding='utf-8') as rss_cache:
+        rss_feeds = json.load(rss_cache)
+    build_news_pages(rss_feeds)
     from search_focus import install as install_search_focus
     print('Search recommendations:', install_search_focus('.', arts, now))
-    with open('data/search-rss.json', encoding='utf-8') as _rss:
-        search_rss.install('.', json.load(_rss))
+    search_rss.install('.', rss_feeds)
     # Final isolated pass: advertising pages, consent UI and activation gates (no third-party code by default).
     import subprocess, sys
     subprocess.check_call([sys.executable, str(__import__('pathlib').Path(__file__).with_name('monetization.py')), '.'])
