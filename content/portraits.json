@@ -2,6 +2,56 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "ideogram-layerize-202612-direct": {
+      "title": "Layerize 4.6: direkte API-Referenz",
+      "url": "https://developer.ideogram.ai/api-reference/images/layerize/ideogram-4-6",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-models": {
+      "title": "Offizieller Modell- und Routenvergleich",
+      "url": "https://developer.ideogram.ai/ideogram-api/models",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-falcost": {
+      "title": "Layerize: Modell und Preisformel",
+      "url": "https://fal.ai/models/ideogram/v4.6/layerize",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-falapi": {
+      "title": "Layerize: Parameter und geordnete Ausgabe",
+      "url": "https://fal.ai/models/ideogram/v4.6/layerize/api",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-run": {
+      "title": "Layerize: Preis, Abrechnungsgrenze und Ausgabe",
+      "url": "https://runware.ai/docs/models/ideogram-4-6-layerize",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-price": {
+      "title": "Direktpreisliste: ältere Text-Route",
+      "url": "https://ideogram.ai/pricing/",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-changelog": {
+      "title": "Changelog: Runware-Start vom 22. Dezember",
+      "url": "https://runware.ai/docs/changelog",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-announcement": {
+      "title": "Bericht über die Ideogram-Ankündigung",
+      "url": "https://aped.fi/app/news/ideogram-launches-layerize-image-editing-in-its-app-api-and-partner-platforms-evt_59aa0e45ebc1476253eaf1ba4840bd29",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-quote": {
+      "title": "PriceQuote: Schätzung, Abrechnung und Preisbindung",
+      "url": "https://developer.ideogram.ai/ideogram-api/price-quotes",
+      "accessed": "2026-12-23"
+    },
+    "ideogram-layerize-202612-profile": {
+      "title": "Unternehmensprofil von Ideogram",
+      "url": "https://ideogram.ai/features/about/",
+      "accessed": "2026-12-23"
+    },
     "apple-flito-202612-paper": {
       "title": "FLiTo: Fachpapier mit Tabelle 1",
       "url": "https://arxiv.org/html/2612.29504v1",
@@ -2925,6 +2975,38 @@
   },
   "companies": [
     {
+      "slug": "ideogram",
+      "name": "Ideogram",
+      "initials": "I",
+      "summary": "Ideogram entwickelt Modelle für Bilder und Videos, Anwendungen zur Bildbearbeitung und eine Entwickler-API.",
+      "detail": "Die Firma wurde 2023 gegründet und nennt Toronto als Hauptsitz. Ihr Entwicklerangebot unterscheidet allgemeine Bildgenerierung und Spezialrouten wie Layerize.",
+      "limits": "Ideogram 4.6, der ältere Text-Layerize-Pfad und die neue Bildzerlegung sind unterschiedliche API-Angebote. Partnerpreise sind nicht automatisch Direktpreise.",
+      "published": "2026-12-23",
+      "checked": "2026-12-23",
+      "sources": [
+        "ideogram-layerize-202612-profile",
+        "ideogram-layerize-202612-models",
+        "ideogram-layerize-202612-direct"
+      ],
+      "facts": [
+        {
+          "label": "Gründung",
+          "value": "2023",
+          "source": "ideogram-layerize-202612-profile"
+        },
+        {
+          "label": "Hauptsitz",
+          "value": "Toronto",
+          "source": "ideogram-layerize-202612-profile"
+        },
+        {
+          "label": "API-Spezialroute",
+          "value": "Layerize 4.6 zur Bildzerlegung",
+          "source": "ideogram-layerize-202612-direct"
+        }
+      ]
+    },
+    {
       "slug": "apple",
       "name": "Apple",
       "initials": "A",
@@ -5524,6 +5606,93 @@
     }
   ],
   "models": [
+    {
+      "slug": "ideogram-4-6-layerize",
+      "name": "Ideogram 4.6 Layerize",
+      "company": "ideogram",
+      "initials": "L",
+      "summary": "Ideogram 4.6 Layerize trennt ein fertiges Bild in einen rekonstruierten Hintergrund, transparente Objekte und auf Wunsch bearbeitbaren Text. Dafür gibt es eine eigene API-Route.",
+      "detail": "Die direkte API gibt die Ebenen in Zeichenreihenfolge mit Koordinaten zurück. Im Standard bleibt Text im Bild. Nicht rekonstruierbarer Text bleibt auch bei aktivierter Textoption eine Bildebene.",
+      "access": "Eigene Ideogram-Route sowie separate dokumentierte Partnerzugänge bei fal und Runware. fal nennt 1K und 2K; allgemeine 4K-Erzeugung mit Ideogram 4.6 ist keine Eigenschaft dieses Layerize-Endpunkts.",
+      "license": "Die geprüften Quellen dokumentieren API-Zugänge, keine veröffentlichte Gewichtslizenz für Layerize 4.6.",
+      "limits": "Eine neue Hintergrundfläche ersetzt verdeckte Pixel, sie stellt deren Original nicht wieder her. Bearbeitbarer Text und SVG-Links sind nicht für jedes Element garantiert. Kein eigener API-Aufruf.",
+      "published": "2026-12-23",
+      "checked": "2026-12-23",
+      "sources": [
+        "ideogram-layerize-202612-direct",
+        "ideogram-layerize-202612-models",
+        "ideogram-layerize-202612-falcost",
+        "ideogram-layerize-202612-falapi",
+        "ideogram-layerize-202612-run",
+        "ideogram-layerize-202612-price",
+        "ideogram-layerize-202612-changelog",
+        "ideogram-layerize-202612-announcement",
+        "ideogram-layerize-202612-quote"
+      ],
+      "facts": [
+        {
+          "label": "Direkte Route",
+          "value": "POST /v2/design/layerize/ideogram-4-6",
+          "source": "ideogram-layerize-202612-direct"
+        },
+        {
+          "label": "fal-ID",
+          "value": "ideogram/v4.6/layerize",
+          "source": "ideogram-layerize-202612-falcost"
+        },
+        {
+          "label": "Runware-ID",
+          "value": "ideogram:4.6@layerize",
+          "source": "ideogram-layerize-202612-run"
+        },
+        {
+          "label": "fal-Auflösung",
+          "value": "1K oder 2K",
+          "source": "ideogram-layerize-202612-falapi"
+        },
+        {
+          "label": "Runware-Ebenen",
+          "value": "Bis zu 130 zurückgegeben; höchstens 30 abrechenbar",
+          "source": "ideogram-layerize-202612-run"
+        }
+      ],
+      "rich_model": {
+        "name": "Ideogram 4.6 Layerize",
+        "api": "POST /v2/design/layerize/ideogram-4-6",
+        "url": "https://developer.ideogram.ai/api-reference/images/layerize/ideogram-4-6",
+        "source": "ideogram-layerize-202612-direct",
+        "date": "2026-12-22",
+        "checked": "2026-12-23",
+        "headline": "Ein flaches Bild in getrennte Ebenen zerlegen",
+        "answer": "Ideogram 4.6 Layerize trennt ein fertiges Bild in einen rekonstruierten Hintergrund, transparente Objekte und auf Wunsch bearbeitbaren Text. Dafür gibt es eine eigene API-Route.",
+        "technical": "Die direkte API gibt die Ebenen in Zeichenreihenfolge mit Koordinaten zurück. Im Standard bleibt Text im Bild. Nicht rekonstruierbarer Text bleibt auch bei aktivierter Textoption eine Bildebene.",
+        "practical": "Eine neue Hintergrundfläche ersetzt verdeckte Pixel, sie stellt deren Original nicht wieder her. Bearbeitbarer Text und SVG-Links sind nicht für jedes Element garantiert. Kein eigener API-Aufruf.",
+        "sections": [
+          [
+            "Was kostet die Zerlegung?",
+            "fal und Runware nennen 0,04 USD pro Bild inklusive Hintergrund plus 0,03 USD pro abrechenbarer Vordergrundebene. Nur Runware dokumentiert hier bis zu 130 zurückgegebene und höchstens 30 abrechenbare Ebenen. Ideogram direkt: Preisauskunft per dry_run, kein bestätigter Listenpreis für die Route."
+          ],
+          [
+            "Welche Zugänge sind dokumentiert?",
+            "Eigene Ideogram-Route sowie separate dokumentierte Partnerzugänge bei fal und Runware. fal nennt 1K und 2K; allgemeine 4K-Erzeugung mit Ideogram 4.6 ist keine Eigenschaft dieses Layerize-Endpunkts."
+          ],
+          [
+            "Was ist zum Start belegt?",
+            "Runware datiert den Start seiner Integration auf den 22. Dezember 2026. Ein Bericht über die Ideogram-Ankündigung trägt denselben Tag. Dokumentation und Partnerpreise waren am 23. Dezember überprüfbar. Die genaue Aktivierungszeit ist nicht bestätigt."
+          ]
+        ],
+        "faq": [
+          [
+            "Ist Layerize die 4K-Bildgenerierung von Ideogram 4.6?",
+            "Nein. Die Zerlegung hat eine eigene Route. fal nennt 1K und 2K."
+          ],
+          [
+            "Ist jede erkannte Schrift frei bearbeitbar?",
+            "Nein. Bearbeitbarer Text ist optional; nicht rekonstruierbarer Text bleibt in einer Bildebene."
+          ]
+        ]
+      }
+    },
     {
       "slug": "apple-flito",
       "name": "Apple FLiTo",

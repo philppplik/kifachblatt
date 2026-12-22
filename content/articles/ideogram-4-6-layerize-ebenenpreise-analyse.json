@@ -1,0 +1,151 @@
+{
+  "slug": "ideogram-4-6-layerize-ebenenpreise-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Ideogram 4.6 Layerize: Was die Ebenen kosten",
+  "dek": "Bei fal und Runware wächst der Preis von Layerize mit der Zahl der berechneten Ebenen. Ideogram weist für die direkte API keinen Listenpreis aus.",
+  "published": "2026-12-23T00:19:56+01:00",
+  "modified": "2026-12-23T00:19:56+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ideogram",
+    "API-Preise",
+    "Bildbearbeitung",
+    "Layerize"
+  ],
+  "key_takeaways": [
+    "fal und Runware nennen 0,04 US-Dollar pro Bild plus 0,03 US-Dollar je berechneter Vordergrundebene.",
+    "Nur Runware dokumentiert die Grenze von 30 abgerechneten Vordergrundebenen.",
+    "Der ältere Ideogram-Texttarif von 0,09 US-Dollar gilt nicht für die neue 4.6-Route."
+  ],
+  "hero": {
+    "alt": "Ein mechanischer Handzähler mit angedeuteter Hebelbewegung vor blauem Grund.",
+    "caption": "Der Handzähler steht für die Abrechnung nach Vordergrundebenen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei fal und Runware kostet Ideogram 4.6 Layerize laut Liste 0,04 US-Dollar pro Eingabebild inklusive Hintergrund, plus 0,03 US-Dollar pro berechneter Vordergrundebene. Runware begrenzt die Abrechnung auf 30 Vordergrundebenen, nicht die Ausgabe. Ideograms Direkt-API dokumentiert eine Preisauskunft per Trockenlauf; ein eigener Listenpreis für die neue Route ist nicht bestätigt. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die neue Layerize-Route zerlegt ein bereits flaches Motiv in Bildteile, statt ein neues Motiv aus Text zu erzeugen. Für die Rechnung ist das die entscheidende Unterscheidung: Ein einziges Eingabebild kann mehrere separat tarifierte Ebenen hervorbringen. Wer kalkuliert, sollte nicht mit dem Einstiegspreis allein rechnen, sondern mit einer für die eigenen Motive plausiblen Zahl an gelieferten Vordergrundebenen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die gleiche Basisformel abdeckt"
+    },
+    {
+      "t": "p",
+      "x": "Bei fal ist der rekonstruierte Hintergrund im Grundpreis enthalten. Der Aufschlag von 0,03 US-Dollar gilt für jede gelieferte Vordergrundebene; die dokumentierten Auflösungsstufen 1K und 2K haben dort denselben Preis. Ein Hintergrund plus drei Vordergrundebenen kostet laut Beispiel 0,13 US-Dollar. Zehn berechnete Vordergrundebenen ergeben nach derselben Formel 0,34 US-Dollar. Das sind die Beträge für einen Durchlauf mit genau diesen Ergebnissen. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Ebenen",
+        "USD"
+      ],
+      "rows": [
+        [
+          "1",
+          "0,07"
+        ],
+        [
+          "3",
+          "0,13"
+        ],
+        [
+          "10",
+          "0,34"
+        ]
+      ],
+      "caption": "USD je Eingabebild bei fal und Runware. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Runware nennt dieselben Sätze, rechnet aber höchstens 30 Vordergrundebenen pro Anfrage ab. Damit ergibt sich dort nach der veröffentlichten Formel ein Höchstbetrag von 0,94 US-Dollar für die beschriebenen Bild- und Ebenenpositionen eines Auftrags. Runware dokumentiert davon getrennt bis zu 130 zurückgegebene Ebenen. Diese beiden Grenzen gehören zu Runware; für fal oder Ideograms direkte Route lassen sie sich nicht aus der Runware-Dokumentation ableiten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum eine sichtbare Ebene nicht immer einer berechneten entspricht"
+    },
+    {
+      "t": "p",
+      "x": "Runware dokumentiert eine Besonderheit für bearbeitbaren Text: Textzeilen können als einzelne SVG-Ebenen zurückkommen, während ein Block mit mehreren Zeilen als eine Ebene berechnet wird. Wer die Rückgabe zählt und jede Zeile mit dem Aufschlag multipliziert, kann daher trotz der richtigen Basisformel falsch kalkulieren. Diese Gruppierungsregel ist bei Runware belegt, nicht als allgemeine Eigenschaft von Layerize über alle Zugangspunkte hinweg. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Layerzahl kann laut Runware zudem bei zwei Aufrufen mit demselben Bild unterschiedlich sein. Ein Prompt kann die Zerlegung auf die benötigten Motive eingrenzen. Das kann für eine Retusche reichen, gibt aber keinen garantierten Preis vor. Wenn die Aufgabe beispielsweise nur darin besteht, einen Schuh im Poster zu verschieben, ist es sinnvoller, zunächst nur diesen Schuh mit seinem Schatten zu verlangen als jedes sichtbare Detail. Bei einer vorhandenen Transparenz warnt Runware allerdings, dass nicht benannte Teile bei leerem Rückgabehintergrund fehlen können. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Ideogram selbst ausweist"
+    },
+    {
+      "t": "p",
+      "x": "Die geprüfte Direktpreisliste führt 0,09 US-Dollar beim älteren Textpfad für Ideogram 3 auf. Dieser Betrag gilt nicht für die neue 4.6-Zerlegung. Ideograms neue Route unterstützt stattdessen `dry_run`: Laut Dokumentation prüft und bepreist sie in diesem Modus dieselbe Anfrage, ohne sie auszuführen oder abzurechnen. Der Preisleitfaden unterscheidet exakte Preisauskünfte zu aktuellen Sätzen und Schätzungen nach tatsächlich ermittelter Menge. Auch bei einer exakten Auskunft zählt der Satz bei Annahme des echten Auftrags; das Angebot reserviert keinen Preis. Wir haben keinen solchen Aufruf und keinen kostenpflichtigen Test durchgeführt. [3] [4] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Wer Vergleiche für eine Produktion vorbereitet, sollte pro Oberfläche denselben Motivmix, denselben gewünschten Ausgabeumfang und die gewählte Auflösungsstufe festhalten. Sinnvoll sind getrennte Spalten für geschätzte Kosten, tatsächlich abgerechnete Einheiten und verwertbare Ergebnisse. Bei einem zweiten Durchlauf zählt auch dessen Preis. Ein preisgünstiger erster Schnitt hilft wenig, wenn der Schatten fehlt und mehrere Wiederholungen nötig werden. Diese Stichprobe sollte mit wenigen repräsentativen Dateien starten, bevor hunderte Motive im Stapel verarbeitet werden. [1] [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Kurzformel lässt sich auch auf einen Stapel übertragen, solange die Menge pro Bild feststeht: Hundert Bilder mit je drei berechneten Vordergrundebenen ergeben bei den genannten Partnerpreisen 13 US-Dollar. Das ist ein Rechenbeispiel, kein Paketpreis. Unterschiedliche Motive, Textblöcke und Wiederholungen verändern den Gesamtbetrag. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann die Preise geprüft wurden"
+    },
+    {
+      "t": "p",
+      "x": "Runware führt den Start der Layerize-Integration am 22. Dezember 2026. Am 23. Dezember waren die API-Referenzen und Partnerpreise öffentlich dokumentiert; eine genaue Stunde der Freischaltung folgt daraus nicht. Der Artikel vergleicht die jeweiligen veröffentlichten Tarife, keine Rechnungen aus einer eigenen Nutzung. [1] [2] [5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Layerize: Modell und Preisformel",
+      "publisher": "fal",
+      "url": "https://fal.ai/models/ideogram/v4.6/layerize",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Layerize: Preis, Abrechnungsgrenze und Ausgabe",
+      "publisher": "Runware",
+      "url": "https://runware.ai/docs/models/ideogram-4-6-layerize",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Direktpreisliste: ältere Text-Route",
+      "publisher": "Ideogram",
+      "url": "https://ideogram.ai/pricing/",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Layerize 4.6: direkte API-Referenz",
+      "publisher": "Ideogram",
+      "url": "https://developer.ideogram.ai/api-reference/images/layerize/ideogram-4-6",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Changelog: Runware-Start vom 22. Dezember",
+      "publisher": "Runware",
+      "url": "https://runware.ai/docs/changelog",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "PriceQuote: Schätzung, Abrechnung und Preisbindung",
+      "publisher": "Ideogram",
+      "url": "https://developer.ideogram.ai/ideogram-api/price-quotes",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "related": [
+    "api-preise-vergleichen",
+    "mureka-v9-6-api-stueckpreise-analyse",
+    "fi-1-preview-playground-api-kosten-analyse"
+  ]
+}

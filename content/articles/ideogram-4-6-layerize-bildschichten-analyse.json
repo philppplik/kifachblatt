@@ -1,0 +1,125 @@
+{
+  "slug": "ideogram-4-6-layerize-bildschichten-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Ideogram 4.6 Layerize: Was die Schichten taugen",
+  "dek": "Layerize rendert aus einem flachen Bild transparente Ebenen und ergänzt den Hintergrund. Wo Kanten, Schatten und Schrift eine eigene Prüfung brauchen.",
+  "published": "2026-12-23T00:19:56+01:00",
+  "modified": "2026-12-23T00:19:56+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ideogram",
+    "Bildbearbeitung",
+    "Layerize",
+    "Design"
+  ],
+  "key_takeaways": [
+    "Layerize rekonstruiert den Hintergrund und gibt Objekte auf transparenten Ebenen zurück.",
+    "Editierbare Schrift ist optional und nicht für alle Schriftzüge garantiert.",
+    "fal dokumentiert 1K und 2K. Die 4K-Generierung von Ideogram 4.6 ist eine andere Route."
+  ],
+  "hero": {
+    "alt": "Das Motiv einer Muschel verteilt sich auf drei transparente Scheiben vor korallfarbenem Grund.",
+    "caption": "Die getrennten Scheiben stehen für die Zerlegung eines flachen Motivs in Ebenen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ideogram 4.6 Layerize zerlegt ein flaches Bild in Hintergrund und transparente Objekte. Die direkte API kann erkannten Text auf Wunsch als bearbeitbare Ebene zurückgeben. Verdeckt die Vorlage Teile des Hintergrunds, muss das Modell sie ergänzen. Wer das Ergebnis weiterbearbeiten will, sollte deshalb Kanten, Schatten und Schrift prüfen, statt die Ebenen mit der Originaldatei gleichzusetzen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein fertiges Plakat ist für die meisten Bearbeitungen ein einzelnes Rasterbild. Soll ein Fahrrad daraus heraus, müssten in einem Bildeditor seine Kanten markiert und die verdeckte Fläche dahinter ergänzt werden. Layerize versucht beides: Es liefert einen rekonstruierten Hintergrund und einzelne Ebenen, die sich auf einer Leinwand an ihren jeweiligen Positionen zusammensetzen lassen. Das richtet sich an die Weiterarbeit an einem vorhandenen Motiv, nicht an die Erzeugung eines neuen Bildes mit dem allgemeinen Ideogram 4.6. Beide haben eigene API-Wege. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Ebene über ihre Herkunft verrät"
+    },
+    {
+      "t": "p",
+      "x": "Die direkte Schnittstelle beschreibt Position und Größe der einzelnen Teile. Die Ebenen stehen in Zeichenreihenfolge, vom Hintergrund bis zur obersten Ebene. Ein Editor kann diese Reihenfolge nutzen und die Teile an den angegebenen Pixelkoordinaten einsetzen. Bei fal dokumentiert die Referenz ebenfalls eine geordnete Ebenenliste mit Platzierungsdaten. Das ist nützlich, um zu sehen, ob ein Fehler beim Export aus den Ebenen selbst stammt oder erst beim Zusammenbauen, etwa durch eine falsche Reihenfolge. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Den Hintergrund sollte man anschließend ohne die Objekte betrachten. Hinter einem Schriftzug oder einem Fahrrad sind manche Stellen im Original gar nicht sichtbar. Die neue Fläche ist dann eine Rekonstruktion und kein wiedergewonnenes Original. Bei Fotoelementen können Schatten fehlen: Runware warnt ausdrücklich, dass sie weder im Hintergrund noch auf der Objektebene landen können. Bei hellem Text auf dunklem Grund und bei durchsichtigen Gegenständen lohnt auch eine Prüfung vor einer deutlich anderen Hintergrundfarbe. So fallen helle Ränder oder fehlende Konturen schneller auf. [1] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Bearbeitbare Schrift ist eine Option"
+    },
+    {
+      "t": "p",
+      "x": "Im Standardfall bleibt der Text bei Ideograms direkter Route im Bild. Mit `editable_text` bittet die Anwendung um bearbeitbare Textebenen mit Schrift, Größe, Farbe und Position. Was sich nicht als Text rekonstruieren lässt, bleibt laut Hersteller Teil einer Bildebene. Prüfe deshalb durch Auswahl des Textobjekts, ob die ganze Überschrift bearbeitbar ist oder ob nur einzelne Wörter erkannt wurden. Für eine deutschsprachige Vorlage gehören Umlaute, Zeilenumbrüche und auch der kleine Text in der Fußzeile auf die Prüfliste. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem SVG-Export ist zwischen dem einzelnen Textelement und der kompletten Komposition zu unterscheiden. Die Ideogram-Referenz nennt bei Textobjekten mögliche SVG-Links, weist aber darauf hin, dass ein SVG der gesamten Komposition nicht garantiert ist. Die direkte Route dokumentiert außerdem einen HTML-Download für das zusammengesetzte Ergebnis. Wer eine bestimmte Weiterverarbeitung benötigt, sollte das benötigte Format im Versuch prüfen, nicht aus dem Begriff Ebenen auf eine native Datei für das eigene Designprogramm schließen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Auflösung und welcher Zugang gemeint sind"
+    },
+    {
+      "t": "p",
+      "x": "fal nennt 1K und 2K für seinen Layerize-Endpunkt. Ideograms eigene Route beschreibt getrennte Einstellungen für die Leinwand, darunter `1k`, `2k`, `auto` und `source`. Bei der direkten 2K-Stufe kann die lange Seite abhängig vom Seitenverhältnis bis zu 4096 Pixel betragen. Das ist keine separate 4K-Stufe für Layerize. Die bis 4K beschriebene Bildgenerierung des allgemeinen Ideogram 4.6 bleibt ein anderes Angebot. Auch der ältere Ideogram-3-Textendpunkt ist nicht diese Objektzerlegung. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen kleinen Test reichen drei typische Problemfälle: Text auf einer Textur, ein Objekt mit Schatten und überlappende Objekte. Vergleiche zuerst die Gesamtansicht und dann jeden Teil für sich. Verschiebe die Objekte und prüfe die neu sichtbaren Flächen. Erst danach lohnt die Frage, ob man die Zeit fürs manuelle Freistellen wirklich einspart. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Wer verschiedene Anbieter vergleicht, sollte beim Test die Ausgaben aus jeweils derselben Oberfläche zusammenhalten. Ein Layout aus der direkten API und ein Hintergrund mit anderen Abmessungen von einem Partner bilden keine gemeinsame Leinwand. Prüfe pro Ausgabe die dokumentierte Größe und speichere bei kurzlebigen Links die benötigten Dateien rechtzeitig. [1] [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Runwares datierter Start und ein Bericht über die Ideogram-Ankündigung stammen vom 22. Dezember 2026. Geprüft sind öffentliche Dokumentationen am 23. Dezember, nicht die Freischaltstunde oder die Qualität aus eigener Nutzung. [5] [6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Layerize 4.6: direkte API-Referenz",
+      "publisher": "Ideogram",
+      "url": "https://developer.ideogram.ai/api-reference/images/layerize/ideogram-4-6",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Layerize: Parameter und geordnete Ausgabe",
+      "publisher": "fal",
+      "url": "https://fal.ai/models/ideogram/v4.6/layerize/api",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Offizieller Modell- und Routenvergleich",
+      "publisher": "Ideogram",
+      "url": "https://developer.ideogram.ai/ideogram-api/models",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Layerize: Preis, Abrechnungsgrenze und Ausgabe",
+      "publisher": "Runware",
+      "url": "https://runware.ai/docs/models/ideogram-4-6-layerize",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Changelog: Runware-Start vom 22. Dezember",
+      "publisher": "Runware",
+      "url": "https://runware.ai/docs/changelog",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Bericht über die Ideogram-Ankündigung",
+      "publisher": "Aped",
+      "url": "https://aped.fi/app/news/ideogram-launches-layerize-image-editing-in-its-app-api-and-partner-platforms-evt_59aa0e45ebc1476253eaf1ba4840bd29",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "related": [
+    "bild-ki-praxis",
+    "tencent-hy-image-3-5-bildserien-analyse",
+    "wie-bildmodelle-lernen"
+  ]
+}
