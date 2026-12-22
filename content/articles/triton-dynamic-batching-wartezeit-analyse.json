@@ -1,0 +1,120 @@
+{
+  "slug": "triton-dynamic-batching-wartezeit-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "NVIDIA Triton: Wann dynamisches Batching lohnt",
+  "dek": "Triton bündelt Anfragen, kann dafür aber zusätzliche Zeit einplanen. So prüfen Teams, ob größere Batches den Durchsatz steigern, ohne das p95 zu reißen.",
+  "published": "2026-12-22T07:24:14+01:00",
+  "modified": "2026-12-22T07:24:14+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA Triton",
+    "Dynamic Batching",
+    "Inferenzbetrieb",
+    "Latenz"
+  ],
+  "key_takeaways": [
+    "Ohne zusätzliche Sammelzeit nutzt der Scheduler bereits wartende passende Anfragen. [1]",
+    "Sammelzeit und Timeout-Regeln für die Warteschlange sind getrennte Einstellungen. [1]",
+    "Entscheidend ist der erfolgreiche Durchsatz bei gleicher Last und eingehaltenem Antwortzeitziel. [2] [5]"
+  ],
+  "hero": {
+    "alt": "Einzelne quadratische Eingaben laufen über drei Spuren in einen gemeinsamen Batch zusammen.",
+    "caption": "Triton sammelt passende Anfragen, bevor die Modellinstanz sie als Batch ausführt.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Tritons Dynamic Batcher bündelt Anfragen für zustandslose Modelle. Als ersten Vergleich lohnt sich die Standardkonfiguration ohne absichtliches Warten. Eine zusätzliche Sammelzeit ist erst dann nützlich, wenn sie bei gleicher Last genug Durchsatz bringt und die hohen Perzentile der Antwortzeit im Ziel bleiben. Die Sammelzeit ist keine Obergrenze für den Aufenthalt in der Warteschlange. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Triton zusammen ausführt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Dienst erzeugt Embeddings für eine Suche. Mal kommt eine einzelne Anfrage an, mal treffen mehrere fast gleichzeitig ein. Ohne Sammeln sind das einzelne Aufträge. Mit dynamischem Batching kann eine freie Modellinstanz mehrere passende Eingaben gemeinsam abarbeiten. Die Anwendungen schicken ihre Anfragen weiter einzeln; erst der Server bildet daraus einen Batch. Das ist ein Eingriff in den Scheduler, kein schnellerer Modellkern und kein Versprechen für jede Eingabeform. Voraussetzung ist, dass das Modell Batches unterstützt. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Das Verfahren ist für zustandslose Modelle gedacht. Wenn mehrere Aufrufe derselben Sequenz an dieselbe Modellinstanz gehen müssen, beschreibt NVIDIA dafür einen eigenen Sequence Batcher. Ebenso ist das Bündeln fertiger Anfragen nicht dasselbe wie das Nachrücken einzelner Generierungen zwischen Decodierschritten. Wer einen [Inferenz-Server](/inferenz-server-betrieb) für generative Modelle betreibt, sollte erst feststellen, welches Verfahren sein Backend tatsächlich verwendet. Die Versuche unten gelten für gewöhnliches anfrageweises Batching. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Sammelzeit und Warteschlange trennen"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA empfiehlt zunächst `dynamic_batching { }` bei passender maximaler Batchgröße. In dieser Einstellung versucht Triton, die bereits verfügbaren Anfragen möglichst groß zu bündeln, ohne beim Bilden des Batches absichtlich zu warten. `max_queue_delay_microseconds` fügt eine Warteoption hinzu, wenn die maximale oder eine bevorzugte Batchgröße noch nicht erreichbar ist. Wird die Zielgröße innerhalb der Frist möglich, kann der Batch sofort starten. Andernfalls wird er nach Ablauf mit den vorhandenen Eingaben abgeschickt, sobald er ausgeführt werden kann. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ist keine Instanz frei, verschwindet die übrige Warteschlange durch diese Option nicht. Queue-Grenzen und Timeout-Regeln sind eigene Einstellungen. Bevorzugte Größen empfiehlt NVIDIA für die meisten Modelle nicht. Eine mögliche Ausnahme sind TensorRT-Modelle mit Optimierungsprofilen, bei denen bestimmte Größen deutlich besser laufen. Wer keine solche Messung hat, braucht dafür keine Liste mit Zweierpotenzen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Läufe mit denselben Eingaben"
+    },
+    {
+      "t": "p",
+      "x": "Vergleichen Sie zuerst ohne dynamisches Batching, dann mit dem Standard-Batcher und erst danach mit einer positiven Sammelzeit. Halten Sie Modell, Hardware, Zahl der Instanzen, Client-Batchgröße und Eingabemix konstant. Verwenden Sie repräsentative kurze und lange Eingaben und legen Sie je Laststufe eine Aufwärmphase und ein gleiches Messfenster fest. Wenn die Produktionsanfragen einzeln ankommen, sollte auch der Test mit einzelnen Anfragen beginnen. Andernfalls lässt sich ein größerer Batch womöglich allein durch den Client erklären. [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Perf Analyzer kann statt einer festen Zahl gleichzeitig laufender Anfragen mit einer vorgegebenen Anfragerate arbeiten. Damit lässt sich dieselbe angebotene Last über Varianten hinweg besser vergleichen. Geben Sie die Perzentile und den Anteil abgewiesener oder abgebrochener Anfragen separat an. Prüfen Sie außerdem schwache Last: Wenn nur sporadisch Anfragen ankommen, kann zusätzliches Warten die Antwort verschieben, ohne eine weitere Eingabe einzusammeln. Ein zweiter Lauf mit dichterer Last zeigt, ob die Auslastung den gleichen Effekt hat. [3] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Messwerte richtig zuordnen"
+    },
+    {
+      "t": "p",
+      "x": "Triton unterscheidet Anfragen, einzelne Inferenzen und Batch-Ausführungen. Die mittlere ausgeführte Batchgröße lässt sich im gleichen Messfenster näherungsweise aus dem Zuwachs von `nv_inference_count` geteilt durch den Zuwachs von `nv_inference_exec_count` ableiten, sofern Ausführungen stattgefunden haben. Beide Zähler schließen Cache-Treffer aus; der Quotient ist daher keine mittlere Anfragemenge pro Antwort. NVIDIA illustriert den Unterschied mit zwei Einzelanfragen, die in einer gemeinsamen Ausführung landen: zwei Inferenzen, eine Ausführung. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Sehen Sie neben dieser Zahl auf erfolgreichen Durchsatz bei gegebener Last und auf die clientseitige Antwortzeit, vor allem im oberen Bereich der Verteilung. Tritons kumulierte Queue-Zeit hilft bei der Ursachenanalyse, liefert allein aber kein p95. Eine Variante mit größeren Batches kann trotzdem schlechter abschneiden, wenn die Wartezeit steigt oder mehr Anfragen ausfallen. Behalten Sie die einfachste Einstellung, die das erwartete Lastprofil innerhalb des vereinbarten [Latenzbudgets](/kosten-latenz-tuning) bedient. Die nötigen Zahlen stammen aus dem eigenen Dienst; diese Analyse enthält keine eigenen Servermessungen. [2] [3] [5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Triton: Batchers",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Triton: Inference Request Metrics",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/metrics.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Perf Analyzer: Measurement Modes",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/docs/measurements_metrics.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Triton: Optimization",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/optimization.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Perf Analyzer: CLI",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/docs/cli.html",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "related": [
+    "inferenz-server-betrieb",
+    "kosten-latenz-tuning",
+    "onnx-runtime-io-binding-kopierzeit-analyse"
+  ]
+}
