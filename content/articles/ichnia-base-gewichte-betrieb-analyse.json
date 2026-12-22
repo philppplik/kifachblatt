@@ -1,0 +1,126 @@
+{
+  "slug": "ichnia-base-gewichte-betrieb-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Ichnia-base: Was der Gewichte-Download voraussetzt",
+  "dek": "Ant Group veröffentlicht den allgemeinen Recherche-Checkpoint Ichnia-base. Was in den 44 Dateien steckt und was für Webrecherche zusätzlich nötig ist.",
+  "published": "2026-12-22T14:14:51+01:00",
+  "modified": "2026-12-22T14:14:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ichnia-base",
+    "Ant Group",
+    "Modellgewichte",
+    "Inferenzbetrieb"
+  ],
+  "key_takeaways": [
+    "Der allgemeine Checkpoint ist bei Hugging Face ungegatet und unter Apache 2.0 verfügbar. [1] [2] [3]",
+    "Die 44 BF16-Dateien umfassen zusammen rund 72 GB. Der VRAM-Bedarf wurde nicht gemessen. [1] [2]",
+    "Der Download allein stellt keine Websuche bereit. Die Laufzeit führt die Werkzeugaufrufe aus. [1] [5]"
+  ],
+  "hero": {
+    "alt": "Eine aufgeschnittene Box zeigt einen Stapel Gewichtsdateien neben markierten aktiven Experten.",
+    "caption": "Rund 72 GB Gewichtsdateien bleiben rund 72 GB, auch wenn pro Token nur ein Teil des Modells aktiv ist.",
+    "ai_generated": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ichnia-base ist als allgemeiner Recherche-Checkpoint unter `AQ-MedAI/Ichnia` öffentlich verfügbar. Der Download umfasst rund 72 GB an Gewichten. Die etwa drei Milliarden pro Token aktiven Parameter sind kein Maß für den Speicherbedarf. Für Webrecherche braucht der Checkpoint außerdem eine Laufzeit, die Suchwerkzeuge tatsächlich ausführt und Ergebnisse an das Modell zurückgibt. [1] [2] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was tatsächlich freigegeben wurde"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face listet die Gewichte zusammen mit Konfiguration, Tokenizer und Chat-Vorlage. Die Metadaten zeigen ein öffentliches, nicht zugangsbeschränktes Repository. Die Commit-Historie trennt zwei Schritte: Gewichte, Tokenizer und Modellkonfiguration kamen laut Zeitstempel am 21. Dezember um 20:18 Uhr MEZ ins Repository. Modellkarte und Lizenzdatei wurden am 22. Dezember um 07:32 Uhr MEZ ergänzt. Die Zeitstempel belegen Repository-Änderungen, nicht den frühesten möglichen Download durch Dritte. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte des allgemeinen Checkpoints stehen unter Apache 2.0. Die in der Studie beschriebene Spezialvariante gehört nicht zum Download. Die Modellkarte trennt auch die Bedingungen für Gewichte und Trainingsdaten. Wer Dateien intern spiegelt, sollte die Lizenzdatei und den genauen Stand des Downloads mitführen. Eine öffentliche Modellkennung bei Hugging Face bedeutet weder eine vom Team betriebene API noch einen verifizierten Preis für Anfragen. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum drei Milliarden den Speicher nicht erklären"
+    },
+    {
+      "t": "p",
+      "x": "Das Projektteam nennt Qwen3.6-35B-A3B als Grundlage. Ichnia-base nutzt eine Mixture-of-Experts-Architektur. Laut Modellkarte werden pro Token acht von 256 gerouteten Experten eingesetzt; über das Modell hinweg stehen rund 35 Milliarden Parameter bereit, von denen etwa drei Milliarden pro Token aktiv sind. Welche Experten gebraucht werden, variiert mit der Eingabe. Für einen lokal geladenen Checkpoint zählt deshalb nicht nur der aktive Teil. [1] [2] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Metadaten weisen 44 Safetensors-Dateien für die Gewichte aus. Ihr Gesamtumfang beträgt rund 71,9 GB in BF16. Das ist die Größe der Dateien, weder ein gemessener VRAM-Bedarf noch die Größe des gesamten Laufzeitprozesses. Zusätzlich brauchen unter anderem der KV-Cache und die Laufzeit Speicher. Das vLLM-Beispiel des Teams verteilt das Modell auf zwei GPUs und setzt die maximale Länge auf 32.768 Tokens. Das ist ein dokumentierter Einstieg mit kleinerem Fenster, keine bestätigte Hardware-Mindestanforderung. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Erst das Modell starten, dann die Recherche prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Das Team nennt 262.144 Tokens für das volle Recherche-Setup. Wer mit dem kleineren Fenster startet, sollte zuerst eine Frage prüfen, bei der alle Belege bereits in der Eingabe stehen. Damit lässt sich der reine Modellaufruf untersuchen, ohne dass eine Websuche das Ergebnis beeinflusst. Für den [Inferenzbetrieb](/inferenz-server-betrieb) sind dabei Modellrevision, Backend, Datenformat und das eingestellte Fenster wichtiger als ein Modellname auf dem Dashboard. Ein geglückter lokaler Aufruf beantwortet noch nicht, ob die Suche funktioniert. [1] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint kann Werkzeugaufrufe vorschlagen. Die Anwendung muss die Werkzeuge definieren, ausführen und deren Resultate wieder an das Modell geben. Das Projekt stellt dafür eine getrennte Laufzeit mit Suche, Seitenabruf und Zugriff auf gespeicherte Passagen bereit. Der lokale Chat-Aufruf aus der Modellkarte allein holt keine Webquellen. Wer ein eigenes [Recherche-Setup](/deep-research-recherche) anschließt, sollte deshalb Suchzugriff, Fehlermeldungen und Quellenanzeige separat prüfen. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor einer Freigabe fürs Team noch fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Versuch reicht eine kleine Prüffrage mit zwei datierten, widersprüchlichen Bekanntmachungen und einer eindeutig entscheidenden Passage. Prüfen Sie zunächst, ob das Modell die Antwort mit vorgelegten Belegen findet. Prüfen Sie danach dieselbe Frage mit Suche und ziehen Sie eine Stichprobe aus den tatsächlich angeführten Quellen. Legen Sie vorab fest, dass ein nicht erreichbarer Beleg als offen markiert wird. So ist ein Fehler im Suchdienst von einem Fehler in der Antwort leichter zu unterscheiden. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die offene Verfügbarkeit senkt die Hürde für diesen Versuch, ersetzt ihn aber nicht. Wir haben die veröffentlichte Modellkarte, Lizenz und das Dateiverzeichnis geprüft, nicht die 44 Gewichtsdateien heruntergeladen oder Inferenz ausgeführt. Wer den Checkpoint einsetzen will, braucht eigene Messwerte für Speicher, Laufzeit und Belegqualität. Eine Parameterzahl oder ein veröffentlichter Modellstand liefert diese Werte nicht."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ichnia-base: Modellkarte",
+      "publisher": "AQ / Ant Group",
+      "url": "https://huggingface.co/AQ-MedAI/Ichnia",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Ichnia: öffentliche Dateimetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/AQ-MedAI/Ichnia",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Apache License, Version 2.0",
+      "publisher": "AQ / Ant Group",
+      "url": "https://huggingface.co/AQ-MedAI/Ichnia/raw/main/LICENSE",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Ichnia: Commit-Historie",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/AQ-MedAI/Ichnia/commits/main",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Ichnia: Projekt und Laufzeit",
+      "publisher": "AQ / Ant Group",
+      "url": "https://github.com/AQ-MedAI/Ichnia",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Qwen3.6-35B-A3B: Basismodell",
+      "publisher": "Qwen",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "related": [
+    "ichnia-base-recherche-benchmark-analyse",
+    "deep-research-recherche",
+    "inferenz-server-betrieb"
+  ]
+}
