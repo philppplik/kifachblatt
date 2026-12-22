@@ -1,0 +1,158 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-22",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-22T17:15:51+01:00",
+  "modified": "2026-12-22T17:15:51+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "LoupeAD: Training-Free Matched-Window Retrieval for Few-Shot Industrial Anomaly Detection",
+      "publisher": "arXiv; The Hong Kong University of Science and Technology (Guangzhou)",
+      "url": "https://arxiv.org/html/2612.35470v1",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "TOFU: Tokens or Fragments of UTF-8? Inspecting Tokenizer Vocabularies at the Byte Level",
+      "publisher": "arXiv; MBZUAI, University of California, Berkeley, The Chinese University of Hong Kong, University of Cambridge",
+      "url": "https://arxiv.org/html/2612.35311v1",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "SumReason: A Benchmark for Reasoning-Driven Query-Conditioned and Standard Video Summarization",
+      "publisher": "arXiv; GOATS Lab, Department of Computer Science, University of Haifa",
+      "url": "https://arxiv.org/html/2612.35415v1",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Computer Vision",
+    "Tokenisierung",
+    "Videobenchmarks"
+  ],
+  "dek": "Drei Preprints prüfen Bildausschnitte für die Fehlersuche, die Zerlegung von Schriftzeichen und Szenenauswahlen für konkrete Videofragen.",
+  "key_takeaways": [
+    "Im VisA-Test mit vier fehlerfreien Referenzbildern pro Kategorie erreicht LoupeAD laut Preprint 62,55 Prozent Pixel-AP mit vier Ausschnitten statt 59,77 Prozent mit dem hochskalierten Gesamtbild. [1]",
+    "Laut Preprint enthält das Vokabular von Llama 3.1 bei isoliert geprüften Zeichen 55,5 Prozent des untersuchten Devanagari-Blocks als ganze Token, beim bengalischen Block 6,2 Prozent. [2]",
+    "Bei SumReason überlappen menschliche Szenenauswahlen mit und ohne konkrete Frage laut Preprint im Mittel nur zu 30 bis 40 Prozent, gemessen am F1-Wert. [3]"
+  ],
+  "faq": [
+    {
+      "q": "Warum braucht LoupeAD fehlerfreie Referenzbilder?",
+      "a": "Die Methode vergleicht Merkmale der Prüfaufnahme mit dem ähnlichsten fehlerfreien Beispiel in ihrer Merkmalsbank. [1] Weicht eine Stelle stark davon ab, steigt ihr Fehlerwert. [1]"
+    },
+    {
+      "q": "Kann ein Token nur einen Teil eines Zeichens enthalten?",
+      "a": "Ja. Bei bytebasierten Tokenizern kann eine Tokengrenze mitten in der UTF-8-Bytefolge eines Zeichens liegen. [2]"
+    },
+    {
+      "q": "Was erzeugt ein Modell im SumReason-Test?",
+      "a": "Es bewertet die Abschnitte eines Videos nach ihrer Relevanz. [3] Aus diesen Werten werden kurze Szenenauswahlen gebaut und mit menschlichen Referenzen verglichen. [3]"
+    }
+  ],
+  "title": "Preprints zu Bildfehlern, Tokenizern und Videoschnitten",
+  "related": [
+    "multimodale-modelle",
+    "news-ueberblick-abend-2026-12-12"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 22. Dezember 2026, 15:50 Uhr CET. Drei Preprints prüfen Bildausschnitte für die Fehlersuche, [1] die Zerlegung von Schriftzeichen [2] und Szenenauswahlen für konkrete Videofragen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "LoupeAD-Preprint: Bildausschnitte helfen bei kleinen Defekten"
+    },
+    {
+      "t": "callout",
+      "title": "Präzisere Fehlerkarte, längere Laufzeit",
+      "x": "Im VisA-Test mit vier fehlerfreien Referenzbildern pro Kategorie erreicht LoupeAD laut Preprint 62,55 Prozent Pixel-AP mit vier Ausschnitten statt 59,77 Prozent mit dem hochskalierten Gesamtbild. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Kaige Liang und Zhongqi Zhang schneiden sowohl die Prüfaufnahme als auch die Referenzbilder in dieselben überlappenden Fenster. [1] Dasselbe vortrainierte DINOv3-B/16 erzeugt Merkmale für die Ausschnitte; die Methode bewertet, wie stark ein Bildbereich von ähnlichen fehlerfreien Bereichen abweicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei ähnlichem Rechenaufwand im Bildencoder lag die gemessene Zeit für Bewertung und Fehlerkarte auf der A6000 bei 200,2 Millisekunden mit vier Fenstern statt 159,9 Millisekunden mit dem Gesamtbild. [1] Auf dem zweiten Datensatz MVTec AD lagen die Werte für Pixel-AP mit 72,40 und 72,32 Prozent dagegen eng beieinander. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren nutzten Ergebnisse beider Tests, um ihre Standardeinstellungen zu wählen. [1] Die Zahlen sind deshalb keine völlig unabhängige Prüfung. [1] Und eine brauchbare Fehlerkarte garantiert noch keinen Alarm: In einem Beispiel markierte das Verfahren alle betroffenen Pixel, aber der Bildwert verfehlte die Alarmschwelle. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Tofu-Preprint: Welche Schriftzeichen bleiben als Token ganz?"
+    },
+    {
+      "t": "callout",
+      "title": "Ein Vokabular, zwei Schriften",
+      "x": "Laut Preprint enthält das Vokabular von Llama 3.1 bei isoliert geprüften Zeichen 55,5 Prozent des untersuchten Devanagari-Blocks als ganze Token, beim bengalischen Block 6,2 Prozent. [2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Ganze Zeichen als einzelne Token",
+      "labels": [
+        "Devanagari",
+        "Bengalisch"
+      ],
+      "series": [
+        {
+          "name": "Llama 3.1",
+          "values": [
+            55.5,
+            6.2
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "alt": "Llama 3.1: 55,5 Prozent für Devanagari und 6,2 Prozent für Bengali.",
+      "caption": "Anteil der isoliert geprüften Zeichen der jeweiligen Unicode-Blöcke, die im Vokabular von Llama 3.1 als einzelne Token enthalten sind. [2]",
+      "source": "Tofu, Abbildung 4"
+    },
+    {
+      "t": "p",
+      "x": "Junhong Liang und sein Team vergleichen acht Tokenizer. [2] Ihr Browserwerkzeug Tofu zeigt für jedes geprüfte Zeichen, ob es einen eigenen Eintrag im Vokabular hat oder beim einzelnen Kodieren in mehrere Teile zerfällt. [2] Das ist möglich, weil die UTF-8-Darstellung vieler Zeichen über mehrere Bytes reicht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Beim selben Inhalt in den parallelen FLORES-200-Testsätzen brauchte Llama 3.1 für Hindi 2,5-mal und für Bengalisch 5,8-mal so viele Token wie für Englisch. [2] Die UTF-8-Bytezahl lag für Hindi und Bengalisch ähnlich weit über der für Englisch. [2] Das Beispiel zeigt, warum für den Unterschied nicht allein die Zeichencodierung zählt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Abdeckung einzelner Zeichen ist kein Maß für die Qualität der Modellantworten. [2] In einem getrennten Versuch half eine andere Anordnung der Han-Zeichen kleinen Modellen bei der Wortsegmentierung; mit größeren Modellen zeigte sich kein klarer Vorteil bei der Vorhersage von Bytes. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "SumReason-Preprint: Eine Frage verändert den Videoschnitt"
+    },
+    {
+      "t": "callout",
+      "title": "Andere Frage, andere Szenen",
+      "x": "Bei SumReason überlappen menschliche Szenenauswahlen mit und ohne konkrete Frage laut Preprint im Mittel nur zu 30 bis 40 Prozent, gemessen am F1-Wert. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Mario Barbara und sein Team ließen zehn Personen Abschnitte aus 37 Videos bewerten; insgesamt sammelten sie 60 Video-Frage-Paare. [3] Fragen können sich etwa auf die Reihenfolge von Ereignissen richten, die in einem allgemeinen Zusammenschnitt wenig Platz bekämen. [3] Die Bewertungen entstanden ohne Ton. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Fragen zum zeitlichen Ablauf erreichte Gemini 3.1 Pro mit dem ganzen Video als Eingabe und nach Bildwechseln getrennten Fragmenten 53,05 Prozent F1. [3] Die menschliche Referenz lag bei 63,80 Prozent. [3] In vier von sechs Modell- und Segmentierungsvarianten mit ganzem Video war der zeitliche Ablauf die Kategorie mit dem niedrigsten F1-Wert. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wurde, wie gut die Auswahl der Szenen mit den Referenzen übereinstimmt, bei höchstens 15 Prozent der Videolänge. [3] Das ist kein Test für frei formulierte Textzusammenfassungen. [3] Die Autoren begrenzen ihre Aussage auf diese kleine Sammlung, ihre Fragen und die getesteten Modelle. [3]"
+    }
+  ],
+  "hero": {
+    "alt": "Ein schwarzer Druckblock schwebt vor violettem Grund. Darunter schweben die abgetrennten Schichten.",
+    "caption": "Die getrennten Schichten eines Druckblocks stehen für die Zerlegung eines Schriftzeichens in kleinere Einheiten.",
+    "ai_generated": true
+  }
+}

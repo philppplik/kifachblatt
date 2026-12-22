@@ -6,7 +6,7 @@ Für die tägliche Produktion eine Kernaussage, eine Bildidee und eine der fünf
 
 > Gestalte ein einzelnes randloses 16:9-Aufmacherbild für das KI Fachblatt. Thema ist [TITEL UND VORSPANN]. Verdichte die zentrale Aussage zu einem konkreten Bild, das man ohne Überschrift versteht. Zeige [HAUPTMOTIV] im Moment [HANDLUNG] aus [PERSPEKTIVE]. Als visuelles Verfahren dient [EFFEKT]. Nutze genau einen Effekt, dessen Form etwas über den Inhalt erzählt.
 >
-> Verwende die Druckästhetik der Referenz. Eine satte, flächige Hintergrundfarbe [FARBE UND HEXCODE] trifft auf warmes Elfenbein und tiefes Rußschwarz. Fotografisch präzise Freisteller, markante Schatten, feines Halbtonraster, dezente Papierstruktur und analoge Druckkörnung. Monumentale Nahaufnahme mit klarer Silhouette. Halte den entscheidenden Teil im mittleren Bereich von 70 Prozent. Lass an einer Seite freie Farbfläche. Bei 180 Pixeln Breite muss die Bildidee erkennbar bleiben.
+> Verwende die Druckästhetik der Referenz. Eine satte, flächige Hintergrundfarbe [FARBE UND HEXCODE] trifft auf warmes Elfenbein und tiefes Rußschwarz. Wähle dafür eine der fünf CI-Farben passend zum Motiv und mit Abstand zu den Farben der benachbarten Cover. Fotografisch präzise Freisteller, markante Schatten, feines Halbtonraster, dezente Papierstruktur und analoge Druckkörnung. Monumentale Nahaufnahme mit klarer Silhouette. Halte den entscheidenden Teil im mittleren Bereich von 70 Prozent. Lass an einer Seite freie Farbfläche. Bei 180 Pixeln Breite muss die Bildidee erkennbar bleiben.
 >
 > Keine Schrift, Zahlen, Logos, Rahmen, Wasserzeichen, Benutzeroberflächen, Farbverläufe oder dekorativen Symbole. Keine Pixelstörung, außer wenn für dieses Motiv ausdrücklich „Glitch“ gewählt wurde. Gib nur die fertige Illustration aus.
 
@@ -26,7 +26,7 @@ Für die tägliche Produktion eine Kernaussage, eine Bildidee und eine der fünf
 ## Für den täglichen Wechsel
 
 1. Frage zuerst nach drei verschiedenen Metaphern zum selben Beitrag. „Lies Titel und Vorspann. Nenne drei visuell eigenständige Ideen. Gib je ein Hauptmotiv, eine Handlung, die Perspektive, eine Farbe und ein Verfahren an. Begründe in einem Satz, warum das Bild den Kern trifft.“
-2. Wähle die klarste Idee und setze sie in den Prompt ein. Variiere neben den Beispielen etwa mit Papierschnitt, Negativraum, Doppelbelichtung, Prägung oder Spiegelung. Ein Glitch eignet sich für Datenverlust oder Signalfehler. Vermeide Wiederholungen benachbarter Farben und Motive auf der Startseite.
+2. Wähle die klarste Idee und setze sie in den Prompt ein. Variiere neben den Beispielen etwa mit Papierschnitt, Negativraum, Doppelbelichtung, Prägung oder Spiegelung. Ein Glitch eignet sich für Datenverlust oder Signalfehler. Prüfe die neue Serie zusammen mit den benachbarten Startseitenmotiven. Variiere die Hintergrundfarbe sichtbar zwischen den Beiträgen und vermeide Blöcke aus roten oder rot-orangefarbenen Covern. Koralle und Orange sind zwei Optionen der Fünferpalette, keine Vorgabe.
 3. Überprüfe Silhouette, Beschnitt und kleine Details in der Ausgabe. Farbwerte in der Bildgenerierung sind Zielwerte. Die verbindlichen Farben für Text und Flächen liegen in `assets/magazin/site.css`.
 4. Sichere eine unbeschriftete Arbeitsfassung. Für den Artikel die Kennzeichnung „KI-generiert“ nach dem Rendern unten rechts ergänzen. JPEG in 1600 × 900 Pixeln mit maximal 350 KiB als `content/images/<slug>.jpg` ablegen. In `hero` Alt-Text und Bildunterschrift schreiben und `ai_generated` auf `true` setzen.
 5. Als Kartenmotiv optional ein WebP mit 800 × 450 Pixeln unter `assets/magazin/` hinterlegen, etwa `"thumbnail": "/assets/magazin/lupe.webp"`. Für Dossiers steuert `cover` in `content/dossiers.json` den Dateinamen ohne Endung.
@@ -43,12 +43,14 @@ CORE IDEA: [CENTRAL MESSAGE]
 SUBJECT: [ICONIC SUBJECT]
 ACTION: [ACTION]
 VIEWPOINT: [CAMERA ANGLE]
-CI COLOR: [HEX COLOR]
+CI COLOR: [ONE OF THE FIVE HEX COLORS, SELECTED FOR THE STORY AND VARIED ACROSS THE BATCH]
 VISUAL DEVICE: [SELECT ONE EFFECT]
 
 Choose one visual metaphor that communicates the central idea of the article.
 
 Use a single saturated background color, warm ivory highlights and deep carbon black shadows.
+Rotate the five CI colors across adjacent covers. Avoid clusters of coral and orange covers;
+neither is the default.
 
 Precise photographic cutouts, vintage screen-print aesthetics, fine halftone texture,
 restrained analog paper grain and dramatic editorial cropping.
