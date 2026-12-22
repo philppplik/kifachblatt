@@ -2,6 +2,51 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "apus-reflex4-202612-card": {
+      "title": "APUS Reflex4-10M: Modellkarte",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-guide": {
+      "title": "APUS Reflex4-10M: Laufzeit und Tokenbudgets",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/raw/main/docs/GUIDE.md",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-meta": {
+      "title": "Reflex4-10M: Öffentliche Dateimetadaten",
+      "url": "https://huggingface.co/api/models/apus-ailab/APUS-Reflex4-10M",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-license": {
+      "title": "Reflex4-10M: Lizenzdatei",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/raw/main/LICENSE",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-commit": {
+      "title": "Reflex4-10M: Gewichts-Commit",
+      "url": "https://huggingface.co/api/models/apus-ailab/APUS-Reflex4-10M/commits/main",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-zhidx": {
+      "title": "Reflex 4: Datierter Bericht bei Zhidx",
+      "url": "https://www.zhidx.com/p/622896.html",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-sina": {
+      "title": "Reflex 4: Datierte Fassung bei Sina",
+      "url": "https://finance.sina.com.cn/stock/t/2026-12-22/doc-inkezkpv4950672.shtml",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-org": {
+      "title": "APUS AI: Entwicklerprofil",
+      "url": "https://huggingface.co/apus-ailab",
+      "accessed": "2026-12-22"
+    },
+    "apus-reflex4-202612-official": {
+      "title": "APUS AI: Herstellerprofil",
+      "url": "https://www.apusai.com",
+      "accessed": "2026-12-22"
+    },
     "dory2-202612-research": {
       "title": "Dory2.0 4B: Forschungsbericht",
       "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
@@ -2760,6 +2805,28 @@
   },
   "companies": [
     {
+      "slug": "apus-ai",
+      "name": "APUS AI",
+      "initials": "AP",
+      "summary": "APUS AI entwickelt KI-Modelle und veröffentlicht Reflex4-10M über sein Herstellerprofil.",
+      "detail": "Das Unternehmen beschreibt die Reflex-Familie als Entscheidungsmodelle für Agenten. Modellgewichte und lokale Laufzeit von Reflex4-10M stehen auf Hugging Face.",
+      "limits": "Die dokumentierten HTTP-Schnittstellen für Reflex4-10M laufen lokal. Ein gehosteter Reflex4-10M-Tarif ist nicht bestätigt.",
+      "published": "2026-12-22",
+      "checked": "2026-12-22",
+      "sources": [
+        "apus-reflex4-202612-official",
+        "apus-reflex4-202612-org",
+        "apus-reflex4-202612-card"
+      ],
+      "facts": [
+        {
+          "label": "Herstellerprofil",
+          "value": "apus-ailab",
+          "source": "apus-reflex4-202612-org"
+        }
+      ]
+    },
+    {
       "slug": "aq-medai",
       "no_pdf": true,
       "name": "AQ (Ant Group)",
@@ -5277,6 +5344,93 @@
     }
   ],
   "models": [
+    {
+      "slug": "apus-reflex4-10m",
+      "name": "APUS Reflex4-10M",
+      "company": "apus-ai",
+      "initials": "R4",
+      "summary": "APUS Reflex4-10M ist ein Modell von APUS AI für Textgenerierung, Entscheidungen und Dokumentfragen. Das größte Kontextbudget gilt ausschließlich für zwei Textpfade.",
+      "detail": "Das Modell baut auf Qwen4-35B-A3B auf. Die native Entscheidungsroute bewertet Text, einen Screenshot oder sechs geordnete Bildframes. Die beiden spezialisierten Langtextpfade verarbeiten bis zu 10.485.760 Tokens; sie starten je Anfrage neu.",
+      "access": "Das öffentliche Repository enthält 33 Safetensors-Gewichtsdateien mit zusammen rund 114,66 GB. Die API in der Anleitung wird lokal betrieben. Keine gehostete APUS-API oder Preise bestätigt.",
+      "license": "Apache 2.0 laut Lizenzdatei des Modell-Repositorys.",
+      "limits": "Bis zu 65.536 Tokens für kurze Generierung und native Entscheidungen im Modus unified, bis zu 1.048.576 laut APUS für vLLM oder SGLang mit APUS-HASA. Kein eigener Laufzeit- oder Leistungstest.",
+      "published": "2026-12-22",
+      "checked": "2026-12-22",
+      "sources": [
+        "apus-reflex4-202612-card",
+        "apus-reflex4-202612-guide",
+        "apus-reflex4-202612-meta",
+        "apus-reflex4-202612-license",
+        "apus-reflex4-202612-commit",
+        "apus-reflex4-202612-zhidx",
+        "apus-reflex4-202612-sina",
+        "apus-reflex4-202612-org",
+        "apus-reflex4-202612-official"
+      ],
+      "facts": [
+        {
+          "label": "Grundmodell",
+          "value": "Qwen4-35B-A3B",
+          "source": "apus-reflex4-202612-meta"
+        },
+        {
+          "label": "Langtextpfade",
+          "value": "Bis zu 10.485.760 Tokens, nur Text",
+          "source": "apus-reflex4-202612-guide"
+        },
+        {
+          "label": "Kurze native Pfade",
+          "value": "Standard 8.192, bis zu 65.536 Tokens",
+          "source": "apus-reflex4-202612-guide"
+        },
+        {
+          "label": "Gewichtsdateien",
+          "value": "33 Safetensors, rund 114,66 GB",
+          "source": "apus-reflex4-202612-meta"
+        },
+        {
+          "label": "Lizenz",
+          "value": "Apache 2.0",
+          "source": "apus-reflex4-202612-license"
+        }
+      ],
+      "rich_model": {
+        "name": "APUS Reflex4-10M",
+        "api": "Öffentliche Gewichte und lokale API",
+        "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M",
+        "source": "apus-reflex4-202612-card",
+        "date": "2026-12-22",
+        "checked": "2026-12-22",
+        "headline": "Zwei Textpfade mit bis zu zehn Millionen Tokens",
+        "answer": "APUS Reflex4-10M ist ein Modell von APUS AI für Textgenerierung, Entscheidungen und Dokumentfragen. Das größte Kontextbudget gilt ausschließlich für zwei Textpfade.",
+        "technical": "Das Modell baut auf Qwen4-35B-A3B auf. Die native Entscheidungsroute bewertet Text, einen Screenshot oder sechs geordnete Bildframes. Die beiden spezialisierten Langtextpfade verarbeiten bis zu 10.485.760 Tokens; sie starten je Anfrage neu.",
+        "practical": "Bis zu 65.536 Tokens für kurze Generierung und native Entscheidungen im Modus unified, bis zu 1.048.576 laut APUS für vLLM oder SGLang mit APUS-HASA. Kein eigener Laufzeit- oder Leistungstest.",
+        "sections": [
+          [
+            "Wo stehen die Gewichte?",
+            "Das öffentliche Repository enthält 33 Safetensors-Gewichtsdateien mit zusammen rund 114,66 GB. Die API in der Anleitung wird lokal betrieben. Keine gehostete APUS-API oder Preise bestätigt."
+          ],
+          [
+            "Was heißt 10M im Betrieb?",
+            "Der Modus unified benötigt für maximale Langtexte laut APUS zusätzlich lokalen NVMe-Arbeitsplatz. Die kurze Generierung und die native Entscheidung nutzen ein kleineres Budget."
+          ],
+          [
+            "Was ist zum Startdatum belegt?",
+            "Der Hub zeigt einen Gewichts-Commit vom 21. Dezember. Zwei am 22. Dezember erschienene Fassungen des Launchberichts nennen unterschiedliche Starttage. Öffentlich geprüft am 22. Dezember; der tatsächliche Zeitpunkt der Freischaltung ist nicht belegt."
+          ]
+        ],
+        "faq": [
+          [
+            "Gilt das Kontextbudget für Bilder oder Video?",
+            "Nein. Dokumentfragen und lange Entscheidungen nutzen ausschließlich Text. Screenshots und sechs geordnete Bildframes sind Eingaben der nativen Entscheidungsroute."
+          ],
+          [
+            "Müssen 114,66 GB in den GPU-Speicher passen?",
+            "Das ist die Summe der Gewichtsdateien. APUS empfiehlt für unified eine GPU ab 96 GB VRAM und lagert Teile in Hauptspeicher beziehungsweise Cache-Blöcke auf NVMe aus."
+          ]
+        ]
+      }
+    },
     {
       "slug": "dory2-0-4b",
       "name": "NVIDIA Dory2.0 4B",

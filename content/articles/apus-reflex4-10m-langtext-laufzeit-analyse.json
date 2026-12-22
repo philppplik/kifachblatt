@@ -1,0 +1,127 @@
+{
+  "slug": "apus-reflex4-10m-langtext-laufzeit-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "APUS Reflex4-10M: Wo zehn Millionen Tokens gelten",
+  "dek": "APUS Reflex4-10M erreicht sein größtes Kontextbudget nur auf zwei Textpfaden. Kurze Anfragen und vLLM haben andere Grenzen. Was der Betrieb braucht.",
+  "published": "2026-12-22T22:22:16+01:00",
+  "modified": "2026-12-22T22:22:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "APUS AI",
+    "Langkontext",
+    "Inferenz",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "10.485.760 Tokens gelten für Dokumentfragen und lange Auswahlentscheidungen im Modus unified.",
+    "vLLM und SGLang bleiben laut APUS bei höchstens 1.048.576 Tokens.",
+    "Für den größten Textpfad empfiehlt APUS zusätzlich 256 GB RAM und rund 245 GiB NVMe-Arbeitsplatz."
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbener Karteikasten auf violettem Grund zeigt dicht gestaffelte Karten.",
+    "caption": "Der Karteikasten steht für die gezielte Suche nach Belegen in einem langen Text.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "APUS Reflex4-10M verarbeitet laut Hersteller bis zu 10.485.760 Tokens auf zwei spezialisierten Textpfaden für Dokumentfragen und Auswahlentscheidungen. Für kurze Generierung und native Entscheidungen gelten andere Grenzen. Auch der dokumentierte vLLM- und SGLang-Betrieb erreicht keine zehn Millionen Tokens. Wer den Langtextpfad einsetzen will, muss neben der GPU auch Hauptspeicher und lokale SSD einplanen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Betriebsarten, drei Kontextgrenzen"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahl im Namen beschreibt nicht jede Anfrage an den lokalen Server. Im Modus `unified` nehmen die Dokumentfunktion und die lange Entscheidungsroute Text entgegen. Das Budget umfasst bis zu 10.485.760 Tokens. Bei Dokumentantworten zählt reservierte Ausgabe mit, bei langen Entscheidungen zählen die formatierten Eingaben und die Auswahloptionen. Für die Optionen und die zugehörige Endsequenz gelten weitere Grenzen. Jede Anfrage startet mit frischem Kontext. Ein langer Dokumentinhalt wird dadurch nicht zu einem dauerhaften Gedächtnis über mehrere Anfragen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für kurze Generierung und native Entscheidungen startet `unified` mit 8.192 Tokens; konfigurierbar sind laut Handbuch bis zu 65.536. Die native Entscheidungsroute kann zusätzlich einen Screenshot oder sechs geordnete Bildframes annehmen. Das ist keine multimodale Zehn-Millionen-Route. Separat zeigt APUS vLLM und SGLang mit aktiviertem APUS-HASA: Dort sind 131.072 Tokens die Voreinstellung und 1.048.576 die Obergrenze der Anleitung. Diese Server übernehmen den spezialisierten Langtextpfad und den Entscheidungskopf nicht. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die SSD ist Teil der Laufzeit"
+    },
+    {
+      "t": "p",
+      "x": "Der lange Pfad wählt mit APUS-HASA und dem APUS-2KV-Selektor relevante ältere Kontextteile aus. Oberhalb des nativen Fensters lagert FlashKV beim Verarbeiten der Eingabe ursprüngliche BF16-KV-Blöcke auf eine lokale NVMe-SSD aus. Bei einem späteren Zugriff prüft die Laufzeit erst den Cache im Hauptspeicher und liest fehlende Blöcke von der SSD. Das hält laut APUS rund 200 GiB an KV-Daten davon ab, komplett im GPU-Speicher liegen zu müssen. Dieser Wert ist weder eine Angabe zum Durchsatz noch ein Nachweis, dass jede entfernte Textstelle gefunden wird. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte empfiehlt für die vollständige Laufzeit eine NVIDIA-GPU ab 96 GB VRAM und nennt eine H200 mit 141 GB als Referenz. Für den langen Betrieb empfiehlt APUS mindestens 256 GB Hauptspeicher und rund 245 GiB lokalen NVMe-Arbeitsplatz. Die Anleitung unterscheidet bei maximaler Länge zwischen 202 GiB freiem Platz für Dokumentgenerierung und 242 GiB für lange Entscheidungen. Diese Werte kommen zum Platz für die Gewichte hinzu. Für die eigene [Serverplanung](/inferenz-server-betrieb) sollten belegter Hauptspeicher, GPU-Speicher und freier SSD-Platz deshalb getrennt in die Abnahme eingehen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im öffentlichen Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face listet das Repository öffentlich und ohne Zugangssperre. Die 33 Safetensors-Dateien umfassen laut Metadaten rund 114,66 GB. APUS beschreibt 35B als Größenangabe für das Grundmodell und A3B als aktive Parameter des Grundmodells pro Token; der Hub zählt rund 57,24 Milliarden gespeicherte Tensorelemente für das ganze Paket einschließlich weiterer Komponenten. Das sind unterschiedliche Zählweisen, keine widersprüchlichen Speicheranforderungen für einen laufenden Dienst. Modellkarte und Lizenzdatei nennen Apache 2.0. Ein dokumentierter lokaler Server ist kein bestätigter APUS-Cloudtarif. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung bezeichnet den Stand als 4.1 Refine. Die Hub-Historie datiert den Gewichts-Commit auf den 21. Dezember 2026; die am 22. Dezember erschienene Zhidx-Fassung nennt den Vortag, die Sina-Fassung denselben Tag. Der genaue Zeitpunkt, zu dem das Repository öffentlich verfügbar wurde, bleibt offen. Wer einen späteren Test nachvollziehbar machen will, sollte neben der Laufzeit auch die verwendete Hub-Revision festhalten. [2] [5] [6] [7]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Abnahme mit echten Fundstellen"
+    },
+    {
+      "t": "p",
+      "x": "Für einen ersten Probelauf sollten Teams in ihren Dokumenten Antworten mit bekannten Fundstellen markieren. Verlegen Sie dieselbe Stelle an den Anfang, in die Mitte und ans Ende und fügen Sie ähnliche, aber unpassende Stellen ein. Messen Sie, ob die Antwort den richtigen Beleg nennt, wie lange das Einlesen dauert und wie viel zusätzlicher Speicher belegt wird. Das unterscheidet reine Annahme eines langen Dokuments von brauchbarer [Belegsuche](/gemini-decision-2-langkontext-belegpruefung-analyse). Wenn Abschnitte ohnehin einzeln verwaltet werden, ist ein [separater Suchindex](/rag-selbst-bauen) ein sinnvoller Vergleich: Er liefert ausgewählte Stellen, ohne den gesamten Bestand in jede Anfrage zu legen. Welcher Weg besser passt, hängt von den Aufgaben ab. Die Redaktion hat weder Gewichte heruntergeladen noch den Server gemessen. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "APUS Reflex4-10M: Modellkarte",
+      "publisher": "APUS AI",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "APUS Reflex4-10M: Laufzeit und Tokenbudgets",
+      "publisher": "APUS AI",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/raw/main/docs/GUIDE.md",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Reflex4-10M: Öffentliche Dateimetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/apus-ailab/APUS-Reflex4-10M",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Reflex4-10M: Lizenzdatei",
+      "publisher": "APUS AI",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/raw/main/LICENSE",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Reflex4-10M: Gewichts-Commit",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/apus-ailab/APUS-Reflex4-10M/commits/main",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Reflex 4: Datierter Bericht bei Zhidx",
+      "publisher": "Zhidx",
+      "url": "https://www.zhidx.com/p/622896.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Reflex 4: Datierte Fassung bei Sina",
+      "publisher": "Sina / Zhidx",
+      "url": "https://finance.sina.com.cn/stock/t/2026-12-22/doc-inkezkpv4950672.shtml",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "related": [
+    "gemini-decision-2-langkontext-belegpruefung-analyse",
+    "inferenz-server-betrieb",
+    "rag-selbst-bauen"
+  ]
+}
