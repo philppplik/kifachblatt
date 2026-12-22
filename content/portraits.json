@@ -2851,6 +2851,26 @@
       "title": "Kimi API: Chat-Modelle und Preise",
       "url": "https://platform.kimi.ai/docs/pricing/chat",
       "accessed": "2026-12-22"
+    },
+    "google-gnm-v4-0-body-preview-1": {
+      "title": "GNM v4.0: Modellkarte",
+      "url": "https://huggingface.co/google/gnm-v4",
+      "accessed": "2026-12-22"
+    },
+    "google-gnm-v4-0-body-preview-2": {
+      "title": "GNM v4.0: Checkpoint-Verzeichnis",
+      "url": "https://huggingface.co/google/gnm-v4/tree/main/v4_0",
+      "accessed": "2026-12-22"
+    },
+    "google-gnm-v4-0-body-preview-3": {
+      "title": "GNM v4.0: Commit-Verlauf",
+      "url": "https://huggingface.co/api/models/google/gnm-v4/commits/main",
+      "accessed": "2026-12-22"
+    },
+    "google-gnm-v4-0-body-preview-4": {
+      "title": "GNM Body: technische Dokumentation",
+      "url": "https://github.com/google/GNM/blob/main/gnm/shape/README_BODY.md",
+      "accessed": "2026-12-22"
     }
   },
   "companies": [
@@ -13771,13 +13791,13 @@
       "name": "Google GNM v4.0",
       "company": "google",
       "initials": "GN",
-      "summary": "Drei Google-Bausteine für Gesichtsanimation: GLR v4 schätzt 2D-Punkte, GMR v4 schätzt 3D-Kopfparameter, der Expression Mapper v4 übersetzt Ausdruckswerte in OpenXR-Gewichte.",
-      "detail": "GLR liefert 729 2D-Punkte und Unsicherheiten. GMR liefert unter anderem 383 Ausdruckskoeffizienten. Der Mapper wandelt die vollständigen GNM-v4.0-HEAD-Ausdruckswerte in 68 OpenXR-Gewichte um. Acht Blickkanäle sind laut Modellkarte auf null gesetzt.",
-      "access": "Drei öffentliche Hugging-Face-Repos bieten die TFLite-Komponenten GLR, GMR und Expression Mapper. Das separate öffentliche Repo google/gnm-v4 enthält die Gewichte des Basiskopfs v4.0 und seiner OpenXR-Variante im NPZ-Format. Eine gehostete Inferenz-API und Preise sind in den geprüften Quellen nicht dokumentiert.",
-      "license": "Die drei TFLite-Repos und die separat verfügbaren Kopfgewichte weisen Apache 2.0 aus. Das belegt keine Offenlegung der Trainingsdaten.",
+      "summary": "GLR, GMR und Expression Mapper decken Punkte, Kopfparameter und OpenXR-Mimik ab. Die separate GNM Body v4.0 Preview vereint Körper, Hände und Gesicht in einem Mesh.",
+      "detail": "GLR liefert 729 2D-Punkte und Unsicherheiten. GMR liefert unter anderem 383 Ausdruckskoeffizienten. Der Mapper wandelt die vollständigen GNM-v4.0-HEAD-Ausdruckswerte in 68 OpenXR-Gewichte um. Acht Blickkanäle sind laut Modellkarte auf null gesetzt. Seit dem Commit vom 21. Dezember 2026, 21:24 UTC, enthält das öffentliche GNM-v4-Repository auch die Body-Vorschau (v4_0/gnm_body.npz, 78,7 MB). Das neue Vorschaumodell vereint Körper, Hände und Gesicht in einem Mesh. Es steuert Gelenke mit an den Knochen ausgerichteten Rotationen und hat eine eigene Formbasis. Identitätskoeffizienten aus GNM Head können daher nicht direkt als Body-Eingabe dienen.",
+      "access": "Drei öffentliche Hugging-Face-Repos bieten die TFLite-Komponenten GLR, GMR und Expression Mapper. Das separate öffentliche Repo google/gnm-v4 enthält die Gewichte des Basiskopfs v4.0 und seiner OpenXR-Variante im NPZ-Format. Eine gehostete Inferenz-API und Preise sind in den geprüften Quellen nicht dokumentiert. Das Body-Modell ist ein eigener NPZ-Download. Google weist für die Gewichte Apache 2.0 aus. Ein von Google gehosteter Inferenzdienst oder ein neuer API-Preis ist in den geprüften Quellen nicht dokumentiert.",
+      "license": "Die drei TFLite-Repos und die separat verfügbaren Kopfgewichte weisen Apache 2.0 aus. Das belegt keine Offenlegung der Trainingsdaten. Laut Modellkarte gilt Apache 2.0 auch für die Body-Gewichte.",
       "limits": "Das Repo zum Basiskopf wurde laut Hub-Metadaten am 15. Dezember 2026 angelegt, die drei TFLite-Repos am 16. Dezember zwischen 11:01 und 11:05 UTC. Daraus folgt keine genaue öffentliche Freischaltzeit. Kein eigener Modelllauf.",
       "published": "2026-12-16",
-      "checked": "2026-12-17",
+      "checked": "2026-12-22",
       "sources": [
         "google-gnm-v4-0-202612-1",
         "google-gnm-v4-0-202612-2",
@@ -13787,7 +13807,11 @@
         "google-gnm-v4-0-202612-6",
         "google-gnm-v4-0-202612-7",
         "google-gnm-v4-0-202612-8",
-        "google-gnm-v4-0-202612-9"
+        "google-gnm-v4-0-202612-9",
+        "google-gnm-v4-0-body-preview-1",
+        "google-gnm-v4-0-body-preview-2",
+        "google-gnm-v4-0-body-preview-3",
+        "google-gnm-v4-0-body-preview-4"
       ],
       "facts": [
         {
@@ -13799,23 +13823,32 @@
           "label": "Hub-Lizenz",
           "value": "Apache 2.0",
           "source": "google-gnm-v4-0-202612-5"
+        },
+        {
+          "label": "GNM Body v4.0 Preview",
+          "value": "78,7 MB (NPZ), Körper, Hände und Gesicht in einem Mesh",
+          "source": "google-gnm-v4-0-body-preview-2"
         }
       ],
       "rich_model": {
         "name": "Google GNM v4.0",
-        "api": "TFLite-Komponenten und separate NPZ-Kopfgewichte, keine gehostete Inferenz-API belegt",
+        "api": "TFLite-Komponenten plus separate NPZ-Gewichte für Head und Body; keine gehostete Inferenz-API belegt",
         "url": "https://github.com/google/GNM",
         "source": "google-gnm-v4-0-202612-4",
         "date": "2026-12-16",
-        "checked": "2026-12-17",
-        "headline": "Drei Bausteine für Bildpunkte, Kopfform und Mimik",
-        "answer": "Drei Google-Bausteine für Gesichtsanimation: GLR v4 schätzt 2D-Punkte, GMR v4 schätzt 3D-Kopfparameter, der Expression Mapper v4 übersetzt Ausdruckswerte in OpenXR-Gewichte.",
+        "checked": "2026-12-22",
+        "headline": "Google GNM v4.0: Gesichtsmodelle und Body-Vorschau",
+        "answer": "GLR, GMR und Expression Mapper decken Punkte, Kopfparameter und OpenXR-Mimik ab. Die separate GNM Body v4.0 Preview vereint Körper, Hände und Gesicht in einem Mesh.",
         "technical": "GLR liefert 729 2D-Punkte und Unsicherheiten. GMR liefert unter anderem 383 Ausdruckskoeffizienten. Der Mapper wandelt die vollständigen GNM-v4.0-HEAD-Ausdruckswerte in 68 OpenXR-Gewichte um. Acht Blickkanäle sind laut Modellkarte auf null gesetzt.",
         "practical": "Das Repo zum Basiskopf wurde laut Hub-Metadaten am 15. Dezember 2026 angelegt, die drei TFLite-Repos am 16. Dezember zwischen 11:01 und 11:05 UTC. Daraus folgt keine genaue öffentliche Freischaltzeit. Kein eigener Modelllauf.",
         "sections": [
           [
             "Wo liegen die Dateien?",
             "Drei öffentliche Hugging-Face-Repos bieten die TFLite-Komponenten GLR, GMR und Expression Mapper. Das separate öffentliche Repo google/gnm-v4 enthält die Gewichte des Basiskopfs v4.0 und seiner OpenXR-Variante im NPZ-Format. Eine gehostete Inferenz-API und Preise sind in den geprüften Quellen nicht dokumentiert."
+          ],
+          [
+            "GNM Body v4.0 Preview",
+            "Seit dem Commit vom 21. Dezember 2026, 21:24 UTC, enthält das öffentliche GNM-v4-Repository auch die Body-Vorschau (v4_0/gnm_body.npz, 78,7 MB). Das neue Vorschaumodell vereint Körper, Hände und Gesicht in einem Mesh. Es steuert Gelenke mit an den Knochen ausgerichteten Rotationen und hat eine eigene Formbasis. Identitätskoeffizienten aus GNM Head können daher nicht direkt als Body-Eingabe dienen. Google weist für die Gewichte Apache 2.0 aus. Ein von Google gehosteter Inferenzdienst oder ein neuer API-Preis ist in den geprüften Quellen nicht dokumentiert."
           ],
           [
             "Was sagt der Lizenzhinweis?",
@@ -13830,6 +13863,10 @@
           [
             "Kann der Mapper den Blick schätzen?",
             "Nein. Acht Blickkanäle bleiben laut der Modellkarte auf null."
+          ],
+          [
+            "Kann ich die Formwerte des Kopfmodells für Body verwenden?",
+            "Nein. Die Body-Vorschau hat eine eigene Identitätsbasis. Gesichts-Ausdruckswerte und Identitätswerte sind unterschiedliche Eingaben."
           ]
         ]
       }
