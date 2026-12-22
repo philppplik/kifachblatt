@@ -1,0 +1,143 @@
+{
+  "slug": "mureka-v9-6-api-stueckpreise-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Mureka V9.6: Was Songs über die API kosten",
+  "dek": "Mureka berechnet für V9.6 je nach Eingabe 0,15 oder 0,50 US-Dollar pro Stück. Der voreingestellte Auftrag kann zwei berechnete Ergebnisse liefern.",
+  "published": "2026-12-22T22:33:29+01:00",
+  "modified": "2026-12-22T22:33:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mureka",
+    "Musik-KI",
+    "API-Preise",
+    "Audio"
+  ],
+  "key_takeaways": [
+    "Mit vorgegebenem Liedtext oder rein instrumental kostet ein Stück laut Liste 0,15 US-Dollar.",
+    "Ein Song aus Prompt kostet 0,50 US-Dollar; die angegebenen Preise entsprechen V9.5.",
+    "Standardmäßig sind zwei Stücke pro Anfrage vorgesehen, maximal drei."
+  ],
+  "hero": {
+    "alt": "Elfenbeinfarbene Klaviertasten zeigen ihr Inneres vor einem korallfarbenen Hintergrund.",
+    "caption": "Die Klaviertasten stehen für die verschiedenen Eingaben an die Musik-API.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Mureka führt V9.6 in der direkten API mit drei Stückpreisen: 0,15 US-Dollar je Song mit vorgegebenem Text, 0,50 US-Dollar je Song aus einem Prompt und 0,15 US-Dollar je Instrumentalstück. Das sind dieselben Preise wie für V9.5. Standardmäßig fordert eine Anfrage zwei Ergebnisse an, damit kann ein Aufruf mehr kosten als der einzelne Stückpreis. [1] [2] [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Eingang bestimmt den Tarif"
+    },
+    {
+      "t": "p",
+      "x": "Bei Lyrics-to-Song bringt die Anwendung einen eigenen Liedtext mit. Die direkte Schnittstelle nimmt bis zu 5.000 Zeichen Liedtext an. Bei Prompt-to-Song beschreibt die Anwendung dagegen den gewünschten Song; der Endpunkt erlaubt einen Prompt mit bis zu 2.000 Zeichen und bietet zusätzlich eine Auswahl an Stilen. Die Preisliste nennt für den Prompt-Pfad einen anderen Satz, obwohl beide Pfade dieselbe Modell-ID akzeptieren. Der Preisunterschied liegt im gewählten Endpunkt und nicht in der Versionsnummer. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der dritte Pfad erzeugt Instrumentalmusik über einen eigenen Endpunkt. Mureka bezeichnet die Einheit in der Preistabelle als BGM. Die 0,15 US-Dollar werden je Instrumentalstück angesetzt, nicht je Minute. Alle drei Referenzen erlauben für V9.5 und V9.6 eine gewünschte Gesamtdauer von 120 bis 300 Sekunden oder automatische Dauer. Das ist ein Zielwert, keine gemessene Garantie für die Länge. Für alle drei Pfade nennt der Hersteller Einschränkungen bei der Kombination einer Zieldauer mit Referenzen. [1] [2] [3] [4]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "API-Pfad",
+        "1 Stück",
+        "2 Stück"
+      ],
+      "rows": [
+        [
+          "Liedtext",
+          "0,15",
+          "0,30"
+        ],
+        [
+          "Prompt",
+          "0,50",
+          "1,00"
+        ],
+        [
+          "Instrumental",
+          "0,15",
+          "0,30"
+        ]
+      ],
+      "caption": "Direkte Mureka-API: Beispiele in US-Dollar [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Der Standardaufruf liefert zwei Ergebnisse"
+    },
+    {
+      "t": "p",
+      "x": "In allen drei Referenzen steht für die Anzahl der Ergebnisse standardmäßig zwei und maximal drei. Werden zwei Stücke erzeugt und berechnet, ergeben sich zu Listenpreisen 0,30 US-Dollar für Lyrics-to-Song oder Instrumental und 1,00 US-Dollar für Prompt-to-Song. Mit drei abgerechneten Ergebnissen sind es entsprechend 0,45 und 1,50 US-Dollar. Das sind Rechenbeispiele, keine beobachteten Abbuchungen. Wer nur eine Variante braucht, sollte die Anzahl ausdrücklich setzen statt sich auf den Standard zu verlassen. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Listenpreis und Geldeinsatz sind ebenfalls verschieden. Die direkte Preisliste nennt in jeder der drei Einstiegszeilen 10 US-Dollar Aufladebetrag bei bis zu einer gleichzeitigen Anfrage. Das ist kein Aufschlag je Song, sondern die dort aufgeführte Guthabenstufe. Weitere Stufen erhöhen die mögliche Parallelität. Für einen Budgetvergleich lohnt es sich, die [API-Preise](/api-preise-vergleichen) nach Stückzahl, Guthaben und Parallelität getrennt aufzuschreiben. App-Abos und Preise von Zwischenanbietern sind in diesen Rechnungen nicht enthalten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Sinnvoll ist der Preis pro ausgewähltem Titel"
+    },
+    {
+      "t": "p",
+      "x": "Ein Auftrag für zehn Songs bedeutet nicht automatisch zehn Generierungen. Werden je Ziel zwei Varianten erstellt und davon eine ausgewählt, werden im Beispiel 20 Stück berechnet: 3,00 US-Dollar mit vorgegebenen Liedtexten oder für Instrumentals, 10,00 US-Dollar für Prompt-to-Song. Kommen Versuche hinzu, steigen die Beträge. Produktionsteams sollten darum die Kosten pro akzeptiertem Titel getrennt von den Kosten pro generiertem Stück erfassen. Das gleiche Prinzip hilft, wenn man bei anderen Audio-APIs [Einheit und Budget](/stepaudio-3-audio-api-kosten-analyse) auseinanderhält. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die drei Schnittstellen melden den Stand einer Generierung als Aufgabe; das fertige Stück wird nicht schon durch die Annahme des Auftrags belegt. Eine Anwendung sollte beim eigenen Test die Aufgabenkennungen, den Abschlussstatus und die Zahl der tatsächlich berechneten Stücke erfassen. Klären Sie besonders vor automatischen Wiederholungen, ob der erste Auftrag noch läuft. Ein zweiter Auftrag spart keine Zeit, wenn später beide Variantenpakete fertig werden und berechnet werden. Die Grundlagen für solche Prüfungen erklärt der [API-Praxisleitfaden](/llm-apis-praxis). [2] [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Stückpreis und Zieldauer zusammen lesen"
+    },
+    {
+      "t": "p",
+      "x": "Ein dreiminütiger Instrumentaltitel und ein fünfminütiger Instrumentaltitel fallen laut Liste in dieselbe Stückpreiszeile. Wer stattdessen Minuten für einen Film oder ein Spiel benötigt, sollte mit der tatsächlich verwendbaren Länge rechnen. Ausschuss, Kürzungen und fehlende Übergänge können den Preis pro verwendbarer Minute ändern, obwohl sich der abgerechnete Betrag pro Stück nicht verändert. [1] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der gleiche Preis beim Modellwechsel bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Die aktuelle Liste fasst V9.5 und V9.6 für diese drei Wege zusammen. Ein Wechsel erhöht damit den ausgewiesenen Preis je Stück nicht. Ob er im Projekt Aufwand spart, hängt davon ab, wie viele Versuche man bis zu einem brauchbaren Ergebnis braucht. Für einen Vergleich sollten beide Modell-IDs ausdrücklich gesetzt und mit denselben Eingaben, Zielzeiten und Auswahlkriterien geprüft werden. Die Redaktion hat keine kostenpflichtige Generierung ausgelöst und keine Abrechnung geprüft. [1] [2] [3] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Direkte Mureka-API: Preise und Funktionen",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/pricing",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Lyrics-to-Song: API-Referenz",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Prompt-to-Song: API-Referenz",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/docs/api/operations/post-v1-song-easy-generate.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Instrumental: API-Referenz",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/docs/api/operations/post-v1-instrumental-generate.html",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "related": [
+    "api-preise-vergleichen",
+    "stepaudio-3-audio-api-kosten-analyse",
+    "llm-apis-praxis"
+  ]
+}
