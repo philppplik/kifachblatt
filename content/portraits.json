@@ -2,6 +2,51 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "dory2-202612-research": {
+      "title": "Dory2.0 4B: Forschungsbericht",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-bf16": {
+      "title": "Dory2.0 4B BF16: Modellkarte und Benchmarks",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-gguf": {
+      "title": "Dory2.0 4B GGUF: Modellkarte und llama.cpp",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-nvfp4": {
+      "title": "Dory2.0 4B NVFP4: Modellkarte",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-bf16-files": {
+      "title": "BF16: öffentliche Dateimetadaten",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-gguf-files": {
+      "title": "GGUF: öffentliche Dateiliste",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/main",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-nvfp4-files": {
+      "title": "NVFP4: öffentliche Dateimetadaten",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-vllm": {
+      "title": "vLLM: Upstream-Änderung zu Dory2.0",
+      "url": "https://github.com/vllm-project/vllm/pull/69214",
+      "accessed": "2026-12-22"
+    },
+    "dory2-202612-llama": {
+      "title": "llama.cpp: Upstream-Änderung zu Dory2.0",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32766",
+      "accessed": "2026-12-22"
+    },
     "seedance-flash-dec22-price": {
       "title": "BytePlus ModelArk: Preise und Flash-Aktion",
       "url": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
@@ -5232,6 +5277,98 @@
     }
   ],
   "models": [
+    {
+      "slug": "dory2-0-4b",
+      "name": "NVIDIA Dory2.0 4B",
+      "company": "nvidia",
+      "initials": "D2",
+      "summary": "Nemotron-Labs Dory2.0 4B ist ein Textmodell von NVIDIA. Ein Block läuft pro Token ein- bis viermal und verwendet dabei dieselben Gewichte.",
+      "detail": "NVIDIA kombiniert Gated DeltaProduct, Attention und MLP-Schichten. Das dichte Hybridmodell unterstützt laut Hersteller bis zu 256K Tokens Kontext.",
+      "access": "BF16, BF16-GGUF und gemischt quantisiertes NVFP4 sind als öffentliche, nicht zugangsbeschränkte Downloads verfügbar. Keine gehostete API und keine Preise verifiziert.",
+      "license": "Alle drei Modellkarten nennen das OpenMDW License Agreement, Version 1.1. Vor Weiterverteilung oder Einbindung den Lizenztext des Pakets prüfen.",
+      "limits": "Benchmarkwerte stammen von NVIDIA und gelten für die jeweils genannte Anzahl von Durchläufen. Keine eigene Inferenz- oder Laufzeitmessung. Dateigröße ist kein RAM- oder VRAM-Bedarf.",
+      "published": "2026-12-22",
+      "checked": "2026-12-22",
+      "sources": [
+        "dory2-202612-research",
+        "dory2-202612-bf16",
+        "dory2-202612-gguf",
+        "dory2-202612-nvfp4",
+        "dory2-202612-bf16-files",
+        "dory2-202612-gguf-files",
+        "dory2-202612-nvfp4-files",
+        "dory2-202612-vllm",
+        "dory2-202612-llama"
+      ],
+      "facts": [
+        {
+          "label": "Modellgröße",
+          "value": "4 Milliarden Parameter",
+          "source": "dory2-202612-research"
+        },
+        {
+          "label": "Kontext",
+          "value": "Bis zu 256K Tokens",
+          "source": "dory2-202612-bf16"
+        },
+        {
+          "label": "Durchläufe",
+          "value": "1, 2, 3 oder 4 pro Token",
+          "source": "dory2-202612-research"
+        },
+        {
+          "label": "GGUF-Gewichtsdatei",
+          "value": "BF16, rund 8,24 GB",
+          "source": "dory2-202612-gguf-files"
+        },
+        {
+          "label": "NVFP4-Gewichtsdateien",
+          "value": "Gemischte Präzision, zusammen rund 3,50 GB",
+          "source": "dory2-202612-nvfp4-files"
+        },
+        {
+          "label": "Lizenz",
+          "value": "OpenMDW License Agreement, Version 1.1",
+          "source": "dory2-202612-nvfp4"
+        }
+      ],
+      "rich_model": {
+        "name": "NVIDIA Dory2.0 4B",
+        "api": "Öffentliche Gewichte; keine gehostete API verifiziert",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+        "source": "dory2-202612-bf16",
+        "date": "2026-12-22",
+        "checked": "2026-12-22",
+        "headline": "Ein 4B-Textmodell mit bis zu vier Durchläufen",
+        "answer": "Nemotron-Labs Dory2.0 4B ist ein Textmodell von NVIDIA. Ein Block läuft pro Token ein- bis viermal und verwendet dabei dieselben Gewichte.",
+        "technical": "NVIDIA kombiniert Gated DeltaProduct, Attention und MLP-Schichten. Das dichte Hybridmodell unterstützt laut Hersteller bis zu 256K Tokens Kontext.",
+        "practical": "Benchmarkwerte stammen von NVIDIA und gelten für die jeweils genannte Anzahl von Durchläufen. Keine eigene Inferenz- oder Laufzeitmessung. Dateigröße ist kein RAM- oder VRAM-Bedarf.",
+        "sections": [
+          [
+            "In welchen Formaten gibt es die Gewichte?",
+            "BF16, BF16-GGUF und gemischt quantisiertes NVFP4 sind als öffentliche, nicht zugangsbeschränkte Downloads verfügbar. Keine gehostete API und keine Preise verifiziert."
+          ],
+          [
+            "Was gilt bei Installation und Lizenz?",
+            "Die Modellkarten nennen besondere Builds für vLLM und llama.cpp. Alle drei Modellkarten nennen das OpenMDW License Agreement, Version 1.1. Vor Weiterverteilung oder Einbindung den Lizenztext des Pakets prüfen."
+          ],
+          [
+            "Was zeigen die Benchmarks?",
+            "In NVIDIAs Einzelläufen steigt AIME25 von 74,8 Prozent bei einem Durchlauf auf 94,6 Prozent bei vier. SWE-bench Verified steigt von 47,1 auf 65,5 Prozent."
+          ]
+        ],
+        "faq": [
+          [
+            "Ist das GGUF-Paket auf vier Bit quantisiert?",
+            "Nein. Die von NVIDIA gelistete GGUF-Gewichtsdatei ist BF16 und rund 8,24 GB groß. Das separate NVFP4-Paket verwendet gemischte Präzision."
+          ],
+          [
+            "Werden mehr Gewichte für vier Durchläufe geladen?",
+            "Der Mittelblock verwendet dieselben Gewichte erneut. Mehr Durchläufe ändern jedoch den Rechenaufwand und je nach Cache-Verfahren den Speicherbedarf."
+          ]
+        ]
+      }
+    },
     {
       "slug": "ichnia-base",
       "name": "Ichnia-base",

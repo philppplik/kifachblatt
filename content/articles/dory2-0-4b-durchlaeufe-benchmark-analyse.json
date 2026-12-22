@@ -1,0 +1,138 @@
+{
+  "slug": "dory2-0-4b-durchlaeufe-benchmark-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Dory2.0 4B: Was zusätzliche Durchläufe bringen",
+  "dek": "NVIDIA lässt Dory2.0 denselben Modellblock mehrmals pro Token nutzen. Warum der zweite Durchlauf oft mehr bringt als der dritte und vierte.",
+  "published": "2026-12-22T20:20:13+01:00",
+  "modified": "2026-12-22T20:20:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "LLM",
+    "Inferenz",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "Ein Checkpoint, bis zu vier Durchläufe eines Blocks pro Token.",
+    "Bei zwei Durchläufen erzielt NVIDIA den größten Zuwachs im Benchmarkmittel.",
+    "Mehr Durchläufe reduzieren die ausgegebenen Tokens, sparen aber nicht automatisch Rechenzeit."
+  ],
+  "hero": {
+    "alt": "Ein mechanisches Schwungrad auf Goldgrund zieht einen gebogenen Bewegungsschweif.",
+    "caption": "Das Schwungrad steht für einen Modellblock, der mehrmals mit denselben Gewichten arbeitet.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "NVIDIAs Dory2.0 4B kann denselben Block pro Token ein bis viermal durchlaufen. Die Gewichte bleiben gleich, der Rechenaufwand pro Token nicht. Im Herstellervergleich springt die Genauigkeit bei zwei Durchläufen am stärksten. Vier Durchläufe erreichen den höchsten Mittelwert, sind aber nicht in jedem Einzeltest besser und sparen nicht automatisch Rechenzeit pro gelöster Aufgabe. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Checkpoint, mehrere Rechentiefen"
+    },
+    {
+      "t": "p",
+      "x": "Dory2.0 besteht laut NVIDIA aus einem Eingabeblock, einem wiederverwendeten Mittelblock und einem Ausgabeblock. Eingabe und Ausgabe laufen einmal, der Mittelblock ein bis viermal. Die zusätzlichen Durchläufe überarbeiten den internen Zustand, bevor das Modell das nächste Token vorhersagt. Das unterscheidet sich von einer längeren sichtbaren Antwort: Mehr Arbeit kann im Modell stecken, auch wenn am Ende weniger Tokens ausgegeben werden. Im Gegensatz zu separat gespeicherten Schichten für jeden Durchlauf verwendet der Mittelblock dieselben Gewichte erneut. [1]"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA zählt Eingabe und Ausgabe mit jeweils 14 und den Mittelblock mit 24 Schichten. Damit werden bei einem Durchlauf 52 und bei vier Durchläufen 124 Schichten besucht. Gezählt werden dabei einzelne Attention-, MLP- und Gated-DeltaProduct-Schichten. Die Zahl beschreibt ausgeführte Schichtbesuche, keine gemessene Laufzeit. Ein Mittelblock läuft viermal, nicht das ganze Modell. Ein Vergleich mit [anderen Modellen mit Schleifen](/sensenova-loop-9b-preview-analyse) sollte daher zuerst die Stelle im Modell prüfen, die erneut ausgeführt wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der zweite Durchlauf bringt"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Durchläufe",
+        "AIME25",
+        "SWE-bench"
+      ],
+      "rows": [
+        [
+          "1",
+          "74,8 %",
+          "47,1 %"
+        ],
+        [
+          "2",
+          "91,4 %",
+          "61,5 %"
+        ],
+        [
+          "3",
+          "93,2 %",
+          "64,1 %"
+        ],
+        [
+          "4",
+          "94,6 %",
+          "65,5 %"
+        ]
+      ],
+      "caption": "AIME25 und SWE-bench Verified. Trefferquoten laut NVIDIA [2]."
+    },
+    {
+      "t": "p",
+      "x": "In NVIDIAs Übersicht steigt der Mittelwert über 13 Benchmarks von 43,3 bei einem Durchlauf auf 55,0 bei zwei, 57,8 bei drei und 58,6 bei vier. Das ist ein vom Hersteller gebildeter Mittelwert; der Elo-Wert für GDPval geht umgerechnet ein. Die Übersicht ist daher kein Anteil richtiger Antworten über alle Tests zusammen. AIME25 und SWE-bench Verified zeigen den größten Schritt ebenfalls von eins auf zwei. Der restliche Zuwachs ist auf diesen beiden Aufgaben kleiner und lässt sich nicht als Wirkungszusicherung für andere Eingaben lesen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Nicht jede Reihe steigt von drei auf vier. Beim Banking-Test der Tabelle stehen 20,0 bei drei und 19,7 bei vier Durchläufen; Terminal-Bench 2.1 geht von 30,8 auf 30,1 zurück. NVIDIA weist pro Einstellung einen einzelnen Lauf aus. Ohne Wiederholungen oder Streuung lässt sich deshalb nicht sagen, wie belastbar solche kleinen Abstände sind. Auch der höchste Mittelwert beantwortet nicht, ob die vierte Runde für den eigenen Aufgabenmix lohnt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Kosten pro Versuch reichen als Maß nicht aus"
+    },
+    {
+      "t": "p",
+      "x": "In NVIDIAs Auswertung gibt das Modell bei zwei Durchläufen im geometrischen Mittel über die 13 Benchmarks 34 Prozent weniger Tokens aus als bei einem, bei vier 44 Prozent weniger. Das allein bedeutet keine entsprechend schnellere Antwort. Jeder ausgegebene Token durchläuft mehr Rechenschritte. Außerdem zählen Aufbereitung der Eingabe, parallele Anfragen und Wartezeit. Sinnvoll ist die Frage, welche Gesamtarbeit nötig war, bis eine richtige Antwort vorlag. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA schätzt die Kosten pro gelöster Aufgabe, indem es die Erzeugungskosten aller Versuche einschließlich der Fehlversuche durch die Zahl erfolgreicher Versuche teilt. Bei zwei Durchläufen ist der geschätzte Aufwand in zehn der 13 Benchmarks niedriger als bei einem, bei vier in sechs. Das sind relative Schätzwerte des Herstellers und keine API-Preise oder Messwerte für fremde Hardware. Die Zahlen geben eine Richtung für eigene [Latenz- und Kostenversuche](/kosten-latenz-tuning) vor, nicht deren Ergebnis. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein Vergleich im eigenen Dienst aussehen kann"
+    },
+    {
+      "t": "p",
+      "x": "Beginnen Sie mit zwei Durchläufen als Vergleichswert, nicht als dauerhafte Voreinstellung. Testen Sie dieselben Eingaben bei einem, zwei und vier Durchläufen, mit gleichem Backend, gleicher Kontextgrenze und gleichem Cache-Verfahren. Legen Sie fest, wann eine Antwort als richtig zählt. Notieren Sie Zeit bis zum ersten Token, Zeit bis zur fertigen Antwort, ausgegebene Tokens und Anteil gelöster Aufgaben separat. So bleibt sichtbar, ob kürzere Antworten die höheren Kosten pro Token ausgleichen oder der Dienst einfach länger wartet. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einfache Extraktion oder Formatkorrekturen ist ein Durchlauf ein sinnvoller Vergleich. Mehr Rechentiefe sollte sich an Aufgaben beweisen, die mit zwei Durchläufen tatsächlich scheitern. Dory2.0 ist dafür in BF16, GGUF und NVFP4 veröffentlicht; nicht jede Laufzeit unterstützt dieselben Einstellungen. Bericht und Modellkarte sind die Grundlage dieser Analyse, kein eigener Test. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dory2.0 4B: Forschungsbericht",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dory2.0 4B BF16: Modellkarte und Benchmarks",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dory2.0 4B GGUF: Modellkarte und llama.cpp",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "related": [
+    "sensenova-loop-9b-preview-analyse",
+    "kosten-latenz-tuning",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

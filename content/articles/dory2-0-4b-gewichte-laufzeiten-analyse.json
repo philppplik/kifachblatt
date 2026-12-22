@@ -1,0 +1,139 @@
+{
+  "slug": "dory2-0-4b-gewichte-laufzeiten-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Dory2.0 4B: Welche Gewichte zu welcher Laufzeit passen",
+  "dek": "BF16, GGUF und NVFP4 sind für NVIDIAs Dory2.0 öffentlich verfügbar. Die Pakete unterscheiden sich bei Gewichtsformat, Dateigröße und Laufzeit.",
+  "published": "2026-12-22T20:20:13+01:00",
+  "modified": "2026-12-22T20:20:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Open Weights",
+    "Quantisierung",
+    "Inferenz"
+  ],
+  "key_takeaways": [
+    "Das offizielle GGUF enthält BF16-Gewichte und misst rund 8,24 GB.",
+    "Das NVFP4-Paket nutzt mehrere Präzisionsstufen und enthält rund 3,50 GB Gewichte.",
+    "Die Modellkarten nennen OpenMDW 1.1 und dokumentieren besondere Laufzeit-Builds."
+  ],
+  "hero": {
+    "alt": "In einem geöffneten Versandkarton auf blauem Grund liegen gefaltete Papierschichten.",
+    "caption": "Die gefalteten Papierschichten stehen für unterschiedliche Arten, Modellgewichte zu verpacken.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "NVIDIA bietet Dory2.0 4B als BF16, als GGUF mit BF16-Gewichten und als gemischt quantisiertes NVFP4-Paket an. Alle drei Downloads sind öffentlich und nennen OpenMDW 1.1. Die Wahl hängt von der Laufzeit und Hardware ab: NVIDIA dokumentiert besondere Builds für vLLM und llama.cpp, keine voraussetzungslose Installation mit beliebigen Standardversionen. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "GGUF und NVFP4 lösen unterschiedliche Probleme"
+    },
+    {
+      "t": "p",
+      "x": "Das BF16-Paket liefert die Gewichte in zwei Safetensors-Dateien. Hugging Face weist für deren Daten insgesamt rund 8,23 GB aus. Das separat angebotene GGUF enthält laut Dateiliste eine ebenfalls in BF16 gespeicherte Gewichtsdatei von rund 8,24 GB. GGUF bezeichnet hier den Container für die Bibliothek, nicht die Bitbreite. Aus dem Namen des Repositorys folgt also kein Speichergewinn durch Vier-Bit-Quantisierung. Das ist bei der Vorauswahl wichtiger als der Unterschied der gerundeten Dateigrößen. [1] [2] [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die zwei Gewichtsdateien im NVFP4-Paket kommen zusammen auf rund 3,50 GB. Laut Modellkarte werden einzelne Gewichtsmatrizen je nach Zuteilung als NVFP4, MXFP8 oder BF16 gespeichert. Die Aktivierungen bleiben BF16. Der Paketname beschreibt damit eine gemischte Quantisierung und keine durchgängige Ausführung in vier Bit. Die Unterschiede zwischen Gewichtsformat, Berechnungsformat und Speicherbedarf erläutert der [Leitfaden zur LLM-Quantisierung](/llm-quantisierung-verfahren-grundlagen). [3] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Erst den Stand der Laufzeit prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Die BF16-Modellkarte verweist für vLLM auf einen Entwicklungszweig, der unter anderem die Dory-Architektur und die Auswahl der Durchläufe pro Anfrage ergänzt. Für llama.cpp nennt die GGUF-Karte ebenfalls einen besonderen Zweig und einen festen Commit. Die Anleitung zeigt einen nativen Build für Apple Silicon und einen CUDA-Build für Linux. Ein GGUF-Loader muss die Modellarchitektur unterstützen, nicht nur den Dateicontainer erkennen. Vor der Auswahl einer Standardinstallation lohnt daher ein Blick auf die Upstream-Änderungen und die Versionshinweise der tatsächlich eingesetzten Laufzeit. [1] [2] [7] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Wer einen [Inferenzserver](/inferenz-server-betrieb) aufsetzt, sollte den ersten Start getrennt von der späteren Skalierung behandeln. Ein kurzer Test prüft zunächst, ob der gewünschte Checkpoint lädt, der Server auf eine Anfrage antwortet und die Laufzeit die gewünschte Zahl der Durchläufe annimmt. Für die Größenplanung sind anschließend längere Eingaben und mehrere gleichzeitige Anfragen nötig. NVIDIA dokumentiert für llama.cpp einen lokalen Server mit einer OpenAI-kompatiblen Schnittstelle. Das ist kein öffentlich gehosteter Endpunkt von NVIDIA. Diese Redaktion hat die Gewichte nicht ausgeführt. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "256K Kontext sind keine Angabe zum Arbeitsspeicher"
+    },
+    {
+      "t": "p",
+      "x": "Die Karten nennen bis zu 256K Tokens Kontext. Eine Gewichtsdatei von etwa 3,5 oder 8,2 GB verrät jedoch nicht, wie viel Speicher die laufende Instanz braucht. Neben den Gewichten belegen Cache, Zustände und Laufzeit Speicher. Im standardmäßigen Cache je Durchlauf benötigt bei vier Durchläufen allein der Attention-KV-Cache laut NVIDIA das 2,5-Fache der Ein-Durchlauf-Einstellung. Der alternative Cache des letzten Durchlaufs hält diesen Anteil auf der Größe eines Durchlaufs. NVIDIA berichtet dafür bei vier Durchläufen rund 1,4 Punkte weniger Genauigkeit im Mittel über zehn getestete Benchmarks. Andere Zustände können weiterhin je Durchlauf vorliegen. [1] [9]"
+    },
+    {
+      "t": "p",
+      "x": "Als erster Betriebsschritt ist es daher oft vernünftiger, mit einer begrenzten Kontextlänge zu starten und Speicher, Antwortzeiten sowie Trefferquote dabei zu messen. Vergleichen Sie die Formate bei derselben maximalen Eingabelänge, derselben Parallelität und, soweit möglich, derselben Cache-Einstellung. Sonst ist unklar, ob ein Unterschied vom Paket stammt oder nur von abweichenden Einstellungen. Die [Analyse zu Dorys Durchläufen](/dory2-0-4b-durchlaeufe-benchmark-analyse) erklärt, warum auch die Zahl ausgegebener Tokens nicht als alleinige Kennzahl taugt. [1] [3] [9]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der öffentliche Download belegt"
+    },
+    {
+      "t": "p",
+      "x": "Die Hugging-Face-Metadaten zeigen öffentliche, nicht zugangsbeschränkte Repositorys mit Gewichtsdateien. BF16, GGUF und NVFP4 verweisen in ihren Modellkarten auf Version 1.1 des OpenMDW License Agreement. Eine Abrufmöglichkeit ist keine Lizenzfreigabe für jede geplante Nutzung. Wer die Gewichte in ein Produkt einbaut oder weiterverteilt, sollte den verlinkten Lizenztext und die Bedingungen des jeweiligen Pakets prüfen, anstatt aus einem freien Download auf Apache 2.0 zu schließen. Ein Preis für einen gehosteten Dienst lässt sich aus den Karten nicht ableiten. [1] [2] [3] [4] [6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dory2.0 4B BF16: Modellkarte und Benchmarks",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dory2.0 4B GGUF: Modellkarte und llama.cpp",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dory2.0 4B NVFP4: Modellkarte",
+      "publisher": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "BF16: öffentliche Dateimetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "GGUF: öffentliche Dateiliste",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/main",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVFP4: öffentliche Dateimetadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "vLLM: Upstream-Änderung zu Dory2.0",
+      "publisher": "vLLM-Projekt",
+      "url": "https://github.com/vllm-project/vllm/pull/69214",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "llama.cpp: Upstream-Änderung zu Dory2.0",
+      "publisher": "llama.cpp-Projekt",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32766",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dory2.0 4B: Cache-Ablage, Abbildung 8",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "related": [
+    "dory2-0-4b-durchlaeufe-benchmark-analyse",
+    "inferenz-server-betrieb",
+    "llm-quantisierung-verfahren-grundlagen"
+  ]
+}
