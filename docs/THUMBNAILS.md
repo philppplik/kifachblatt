@@ -33,4 +33,36 @@ Für die tägliche Produktion eine Kernaussage, eine Bildidee und eine der fünf
 
 ## English master prompt
 
-Create one full-bleed landscape 16:9 editorial illustration for KI Fachblatt. Read [ARTICLE HEADLINE AND DECK]. Convey [ONE CORE IDEA] by showing [ONE ICONIC SUBJECT] in [ACTION] from [VIEWPOINT]. Use exactly one visual device, [DEVICE], to express that meaning. Choose a single flat field of [CI COLOUR AND HEX VALUE] with warm ivory paper highlights and deep carbon black shadows. Match the reference’s precise photographic cutout, fine halftone screen print, restrained paper grain and dramatic crop. Make the subject legible at 180 pixels wide. Keep its essential part inside the central 70 percent, with deliberate negative space. No glitch unless explicitly chosen. No text, numbers, labels, logos, borders, watermarks, gradients, UI or unrelated decorative elements. Return the artwork alone.
+Use this KI Fachblatt-specific prompt for new generated covers. The shared screen-print direction carries over from Intelligenz Welt, while this edition uses the five-color palette and one visual device chosen for the story. The blank artwork is the master; add the publication AI disclosure separately as in step 4 above.
+
+```text
+Create one full-bleed landscape 16:9 editorial illustration for KI Fachblatt.
+
+ARTICLE: [HEADLINE AND DECK]
+CORE IDEA: [CENTRAL MESSAGE]
+SUBJECT: [ICONIC SUBJECT]
+ACTION: [ACTION]
+VIEWPOINT: [CAMERA ANGLE]
+CI COLOR: [HEX COLOR]
+VISUAL DEVICE: [SELECT ONE EFFECT]
+
+Choose one visual metaphor that communicates the central idea of the article.
+
+Use a single saturated background color, warm ivory highlights and deep carbon black shadows.
+
+Precise photographic cutouts, vintage screen-print aesthetics, fine halftone texture,
+restrained analog paper grain and dramatic editorial cropping.
+
+Possible visual devices: optical magnification, cast shadows, concentric waves, paper folding,
+exploded views, double exposure, negative space, motion trails, engraving or glitch.
+
+Use exactly one visual device per illustration.
+
+Keep the subject recognizable at thumbnail size. Maintain a strong silhouette and generous
+negative space. Keep essential details in the central 70%.
+
+No typography, letters, logos, watermarks, borders, gradients, UI elements or decorative
+clutter.
+
+Return the finished illustration only.
+```
