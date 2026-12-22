@@ -1,0 +1,109 @@
+{
+  "slug": "apple-flito-messgrenzen-laufzeit-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Apple FLiTo: Wie lange dauert Bild zu 3D?",
+  "dek": "Apple nennt für FLiTo auf der B200 sowohl 67,5 Millisekunden als auch 0,2 Sekunden. Die Messungen enden an verschiedenen Punkten der Pipeline.",
+  "published": "2026-12-22T23:38:59+01:00",
+  "modified": "2026-12-22T23:38:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Apple",
+    "3D-Generierung",
+    "Inferenz",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "67,5 Millisekunden auf der B200 misst das Paper bis zu den 3D-Latents.",
+    "0,2 Sekunden auf B200 und H100 reichen in der Modellkarte bis zu den dekodierten Gaußprimitiven.",
+    "Hintergrundentfernung und Speichern fehlen in der Kartenmessung."
+  ],
+  "hero": {
+    "alt": "Eine Stoppuhr auf goldgelbem Grund wirft einen Schatten in Form einer Sanduhr.",
+    "caption": "Die Sanduhr im Schatten steht für einen anderen Endpunkt der Zeitmessung.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Apple nennt für FLiTo sowohl 67,5 Millisekunden als auch 0,2 Sekunden auf derselben B200. Das Paper stoppt bei den 3D-Latents, die Modellkarte erst bei dekodierten 3D-Gaußprimitiven. Beide Zahlen beschreiben einen Teil des Prozesses. Wer auf ein speicherbares 3D-Objekt wartet, sollte die vollständige Strecke und die Qualität der ausgegebenen Datei separat prüfen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem Einzelbild beginnt der Auftrag mit einer scheinbar einfachen Frage: Was liegt auf der Rückseite des Objekts? Das Foto zeigt sie nicht. FLiTo schätzt eine räumliche Darstellung und erzeugt aus dem Bild kompakte Zwischenwerte, sogenannte Latents. LiTos Decoder übersetzt diese Werte etwa in 3D-Gaußprimitive, mit denen sich das Objekt aus anderen Blickwinkeln darstellen lässt. Das ist eine plausibel ergänzte Ansicht, keine zweite Beobachtung des tatsächlichen Gegenstands. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Stoppuhr endet an zwei Stellen"
+    },
+    {
+      "t": "p",
+      "x": "In Tabelle 1 des Papers sind die 67,5 Millisekunden für das Ein-Schritt-Modell auf der NVIDIA B200 ausdrücklich Bild bis 3D-Latents. Die Modellkarte nennt stattdessen 0,2 Sekunden auf B200 und H100 und 3,2 Sekunden auf einem MacBook mit M5 Max. Hier läuft die Messung weiter, bis die Latents in 3D-Gaußprimitive dekodiert sind. Die Karte mittelt über 50 Objaverse-Objekte und lässt Hintergrundentfernung und Speichern weg. Im Paper steht für ein MacBook Pro zusätzlich 2,4 Sekunden im Paper-Messrahmen. Die Werte sind deshalb weder als Widerspruch zu lesen noch als gleichartige Messpunkte zum Umrechnen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Differenz zwischen 67,5 Millisekunden und 0,2 Sekunden ist kein isolierter Decoder-Benchmark. Dafür müsste derselbe Aufbau beide Stopppunkte aus demselben Durchlauf berichten. Auch 0,2 Sekunden auf den beiden GPUs sind kein Beleg für erzwungene Gleichheit: Die Karte rundet auf eine Nachkommastelle und liefert für diese Zeile keine Streuung. Aus derselben Quelle lässt sich eher ablesen, wie viel der Wechsel auf vier Generatorschritte unter dem dort genannten Aufbau kostet. Je nach Variante nennt Apple auf der B200 0,3 oder 0,4 Sekunden, auf dem M5 Max 8,5 oder 9 Sekunden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Schritt spart Zeit, ersetzt aber keine Abnahme"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper trennt die Güte der Eingabeperspektive von der Güte neuer Ansichten und nutzt mehrere Metriken. In Tabelle 1 fällt der FID-Wert für die Eingabeperspektive bei der Ein-Schritt-Variante beispielsweise von 56,93 für SAM3D-Distill auf 27,11 für FLiTo. Bei FID ist in diesem Vergleich weniger besser. Die Zahl spiegelt eine Auswertung unter den Bedingungen dieses Papers wider; sie sagt für sich allein nicht, ob gerade ein verdeckter Griff oder eine Aussparung plausibel rekonstruiert ist. Ein Modell kann aus mehreren Perspektiven schlüssig aussehen und dennoch von der Form des Originalobjekts abweichen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Ziel eines Tests sollte daher zuerst das gewünschte Ergebnis festlegen. Für eine schnelle Vorschau kann die Zeit bis zur ersten drehbaren Darstellung zählen. Wer die Ausgabe weiterbearbeiten will, stoppt bis zu einer gespeicherten, im Zielprogramm geöffneten Datei. Apples Demo kann ein Mesh als GLB bereitstellen; das ist eine andere Ausgabe als die Gaußprimitive der Kartenmessung. Auch die optionalen PBR-Materialien sind laut Projekt noch in Arbeit. Wer sie benötigt, sollte den entsprechenden Export gesondert prüfen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine brauchbare Abnahme könnte einfache Silhouetten, dünne Teile und Teilverdeckungen enthalten. Drehe jede Ausgabe und halte fest, wo unerwartete Löcher, spiegelnde Flächen oder verschmolzene Teile auftauchen. Miss den ersten Lauf mit Modellladen getrennt von späteren Durchläufen. Halte außerdem Hintergrundentfernung und Export als eigene Zeiten fest. So kann man unterscheiden, ob ein Wechsel des Generators oder eine andere Stelle der Pipeline wirklich Wartezeit spart. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch für eine Vorschau ist Qualität keine feste Größe. Eine kompakte Form kann in der Seitenansicht funktionieren, während die Rekonstruktion einer dünnen Kante aus demselben Foto unbrauchbar ist. Gerade weil FLiTo nur eine Aufnahme bekommt, lohnt sich ein Test mit bekannten Objekten, die man neben die Rekonstruktion legen kann. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Dezember-Nachtrag einordnet"
+    },
+    {
+      "t": "p",
+      "x": "Der Gewichte-Commit trägt den 15. Dezember 2026, die erste arXiv-Fassung den 17. Dezember. Am 21. Dezember änderte Apple die Metadaten der Modellkarte mit Link, Venue und Zitation. Das ergibt keinen neuen Gewichte-Start. Die Messwerte oben stammen aus den angegebenen Herstellerquellen, nicht aus einem eigenen Lauf. Die Frage ist damit nicht, welche Zahl man als Schlagzeile wählt, sondern welche Ausgabe unter welchen Bedingungen zu welchem Zeitpunkt fertig wird. [1] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FLiTo: Fachpapier mit Tabelle 1",
+      "publisher": "Apple-Forschungsteam / arXiv",
+      "url": "https://arxiv.org/html/2612.29504v1",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "FLiTo: Modellkarte und Laufzeitdefinition",
+      "publisher": "Apple / Hugging Face",
+      "url": "https://huggingface.co/apple/FLiTo",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "FLiTo: Demo, Systemanforderungen und Exporte",
+      "publisher": "Apple / GitHub",
+      "url": "https://github.com/apple-aiml-research/ml-flito",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "FLiTo: datierte Commit-Historie",
+      "publisher": "Apple / Hugging Face",
+      "url": "https://huggingface.co/api/models/apple/FLiTo/commits/main",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "related": [
+    "hy3d-3-6-flash-wartezeit-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "seed3d-3-0-geometrie-test-analyse"
+  ]
+}
