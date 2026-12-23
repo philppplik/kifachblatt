@@ -1,0 +1,108 @@
+{
+  "slug": "vercel-ai-gateway-batch-teilergebnisse-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Vercel AI Gateway: Was beim Batch übrig bleibt",
+  "dek": "Vercel bündelt Textanfragen mit Rabatt. Entscheidend ist, wie Teams fehlende Ergebnisse erkennen und welche Daten beim Modellanbieter liegen bleiben.",
+  "published": "2026-12-23T08:00:42+01:00",
+  "modified": "2026-12-23T08:00:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Vercel AI Gateway",
+    "Batch API",
+    "API-Preise",
+    "Datenaufbewahrung"
+  ],
+  "key_takeaways": [
+    "Die 24-Stunden-Frist gilt bis zum Endzustand, nicht als Zusage für jedes Ergebnis. [2]",
+    "Je Modellanbieter unterscheidet sich der Rabatt; für die Rechnung zählt auch die fachliche Abnahme. [2]",
+    "Der Batch-Weg unterstützt kein Zero Data Retention. [1, 2]"
+  ],
+  "hero": {
+    "alt": "Elfenbeinfarbener Umschlag auf violettem Grund, im Anschnitt ist ein dunkles Blatt sichtbar.",
+    "caption": "Der Umschlag steht für die Weitergabe, das Blatt für die Daten beim Empfänger.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Vercel bündelt viele Textanfragen in einem asynchronen Batch. Das passt zu Aufgaben, die nicht auf eine sofortige Antwort warten. Wichtig sind zwei Grenzen: Ein beendeter Batch kann fehlende Einzelergebnisse enthalten, und Vercels Verzicht auf eigene Inhaltsspeicherung verhindert nicht, dass der Modellanbieter Anfragen und Antworten speichert. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der neue Batch-Endpunkt tatsächlich übernimmt"
+    },
+    {
+      "t": "p",
+      "x": "Vercel hat Batch-Verarbeitung für den AI Gateway am 22. Dezember als Beta angekündigt. Ein Batch ist ein Auftrag mit vielen voneinander unabhängigen Textanfragen. Der Gateway gibt den Auftrag an die Batch-Schnittstelle des Modellanbieters weiter. Statt jede Antwort im selben Aufruf abzuwarten, speichert die Anwendung eine Auftragsreferenz, prüft später den Status und ruft dann die Ergebnisse ab. Für nächtliche Klassifikation oder vorbereitete Evaluationen ist das eine andere Betriebsform als für einen Chat, bei dem jemand auf das erste Wort wartet. Es ist auch kein [dynamisches Batching](/triton-dynamic-batching-wartezeit-analyse) im Modellserver: Vercel beschreibt hier die Annahme und spätere Auslieferung eines Auftrags. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Gateway dokumentiert Anbindung über das AI SDK, die OpenAI-Formate Chat Completions und Responses sowie Anthropic Message Batches. Welcher Weg welche Modelle erreicht, unterscheidet sich: Die beiden OpenAI-Formate sind auf unterstützte OpenAI-Modelle beschränkt. Pro Batch gilt ein Modell und jede Anfrage braucht eine eindeutige Kennung. Wer beispielsweise dieselben 500 Fälle mit zwei Modellen prüfen will, reicht zwei Aufträge ein. Eine zuvor gespeicherte Fallkennung verbindet die Ergebnisse später mit derselben Stichprobe. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Beendet heißt nicht vollständig"
+    },
+    {
+      "t": "p",
+      "x": "Vercel dokumentiert ein Zeitfenster von höchstens 24 Stunden bis zum Endzustand. Das bedeutet nicht, dass jede Anfrage bis dahin ein brauchbares Ergebnis liefert. Ist ein Auftrag abgelaufen oder abgebrochen, können früher abgeschlossene Anfragen weiterhin Ergebnisse liefern. Mit dem AI SDK lässt sich ein Webhook nutzen. Er meldet den Endzustand, liefert aber keine Ergebnisse mit. Bei den anderen dokumentierten Schnittstellen fragt die Anwendung den Status ab. In beiden Fällen muss sie die Ergebnisse getrennt abholen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch ein formal erfolgreiches Ergebnis kann inhaltlich unbrauchbar sein. Bei einer Klassifikation könnte das Modell einen Text statt einer vorgesehenen Kategorie liefern. Für die Abnahme sollte die Anwendung deshalb vier Dinge getrennt zählen: eingeplante Fälle, vom Anbieter erfolgreich bearbeitete Anfragen, fachlich gültige Antworten und Fälle ohne brauchbare Antwort. Die Ergebnisse können in anderer Reihenfolge eintreffen. Ein sauberer Abgleich nutzt die Kennung, nicht die Zeilennummer. Ein erneuter Auftrag enthält nur die Fälle, die nach der Prüfung tatsächlich fehlen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Rabatt hilft erst nach der Abnahme"
+    },
+    {
+      "t": "p",
+      "x": "Die Gateway-Dokumentation nennt für Anthropic, Google und OpenAI 50 Prozent des jeweiligen regulären Tokenpreises. Für batchfähige Modelle von SpaceXAI sind es 80 Prozent des normalen Preises, also 20 Prozent Rabatt. Abgerechnet werden laut Vercel nur erfolgreich bearbeitete Anfragen. Das ist nicht dasselbe wie die Zahl fachlich gültiger Ergebnisse. Für einen Vergleich mit Einzelanfragen gehören deshalb auch Wiederholungen und der Aufwand für das Einsammeln und Prüfen der Antworten in die Rechnung. Ein niedriger Tokenpreis allein entscheidet den Vergleich nicht. Sinnvoller ist die Rechnung [pro gelöster Aufgabe](/kosten-pro-aufgabe-messen): Wie viel hat es bis zu einer verwendbaren Klassifikation gekostet? [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Daten liegen"
+    },
+    {
+      "t": "p",
+      "x": "Vercel gibt an, dass der Gateway die Batch-Prompts und Antworten nicht selbst speichert. Er hält aber Status- und Abrechnungsdaten; beim Modellanbieter werden Eingaben und Ausgaben für den Batch gespeichert. Deshalb unterstützt dieser Weg weder Zero Data Retention noch Audited ZDR. Wenn eine Anfrage oder das Team die Einstellung erzwingt, lehnt der Gateway den Batch laut Dokumentation schon beim Einreichen ab. Zudem hängen Abruf- und Löschmöglichkeiten vom verwendeten Schnittstellenformat und von den Zugangsdaten ab. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen ersten Einsatz eignen sich daher synthetische Fälle oder Daten, die das eigene Team ausdrücklich für diese Verarbeitung freigegeben hat. Vor dem Umschalten sollte ein Probelauf mit absichtlich fehlenden oder ungültigen Ergebnissen zeigen, dass die Anwendung die richtigen Fälle erneut einreicht. Das ist ein Prüfplan, keine Behauptung über die Zuverlässigkeit im Live-Betrieb. Wir haben keinen Batch ausgelöst."
+    },
+    {
+      "t": "callout",
+      "title": "Vor dem Abschalten der Einzelanfragen",
+      "x": "Speichern Sie die Liste der eingereichten Kennungen, holen Sie die Ergebnisse rechtzeitig ab und gleichen Sie beide Mengen ab. Der Endzustand des Auftrags ersetzt die Prüfung der einzelnen Ergebnisse nicht. [2, 3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Batch-Verarbeitung als Beta im AI Gateway",
+      "publisher": "Vercel",
+      "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "AI Gateway: Batch-Verarbeitung, Status, Tarife und Speicherung",
+      "publisher": "Vercel",
+      "url": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "AI SDK: Batch-Lebenszyklus und Einzelergebnisse",
+      "publisher": "Vercel",
+      "url": "https://ai-sdk.dev/docs/ai-sdk-core/batch",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "related": [
+    "api-preise-vergleichen",
+    "triton-dynamic-batching-wartezeit-analyse",
+    "kosten-pro-aufgabe-messen"
+  ]
+}

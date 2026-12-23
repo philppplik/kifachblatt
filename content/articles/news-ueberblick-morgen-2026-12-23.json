@@ -1,0 +1,158 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-23",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-23T08:00:42+01:00",
+  "modified": "2026-12-23T08:00:42+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time Scaling via Likelihood-Based Visual Prompting",
+      "publisher": "arXiv; KAIST, Seoul National University",
+      "url": "https://arxiv.org/html/2612.36153v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "One Score for All: Robust OOD Detection across Pretrained Classifiers",
+      "publisher": "arXiv; Seoul National University, Electronics and Telecommunications Research Institute (ETRI)",
+      "url": "https://arxiv.org/html/2612.36340v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Image Keys and Values are Asymmetric in MLLM Text-to-Image Attention",
+      "publisher": "arXiv; University of Missouri-Kansas City, Meta, Purdue University, U.S. Naval Research Laboratory, University of Alabama at Birmingham, UCLA, University of North Texas",
+      "url": "https://arxiv.org/html/2612.36056v1",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Robotik",
+    "Bilderkennung",
+    "Bildaufmerksamkeit"
+  ],
+  "dek": "Drei Preprints testen, wie Roboter ihre Bewegungen wählen, wie Bilderkenner mit Ungewohntem umgehen und worauf Sprachmodelle im Bild achten.",
+  "key_takeaways": [
+    "Auf einem UR10e erreichte GR00T N1.7 mit LVP laut Preprint im Mittel 68,8 statt 50,0 Prozent Erfolg über vier Greif- und Ablageaufgaben ohne absichtliche Störung. [1]",
+    "Über 30 unveränderte ImageNet-Modelle lag der mittlere AUROC laut ONE-Preprint bei 85,58 statt 84,58 Prozent, wenn beide Signale pro Klasse statt erst als Gesamtwerte zusammengeführt wurden. [2]",
+    "Laut Preprint entfallen bei LLaVA-1.5-7B in MME und ScienceQA über alle Decoderschichten mehr als 78 Prozent der gemessenen Key-Energie auf einen geteilten Grundanteil. [3]"
+  ],
+  "faq": [
+    {
+      "q": "Trainiert LVP ein zweites Modell zur Kontrolle?",
+      "a": "Nein. LVP verwendet das vorhandene Modell, um eingeblendete Bewegungsvorschläge zu bewerten. [1] Ohne brauchbaren Vorschlag kann der Prüfschritt keinen eigenen erzeugen. [1]"
+    },
+    {
+      "q": "Lässt sich ONE nur mit den ausgegebenen Klassen anwenden?",
+      "a": "Nein. Der Test nutzt Klassenwerte und interne Merkmale des vorhandenen Bilderkenners. [2] Eine Schnittstelle, die nur die fertige Klasse ausgibt, liefert diese Werte nicht. [2]"
+    },
+    {
+      "q": "Warum betrachteten die Autoren Keys und Values getrennt?",
+      "a": "Keys beeinflussen die Verteilung der Aufmerksamkeit auf Bildpositionen, Values liefern die abgerufenen Informationen. [3] Im Test änderten sich beide Anteile mit der Tiefe des Decoders unterschiedlich. [3]"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 23. Dezember 2026, 06:45 Uhr CET. Drei Preprints untersuchen die Auswahl von Roboterbewegungen, [1] das Erkennen ungewohnter Bilder [2] und die Bildaufmerksamkeit in Sprachmodellen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "LVP-Preprint: Ein Roboter bewertet seine Bewegungsvorschläge"
+    },
+    {
+      "t": "callout",
+      "title": "Vier Aufgaben am echten Roboter",
+      "x": "Auf einem UR10e erreichte GR00T N1.7 mit LVP laut Preprint im Mittel 68,8 statt 50,0 Prozent Erfolg über vier Greif- und Ablageaufgaben ohne absichtliche Störung. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Erfolgsquote im UR10e-Test ohne Störung",
+      "labels": [
+        "Mit LVP",
+        "Ohne LVP"
+      ],
+      "series": [
+        {
+          "name": "GR00T N1.7",
+          "values": [
+            68.8,
+            50.0
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "alt": "68,8 Prozent mit LVP und 50,0 Prozent ohne LVP.",
+      "caption": "Mittlere Erfolgsquote über vier Aufgaben am realen UR10e im ungestörten Aufbau. [1]",
+      "source": "Kim et al., Tabelle 4"
+    },
+    {
+      "t": "p",
+      "x": "Donghwan Kim und sein Team legen vorgeschlagene Bewegungen als Linien über das Kamerabild. [1] Das vorhandene Modell bewertet die so sichtbaren Verläufe und wählt einen Vorschlag, ohne dass dafür ein zusätzliches Prüfmodell trainiert wird. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zu den Aufgaben gehörten das Stapeln eines Würfels und das Drücken eines Hefters. [1] Bei Kamerapositionen, die im Training nicht vorkamen, stieg der Mittelwert von 21,9 auf 33,3 Prozent. [1] Die Erfolgsquote blieb unter diesen Bedingungen deutlich niedriger als im Standardaufbau. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Darstellung braucht eine kalibrierte Kamera. [1] Die Auswahl kann nur aus den vorgeschlagenen Bewegungen wählen und braucht mehr Rechenzeit als die Ausführung eines einzelnen Vorschlags. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "ONE-Preprint: Passen Vorhersage und Bildmerkmale zusammen?"
+    },
+    {
+      "t": "callout",
+      "title": "Vergleich bei gleichen Eingangssignalen",
+      "x": "Über 30 unveränderte ImageNet-Modelle lag der mittlere AUROC laut ONE-Preprint bei 85,58 statt 84,58 Prozent, wenn beide Signale pro Klasse statt erst als Gesamtwerte zusammengeführt wurden. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Jin Mo Yang und sein Team verbinden zwei Hinweise eines vorhandenen Bilderkenners: wie stark er eine Klasse bevorzugt und wie nahe das Bild im Merkmalsraum an Beispielen dieser Klasse liegt. [2] ONE verknüpft diese Hinweise für dieselbe Klasse, bevor daraus der Gesamtwert entsteht. [2] Das soll bei Bildern helfen, die nicht zur bekannten Datenverteilung passen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Pro ImageNet-Modell gingen acht Prüfsammlungen mit ungewohnten Bildern in den Durchschnitt ein. [2] Der Vergleich in Tabelle 5 hielt die beiden Eingangssignale fest; verändert wurde ihre Verknüpfung. [2] AUROC bewertet die Trennung über viele Schwellen und ist keine Trefferquote an einer bestimmten Alarmschwelle. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Vorteile waren ungleich verteilt: Die Vergleichsmethode COMBOOD schnitt in allen drei CIFAR-Konfigurationen bei voller Kalibrierung besser ab. [2] ONE braucht Zugriff auf interne Bildmerkmale und Klassenwerte, nicht nur auf das angezeigte Etikett. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint zu Bildaufmerksamkeit: Wo ein Modell nachsieht"
+    },
+    {
+      "t": "callout",
+      "title": "Geteilter Grundanteil in den Bild-Keys",
+      "x": "Laut Preprint entfallen bei LLaVA-1.5-7B in MME und ScienceQA über alle Decoderschichten mehr als 78 Prozent der gemessenen Key-Energie auf einen geteilten Grundanteil. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Yiyang Liu und sein Team trennen die Bildsignale des Decoders in einen über viele Bilder gemittelten Anteil und eine Abweichung für das einzelne Bild. [3] Keys helfen der Aufmerksamkeit zu entscheiden, wo sie nachsieht. [3] Values bestimmen, welche Information von dort abgerufen wird. [3] In tiefen Schichten wurden die Values in beiden Tests stärker vom einzelnen Bild geprägt, während der bildabhängige Key-Anteil wieder abnahm. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Im Ablationstest mit LLaVA-1.5-7B stieg die POPE-Genauigkeit von 84,0 auf 86,9 Prozent, wenn das Team nur den bildabhängigen Key-Anteil tiefer Schichten verstärkte. [3] Verstärkte es zusätzlich die Values, lag der Wert bei 86,5 Prozent. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Einstellungen für die Verstärkung wurden vorab mit Stichproben aus den jeweiligen Aufgabenbereichen gewählt. [3] Das Ergebnis in POPE zeigt nicht, dass das Modell außerhalb dieser Tests verlässlich frei von erfundenen Bilddetails ist. [3]"
+    }
+  ],
+  "title": "Preprints zu Roboterbewegungen und Bildaufmerksamkeit",
+  "related": [
+    "news-ueberblick-mittag-2026-12-22",
+    "multimodale-modelle"
+  ],
+  "hero": {
+    "alt": "Eine runde Kachel liegt neben einer quadratischen Vertiefung auf goldfarbenem Grund. Ihr Schatten ist dreieckig.",
+    "caption": "Die runde Kachel neben der quadratischen Vertiefung steht für ein Bild, das keiner bekannten Klasse entspricht.",
+    "ai_generated": true
+  }
+}

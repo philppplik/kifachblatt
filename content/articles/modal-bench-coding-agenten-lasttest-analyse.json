@@ -1,0 +1,104 @@
+{
+  "slug": "modal-bench-coding-agenten-lasttest-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Modal-Bench: Was Coding-Agenten unter Last leisten",
+  "dek": "Modal bewertet Coding-Agenten an laufenden Cloud-Diensten. Warum die Rangliste bei der Vorauswahl hilft und welche Betriebsfragen sie offenlässt.",
+  "published": "2026-12-23T08:00:42+01:00",
+  "modified": "2026-12-23T08:00:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Modal-Bench",
+    "Coding-Agenten",
+    "Lasttests",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "Modal bewertet laufende Dienste und unterscheidet Entwicklungsaufwand von den Betriebskosten im Test. [1, 2]",
+    "Die Spitzenwerte stammen aus einem festen Aufgabensatz auf Modal. [1]",
+    "Ein eigener Test sollte Ausfälle, Kosten und Freigabekriterien getrennt festhalten."
+  ],
+  "hero": {
+    "alt": "Goldgelbe Illustration einer mechanischen Prüfpresse mit einem gebogenen Schatten unter der Probe.",
+    "caption": "Der gebogene Schatten steht für Fehler, die erst unter Last sichtbar werden.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Modal-Bench prüft Coding-Agenten an laufenden Cloud-Diensten. Ein guter Entwurf muss dort unter Last, nach einem Ausfall und mit vertretbaren Betriebskosten bestehen. Die Rangliste kann bei der Auswahl eines Agenten für Modal helfen. Sie misst weder allgemeine Programmierfähigkeit noch, was derselbe Agent auf einer anderen Cloud kosten würde. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Code allein nicht zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Modal hat am 21. Dezember einen Benchmark veröffentlicht, bei dem Agenten Dienste auf der eigenen Plattform bauen und bereitstellen. Der Anbieter berichtet über 30 getestete Agenten und 16 Aufgaben aus Inferenz, Sandboxes, Training und Batch-Jobs. Die Bewertung setzt am bereitgestellten Dienst an. Ein Skript kann also sauber aussehen und trotzdem Punkte verlieren, wenn der Dienst bei gleichzeitigen Anfragen zu langsam wird. Genau dieser Unterschied macht den Benchmark für Teams interessant, die Agenten nicht nur Code vorschlagen lassen wollen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Sprachdienst-Aufgabe zeigt, was Modal mit einem laufenden Test meint. Das Prüfprogramm schickt zuerst eine einzelne Anfrage und dann 32 gleichzeitig. Es beendet während laufender Anfragen einen Container, prüft die Erholung und rechnet die Kosten der im Leerlauf warm gehaltenen GPUs ein. Eine dauerhaft bereite GPU kann den Anlauf beschleunigen, belastet aber das Betriebsbudget. Die Prüfung muss beide Seiten sehen. Das Beispiel zeigt den Aufbau für diese Aufgabe, nicht ein gemeinsames Lastprofil für alle 16. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Gesamtscore kann ein Ausschlusskriterium verdecken"
+    },
+    {
+      "t": "p",
+      "x": "Modal bewertet einige Messgrößen stufenlos, etwa die Zeit bis zum ersten Token. Bei anderen Prüfungen zählt nur bestanden oder nicht bestanden. Aus den gewichteten Einzelwerten entsteht ein Gesamtscore. An dieser Stelle lohnt sich ein eigenes [Messlineal](/eval-messlineal-kriterien-artefakte-analyse): Wenn ein Dienst nach einem Container-Ausfall zwingend weiterarbeiten muss, sollte ein Fehler dort nicht durch niedrige Kosten aufgewogen werden. Die Erholung ist dann eine Freigabebedingung. Erst unter den verbleibenden Entwürfen vergleicht das Team Kosten und Reaktionszeit. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die veröffentlichte Rangliste macht die Abwägung konkret. Claude Fable 5.2 mit Claude Code kommt dort auf 91,7 Punkte, 156 Minuten und 29,28 US-Dollar Entwicklungskosten pro Lauf. Gemini 4 Neon mit Cursor CLI erreicht 91,3 Punkte bei 48 Minuten und 8,89 US-Dollar. GPT-6.3 Astra mit Codex liegt bei 84,0 Punkten, acht Minuten und 3,75 US-Dollar. Das sind Modals Messwerte für diese Konfigurationen, keine aktuellen Tarife der Modelle und keine Monatsrechnung für den gebauten Dienst. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Differenz von 0,4 Punkten reicht auch nicht als eigener Siegbeleg. Modal ordnet die Agenten mit einem statistischen Verfahren in Gruppen ein; Fable 5.2 und Neon liegen in derselben Spitzengruppe. Die Zeit- und Kostendifferenz ist trotzdem eine brauchbare Frage für einen eigenen Versuch. Wer häufig kurzlebige Werkzeuge baut, hat vielleicht ein anderes Zeitbudget als ein Team, das einen Dienst mit tagelanger Nacharbeit übernimmt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich für einen eigenen Test übernehmen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Modal hat die Läufe mit Harbor in getrennten Sandboxes ausgeführt. Die meisten Agenten versuchten jede Aufgabe fünfmal; für Claude Fable 5.1 und Gemini 4 Argon waren es zweimal. Modal nutzte die Standard-Denkeinstellungen der jeweiligen Anbieter und rief auch Modelle mit offenen Gewichten über Modell-APIs auf. Daher lassen sich die Zahlen nicht auf einen selbst gehosteten Lauf übertragen. Aufgaben und Prüfprogramme sind laut Modal veröffentlicht; Referenzlösungen und Agentenprotokolle bleiben privat. Die allgemeine Harbor-Anleitung von Modal beschreibt den Rahmen, liefert diese privaten Protokolle aber nicht. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die eigene Auswahl genügt zuerst ein Dienst mit einer bekannten Lastspitze und einem beobachtbaren Fehlerfall. Vor dem Start stehen dieselben Zugriffsrechte, Zeitlimits und Abnahmekriterien für alle Kandidaten fest. Pro Lauf gehören Entwicklungszeit und Entwicklungskosten in eine Spalte und die Kosten des betriebenen Dienstes in eine andere. Dazu kommt, wie viele Versuche überhaupt einen nutzbaren Dienst ergeben. Die Rangliste liefert die Kandidaten; die Freigabe hängt vom eigenen Test ab. Wiederholen Sie dieselbe Aufgabe mit frischer Umgebung, damit der nächste Agent keine fertige Installation vorfindet. Wenn nur die erfolgreichen Läufe in die Kostenrechnung eingehen, sieht ein Agent mit vielen Fehlversuchen günstiger aus, als er im Betrieb wäre. Wir haben keine Benchmark-Läufe wiederholt."
+    },
+    {
+      "t": "callout",
+      "title": "Abnahme zuerst",
+      "x": "Halten Sie pro Lauf fest, ob der Dienst bereitgestellt wurde, ob er die Pflichtprüfungen erfüllt hat und wie viel Entwicklung und Betrieb gekostet haben. Eine einzige Rangzahl beantwortet keine dieser Fragen für sich."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Modal-Bench: Testdesign und Ergebnisse",
+      "publisher": "Modal",
+      "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Modal-Bench: Rangliste mit Score, Entwicklungsaufwand und Zeit",
+      "publisher": "Modal",
+      "url": "https://modal.com/benchmark",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Harbor-Läufe auf Modal Sandboxes",
+      "publisher": "Modal",
+      "url": "https://modal.com/docs/examples/harbor_evals.md",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
