@@ -1,0 +1,158 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-23",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-23T18:12:59+01:00",
+  "modified": "2026-12-23T18:12:59+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "Trajectory-aware Differentiable Blur Augmentation for Image Deblurring",
+      "publisher": "arXiv; Korea University",
+      "url": "https://arxiv.org/html/2612.36257v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "See the Deck, Remember What Works: Aesthetic Slide Generation through Experience Accumulation",
+      "publisher": "arXiv; Tsinghua University; Tencent Youtu Lab; The Hong Kong University of Science and Technology (Guangzhou); University of Illinois Chicago",
+      "url": "https://arxiv.org/html/2612.36288v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "What Does a Fitted Temperature Measure?",
+      "publisher": "arXiv; Noriaki Abe und Gendo Kumoi",
+      "url": "https://arxiv.org/html/2612.36237v1",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Bildrestaurierung",
+    "Präsentationen",
+    "Kalibrierung"
+  ],
+  "dek": "Drei Preprints untersuchen Training gegen Bewegungsunschärfe, die visuelle Prüfung von KI-Präsentationen und die Grenzen eines Kalibrierwerts.",
+  "key_takeaways": [
+    "Mit zehn Prozent der GoPro-Trainingsdaten erreichte MIMO-UNet+ im GoPro-Test laut Preprint 31,37 dB PSNR mit der neuen Bewegungsaugmentation, 30,64 dB mit ID-Blau und 28,92 dB ohne Unschärfeaugmentation. [1]",
+    "Auf 189 Aufgaben in SlidesGen-Bench lag TasteSlides laut Preprint je nach Basismodell 13,18 bis 16,03 Punkte vor dem stärkeren von zwei offenen Vergleichssystemen beim automatischen Ästhetikwert. [2]",
+    "Eine angepasste Kalibrierungstemperatur lässt sich laut einem Preprint zu binären Klassifikatoren nicht direkt als Stärke des Modellrauschens lesen. [3]"
+  ],
+  "faq": [
+    {
+      "q": "Bildet die neue Methode alle Arten von Verwacklung ab?",
+      "a": "Nein. Sie modelliert globale Kamerabewegung und lokale Bewegung. [1] Tiefenabhängige Verdeckungen und Effekte wie Rolling Shutter fehlen. [1]"
+    },
+    {
+      "q": "Muss TasteSlides nach jeder Präsentation neu trainiert werden?",
+      "a": "Nein. Das System speichert erprobte Gestaltungshinweise und kann sie bei späteren Aufgaben abrufen, ohne Modellgewichte zu ändern. [2]"
+    },
+    {
+      "q": "Lässt sich aus der Temperatur direkt auf das Rauschen schließen?",
+      "a": "Nein. Im Modell der Autoren beeinflusst auch die Vorverteilung den Wert. [3] Wenn sich die Maßstäbe unterscheiden, lassen sich diese Einflüsse nicht eindeutig trennen. [3]"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 23. Dezember 2026, 16:07 Uhr CET. Eine Studie erzeugt gezielt Bewegungsunschärfe fürs Training. [1] Eine zweite prüft KI-Folien als ganze Präsentation. [2] Eine dritte zeigt, warum ein Kalibrierwert nicht direkt verrät, wie stark ein Klassifikator rauscht. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint zur Bildschärfe: Mit mehr Bewegungsformen trainieren"
+    },
+    {
+      "t": "callout",
+      "title": "GoPro-Test mit einem Zehntel der Trainingsdaten",
+      "x": "Mit zehn Prozent der GoPro-Trainingsdaten erreichte MIMO-UNet+ im GoPro-Test laut Preprint 31,37 dB PSNR mit der neuen Bewegungsaugmentation, 30,64 dB mit ID-Blau und 28,92 dB ohne Unschärfeaugmentation. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Juhyun Bae, Sejin Park und Seung-Won Jung bilden beim Erzeugen unscharfer Trainingsbilder ab, wie sich die Kamera während der Belichtung bewegt und wie sich einzelne Bildbereiche zusätzlich verschieben. [1] Ein lernbares Modul verändert diese Bewegungsbahnen gezielt so, dass schwierige Beispiele für das Schärfungsmodell entstehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der PSNR-Wert vergleicht das geschärfte Bild mit einer scharfen Referenz; ein höherer Wert bedeutet weniger quadratischen Pixelfehler. [1] Im HIDE-Test kam dasselbe Modell mit dem gleichen GoPro-Trainingsanteil auf 28,98 dB mit der neuen Methode, 28,50 dB mit ID-Blau und 26,71 dB ohne Unschärfeaugmentation. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Verfahren bildet laut den Autoren weder tiefenabhängige Verdeckungen noch Sensoreffekte wie Rauschen, Sättigung und Rolling Shutter ausdrücklich ab. [1] Die Tests prüfen die Schärfung und statistische Ähnlichkeit der erzeugten Unschärfe, belegen aber nicht deren physikalische Genauigkeit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "TasteSlides-Preprint: Einzelne Folien ändern, das ganze Deck prüfen"
+    },
+    {
+      "t": "callout",
+      "title": "Ästhetikwert auf einer Skala von 0 bis 100",
+      "x": "Auf 189 Aufgaben in SlidesGen-Bench lag TasteSlides laut Preprint je nach Basismodell 13,18 bis 16,03 Punkte vor dem stärkeren von zwei offenen Vergleichssystemen beim automatischen Ästhetikwert. [2]"
+    },
+    {
+      "t": "p",
+      "x": "TasteSlides sucht in gerenderten Präsentationen nach Folien, die etwa zu wenig visuelle Struktur haben oder aus der Farbpalette fallen. [2] Der Agent behält eine Änderung nur, wenn sich mindestens ein beanstandeter Aspekt verbessert und die Prüfungen auf Inhalt, Layout und Darstellung der gesamten Präsentation weiterhin bestanden werden. [2] Gelungene Änderungen kann er als kontextbezogene Hinweise für spätere Aufgaben festhalten, ohne Modellgewichte zu ändern. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Im Blindvergleich von 35 Aufgaben mit demselben Basismodell für alle Systeme gewann TasteSlides nach Mehrheitsurteil zur visuellen Wirkung in 94,3 Prozent der Aufgaben gegen AutoPresent und in 85,7 Prozent gegen DeepPresenter. [2] Drei Personen bewerteten die Präsentationen, ohne das erzeugende System zu kennen. [2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Wann Menschen TasteSlides optisch vorzogen",
+      "labels": [
+        "Gegen AutoPresent",
+        "Gegen DeepPresenter"
+      ],
+      "series": [
+        {
+          "name": "Anteil gewonnener Aufgaben",
+          "values": [
+            94.3,
+            85.7
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "alt": "TasteSlides gewann beim Mehrheitsurteil zur visuellen Wirkung in 94,3 Prozent der Aufgaben gegen AutoPresent und in 85,7 Prozent gegen DeepPresenter.",
+      "caption": "Blindvergleich auf 35 Aufgaben mit demselben Basismodell, Mehrheitsurteil von drei Personen. [2]",
+      "source": "Liu et al., Abschnitt 4.4, Abbildung 6"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren weisen darauf hin, dass die automatischen Prüfungen nur die gemessenen Eigenschaften absichern und keine subjektive Verbesserung garantieren. [2] Der Blindvergleich erfasst eine Teilmenge eines Benchmarks und verwendet nur ein Basismodell. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint zur Kalibrierung: Temperatur ist kein Rauschmesser"
+    },
+    {
+      "t": "callout",
+      "title": "Was ein Kalibrierwert über das Modell verrät",
+      "x": "Eine angepasste Kalibrierungstemperatur lässt sich laut einem Preprint zu binären Klassifikatoren nicht direkt als Stärke des Modellrauschens lesen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Noriaki Abe und Gendo Kumoi untersuchen die Temperatur als Kehrwert der Steigung einer an Kalibrierungsbeispielen angepassten Platt-Kalibrierung. [3] In ihrem Modell hängt der Wert sowohl am Rauschen als auch daran, wie stark die korrigierte Schätzung zum Mittel der angenommenen Vorverteilung gezogen wird. [3] Weicht zusätzlich der Maßstab der Modellwerte vom wahren Maßstab ab, lässt sich die Fehlervarianz aus den beobachtbaren Größen unter den Modellannahmen nicht eindeutig bestimmen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "In Versuchen mit CIFAR-10 und CIFAR-100 hielt die theoretische Obergrenze für den Skalierungsfaktor in 99,9 Prozent der insgesamt 52.200 Auswertungen. [3] Jede Auswertung bezog sich auf eine binäre Teilaufgabe in einer Trainingsepoche. Die Beobachtungen sind keine unabhängigen Stichproben, weil mehrere aus demselben Modellpaar stammen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Experimente nutzten echte Bilddaten, aber ein Lehrermodell lieferte die bekannten Zielwahrscheinlichkeiten. [3] Die Autoren beanspruchen weder eine bessere Kalibrierung noch eine Erklärung für eine einzige gemeinsame Temperatur über mehrere Klassen. [3]"
+    }
+  ],
+  "title": "Forschung: Schärfere Bilder, KI-Folien und Kalibrierung",
+  "related": [
+    "news-ueberblick-mittag-2026-12-23",
+    "multimodale-modelle"
+  ],
+  "hero": {
+    "alt": "Versetzte elfenbeinfarbene Diarahmen auf blauem Grund. In der Mitte bleibt eine gemeinsame blaue Öffnung.",
+    "caption": "Die ausgerichteten Diarahmen stehen dafür, einzelne Folien als Teil einer ganzen Präsentation zu betrachten.",
+    "ai_generated": true
+  }
+}
