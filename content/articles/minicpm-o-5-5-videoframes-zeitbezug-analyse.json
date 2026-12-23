@@ -1,0 +1,104 @@
+{
+  "slug": "minicpm-o-5-5-videoframes-zeitbezug-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "MiniCPM-o 5.5: Was zwischen zwei Bildern fehlt",
+  "dek": "Im FC-Omni-Modus bekommt MiniCPM-o 5.5 ein JPEG pro Sekunde Audio. Warum kurze Bildereignisse im Strom fehlen können und wie Teams das prüfen.",
+  "published": "2026-12-23T18:36:47+01:00",
+  "modified": "2026-12-23T18:36:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MiniCPM-o 5.5",
+    "Video-Streaming",
+    "Vollduplex",
+    "Zeitmessung"
+  ],
+  "key_takeaways": [
+    "Genau ein JPEG gehört im FC-Omni-Modus zu einer Sekunde Audio. [1, 2]",
+    "Ein wiederholtes Bild belegt keinen frisch erfassten Zustand. [1, 2]",
+    "Vor der Bewertung müssen die tatsächlich gesendeten Bilder geprüft werden."
+  ],
+  "hero": {
+    "alt": "Eine Sanduhr auf goldgelbem Grund zeigt eine Lücke im dunklen Sandstrom.",
+    "caption": "Die Lücke im Sandstrom steht für Ereignisse zwischen zwei übertragenen Bildern.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "MiniCPM-o 5.5 bekommt im dokumentierten FC-Omni-Modus genau ein JPEG pro Sekunde Audio. Ein Ereignis, das nur zwischen zwei ausgewählten Bildern sichtbar ist, kann der Dienst deshalb verpassen. Ein fairer Test prüft zuerst, ob das Ereignis in den gesendeten Bildern lag, und erst danach, ob das Modell es richtig beschrieben hat. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Kamera aufnimmt und was der Dienst sieht"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB beschreibt MiniCPM-o 5.5 als Echtzeit-API für multimodale Gespräche. Das konkrete Eingabeformat entscheidet aber, welche Bilder im Test tatsächlich ankommen. Im FC-Duplexmodus besteht eine Eingabeeinheit laut Dokumentation aus einer Sekunde Mono-Audio mit 16 kHz. Bei Omni kommt genau ein JPEG mit über die Sitzung fester Auflösung hinzu. Audio-only darf keine Bilder enthalten. Mehrere Bilder in eine Einheit zu packen, ist kein Weg zu höherer Bildrate: Die Protokolldoku nennt bei einer falschen Bildzahl einen Fehler mit Sitzungsende. [1, 2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Live-Anwendung zählt damit nicht die Bildrate der Kamera, sondern welches Bild die Anwendung für jede Einheit auswählt. Geht eine Kontrollleuchte kurz an und vor dem nächsten ausgewählten Bild wieder aus, können beide gesendeten Bilder die Leuchte ausgeschaltet zeigen. Dass ein Mensch sie im Kamerafenster gesehen hat, bedeutet noch nicht, dass der Dienst sie sehen konnte. Ein Test sollte den Zeitpunkt der Aufnahme neben dem Zeitpunkt der Übermittlung protokollieren. Die Kennung der Eingabeeinheit verbindet ihn mit den zugehörigen Protokollereignissen. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein wiederholtes Bild ist kein neues Bild"
+    },
+    {
+      "t": "p",
+      "x": "Wenn kein neues Kamerabild bereitsteht, soll der Client laut Protokoll das vorherige Bild erneut senden. Stille hat eine andere Repräsentation: Die Audioeinheiten laufen weiter, auch wenn gerade niemand spricht. Eine Verbindung kann daher weiter gültige Einheiten verarbeiten, obwohl der sichtbare Ausschnitt unverändert aus einer älteren Aufnahme stammt. Für die Abnahme sollte der Client unterscheiden, ob ein Bild frisch ist, wiederholt wurde oder gar nicht zur erwarteten Einheit gehört. Eine bestätigte Einheit allein verrät nicht, ob die Kamera tatsächlich ein neues Bild geliefert hat. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Unterschied wird bei kombinierten Aufgaben wichtig. Sagt ein Nutzer „jetzt“ genau dann, wenn eine Lampe kurz aufleuchtet, kann das Wort im kontinuierlich übertragenen Ton landen, während die Lampe nicht in einem JPEG erscheint. Auch das Gegenstück ist möglich: Ein erneut gesendetes älteres JPEG zeigt die Lampe noch, während im Ton bereits nach dem neuen Zustand gefragt wird. In der Auswertung sind fehlender Bildbeleg, veralteter Bildbeleg und eine falsche Auswertung eines vorhandenen passenden Bilds drei getrennte Fehlerfälle."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Stichprobe mit bekanntem Sollbild"
+    },
+    {
+      "t": "p",
+      "x": "Ein einfacher Prüfaufbau nutzt dieselbe Lampe in drei Situationen: Sie bleibt über mehrere übertragene Bilder an, sie ist nur kurz zwischen zwei Bildern an, und dieselbe alte Aufnahme wird absichtlich erneut gesendet. Halten Sie die tatsächlichen Aufnahmen fest, bevor Sie die Modellantwort bewerten. Für den ersten Fall soll das Modell einen verfügbaren Bildbeleg richtig benennen. Im zweiten und dritten Fall sollte die Anwendung dem Nutzer keinen aktuellen Zustand zusichern, den ihre Eingabe nicht trägt. Das ist eine sinnvolle Abnahmeregel für die Anwendung, keine dokumentierte Zusage zum Antwortverhalten des Modells. Wiederholen Sie die kurze Probe mit einem leicht verschobenen Start, damit ein zufällig günstiger Aufnahmezeitpunkt nicht als zuverlässige Erkennung gilt. Vergleichen Sie außerdem eine Tonprobe ohne Kamerabild. So bleibt sichtbar, welche Antwort auch ohne Bild möglich gewesen wäre."
+    },
+    {
+      "t": "p",
+      "x": "Wer die Antwortzeit misst, sollte außerdem Aufnahmezeit, gesendete Einheit und erste passende Audioausgabe getrennt aufschreiben. Die Grenze von einem JPEG pro Einheit liefert keine Schätzung der gesamten Antwortzeit. Netz, Verarbeitung und Wiedergabe sind eigene Abschnitte. Offline-Tests, die jede bestätigte Einheit abwarten, sind laut Doku möglich; daraus folgt nicht dieselbe Zeitmessung wie bei kontinuierlicher Übermittlung. Wir haben keine Sitzung ausgeführt und keine eigene Bild- oder Spracherkennung gemessen. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Notieren Sie bei jedem Versuch auch, ob der Client die Aufnahmezeit kennt oder sie nur aus dem Takt ableitet."
+    },
+    {
+      "t": "callout",
+      "title": "Vor einer Modellbewertung",
+      "x": "Prüfen Sie zuerst die tatsächlich gesendeten Bilder. Ein Modellfehler ist von einer fehlenden oder alten Aufnahme zu unterscheiden. Nutzen Sie keine kurze Blinkprobe als alleinigen Nachweis für zuverlässige Live-Erkennung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MiniCPM-o 5.5: globales WebSocket-Protokoll",
+      "publisher": "ModelBest",
+      "url": "https://platform.modelbest.ai/console/docs/api/realtime-o5",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "MiniCPM-o 5.5: Echtzeitprotokoll für Festlandchina",
+      "publisher": "ModelBest",
+      "url": "https://platform.modelbest.cn/console/docs/api/o5_5",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "OpenBMB: API-Start vom 23. Dezember und Modellarchitektur",
+      "publisher": "OpenBMB",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "related": [
+    "gpt-live-1-2-vollduplex-video-analyse",
+    "streamduo-ovo-streamingbench-latenz-analyse",
+    "opentelemetry-streaming-latenz-analyse"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "minicpm-o-5-5-werkzeugaufrufe-abnahme-analyse",
+  "lang": "de",
+  "section": "agenten",
+  "type": "analysis",
+  "title": "MiniCPM-o 5.5: Wann ein Werkzeugaufruf zählt",
+  "dek": "MiniCPM-o 5.5 kann im Gespräch Werkzeuge anfordern. Für einen belastbaren Test müssen Ausführung, Rückgabe und gesprochene Antwort getrennt geprüft werden.",
+  "published": "2026-12-23T18:36:47+01:00",
+  "modified": "2026-12-23T18:36:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MiniCPM-o 5.5",
+    "Tool Calling",
+    "Vollduplex",
+    "Agenten-Evals"
+  ],
+  "key_takeaways": [
+    "Ein angeforderter Aufruf ist noch keine vom Client ausgeführte Aktion. [1]",
+    "Eine Quittung im Modellprotokoll ersetzt keine Prüfung des externen Ergebnisses. [1, 3]",
+    "Ein verspätetes Ergebnis muss der richtigen Frage zugeordnet bleiben."
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbenes Webschiffchen auf violettem Grund führt zwei sich kreuzende Bänder.",
+    "caption": "Die gekreuzten Bänder stehen für getrennte Gesprächs- und Werkzeugereignisse.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "MiniCPM-o 5.5 kann im FC-Duplexmodus während eines Gesprächs ein Werkzeug anfordern. Ausgeführt wird es aber in der Anwendung. Für die Abnahme zählt deshalb nicht nur, ob das Modell den richtigen Aufruf erzeugt. Auch Ergebnis, Zuordnung zur Sitzung und gesprochene Rückmeldung müssen stimmen, wenn der Nutzer währenddessen weiterredet. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Anfrage ist noch keine ausgeführte Aktion"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB hat den API-Start am 23. Dezember angekündigt. Das Protokoll für die Modellkennung MiniCPM-o-5.5 beschreibt eine Echtzeitverbindung, auf der Gespräch und Werkzeugereignisse getrennt eintreffen. Die Werkzeugfunktion muss in der Sitzung ausdrücklich über FC-Duplex eingeschaltet sein. Wer im normalen Duplexmodus startet, kann dessen Verhalten nicht an einem fehlenden Werkzeugaufruf beurteilen. Der normale Modus unterstützt solche Aufrufe nicht. [1, 2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Test reicht eine Suche im öffentlichen Ausstellungskalender. Das Modell darf zum Beispiel eine Suche nach Öffnungszeiten anfordern. Erst die Anwendung prüft Werkzeugname und Argumente und entscheidet, ob der Aufruf zu der Sitzung und Aufgabe passt. Laut Protokoll können Teile der Anfrage vor dem Ende des Werkzeugereignisses eintreffen. Das abschließende Ereignis kann einen Parse-Fehler melden. Deshalb sollte der Test unterscheiden, ob ein Aufruf begonnen wurde, ob am Ende ein gültiger Auftrag vorlag und ob die Anwendung ihn tatsächlich bearbeitete. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Quittung bestätigt"
+    },
+    {
+      "t": "p",
+      "x": "Die Anwendung meldet das Ergebnis mit der Kennung des Aufrufs zurück. Die Dokumentation sagt, dass die Nachricht in die nächste verarbeitete Einheit eingeht und dort im Start-Ereignis bestätigt wird. Diese Quittung gehört zur Verarbeitung beim Modell. Sie ist weder ein zweiter Nachweis, dass das externe Werkzeug gelaufen ist, noch die gesprochene Antwort an den Nutzer. Ein korrektes Testergebnis muss deshalb festhalten, ob die Suche beim jeweiligen Aufruf erfolgreich war und ob das Modell anschließend genau diese Auskunft wiedergab. [1, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Das gilt besonders bei Verzögerungen. Wenn der Nutzer zunächst nach Mittwoch fragt und gleich danach Donnerstag meint, kann der erste Aufruf noch laufen, während die neue Frage bereits in der Sitzung ankommt. Kommt das Ergebnis für Mittwoch zuletzt zurück, darf es nicht wie die Antwort auf Donnerstag klingen. Der Test kann beide Aufträge mit Absicht in umgekehrter Reihenfolge beantworten. Die Anwendung sollte dabei die Zuordnung über die Aufrufkennung prüfen und festhalten, welche Frage gerade gilt. Bewerten Sie die Antwort erst nach diesem Abgleich."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Fehler darf nicht wie ein Ergebnis klingen"
+    },
+    {
+      "t": "p",
+      "x": "Verwenden Sie im Test ein Werkzeug mit fest vorgegebenen Antworten. In einem Lauf liefert es die gesuchte Zeit, im nächsten antwortet es verspätet, in einem dritten schlägt es fehl. So lässt sich prüfen, ob die Anwendung den Fehler als Fehler zurückgibt und ob die Sprachausgabe ihn als solchen vermittelt. Ein freundliches „ich schaue nach“ ist als Zwischenmeldung brauchbar, zählt aber nicht als Erfolg. „Das Museum ist offen“ ohne passendes Ergebnis ist ein Fehler, auch wenn die Antwort zügig kommt. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine weitere Abnahmefrage ist, was die Anwendung tut, wenn die Sitzung endet, bevor die Antwort des Werkzeugs zurückkommt. Ein verspäteter Treffer darf nicht ohne Prüfung in ein neues Gespräch einfließen. Legen Sie deshalb im Test ein bewusstes Sitzungsende zwischen Anfrage und Resultat. Erwartet wird, dass die Anwendung den alten Treffer nicht der neuen Sitzung zuordnet. Das ist eine Regel für den Client, keine vom Anbieter zugesicherte Wiederaufnahme alter Aufträge. Das Protokoll kennt eigene Abschlussgründe für beendete Sitzungen. [1, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation führt Denk-, Werkzeug- und gesprochene Ereignisse getrennt. Sie rät ausdrücklich davon ab, Denkausgaben als Antwort anzuzeigen. Entsprechend sollten Prüfer nicht das erste Textstück aus irgendeinem Stream stoppen, sondern den Zeitpunkt der ersten passenden, für den Nutzer bestimmten Antwort. Wer ausschließlich eine schnelle Zwischenmeldung sieht, misst sonst womöglich das Gegenteil von verlässlicher Auskunft. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Trennen Sie im Prüfprotokoll das Ende eines Tool-Aufrufs außerdem vom Ende der gesamten Gesprächssitzung."
+    },
+    {
+      "t": "callout",
+      "title": "Getrennt auswerten",
+      "x": "Erfassen Sie gültige Werkzeuganfragen, ausgeführte Aufrufe, korrekt zugeordnete Rückgaben und richtige gesprochene Antworten. Ein später Fehler darf nicht hinter einem frühen Erfolg in derselben Sitzung verschwinden. Wir haben keine authentifizierte Sitzung gestartet und keine Laufzeit gemessen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MiniCPM-o 5.5: globales WebSocket-Protokoll",
+      "publisher": "ModelBest",
+      "url": "https://platform.modelbest.ai/console/docs/api/realtime-o5",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "OpenBMB: API-Start vom 23. Dezember und Modellarchitektur",
+      "publisher": "OpenBMB",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "MiniCPM-o 5.5: Echtzeitprotokoll für Festlandchina",
+      "publisher": "ModelBest",
+      "url": "https://platform.modelbest.cn/console/docs/api/o5_5",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "related": [
+    "gemini-live-duplex-1-betriebsgrenzen-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}
