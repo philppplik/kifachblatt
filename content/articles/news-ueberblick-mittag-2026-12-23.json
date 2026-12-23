@@ -1,0 +1,161 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-23",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-23T10:05:13+01:00",
+  "modified": "2026-12-23T10:05:13+01:00",
+  "author": "philipp-paulik",
+  "sources": [
+    {
+      "title": "ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Set",
+      "publisher": "arXiv; ThinkVoice",
+      "url": "https://arxiv.org/html/2612.36347v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels",
+      "publisher": "arXiv; Amazon.com, Amazon Web Services",
+      "url": "https://arxiv.org/html/2612.36354v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Does One Prompt Represent a Physical Scenario? Physics Evaluation through Prompt Sets",
+      "publisher": "arXiv; University of Rochester",
+      "url": "https://arxiv.org/html/2612.36424v1",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "tags": [
+    "Forschung",
+    "Spracherkennung",
+    "Evaluation",
+    "Videomodelle"
+  ],
+  "dek": "Drei Preprints zeigen, wie Testbedingungen, KI-Prüfer und Prompt-Formulierungen die Bewertung von KI-Systemen verändern können.",
+  "key_takeaways": [
+    "Auf Telefonaufnahmen mit Rollenspiel-Anrufern lag der Wortfehleranteil im Preprint bei sieben kommerziellen Erkennern zwischen 9,44 und 15,42 Prozent, bei Whisper large-v3 bei 18,89 Prozent. [1]",
+    "Sechs Sprachmodell-Prüfer stimmten laut Preprint in sieben Benchmarks untereinander stärker überein als mit Menschen (Cohen-Kappa-Abstand 0,17 bis 0,43), und der geschätzte Anteil gemeinsamer Abweichung lag in fünf Benchmarks bei 19 bis 48 Prozent, sofern die menschlichen Bewerter keine gemeinsame Verzerrung teilen. [2]",
+    "Umformulierte, inhaltlich gleichwertige Prompts änderten bei fünf Videomodellen den Physikwert in 35,5 Prozent (VideoPhy-2) und 35,7 Prozent (PhyGenBench) der Fälle. [3]"
+  ],
+  "faq": [
+    {
+      "q": "Sind die Anrufe im ThinkVoice-Testsatz echte Kundengespräche?",
+      "a": "Nein. Es sind nachgespielte Anrufe bei Sprachassistenten. [1] Die Autoren sehen darin die Hauptgrenze des Datensatzes. [1]"
+    },
+    {
+      "q": "Heißt ein hoher SDP-Wert, dass die KI-Prüfer falsch liegen?",
+      "a": "Nicht automatisch. SDP misst die Abweichung von menschlicher Präferenz, nicht einen Fehler. [2] Die Autoren räumen ein, dass die Prüfer auch ein Signal teilen könnten, das Menschen übersehen. [2]"
+    },
+    {
+      "q": "Beseitigen Prompt-Sätze den Fehler des automatischen Bewerters?",
+      "a": "Nein. Sie verringern die Abhängigkeit von der gewählten Formulierung, aber nicht den Fehler des Bewerters selbst. [3]"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 23. Dezember 2026, 09:56 Uhr CET. Drei Preprints prüfen, wie sich Sprachsysteme am Telefon, [1] KI-Prüfer als Gutachter [2] und Prompts bei der Bewertung von Videomodellen auf Messergebnisse auswirken. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "ThinkVoice-Preprint: Wie gut verstehen Erkenner türkische Servicegespräche?"
+    },
+    {
+      "t": "callout",
+      "title": "Telefonaufnahmen mit unterschiedlichen Bedingungen",
+      "x": "Auf Telefonaufnahmen mit Rollenspiel-Anrufern lag der Wortfehleranteil im Preprint bei sieben kommerziellen Erkennern zwischen 9,44 und 15,42 Prozent, bei Whisper large-v3 bei 18,89 Prozent. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Wortfehleranteil im ThinkVoice-Testsatz",
+      "labels": [
+        "Standard",
+        "Schwierig"
+      ],
+      "series": [
+        {
+          "name": "Deepgram nova-3",
+          "values": [
+            5.51,
+            25.39
+          ]
+        },
+        {
+          "name": "Soniox stt-async-v6",
+          "values": [
+            6.43,
+            17.81
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 30,
+      "unit": " %",
+      "alt": "Deepgram 5,51 und 25,39 Prozent, Soniox 6,43 und 17,81 Prozent, jeweils im Standard- und im schwierigen Teil.",
+      "caption": "Wortfehleranteil zweier Systeme nach Aufnahmebedingung, nachgespielte Anrufe. [1]",
+      "source": "Uçar et al., Tabelle 6"
+    },
+    {
+      "t": "p",
+      "x": "Bilal Emir Uçar und sein Team stellen einen Testsatz mit 2,45 Stunden Kundensprache aus 1.759 Segmenten vor. [1] Er stammt aus 104 Anrufen von zehn Sprechern bei Sprachassistenten in acht Servicefällen. [1] Alle Anrufe wurden nachgespielt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im schwierigeren Teil mit Umgangssprache, Hintergrundgeräuschen sowie Buchstabier- und E-Mail-Diktat war der Fehleranteil bei den getesteten Systemen 2,7- bis 4,6-mal so hoch wie im Standardteil. [1] Das beste System unterschied sich je nach Bedingung: Deepgram nova-3 hatte im Standardteil 5,51 Prozent, Soniox stt-async-v6 im schwierigen Teil 17,81 Prozent. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren nennen die Rollenspiele als Hauptgrenze, weil echte Kunden vielfältiger sprechen. [1] Der schwierige Teil wurde nur im Bankbereich aufgenommen, daher lassen sich Bereich und Bedingung nicht sauber trennen. [1] Die Ergebnisse gelten für die Systeme zum Zeitpunkt der Auswertung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Preprint zu KI-Prüfern: Wenn Gutachter dieselben Vorlieben teilen"
+    },
+    {
+      "t": "callout",
+      "title": "Gemeinsame Abweichung von menschlichem Urteil",
+      "x": "Sechs Sprachmodell-Prüfer stimmten laut Preprint in sieben Benchmarks untereinander stärker überein als mit Menschen (Cohen-Kappa-Abstand 0,17 bis 0,43), und der geschätzte Anteil gemeinsamer Abweichung lag in fünf Benchmarks bei 19 bis 48 Prozent, sofern die menschlichen Bewerter keine gemeinsame Verzerrung teilen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Aman Singh Thakur und Rishi Vedula führen den Anteil gemeinsamer Prüferabweichung ein, kurz SDP. [2] Er schätzt, welcher Teil der Übereinstimmung der Prüfer nicht durch menschliche Präferenz erklärt wird, nachdem unabhängiges Rauschen der menschlichen Bewerter herausgerechnet wurde. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Fünf gängige Maßnahmen, die die Übereinstimmung mit Menschen verbessern sollen, senkten diesen Anteil nicht durchgehend. [2] Manche erhöhten ihn, andere verbesserten die Übereinstimmung, ohne ihn deutlich zu senken. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Rechnung nimmt an, dass die menschlichen Bewerter keine eigene gemeinsame Verzerrung teilen. [2] Die Autoren können das nicht ausschließen. [2] SDP misst die Abweichung von menschlicher Präferenz und nicht automatisch einen Fehler der Prüfer. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Prompt-Set-Preprint: Eine Frage, mehrere Formulierungen"
+    },
+    {
+      "t": "callout",
+      "title": "Gleiche Szene, anderer Prompt",
+      "x": "Umformulierte, inhaltlich gleichwertige Prompts änderten bei fünf Videomodellen den Physikwert in 35,5 Prozent (VideoPhy-2) und 35,7 Prozent (PhyGenBench) der Fälle. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Jun Dai (University of Rochester) formuliert Prompts zu Physikszenen um, ohne deren Inhalt zu ändern. [3] Bei VideoPhy-2 kippte dabei in 13,3 Prozent der Fälle die offizielle Bestehensentscheidung, bei PhyGenBench in 22,4 Prozent der Schwellenwert. [3] Zwei Einzel-Prompt-Auswertungen ordneten ein Modellpaar nur in 49 und 61 Prozent der Fälle gleich. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Fünf Prompts je Szene senkten den Standardfehler des Szenenwerts von 8,8 auf 3,9 Prozent des Wertebereichs bei VideoPhy-2 und von 12,1 auf 5,4 Prozent bei PhyGenBench. [3] Der Autor betont, dass die Prompt-Sätze die Abhängigkeit von der Formulierung verringern, nicht den Fehler des automatischen Bewerters. [3]"
+    }
+  ],
+  "title": "Messen mit Tücken: Sprache, KI-Prüfer und Prompts",
+  "related": [
+    "news-ueberblick-morgen-2026-12-23",
+    "multimodale-modelle"
+  ],
+  "hero": {
+    "alt": "Eine Waage aus Messing mit einem Stein in der linken Schale steht auf violettem Grund. Ihr Schatten fällt als mehrere leicht versetzte Silhouetten.",
+    "caption": "Die Waage mit mehreren Schatten steht für ein Urteil, das von der Formulierung abhängen kann.",
+    "ai_generated": true
+  }
+}
