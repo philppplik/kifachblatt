@@ -1,0 +1,108 @@
+{
+  "slug": "sakana-longtail-tts-kanji-lesungen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "LongTail-TTS: Wie Sakana seltene Kanji vorliest",
+  "dek": "Sakanas Sprachmodell lernt seltene Lesungen mit synthetischen Beispielen. Was die 92,3 Prozent im Test bedeuten und für neue Texte offenlassen.",
+  "published": "2026-12-23T13:26:26+01:00",
+  "modified": "2026-12-23T13:26:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LongTail-TTS",
+    "Sakana AI",
+    "Japanisch",
+    "Aussprachetests"
+  ],
+  "key_takeaways": [
+    "92,3 Prozent beziehen sich auf die gezielt berücksichtigte Teilmenge im Autorenbenchmark. [2]",
+    "Lesehilfen steuern die Synthese der Trainingsbeispiele. Beim veröffentlichten Modell ist normaler Text die Eingabe. [1, 2]",
+    "Ein eigener Test muss Ziellesung und Natürlichkeit getrennt bewerten."
+  ],
+  "hero": {
+    "alt": "Eine Tonnadel auf blauem Grund berührt eine Rille, die sich in zwei Spuren teilt.",
+    "caption": "Die gegabelte Rille steht für verschiedene Lesungen derselben Zeichenfolge.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Sakana AIs LongTail-TTS liest japanischen Text ohne vorgegebene Aussprache. Im Autorenversuch stieg die Trefferquote für gezielt trainierte Lesungen von 52,9 auf 92,3 Prozent. Das ist ein Ergebnis für eine definierte Teilmenge. Für ein neues Fachbuch oder einen Ortsnamen, der im Test nicht vorkam, ist es keine Garantie. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum dasselbe Schriftbild nicht dieselbe Lesung hat"
+    },
+    {
+      "t": "p",
+      "x": "Bei japanischen Kanji hängt die Aussprache von der Wortverbindung und manchmal vom Zusammenhang ab. Die Modellkarte führt einen Satz mit 大人気ない und 大人気 vor. Dort sind die erwarteten Lesungen おとなげない und だいにんき. Die sichtbare Zeichenfolge 大人気 reicht für die Auswahl also nicht aus. Für ein Vorlesesystem ist das ein eigener Fehler: Stimme und Rhythmus können überzeugend klingen, obwohl genau das Wort falsch gelesen wird. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren verglichen japanische Podcast-Transkripte und geschriebene Texte bei gleicher Stichprobengröße. Im geschriebenen Korpus fanden sie fast doppelt so viele unterschiedliche Kanji-Wörter. In 9,4 Prozent der untersuchten geschriebenen Sätze mit Kanji stand mindestens ein Wort, das in den Podcast-Transkripten weniger als zehnmal vorkam. Das beschreibt die verwendeten Korpora. Es ist weder die Fehlerquote von LongTail-TTS noch die Wahrscheinlichkeit, dass ein beliebiger Satz falsch gelesen wird. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Lesehilfen im Training, normaler Text bei der Ausgabe"
+    },
+    {
+      "t": "p",
+      "x": "Das Team setzte ein Vorlesemodell zur Synthese ein, das neben dem Text auch die gewünschte Lesung erhielt. Solche kleinen Lesehilfen an Kanji heißen Ruby oder Furigana. Der erzeugte und automatisch gefilterte Ton ergänzte die Podcast-Aufnahmen beim Training eines zweiten Vorlesemodells. Dieses zweite Modell bekommt bei der Spracherzeugung normalen Text. Die Trainingsmethode trennt also zwei Aufgaben: beim Erzeugen der Trainingsbeispiele eine Lesung vorgeben, beim späteren Vorlesen aus dem normalen Satz die passende Lesung wählen. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper nennt rund 139.000 Stunden synthetische Sprache nach der Filterung und rund 126.000 Wort-Lesungs-Paare. Ziel waren Wörter, die im geschriebenen Material vorkommen, in Podcasts selten sind und die das Basismodell falsch las. Auch die Überprüfung hat Grenzen: In einer Stichprobe aus der anfänglichen Synthese stimmte ein unabhängiger Kana-Erkenner in 90 Prozent der Fälle mit der vorgegebenen Lesung überein. Automatisch gefiltert bedeutet nicht menschlich abgenommen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Prozentzahl welche Frage beantwortet"
+    },
+    {
+      "t": "p",
+      "x": "SpeechFreq-Yomi umfasst 15.150 Sätze. Die oft zitierte Verbesserung von 52,9 auf 92,3 Prozent betrifft 2.136 Sätze mit Lesungen, die bei der Synthese gezielt berücksichtigt wurden. Verglichen werden ein nur mit Podcast-Daten nachtrainiertes Modell und das zusätzlich mit den synthetischen Daten trainierte Modell, nicht der unveränderte Qwen-Checkpoint und die veröffentlichte Datei in einem eigenen Test. Über sämtliche Sätze derselben Auswertung berichtet das Paper 86,8 und 95,6 Prozent. Die Haupttabelle zeigt für das gemischte Training die Variante mit der besten Lernrate; der Anhang dokumentiert einen gesonderten Vergleich bei angeglichener Lernrate mit einem früheren Stand der synthetischen Daten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Wörtern, die in den Podcast-Transkripten fehlten, nennt Tabelle 2 einen Anstieg von 50,0 auf 88,7 Prozent. Fehlend im Podcast heißt nicht unbekannt für das trainierte Modell: Solche Wörter können gerade Teil der gezielten Synthese gewesen sein. Auch die nicht gezielt ausgewählten Wörter können an anderer Stelle in synthetischen Sätzen vorkommen. Der Test zeigt daher vor allem, dass gezielte Beispiele bereits bekannte Fehler schließen können. Er beweist nicht, dass unbekannte Lesungen allgemein abgeleitet werden. Der separat dokumentierte Joyo Kanji Yomi Benchmark prüft nochmals andere Zielstellen und Kennzahlen. [2, 3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was für eine eigene Hörprüfung zählt"
+    },
+    {
+      "t": "p",
+      "x": "Sinnvoll ist eine Liste normaler Sätze mit zuvor festgelegter Ziellesung. Behandeln Sie Eigennamen, Fachwörter und gewöhnliche Wörter als getrennte Gruppen. Bei mehrdeutigen Schreibweisen helfen Satzpaare, in denen die Lesung tatsächlich wechseln muss. Prüfen Sie die Ziellesung getrennt von Verständlichkeit und Natürlichkeit der ganzen Datei. So fällt ein schöner Vortrag mit falschem Namen weiterhin durch. Herstellerbeispiele können den Test illustrieren, aber nicht ersetzen. Halten Sie auch Fälle fest, die erst beim wiederholten Hören verständlich werden. Wir haben keine Audiodateien erzeugt und kein Hörurteil abgegeben."
+    },
+    {
+      "t": "callout",
+      "title": "Abnahme",
+      "x": "Vor dem Lauf zulässige Varianten festlegen und die Ziellesung verdeckt mit der Referenz vergleichen. Ein zweiter Durchlauf mit anderem Satzkontext zeigt, ob das Modell die Lesung passend wechselt oder dieselbe Variante wiederholt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LongTail-TTS: Modellkarte und Ausgaben",
+      "publisher": "Sakana AI",
+      "url": "https://huggingface.co/SakanaAI/longtail-tts",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Studie zur Lesung seltener Kanji-Wörter, Tabelle 2 und Anhang",
+      "publisher": "Hikaru Asano, Yotaro Kubo und So Kuroki",
+      "url": "https://arxiv.org/html/2611.37197",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Joyo Kanji Yomi Benchmark: Aufgaben und Kennzahlen",
+      "publisher": "SB Intuitions",
+      "url": "https://github.com/sbintuitions/Joyo-Kanji-Yomi-Benchmark",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "related": [
+    "audio-sprach-ki",
+    "meta-gslm2-spracheinheiten-vocoder-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}
