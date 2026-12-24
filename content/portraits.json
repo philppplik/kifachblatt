@@ -2,6 +2,41 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "sns-decision4b-card": {
+      "title": "SenseNova Decision 4B: offizielle Modellkarte",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "accessed": "2026-12-24"
+    },
+    "sns-decision4b-hub": {
+      "title": "Hugging Face: Basis, Gewichtedatei und Zugriffsstatus",
+      "url": "https://huggingface.co/api/models/sensenova/SenseNova-Decision-4B",
+      "accessed": "2026-12-24"
+    },
+    "sns-decision4b-license": {
+      "title": "Apache License 2.0: Lizenzdatei der BF16-Version",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B/raw/main/LICENSE",
+      "accessed": "2026-12-24"
+    },
+    "sns-decision4b-history": {
+      "title": "Hugging Face: Verlauf des BF16-Repositories",
+      "url": "https://huggingface.co/api/models/sensenova/SenseNova-Decision-4B/commits/main",
+      "accessed": "2026-12-24"
+    },
+    "sns-decision4b-code": {
+      "title": "OpenSenseNova: Inferenzcode und Aufgaben",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision",
+      "accessed": "2026-12-24"
+    },
+    "sns-decision4b-local": {
+      "title": "OpenSenseNova: lokale HTTP-Schnittstelle",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision/blob/main/docs/en/api.md",
+      "accessed": "2026-12-24"
+    },
+    "sns-decision4b-provider": {
+      "title": "SenseTime: Ankündigung und kommerzieller Enterprise-Zugang",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "accessed": "2026-12-24"
+    },
     "glm54-docs": {
       "title": "Z.ai: GLM-5.4, API und Modellgrenzen",
       "url": "https://docs.z.ai/guides/llm/glm-5.4",
@@ -15340,6 +15375,110 @@
           [
             "Wann ist der BF16-Checkpoint erstmals dokumentiert?",
             "Der erste dokumentierte Commit im offiziellen BF16-Repo datiert vom 23.12.2026 um 11:21:19 UTC. Das belegt den Dateistand, nicht den sekundengenauen Beginn der öffentlichen Verfügbarkeit. Beim Quellencheck war das Repo öffentlich und ohne Download-Gate gelistet."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "sensenova-decision-4b",
+      "name": "SenseNova Decision 4B",
+      "company": "sensetime",
+      "initials": "SD",
+      "seo_title": "SenseNova Decision 4B: BF16, GGUF, Ausgaben und Enterprise-API",
+      "summary": "SenseNova Decision 4B ist SenseTimes Modell für strukturierte Entscheidungen aus Text, Bildern oder Video. Es liefert zum Beispiel Antwortoptionen, Bildkoordinaten oder Zeitgrenzen statt frei formuliertem Text.",
+      "detail": "Das Modell nutzt Qwen3.5-4B als Basis und ergänzt Ausgabeköpfe für Auswahl, Bewertung und Lokalisierung. Ein Durchlauf gibt die Antwort aus, statt eine Erklärung Wort für Wort zu erzeugen. Die Modellkarte nennt primär Chinesisch und Englisch.",
+      "access": "Die öffentlichen BF16-Gewichte sind im offiziellen Hugging-Face-Repo ohne Zugriffsgate gelistet. SenseNova bietet zusätzlich Q8 und Q4 als GGUF für den Selbstbetrieb an. Der lokale HTTP-Dienst aus dem Quellcode ist kein Nachweis für einen öffentlichen Anbieter-Endpunkt.",
+      "license": "Apache 2.0 für die veröffentlichten Gewichte, die Dokumentation und SenseNovas Inferenzcode laut Modellkarte. Drittkomponenten behalten ihre eigenen Lizenzen; bei Weitergabe sind die jeweiligen LICENSE- und NOTICE-Dateien zu beachten.",
+      "limits": "262.144 Token sind das dokumentierte Gesamtlimit pro Frage einschließlich visueller Eingaben, kein garantierter Praxiswert. Kurze Ereignisse können durch Bildauswahl fehlen. Keine eigenen Download-, VRAM-, API- oder Inferenztests.",
+      "published": "2026-12-24",
+      "checked": "2026-12-24",
+      "sources": [
+        "sns-decision4b-card",
+        "sns-decision4b-hub",
+        "sns-decision4b-license",
+        "sns-decision4b-history",
+        "sns-decision4b-code",
+        "sns-decision4b-local",
+        "sns-decision4b-provider"
+      ],
+      "facts": [
+        {
+          "label": "Basis",
+          "value": "Qwen3.5-4B",
+          "source": "sns-decision4b-hub"
+        },
+        {
+          "label": "Ausgabe",
+          "value": "Strukturierte JSON-Antwort; kein Freitext",
+          "source": "sns-decision4b-card"
+        },
+        {
+          "label": "Kontext",
+          "value": "Bis 262.144 Token pro Frage inklusive visueller Eingaben",
+          "source": "sns-decision4b-card"
+        },
+        {
+          "label": "BF16",
+          "value": "9,09 GB Safetensors; öffentlich ohne Modell-Gate gelistet",
+          "source": "sns-decision4b-hub"
+        },
+        {
+          "label": "GGUF",
+          "value": "4,502 GB Q8, 2,763 GB Q4; jeweils plus 0,672 GB F16-Bildprojektor",
+          "source": "sns-decision4b-card"
+        },
+        {
+          "label": "Enterprise-API (Ankündigung)",
+          "value": "0,042 USD je 1 Mio. Eingabetoken; kein öffentlicher Endpunkt bestätigt",
+          "source": "sns-decision4b-provider"
+        },
+        {
+          "label": "Lizenz",
+          "value": "Apache 2.0; Drittkomponenten behalten eigene Lizenzen",
+          "source": "sns-decision4b-license"
+        }
+      ],
+      "rich_model": {
+        "name": "SenseNova Decision 4B",
+        "api": "Lokale HTTP-Schnittstelle; Enterprise-Angebot laut Mitteilung",
+        "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+        "source": "sns-decision4b-card",
+        "date": "2026-12-24",
+        "checked": "2026-12-24",
+        "headline": "Auswahl und Zeitmarken statt Freitext",
+        "answer": "SenseNova Decision 4B ist SenseTimes Modell für strukturierte Entscheidungen aus Text, Bildern oder Video. Es liefert zum Beispiel Antwortoptionen, Bildkoordinaten oder Zeitgrenzen statt frei formuliertem Text.",
+        "technical": "Das Modell nutzt Qwen3.5-4B als Basis und ergänzt Ausgabeköpfe für Auswahl, Bewertung und Lokalisierung. Ein Durchlauf gibt die Antwort aus, statt eine Erklärung Wort für Wort zu erzeugen. Die Modellkarte nennt primär Chinesisch und Englisch.",
+        "practical": "Die öffentlichen BF16-Gewichte sind im offiziellen Hugging-Face-Repo ohne Zugriffsgate gelistet. SenseNova bietet zusätzlich Q8 und Q4 als GGUF für den Selbstbetrieb an. Der lokale HTTP-Dienst aus dem Quellcode ist kein Nachweis für einen öffentlichen Anbieter-Endpunkt.",
+        "input": "Text und wahlweise Bilder oder ein Video; nicht Bild und Video zusammen pro Anfrage",
+        "output": "Auswahl und Wahrscheinlichkeiten, Rangstufen, Bildrahmen oder Start- und Endzeit als JSON",
+        "context": "Bis zu 262.144 Token pro Frage, einschließlich visueller Eingaben; darunter können praktische Speichergrenzen greifen.",
+        "pricing_note": "SenseTime nennt 0,042 USD je 1 Mio. Eingabetoken für kommerziellen Enterprise-Zugang. Die Mitteilung belegt keinen Self-Serve-Endpunkt und keine öffentliche Modell-ID für den gehosteten Zugang. Die Angabe ist kein Preis für lokale Gewichte. Kein Ausgabetarif in der Mitteilung genannt.",
+        "sections": [
+          [
+            "Welche Gewichte gibt es?",
+            "BF16: eine Safetensors-Datei mit 9,09 GB. GGUF laut Modellkarte: 4,502 GB für Q8 oder 2,763 GB für Q4, jeweils zuzüglich 0,672 GB für den gemeinsamen F16-Bildprojektor. Dateigrößen sind kein gemessener Grafikspeicherbedarf."
+          ],
+          [
+            "Wann erschien das Modell?",
+            "Modellkarte und Produktmitteilung nennen den 23.12.2026. Der erste Hub-Commit mit Modell und Inferenzdateien ist vom 23.12., 09:54:39 UTC. Das GitHub-Release-Log nennt den 22.12.; die GGUF-Ausgaben listet die Modellkarte am 24.12. Ein Commit ist keine sekundengenaue öffentliche Freischaltung."
+          ],
+          [
+            "Welche Lizenz gilt?",
+            "Apache 2.0 für die veröffentlichten Gewichte, die Dokumentation und SenseNovas Inferenzcode laut Modellkarte. Drittkomponenten behalten ihre eigenen Lizenzen; bei Weitergabe sind die jeweiligen LICENSE- und NOTICE-Dateien zu beachten."
+          ]
+        ],
+        "faq": [
+          [
+            "Kann es eine Entscheidung in Freitext erklären?",
+            "Nein. Eine Erklärung muss ein anderer Schritt erzeugen und belegen."
+          ],
+          [
+            "Ist der lokale HTTP-Dienst der Enterprise-Endpunkt?",
+            "Nein. Der Dienst läuft lokal. Für das Enterprise-Angebot sind kein Self-Serve-Endpunkt und keine Modell-ID bestätigt."
+          ],
+          [
+            "Zeigt hohe Konfidenz eine zuverlässige Entscheidung?",
+            "Nein. Je nach Aufgabe geht es um eine Auswahlwahrscheinlichkeit oder eine geschätzte räumliche oder zeitliche Überlappung. Das Fehlerrisiko muss mit passenden Referenzen gemessen werden."
           ]
         ]
       }

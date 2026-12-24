@@ -1,0 +1,125 @@
+{
+  "slug": "sensenova-decision-4b-video-zeitgrenzen-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SenseNova Decision 4B: Wann ein Videoschnitt passt",
+  "dek": "SenseNova Decision 4B sagt Start und Ende einer Szene voraus. Warum die Überlappung allein nicht zeigt, ob beide Zeitmarken für einen Schnitt taugen.",
+  "published": "2026-12-24T20:48:33+01:00",
+  "modified": "2026-12-24T20:48:33+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseNova Decision 4B",
+    "Video-Evals",
+    "Zeitlokalisierung"
+  ],
+  "key_takeaways": [
+    "Zeitlokalisierung gibt Start, Ende und eine geschätzte Überlappung aus. [1, 3]",
+    "Eine gute Überlappung kann zwei ungenaue Schnittgrenzen verdecken.",
+    "Kurze, wiederholte und fehlende Ereignisse getrennt prüfen."
+  ],
+  "hero": {
+    "alt": "Eine helle Schieblehre mit versetzter Markierung auf violettem Grund.",
+    "caption": "Die doppelte Kante steht für zwei mögliche Endmarken.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SenseNova Decision 4B kann zu einer beschriebenen Handlung Start und Ende im Video ausgeben. Für einen Videoschnitt reicht es nicht, dass das Modell die richtige Szene ungefähr findet. Ein geeigneter Test misst Anfang und Ende getrennt und enthält kurze, wiederholte und ganz fehlende Ereignisse. Die geschätzte Überlappung des Modells ist kein gemessener Fehler."
+    },
+    {
+      "t": "h2",
+      "x": "Die Szene finden ist etwas anderes als sie schneiden"
+    },
+    {
+      "t": "p",
+      "x": "Ein Redaktionsteam sucht in langen Produktvideos jeweils den Moment, in dem jemand einen Deckel vollständig öffnet. Der grobe Ausschnitt kann für die Suche gut genug sein. Für einen Schnitt, der genau auf die Bewegung folgen soll, ist eine Sekunde vor dem Anfang oder nach dem Ende womöglich zu viel. Dasselbe Ergebnis kann also beim Auffinden nützlich und für den beabsichtigten Schnitt unbrauchbar sein. Wer beide Aufgaben mit derselben Erfolgszahl abnimmt, bemerkt den Unterschied erst im fertigen Clip."
+    },
+    {
+      "t": "p",
+      "x": "Der Modus Temporal Grounding von SenseNova Decision 4B gibt für ein Ereignis Start und Ende in Sekunden sowie normierte Grenzen und eine Qualitätsschätzung aus. Bei der Zeitlokalisierung schätzt die Konfidenz die Überlappung eines Intervalls mit dem richtigen Intervall. Die tatsächliche Qualität lässt sich laut Modellkarte erst gegen markierte Referenzen messen. SenseTime berichtet für 42 Zeitfragen aus Video-187 eine mittlere Überlappung von 65,07 Prozent und eine Trefferquote von 69,05 Prozent ab einer Überlappung von 0,5 für das jeweils am höchsten eingestufte Intervall. Beides sind Herstellerwerte für diesen Ausschnitt, keine Schnitt-Abnahme. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Sekunden können trotz Treffer am falschen Platz liegen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Rechenbeispiel macht den Unterschied sichtbar. In der Referenz beginnt die Bewegung bei Sekunde zwölf und endet bei vierzehn. Ein Vorschlag von elf bis fünfzehn deckt das gesamte Ereignis ab. Die Schnittmenge beträgt zwei Sekunden, die Vereinigungsmenge vier. Damit erreicht die zeitliche Überlappung genau 0,5. Trotzdem liegt der Anfang eine Sekunde zu früh und das Ende eine Sekunde zu spät. Ob diese beiden Abweichungen zulässig sind, entscheidet der geplante Einsatz. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Vergleich markieren zwei Personen Start und Ende nach derselben Definition, zum Beispiel ab der ersten sichtbaren Bewegung und bis der Deckel nicht mehr weiter aufgeht. Uneinigkeit wird vor der Auswertung geklärt. Festgehalten werden dann die absolute Abweichung in Sekunden für beide Grenzen, die Überlappung und die Zahl der Fälle, die beide vorab festgelegten Zeittoleranzen einhalten. Wenn mehrere Stellen zulässig sind, müssen sie vorher als solche markiert werden. Sonst bestraft der Test einen brauchbaren Treffer allein deshalb, weil eine andere Wiederholung als Referenz diente."
+    },
+    {
+      "t": "columns",
+      "ratio": "equal",
+      "columns": [
+        [
+          {
+            "t": "metric",
+            "value": "11 statt 12 s",
+            "label": "Start: 1 Sekunde zu früh",
+            "source": "Rechenbeispiel"
+          }
+        ],
+        [
+          {
+            "t": "metric",
+            "value": "15 statt 14 s",
+            "label": "Ende: 1 Sekunde zu spät",
+            "source": "Rechenbeispiel"
+          }
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Kurze Ereignisse nicht im Durchschnitt verstecken"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt für Clips bis 180 Sekunden bis zu 64 ausgewählte Bilder. Der tatsächliche Ausschnitt hängt laut Karte von Abtastung und Eingabegrenzen ab. Das bedeutet nicht, dass jedes eingeblendete Detail als Bild beim Modell ankommt. Das dokumentierte lokale HTTP-Format kann alternativ eine Liste von Bildern mit Zeitstempeln aufnehmen. Wer vergleichbare Ergebnisse messen will, hält fest, ob das Originalvideo oder vorbereitete Bilder übergeben wurden und welche Zeitbasis dazu gehört. [1, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Zu einer Stichprobe gehören deshalb kurze und lange Ereignisse, Wiederholungen sowie Videos ohne das gesuchte Ereignis. Bei den Negativfällen reicht kein scheinbar präzises Zeitpaar. Der Prüfablauf definiert separat, ob dafür kein automatischer Schnitt vorgeschlagen wird oder ein Mensch entscheidet. Ungeklärte Fälle werden ausgewiesen und nicht aus dem Nenner entfernt. Wer nur die gelungenen Vorschläge nachmisst, kann die Genauigkeit des restlichen Ablaufs nicht beurteilen."
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Durchlauf mit anders abgetasteten Bildern kann helfen, einen Abtastfehler einzugrenzen. Er beweist ihn nicht allein. Ist das Ereignis in beiden Eingaben vorhanden und verrutscht nur die Endmarke, ist das eine andere Fehlerklasse als ein ganz fehlender Treffer. Für die Auswertung gehören Fehler an den beiden Grenzen, verpasste Ereignisse und unnötige Vorschläge daher in getrennte Spalten. So bleibt sichtbar, ob die Suche funktioniert, auch wenn der Schnitt noch nicht freigegeben werden kann."
+    },
+    {
+      "t": "callout",
+      "title": "Entscheidung für die Praxis",
+      "x": "Für die Vorschau kann ein grober Zeitbereich genügen. Für die automatische Schnittmarke müssen Start, Ende und der Umgang mit fehlenden Ereignissen getrennt bestehen. Ein Herstellerwert zur Überlappung beantwortet diese drei Fragen nicht."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SenseNova Decision 4B: Modellkarte und Aufgaben",
+      "publisher": "SenseNova / Hugging Face",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseNova Decision: Inferenz, Beispiele und Messwerte",
+      "publisher": "OpenSenseNova / GitHub",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseNova Decision: Spezifikation der lokalen Schnittstelle",
+      "publisher": "OpenSenseNova / GitHub",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision/blob/main/docs/en/api.md",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "minicpm-o-5-5-videoframes-zeitbezug-analyse",
+    "cowtracker2-punktspur-sichtbarkeit-abnahme-analyse",
+    "visually-grounded-reasoning-boxen-test-analyse"
+  ]
+}

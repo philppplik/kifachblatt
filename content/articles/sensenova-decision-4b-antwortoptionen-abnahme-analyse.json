@@ -1,0 +1,127 @@
+{
+  "slug": "sensenova-decision-4b-antwortoptionen-abnahme-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "SenseNova Decision 4B: Wenn die richtige Option fehlt",
+  "dek": "SenseNova Decision 4B entscheidet aus vorgegebenen Antworten. Wie Teams prüfen, ob fehlende Optionen zu falscher automatischer Weiterleitung führen.",
+  "published": "2026-12-24T20:48:33+01:00",
+  "modified": "2026-12-24T20:48:33+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseNova Decision 4B",
+    "Klassifikation",
+    "Modellabnahme"
+  ],
+  "key_takeaways": [
+    "Choice wählt aus der vorgegebenen Liste, auch wenn die richtige Option fehlt. [1]",
+    "Eine hohe Wahrscheinlichkeit belegt keine richtige Einordnung. [1, 2]",
+    "Für die Freigabe getrennt ausweisen, was automatisch weitergeht und was davon richtig ist."
+  ],
+  "hero": {
+    "alt": "Ein heller Drehschalter mit einer dunklen Aussparung auf goldgelbem Grund.",
+    "caption": "Die leere Position steht für Fälle ohne passende Antwort.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SenseNova Decision 4B wählt bei Multiple Choice aus den angebotenen Antworten. Fehlt die richtige Option, kann eine überzeugend wirkende Auswahl trotzdem falsch sein. Für eine Abnahme sollten Teams Fälle mit fehlender Lösung gesondert prüfen, Antworten über eine ausdrücklich angebotene Ausweichoption zulassen und die Trefferquote gemeinsam mit der Quote automatischer Entscheidungen ausweisen."
+    },
+    {
+      "t": "h2",
+      "x": "Die Auswahl kann richtig aussehen und trotzdem falsch sein"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team will Rückfragen aus seinem Einkauf automatisch an die richtige Stelle leiten. Es bietet dem Modell die Kategorien Bestellung, Rechnung und Reklamation an. Eine Anfrage zur Änderung der Lieferadresse passt in diesem Beispiel in keine der drei Gruppen. Wählt das Modell dennoch Bestellung, hat es zwar eine gültige Antwort im erwarteten Format geliefert. Die Eingabe landet aber bei der falschen Stelle. Ein Test mit Fällen, bei denen immer genau eine der angebotenen Kategorien stimmt, übersieht dieses Risiko."
+    },
+    {
+      "t": "p",
+      "x": "SenseNova Decision 4B erzeugt keine offene Textantwort. Im Modus Choice liefert es eine ausgewählte Option und eine Verteilung über die vorgegebenen Kandidaten. Die Modellkarte weist ausdrücklich darauf hin, dass fehlende Optionen, mehrdeutige Anweisungen und sehr ähnliche Kandidaten das Ergebnis beeinflussen. Hohe Wahrscheinlichkeit bedeutet laut SenseNova keine richtige Antwort. Die Modellkarte empfiehlt bei Bedarf eine ausdrückliche Option für unbekannte Fälle. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das lokale API-Handbuch zeigt einen besonders klaren Grenzfall: Bei einer einzigen zulässigen Option ist deren Konfidenz eins. Für Auswahlfragen mit Bild oder Video verlangt die Schnittstelle mindestens zwei Optionen. Eine sehr hohe Konfidenz kann damit schon an der Aufgabenform liegen. Sie ist kein zweites, vom Antwortfeld unabhängiges Urteil darüber, ob die Auswahl im tatsächlichen Ablauf passt. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Derselbe Fall mit einem anderen Antwortangebot"
+    },
+    {
+      "t": "p",
+      "x": "Eine Abnahme sollte in drei Gruppen starten. In der ersten ist die passende Antwort enthalten. In der zweiten fehlt sie. In der dritten wirken zwei Antworten plausibel, weil in der Anfrage eine entscheidende Angabe fehlt. Als Soll dient die Entscheidung eines Fachteams, das nicht weiß, welche Modellvariante gerade ausgewertet wird. Dass das Modell eine Auswahl technisch gültig zurückgibt, genügt in keiner der Gruppen als Soll."
+    },
+    {
+      "t": "p",
+      "x": "Danach lässt sich derselbe Prüffall mit festem Text und gezielt veränderter Optionsliste wiederholen. Ein Lauf reicht die ursprüngliche Liste ein, der andere ergänzt eine klar benannte Kategorie wie Manuell prüfen. Wenn zusätzlich die Reihenfolge variiert wird, bleiben Wortlaut und Bedeutung gleich. Im Protokoll stehen Antwort, Optionsliste, Reihenfolge, Wahrscheinlichkeiten und erwarteter Ausgang. So kann man einen falschen Treffer von einem plausiblen Fall unterscheiden, der nur wegen einer zu engen Auswahl in die Automatik geriet."
+    },
+    {
+      "t": "diagram",
+      "kind": "flow",
+      "title": "Auswahlliste gezielt verändern",
+      "caption": "Vorschlag für einen Abnahmetest, kein gemessener Modelllauf.",
+      "steps": [
+        {
+          "title": "Fälle markieren",
+          "x": "Richtige Antwort enthalten, nicht enthalten oder mehrdeutig."
+        },
+        {
+          "title": "Kandidaten tauschen",
+          "x": "Denselben Text mit und ohne manuelle Ausweichoption vorlegen."
+        },
+        {
+          "title": "Ausgang prüfen",
+          "x": "Richtige automatische Entscheidungen und zurückgestellte Fälle getrennt zählen."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die neue Ausweichoption sollte nicht als fertige Schutzfunktion gelten. Das Team prüft, wie oft sie in unklaren Fällen greift und wie oft sie klare Fälle unnötig aus der Automatik nimmt. Außerdem braucht es eine Zuständigkeit für die zurückgestellten Anfragen. Ohne einen überprüften Weg zur manuellen Bearbeitung verlagert die zusätzliche Option den Fehler nur aus dem Modell in den Prozess."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Quote ohne die andere sagt zu wenig"
+    },
+    {
+      "t": "p",
+      "x": "Für den Vergleich sind zwei Werte nebeneinander sinnvoll: der Anteil richtiger Entscheidungen unter den automatisch weitergeleiteten Fällen und der Anteil aller Fälle, den die Automatik überhaupt weiterleitet. Ein Aufbau kann die erste Quote verbessern, indem er mehr Fälle zurückstellt. Ob das ein Gewinn ist, hängt davon ab, wie aufwendig ein falsch weitergeleiteter Fall ist und welche Prüfkapazität das Team hat. Ein Grenzwert für die automatische Weiterleitung wird vor dem abschließenden Vergleich festgelegt, nicht nachträglich passend zu den Ergebnissen gewählt."
+    },
+    {
+      "t": "p",
+      "x": "SenseTime nennt in der Ankündigung 77,41 Punkte im öffentlichen Decision Index 0.4.1. Die Modellkarte trennt außerdem Text und visuelle Aufgaben. Solche Herstellerwerte beschreiben benannte Benchmarks. Sie ersetzen keinen Vergleich mit den Kategorien, Fehlfällen und menschlich bestätigten Entscheidungen aus dem eigenen Ablauf. Die hier beschriebene Abnahme ist ein Vorschlag, kein Test des Modells durch die Redaktion. [1, 3]"
+    },
+    {
+      "t": "callout",
+      "title": "Entscheidung für die Praxis",
+      "x": "Einen Auswahlwert nur dann automatisch übernehmen, wenn die Optionsliste und der Weg für ungeklärte Fälle geprüft sind. Ist eine Kategorie nicht verfügbar, darf die beschränkte Auswahlliste nicht stillschweigend zur fachlichen Entscheidung werden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SenseNova Decision 4B: Modellkarte und Aufgaben",
+      "publisher": "SenseNova / Hugging Face",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseNova Decision: Spezifikation der lokalen Schnittstelle",
+      "publisher": "OpenSenseNova / GitHub",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision/blob/main/docs/en/api.md",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseTime: Veröffentlichung und Decision Index 0.4.1",
+      "publisher": "SenseTime",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren",
+    "agent-venus-demo-benchmark-abnahme-analyse"
+  ]
+}
