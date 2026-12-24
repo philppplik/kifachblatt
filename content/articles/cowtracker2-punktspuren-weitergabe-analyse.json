@@ -1,0 +1,113 @@
+{
+  "slug": "cowtracker2-punktspuren-weitergabe-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "CoWTracker2: Wo die Lizenz der Punktspur folgt",
+  "dek": "CoWTracker2 ist ohne Modell-Gate verfügbar. Was die nichtkommerzielle Forschungslizenz für berechnete Punktspuren und ihre Weiterverwendung bedeutet.",
+  "published": "2026-12-24T04:51:20+01:00",
+  "modified": "2026-12-24T04:51:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "CoWTracker2",
+    "Forschungslizenz",
+    "Videodaten"
+  ],
+  "key_takeaways": [
+    "Der Hugging-Face-Eintrag weist kein Modell-Gate aus. [3]",
+    "Die nichtkommerzielle Lizenz schränkt auch die Nutzung von Ergebnissen ein. [2]",
+    "Die Herkunft einer Punktspur sollte beim Export erhalten bleiben."
+  ],
+  "hero": {
+    "alt": "Eine helle Filmspule auf korallfarbenem Grund, unterbrochen von einem Streifen.",
+    "caption": "Auch exportierte Punktspuren haben eine Herkunft.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Meta veröffentlicht CoWTracker2 als Forschungscheckpoint. Die Datei ist ohne vorgeschaltetes Modell-Gate gelistet. Das macht sie nicht frei für kommerzielle Produktionen: Die FAIR Noncommercial Research License schränkt laut Wortlaut auch die Nutzung der Ergebnisse ein. Ein Labortest sollte deshalb Modell, Quellvideo und geplante Weiterverwendung der Punktspuren getrennt dokumentieren. [1, 2, 3]"
+    },
+    {
+      "t": "h2",
+      "x": "Download und Nutzungsrecht beantworten verschiedene Fragen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt eine Datei mit 3,9 GB in Float32 und verweist auf die FAIR Noncommercial Research License. Die Hub-Metadaten weisen kein Modell-Gate aus. Das ist eine technische Angabe zum Abruf, keine Genehmigung für einen Einsatz. Wer den Checkpoint in eine Videoproduktion übernehmen möchte, muss neben dem Dateizugriff die konkrete Nutzung prüfen. Der Speicherbedarf der herunterladbaren Datei ist außerdem kein gemessener Speicherbedarf für die Auswertung eines Videos. [1, 2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Lizenz definiert nichtkommerzielle Forschung über den Zweck der Nutzung. Sie schließt laut Text kommerzielle Nutzungen nicht nur für die Forschungsmaterialien aus, sondern auch für ihre Ausgaben oder Ergebnisse. Es reicht daher nicht, Gewichte und Originalcode im Labor zu behalten, wenn die mit ihnen berechneten Spuren anderswo genutzt werden sollen. Diese Abgrenzung ist gerade bei Trackern wichtig: Ihr Ergebnis kann eine Koordinatendatei sein, die nach dem Export wie der Rohstoff jedes anderen Werkzeugs aussieht. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Punktspur braucht ihren Herkunftsnachweis"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel: Eine Hochschule untersucht in einem nichtkommerziellen Projekt, wie verlässlich Punkte nach einer kurzen Verdeckung wiedererkannt werden. Sie zeichnet dafür eigene Szenen auf und speichert die berechneten Spuren. Später fragt eine Videoproduktion an, ob sie diese Spuren für ein Kundenprojekt übernehmen kann. Für die Anfrage sind die Rechte am Quellvideo wichtig, aber sie entscheiden nicht allein. Die Spur ist ein Ergebnis des Checkpoints; die Ergebnisbeschränkung der Lizenz muss bei der Weiterverwendung eigens geprüft werden. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein hilfreicher Datensatz kann neben jeder Spuren-Datei festhalten, aus welchem Video sie stammt, mit welcher Checkpoint-Version sie berechnet wurde und für welchen Versuch sie bestimmt war. Halten Sie auch fest, ob der Versuch Sichtbarkeitswerte, Positionen oder zusätzlich ein Bewegungslabel speichert. Eine später exportierte Tabelle kann andernfalls die Herkunft ihres Inhalts verlieren. Ein Prüfprotokoll schafft keine Rechte, erleichtert aber die Entscheidung, welche Dateien überhaupt für eine Nutzung außerhalb der Forschung infrage kommen."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Werte für einen eigenen Versuch zählen"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren vergleichen CoWTracker2 im Paper unter anderem auf TAP-Vid und RoboTAP. Ihr Aufbau ist ein belegter Forschungstest, keine Zusage für das eigene Video. Ein kleiner Versuch kann zunächst bekannte Szenen mit kurzen Verdeckungen und ähnlich aussehenden Gegenständen vergleichen. Vorgegebene Markierungen vor und nach einer Verdeckung helfen dabei, messbar zu machen, ob die Spur auf den richtigen Punkt zurückkehrt. Bewerten Sie daneben, ob das Modell den Punkt während der Verdeckung als sichtbar einschätzt. Teils richtig ist hier mehrdeutig: Eine brauchbare Position kann mit einer falschen Sichtbarkeitsangabe zusammenfallen. [1, 4]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Wiederholbarkeit sollte das Team Videolänge, Bildgröße, Anzahl der Abfragepunkte und verwendeten Modellstand festhalten. Andernfalls bedeutet ein schnellerer Lauf vielleicht nur, dass weniger Punkte oder Bilder verarbeitet wurden. Messen Sie die Laufzeit auf dem eigenen Gerät und halten Sie den Speicherbedarf unter denselben Bedingungen fest. Eine Stoppuhr für die gesamte Verarbeitung und ein eigener Vermerk zur Vor- und Nachverarbeitung beantworten unterschiedliche Fragen. Wir haben weder Gewichte geladen noch einen eigenen Lauf durchgeführt."
+    },
+    {
+      "t": "p",
+      "x": "Prüfen Sie zuletzt, welche Ergebnisse außerhalb des unmittelbaren Experiments gebraucht werden. Ein Bericht über die Methode, ein unveränderter Videoausschnitt und eine erzeugte Bahn sind unterschiedliche Dinge. Wenn die Ausgaben in ein kommerzielles Projekt übernommen werden sollen, ist die Einschränkung der Gewichte-Lizenz vor dieser Weiterverwendung zu klären. Ein neuer Dateiname oder ein anderes Ausgabeformat ändert die Herkunft der Spur nicht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für Forschungsteams ist die Kurznotiz besonders nützlich, wenn Material und Ausgaben in unterschiedlichen Ordnern liegen. Eine Zuordnung am Ergebnis erspart später die Suche nach dem ursprünglichen Versuch und seinem Modellstand."
+    },
+    {
+      "t": "callout",
+      "title": "Vor dem Export",
+      "x": "Kennzeichnen Sie Checkpoint, Lizenzgrundlage und Projektzweck. Bei einer geplanten kommerziellen Verwendung der Ergebnisse sollte die Freigabe nicht aus dem offenen Download abgeleitet werden. Das ist keine Rechtsberatung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Modellkarte und Gewichte",
+      "publisher": "Meta FAIR",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "CoWTracker2: FAIR Noncommercial Research License",
+      "publisher": "Meta FAIR",
+      "url": "https://huggingface.co/facebook/cowtracker2/blob/main/LICENSE",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "CoWTracker2: Hub-Metadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/facebook/cowtracker2",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "CoWTracker2: Messverfahren und Ergebnisse",
+      "publisher": "Meta FAIR",
+      "url": "https://arxiv.org/html/2612.37752",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "apple-flito-gewichte-forschungslizenz-analyse",
+    "nibbling-forschungslizenz-gewichtszugang-analyse",
+    "video-ki"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "cowtracker2-punktspur-sichtbarkeit-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "CoWTracker2: Was eine Punktspur im Video belegt",
+  "dek": "CoWTracker2 schätzt Bildposition, Sichtbarkeit und Bewegung in der Welt getrennt. Ein kurzer Prüfaufbau zeigt, wie man Fehler auseinanderhalten kann.",
+  "published": "2026-12-24T04:51:20+01:00",
+  "modified": "2026-12-24T04:51:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "CoWTracker2",
+    "Punktverfolgung",
+    "Video-Evals"
+  ],
+  "key_takeaways": [
+    "Bildposition, Sichtbarkeit und Bewegungsstatus sind getrennte Ausgaben. [1, 2]",
+    "Eine 3D-Bahn setzt zusätzliche Geometrie voraus. [1, 3]",
+    "Eine kurze Verdeckung prüft die Zuordnung nach dem Wiederauftauchen."
+  ],
+  "hero": {
+    "alt": "Eine helle Kugel mit versetzter Kontur auf violettem Grund.",
+    "caption": "Die versetzte Kontur steht für eine scheinbare Verschiebung im Bild.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "CoWTracker2 liefert für ausgewählte Videopunkte eine Bildposition, Angaben zur Sichtbarkeit und eine separate Einschätzung der Bewegung in der Welt. Das hilft bei einer schwenkenden Kamera, ist aber noch keine gemessene 3D-Bahn. Prüfen lässt sich die Unterscheidung mit Punkten auf einem ruhenden Hintergrund und auf einem unabhängig bewegten Gegenstand. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Punkt kann im Bild wandern und trotzdem stillstehen"
+    },
+    {
+      "t": "p",
+      "x": "Wenn die Kamera an einem Regal vorbeifährt, wandert dessen Ecke durch das Bild. Das Regal bewegt sich dabei nicht in der Welt. An einer entlangrollenden Spielzeugfigur kann sich ein Punkt gleichzeitig durch die Kamerabewegung und durch die Bewegung der Figur verschieben. Genau diese Unterscheidung beschreibt Meta FAIR in der Arbeit zu CoWTracker2. Das Modell soll für einen ausgewählten Punkt schätzen, ob er sich seit dem Startbild in der Welt bewegt hat. [1, 2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Videoanalyse sind drei Fragen getrennt: Wo ist der Punkt im Bild? Kann ich ihn in diesem Bild sehen? Hat er sich in der Welt bewegt? Ein Punkt an einem einmal verdeckten Gegenstand kann zeitweise nicht sichtbar sein, ohne dass er stillsteht oder verschwindet. Auch eine plausible Linie über mehreren Bildern ist kein Beleg, dass der Tracker jede Position gesehen hat. Eine Ausgabe, in der nur eine verbundene Linie gezeichnet wird, verdeckt diesen Unterschied leicht. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Bewegungsstatus ist keine räumliche Bahn"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte unterscheidet pro Punkt und Bild die zweidimensionale Position, Sichtbarkeit, Konfidenz und den Bewegungsstatus. Das Paper beschreibt den Status als Wahrscheinlichkeit dafür, dass der Punkt seit dem Abfragebild seinen Ort in einem festen Weltbezug verändert hat. Der Status liefert für sich weder Tiefe noch eine Bewegung in Metern. Für die 3D-Auswertung kombinieren die Autoren die 2D-Spuren mit geschätzter Tiefe und Kamerageometrie. Diese zusätzlichen Informationen bestimmen mit, wie genau eine räumliche Spur werden kann. [1, 2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine rote Markierung für einen möglicherweise bewegten Punkt ist deshalb etwas anderes als eine Karte, auf der eine reale Bahn eingezeichnet ist. Auch die Konfidenz zur Spur sollte in einer Ansicht nicht unbemerkt dieselbe Farbe bekommen wie der Bewegungsstatus. Man könnte eine sichere 2D-Spur sonst für eine sichere Aussage über Bewegung in der Welt halten. Für die Abnahme ist es sinnvoll, beide Größen getrennt anzusehen und sie mit der passenden Beobachtung zu vergleichen."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Probe für Kamera, Objekt und Verdeckung"
+    },
+    {
+      "t": "p",
+      "x": "Stellen Sie ein Regalbrett und ein leicht zu erkennendes Spielzeug in einen kurzen Aufbau. Filmen Sie zuerst mit fester Kamera, während das Spielzeug bewegt wird. Schwenken Sie danach dieselbe Kamera, ohne das Spielzeug zu bewegen. Lassen Sie in einem weiteren Durchgang das Spielzeug kurz hinter einem Stück Karton verschwinden. Wählen Sie jeweils einen Punkt auf dem Regal und einen auf dem Spielzeug. So lassen sich der geschätzte Bewegungsstatus, die Position im Bild und die Sichtbarkeit getrennt prüfen."
+    },
+    {
+      "t": "p",
+      "x": "Notieren Sie, wann der Punkt verdeckt wird und wann er wieder erscheint. Wenn die Spur danach auf der falschen Seite des Spielzeugs weiterläuft, ist das ein Zuordnungsfehler, auch wenn der Bewegungsstatus plausibel klingt. Wenn die Spur auf dem Regal richtig liegt, aber das Modell den Punkt allein durch den Schwenk als bewegt bewertet, liegt ein anderer Fehler vor. Prüfen Sie zusätzlich, ob ein vorher verfolgter Punkt etwa nach einem Schnitt noch sinnvoll dieselbe Stelle meint. Ein neuer Bildausschnitt eignet sich nicht automatisch für die Fortschreibung einer alten Spur."
+    },
+    {
+      "t": "p",
+      "x": "Szenen mit bekanntem Soll erleichtern die Diagnose, ersetzen aber keine Prüfung des eigenen Materials. Wiederholen Sie die Probe etwa mit unscharfem Hintergrund oder einer ähnlich gefärbten zweiten Figur. Halten Sie Ergebnisse für sichtbare und verdeckte Abschnitte getrennt fest. So verbirgt eine lange Reihe leichter Bilder keine kurze Stelle, an der die Anwendung den falschen Punkt wiederfindet."
+    },
+    {
+      "t": "p",
+      "x": "Wenn Verdeckung und Bewegung zugleich auftreten, vergleichen Sie die Antwort nicht allein mit der letzten sichtbaren Position. Kontrollieren Sie auch, welcher physische Punkt beim Wiederauftauchen tatsächlich sichtbar ist."
+    },
+    {
+      "t": "callout",
+      "title": "Für die Abnahme",
+      "x": "Nennen Sie die Ausgaben getrennt: Bildposition, Sichtbarkeit, Konfidenz und Bewegungsschätzung. Eine 3D-Bahn braucht zusätzliche Geometrie. Wir haben keinen Modelllauf ausgeführt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Facharbeit vom 22. Dezember",
+      "publisher": "Meta FAIR",
+      "url": "https://arxiv.org/abs/2612.37752",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "CoWTracker2: Modellkarte und Gewichte",
+      "publisher": "Meta FAIR",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "CoWTracker2: Messverfahren und Ergebnisse",
+      "publisher": "Meta FAIR",
+      "url": "https://arxiv.org/html/2612.37752",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "streamduo-video-erinnerung-bilddetails-analyse",
+    "bildverstaendnis-praxis",
+    "gpt-live-1-2-vollduplex-video-analyse"
+  ]
+}
