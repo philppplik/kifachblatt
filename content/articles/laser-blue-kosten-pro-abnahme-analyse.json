@@ -1,0 +1,134 @@
+{
+  "slug": "laser-blue-kosten-pro-abnahme-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "Laser Blue: Was ein geprüftes Ergebnis kostet",
+  "dek": "Laser Blue kostet im Standardtarif mehr pro Token als seine DeepSeek-Basis. Wie Teams Cache, Reasoning und Fehlversuche je Freigabe zählen.",
+  "published": "2026-12-24T22:36:22+01:00",
+  "modified": "2026-12-24T22:36:22+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Laser Blue",
+    "API-Kosten",
+    "Modellabnahme"
+  ],
+  "key_takeaways": [
+    "Der Standardtarif zählt Reasoning zur Ausgabe. [1]",
+    "Wiederholte und abgebrochene Versuche können Kosten auslösen. [1]",
+    "Ausgaben aller Versuche auf bestandene Aufgaben umlegen."
+  ],
+  "hero": {
+    "alt": "Ein heller mechanischer Zähler auf violettem Grund.",
+    "caption": "Der Handzähler steht für alle Versuche, auch wenn keine Freigabe folgt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Laser Blue hat in Fortytwos Standardtarif höhere Tokenpreise als sein DeepSeek-Basismodell. Für den Einkauf zählt, wie viele geprüfte Ergebnisse mit allen Versuchen entstehen, nicht der Preis eines schönen Einzellaufs. Reasoning, Cache und erneut gestartete Anfragen müssen in derselben Übersicht stehen wie die Fehlerquote."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Preisvergleich tatsächlich sagt"
+    },
+    {
+      "t": "p",
+      "x": "Fortytwo listet für Laser Blue je Million Token 0,225 US-Dollar für reguläre Eingabe, 0,004 für Eingabe aus dem Cache und 0,90 für Ausgabe. Das Basismodell DeepSeek V4.1 Flash 1214 steht in derselben Tabelle bei 0,15, 0,003 und 0,60 US-Dollar. Die Ausgabemenge umfasst laut Preisdokumentation auch die berechneten Reasoning-Tokens. Kleinere Zahlen auf der Launchseite sind vom Standardtarif zu trennen. Anbieter anderer Zugangswege können anders abrechnen. [1, 2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Preise sagen etwas über Einheiten, noch nichts über erfolgreiche Aufgaben. Laser Blue kann trotz eines höheren Ausgabepreises je Token in einem bestimmten Arbeitsablauf weniger kosten, wenn ausreichend weniger Ausgabetoken und Versuche anfallen. Das kann auch umgekehrt sein. Ein kurzer sichtbarer Antworttext beweist wenig, wenn vorher viele Reasoning-Tokens angefallen sind oder der Agent mehrfach neu gestartet wurde."
+    },
+    {
+      "t": "h2",
+      "x": "Aus Logzeilen werden Aufgabenkosten"
+    },
+    {
+      "t": "p",
+      "x": "Pro Aufgabe sollten die Daten mit demselben Schlüssel zusammenlaufen: Modell-ID, Anzahl gestarteter Anfragen, reguläre und gecachte Eingabe, Ausgabe und erfolgreiche Abnahme. Gecachte Tokens sind ein Teil der Eingabe, keine zusätzliche Eingabemenge. Der normale Eingabepreis darf daher in einer eigenen Rechnung nicht auf die volle Eingabemenge angewendet werden, wenn dieselben Tokens schon zum Cachepreis abgerechnet werden. Messen Sie Kalt- und Warmstarts getrennt oder verwenden Sie in beiden Gruppen denselben Cache-Plan. [1]"
+    },
+    {
+      "t": "columns",
+      "ratio": "equal",
+      "columns": [
+        [
+          {
+            "t": "metric",
+            "value": "0,2025 USD",
+            "label": "Laser Blue: hypothetische Tokenkosten",
+            "source": "Rechenbeispiel mit Standardtarif [1]"
+          }
+        ],
+        [
+          {
+            "t": "metric",
+            "value": "0,135 USD",
+            "label": "DeepSeek: hypothetische Tokenkosten",
+            "source": "Rechenbeispiel mit Standardtarif [1]"
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die beiden Karten rechnen mit derselben hypothetischen Menge von 100.000 regulären Eingabe- und 200.000 Ausgabetokens. Es gibt in dem Beispiel weder Cache, Toolkosten noch Zusatzversuche. Es ist kein beobachteter API-Aufruf. In einer echten Rechnung zählen dagegen auch eventuell bezahlte Abbrüche. Laut Dokumentation wird ein Wiederholungsversuch als neue Anfrage abgerechnet. Die Websuche des Anbieters ist ein eigener Posten, falls die Aufgabe dieses Werkzeug nutzt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in den Nenner gehört"
+    },
+    {
+      "t": "p",
+      "x": "Wählt ein Team nur gelungene Fälle aus, fehlen die bezahlten Fehlversuche im Vergleich. Sammeln Sie zuerst die Nutzungsbeträge aller begleitenden Versuche und teilen Sie sie dann durch die Zahl der Aufgaben, die eine vorher definierte Prüfung bestehen. Bei keiner bestandenen Aufgabe ist kein Betrag je Erfolg definiert. Weisen Sie in diesem Fall die Ausgaben und null Freigaben aus. Prüfen können je nach Einsatz Tests, eine vereinbarte Laufzeitgrenze oder eine menschliche Freigabe. Die Bewertungskriterien gelten für beide Modelle."
+    },
+    {
+      "t": "p",
+      "x": "Fortytwo nennt für seinen Terminal-Bench-Vergleich 66 Aufgaben und drei Versuche pro Aufgabe. Dort rechnet der Anbieter für Token je gelöster Aufgabe nach eigener Beschreibung die Fehlversuche mit. Das ist der passende Nenner für diesen Versuchsaufbau, aber keine Bestätigung derselben Ersparnis am eigenen Repository. Unterschiede bei Aufgaben, Werkzeugen oder Abbruchregeln ändern die Rechnung. Ein sinnvoller Bericht hält die Freigabequote neben dem Betrag je Freigabe fest, statt nur die niedrigere Zahl zu nennen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Beschreiben Sie außerdem, wie lange eine Lösung noch als Erfolg zählt. Ein Patch, der erst im vierten Versuch die Tests besteht, ist bei einer Grenze von drei Versuchen kein Erfolg. Rechnet die Mannschaft anschließend mit einem Ersatzmodell weiter, kann sie zwei Werte angeben: den Betrag des ursprünglichen Modells und den Betrag des gesamten Systems einschließlich Ersatz. Das verhindert, dass der erfolgreiche zweite Anbieter versehentlich dem ersten zugerechnet wird. Für einen Einsatz, der nur bei bestimmten Aufgaben an Laser Blue weiterleitet, sollte dieselbe Auswahlregel für die Auswertung feststehen."
+    },
+    {
+      "t": "h2",
+      "x": "Prepaid und Nutzungsgrenze"
+    },
+    {
+      "t": "p",
+      "x": "Der Quickstart beschreibt Konto, Prepaid-Guthaben und API-Schlüssel. Die Preisseite nennt weder Abo noch Mindestnutzung; beim Guthabenkauf können eine Gebühr und Steuern hinzukommen. Unterscheiden Sie diese Zahlung, den späteren Tokenverbrauch und internen Aufwand für die Prüfung. Für eine Abnahme lässt sich ein eigenes Ausgabenlimit pro Aufgabe definieren. Wenn es erreicht ist, zählt der Versuch als nicht abgeschlossen, statt ohne Deckel weiterzulaufen. Kein Guthaben wurde für diesen Artikel geladen und kein API-Aufruf ausgeführt. [1, 4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fortytwo: Standardtarife, Cache und Prepaid",
+      "publisher": "Fortytwo",
+      "url": "https://docs.fortytwo.network/docs/pricing",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Laser Blue: Anbieterbenchmarks und Versuchsfußnoten",
+      "publisher": "Fortytwo",
+      "url": "https://laser.fortytwo.network",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Fortytwo: Modellkatalog und API-ID",
+      "publisher": "Fortytwo",
+      "url": "https://docs.fortytwo.network/docs/models",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Fortytwo: Self-Serve-Quickstart",
+      "publisher": "Fortytwo",
+      "url": "https://docs.fortytwo.network/docs/quickstart",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "kosten-pro-aufgabe-messen",
+    "api-preise-vergleichen",
+    "smolswarm-9b-tokenbudget-latenz-analyse"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "slug": "zonos3-small-vram-audio-lasttest-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "ZONOS3 Small: Wann eine H100 für Audio reicht",
+  "dek": "ZONOS3 Small passt laut Zyphra in Q8 und NVFP4 auf eine H100. Was ein Lasttest für Audioaufgaben, Wartezeit und Speicherreserve zusätzlich klären muss.",
+  "published": "2026-12-24T22:33:58+01:00",
+  "modified": "2026-12-24T22:33:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ZONOS3 Small",
+    "Audio-Inferenz",
+    "Lasttest"
+  ],
+  "key_takeaways": [
+    "Aktive Parameter sind keine VRAM-Angabe.",
+    "Q8 und NVFP4 unter dem gleichen Audiomix prüfen.",
+    "Wartezeit, erster Ton und Sprachqualität getrennt messen."
+  ],
+  "hero": {
+    "alt": "Ein heller Kühlkörper mit einer unterbrochenen Lamelle auf korallfarbenem Grund.",
+    "caption": "Ein Kühlkörper steht für den nutzbaren Spielraum im Audiobetrieb.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Für ZONOS3 Small nennt Zyphra auf einer H100 rund 73 GiB Grafikspeicher im nativen Q8-Modus und rund 40 GiB mit NVFP4. Die Werte beschreiben zwei konkrete Betriebsarten. Ob beide den eigenen Audiomix unter Last tragen, entscheidet erst ein Vergleich von Speicherreserve, Wartezeit und hörbaren Fehlern."
+    },
+    {
+      "t": "h2",
+      "x": "Was auf die Karte passt"
+    },
+    {
+      "t": "p",
+      "x": "ZONOS3 Small hat laut Hersteller 61 Milliarden Parameter, von denen pro Token 3,9 Milliarden aktiv sind. Die zweite Zahl beschreibt die bei einer Entscheidung beteiligten Gewichte. Sie ist keine Zusage, dass beim Betrieb nur diese Gewichte im Speicher liegen. Wie groß der Dienst tatsächlich wird, hängt davon ab, wie die gewünschte Laufzeit Gewichte, Audiocodec und Arbeitsspeicher unterbringt. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Für den nativen Server nennt Zyphra rund 73 GiB VRAM und 65 GiB Dateiplatz für Q8. NVFP4 ist mit rund 40 GiB in beiden Spalten aufgeführt. BF16 ist mit rund 140 GiB GPU-Speicher und 120 GiB Dateien angegeben, verteilt auf zwei H100 in dieser Laufzeit. Das Herstellerbeispiel mit SGLang nennt dagegen zwei H100 für das BF16-Hauptmodell und eine dritte für den Codec. Beide Angaben beziehen sich auf unterschiedliche Aufbauten, nicht auf eine universelle Mindestzahl an Karten. [1, 2, 3]"
+    },
+    {
+      "t": "columns",
+      "ratio": "equal",
+      "columns": [
+        [
+          {
+            "t": "metric",
+            "value": "73 GiB",
+            "label": "Q8: ungefährer GPU-Speicher laut Modellkarte",
+            "source": "Zyphra, nativer Server [1]"
+          }
+        ],
+        [
+          {
+            "t": "metric",
+            "value": "40 GiB",
+            "label": "NVFP4: ungefährer GPU-Speicher laut Modellkarte",
+            "source": "Zyphra, nativer Server [1]"
+          }
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Ein Lasttest muss zum Einsatz passen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Dienst für Untertitel erhält eher längere Aufnahmen und wartet auf einen Text. Ein Dialogdienst erzeugt schon Ton, bevor die Antwort fertig ist; hier kann ein kurzer Stillstand auffallen, obwohl die Gesamtzeit gut aussieht. Wenn beides auf einem Rechner laufen soll, lassen Sie beide Aufgaben auch gleichzeitig arbeiten. Messen Sie außerdem kurze Anfragen, die hinter langen hängen bleiben. Eine Durchschnittszahl über alle Anfragen verschweigt diese Reihenfolge."
+    },
+    {
+      "t": "p",
+      "x": "Für beide Präzisionen bleiben Treiber, GPU-Typ, Codec-Zuordnung und Version der Laufzeit gleich. Ändern Sie die Zahl gleichzeitiger Anfragen stufenweise. Erfassen Sie die Wartezeit bis das Modell mit der Arbeit beginnt, die Zeit bis zum ersten hörbaren Ton und die Dauer bis zum Ende getrennt. Halten Sie kalte Starts getrennt von bereits geladenen Modellen und wählen Sie für Streaming immer dieselbe Art von Stimmreferenz. So lässt sich ein plötzliches Warten einer Phase zuordnen, statt es pauschal der Quantisierung anzulasten."
+    },
+    {
+      "t": "p",
+      "x": "Zyphras Modellkarte berichtet beim nativen Q8-Betrieb auf einer H100 mit registrierter Stimme eine Zeit bis zum ersten Ton von 70 ms beim 95. Perzentil für eine Anfrage und 220 ms für 16 gleichzeitige Anfragen. Das ist ein konkretes Messergebnis des Herstellers. Es ist weder ein Wert für jede Stimmreferenz noch für die gesamte Kette vom Mikrofon bis zum Lautsprecher. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Speicherreserve und Sprachfehler gemeinsam prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Verzeichnen Sie den höchsten belegten GPU-Speicher im gemischten Betrieb, nicht nur direkt nach dem Start. Reserve brauchen auch längere Eingaben, noch nicht abgeschlossene Streams und kurzzeitige Lastspitzen. Laden Sie anschließend bewusst ein Lastprofil, das die angestrebte Zahl paralleler Aufnahmen leicht überschreitet. Eine Warteschlange mit begrenzter Länge ist im Dienst besser messbar als ein Rechner, der beliebig viele Aufgaben annimmt und danach nur noch sehr langsam reagiert."
+    },
+    {
+      "t": "p",
+      "x": "An der gleichen Stelle gehört eine kleine Sprachprobe in den Test. Spielen Sie die gleichen Aufnahmen für jede Präzision ab, lassen Sie schwierige Eigennamen und Zahlen transkribieren und hören Sie sich bei der Ausgabe Pausen, Satzabbrüche und harte Schnitte an. Zyphra nennt einen kleinen Unterschied zwischen BF16 und Q8 bei einer internen Audio-Vorhersagemetrik. Diese Zahl ist kein Hörtest und keine Vergleichszahl für jeden NVFP4-Einsatz. [2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Abbrüchen zählt auch, ob der Dienst die Karte zügig wieder für andere Aufträge frei macht. Messen Sie deshalb getrennt, wie lange eine abgebrochene Anfrage noch Speicher belegt und ob ihre Nachfolgeanfrage erneut warten muss."
+    },
+    {
+      "t": "p",
+      "x": "Die Freigabe lautet am Ende nicht einfach „läuft auf einer GPU“. Schreiben Sie fest, welcher Aufgabenmix, welche Wartezeit und welcher Anteil abgelehnter Anfragen zulässig sind. Eine Variante mit mehr Reserve kann für einen geteilten Dienst die bessere Wahl sein, sofern der Sprachtest sie trägt. Bei wenigen langen Aufträgen kann eine andere Grenze zählen. Für diese Analyse wurde keine Hardwaremessung durchgeführt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ZONOS3-Small: Modellkarte, Betriebsarten und Messwerte",
+      "publisher": "Zyphra / Hugging Face",
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ZONOS3 Small: Aufgaben und Herstellervergleiche",
+      "publisher": "Zyphra",
+      "url": "https://www.zyphra.com/our-work/zonos3-small",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "ZONOS3 Small: Nativer Server und Gerätezuordnung",
+      "publisher": "Zyphra / GitHub",
+      "url": "https://github.com/Zyphra/ZONOS3-Small",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "zonos3-mini-analyse",
+    "inferenz-server-betrieb",
+    "modal-bench-coding-agenten-lasttest-analyse"
+  ]
+}

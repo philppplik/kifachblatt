@@ -1,0 +1,132 @@
+{
+  "slug": "laser-blue-vergleichsbudget-kernelbench-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Laser Blue: Was ein faires KernelBench-Budget ist",
+  "dek": "Fortytwo meldet für Laser Blue starke KernelBench-Werte. Wie Teams die Modi, das Aufwandlimit und eigene Prüfungen beim Vergleich auseinanderhalten.",
+  "published": "2026-12-24T22:37:09+01:00",
+  "modified": "2026-12-24T22:37:09+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Laser Blue",
+    "KernelBench",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "Goal und Standard sind unterschiedliche Benchmarkmodi. [1]",
+    "Der Bestwert einer Grafik ist keine absolute Lösungsquote. [1]",
+    "Korrekte Ergebnisse, Zeit und Geld getrennt erfassen."
+  ],
+  "hero": {
+    "alt": "Ein dunkles Metronom mit doppelt abgebildetem hellem Pendel auf goldgelbem Grund.",
+    "caption": "Das Metronom steht für gleiche Spielregeln bei unterschiedlich langen Läufen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Laser Blue erzielt in Fortytwos KernelBench-Vergleich den höchsten normierten CUDA-Wert im Goal-Modus. Diese Zeile gehört zu einem längeren Optimierungslauf. Für eine faire Abnahme müssen Modelle mit demselben Agenten, derselben Rechenumgebung und demselben Budget antreten. Ergebnisse bei gleichen Token und gleichen Kosten beantworten dabei unterschiedliche Fragen."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Zeilen für dasselbe Modell"
+    },
+    {
+      "t": "p",
+      "x": "Fortytwo stellt Laser Blue als nachtrainiertes Modell auf Basis von DeepSeek V4.1 Flash 1214 vor. Die Launchseite nennt für drei CUDA-Aufgaben einen normierten Wert von 1,00 im Goal-Modus und 0,649 im Standardmodus. Der Wert 1,00 ist der beste Punkt in genau dieser Grafik, nicht hundert Prozent korrekt gelöste Aufgaben. Die Quelle nennt geschätzte mittlere Kosten von 4,61 beziehungsweise 0,67 US-Dollar je Aufgabe. Das sind Herstellerwerte für diese Läufe, keine Preise, die Kunden auf einer Rechnung garantiert bekommen. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Fußnote begrenzt, was sich aus dem Vorsprung ablesen lässt. Der Goal-Modus verwendet einen Rahmen von zwei Millionen Token. Fortytwo ließ Laser Blue und Neon darin mit demselben Agenten und Budget laufen. Andere veröffentlichte Modelle daneben stammen aus dem Standardmodus. Diese Balken dürfen in einer Abnahme nicht als Ergebnisse eines einzigen Versuchs mit gleichen Regeln behandelt werden. SiliconANGLE beschreibt den Unterschied zwischen den Läufen, führt aber keinen eigenen Benchmark aus. [1, 3]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Aufgabe, mehrere Randbedingungen"
+    },
+    {
+      "t": "p",
+      "x": "Beginnen Sie mit einer kleinen Auswahl eigener ML-Kernel, bei denen die richtige Ausgabe überprüfbar ist. Legen Sie Eingabegrößen, Datentypen und Fehlertoleranzen vorher fest. Halten Sie einige Formen verborgen, damit eine Lösung nicht nur auf die günstigste Größe zugeschnitten ist. Das Messgerät muss für alle Kandidaten dasselbe sein: GPU, Bibliotheken, Aufwärmphase, Zahl der Messungen und Vergleichscode. Ein sehr schneller Kernel ohne korrekte Ergebnisse ist in diesem Test ungültig."
+    },
+    {
+      "t": "diagram",
+      "kind": "flow",
+      "title": "Ein Vergleich unter gleichen Regeln",
+      "caption": "Vorschlag zur unabhängigen Abnahme, keine eigenen Resultate.",
+      "steps": [
+        {
+          "title": "Aufgabe einfrieren",
+          "x": "Eingaben, GPU, Referenz und Toleranzen vorab festlegen."
+        },
+        {
+          "title": "Grenze wählen",
+          "x": "Je Vergleich dasselbe Token-, Zeit- oder Geldlimit."
+        },
+        {
+          "title": "Ergebnis prüfen",
+          "x": "Nur korrekte Lösungen messen; Fehlversuche und Aufwand mitführen."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Der Agent bekommt dieselben Werkzeuge. Unterschiede im Zugriff auf Dateien oder Beispielcode dürfen keinen Kandidaten bevorzugen. Speichern Sie Buildfehler und Ergebnisse fehlgeschlagener Varianten. Wer nur den besten Kandidaten pro Aufgabe behält, braucht zusätzlich die Zahl der Versuche und eine Kennzeichnung dafür, wie viele Aufgaben nie ein gültiges Ergebnis geliefert haben. Sonst kann ein Test mit vielen Anläufen bessergestellt aussehen, obwohl ein Team bei kurzen Aufgaben regelmäßig wartet oder manuell eingreifen muss."
+    },
+    {
+      "t": "h2",
+      "x": "Token, Zeit und Geld nicht verrechnen"
+    },
+    {
+      "t": "p",
+      "x": "Wählen Sie vorab die Frage, die der Test beantworten soll. Ein festes Tokenbudget hilft beim Vergleich der Modellleistung unter einer vorgegebenen Textmenge. Es belegt weder dieselbe Laufzeit noch dieselben Dollarkosten. Ein festes Zeitlimit beantwortet, wie viel ein Team bis zum nächsten Arbeitsschritt bekommt, selbst wenn sich die Modelle darin unterschiedlich oft ausprobieren können. Eine feste Geldgrenze beantwortet, welche verwertbare Lösung innerhalb des Budgets entsteht. Das sind drei getrennte Versuche."
+    },
+    {
+      "t": "p",
+      "x": "Für den direkten Vergleich mit dem Basismodell können Sie zunächst denselben Agenten und dasselbe Grenzschema verwenden. Lassen Sie zusätzlich beide Kandidaten einmal mit kurzer und einmal mit längerer Frist antreten. Halten Sie für jede Gruppe gültige Lösungen, Laufzeitvorteil der gültigen Lösungen und Zeit bis zum ersten gültigen Ergebnis fest. Ein Maximalwert zeigt, was in einem günstigen Fall möglich war. Median und Verteilung zeigen eher, womit ein Team rechnen kann."
+    },
+    {
+      "t": "p",
+      "x": "Je nach Aufgabe ist auch die Streuung der Laufzeit entscheidend. Erheben Sie dafür mehrere Messungen derselben fertigen Lösung und für die Suche nach einer Lösung getrennt mehrere vollständige Agentenläufe. Das erste erfasst Schwankungen der GPU-Messung, das zweite die Unterschiede der vom Modell erzeugten Vorschläge. Wenn beide Arten von Wiederholung in einer einzigen Durchschnittszahl landen, bleibt unklar, ob die Messung oder der Lösungsweg instabil war."
+    },
+    {
+      "t": "h2",
+      "x": "Was unabhängig wäre"
+    },
+    {
+      "t": "p",
+      "x": "Die Benchmarkseite erklärt den Rahmen für GPU-Kernel. Das ist die Quelle für die Bewertungsumgebung und keine externe Bestätigung der Fortytwo-Zahlen. Ein unabhängiger Befund müsste Testaufgaben, Einstellungen, Ausschlüsse und Versuche offenlegen und die Ergebnisse ohne Anbietersteuerung prüfen. Bis dahin ist Fortytwos Vergleich ein Anlass, Laser Blue in einen eigenen Test einzubeziehen, kein allgemeines Ranking für jedes Projekt. Für diesen Artikel wurde weder die API aufgerufen noch ein Benchmark ausgeführt. [1, 4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Laser Blue: Anbieterbenchmarks und Versuchsfußnoten",
+      "publisher": "Fortytwo",
+      "url": "https://laser.fortytwo.network",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Fortytwo: Modellkatalog und API-ID",
+      "publisher": "Fortytwo",
+      "url": "https://docs.fortytwo.network/docs/models",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Laser Blue: Bericht zum Start und Unterschiede der Vergleichsmodi",
+      "publisher": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/23/fortytwo-launches-laser-blue-says-it-beats-frontier-models-at-machine-learning-research/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "KernelBench: Aufgaben und Bewertung",
+      "publisher": "KernelBench",
+      "url": "https://kernelbench.com",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "swe-kernel-bench-korrektheit-laufzeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "test-time-compute-reasoning-modelle-analyse"
+  ]
+}
