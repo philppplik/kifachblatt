@@ -1,0 +1,133 @@
+{
+  "slug": "doclayout-mm-rag-pdf-belege-kontextbudget-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "DocLayout-MM-RAG: Wann ein PDF-Beleg vollständig ist",
+  "dek": "DocLayout-MM-RAG Bench trennt Treffer und Antworten. So vergleicht man PDF-Seiten und Textfenster nach vollständigen Belegen und Aufwand.",
+  "published": "2026-12-24T07:41:27+01:00",
+  "modified": "2026-12-24T07:41:27+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DocLayout-MM-RAG",
+    "Dokumenten-RAG",
+    "Belegprüfung"
+  ],
+  "key_takeaways": [
+    "Die Studie prüft Dokumentstruktur, Suche und Antworten getrennt. [1]",
+    "Zehn Seitenbilder und zehn Textfenster entsprechen nicht demselben Kontextbudget. [1]",
+    "Eine richtige Antwort allein belegt keine vollständige Suche. [1]"
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbenes Faltblatt auf blauem Grund.",
+    "caption": "Ein Faltblatt als Symbol für Belege aus getrennten Dokumentbereichen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "DocLayout-MM-RAG Bench trennt die Vollständigkeit der Fundstellen von der Richtigkeit der Antwort. Das ist wichtig, wenn eine Tabelle allein nicht reicht und erst eine Fußnote den Geltungsbereich erklärt. Wer Seitenbilder mit Texthäppchen vergleicht, sollte neben der Trefferzahl auch das Kontextbudget kontrollieren. Zehn Fundstellen können sehr unterschiedlich viel Material enthalten."
+    },
+    {
+      "t": "h2",
+      "x": "Eine richtige Zahl kann falsch belegt sein"
+    },
+    {
+      "t": "p",
+      "x": "Ein Bericht nennt in einer Tabelle die Zahl der betreuten Kunden. Auf der nächsten Seite steht, dass Niederlassungen im Ausland nicht einbezogen wurden. Auf die Frage, ob die Zahl für die ganze Gruppe gilt, ist ein Link zur Tabelle allein kein ausreichender Beleg. Umgekehrt kann das Sprachmodell zufällig richtig antworten, obwohl es die Fußnote nie gesehen hat. An der Antwort allein lässt sich daher schlecht erkennen, ob die Suche nachgebessert werden muss oder ob das Modell den vorhandenen Kontext falsch gelesen hat."
+    },
+    {
+      "t": "p",
+      "x": "Das Team der Queen’s University Belfast untersucht diese Schritte im aktuellen Preprint getrennt: Aufbau der Dokumentstruktur, Suche nach Belegen und Antwort. Für die 1.559 geprüften Frage-Antwort-Fälle aus 80 Berichten gibt es jeweils eine Referenzantwort und mindestens ein markiertes Belegelement. Die Kennungen verweisen etwa auf konkrete Tabellen, Textbereiche oder Abbildungen. Ein Vorläufer führte dieses Schema zunächst an Geschäftsberichten ein. In der neuen Arbeit wird es auf zusätzliche Geschäfts- und Beratungsberichte angewendet. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zehn Treffer wirklich aussagen"
+    },
+    {
+      "t": "p",
+      "x": "Die Prüfung ordnet jeden Treffer den Referenzelementen zu, die er enthält oder abbildet. Ein Seitenbild und ein Textfenster können dadurch gegen dasselbe Soll geprüft werden. SCov@10 fragt, welcher Anteil der gesuchten Belege unter den ersten zehn Treffern liegt. CSR@10 fragt strenger, ob dort alle liegen. Wenn zwei von drei nötigen Stellen auftauchen, zählt das bei der ersten Kennzahl als zwei Drittel, bei der zweiten für diese Frage als unvollständig. Beide Werte beantworten unterschiedliche Fragen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Preprint zeigt das am dichten Qwen3-Retriever: Mit einzelnen Elementen liegt die mittlere Abdeckung bei 37,4 Prozent, mit zusammenhängenden Elementfenstern bei 78,8 Prozent. Vollständig sind die ersten zehn Treffer in 28,7 beziehungsweise 71,0 Prozent der Fälle. Daraus folgt kein Effizienzgewinn. Die Fenster enthalten mehr benachbarten Inhalt. Zehn Fenster, zehn einzelne Elemente und zehn Bilder sind weder dieselbe Textmenge noch dieselbe Rechenlast. MMDocIR unterscheidet ebenfalls zwischen der Suche auf Seiten- und auf Layoutebene. [1, 3]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "max": 100,
+      "title": "Belege unter den ersten zehn Treffern",
+      "labels": [
+        "Einzelelemente",
+        "Elementfenster"
+      ],
+      "series": [
+        {
+          "name": "Mittlere Abdeckung",
+          "values": [
+            37.4,
+            78.8
+          ]
+        },
+        {
+          "name": "Alle Belege",
+          "values": [
+            28.7,
+            71.0
+          ]
+        }
+      ],
+      "alt": "Bei Elementfenstern sind die mittlere Abdeckung und der Anteil vollständig belegter Fälle höher als bei Einzelelementen.",
+      "caption": "Dichter Qwen3-Retriever, Vergleich bei gleicher Trefferzahl. Werte in Prozent. [1]",
+      "unit": " %",
+      "source": "Brown et al., Tabelle 9"
+    },
+    {
+      "t": "h2",
+      "x": "Bei der Abnahme ein zweites Budget festlegen"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Versuch würde ich zuerst aus demselben PDF-Bestand Fragen mit Einzelbeleg, zwei getrennten Belegen und einem Beleg über zwei Seiten auswählen. Die Redaktion oder das Fachteam markiert pro Frage, was wirklich notwendig ist. Dokumentversion, Seitenzahl und Ausschnitt gehören in diese Referenz. Sind zwei Fundstellen austauschbar, werden beide als zulässige Alternativen markiert. Sonst würde der Test ein brauchbares Zitat allein deshalb bestrafen, weil es von einer anderen Seite stammt."
+    },
+    {
+      "t": "p",
+      "x": "Dann laufen zwei Vergleiche. Der erste benutzt dieselbe Anzahl Treffer und zeigt, welche Variante die Belege weiter oben platziert. Der zweite setzt ein gemeinsames Kosten- oder Latenzlimit für Suche und Antwort. Das Limit sollte zum tatsächlichen Betrieb passen. Wenn die Pipeline Text und Seitenbilder verschieden abrechnet, taugt ein selbst geschätzter Umrechnungsfaktor zwischen Bild und Text nicht. Erfassen lassen sich stattdessen etwa gemessene Zeit pro Frage und die vom Anbieter tatsächlich abgerechneten Eingaben. Das sind Vorschläge für eine eigene Abnahme, keine Messungen des Preprints."
+    },
+    {
+      "t": "p",
+      "x": "Zuletzt gehört ein Kontrolllauf mit den richtigen Belegen direkt im Modellkontext dazu. Die Studie kommt mit diesem privilegierten Vergleich auf 92,82 Prozent nach Bewertung durch ein Sprachmodell, nicht auf 100 Prozent. Das Ergebnis ist keine feste Obergrenze und keine unabhängige menschliche Benotung jeder Antwort. Es zeigt, warum das Prüfbuch Antwort, vollständige Belegmenge und den tatsächlich übergebenen Kontext getrennt festhalten sollte. Ein Treffer kann nämlich im Suchprotokoll stehen und vor der Modellanfrage dennoch weggekürzt werden. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Entscheidung für die Praxis",
+      "x": "Vergleiche vollständige Belege und richtige Antworten nebeneinander. Fehlt die Fußnote schon in den Treffern, beginne bei Suche oder Zuschnitt. Fehlt sie erst im Modellkontext, prüfe die Übergabe. Ist sie dort vorhanden und die Antwort trotzdem falsch, liegt der nächste Prüfschritt bei der Antwortgenerierung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DocLayout-MM-RAG Bench: Preprint und Versuchsergebnisse",
+      "publisher": "Brown et al. / arXiv",
+      "url": "https://arxiv.org/html/2612.38955v1",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "DocLayout-MM-RAG: ursprüngliches Layout- und Belegschema",
+      "publisher": "Brown et al. / Queen’s University Belfast",
+      "url": "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/704833242/DocLayout-MM-RAG.pdf",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "MMDocIR: Suche auf Seiten- und Layoutebene",
+      "publisher": "Dong et al. / arXiv",
+      "url": "https://arxiv.org/abs/2501.08828",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "rag-selbst-bauen",
+    "cohere-parse-5-1-tabellenbelege-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

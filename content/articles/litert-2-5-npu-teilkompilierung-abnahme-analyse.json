@@ -1,0 +1,123 @@
+{
+  "slug": "litert-2-5-npu-teilkompilierung-abnahme-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "LiteRT 2.5: Was der strenge NPU-Build prüft",
+  "dek": "LiteRT 2.5 kann Teilkompilierung ablehnen. Wie Teams die neue Prüfung einsetzen und warum auf einen grünen Build noch ein Test auf dem Zielgerät folgt.",
+  "published": "2026-12-24T07:41:27+01:00",
+  "modified": "2026-12-24T07:41:27+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LiteRT",
+    "NPU",
+    "Lokale Inferenz"
+  ],
+  "key_takeaways": [
+    "LiteRT 2.5.0 kann Teilkompilierung im betroffenen Teilgraphen im Build ablehnen. [1, 2]",
+    "Herstellerspezifische Compiler- und Laufzeitbibliotheken liegen in getrennten SDK-Paketen. [1, 2]",
+    "Zielgerät, Kaltstart und erlaubter Ersatzpfad brauchen eigene Tests. [3]"
+  ],
+  "hero": {
+    "alt": "Helle Dominosteine auf goldgelbem Grund, einer schwebt über seiner Lücke.",
+    "caption": "Ein schwebender Stein macht die Lücke in der Kette sichtbar.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "LiteRT 2.5.0 kann beim Kompilieren abbrechen, wenn in einem partitionierten Teilgraphen eine Operation nicht für den Beschleuniger ausgewählt wird. Das hilft, wenn ein Team eine teilweise Ausführung ausdrücklich ausschließen will. Es ersetzt keine Prüfung auf dem Gerät: Treiber, Laufzeitbibliothek, reale Eingaben und erlaubte Ersatzpfade bleiben eigene Punkte auf der Freigabeliste."
+    },
+    {
+      "t": "h2",
+      "x": "Ein erfolgreiches Build sagt nicht, wo alles läuft"
+    },
+    {
+      "t": "p",
+      "x": "Eine App führt auf dem Testtelefon eine lokale Bildanalyse durch. Die Ausgabe stimmt, aber nach einem Wechsel der Laufzeit steigt die Latenz. Ist der Beschleuniger langsamer geworden, hat sich die Eingabe verändert oder verarbeitet jetzt die CPU einen Teil der Operationen? Ein Test, der nur die Ausgabe anschaut, unterscheidet das nicht. Umgekehrt ist eine CPU-Ausführung zulässig, wenn das Team sie vorgesehen hat und die App damit ihr Ziel noch erreicht. Entscheidend ist, dass beide Fälle im Test auseinandergehalten werden."
+    },
+    {
+      "t": "p",
+      "x": "Google nennt in den Dezember-Notizen zu LiteRT 2.5.0 eine neue Option namens reject_partial_compilation. Laut Beschreibung lässt sie die Kompilierung fehlschlagen, wenn innerhalb eines partitionierten Teilgraphen eine Operation nicht ausgewählt bleibt. Das ist eine Bedingung beim Kompilieren, keine Zusicherung für jede Operation einer App. Etwa die Bildvorbereitung oder die Nachbearbeitung von Ergebnissen kann außerhalb des betroffenen Modells liegen. Und ein erfolgreicher strenger Build sagt noch nicht, welche Bibliothek ein ausgeliefertes Gerät wirklich lädt. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Paket, Kompilierung und Gerät getrennt prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt ein Paketwechsel. Google verlagert NPU-Compiler-Plugins und Bibliotheken für die Geräteausführung aus dem zentralen Python-Paket in herstellerspezifische SDK-Pakete. Wer im Build bisher nur ai-edge-litert installiert hat, sollte die benötigten Pakete ausdrücklich in seiner Abhängigkeitsliste führen und nicht darauf vertrauen, dass sie von einem älteren Lauf schon vorhanden sind. Die Python-Pakete verlangen laut Versionshinweisen mindestens Python 3.11. Das betrifft die Bauumgebung, nicht die Android-Version eines späteren Nutzergeräts. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Die NPU-Dokumentation unterscheidet außerdem Vorabkompilierung für bekannte Zielchips und Kompilierung bei der Initialisierung auf dem Endgerät. Nicht jedes Backend unterstützt beide Wege. Für Google Tensor nennt die Anleitung etwa Vorabkompilierung und weist darauf hin, dass die Gerätekompilierung dort noch nicht unterstützt wird. Der Testplan muss deshalb zu dem Weg passen, den das jeweilige Gerät bekommt. Bei Gerätekompilierung misst man den ersten Start getrennt vom Wiederholungsstart. Bei Vorabkompilierung prüft man zusätzlich, ob bei der Installation das für den Zielchip vorgesehene Modellpaket ankommt. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Freigabetest beantworten sollte"
+    },
+    {
+      "t": "diagram",
+      "kind": "flow",
+      "title": "Drei Prüfungen vor der Freigabe",
+      "caption": "Vorschlag für den Rollout einer lokalen Inferenzfunktion.",
+      "steps": [
+        {
+          "title": "Build",
+          "x": "Zielchip und Bibliotheken festhalten; Teilkompilierung ablehnen, wenn sie unzulässig ist."
+        },
+        {
+          "title": "Zielgerät",
+          "x": "Funktion, Beschleuniger und Startzeit getrennt prüfen."
+        },
+        {
+          "title": "Ersatzpfad",
+          "x": "Ohne nutzbare NPU das vorher vereinbarte Verhalten testen."
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Ich würde einen strengen Build aus einer frischen Umgebung pro tatsächlich freigegebenem Ziel aufsetzen. Das Protokoll hält Modellrevision, LiteRT-Version, Herstellersatz, Zielchip und erlaubte Eingabegrößen fest. Ein Abbruch ist hier ein Ergebnis, das untersucht werden muss. Die strikte Prüfung abzuschalten und denselben Build grün zu nennen, würde eine andere Zusage machen. Bei einem absichtlich gemischten Pfad können hingegen genau definierte CPU- oder GPU-Anteile zulässig sein. Die Entscheidung gehört dann in den Testplan, nicht in eine stillschweigend geänderte Standardeinstellung."
+    },
+    {
+      "t": "p",
+      "x": "Danach folgt der Gerätelauf mit derselben Modellrevision. Dokumentiert werden der tatsächlich gewählte Beschleuniger, die fachlich erwartete Ausgabe und getrennte Zeiten für Initialisierung und wiederholte Ausführung. Die Testeingaben bleiben dabei gleich, damit die Läufe vergleichbar sind. Solche Messwerte wären Teil der eigenen Abnahme; sie sind keine Herstellerwerte und wurden für diesen Artikel nicht erhoben. Ist der Pfad für einzelne Teilaufgaben im Protokoll nicht sichtbar, kann die Messung eine Verzögerung zeigen, aber nicht allein beweisen, dass eine Operation auf der CPU lief."
+    },
+    {
+      "t": "p",
+      "x": "Ein weiterer Testfall ist das Gerät ohne nutzbaren NPU-Pfad. Die Dokumentation beschreibt, wie eine App CPU und GPU als Ausweichmöglichkeiten vorgeben kann. Je nach Produkt soll die App dann weiterarbeiten oder die Funktion klar als nicht verfügbar anzeigen. Das erwartete Verhalten legt das Team vorher fest. Ein Test der normalen Ausgabe belegt nicht, dass diese Entscheidung auch im Fehlerfall eingehalten wird. [3]"
+    },
+    {
+      "t": "callout",
+      "title": "Entscheidung für die Praxis",
+      "x": "Fordert das Produkt einen durchgängig beschleunigten Modellpfad, sind ein strenger Build und ein nachvollziehbarer Gerätelauf zwei getrennte Freigabeschritte. Ist ein Ersatzpfad zulässig, bekommt er eigene Leistungsgrenzen. Ein einziges grünes Häkchen für beide Wege lässt offen, welches Verhalten zugesagt wurde."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LiteRT: Dezember-Versionshinweise",
+      "publisher": "Google AI Edge",
+      "url": "https://developers.google.com/edge/litert/releases/litert_dec",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "LiteRT 2.5.0: Release und Paketänderungen",
+      "publisher": "Google AI Edge / GitHub",
+      "url": "https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "LiteRT: NPU-Zielgeräte, Kompilierung und Ausweichpfade",
+      "publisher": "Google AI Edge",
+      "url": "https://developers.google.com/edge/litert/next/npu",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "onnx-runtime-io-binding-kopierzeit-analyse",
+    "llm-betrieb-monitoring",
+    "inferenz-server-betrieb"
+  ]
+}
