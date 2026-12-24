@@ -1,156 +1,156 @@
 {
-  "slug": "drex-max-v2-5-modell-id-alias-analyse",
-  "lang": "de",
-  "section": "praxis",
-  "type": "analysis",
-  "title": "Drex Max v2.5: Welche ID antwortet und was abgerechnet wird",
-  "dek": "Produktseite und Dokumentation nennen verschiedene IDs, drex-latest zeigt auf beide. Wie Teams festhalten, welche Version antwortet und was sie kostet.",
-  "published": "2026-12-24T23:36:13+01:00",
-  "modified": "2026-12-24T23:36:13+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "Drex Max v2.5",
-    "API-Betrieb",
-    "Abrechnung"
-  ],
-  "key_takeaways": [
-    "Die Produktseite nennt drex-max-v2.5, der Modellkatalog der Docs drex-max-v2. [1, 2]",
-    "Abgerechnet wird die Version, die im Feld model der Antwort steht. [5]",
-    "Ein Aufruf hat 262.144 Tokens Budget für den ganzen gepackten Request. [4]"
-  ],
-  "hero": {
-    "alt": "Ein metallener Drehschalter mit Raststufen auf goldgelbem Grund.",
-    "caption": "Der Schalter steht für die Wahl zwischen Alias und fester Version.",
-    "ai_generated": true
+ "slug": "drex-max-v2-5-modell-id-alias-analyse",
+ "lang": "de",
+ "section": "praxis",
+ "type": "analysis",
+ "title": "Drex Max v2.5: Welche ID antwortet und was abgerechnet wird",
+ "dek": "Produktseite und Dokumentation nennen verschiedene IDs, drex-latest zeigt auf beide. Wie Teams festhalten, welche Version antwortet und was sie kostet.",
+ "published": "2026-12-24T23:51:55+01:00",
+ "modified": "2026-12-24T23:51:55+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Drex Max v2.5",
+  "API-Betrieb",
+  "Abrechnung"
+ ],
+ "key_takeaways": [
+  "Die Produktseite nennt drex-max-v2.5, der Modellkatalog der Docs drex-max-v2. [1, 2]",
+  "Abgerechnet wird die Version, die im Feld model der Antwort steht. [5]",
+  "Ein Aufruf hat 262.144 Tokens Budget für den ganzen gepackten Request. [4]"
+ ],
+ "hero": {
+  "alt": "Ein metallener Drehschalter mit Raststufen auf goldgelbem Grund.",
+  "caption": "Der Schalter steht für die Wahl zwischen Alias und fester Version.",
+  "ai_generated": true
+ },
+ "body": [
+  {
+   "t": "callout",
+   "title": "Kurzantwort",
+   "x": "Wer drex-latest sendet, erfährt erst aus der Antwort, welche Version geantwortet hat, und zahlt deren Preis. Die Dokumentation führt im Modellkatalog weiter drex-max-v2, die Produktseite nennt drex-max-v2.5. Das Feld model aus jeder Antwort gehört deshalb ins Protokoll. Wer den Versionsbezeichner fest einträgt, behält die Version, die er getestet hat."
   },
-  "body": [
+  {
+   "t": "h2",
+   "x": "Zwei Angaben für ein Modell"
+  },
+  {
+   "t": "p",
+   "x": "Die Produktseite von Nace nennt für Drex Max v2.5 die API-ID drex-max-v2.5 und schreibt, dass drex-latest ebenfalls darauf zeigt. Dort stehen auch die Grenzen des Aufrufs: bis zu acht Bilder je Anfrage, 0,035 USD je einer Million Eingabetokens, keine Abrechnung der Ausgabe und der Hinweis, dass das Modell noch nicht auf OpenRouter liegt [1]."
+  },
+  {
+   "t": "p",
+   "x": "Dieselbe ID trägt eine zweite Variante. Die Modellseite führt Drex for Finance unter drex-max-v2.5 und nennt 77,3 Punkte auf einem eigenen Finanzindex über 48 zurückgehaltene Testsätze [6]. Ein Protokolleintrag mit dieser ID belegt also nicht, welcher der beiden Dienste geantwortet hat."
+  },
+  {
+   "t": "p",
+   "x": "Die Modelldokumentation zeigt in ihrer Tabelle dagegen nur Drex Max v2 mit der ID drex-max-v2, veröffentlicht am 11. Dezember 2026, zum gleichen Preis und mit dem Hinweis drex-latest in der letzten Spalte [2]. Auch das Beispiel im Schnellstart sendet drex-latest und zeigt eine Antwort, in deren Feld model drex-max-v2 steht [3]. Wer die Dokumentation liest, hat damit zwei verschiedene Erwartungen an dieselbe Anfrage."
+  },
+  {
+   "t": "h2",
+   "x": "Was die Antwort festlegt"
+  },
+  {
+   "t": "p",
+   "x": "Abgerechnet wird nach der Version, die in der Antwort im Feld model steht [5]. Laut Dokumentation wechselt der Alias drex-latest an einem vorab angekündigten Termin, und mit ihm können Version und Preis sich ändern. Ein fest eingetragener Versionsbezeichner bleibt dagegen, bis der Code geändert wird [2]. Für stille Änderungen im Betrieb ist das der entscheidende Unterschied."
+  },
+  {
+   "t": "p",
+   "x": "Zurückgezogene IDs werden weiter angenommen und von der neueren Version beantwortet. Die Antwort meldet dann die neuere Version, während die Nutzungsübersicht den alten Namen und Preis behält [2]. Der Alias nacedm-latest wird wie drex-latest behandelt [2]."
+  },
+  {
+   "t": "diagram",
+   "kind": "flow",
+   "title": "Drei Stellen für die Versionsprüfung",
+   "caption": "Vorschlag für den Betrieb, keine gemessenen Werte.",
+   "steps": [
     {
-      "t": "callout",
-      "title": "Kurzantwort",
-      "x": "Wer drex-latest sendet, erfährt erst aus der Antwort, welche Version geantwortet hat, und zahlt deren Preis. Die Dokumentation führt im Modellkatalog weiter drex-max-v2, die Produktseite nennt drex-max-v2.5. Das Feld model aus jeder Antwort gehört deshalb ins Protokoll. Wer den Versionsbezeichner fest einträgt, behält die Version, die er getestet hat."
+     "title": "Anfrage",
+     "x": "Feste Version senden oder Alias bewusst wählen und den nächsten Alias-Termin notieren."
     },
     {
-      "t": "h2",
-      "x": "Zwei Angaben für ein Modell"
+     "title": "Antwort",
+     "x": "Feld model und usage.input_tokens aus jeder Antwort speichern."
     },
     {
-      "t": "p",
-      "x": "Die Produktseite von Nace nennt für Drex Max v2.5 die API-ID drex-max-v2.5 und schreibt, dass drex-latest ebenfalls darauf zeigt. Dort stehen auch die Grenzen des Aufrufs: bis zu acht Bilder je Anfrage, 0,035 USD je einer Million Eingabetokens, keine Abrechnung der Ausgabe und der Hinweis, dass das Modell noch nicht auf OpenRouter liegt [1]."
-    },
-    {
-      "t": "p",
-      "x": "Dieselbe ID trägt eine zweite Variante. Die Modellseite führt Drex for Finance unter drex-max-v2.5 und nennt 77,3 Punkte auf einem eigenen Finanzindex über 48 zurückgehaltene Testsätze [6]. Ein Protokolleintrag mit dieser ID belegt also nicht, welcher der beiden Dienste geantwortet hat."
-    },
-    {
-      "t": "p",
-      "x": "Die Modelldokumentation zeigt in ihrer Tabelle dagegen nur Drex Max v2 mit der ID drex-max-v2, veröffentlicht am 11. Dezember 2026, zum gleichen Preis und mit dem Hinweis drex-latest in der letzten Spalte [2]. Auch das Beispiel im Schnellstart sendet drex-latest und zeigt eine Antwort, in deren Feld model drex-max-v2 steht [3]. Wer die Dokumentation liest, hat damit zwei verschiedene Erwartungen an dieselbe Anfrage."
-    },
-    {
-      "t": "h2",
-      "x": "Was die Antwort festlegt"
-    },
-    {
-      "t": "p",
-      "x": "Abgerechnet wird nach der Version, die in der Antwort im Feld model steht [5]. Laut Dokumentation wechselt der Alias drex-latest an einem vorab angekündigten Termin, und mit ihm können Version und Preis sich ändern. Ein fest eingetragener Versionsbezeichner bleibt dagegen, bis der Code geändert wird [2]. Für stille Änderungen im Betrieb ist das der entscheidende Unterschied."
-    },
-    {
-      "t": "p",
-      "x": "Zurückgezogene IDs werden weiter angenommen und von der neueren Version beantwortet. Die Antwort meldet dann die neuere Version, während die Nutzungsübersicht den alten Namen und Preis behält [2]. Der Alias nacedm-latest wird wie drex-latest behandelt [2]."
-    },
-    {
-      "t": "diagram",
-      "kind": "flow",
-      "title": "Drei Stellen für die Versionsprüfung",
-      "caption": "Vorschlag für den Betrieb, keine gemessenen Werte.",
-      "steps": [
-        {
-          "title": "Anfrage",
-          "x": "Feste Version senden oder Alias bewusst wählen und den nächsten Alias-Termin notieren."
-        },
-        {
-          "title": "Antwort",
-          "x": "Feld model und usage.input_tokens aus jeder Antwort speichern."
-        },
-        {
-          "title": "Abrechnung",
-          "x": "Preis der antwortenden Version gegen die Nutzungsübersicht prüfen."
-        }
-      ]
-    },
-    {
-      "t": "h2",
-      "x": "Grenzen eines Aufrufs"
-    },
-    {
-      "t": "p",
-      "x": "Ein Aufruf hat ein gemeinsames Budget: 262.144 Tokens für den ganzen gepackten Request, also Zustand, alle Fragen mit ihren Optionen, Bilder und Formatierung zusammen [4]. Dazu kommen 512 Fragen je Anfrage und ein serialisierter Body von höchstens 4.194.304 Bytes [4]. Ein Bild zählt als kurze Referenz, wenn es vorher hochgeladen wurde, und als vollständiger Base64-Text, wenn es inline mitgeht. Das entscheidet mit über die Grenze, und Bild-Tokens zählen als Eingabetokens [4, 5]."
-    },
-    {
-      "t": "p",
-      "x": "Der Dienst nimmt komprimierte Bodies in zstd, gzip oder deflate an, aber kein brotli: Eine Anfrage mit br beantwortet die Plattform vor dem Modell mit 415 [4]. Nach 90 Sekunden ohne Antwort endet der Aufruf mit 529 und der Bitte, es kurz später erneut zu versuchen [4]."
-    },
-    {
-      "t": "h2",
-      "x": "Was nichts kostet und was blockiert"
-    },
-    {
-      "t": "p",
-      "x": "Nur eine Antwort mit Status 200 wird belastet. Fehler mit 401, 402, 422, 429, 500, 503 oder 529 kosten nichts, und eine wiederholte Abbuchung zum selben request_id wird verhindert [5]. Vor dem Aufruf reserviert der Dienst jedoch den möglichen Höchstbetrag. Ein Konto, das diese Obergrenze nicht deckt, bekommt 402, auch wenn die tatsächlichen Kosten gepasst hätten [5]."
-    },
-    {
-      "t": "p",
-      "x": "Ein unbekannter oder für den Schlüssel nicht freigegebener Modellname endet mit 422, und die Fehlermeldung schlägt aktive IDs vor [2]. Welche IDs und welchen Alias ein Schlüssel sieht, sagt GET /v1/models mit dem Feld alias_for [2]. Die Ratenlimits liegen bei 120 Anfragen pro Minute und 8 gleichzeitigen Anfragen im kostenlosen Tarif, bei 1.200 und 16 im bezahlten [4]. Sie gelten je Konto, alle Schlüssel eines Kontos teilen sich dieselbe Grenze [4]."
-    },
-    {
-      "t": "h2",
-      "x": "Einordnung"
-    },
-    {
-      "t": "p",
-      "x": "Vor dem ersten Aufruf lohnt ein Blick in die Preisliste: Das Startguthaben von 5 USD reicht rechnerisch für 142.857.142 Eingabetokens zum genannten Preis [5]. Für die Abnahme zählt weniger diese Zahl als die Frage, ob die Antwort die erwartete Version nennt. Wer den Versionsbezeichner fest einträgt, das Feld model protokolliert und die Eingabetokens je Aufgabe mitzählt, merkt einen Wechsel, bevor die Rechnung ihn zeigt. Am Ende zählt für die Rechnung nur usage.input_tokens mal den Preis der antwortenden Version, nicht die Zahl der Fragen [5]."
+     "title": "Abrechnung",
+     "x": "Preis der antwortenden Version gegen die Nutzungsübersicht prüfen."
     }
-  ],
-  "sources": [
-    {
-      "title": "Nace.AI: Drex Max für Browser-Aufgaben, Bildwerte und API-ID",
-      "publisher": "Nace.AI",
-      "url": "https://www.nace.ai/drex/browser-use",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Nace Drex Docs: Modellkatalog, Alias und Fehlermeldungen",
-      "publisher": "Nace.AI",
-      "url": "https://console.nace.ai/docs/drex/reference/models",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Nace Drex Docs: Drex API mit Beispielantwort",
-      "publisher": "Nace.AI",
-      "url": "https://console.nace.ai/docs/drex",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Nace Drex Docs: Limits je Anfrage und Ratenlimits",
-      "publisher": "Nace.AI",
-      "url": "https://console.nace.ai/docs/drex/reference/limits",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Nace Drex Docs: Abrechnung, Reservierung und Startguthaben",
-      "publisher": "Nace.AI",
-      "url": "https://console.nace.ai/docs/drex/reference/pricing",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Nace.AI: Drex-Modellfamilie, eigene Benchmarktabelle und offene Gewichte",
-      "publisher": "Nace.AI",
-      "url": "https://www.nace.ai/drex",
-      "accessed": "2026-12-24"
-    }
-  ],
-  "related": [
-    "api-preise-vergleichen",
-    "inferenz-server-betrieb",
-    "llm-betrieb-monitoring"
-  ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Grenzen eines Aufrufs"
+  },
+  {
+   "t": "p",
+   "x": "Ein Aufruf hat ein gemeinsames Budget: 262.144 Tokens für den ganzen gepackten Request, also Zustand, alle Fragen mit ihren Optionen, Bilder und Formatierung zusammen [4]. Dazu kommen 512 Fragen je Anfrage und ein serialisierter Body von höchstens 4.194.304 Bytes [4]. Ein Bild zählt als kurze Referenz, wenn es vorher hochgeladen wurde, und als vollständiger Base64-Text, wenn es inline mitgeht. Das entscheidet mit über die Grenze, und Bild-Tokens zählen als Eingabetokens [4, 5]."
+  },
+  {
+   "t": "p",
+   "x": "Der Dienst nimmt komprimierte Bodies in zstd, gzip oder deflate an, aber kein brotli: Eine Anfrage mit br beantwortet die Plattform vor dem Modell mit 415 [4]. Nach 90 Sekunden ohne Antwort endet der Aufruf mit 529 und der Bitte, es kurz später erneut zu versuchen [4]."
+  },
+  {
+   "t": "h2",
+   "x": "Was nichts kostet und was blockiert"
+  },
+  {
+   "t": "p",
+   "x": "Nur eine Antwort mit Status 200 wird belastet. Fehler mit 401, 402, 422, 429, 500, 503 oder 529 kosten nichts, und eine wiederholte Abbuchung zum selben request_id wird verhindert [5]. Vor dem Aufruf reserviert der Dienst jedoch den möglichen Höchstbetrag. Ein Konto, das diese Obergrenze nicht deckt, bekommt 402, auch wenn die tatsächlichen Kosten gepasst hätten [5]."
+  },
+  {
+   "t": "p",
+   "x": "Ein unbekannter oder für den Schlüssel nicht freigegebener Modellname endet mit 422, und die Fehlermeldung schlägt aktive IDs vor [2]. Welche IDs und welchen Alias ein Schlüssel sieht, sagt GET /v1/models mit dem Feld alias_for [2]. Die Ratenlimits liegen bei 120 Anfragen pro Minute und 8 gleichzeitigen Anfragen im kostenlosen Tarif, bei 1.200 und 16 im bezahlten [4]. Sie gelten je Konto, alle Schlüssel eines Kontos teilen sich dieselbe Grenze [4]."
+  },
+  {
+   "t": "h2",
+   "x": "Einordnung"
+  },
+  {
+   "t": "p",
+   "x": "Vor dem ersten Aufruf lohnt ein Blick in die Preisliste: Das Startguthaben von 5 USD reicht rechnerisch für 142.857.142 Eingabetokens zum genannten Preis [5]. Für die Abnahme zählt weniger diese Zahl als die Frage, ob die Antwort die erwartete Version nennt. Wer den Versionsbezeichner fest einträgt, das Feld model protokolliert und die Eingabetokens je Aufgabe mitzählt, merkt einen Wechsel, bevor die Rechnung ihn zeigt. Am Ende zählt für die Rechnung nur usage.input_tokens mal den Preis der antwortenden Version, nicht die Zahl der Fragen [5]."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Nace.AI: Drex Max für Browser-Aufgaben, Bildwerte und API-ID",
+   "publisher": "Nace.AI",
+   "url": "https://www.nace.ai/drex/browser-use",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace Drex Docs: Modellkatalog, Alias und Fehlermeldungen",
+   "publisher": "Nace.AI",
+   "url": "https://console.nace.ai/docs/drex/reference/models",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace Drex Docs: Drex API mit Beispielantwort",
+   "publisher": "Nace.AI",
+   "url": "https://console.nace.ai/docs/drex",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace Drex Docs: Limits je Anfrage und Ratenlimits",
+   "publisher": "Nace.AI",
+   "url": "https://console.nace.ai/docs/drex/reference/limits",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace Drex Docs: Abrechnung, Reservierung und Startguthaben",
+   "publisher": "Nace.AI",
+   "url": "https://console.nace.ai/docs/drex/reference/pricing",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace.AI: Drex-Modellfamilie, eigene Benchmarktabelle und offene Gewichte",
+   "publisher": "Nace.AI",
+   "url": "https://www.nace.ai/drex",
+   "accessed": "2026-12-24"
+  }
+ ],
+ "related": [
+  "api-preise-vergleichen",
+  "inferenz-server-betrieb",
+  "llm-betrieb-monitoring"
+ ]
 }
