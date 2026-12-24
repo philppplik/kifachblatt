@@ -1,0 +1,155 @@
+{
+  "slug": "tencent-hy41-flash-inferenz-kosten-speicher-analyse",
+  "lang": "de",
+  "type": "analysis",
+  "title": "Hy4.1 flash im Betrieb: Speicher, API-Kosten und Lizenz",
+  "dek": "Zwei frei abrufbare Checkpoints und eine gehostete API öffnen unterschiedliche Betriebswege. Ein brauchbarer Vergleich rechnet pro bestandener Aufgabe.",
+  "published": "2026-12-24T06:35:19+01:00",
+  "modified": "2026-12-24T06:35:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Hy4.1 flash",
+    "Modellbetrieb"
+  ],
+  "key_takeaways": [
+    "Die 132 Safetensors-Dateien je Variante ergeben 410,28 GiB für BF16 und 200,60 GiB für INT4. [2][3]",
+    "SGLangs Messungen zeigen, dass Einzellatenz und Gesamtdurchsatz auf derselben Hardware unterschiedlich reagieren können. [4]",
+    "Ein Vergleich von Selbstbetrieb und API muss Kosten, Qualität und den konkreten Zugriffsweg gemeinsam erfassen. [4][5][6]"
+  ],
+  "hero": {
+    "alt": "Zwei unterschiedlich lange Balken stehen für die Gewichtsdateien in BF16 und INT4.",
+    "caption": "Redaktionelle Grafik zu Tencent Hy4.1 flash.",
+    "ai_generated": false,
+    "credit": "KI Fachblatt"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Dateigrösse, Gewichte im Speicher und Kontext sauber trennen"
+    },
+    {
+      "t": "p",
+      "x": "Tencent nennt 220 Milliarden Parameter insgesamt, darunter rund 64 Milliarden Engram-Parameter, und 12 Milliarden aktive Parameter pro Token. Eine Aktivierungszahl ist kein Mass für die Dateigrösse oder für den beim Start reservierten Speicher. Beim Selbstbetrieb braucht man neben Gewichten im Modellserver Platz für den Kontextcache und den Laufzeitpuffer. Ein Ausbau des Kontextlimits kann den verfügbaren Durchsatz verändern, auch wenn die heruntergeladenen Dateien gleich bleiben. [1][4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dateibäume weisen je 132 Safetensors-Dateien aus. Die Bytegrössen ergeben 440.533.923.580 Byte für BF16 und 215.391.813.524 Byte für INT4. Das entspricht 410,28 und 200,60 GiB. Die Summe schliesst Hilfsdateien aus. Sie lässt sich gut für die Download- und Ablageplanung verwenden. Methodisch wäre es falsch, daraus den Speicher pro GPU abzuleiten: Dafür kommt es auf Quantisierung, Aufteilung und Laufzeit an. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Beispiel, warum zwei Latenzzahlen nötig sind"
+    },
+    {
+      "t": "table",
+      "head": [
+        "SGLang, 4 × B300",
+        "1 Anfrage, Token/s",
+        "8 Anfragen, gesamt Token/s"
+      ],
+      "rows": [
+        [
+          "INT4 Balanced",
+          "91,55",
+          "333,24"
+        ],
+        [
+          "INT4 Low-Latency mit DFly",
+          "97,00",
+          "298,84"
+        ]
+      ],
+      "caption": "Quelle und Messaufbau: SGLang, acht technische Prompts, Ausgabegrenze 256 Token, Temperatur 0; kein eigener Test. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Für dieses Setup steigt die Rate im Einzelfall um knapp 6 Prozent, der Gesamtdurchsatz bei acht Anfragen fällt um rund 10 Prozent. Das sind Rechnungen aus den angegebenen Messwerten, keine Vorhersage für andere GPUs oder einen anderen Arbeitsmix. SGLang nennt zudem einen anderen INT4-Kernelpfad auf B300 als auf H200. Ein Modellname und die Bezeichnung INT4 reichen nicht aus, um zwei Umgebungen gleichzusetzen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "In einem Betriebspilot sollten die Messpunkte zum Einsatz passen. Ein interaktiver Assistent braucht eine akzeptable Zeit bis zur ersten Ausgabe und niedrige Latenz am oberen Rand der Verteilung. Ein Stapelimport darf sich etwas länger anstellen, sollte aber in der Summe viele brauchbare Ergebnisse pro Stunde liefern. Melden Sie Cache-Treffer und Fehlschläge getrennt, damit ein zufällig gut vorbereiteter Test nicht als Dauerleistung gilt."
+    },
+    {
+      "t": "h2",
+      "x": "Rechenmodell: Kosten pro brauchbarem Ergebnis"
+    },
+    {
+      "t": "p",
+      "x": "OpenRouter zeigte für den von Tencent Cloud bedienten Endpunkt rabattiert 0,035 US-Dollar für die Eingabe, 0,1405 für die Ausgabe und 0,0015 für Cache-Lesen, jeweils pro Million Token. Zum Vergleich: 100.000 normale Eingabetoken plus 10.000 Ausgabetoken ergeben in dieser Momentaufnahme 0,004905 US-Dollar. Auf diese Beispielanfrage kommen keine angenommenen Cache-Treffer oder weiteren Gebühren. Eine Rechnung für eine Anwendung muss auch abgebrochene Versuche, Wiederholungen und Kosten der Prüfung enthalten. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Selbstbetrieb gehören GPU-Zeit, Leerlauf, Speicher, Betrieb und Betreuung in den Zähler. In beiden Fällen gehören nur Aufträge mit abgenommenem Ergebnis in den Nenner. Messen Sie für jeden unveränderten Prüfauftrag, ob alle Pflichtkriterien erfüllt sind. Damit kann eine schnellere Variante mit zu vielen Formfehlern teurer pro brauchbarem Ergebnis sein als eine langsamere. Führen Sie mehrere Laststufen, statt einen festen Auslastungsgrad zu unterstellen."
+    },
+    {
+      "t": "h2",
+      "x": "Vor dem Pilot den Zugriffsweg festlegen"
+    },
+    {
+      "t": "p",
+      "x": "Der Lizenztext behandelt die interne Nutzung unter Bedingungen anders als den allgemeinen Fernzugriff auf das Modell durch Dritte. Für ein unter die Definition fallendes MaaS-Geschäft nennt Abschnitt 10.2 zwei alternative Schwellen und eine gesonderte schriftliche Lizenz. Beim Einsatz für Kunden sollten deshalb Zugriff, Betreiber, Empfänger der Ausgaben und die Lizenzprüfung feststehen, bevor Hardware oder ein öffentlicher Endpunkt eingeplant werden. [6]"
+    },
+    {
+      "t": "p",
+      "x": "Ein guter Pilot beantwortet drei getrennte Fragen: Passt das Modell in das tatsächliche Speicherbudget? Liefert es bei erwarteter Last die vereinbarte Qualität? Ist genau der geplante Betrieb durch den Lizenztext und die eigenen Anforderungen an Datenflüsse gedeckt? Keine davon lässt sich allein aus dem Download-Link oder dem Angebotspreis beantworten."
+    },
+    {
+      "t": "p",
+      "x": "Zum Nachschlagen: Modellporträt mit Gewichten, Lizenz und Betriebsgrenzen. [7]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hy4.1 flash: Modellbeschreibung und Messwerte",
+      "publisher": "Tencent",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Dateiliste der BF16-Gewichte",
+      "publisher": "Tencent auf Hugging Face",
+      "url": "https://huggingface.co/api/models/tencent/Hy4.1-flash/tree/main",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Dateiliste der INT4-Gewichte",
+      "publisher": "Tencent auf Hugging Face",
+      "url": "https://huggingface.co/api/models/tencent/Hy4.1-flash-INT4/tree/main",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hy4.1 flash: Betrieb, Messaufbau und Hardware",
+      "publisher": "SGLang",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.1-flash",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Tencent Hy4.1 flash: Endpunkt und Preise",
+      "publisher": "OpenRouter",
+      "url": "https://openrouter.ai/tencent/hy4.1-flash",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Tencent Hy License, Version 1.0",
+      "publisher": "Tencent auf Hugging Face",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash/raw/main/LICENSE",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Modellporträt: Hy4.1 flash",
+      "url": "https://kifachblatt.de/ki-modelle/hy41-flash",
+      "publisher": "KI Fachblatt",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist der OpenRouter-Preis ein belastbarer Dauerpreis?",
+      "a": "Nein. Er wurde am 24. Dezember als rabattierte Preisangabe gelesen. Eine eigene Abrechnung und die Gültigkeitsdauer der Aktion wurden nicht verifiziert. [5]"
+    }
+  ],
+  "section": "praxis",
+  "meta": "Zwei frei abrufbare Checkpoints und eine gehostete API öffnen unterschiedliche Betriebswege. Ein brauchbarer Vergleich rechnet pro bestandener Aufgabe.",
+  "short_answer": "Die 132 Safetensors-Dateien je Variante ergeben 410,28 GiB für BF16 und 200,60 GiB für INT4.",
+  "related": []
+}
