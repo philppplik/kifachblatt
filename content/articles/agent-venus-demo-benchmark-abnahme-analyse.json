@@ -1,0 +1,113 @@
+{
+  "slug": "agent-venus-demo-benchmark-abnahme-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Agent-Venus: Warum eine Demo kein bestandener Test ist",
+  "dek": "InclusionAI spielt Agent-Venus mit skriptbasierten Demos vor. Wie Teams die Anbieterbenchmarks einordnen und eine eigene Abnahme mit Prüffällen aufsetzen.",
+  "published": "2026-12-24T04:42:57+01:00",
+  "modified": "2026-12-24T04:42:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agent-Venus",
+    "Agenten-Evals",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "Die Projektdemos enthalten keine aufgezeichneten Modellläufe. [1]",
+    "Der Vergleich läuft für jede Variante gegen ihre eigene Modellbasis. [1, 2]",
+    "Eine eigene Abnahme braucht ein prüfbares Soll und feste Bedingungen."
+  ],
+  "hero": {
+    "alt": "Ein heller Kartenleser auf blauem Grund mit versetzter Kartenfläche.",
+    "caption": "Ein sichtbarer Ablauf ersetzt keinen dokumentierten Testlauf.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Die Projektseite von Agent-Venus trennt nachgestellte Demos von gemessenen Benchmark-Läufen. Für einen Modellvergleich eignen sich die gleich aufgebauten Tests gegen die jeweilige Basis besser als die Demos. Doch auch ein fairer Anbieterbenchmark belegt nicht, dass ein Assistent im eigenen Ablauf die richtige Datei verwendet oder das vereinbarte Ergebnis liefert. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Nicht alles auf der Projektseite ist ein Testlauf"
+    },
+    {
+      "t": "p",
+      "x": "InclusionAI stellt die beiden Agent-Venus-Varianten mit Beispielen und Messwerten vor. Die Beispiele zeigen unter anderem die Darstellung einer Oberfläche und den Ablauf einer Modellentscheidung. Die Projektseite erklärt ausdrücklich, dass diese Vorführungen skriptbasiert sind. Oberfläche, Werkzeugaufrufe und Antworten wurden für die Seite erstellt; sie zeigen keine aufgezeichneten Modellläufe. Eine Demo kann dabei helfen, einen Ablauf zu verstehen. Ob das Modell denselben Ablauf selbst beherrscht, ist eine andere Frage. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das macht einen Unterschied für Beschaffung und Qualitätssicherung. Aus einer sorgfältig inszenierten Abfolge kann ein Team gute Prüffälle übernehmen: etwa ob die fertige Tabelle aus der vorgesehenen Eingabedatei stammt. Es sollte die Vorführung aber nicht als bereits bestandenen Test übernehmen. Wer Ergebnisse nebeneinanderlegt, kann in einer eigenen Spalte kenntlich machen, ob ein Fall nur beschrieben, vom Hersteller ausgeführt oder intern tatsächlich wiederholt wurde."
+    },
+    {
+      "t": "h2",
+      "x": "Vergleichen, was unter gleichen Bedingungen lief"
+    },
+    {
+      "t": "p",
+      "x": "Für beide Agent-Venus-Varianten veröffentlicht InclusionAI zusätzlich eine Auswertung gegen ihre jeweilige Modellbasis mit derselben Testumgebung. Für 125BA6B berichtet das Team bessere Werte in allen 16 verglichenen Tests; für 35BA3B Verbesserungen in 15 und einen Gleichstand. Das sind Ergebnisse im Testaufbau der Autoren. Die Vergleichspaare sind verschieden: 125BA6B und 35BA3B gehen laut Hersteller von unterschiedlichen Qwen-Modellen aus. Die Zahl verbesserter Tests sagt deshalb nicht, wie groß allein der Effekt eines Größenwechsels unter identischen Bedingungen wäre. [1, 2, 3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite nennt außerdem Fälle, in denen bei höherem Score weniger Ausgabetokens anfielen. Das sind zwei berichtete Messgrößen unter diesem Aufbau, keine Zeitmessung auf der Hardware des Lesers. Ein eigener Vergleich sollte Ausgabetokens, Antwortzeit und erfolgreiche Aufgaben getrennt festhalten. Kürzere Antworten sind nur dann ein Gewinn, wenn das benötigte Ergebnis noch vollständig ist. Wer dabei das Zeitlimit oder die erlaubten Werkzeuge ändert, verändert mehr als das Modell und sollte die Ergebnisse nicht als reinen Modellvergleich berichten. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein kleiner Test mit überprüfbarem Ergebnis"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann beiden Varianten dieselben anonymisierten Eingabedateien geben und eine Prüftabelle mit vorab festgelegten Feldern anfordern. Die Quellen für jede übernommene Zahl sollten nachprüfbar sein. Geben Sie zusätzlich eine Datei ohne die verlangte Information mit. Eine als unbekannt gekennzeichnete Zelle ist in diesem Fall besser als eine plausibel erfundene Zahl. Für jeden Lauf lässt sich prüfen, ob eine Tabelle entstand, ob sie die richtigen Dateien nutzte und ob die Werte darin stimmen."
+    },
+    {
+      "t": "p",
+      "x": "Variieren Sie danach die Schwierigkeit, ohne die Regeln zu ändern. Eine Datei mit eindeutig beschrifteten Spalten prüft etwas anderes als mehrere Fassungen eines Dokuments. Lassen Sie dieselben Aufgaben mehrmals mit denselben Freigaben laufen. Halten Sie falsche Dateiwahl und falsche Extraktion getrennt fest. Für die Auswertung kann eine Stichprobe neben dem Durchschnitt stehen: Gerade bei seltenen, aber wichtigen Fehlern erklärt ein konkretes Beispiel, warum die durchschnittliche Trefferquote für eine Freigabe nicht genügt."
+    },
+    {
+      "t": "p",
+      "x": "Dokumentieren Sie auch, wenn ein Lauf wegen des gesetzten Zeitlimits endet. In der Zusammenfassung kann er als nicht abgeschlossen stehen, statt still aus dem Vergleich zu fallen. Wiederholungen sind nützlich, wenn sie das gleiche Kriterium prüfen. Ändert das Team das gewünschte Ausgabeformat, beginnt eine neue Vergleichsreihe. So lässt sich später erklären, ob ein besserer Wert auf das Modell oder auf den anders formulierten Auftrag zurückgeht."
+    },
+    {
+      "t": "p",
+      "x": "Für die nächste Runde lohnt sich ein Vermerk zu Aufgaben, die beide Varianten falsch beantworten. Ein gemeinsamer Fehler kann auf den Aufbau, die Eingabedatei oder auf eine Grenze beider Modelle hindeuten. Er ist kein Grund, ihn aus der Ergebnisliste zu entfernen."
+    },
+    {
+      "t": "callout",
+      "title": "Messung vor Freigabe",
+      "x": "Behandeln Sie die Projektdemo als Beispiel und den Anbieterbenchmark als Ausgangspunkt. Die eigene Freigabe sollte an Unterlagen und Ergebnisse gebunden sein, die sich stichprobenartig kontrollieren lassen. Wir haben keinen eigenen Modelllauf durchgeführt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agent-Venus: Projekt und Versuchsanordnung",
+      "publisher": "InclusionAI",
+      "url": "https://www.inclusion-ai.org/Agent-Venus/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Agent-Venus: Testprotokoll und Auswertung",
+      "publisher": "InclusionAI",
+      "url": "https://github.com/inclusionAI/Agent-Venus",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Agent-Venus-125BA6B: Modellkarte",
+      "publisher": "InclusionAI",
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Agent-Venus-35BA3B: Modellkarte",
+      "publisher": "InclusionAI",
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "related": [
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren",
+    "evidencequest-webagenten-benchmark-analyse"
+  ]
+}
