@@ -1,0 +1,159 @@
+{
+  "slug": "llava-onevision-2-5-benchmark-vergleich-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "LLaVA-OneVision-2.5: Was 22 von 23 Benchmarks tragen",
+  "dek": "Die Autoren melden Siege gegen Qwen3.5-9B bei Videobenchmarks und deutlich weniger visuelle Token. Was der Vergleich misst und was offen bleibt.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA-OneVision",
+    "Multimodal",
+    "Benchmark-Methodik",
+    "Videoverständnis"
+  ],
+  "key_takeaways": [
+    "Der Hauptvergleich misst Tokenisierung, nicht Gesamtqualität. [2]",
+    "Auf 10 Benchmarks gleichauf bei 2,3- bis 24,1-fach weniger Token. [2]",
+    "Alle Werte sind Eigenmessungen der Autoren. [2]"
+  ],
+  "hero": {
+    "alt": "Eine messingfarbene Stoppuhr mit leerem Zifferblatt vor goldgelbem Grund, körnig im Risodruck.",
+    "caption": "Die Uhr steht für die Verzögerung, die das Verfahren verkleinert.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Die Autoren melden für das 9B-Modell Siege auf 22 von 23 Offline-Videobenchmarks gegen Qwen3.5-9B mit gleichmäßiger Bildabtastung, dazu 72,0 Punkte auf OVO-Bench und 61,4 statt 40,0 auf RefSpatial-Bench. Alle Werte sind Eigenmessungen der Autoren; eine unabhängige Prüfung liegt nicht vor. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was genau verglichen wird"
+    },
+    {
+      "t": "p",
+      "x": "Der Hauptvergleich stellt nicht zwei Modelle gegenüber, sondern zwei Arten der Bildabtastung: die Adaptive Peak-Canvas gegen gleichmäßig gezogene Einzelbilder. Damit misst der Befund zuerst den Beitrag der Tokenisierung, nicht die Gesamtqualität der Modelle. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auf zehn Benchmarks erreicht oder übertrifft das 9B-Modell den besten Wert von Qwen3.5-9B, bei 2,3- bis 24,1-fach weniger visuellen Token. Das ist die stärkere Aussage: gleiche oder bessere Werte mit deutlich kleinerem Budget. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "22 von 23 Offline-Videobenchmarks gegen Qwen3.5-9B mit gleichmäßiger Bildabtastung. [2]",
+        "Auf 10 Benchmarks gleichauf oder besser, mit 2,3- bis 24,1-fach weniger visuellen Token. [2]",
+        "OVO-Bench 72,0 gegen 70,2 für MOSS-VL-11B. [2]",
+        "RefSpatial-Bench 61,4 gegen 40,0 für Qwen3.5-9B. [2]",
+        "Spitzenverzögerung bei einem Bild je Sekunde: 187 Millisekunden statt 25,2 Sekunden. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Gleichmäßige Abtastung ist ein bewusst schwacher Gegner bei hohen Bildraten: Sie verteilt das Budget über die Zeit und verliert genau die kurzen Momente, auf die es bei Bewegungen ankommt. Ein Vergleich gegen ein Modell mit eigener, starker Videotokenisierung fehlt in der Zusammenfassung. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die drei Zahlen, die herausstechen"
+    },
+    {
+      "t": "p",
+      "x": "OVO-Bench für Streaming-Videoverständnis: 72,0 gegen 70,2 für MOSS-VL-11B. RefSpatial-Bench für räumliches Verweisen in der Robotik: 61,4 gegen 40,0, ein Vorsprung von 21,4 Punkten. Und die Verzögerung: bei einer Eingabe von einem Bild je Sekunde sinkt die Spitzenverzögerung während einer Antwort mit 2.048 Token von 25,2 Sekunden auf 187 Millisekunden. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die letzte Zahl ist für den Betrieb die interessanteste, weil sie nicht die Qualität betrifft, sondern die Architektur. Ohne getrennten Kindprozess wartet die Wahrnehmung, bis die Antwort fertig ist. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vorsprung von 21,4 Punkten auf RefSpatial-Bench fällt aus dem Rahmen der übrigen Abstände. Die Zusammenfassung nennt dafür keine Erklärung, und die Aufgabe ist eng zugeschnitten: räumliches Verweisen für Robotik. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Streaming-Vergleich gegen MOSS-VL-11B betrifft ein größeres Modell einer anderen Familie; der Abstand von 1,8 Punkten ist damit kein Beleg für einen Architekturvorteil, sondern eine Einordnung im Feld. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen nicht belegen"
+    },
+    {
+      "t": "p",
+      "x": "Der Ausdruck bester Wert meint den besten Wert, den Qwen3.5-9B in der Auswertung der Autoren erreicht, nicht einen einzelnen Standardlauf. Das ist ein anspruchsvoller Maßstab; mit wie vielen visuellen Token Qwen ihn erreicht, steht nicht daneben. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zusammenfassung nennt 22 von 23 Benchmarks, aber nicht, welcher fehlt und wie groß der Abstand dort ist. Die vollständigen Tabellen stehen im Paper; im Abstract sind nur die hervorgehobenen Werte. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Werte gelten für die Eigenmessung der Autoren mit deren Prompts und Auswertung. Unabhängige Nachbauten fehlen, und ein gehosteter Endpunkt ist nicht verifiziert; wer nachprüfen will, braucht eigene Hardware und die Gewichte. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Tokenersparnis ist keine Kostenersparnis per se: Weniger visuelle Token senken den Rechenbedarf im Sprachmodell, aber Encoder und Tokenizer laufen weiter, und im Streaming kommt der Sekundentakt hinzu. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein sauberer nächster Test wäre einfach: dieselben Gewichte mit gleichmäßiger Abtastung und mit Peak-Canvas auf denselben Benchmarks, dazu ein Vergleich gegen ein Modell, das selbst dichte Videotoken bildet. Ohne diesen Zwischenschritt bleibt der Anteil der Tokenisierung an den Ergebnissen offen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Stand und Zugang"
+    },
+    {
+      "t": "p",
+      "x": "Der Projektstand ist nicht der 25. Dezember. Das Repository meldet den 20. Dezember als Tag von technischem Bericht, Modellen und Trainingscode; das Paper wurde am 23. Dezember eingereicht. Die beiden Modellarchive auf Hugging Face wurden am 17. November und am 3. Dezember angelegt und am 25. Dezember zuletzt geändert. [1] [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Beide Archive sind ohne Zugangsschranke, unter Apache 2.0, mit 21 und 22 Dateien; das 4B-Archiv verzeichnet rund 2.000 Downloads, das 9B-Archiv rund 230. [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Für Agenten, die Bildschirme bedienen, und für Robotik ist die Richtung sinnvoll: durchgehend wahrnehmen und trotzdem vollständig antworten. Ob das 4B-Modell dieselben Vorteile zeigt, sagt der Abstract nicht; die Zahlen beziehen sich auf das 9B-Modell. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Familie einordnen will, sollte drei Dinge getrennt halten: die Tokenisierung, die Doppelprozess-Inferenz und die Trainingsdaten. Das Paper misst das Zusammenspiel, nicht die Teile. [1] [2] Für die Auswahl zählt am Ende ohnehin die eigene Aufgabe und nicht der Mittelwert über 23 fremde Benchmarks."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EvolvingLMMs-Lab/LLaVA-OneVision-2.5: Repository mit Bericht, Code und Trainingsanleitung",
+      "publisher": "GitHub",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: LLaVA-OneVision-2.5-4B-Instruct mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: LLaVA-OneVision-2.5-9B-Instruct mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "multimodale-modelle"
+  ]
+}

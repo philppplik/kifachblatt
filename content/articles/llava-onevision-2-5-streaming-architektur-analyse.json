@@ -1,0 +1,177 @@
+{
+  "slug": "llava-onevision-2-5-streaming-architektur-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "LLaVA-OneVision-2.5: Ein Modell, das beim Zusehen antwortet",
+  "dek": "Die Familie verarbeitet Video mit bis zu 30 Bildern je Sekunde und antwortet parallel. Was Codec-Tokenisierung und Doppelprozess-Inferenz leisten.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA-OneVision",
+    "Multimodal",
+    "Streaming",
+    "Architektur"
+  ],
+  "key_takeaways": [
+    "Video wird als Bitstrom tokenisiert, nicht als gleichmäßiger Bilderstapel. [1]",
+    "Ein Kindprozess antwortet, während der Hauptprozess weiter wahrnimmt. [1]",
+    "30 Bilder je Sekunde sind ein Setup, keine Latenzzusage. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein einzelnes Kameraobjektiv vor blauem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Das Objektiv steht für durchgehende Wahrnehmung, während die Antwort entsteht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "LLaVA-OneVision-2.5 verarbeitet Video mit bis zu 30 Bildern je Sekunde und antwortet währenddessen: Ein Kindprozess schreibt die Antwort, während der Hauptprozess weiter Bild für Bild aufnimmt. Dieselben Gewichte und dieselbe Chat-Vorlage dienen Offline- und Streamingbetrieb. Eine gehostete Hersteller-API ist nicht verifiziert. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was an der Verarbeitung anders ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Ausgangspunkt ist eine Umdeutung: Video ist kein gleichmäßig abgetasteter Bilderstapel, sondern ein Bitstrom mit Bewegung und Restfehlern. Die Adaptive Peak-Canvas setzt daraus ein festes Budget von C Leinwänden zusammen, also C mal N_v visuelle Token. Ankerbilder behalten das volle Bild, die übrigen Leinwände packen bewegungsausgewählte Blöcke von drei mal drei Feldern. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für jede Stelle im Raster wird der Peak-Frame genommen, der dort am meisten trägt. Das soll verhindern, dass ein bewegtes Objekt alle Token belegt und der Rest des Bildes leer bleibt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Streaming läuft derselbe Tokenizer kausal im Sekundentakt und hält 2N_v Token je Sekunde fest; offline werden die Fenster adaptiv verteilt. Ein Tokenizer für beide Betriebsarten, das ist der Kern der Zusage. [1] [2]"
+    },
+    {
+      "t": "diagram",
+      "kind": "flow",
+      "title": "Wie Wahrnehmung und Antwort auseinanderlaufen",
+      "caption": "Vier Schritte vom Sekundentakt bis zum Speicherblock. [1]",
+      "steps": [
+        {
+          "title": "Sekundentakt",
+          "x": "Der Hauptprozess nimmt Bild für Bild auf und entscheidet je Sekunde zwischen Schweigen und Antworten."
+        },
+        {
+          "title": "Kindprozess",
+          "x": "Bei einer Antwort startet ein Kindprozess aus einem Schnappschuss, mit denselben Parametern und demselben Zwischenspeicher."
+        },
+        {
+          "title": "Antwort",
+          "x": "Der Kindprozess schreibt die vollständige Antwort, während die Wahrnehmung weiterläuft."
+        },
+        {
+          "title": "Speicher",
+          "x": "Fertige Antworten gehen als Speicherblöcke zurück in den Hauptprozess. [1]"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Ein Codec liefert Bewegungsvektoren und Restfehler ohnehin mit. Wer sie zum Auswählen der Bilder nutzt, spart eine eigene Szenenanalyse. Genau darin liegt der Unterschied zu Verfahren, die Bilder nach festem Raster ziehen und hoffen, dass die wichtigen Momente darin liegen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie Antwort und Wahrnehmung getrennt laufen"
+    },
+    {
+      "t": "p",
+      "x": "Der Hauptprozess entscheidet im Sekundentakt zwischen Schweigen und Antworten. Fällt die Entscheidung auf Antwort, wird ein Kindprozess aus einem Schnappschuss gestartet; er teilt Parameter, Zwischenspeicher und wiederkehrende Zustände mit dem Hauptprozess. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Kindprozess schreibt die vollständige Antwort, während der Hauptprozess weiter Bilder aufnimmt. Fertige Antworten werden als Speicherblöcke zurückgeschrieben. Es gibt kein eigenes Auslösemodul und keine pausierte Wahrnehmung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb ist das der eigentliche Unterschied zu einem Videomodell, das erst zuschaut und dann antwortet. Ob ein Gerät den Takt hält, hängt allerdings an Encoder, Speicherbandbreite und Stapelgröße; Messwerte dazu nennen die Quellen nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Training dazu passt"
+    },
+    {
+      "t": "p",
+      "x": "Offline- und Streamingproben liegen im Training im selben Stapel und im selben Sequenzformat. Eine Offline-Probe stellt die Frage vor die Leinwände; eine Streaming-Probe endet zum Antwortzeitpunkt und enthält frühere Antworten nur als Marke und Speicherblock. Die Verlustfunktion zählt nur die Antwort und die Steuertoken des aktiven Abschnitts. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt eine klassenbalancierte Fokusfunktion auf die beiden Steuertoken für Schweigen und Antworten. Je Antwortzeitpunkt wird genau eine Probe gebaut, damit keine späteren Bilder in die Vergangenheit lecken. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die 30 Bilder je Sekunde gelten für das beschriebene Streaming-Setup mit festem Tokenbudget. Eine allgemeine Latenzzusage ist damit nicht verbunden, und für kurze Videos bringt das Verfahren gegenüber einer dichten Abtastung wenig. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Familie umfasst"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Modelle mit 4 und 9 Milliarden Parametern, für Einzelbild, mehrere Bilder und Video, ohne aufgabenspezifische Adapter. Dazu fünf Datensätze, darunter ein neuer Streaming-Datensatz mit Zeitstempeln, ein sehr dichter Videobeschreibungsdatensatz und ein räumlicher Datensatz. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Code steht unter MIT, die Gewichte unter Apache 2.0, beides ohne Zugangsschranke. [3] [4] Die Trainingsskripte im Repository sind Einzelknoten-Demos; Mehrknotenbetrieb ist über Umgebungsvariablen vorgesehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist der Umfang der Veröffentlichung: Encoder-Gewichte, Trainingscode, Konfigurationen und fünf Datensätze liegen neben den Modellen. Bei den meisten offenen Releases fehlt mindestens eines davon. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Encoder selbst ist Teil der Veröffentlichung: OneVision-Encoder und OneVision-Encoder-Lang stellen eine Schnittstelle für den Codec-Strom bereit, auf der die Leinwände aufsetzen. Wer die Familie nachbaut, bekommt damit auch die Vorstufe in die Hand, nicht nur das Sprachmodell. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Leistungsangaben stammen aus dem Paper der Autoren. Ein gehosteter Endpunkt ist nicht verifiziert, und für dieses Paket wurde kein Modell ausgeführt. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Unklar bleibt auch die Rechenlast im Streaming: 2N_v Token je Sekunde sind ein Budget, keine gemessene Latenz. Die einzige Latenzangabe im Abstract betrifft die Verzögerung bis zur fertigen Antwort, nicht die Rechenzeit je Bild. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Und die Speicherblöcke sammeln sich im Lauf einer Sitzung. Wie sie verdichtet werden, wenn ein Video lang wird, sagt keine der Quellen; das ist die praktische offene Stelle des Verfahrens. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EvolvingLMMs-Lab/LLaVA-OneVision-2.5: Repository mit Bericht, Code und Trainingsanleitung",
+      "publisher": "GitHub",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: LLaVA-OneVision-2.5-4B-Instruct mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: LLaVA-OneVision-2.5-9B-Instruct mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "architekturen-im-ueberblick",
+    "inferenz-server-betrieb"
+  ]
+}
