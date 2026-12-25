@@ -1,0 +1,163 @@
+{
+  "slug": "macaron-v1-1-venti-ultra-max-aufnahme-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Macaron V1.1 Venti: Zwei Kennungen, zwei Karten",
+  "dek": "Alibaba Cloud nimmt Ultra und Max am 25. Dezember in Model Studio auf. Was die beiden Karten zeigen und wo ein Unterschied zwischen ihnen fehlt.",
+  "published": "2026-12-25T22:41:18+01:00",
+  "modified": "2026-12-25T22:41:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Macaron Venti",
+    "MindLab",
+    "Model Studio",
+    "Coding"
+  ],
+  "key_takeaways": [
+    "Zwei Kennungen, zwei Karten: Ultra und Max seit dem 25. Dezember. [1] [2]",
+    "1.048.576 Token Eingabe, 131.072 Ausgabe, Denkmodus mit denselben Werten. [3] [4]",
+    "Nur Region Singapur, Aufruf im OpenAI-Format. [5]"
+  ],
+  "hero": {
+    "alt": "Eine alte Schreibmaschine mit zwei Farbbändern vor violettem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Die zwei Bänder stehen für zwei Varianten, die gleich aussehen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Alibaba Cloud hat am 25. Dezember zwei Coding-Varianten von MindLab Macaron in Model Studio aufgenommen: mindlab/macaron-v1.1-venti-ultra und mindlab/macaron-v1.1-venti-max. Beide sind nur im internationalen Bereich verfügbar, mit Singapur als Region. Ein genauer Zeitpunkt der Freischaltung ist nicht belegt, eigene Gewichte sind nicht bestätigt. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was neu ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Eintrag im Änderungsprotokoll nennt beide Kennungen mit demselben Satz: Text erzeugen, Schlussfolgern und Bilder verstehen, tief auf Programmieraufgaben zugeschnitten, um Geschwindigkeit und Codequalität für komplexe Entwicklungsarbeit auszubalancieren. Die chinesische Liste der neu aufgenommenen Modelle führt dieselben zwei Kennungen mit demselben Wortlaut. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist die Aufnahme in einen Katalog, nicht die Ankündigung eines neuen Basismodells. Die beiden Varianten gehören zur Venti-Reihe von Macaron; der November-Launch von Venti Pro ist ein eigener Vorgang und wird hier nicht wiederholt. Wer die ältere Berichterstattung liest, liest sie als Vorgeschichte. [3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Zwei Kennungen: macaron-v1.1-venti-ultra und -max. [1]",
+        "Eingabe Text, Bild und Video, Ausgabe Text. [3] [4]",
+        "Websuche, Stapel, Feinabstimmung und Spielwiese: nicht unterstützt. [3] [4]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die beiden Karten sagen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten sind bis auf die Kennung gleich. Als Eingabe nennen beide Text, Bild und Video, als Ausgabe Text. Funktionsaufruf und strukturierte Ausgabe werden unterstützt, ebenso ein Teilmodus und Zwischenspeicher. Websuche, Stapelverarbeitung, Feinabstimmung und Spielwiese werden ausdrücklich nicht unterstützt. [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Kontextgrenzen sind ebenfalls gleich: 1.048.576 Token Eingabe und 131.072 Token Ausgabe, im Denkmodus mit denselben Werten, dazu eine Obergrenze von 131.072 Token für die Gedankenkette. Bei den Raten stehen 5.000 Anfragen und 50 Millionen Token je Minute. [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Damit ist der Unterschied zwischen Ultra und Max aus den öffentlichen Karten nicht ableitbar. Wer einen Leistungsunterschied behauptet, behauptet etwas, das dort nicht steht. Ob sich die beiden Varianten in der Rechenleistung, im Preis oder nur im Kontingent unterscheiden, ist offen. [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo und wie man sie erreicht"
+    },
+    {
+      "t": "p",
+      "x": "Der Dienst läuft ausschließlich in der Region Singapur; die Familienseite sagt das ausdrücklich und empfiehlt für Aufrufe die neuen regionsgebundenen Adressen mit der Arbeitsbereichskennung im Hostnamen. Für den internationalen Bereich ist dashscope-intl.aliyuncs.com die alte Adresse, ap-southeast-1.maas.aliyuncs.com die neue. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufruf ist mit dem OpenAI-Format kompatibel. Ein Punkt dabei ist nicht Standard: Der Parameter reasoning_effort gehört im Python-SDK in ein Zusatzfeld, im Node-SDK auf die oberste Ebene. Wer ihn nach OpenAI-Gewohnheit setzt, bekommt ihn nicht an. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Model Studio dabei verlangt"
+    },
+    {
+      "t": "p",
+      "x": "Der Weg führt über die Konsole: Modellkarte aktivieren, API-Schlüssel erzeugen, Aufruf über den OpenAI-kompatiblen Endpunkt. Eine Spielwiese gibt es für diese Modelle nicht, Stapelverarbeitung ebenfalls nicht. Wer testen will, testet also mit einem Skript, nicht mit einem Klick. [3] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt die Bindung an den Arbeitsbereich. Die neuen Adressen tragen die Arbeitsbereichskennung im Hostnamen, was Aufrufe aus verschiedenen Konten sauber trennt, aber jede Konfiguration an ein Konto bindet. Wer die Adresse wechselt, wechselt nicht nur den Host. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich die Varianten einordnen lassen"
+    },
+    {
+      "t": "p",
+      "x": "Die Namen Ultra und Max sagen nichts über Größe oder Rechenweg. Die Karten nennen keine Parameterzahl, keine Architektur und keine Trainingsdaten. Aus der Venti-Reihe ist bekannt, dass es mehrere Stufen gibt; welche Stufe hinter welchem Namen liegt, steht in den geprüften Quellen nicht. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine Vermutung braucht, kann sie als Vermutung notieren: Zwei Kennungen mit identischen Karten deuten eher auf zwei Ausbaustufen desselben Modells als auf zwei verschiedene Modelle. Belegen lässt sich das nicht, und für eine Empfehlung taugt es nicht. [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für Coding-Teams heißt"
+    },
+    {
+      "t": "p",
+      "x": "Praktisch heißt es: Der Zugang ist neu, die Fähigkeiten sind dokumentiert, der Unterschied nicht. Ein Team, das Macaron ausprobieren will, kann mit einer der beiden Kennungen beginnen, die Karten lesen und den eigenen Test machen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Wichtig ist dabei die Region. Ein Aufruf aus einem anderen Bereich schlägt fehl, nicht weil das Modell fehlt, sondern weil der Dienst dort nicht angeboten wird. Wer Fehlermeldungen sieht, sollte zuerst die Region prüfen. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein genauer Aktivierungszeitpunkt fehlt; die Quellen nennen den 25. Dezember als Datum der Aufnahme. Ob die beiden Kennungen an diesem Tag zum ersten Mal öffentlich waren oder nur zum ersten Mal im Katalog standen, sagen sie nicht. Ein eigener Aufruf wurde für diese Analyse nicht gemacht, und offene Gewichte sind nicht bestätigt. Wer die beiden Varianten vergleichen will, muss selbst messen und dabei dieselbe Region und dieselbe Adresse verwenden. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "QwenCloud: Änderungsprotokoll der Modellfreigaben mit dem Eintrag vom 25. Dezember",
+      "publisher": "QwenCloud",
+      "url": "https://docs.qwencloud.com/changelog/models",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Alibaba Cloud Model Studio: Liste der neu aufgenommenen Modelle, Stand 25. Dezember",
+      "publisher": "Alibaba Cloud",
+      "url": "https://www.alibabacloud.com/help/zh/model-studio/newly-released-models",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Alibaba Cloud Model Studio: Modellkarte macaron-v1.1-venti-ultra mit Grenzen und Preisen",
+      "publisher": "Alibaba Cloud",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/macaron-v1-1-venti-ultra-by-mindlab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Alibaba Cloud Model Studio: Modellkarte macaron-v1.1-venti-max mit Grenzen und Preisen",
+      "publisher": "Alibaba Cloud",
+      "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/macaron-v1-1-venti-max-by-mindlab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Alibaba Cloud Model Studio: Macaron-MindLab mit Regionsbindung und Aufrufhinweisen",
+      "publisher": "Alibaba Cloud",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/macaron-mindlab",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "modelle-und-agenten-evaluieren",
+    "architekturen-im-ueberblick"
+  ]
+}
