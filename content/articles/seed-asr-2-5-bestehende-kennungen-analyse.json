@@ -6,7 +6,7 @@
   "title": "Seed ASR 2.5: Neues Modell, alte Kennungen",
   "dek": "BytePlus liefert Seed ASR 2.5 über drei bestehende Ressourcen-IDs aus. Was sich ändert, was gleich bleibt und wo die Doku noch 2.0 sagt.",
   "published": "2026-12-25T20:45:18+01:00",
-  "modified": "2026-12-25T20:45:18+01:00",
+  "modified": "2026-12-25T20:47:50+01:00",
   "author": "philipp-paulik",
   "tags": [
     "Seed ASR 2.5",
@@ -40,7 +40,7 @@
     },
     {
       "t": "p",
-      "x": "Das ist für Bestandsanlagen bequem und für Prüfungen unangenehm: Ein Vergleichstest, der vor und nach dem 25. Dezember dieselbe Kennung aufruft, vergleicht zwei Modelle, ohne dass sich am Aufruf etwas ändert. Wer reproduzierbar messen will, muss den Tag im Protokoll festhalten. [1]"
+      "x": "Das ist für Bestandsanlagen bequem und für Prüfungen unangenehm: Wer vor und nach dem 25. Dezember dieselbe Kennung aufruft, kann zwei verschiedene Stände treffen, ohne dass sich am Aufruf etwas ändert. Wann die Umstellung tatsächlich stattfand, sagen die Dokumente nicht; sie nennen nur den 25. Dezember als Aktualisierung. Wer reproduzierbar messen will, muss den Tag im Protokoll festhalten. [1]"
     },
     {
       "t": "ul",
@@ -60,7 +60,7 @@
     },
     {
       "t": "p",
-      "x": "Der WebSocket-Weg hat zwei Modi. Der alte, bidirektionale Modus bigmodel unterstützt ausschließlich ASR 1.0 und liefert Ergebnisse so früh wie möglich. Der Modus bigmodel_nostream liefert ebenfalls je Paket eine Antwort, aber erst nach 15 Sekunden Eingabe oder nach dem letzten Paket, und er ist der Modus, der jetzt 2.5 nutzt. [3]"
+      "x": "Der WebSocket-Weg hat drei Modi, und nur einer davon ist ausdrücklich 2.5 zugeordnet. Der alte, bidirektionale Modus bigmodel unterstützt ausschließlich ASR 1.0 und liefert Ergebnisse so früh wie möglich. Der Modus bigmodel_nostream nimmt gestreamte Eingabe, gibt aber erst nach 15 Sekunden Eingabe oder nach dem letzten Paket ein Ergebnis zurück, also keine laufende Textausgabe; er ist der Modus, der jetzt Seed ASR 2.5 nutzt. Der dritte Modus, bigmodel_async, ist der optimierte bidirektionale Weg mit Antworten nur bei Änderung und einem Doppellauf aus schneller und genauer Erkennung; welchen Modellstand er führt, sagt die Seite nicht. [3]"
     },
     {
       "t": "h2",
@@ -116,7 +116,7 @@
     },
     {
       "t": "p",
-      "x": "Für Ablagen mit vielen Aufnahmen ist der asynchrone Weg der richtige: Dateien hochladen, Aufgaben abholen, Ergebnisse einsammeln. Für eine Untertitelung, die während des Gesprächs mitlaufen soll, ist der WebSocket-Modus gedacht, und dort der Modus bigmodel_nostream, weil er den Stand 2.5 nutzt. [1] [2] [3]"
+      "x": "Für Ablagen mit vielen Aufnahmen ist der asynchrone Weg der richtige: Dateien hochladen, Aufgaben abholen, Ergebnisse einsammeln. Für eine Untertitelung, die während des Gesprächs mitlaufen soll, sind die bidirektionalen Modi gedacht, weil dort die erste Ausgabe nach rund 600 Millisekunden kommt; der Modus bigmodel_nostream taugt dafür nicht, weil er erst nach 15 Sekunden Eingabe oder am Ende liefert. Welchen Modellstand der optimierte Modus bigmodel_async führt, ist nicht dokumentiert. [3]"
     },
     {
       "t": "h2",
