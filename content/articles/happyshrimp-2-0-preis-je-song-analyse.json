@@ -1,0 +1,159 @@
+{
+  "slug": "happyshrimp-2-0-preis-je-song-analyse",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "HappyShrimp 2.0: Was ein Song bei Alibaba kostet",
+  "dek": "Alibaba nennt zwei Preise für die Musikgenerierung: 0,20 Yuan je Song ohne Referenzaudio und 0,40 Yuan mit. Was für den Zugang in Peking gilt.",
+  "published": "2026-12-25T05:46:59+01:00",
+  "modified": "2026-12-25T05:46:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "HappyShrimp",
+    "Musik-KI",
+    "API-Preise",
+    "Alibaba"
+  ],
+  "key_takeaways": [
+    "Alibaba listet zwei Stückpreise für die Musikgenerierung, mit und ohne Referenzaudio. [2, 3]",
+    "Die Schnittstellendoku nennt keinen Aufpreis nach Dauer oder Zahl der Clips. [3]",
+    "Kein kostenloses Kontingent, Zugang nur in der Region Peking. [2, 3]"
+  ],
+  "hero": {
+    "alt": "Ein messingfarbenes Metronom vor korallrotem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Das Metronom steht für die Dauer eines Songs.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Alibaba rechnet HappyShrimp 2.0 je erzeugtem Song ab: 0,20 Yuan ohne Referenzaudio, 0,40 Yuan mit. Dauer und Zahl der Referenzclips ändern den Preis laut Schnittstellendoku nicht. Ein kostenloses Kontingent gibt es nicht, und die API läuft nur in der Region China Nord 2 bei Peking. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Alibaba führt HappyShrimp 2.0 seit dem 25. Dezember in Model Studio, der Plattform hinter Bailian. Das Änderungslog listet das Modell unter Musikgenerierung und nennt drei Aufgaben: Musik aus einer Beschreibung, Musik aus Referenzaufnahmen und das Bearbeiten eines vorhandenen Stücks. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Preisseite im Modelldetail nennt zwei Werte. Musikgenerierung ohne Referenzaudio kostet 0,20 Yuan je Song, mit Referenzaudio 0,40 Yuan je Song. Beide Angaben gelten je erzeugtem Stück. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Tarife, kein Zeittarif"
+    },
+    {
+      "t": "p",
+      "x": "Die Schnittstellendoku macht den Tarif genauer. Abgerechnet wird je generiertem Song, und der Stückpreis hängt allein davon ab, ob Referenzaudio übergeben wird. Dauer und Anzahl der Referenzclips ändern den Preis nicht. Die Eingabe selbst wird nicht berechnet. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Damit fällt der Preis je Minute mit der Länge eines Stücks. Ein Song von zehn Minuten kostet bei gleichem Eingang so viel wie ein Song von dreißig Sekunden. Diese Umrechnung ist eine eigene Rechnung aus den genannten Werten, keine Angabe des Anbieters. [2] [3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Ohne Referenzaudio: 0,20 Yuan je erzeugtem Song.",
+        "Mit Referenzaudio: 0,40 Yuan je erzeugtem Song.",
+        "Der Satz gilt unabhängig von Dauer und Zahl der Referenzen. [2] [3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was zur Bearbeitung nicht im Tarif steht"
+    },
+    {
+      "t": "p",
+      "x": "Das Änderungslog führt Musikbearbeitung als eigene Aufgabe neben der Generierung. [1] Die Preisseite unterscheidet dagegen nur zwei Fälle, mit und ohne Referenzaudio, und weist beide als Preis für Musikgenerierung aus. Einen gesonderten Editierpreis nennt sie nicht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Doku beschreibt alle drei Aufgaben über denselben Aufruf. Sie bestätigt die Abrechnung nach erzeugten Songs für die Generierung, nennt aber keinen getrennten Editiertarif. Wie eine konkrete Korrektur auf der Rechnung erscheint, wurde nicht getestet. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Kein kostenloses Kontingent"
+    },
+    {
+      "t": "p",
+      "x": "Beim kostenlosen Kontingent zeigt das Modelldetail keine Freigabe: Der Schalter lässt sich nicht öffnen, es stehen 0 von 0 zur Verfügung. [2] Die Doku sagt es kürzer: Das Modell bietet kein kostenloses Kontingent. [3] Die veröffentlichten Tarife gelten daher ohne vorgelagertes Gratiskontingent."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Region, ein Schlüssel"
+    },
+    {
+      "t": "p",
+      "x": "Die Doku lässt nur die Region China Nord 2 in Peking zu. Der API-Schlüssel muss aus derselben Region stammen, der Modelldienst muss freigeschaltet sein, und das Guthaben muss reichen. Ein Schlüssel aus einer anderen Region führt zu einem Authentifizierungsfehler. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Als öffentlichen Host nennt die Doku cn-beijing.maas.qianwenaiapi.com. Die Bailian-Konsole zeigt für dasselbe Modell einen Platzhalter mit Workspace-Kennung. Beide Adressen sind nicht dasselbe; für eine Anbindung gilt der Host aus der Schnittstellendoku. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Asynchron und begrenzt"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufruf ist ausschließlich asynchron. Fehlt der Kopf X-DashScope-Async mit dem Wert enable, antwortet der Dienst, dass synchrone Aufrufe nicht unterstützt werden. Die Antwort enthält eine Aufgabenkennung, das Ergebnis wird danach abgefragt. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Modelldetail nennt als Grenzen 200 Anfragen je Minute, fünf gleichzeitige Aufträge und 500 wartende. [2] Für Stapelverarbeitung sind diese Grenzen getrennt vom Preis zu berücksichtigen."
+    },
+    {
+      "t": "h2",
+      "x": "Länge und Ausgabeformat"
+    },
+    {
+      "t": "p",
+      "x": "Das Änderungslog nennt für die Generierung 10 Sekunden bis 10 Minuten Musik und eine Ausgabe mit 44,1 kHz als MP3 und WAV. [1] Die Doku bestätigt den Bereich von 10 Sekunden bis 10 Minuten und lässt den Prompt in beliebiger Sprache zu. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Budgetplanung zählt die erwartete Zahl generierter Songs. Die Dauer bleibt ein eigener Prüfpunkt: Laut Doku kann die tatsächliche Ausgabe von der gewünschten Länge und von vorgegebenen Abschnittszeiten abweichen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor dem Rechnen fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Die Preise stehen in Yuan und gelten für die Region Peking. Internationale Preise oder eine Freigabe außerhalb Chinas sind nicht belegt. [2] [3] Eine Umrechnung in Euro oder Dollar nimmt die Preisseite nicht vor."
+    },
+    {
+      "t": "p",
+      "x": "Ein eigener Generierungstest liegt für diesen Text nicht vor. Laufzeit, Ausgabequalität und die tatsächlich abgerechnete Zahl an Songs je Auftrag sind damit nicht gemessen, sondern nur aus der Doku abgeleitet. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detail am Rand: Das Beispiel der Doku setzt den Parameter enable_aigc_watermark auf false. Ob das der Standard ist und welche Kennzeichnungspflichten für veröffentlichte Stücke gelten, sagt die Doku an dieser Stelle nicht. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "阿里云 Model Studio: Änderungslog der Modellaufnahmen, Eintrag HappyShrimp 2.0 vom 25.12.2026",
+      "publisher": "Alibaba Cloud",
+      "url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Bailian Modelldetail: HappyShrimp-2.0 mit Preisen, Grenzen und Funktionsumfang",
+      "publisher": "Alibaba Cloud",
+      "url": "https://bailian.console.aliyun.com/cn-beijing/model/market/detail/happyshrimp-2.0",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "千问AI平台: HappyShrimp-Aufgabe anlegen, Schnittstellendoku mit Region und Abrechnung",
+      "publisher": "Alibaba Cloud",
+      "url": "https://platform.qianwenai.com/docs/api-reference/music-generation/happyshrimp/create-task",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "mureka-v9-6-api-stueckpreise-analyse",
+    "api-preise-vergleichen",
+    "stepaudio-3-audio-api-kosten-analyse"
+  ]
+}
