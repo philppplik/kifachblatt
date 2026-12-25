@@ -1,0 +1,153 @@
+{
+  "slug": "worldverse-ansichten-statt-clips-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "WorldVerse: Ansichten statt Clips als Einheit",
+  "dek": "Das Weltmodell ordnet Ansichten frei an und steuert die Kamera über Pose-Ränge. Was die drei Bauteile leisten und wo die Grenzen liegen.",
+  "published": "2026-12-25T13:47:00+01:00",
+  "modified": "2026-12-25T13:47:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldVerse",
+    "Weltmodell",
+    "Kamera-Steuerung",
+    "Diffusion"
+  ],
+  "key_takeaways": [
+    "Ansichten werden als Einheiten gerechnet, nicht als Videoclips. [1]",
+    "Pose-Ränge ersetzen Bildindizes und machen die Reihenfolge gleichgültig. [1]",
+    "Die AR-Variante erzeugt dieselbe Welt in vier Schritten. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein hölzernes Stereoskop mit zwei Messinglinsen vor korallrotem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Zwei Linsen, eine Ansicht: Das Gerät steht für Ansichten, die sich frei anordnen lassen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "WorldVerse ist ein Videodiffusions-Modell, das aus wenigen Bildern eine begehbare Szene rechnet und dabei die Kamerafahrt steuert. Die zweite Variante WorldVerse-AR erzeugt dieselbe Welt in vier Schritten als Strom. Beide Gewichte liegen offen unter Apache 2.0, eine gehostete Anbieter-API ist nicht verifiziert. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell anders macht"
+    },
+    {
+      "t": "p",
+      "x": "Bildbasierte Verfahren setzen einzelne Ansichten nebeneinander und sichern nicht zu, dass die Fahrt dazwischen glatt bleibt. Videoverfahren rechnen jede Zwischenphase als Bild und verlieren bei Wiederbesuchen die Konsistenz. WorldVerse setzt an beiden Enden an und behandelt Ansichten als Einheiten, die sich frei anordnen lassen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Drei Bauteile tragen das. Erstens werden die Latenten je Bild und eine gemeinsame bidirektionale Aufmerksamkeit genutzt, sodass diskrete, fortlaufende und gemischte Anordnungen in einem Durchlauf entstehen. Zweitens ersetzt eine rangbasierte Rotationseinbettung die Bildindizes durch Pose-Ränge. Drittens fließen Punktwolken oder 3D-Gauß-Splats als Führung ein, zusammen mit Strahlenrichtungen und Training ohne Tiefenbilder. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "17,24 Milliarden Parameter in FP32, rund 69 Gigabyte je Variante. [3] [4]",
+        "Basisvariante mehrstufig und bidirektional, AR-Variante in vier Schritten. [1] [2]",
+        "Basis: Wan2.1-I2V-14B-720P. [3]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die Anordnungen sind wörtlich gemeint: diskret heißt eine Reihe einzelner Blickwinkel, fortlaufend eine Fahrt mit vielen Zwischenschritten, gemischt beides in einem Satz. Wer nur eine Fahrt will, gibt eine dichte Folge vor; wer eine Sammlung von Ansichten braucht, gibt eine lockere. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Strahlenrichtungen je Bildpunkt sagen dem Modell, wo die Kamera stand und wohin sie schaut. Ein Training ohne Tiefenbilder bedeutet, dass keine gemessene Geometrie nötig ist; die 3D-Führung kommt als weiche Vorgabe dazu, nicht als harte Bedingung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Pose-Ränge zählen"
+    },
+    {
+      "t": "p",
+      "x": "Mit Bildindizes hängt die Qualität an der Reihenfolge, in der Ansichten gereicht werden. Mit Rängen wird die Position aus der Kamerapose abgeleitet; die Reihenfolge der Eingabe wird damit gleichgültig, und ein Ort lässt sich nach einem Umweg wiederfinden. Genau das meint räumliches Gedächtnis bei Wiederbesuchen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die 3D-Führung wirkt an den Stellen, für die es keine Aufnahme gibt: Punkte aus der Punktwolke oder aus Splats stützen die Rechnung dort, wo sonst nur Rauschen stünde. Die Karte nennt das eine einheitliche 3D-Renderführung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Aufbau heißt das: Die gemeinsame Aufmerksamkeit verbindet alle Ansichten eines Satzes, nicht nur benachbarte Bilder einer Fahrt. Ein Sprung von einer Ecke des Raums in die andere ist damit kein Sonderfall, sondern eine Anordnung wie jede andere. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Varianten, zwei Betriebsarten"
+    },
+    {
+      "t": "p",
+      "x": "WorldVerse rechnet mehrstufig und bidirektional: Es sieht alle Ansichten gleichzeitig und braucht deshalb den ganzen Satz vor der Ausgabe. WorldVerse-AR ist die Variante für den Strom und kommt mit vier Schritten aus; sie ist für lange Erkundungen gedacht, bei denen die nächste Ansicht erst nach der vorigen feststeht. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Beide Gewichte bauen auf Wan2.1-I2V-14B-720P auf. Die Archive nennen 17,24 Milliarden Parameter für die Basisvariante und 17,28 Milliarden für die AR-Variante, jeweils in FP32. Der Speicherbedarf liegt damit bei rund 69 Gigabyte je Variante. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Preis der Vier-Schritt-Variante liegt auf der Hand: Weniger Schritte bedeuten weniger Rechnung, aber auch weniger Korrekturmöglichkeiten. Die Basisvariante kann alle Ansichten gemeinsam abstimmen, die AR-Variante muss jede Entscheidung früh treffen und später damit leben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Veröffentlichung umfasst"
+    },
+    {
+      "t": "p",
+      "x": "Beide Archive sind ohne Zugangsschranke, unter Apache 2.0, mit je 19 Dateien, angelegt am 24. Dezember und am selben Tag zuletzt geändert. Das Paper wurde am 23. Dezember eingereicht. [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte verweist für den Betrieb auf ein Repository; eigene Startrezepte stehen dort, nicht im Modellarchiv. Wer die Varianten vergleichen will, muss sie also getrennt laden und selbst betreiben. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen außerdem bei ModelScope, dem zweiten Verteilweg neben Hugging Face. Die Projektseite verlinkt Film, Repository und Beispiele. Für den Nachbau ist das hilfreich, ersetzt aber keine Anleitung im Modellarchiv. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt. Für dieses Paket wurde kein Modell ausgeführt; alle Angaben zur Qualität stammen aus dem Paper der Autoren. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt außerdem keine Angaben zu Rechenzeit je Ansicht oder zu den Speicheranforderungen beim Training.  Wer den Aufwand plant, bleibt auf die Parameterzahl und die Dateigröße verwiesen. [2] Auch eine Angabe zur Auflösung der erzeugten Ansichten fehlt in den geprüften Quellen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.39578",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Yuppie1204/WorldVerse: Modellkarte mit beiden Varianten und Verweisen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Yuppie1204/WorldVerse",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: WorldVerse mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Yuppie1204/WorldVerse",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: WorldVerse-AR mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Yuppie1204/WorldVerse-AR",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "architekturen-im-ueberblick",
+    "multimodale-modelle"
+  ]
+}
