@@ -1,0 +1,165 @@
+{
+  "slug": "gpt-oss-swallow-20b-trainingsrezept-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "GPT-OSS Swallow 20B: Drei Stufen und ein längerer Kontext",
+  "dek": "Nachschulung, Feintuning und Verstärkungslernen auf Basis von GPT-OSS 20B, mit 131.072 Token Kontext. Was der Bericht zum Rezept sagt.",
+  "published": "2026-12-25T12:42:00+01:00",
+  "modified": "2026-12-25T12:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GPT-OSS Swallow",
+    "Swallow",
+    "Training",
+    "Japanisch"
+  ],
+  "key_takeaways": [
+    "Die Kette beginnt auf einem bereits nachbearbeiteten Basismodell. [1]",
+    "400 Milliarden Token Nachschulung, davon fast die Hälfte japanischer Webtext. [1]",
+    "Alle drei Stände unterstützen 131.072 Token Kontext. [2]"
+  ],
+  "hero": {
+    "alt": "Ein offenes Uhrwerk mit mehreren Messingzahnrädern vor goldgelbem Grund, körnig im Risodruck.",
+    "caption": "Die Zahnräder stehen für drei Trainingsstufen, die ineinandergreifen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "GPT-OSS Swallow 20B v0.2 entsteht in drei Stufen aus dem offenen GPT-OSS-20B: Nachschulung mit 400 Milliarden Token, überwachtes Feintuning und Verstärkungslernen für Werkzeugnutzung. Alle drei Stände unterstützen 131.072 Token Kontext. Die Reihe steht unter Apache 2.0. Eine gehostete Anbieter-API ist nicht belegt. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Nachschulung auf einem fertigen Modell aufsetzt"
+    },
+    {
+      "t": "p",
+      "x": "GPT-OSS stellt keinen Stand ohne Nachbearbeitung bereit. Deshalb beginnt die Kette nicht beim vortrainierten Basismodell, sondern auf einem bereits nachbearbeiteten. Die Autoren nennen das offen und behandeln die Stufe als Nachschulung, nicht als Vortraining. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Korpus umfasst 400 Milliarden Token, gemischt aus Japanisch, Englisch, Mathematik und Code. Fast die Hälfte stammt aus dem Swallow-Corpus in Version 3.2, also japanischen Webseiten aus Common-Crawl-Snapshots bis März 2025, entdoppelt und gefiltert. Der Filter ist ein N-Gramm-Klassifikator, der aus GPT-OSS-Safeguard-120B destilliert wurde. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für Englisch kommen Nemotron-CC in der Qualitätsstufe high, Cosmopedia und die englische Wikipedia dazu, für Übersetzungen die Korpora Laboro ParaCorpus und kaken-trans-ja-en, für Mathematik und Code die projekteigenen Datensätze SwallowMath-v2 und SwallowCode-v2. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CPT: 400 Milliarden Token Nachschulung, Kontext auf 131.072 Token erweitert.",
+        "SFT: überwachtes Feintuning, Werkzeugaufrufe werden unterstützt.",
+        "RL: Verstärkungslernen mit prüfbarer Belohnung, Fokus auf Agentenaufgaben. [1] [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die Kontexterweiterung bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt für alle drei Stände 131.072 Token und begründet die Erweiterung damit, dass damit dieselbe Länge erreicht wird wie beim Basismodell GPT-OSS. Für Swallow v0.1 mit 64.000 Token ist das eine Verdopplung. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Wie die Erweiterung im Einzelnen trainiert wurde, steht weder auf der Projektseite noch in der Karte. Wer die Qualität bei langen Eingaben beurteilen will, muss sie selbst messen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb ist die Länge ein praktischer Punkt: Das Projekt empfiehlt vLLM und startet den Dienst mit einer Obergrenze von 131.072 Token. Ohne diese Einstellung bleibt ein Teil des Kontexts ungenutzt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Effizienz bringt"
+    },
+    {
+      "t": "p",
+      "x": "Statt einer Skalierung über den ganzen Tensor nutzt das Team eine Skalierung je Block und rechnet die linearen Schichten in FP8 mit dem Format E4M3 auf Hopper-Grafikprozessoren. Der Bericht nennt dafür 20 Prozent Geschwindigkeitsgewinn. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Gerechnet wurde auf ABCI 3.0 und TSUBAME 4.0. Das ist keine Nebensache: Ein Rezept, das auf dieser Ausstattung entsteht, ist für kleinere Teams nicht ohne Weiteres nachzubauen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Verstärkungslernen aussieht"
+    },
+    {
+      "t": "p",
+      "x": "Die letzte Stufe optimiert mit Group Relative Policy Optimization, ergänzt um Clip-Higher, dynamische Stichprobenwahl, abgeschnittene Wichtigkeitsgewichtung, Verzicht auf den KL-Term und ein Routing-Replay, das die Experten des MoE-Modells zwischen Training und Inferenz ausrichtet. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Belohnt wird die Korrektheit der Endantwort, nicht ein Modellurteil. Die Trainingsdaten stammen aus einer Mathematik-Teilmenge von Dolci-Think-RL-7B, deren Lizenzlage das Team geprüft hat. Der Ansatz ist damit klassisches Verstärkungslernen mit prüfbaren Belohnungen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist, dass die Nachschulung bereits Nachbearbeitungsdaten enthält: Instruktionsdaten aus GPT-OSS-LMSYS-Chat-1M-Synth und Swallow-Nemotron-Post-Training-Dataset-v1 fließen schon in die erste Stufe. Die Stufen sind damit keine saubere Trennung von Wissen und Verhalten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Reihe umfasst"
+    },
+    {
+      "t": "p",
+      "x": "Drei Checkpoints gehören zu v0.2: der RL-Stand als Agentenmodell, der SFT-Stand als Agentenmodell ohne Verstärkungslernen und der CPT-Stand als experimenteller Zwischenstand ohne Nachbearbeitung. Werkzeugaufrufe unterstützen nur SFT und RL, und die Karte schränkt ein, dass die praktische Nutzbarkeit begrenzt bleibt. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Kontextlänge ist bei allen drei Ständen gleich: 131.072 Token, erreicht über eine Erweiterung der Kontextlänge. Gegenüber Swallow v0.1 mit 64.000 Token ist das eine Verdopplung; gegenüber dem Basismodell GPT-OSS 20B nicht, denn dieses hat bereits dieselbe Länge. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Jeder Stand liegt in neun Safetensors-Dateien, unter Apache 2.0 und ohne Zugangsschranke; quantisierte Varianten gehören nicht zur Veröffentlichung. Das Projekt empfiehlt vLLM und einen Denkmodus mittel. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein weiterer Unterschied zwischen den Ständen betrifft die Werkzeuge: Der CPT-Stand unterstützt keine Werkzeugaufrufe, SFT und RL schon. Die Karte ordnet die drei Stände deshalb ausdrücklich als Agenten- und Experimentalmodelle ein. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein 120B-Stand für v0.2 ist nicht veröffentlicht; die 120B-Modelle gehören zu v0.1. Eine gehostete Anbieter-API ist nicht belegt, und für dieses Paket wurde kein Modell ausgeführt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Zahl der Trainingsschritte je Stufe fehlt. Der Bericht nennt außerdem keine Angaben zu Rechenzeit oder Kosten der drei Stufen. Wer den Aufwand abschätzen will, bleibt auf die Tokenzahl und die Hardwareliste verwiesen. Das ist eine Lücke für alle, die das Rezept nachfahren wollen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Swallow LLM: Projektseite zu GPT-OSS Swallow mit Trainingsrezept und Ergebnissen",
+      "publisher": "Swallow LLM team",
+      "url": "https://swallow-llm.github.io/gptoss-swallow.en.html",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2: Modellkarte mit Kontext, Presets und Hinweisen",
+      "publisher": "Hugging Face / Swallow LLM",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: GPT-OSS-Swallow-20B-RL-v0.2 mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Sammlung GPT-OSS-Swallow-v0.2 mit den drei Ständen",
+      "publisher": "Hugging Face / Swallow LLM",
+      "url": "https://huggingface.co/collections/tokyotech-llm/gpt-oss-swallow-v02",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "architekturen-im-ueberblick",
+    "llm-betrieb-monitoring"
+  ]
+}
