@@ -1,0 +1,165 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-25",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-25T10:08:00+01:00",
+  "modified": "2026-12-25T10:08:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Bildsegmentierung",
+    "Verkehrsprognose",
+    "Hydrologie"
+  ],
+  "sources": [
+    {
+      "title": "Beyond the Blue: Learning a Shared Underwater Prior for Semantic Segmentation",
+      "publisher": "arXiv; Beihang University und Shanghai University of Engineering Science",
+      "url": "https://arxiv.org/html/2612.40855v1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Information-Preserving Subgraph Learning with Mamba for Scalable Traffic Speed Prediction",
+      "publisher": "arXiv; Indian Institute of Engineering Science and Technology, Shibpur",
+      "url": "https://arxiv.org/html/2612.40837v1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "An Agentic Framework with Band-Targeted Conditional Diffusion Augmentation for Predicting Episodic Peak Aquifer Recharge Events Critical for Groundwater Sustainability",
+      "publisher": "arXiv; Lekhak, Chakraborty, Başağaoğlu und Bertetti",
+      "url": "https://arxiv.org/html/2612.40568v1",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "Auf den 110 Testbildern von SUIM steigt der Konturwert BF1 für H²SA-Net laut Preprint von 49,71 auf 56,84 Prozent, wenn das Modell das Zusatzmodul AquaPrior erhält. [1] Die mittlere Überlappung der vorhergesagten und markierten Flächen (mIoU) steigt von 58,73 auf 63,77 Prozent. [1]",
+    "Für die nächste Stunde sinkt der mittlere absolute Fehler (MAE) auf METR-LA laut Tabelle 2 von 3,55 mit dem Vergleichsmodell TRL-DAG auf 3,34 mit dem neuen Modell. [2] Auf dem zweiten Datensatz in derselben Tabelle, PeMS-BAY, stehen 1,92 und 1,22. [2]",
+    "Im Preprint zum Edwards-Aquifer schneiden die endgültigen Modelle für Monatswerte oberhalb der jeweiligen Schwelle für sehr starke Grundwasserneubildung in allen sieben betrachteten Becken besser ab als die jeweilige Basis ohne künstliche Trainingsdaten. [3] Im Becken Cibolo steigt das dafür berechnete Bestimmtheitsmaß R² von 0,18 auf 0,24; die endgültige Variante ist ein Mittel über 15 Läufe, die Basis ein einzelner Lauf. [3] Die Testperiode floss aber auch in die Wahl der Einstellungen ein. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 25. Dezember 2026, 10:05 Uhr MEZ. Drei Preprints prüfen, ob ein Bildmodell Konturen unter Wasser genauer trifft, was ein verkleinertes Straßennetz für Tempoprognosen bringt und ob künstliche Trainingsdaten helfen, seltene Monate mit besonders hohem Grundwasserzufluss abzubilden."
+    },
+    {
+      "t": "h2",
+      "x": "AquaPrior: Schärfere Konturen im Test unter Wasser"
+    },
+    {
+      "t": "callout",
+      "title": "Gleiche Netzarchitektur, mit und ohne Zusatzmodul",
+      "x": "Auf den 110 Testbildern von SUIM steigt der Konturwert BF1 für H²SA-Net laut Preprint von 49,71 auf 56,84 Prozent, wenn das Modell das Zusatzmodul AquaPrior erhält. [1] Die mittlere Überlappung der vorhergesagten und markierten Flächen (mIoU) steigt von 58,73 auf 63,77 Prozent. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team der Beihang University und der Shanghai University of Engineering Science berechnet aus jedem Bild eine Merkmalskarte: Sie bündelt Farbinformationen des ganzen Bildes und lokale Kontraste in voller Auflösung. [1] Statt die Hinweise erst aus verkleinerten Zwischenbildern zurückzugewinnen, greift das Netz in vier Stufen auf dieselbe Karte zu. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Unterwasserkonturen auf dem SUIM-Test",
+      "labels": [
+        "Flächenüberlappung (mIoU)",
+        "Konturen (BF1)"
+      ],
+      "series": [
+        {
+          "name": "H²SA-Net",
+          "values": [
+            58.73,
+            49.71
+          ]
+        },
+        {
+          "name": "Mit AquaPrior",
+          "values": [
+            63.77,
+            56.84
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "alt": "Auf SUIM steigt mIoU von 58,73 auf 63,77 Prozent und BF1 von 49,71 auf 56,84 Prozent.",
+      "caption": "Eigene Grafik. Mittelwerte bei gleicher Netzarchitektur, mit und ohne AquaPrior, auf 110 SUIM-Testbildern. [1]",
+      "source": "Zhang et al., Abschnitt IV, Tabelle IV"
+    },
+    {
+      "t": "p",
+      "x": "BF1 misst, wie gut vorhergesagte und markierte Konturen innerhalb einer Toleranz von zwei Pixeln übereinstimmen. [1] Die Hauptwerte mitteln drei Trainingsläufe. [1] Auf den aus USIS10K abgeleiteten Masken steigt BF1 um 3,88 Prozentpunkte, die Flächenmetrik mIoU dagegen nur um 0,40 Punkte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Nicht jede Objektklasse profitiert: Auf SUIM fällt die Flächenübereinstimmung für Pflanzen laut Tabelle II von 12,92 auf 8,58 Prozent. [1] Bei USIS10K wird Unmarkiertes als Hintergrund gewertet. [1] Die Haupttests laufen bei 256 × 256 Pixeln; höhere Auflösungen und die Laufzeit auf eingebetteter Hardware bleiben laut Autoren offen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "STGFN: Straßenabschnitte für die Tempoprognose bündeln"
+    },
+    {
+      "t": "callout",
+      "title": "Die kommende Stunde aus der vergangenen Stunde schätzen",
+      "x": "Für die nächste Stunde sinkt der mittlere absolute Fehler (MAE) auf METR-LA laut Tabelle 2 von 3,55 mit dem Vergleichsmodell TRL-DAG auf 3,34 mit dem neuen Modell. [2] Auf dem zweiten Datensatz in derselben Tabelle, PeMS-BAY, stehen 1,92 und 1,22. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren am Indian Institute of Engineering Science and Technology, Shibpur, fassen Abschnitte mit stark zusammenhängenden Messreihen zu Gruppen zusammen. [2] GraphSAGE verarbeitet die Nachbarschaft im kleineren Netz. [2] Bi-Mamba liest dieselbe vergangene Messreihe in beiden Richtungen; es erhält dabei keine Messwerte aus der Prognosestunde. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Versuch ohne dieses Gruppieren isoliert den Beitrag des kleineren Netzes: Der MAE auf METR-LA liegt dann bei 4,12 statt 3,34, auf SZ-TAXI bei 3,25 statt 2,39 (Tabelle 4). [2] Die Arbeit prüft vier vorhandene Verkehrsdatensätze und meldet für alle vier einen niedrigeren MAE als bei den jeweiligen Vergleichen in den Tabellen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist ein Test auf historischen Messreihen, kein Nachweis für den Betrieb einer Verkehrsleitstelle. [2] Wetter ist laut den Autoren nicht Teil der Eingabe. [2] Wie sich das Verfahren bei einem Unfall oder in einem neuen Netz verhält, lässt sich aus den Tabellen nicht ableiten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Grundwasser: Künstliche Beispiele für seltene Spitzen"
+    },
+    {
+      "t": "callout",
+      "title": "Besser bei Spitzen, nicht durchweg besser über alle Monate",
+      "x": "Im Preprint zum Edwards-Aquifer schneiden die endgültigen Modelle für Monatswerte oberhalb der jeweiligen Schwelle für sehr starke Grundwasserneubildung in allen sieben betrachteten Becken besser ab als die jeweilige Basis ohne künstliche Trainingsdaten. [3] Im Becken Cibolo steigt das dafür berechnete Bestimmtheitsmaß R² von 0,18 auf 0,24; die endgültige Variante ist ein Mittel über 15 Läufe, die Basis ein einzelner Lauf. [3] Die Testperiode floss aber auch in die Wahl der Einstellungen ein. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team um Pramod Lekhak trainiert ein Baummodell auf Monatsdaten für sieben Einzugsgebiete des Edwards-Aquifers in Texas. [3] Ein Diffusionsmodell ergänzt gezielt künstliche Beispiele für hohen Grundwasserzufluss im Training. [3] Die Zielwerte im Test von 2005 bis 2023 stammen aus historischen Schätzungen des US Geological Survey. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Im ersten Versuch ging das in Cibolo schief: Bei den höchsten fünf Prozent der Monatswerte fiel R² von 0,18 auf minus 2,57. [3] Die endgültige Konfiguration für Cibolo ergänzt nur 55 künstliche Beispiele aus zwei Bereichen hoher Zuflüsse. [3] In Blanco bleibt das R² für die Spitzen trotz Verbesserung negativ; über alle Monate fällt es von 0,59 auf 0,47. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit prüft ein einziges Aquifersystem und Monatswerte, keine einzelnen Starkregenereignisse. [3] Die Güte auf der Testperiode bestimmte mit, welche Einstellungen für die künstlichen Trainingsdaten ausgewählt wurden. [3] Die Werte sind deshalb kein unabhängiger Nachweis, dass die Gewinne auf neue Daten übertragbar sind. [3] Ob der Ansatz in anderen Gesteinstypen oder auf kürzeren Zeitskalen hilft, ist offen. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Macht AquaPrior jedes Unterwasserobjekt leichter erkennbar?",
+      "a": "Nein. In SUIM steigt die mittlere Flächenübereinstimmung, bei der Klasse Pflanzen sinkt sie jedoch. [1]"
+    },
+    {
+      "q": "Muss STGFN das Wetter kennen?",
+      "a": "Nein. Das veröffentlichte Modell verarbeitet unter anderem vergangene Geschwindigkeiten und zeitliche Merkmale; Wetter ist nicht Teil der Eingabe. [2]"
+    },
+    {
+      "q": "Waren auch die Grundwasserwerte im Test künstlich?",
+      "a": "Nein. Die künstlichen Beispiele ergänzen die Trainingsdaten. Im Test wurden historische Schätzungen der Grundwasserneubildung als Zielwerte verwendet. [3] Die Testperiode diente allerdings auch zur Auswahl der Einstellungen. [3]"
+    }
+  ],
+  "title": "Forschung: Konturen im Wasser, Verkehrstempo und Grundwasser",
+  "dek": "Ein Bildmodell prüft Unterwasserkonturen, ein kleineres Straßennetz liefert Tempoprognosen, künstliche Trainingsdaten helfen bei Grundwasserspitzen.",
+  "related": [
+    "news-ueberblick-morgen-2026-12-25",
+    "doclayout-mm-rag-pdf-belege-kontextbudget-analyse"
+  ],
+  "hero": {
+    "alt": "Ein heller, geschichteter Kalksteinblock auf goldgelbem Grund zeigt im Anschnitt einen dunklen, gewundenen Kanal.",
+    "caption": "Der Anschnitt steht für Wasser, das durch Hohlräume im Kalkstein in den Grundwasserleiter gelangt.",
+    "ai_generated": true
+  }
+}
