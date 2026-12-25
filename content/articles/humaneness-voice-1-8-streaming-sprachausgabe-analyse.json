@@ -1,0 +1,155 @@
+{
+  "slug": "humaneness-voice-1-8-streaming-sprachausgabe-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Humaneness Voice 1.8: Text rein, Audio raus im selben Lauf",
+  "dek": "Der Checkpoint spricht, während Text nachkommt: 12,5 Bilder je Sekunde, 48 kHz und Stimmkopie aus einem kurzen Clip. Was die Karte zum Betrieb sagt.",
+  "published": "2026-12-25T11:46:00+01:00",
+  "modified": "2026-12-25T11:46:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Humaneness Voice",
+    "LAION",
+    "Streaming-TTS",
+    "Sprachausgabe"
+  ],
+  "key_takeaways": [
+    "Audio entsteht, während Text nachkommt. [1]",
+    "Stimmkopie über einen Referenzclip von vier bis acht Sekunden. [1]",
+    "Nur fünf Sprachen, kein ausgerollter Inferenzanbieter. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein schwarzer Telefonhörer mit Spiralkabel vor violettem Grund, körnig im Risodruck.",
+    "caption": "Der Hörer steht für Sprache, die in beide Richtungen gleichzeitig läuft.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Humaneness Voice 1.8 gibt Audio aus, während Text nachkommt: Das Modell arbeitet mit 12,5 Bildern je Sekunde und 48 kHz, aufgebaut auf einem Sprachmodell mit 4,13 Milliarden Parametern und einem lokalen Transformer für die Audiocodecs. Eine Stimme lässt sich aus einem Referenzclip von vier bis acht Sekunden übernehmen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Aufbau aussieht"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell kombiniert ein Sprachmodell mit 4,13 Milliarden Parametern und einen lokalen Transformer, der zwölf Vektorquantisierungs-Codes des MOSS-Audiocodecs bei 12,5 Hz erzeugt; die Ausgabe läuft mit 48 kHz. Textstücke gehen hinein, Audiostücke kommen heraus, ohne dass auf das Ende eines Satzes gewartet wird. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Stimmkopie beschreibt die Karte einen Weg ohne eigenen Kopfteil: Ein neutraler Referenzclip von vier bis acht Sekunden wird transkribiert und als frühere Assistentenabschnitte in den Verlauf gelegt. Ein besonderer Kopfteil für die Stimme entfällt damit. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "12,5 Audiobilder je Sekunde, Ausgabe mit 48 kHz. [1]",
+        "Stimmkopie aus einem Referenzclip von vier bis acht Sekunden. [1]",
+        "Ende-Sperre über 0,80 Sekunden je Abschnitt empfohlen. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was das Training geändert hat"
+    },
+    {
+      "t": "p",
+      "x": "Der Vorgänger erreichte hohe Sprecherähnlichkeit, blieb aber emotional träge: Auf die Anweisung, panisch, lachend oder sarkastisch zu sprechen, kam oft dieselbe monotone Stimme. Der neue Checkpoint trainiert genau diesen Wechsel, über zehn bis zwölf Abschnitte lange Verläufe und in allen fünf Sprachen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Belohnung kombiniert vier Signale: einen Emotionskopf, einen Kontrastwert zwischen aufeinanderfolgenden Emotionen, die Erkennung von Lauten über einen Klassifikator mit 53 Klassen und Qualitätsmaße für Klang und Sprecherähnlichkeit. Dazu kommen harte Sperren über Wortfehlerrate, Abbrüche und Dauer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Betrieb beachten muss"
+    },
+    {
+      "t": "p",
+      "x": "Regieanweisungen und Laute stehen in Klammern im Text. Die Karte zeigt das an einem Beispiel mit vier Abschnitten, in dem eine Küche in Brand gerät: erschrockener Aufschrei, Anweisung, Erleichterung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für kurze Abschnitte empfiehlt die Karte, das Ende-Symbol in den ersten zehn Audiobildern zu sperren, also 0,80 Sekunden bei 12,5 Hz. Das verhindert, dass ein Abschnitt nach einem einzigen Bild endet, ohne Latenz zu kosten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint ist damit ein Baustein für Anwendungen, in denen Text und Stimme gleichzeitig laufen: Hörspiele mit verteilten Rollen, Spiele mit Reaktionen im Satz, Ansagen, die auf Ereignisse antworten. In allen drei Fällen zählt, dass die Stimme ohne Pause umschaltet. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für klassische Vorlesesysteme ist der Aufwand dagegen hoch: Ein Modell mit 4,13 Milliarden Parametern braucht mehr Speicher als ein reiner Vocoder, und die Karte nennt keine kleinere Variante. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für Dialoge heißt"
+    },
+    {
+      "t": "p",
+      "x": "In einem Gespräch kann der Text schon ankommen, während die Stimme noch spricht; die Ausgabe muss nicht auf den nächsten Satz warten. Genau darin liegt der Unterschied zu einer Ausgabe, die pro Anfrage einen fertigen Text voraussetzt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für Telefonagenten ist das der interessante Teil: Die Stimme kann mitten im Satz die Richtung ändern, wenn der Text es vorgibt. Die Karte führt die Abstammung offen: Der Checkpoint baut auf GRPO v2 FullFT auf, dieser auf der Reihe Humaneness Voice 1.7, und am Anfang steht ein lokaler Transformer für Sprachausgabe mit 4,55 Milliarden Parametern. Wer die Reihe prüfen will, kann jeden Schritt nachvollziehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Test steht eine Demo auf Hugging Face bereit; die Karte verlinkt sie zusammen mit den vollständigen Prüfwerten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen und Zugang"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt zwei Schwächen: Bei sprachübergreifender Stimmkopie behält der Sprecher den Akzent der Referenz, und bei schnellen ironischen Wechseln im Deutschen und Französischen können kurze Verlegenheitsatemzüge auftreten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die fünf Sprachen sind fest; weitere nennt die Karte nicht. Der Checkpoint steht unter CC BY 4.0, ohne Zugangsschranke, mit 51 Dateien und 4,13 Milliarden Parametern in BF16. Bei Inferenzanbietern ist er nicht ausgerollt; wer ihn nutzen will, betreibt ihn selbst. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Änderungsverlauf belegt den Upload am 25. Dezember: erst die Gewichte, dann Karte und Prüfwerkzeuge, zuletzt ein Playbook mit Vergleichen über fünf Läufe. [3] Ein Hinweis zur Einordnung: Das Modell ist ein experimenteller Forschungscheckpoint, kein Produkt. Die Karte sagt das selbst, und die Versionsbezeichnung v3d trägt den Charakter eines Zwischenstands. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Einsatz heißt"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine Sprachausgabe mit schnellen Stimmungswechseln braucht, bekommt hier ein Modell, das auf Anweisungen im Text reagiert statt auf feste Sprechstile. Das ist der Unterschied zu einer Ausgabe, die pro Abschnitt einen Stil wählt und ihn bis zum Ende durchhält. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Offen bleibt die Frage nach der Rechenlast im Betrieb: Die Karte nennt die Rate von 12,5 Bildern je Sekunde, aber keine Messung zur Latenz auf bestimmter Hardware. Für eine Produktionsplanung fehlt damit die belastbare Zahl. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT: Modellkarte mit Prüfwerten, Betriebshinweisen und Lizenz",
+      "publisher": "Hugging Face / LAION",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Änderungsverlauf des Modellarchivs mit Upload der Gewichte am 25.12.2026",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT/commits/main",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "audio-sprach-ki",
+    "muse-realtime-voice-unterbrechung-analyse",
+    "fish-audio-realtime1-mini-sprecherwechsel-analyse"
+  ]
+}
