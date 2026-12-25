@@ -1,0 +1,159 @@
+{
+  "slug": "ling-3-3-flash-architektur-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Ling-3.3-flash: 25 Milliarden aktiv von 564 Milliarden",
+  "dek": "Der MoE-Kern hat 512 Experten, 72 Schichten und ein hybrides Aufmerksamkeitsmuster. Was die Modellkarte zur Architektur und zum Betrieb sagt.",
+  "published": "2026-12-25T13:44:00+01:00",
+  "modified": "2026-12-25T13:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling-3.3",
+    "inclusionAI",
+    "MoE",
+    "Langkontext"
+  ],
+  "key_takeaways": [
+    "564 Milliarden Parameter gesamt, 25 Milliarden je Token aktiv. [1]",
+    "512 Experten, acht davon plus ein geteilter je Token. [1]",
+    "Eine Million Token Kontext über lineare und komprimierte Aufmerksamkeit. [1]"
+  ],
+  "hero": {
+    "alt": "Ein alter Sicherungskasten mit vielen Keramiksicherungen vor blauem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Die vielen Sicherungen stehen für 512 Experten, von denen nur wenige je Token aktiv sind.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ling-3.3-flash ist ein multimodales MoE-Modell mit 25 Milliarden aktivierten Parametern pro Token. Die Kopfzahl nennt 560 Milliarden Gesamtparameter, die Architekturtabelle 564 Milliarden. Es verarbeitet Text, Bild und Video in einem Kontext von einer Million Token. Eine gehostete Anbieter-API ist nicht verifiziert. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Die beiden Größen beschreiben nicht dasselbe: 564 Milliarden sind der Speicherbedarf der Gewichte in BF16, 25 Milliarden die Rechenarbeit je Token. Beides ist kein Hinweis auf die Hardware, die im Betrieb nötig ist; die Karte nennt dafür eigene Rezepte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Kern besteht aus 72 Schichten, davon vier dicht. 512 geroutete Experten stehen bereit, je Token werden acht davon plus ein geteilter Experte aktiviert. Die mittlere Expertenbreite liegt bei 1.280, die dichte Zwischenschicht bei 10.240. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "564 Milliarden Parameter gesamt, 25 Milliarden aktiv je Token. [1]",
+        "72 Schichten, davon 63 mit linearer und 9 mit komprimierter Aufmerksamkeit. [1]",
+        "512 geroutete Experten, 8 aktiv plus 1 geteilter, Vokabular 157.184. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Aufmerksamkeit aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "63 Schichten nutzen lineare Aufmerksamkeit vom Typ KDA, neun Schichten eine komprimierte Variante vom Typ CSA, im Verhältnis 7 zu 1. Dazu kommen 64 Aufmerksamkeitsköpfe, 32 Indexerköpfe, eine Kompressionsrate von 4 und ein Top-k von 2.048. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Muster ist der eigentliche Grund für den langen Kontext: Lineare Aufmerksamkeit wächst mit der Länge weniger stark als die klassische. Eine Million Token sind damit keine Zusage über Geschwindigkeit, sondern eine Obergrenze, die das Rezept tragen soll. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man es startet"
+    },
+    {
+      "t": "p",
+      "x": "Für SGLang gibt es ein fertiges Container-Image und ein Rezept mit acht Grafikkarten der 141-GB-Klasse, also H200 oder B200; auf vier GB300 genügen vier Karten. vLLM braucht einen eigenen Build und läuft mit Expertenparallelität und Präfix-Zwischenspeicherung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der spekulative Drafter Ling-3.3-flash-dspark ist kein eigenes Basismodell, sondern ein Zusatz für die Dekodierung: fünf vorgeschlagene Token je Schritt, geprüft vom Hauptmodell. Die Karte führt dafür eigene Startparameter. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Denkmodus ist in der Chat-Vorlage standardmäßig an und lässt sich je Anfrage abschalten. Empfohlen sind Temperatur 1,0, top_p 0,95 und top_k 20. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer das Modell auf einer einzelnen Maschine betreibt, verteilt die Experten über die Karten; die Karte nennt dafür eigene Startparameter für SGLang und vLLM, darunter eine Parallelisierung der Experten. Ohne diese Verteilung passt der Speicher nicht in acht Karten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Name flash trägt"
+    },
+    {
+      "t": "p",
+      "x": "Der Zusatz flash bezieht sich auf die aktivierten Parameter, nicht auf die Gesamtgröße: 25 Milliarden je Token sind der Rechenaufwand, 564 Milliarden der Speicher. Ein Modell dieser Bauart lässt sich damit auf einer Maschine mit acht Beschleunigern betreiben, wenn die Expertenverteilung passt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zur Nachschulung selbst nennt die Karte keine Tokenzahl und keinen Datenmix. Sie verweist auf ein Trainingsinhalt-Dokument, das den Umfang offenlegt, ohne das Rezept zu beschreiben. Ein Vergleich der Trainingsstufen mit dem Vorgänger ist damit nicht möglich. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bild und Video gehen im selben Nachrichtenformat hinein wie Text, als Bild- oder Videoadresse in einem Inhaltsblock. Die Karte zeigt das an einem Beispiel mit einem einzelnen Bild und einer Frage dazu. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Veröffentlichung umfasst"
+    },
+    {
+      "t": "p",
+      "x": "Das Archiv liegt unter MIT, ohne Zugangsschranke, mit 53 Safetensors-Dateien und 71 Dateien insgesamt; angelegt wurde es am 24. Dezember, zuletzt geändert am 25. Dezember. Die Änderungen vom 25. Dezember betreffen die Startanleitung für den ersten Tag. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein separates Ankündigungsdatum ist nicht verifiziert. Die Karte selbst spricht von der Veröffentlichung am ersten Tag und verweist auf ein Trainingsinhalt-Dokument, das den Datenumfang offenlegt. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für den langen Kontext nennt die Startmatrix zwei Stichworte: einen zweistufigen Zwischenspeicher und die Trennung von Vorlauf und Dekodierung auf getrennte Maschinen. Beides senkt den Speicherbedarf im Betrieb, ohne die Obergrenze von einer Million Token zu ändern. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, den die Karte offenlässt: Wie sich das Modell bei Bildern und Videos im Vergleich zu Text verhält, steht in keiner der geprüften Quellen. Die Beispiele zeigen die Formate, nicht die Qualität. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt; bei den Inferenzanbietern ist das Modell nicht ausgerollt. Wer es betreibt, braucht eigene Hardware im Bereich mehrerer Hundert Gigabyte Speicher. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt außerdem keine Messung zum Durchsatz bei einer Million Token. Wer lange Kontexte plant, muss die Geschwindigkeit selbst messen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/Ling-3.3-flash: Modellkarte mit Architektur, Prüfwerten und Startrezepten",
+      "publisher": "Hugging Face / inclusionAI",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Ling-3.3-flash mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Änderungsverlauf des Archivs mit Startanleitung vom 25.12.2026",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "architekturen-im-ueberblick",
+    "ling-3-2-air-analyse"
+  ]
+}
