@@ -1,0 +1,167 @@
+{
+  "slug": "seed-asr-2-5-bestehende-kennungen-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Seed ASR 2.5: Neues Modell, alte Kennungen",
+  "dek": "BytePlus liefert Seed ASR 2.5 über drei bestehende Ressourcen-IDs aus. Was sich ändert, was gleich bleibt und wo die Doku noch 2.0 sagt.",
+  "published": "2026-12-25T20:41:11+01:00",
+  "modified": "2026-12-25T20:41:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Seed ASR 2.5",
+    "Spracherkennung",
+    "BytePlus",
+    "API"
+  ],
+  "key_takeaways": [
+    "Drei Kennungen, ein Modell: auc, auc_turbo, sauc.duration. [1] [2] [3]",
+    "Datei bis 5 Stunden und 512 Megabyte, Flash bis 2 Stunden und 100 Megabyte. [1] [2]",
+    "bigmodel bleibt bei ASR 1.0. [3]"
+  ],
+  "hero": {
+    "alt": "Ein Studiomikrofon mit Spinne vor orangem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Das Mikrofon steht für die Aufnahme, die durch drei Wege läuft.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "BytePlus liefert Seed ASR 2.5 jetzt über drei bestehende Kennungen aus: volc.seedasr.auc für Dateien, volc.seedasr.auc_turbo für den Flash-Modus und volc.seedasr.sauc.duration für gestreamte Eingabe ohne fortlaufende Erkennung. Neue Modellkennungen gibt es nicht. Die Dokumente tragen den 25. Dezember als Aktualisierungsdatum, eine genaue Aktivierungszeit nennen sie nicht. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich geändert hat"
+    },
+    {
+      "t": "p",
+      "x": "Der Wechsel steckt in der Zuordnung, nicht in einer neuen Adresse. Wer bisher volc.seedasr.auc aufgerufen hat, bekommt seit der Aktualisierung Ergebnisse von Seed ASR 2.5, ohne den Aufruf zu ändern. Dasselbe gilt für den Flash-Modus unter volc.seedasr.auc_turbo und für den WebSocket-Modus bigmodel_nostream unter volc.seedasr.sauc.duration. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist für Bestandsanlagen bequem und für Prüfungen unangenehm: Ein Vergleichstest, der vor und nach dem 25. Dezember dieselbe Kennung aufruft, vergleicht zwei Modelle, ohne dass sich am Aufruf etwas ändert. Wer reproduzierbar messen will, muss den Tag im Protokoll festhalten. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Drei Kennungen, ein Modell: auc, auc_turbo, sauc.duration. [1] [2] [3]",
+        "Datei bis 5 Stunden und 512 Megabyte, Flash bis 2 Stunden und 100 Megabyte. [1] [2]",
+        "bigmodel bleibt bei ASR 1.0, nostream nutzt 2.5. [3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Wege unterscheiden"
+    },
+    {
+      "t": "p",
+      "x": "Der asynchrone Weg nimmt Audiodateien bis 512 Megabyte und bis fünf Stunden Länge, gibt eine Aufgabenkennung zurück und wird über eine zweite Abfrage abgeholt. Der Flash-Modus antwortet in einer einzigen HTTP-Antwort und ist auf zwei Stunden und 100 Megabyte begrenzt; für längere Dateien verweist die Dokumentation auf den asynchronen Weg. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der WebSocket-Weg hat zwei Modi. Der alte, bidirektionale Modus bigmodel unterstützt ausschließlich ASR 1.0 und liefert Ergebnisse so früh wie möglich. Der Modus bigmodel_nostream liefert ebenfalls je Paket eine Antwort, aber erst nach 15 Sekunden Eingabe oder nach dem letzten Paket, und er ist der Modus, der jetzt 2.5 nutzt. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Dokumente selbst verraten"
+    },
+    {
+      "t": "p",
+      "x": "Die Streaming-Seite ist an einer Stelle noch nicht nachgezogen: Im Beispielcode steht als Kommentar zur Kennung volc.seedasr.sauc.duration weiterhin ASR 2.0. Der Fließtext darüber sagt dagegen, dass dieser Endpunkt jetzt Seed ASR 2.5 verwendet. Wer nur den Code liest, liest den alten Stand. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ältere Beispiele derselben Seite nennen außerdem noch 2.0 an Stellen, die für den Betrieb nicht maßgeblich sind. Das ist kein Widerspruch im Dienst, sondern eine Dokumentation im Übergang, und es ist der Grund, warum hier jede Kennung einzeln genannt wird statt von allen Streaming-Endpunkten zu sprechen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo der Dienst läuft"
+    },
+    {
+      "t": "p",
+      "x": "Alle drei Wege laufen unter dem dokumentierten Host voice.ap-southeast-1.bytepluses.com, also in der Region Singapur. Ob und wo weitere Regionen den Stand 2.5 führen, sagen die geprüften Seiten nicht; dazu lässt sich aus ihnen nichts ableiten. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein bezahlter Testaufruf wurde für diese Analyse nicht gemacht. Die Aussagen stützen sich auf die Dokumentation und die Tarifseite, nicht auf eigene Messungen. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für Umstellungen bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Für Bestandsanlagen ist der Wechsel unsichtbar, solange niemand die Ergebnisse vergleicht. Für neue Projekte heißt es, dass die Wahl der Kennung nicht mehr die Wahl des Modells ist: Wer den älteren Stand will, findet ihn nur noch über die Kennung volc.bigasr.auc für Seed ASR 1.0 im Dateiweg, und im gestreamten Modus bigmodel. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Erkennungssprache setzen will, kann das im Modus bigmodel_nostream tun; der bidirektionale Modus kennt den Parameter nicht. Ohne Angabe versteht das Modell Mandarin, Englisch, Kantonesisch, Shanghainisch und weitere chinesische Varianten, dazu weitere Sprachen je nach Einstellung. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Wege kosten"
+    },
+    {
+      "t": "p",
+      "x": "Die Preise hängen am Dienst, nicht am Modell: 0,12 Dollar je Stunde für Dateien im Abruf, 0,36 für den Flash-Modus, 0,15 für Streaming. Für den Flash-Modus liegt der Preis dreimal so hoch wie für den Standardweg, was den Unterschied zwischen einer Antwort in einem Aufruf und einer Aufgabe mit Abholung abbildet. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen Quoten statt reiner Stundenzahl: 10 gleichzeitige Verbindungen sind Standard, in der Testphase drei. Wer viele Dateien parallel schickt, plant die Verbindungen mit, nicht nur die Stunden. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür das gedacht ist"
+    },
+    {
+      "t": "p",
+      "x": "Für Ablagen mit vielen Aufnahmen ist der asynchrone Weg der richtige: Dateien hochladen, Aufgaben abholen, Ergebnisse einsammeln. Für eine Untertitelung, die während des Gesprächs mitlaufen soll, ist der WebSocket-Modus gedacht, und dort der Modus bigmodel_nostream, weil er den Stand 2.5 nutzt. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein genaues Datum der Umschaltung fehlt. Die Seiten tragen den 25. Dezember als Aktualisierung, was ein Redaktionsdatum ist und kein Startzeitpunkt. Wer den Wechsel belegen will, braucht einen eigenen Aufruf mit Protokoll. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "BytePlus: Submit Task für Audiodateien mit Zuordnung von volc.seedasr.auc zu Seed ASR 2.5",
+      "publisher": "BytePlus",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofilesubmittask",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus: Flash-Modus mit volc.seedasr.auc_turbo und Grenzen je Datei",
+      "publisher": "BytePlus",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile-flash",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus: WebSocket-Erkennung mit bigmodel_nostream und volc.seedasr.sauc.duration",
+      "publisher": "BytePlus",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrstreaming",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus: Tarifseite für Spracherkennung mit Stundenpreisen und Quoten",
+      "publisher": "BytePlus",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrbilling",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Artificial Analysis: Seed ASR 2.5 im Wortfehlerraten-Index",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/speech-to-text/models/seed-asr",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "multimodale-modelle",
+    "agenten-architekturen",
+    "architekturen-im-ueberblick"
+  ]
+}
