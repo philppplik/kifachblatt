@@ -1,0 +1,147 @@
+{
+  "slug": "robotdlss-ein-schritt-renderer-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "RobotDLSS: Ein Schritt von der Simulation zum Bild",
+  "dek": "Ein eingefrorener FLUX-Kopf und ein DINOv3-Rückgrat machen aus Simulationsbildern Fotorealistik. Wie das ohne Entrauschungskette funktioniert.",
+  "published": "2026-12-25T17:45:47+01:00",
+  "modified": "2026-12-25T17:45:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RobotDLSS",
+    "Sim-to-Real",
+    "Rendering",
+    "Diffusion"
+  ],
+  "key_takeaways": [
+    "Ein Schritt je Bild, kein Entrauschungspfad. [1]",
+    "DINOv3-Rückgrat mit rund einer Milliarde Parametern plus eingefrorener FLUX-Kopf. [1]",
+    "Drei destillierte Varianten im selben Archiv, ohne eigene Modellkennung. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein Stapel aus wenigen Holz-Bauklötzen vor korallenrotem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Die Klötze stehen für eine Szene, die gebaut und dann beleuchtet wird.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "RobotDLSS macht aus Bildern einer Simulation fotorealistische Bilder, die pixelgenau auf der Simulation sitzen und ihr Aussehen aus wenigen Fotos der echten Szene nehmen. Das volle Modell rechnet einen Schritt je Bild. Seit dem 25. Dezember liegen drei destillierte Varianten im selben offenen Archiv. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell leistet"
+    },
+    {
+      "t": "p",
+      "x": "Ein Simulator liefert die Geometrie richtig und das Aussehen falsch. RobotDLSS behält die Geometrie und tauscht das Aussehen: Als Eingabe dienen die Farbbilder einer oder mehrerer Kameras, einige Referenzfotos von Szene, Roboter und Objekten und optional Tiefe, Instanzkennungen und Kameraposen. Ausgabe ist ein Farbbild, das an derselben Stelle sitzt wie die Vorlage. Text versteht das Modell nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wichtig für die Einordnung: Das Modell steuert keinen Roboter. Es rendert Simulationsbilder, mit denen sich Steuerungen trainieren oder prüfen lassen. Die Bewegung kommt aus der Simulation, nicht aus dem Modell. [1] [3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Rückgrat: DINOv3 ViT-L/16 plus 18 Blöcke, rund eine Milliarde Parameter. [1]",
+        "Renderkopf: FLUX.2 klein 4B, eingefroren, über LoRA angepasst. [1]",
+        "Checkpoint: 1,19 Milliarden trainierte Parameter, 4,8 Gigabyte. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie es aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Teile tragen die Rechnung. Ein Rückgrat aus einem Patch-Encoder DINOv3 ViT-L/16 und 18 Aufmerksamkeitsblöcken mit rund einer Milliarde Parametern lässt jedes Kachelfeld des Simulationsbildes sein Aussehen aus den Referenzfotos lesen. Ein Renderkopf auf Basis von FLUX.2 klein 4B, eingefroren und über LoRA sowie kleine Zusatzmodule angepasst, macht daraus in einem einzigen Diffusionsschritt das Ausgabebild. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der veröffentlichte Checkpoint enthält 1,19 Milliarden trainierte Parameter. Der eingefrorene FLUX-Teil mit 4 Milliarden wird getrennt geladen, ebenso sein VAE. Das ist der Grund, warum die Datei mit 4,8 Gigabyte kleiner ist als die Summe der beiden Teile. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei destillierten Varianten sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Varianten sind keine anderen Modelle mit eigenen Kennungen, sondern drei Ordner im selben Archiv mit je einer Gewichtsdatei. Sie unterscheiden sich in der Tiefe: Das große Modell hat 24 DINOv3-Schichten, 18 Rückgrat-Blöcke und 25 FLUX-Blöcke, die kleine Fassung nur 6, 4 und 7. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Unterschied ist die Auflösung. Die beiden größeren Varianten rechnen intern auf drei Vierteln der Zielgröße, die kleinste auf der Hälfte, und skalieren danach hoch. Die kleinen Faltungsnetze ersetzen dabei den VAE-Encoder und -Dekoder von FLUX. Das spart Rechenzeit und Speicher, kostet aber Schärfe. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Referenzen wirken"
+    },
+    {
+      "t": "p",
+      "x": "Die Referenzfotos sind kein Stilvorbild im Groben, sondern eine Nachschlagequelle je Bildbereich. Jede Kachel des Simulationsbildes liest für sich, wie das Material an dieser Stelle aussieht; deshalb bleibt die Geometrie erhalten, während Farbe und Oberfläche aus den Fotos kommen. Wer mehrere Kameras einspeist, gibt dem Modell mehr Ansichten derselben Szene und damit mehr Material für Bereiche, die eine Kamera nicht sieht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Tiefe, Instanzkennungen und Kameraposen sind optional. Sie helfen, kosten aber Vorbereitung im Simulator. Das Modell funktioniert auch ohne sie, weil die Zuordnung über die Bildposition läuft. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde überwacht auf Paaren aus gerenderten und echten Bildern: Die Simulation liefert die Vorlage, die Referenzfotos die Erscheinung. Der Renderkopf blieb dabei eingefroren, nur die LoRA-Anpassung und die kleinen Zusatzmodule wurden gelernt, dazu der Patch-Encoder fein abgestimmt. Die übrigen Rückgrat-Schichten entstanden von Grund auf. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das erklärt, warum das Modell ohne Text auskommt: Es hat nie gelernt, eine Beschreibung umzusetzen, sondern nur, eine Vorlage mit einer Erscheinung zu füllen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der eine Schritt bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Ein Schritt je Bild heißt: keine Kette aus Entrauschungsschritten, keine Zeit für einen zweiten Durchlauf. Das ist der Grund, warum die kleinen Varianten Bildraten erreichen, die für eine Schleife im Trainingsbetrieb reichen. Es heißt aber auch, dass Fehler nicht durch weitere Schritte geglättet werden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modelle lesen das vorherige Ausgabebild nicht durchgehend. Bei der kleinsten Variante fehlt dieser Rückgriff ganz, deshalb flackern ihre Bilder auf manchen Clips stärker als die des vollen Modells. Wer eine stabile Bildfolge braucht, nimmt die mittlere oder die große Fassung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Angaben stammen von Ai2. Eine unabhängige Messung der Bildqualität fehlt, und die Beispiele im Archiv sind ausgewählte Clips. Wer die Zahlen nachrechnen will, braucht dieselbe Karte, dieselbe Auflösung und dieselbe Zahl an Kameras. Ein gehosteter Dienst ist nicht bestätigt; das Modell läuft auf eigener Hardware mit dem veröffentlichten Code. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS: Modellkarte mit Aufbau, Grenzen und den drei destillierten Varianten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/allenai/RobotDLSS",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: RobotDLSS mit Lizenzfeld, Basis und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/allenai/RobotDLSS",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS: Projektseite mit Beispielen und Autorenliste",
+      "publisher": "Ai2",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "architekturen-im-ueberblick"
+  ]
+}

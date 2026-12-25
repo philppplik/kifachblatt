@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "robotdlss-202612-card": {
+      "title": "RobotDLSS: Modellkarte mit Aufbau, Grenzen und den drei destillierten Varianten",
+      "url": "https://huggingface.co/allenai/RobotDLSS",
+      "accessed": "2026-12-25"
+    },
+    "robotdlss-202612-api": {
+      "title": "Hugging Face API: RobotDLSS mit Lizenzfeld, Basis und Datum",
+      "url": "https://huggingface.co/api/models/allenai/RobotDLSS",
+      "accessed": "2026-12-25"
+    },
+    "robotdlss-202612-site": {
+      "title": "RobotDLSS: Projektseite mit Beispielen und Autorenliste",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "accessed": "2026-12-25"
+    },
     "rh-h3-infinite-202612-card": {
       "title": "RH-H3-Infinite: Modellkarte mit Dateien, Prüfsummen und Laufzeitanleitung",
       "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
@@ -17486,6 +17501,101 @@
           "label": "Paper",
           "value": "arXiv 2612.24571 vom 15. Dezember 2026",
           "source": "rh-h3-infinite-202612-paper"
+        }
+      ]
+    },
+    {
+      "slug": "robotdlss",
+      "name": "RobotDLSS",
+      "initials": "RD",
+      "seo_title": "RobotDLSS: Simulation wird fotorealistisch",
+      "summary": "RobotDLSS macht aus Bildern einer Simulation fotorealistische Bilder, die pixelgenau auf der Simulation sitzen und ihr Aussehen aus wenigen Fotos der echten Szene nehmen. Das volle Modell rechnet einen Schritt je Bild. Drei destillierte Varianten erreichen 44, 69 und 131 Bilder je Sekunde bei einer Kamera und 512 Pixeln auf einer L40S. Das Modell steuert keinen Roboter.",
+      "detail": "Zwei Teile: ein Rückgrat aus einem DINOv3 ViT-L/16 Patch-Encoder und 18 Aufmerksamkeitsblöcken mit rund einer Milliarde Parametern, das je Kachelfeld die Erscheinung aus den Referenzfotos liest, und ein eingefrorener Renderkopf auf Basis von FLUX.2 klein 4B, der über LoRA und kleine Zusatzmodule in einem Diffusionsschritt das Bild erzeugt. Die destillierten Varianten ersetzen den VAE-Encoder und -Dekoder durch kleine Faltungsnetze und rechnen intern auf drei Vierteln oder der Hälfte der Zielgröße.",
+      "access": "Ein Archiv ohne Zugangsschranke. Das volle Modell enthält 1,19 Milliarden trainierte Parameter in einer Datei mit 4,8 Gigabyte; der eingefrorene FLUX-Teil wird getrennt geladen. Die Varianten distilled-l, distilled-m und distilled-s liegen als eigene Ordner mit 1,15, 0,84 und 0,63 Milliarden Parametern bei. Für dieses Porträt wurde kein Modell ausgeführt.",
+      "license": "DINOv3-Lizenz, gedacht für Forschung und Lehre nach den Grundsätzen von Ai2. Grundlage sind FLUX.2 klein 4B von Black Forest Labs und DINOv3 ViT-L/16 von Meta.",
+      "limits": "Die Bildraten gelten für eine Kamera bei 512 mal 512 Pixeln auf einer L40S und lassen sich nicht auf mehrere Kameras oder andere Hardware übertragen. Die Bilder sind weicher als beim vollen Modell, die kleinste Variante flackert auf manchen Clips, flache Objekte können als Tischplatte gerendert werden. Eine unabhängige Nachmessung fehlt.",
+      "rich_model": {
+        "api": "allenai/RobotDLSS (Gewichte)",
+        "headline": "Geometrie aus der Simulation, Aussehen aus dem Foto",
+        "answer": "RobotDLSS macht aus Bildern einer Simulation fotorealistische Bilder, die pixelgenau auf der Simulation sitzen und ihr Aussehen aus wenigen Fotos der echten Szene nehmen. Das volle Modell rechnet einen Schritt je Bild. Drei destillierte Varianten erreichen 44, 69 und 131 Bilder je Sekunde bei einer Kamera und 512 Pixeln auf einer L40S. Das Modell steuert keinen Roboter.",
+        "technical": "Zwei Teile: ein Rückgrat aus einem DINOv3 ViT-L/16 Patch-Encoder und 18 Aufmerksamkeitsblöcken mit rund einer Milliarde Parametern, das je Kachelfeld die Erscheinung aus den Referenzfotos liest, und ein eingefrorener Renderkopf auf Basis von FLUX.2 klein 4B, der über LoRA und kleine Zusatzmodule in einem Diffusionsschritt das Bild erzeugt. Die destillierten Varianten ersetzen den VAE-Encoder und -Dekoder durch kleine Faltungsnetze und rechnen intern auf drei Vierteln oder der Hälfte der Zielgröße.",
+        "practical": "Ein Archiv ohne Zugangsschranke. Das volle Modell enthält 1,19 Milliarden trainierte Parameter in einer Datei mit 4,8 Gigabyte; der eingefrorene FLUX-Teil wird getrennt geladen. Die Varianten distilled-l, distilled-m und distilled-s liegen als eigene Ordner mit 1,15, 0,84 und 0,63 Milliarden Parametern bei. Für dieses Porträt wurde kein Modell ausgeführt.",
+        "input": "Simulationsbilder und Referenzfotos",
+        "output": "Fotorealistische Bilder, pixelgenau zur Vorlage",
+        "context": "Kein Text, keine Steuerbefehle",
+        "pricing_note": "Kein Preis. Betrieb auf eigener Hardware; die Quellen nennen keinen gehosteten Tarif.",
+        "sections": [
+          [
+            "Wie rechnet das Modell?",
+            "Zwei Teile: ein Rückgrat aus einem DINOv3 ViT-L/16 Patch-Encoder und 18 Aufmerksamkeitsblöcken mit rund einer Milliarde Parametern, das je Kachelfeld die Erscheinung aus den Referenzfotos liest, und ein eingefrorener Renderkopf auf Basis von FLUX.2 klein 4B, der über LoRA und kleine Zusatzmodule in einem Diffusionsschritt das Bild erzeugt. Die destillierten Varianten ersetzen den VAE-Encoder und -Dekoder durch kleine Faltungsnetze und rechnen intern auf drei Vierteln oder der Hälfte der Zielgröße."
+          ],
+          [
+            "Welche Varianten gibt es?",
+            "Ein Schritt je Bild. Keine Text-Eingabe, keine Steuerbefehle. Eingabe sind Simulationsbilder einer oder mehrerer Kameras, Referenzfotos und optional Tiefe, Instanzkennungen und Kameraposen."
+          ],
+          [
+            "Wie belastbar sind die Angaben?",
+            "Die Bildraten gelten für eine Kamera bei 512 mal 512 Pixeln auf einer L40S und lassen sich nicht auf mehrere Kameras oder andere Hardware übertragen. Die Bilder sind weicher als beim vollen Modell, die kleinste Variante flackert auf manchen Clips, flache Objekte können als Tischplatte gerendert werden. Eine unabhängige Nachmessung fehlt."
+          ]
+        ],
+        "faq": [
+          [
+            "Steuert RobotDLSS Roboter?",
+            "Nein. Das Modell rendert Simulationsbilder; die Bewegung kommt aus dem Simulator."
+          ],
+          [
+            "Welche Lizenz gilt?",
+            "Die DINOv3-Lizenz, für Forschung und Lehre nach den Grundsätzen von Ai2."
+          ],
+          [
+            "Gibt es eine gehostete API?",
+            "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt."
+          ]
+        ],
+        "name": "RobotDLSS",
+        "date": "2026-12-25",
+        "checked": "2026-12-25",
+        "source": "robotdlss-202612-card",
+        "url": "https://huggingface.co/allenai/RobotDLSS"
+      },
+      "company": "ai2",
+      "published": "2026-12-25",
+      "checked": "2026-12-25",
+      "sources": [
+        "robotdlss-202612-card",
+        "robotdlss-202612-api",
+        "robotdlss-202612-site"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "allenai/RobotDLSS",
+          "source": "robotdlss-202612-api"
+        },
+        {
+          "label": "Parameter",
+          "value": "1,19 Milliarden trainiert, 4 Milliarden eingefroren",
+          "source": "robotdlss-202612-card"
+        },
+        {
+          "label": "Varianten",
+          "value": "distilled-l, distilled-m, distilled-s",
+          "source": "robotdlss-202612-card"
+        },
+        {
+          "label": "Lizenz",
+          "value": "DINOv3-Lizenz",
+          "source": "robotdlss-202612-api"
+        },
+        {
+          "label": "Basis",
+          "value": "FLUX.2 klein 4B und DINOv3 ViT-L/16",
+          "source": "robotdlss-202612-card"
+        },
+        {
+          "label": "Bildraten",
+          "value": "44, 69 und 131 je Sekunde bei einer Kamera und 512 Pixeln",
+          "source": "robotdlss-202612-card"
         }
       ]
     }

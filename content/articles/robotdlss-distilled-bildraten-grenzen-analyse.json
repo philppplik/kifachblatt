@@ -1,0 +1,147 @@
+{
+  "slug": "robotdlss-distilled-bildraten-grenzen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "RobotDLSS Distilled: 131 Bilder je Sekunde",
+  "dek": "Die drei destillierten Varianten sind schnell, aber die Zahlen gelten für eine Kamera und eine Karte. Was sie tragen und was nicht.",
+  "published": "2026-12-25T17:45:57+01:00",
+  "modified": "2026-12-25T17:45:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RobotDLSS",
+    "Sim-to-Real",
+    "Benchmark-Methodik",
+    "Rendering"
+  ],
+  "key_takeaways": [
+    "44, 69 und 131 Bilder je Sekunde für die drei Varianten. [1]",
+    "Gemessen mit einer Kamera bei 512 mal 512 Pixeln auf einer L40S. [1]",
+    "Weichere Bilder, Flackern bei der kleinsten Fassung, flache Objekte als Tischplatte. [1]"
+  ],
+  "hero": {
+    "alt": "Eine mechanische Stoppuhr aus Messing vor blauem Grund, körnig im Risodruck.",
+    "caption": "Die Uhr steht für Bildraten, die nur unter einer festen Bedingung gelten.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ai2 nennt für die drei destillierten Varianten 44, 69 und 131 Bilder je Sekunde. Die Zahl gilt für eine Kamera mit 512 mal 512 Pixeln auf einer L40S. Auf mehrere Kameras oder andere Hardware lässt sie sich nicht übertragen. Die Modelle steuern keine Roboter, sie rendern Simulationsbilder mit Fotoreferenzen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die drei Werte gehören zu den Fassungen distilled-l, distilled-m und distilled-s, in dieser Reihenfolge. Gemessen wurde eine Kamera, eine Auflösung von 512 mal 512 Pixeln und eine einzelne Karte vom Typ L40S. Ai2 schreibt dazu, die Bildqualität sei etwas geringer als beim vollen Modell. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Damit sind die Zahlen eine Aussage über eine feste Ecke des Betriebs. Wer zwei Kameras rendert, verdoppelt nicht einfach die Arbeit, weil die Referenzen geteilt werden und die Kacheln anders liegen. Wer eine andere Karte hat, bekommt andere Werte. Wer größer als 512 rechnet, ebenfalls. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "44, 69 und 131 Bilder je Sekunde für die drei Varianten. [1]",
+        "Eine Kamera, 512 mal 512 Pixel, eine L40S. [1]",
+        "0,63 bis 1,15 Milliarden Parameter, 1,30 bis 2,35 Gigabyte je Datei. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Qualität nachlässt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte benennt die Schwächen selbst. Die Bilder sind weicher als beim vollen Modell, am sichtbarsten an den Zielen der Simulation, in Bereichen, die aus Referenzen anderer Kameras gefüllt werden, und in feinen Texturen der Fotos. Je kleiner die Variante, desto größer der Abstand. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt ist das Flackern. Die kleinste Fassung liest das vorherige Ausgabebild nicht und ändert sich dadurch von Bild zu Bild stärker. Ai2 empfiehlt für stabile Bilder die mittlere oder die große Variante. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein dritter Punkt betrifft flache Gegenstände: Auf einem Tisch liegende Matten können als Tischplatte gerendert werden. Im Beispielclip mit zwei grünen Matten passiert das bei den beiden größeren Varianten ab dem ersten Bild, die kleinste zeichnet sie blass und teilweise durchsichtig. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Einsatz heißt"
+    },
+    {
+      "t": "p",
+      "x": "Für das Training einer Steuerung zählt, ob die gerenderten Bilder die Wirklichkeit so treffen, dass die gelernte Politik überträgt. Schnellere Bilder nützen nur, wenn die Abweichung klein bleibt. Die Modellkarte liefert dafür keine Messung, nur den Hinweis auf weichere Bilder. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Prüfung einer echten Steuerung in der Simulation ist das weniger kritisch: Dort sollen die Bilder plausibel sein, nicht perfekt. Wer in dieser Richtung arbeitet, kann mit der kleinen Variante starten und bei sichtbarem Flackern auf die mittlere wechseln. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Varianten unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Die Tabelle der Modellkarte nennt je Variante die Tiefe: 10, 8 oder 6 Schichten im DINOv3-Teil, 8, 6 oder 4 Blöcke im Rückgrat und 11, 8 oder 7 Blöcke im Renderkopf. Die Zahl der Aufmerksamkeitsköpfe sinkt von 20 auf 16. Genau diese Kürzungen erzeugen den Geschwindigkeitsunterschied, nicht eine andere Rechenart. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt die interne Auflösung. Die beiden größeren Varianten rechnen auf drei Vierteln der Zielgröße und skalieren hoch, die kleinste auf der Hälfte. Bei 512 Pixeln Ausgabe heißt das 384 oder 256 Pixel interne Breite. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Lizenz verlangt"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell steht unter der DINOv3-Lizenz, weil es auf dem Encoder von Meta aufbaut, und ist für Forschung und Lehre nach den Grundsätzen von Ai2 gedacht. Der Renderkopf nutzt FLUX.2 klein 4B von Black Forest Labs, dessen Gewichte eingefroren bleiben. Wer kommerziell arbeiten will, muss beide Bedingungen prüfen, nicht nur eine. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es sich in eine Kette einfügt"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufruf ist ein Pfad zu einem Clip und ein Zielordner, die Variante wird als Schalter gewählt. Das Modell liest die Bilder, rendert und schreibt sie zurück; eine Schleife über viele Clips baut man selbst. Weil es keinen Text und keine Steuerbefehle versteht, lässt es sich nicht als allgemeiner Bildgenerator einsetzen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dateien sind handlich: 2,35 Gigabyte für die große, 1,72 für die mittlere und 1,30 Gigabyte für die kleine Variante. Das volle Modell braucht zusätzlich den eingefrorenen FLUX-Teil, der getrennt geladen wird. Wer nur die kleinen Varianten braucht, kommt ohne ihn aus. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Eine unabhängige Nachmessung fehlt. Die Bildraten sind Herstellerangaben, die Qualitätsaussagen ebenfalls, und für keine der drei Varianten nennt die Karte einen Vergleich gegen einen anderen Renderer derselben Größenklasse. Ein gehosteter Dienst ist nicht bestätigt; das Archiv ist offen und ohne Zugangsschranke, die Gewichte liegen als eine Datei je Variante bereit. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS: Modellkarte mit Aufbau, Grenzen und den drei destillierten Varianten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/allenai/RobotDLSS",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: RobotDLSS mit Lizenzfeld, Basis und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/allenai/RobotDLSS",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS: Projektseite mit Beispielen und Autorenliste",
+      "publisher": "Ai2",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "api-preise-vergleichen"
+  ]
+}
