@@ -2,6 +2,26 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "rh-h3-infinite-202612-card": {
+      "title": "RH-H3-Infinite: Modellkarte mit Dateien, Prüfsummen und Laufzeitanleitung",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
+      "accessed": "2026-12-25"
+    },
+    "rh-h3-infinite-202612-api": {
+      "title": "Hugging Face API: RH-H3-Infinite-Weights mit Lizenzangabe und Datum",
+      "url": "https://huggingface.co/api/models/RunningHub-Official/RH-H3-Infinite-Weights",
+      "accessed": "2026-12-25"
+    },
+    "rh-h3-infinite-202612-commits": {
+      "title": "Hugging Face: Commit-Verlauf des Gewichtsarchivs",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights/commits/main",
+      "accessed": "2026-12-25"
+    },
+    "rh-h3-infinite-202612-paper": {
+      "title": "RH-H3 Infinite: Real-Time and Long-Horizon Audiovisual Generation with a 33B Diffusion Transformer",
+      "url": "https://arxiv.org/html/2612.24571",
+      "accessed": "2026-12-25"
+    },
     "pixrenderer-202612-paper": {
       "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
       "url": "https://arxiv.org/abs/2612.41443",
@@ -6466,6 +6486,27 @@
           "label": "Projekt",
           "value": "PixRenderer",
           "source": "pixrenderer-202612-api"
+        }
+      ],
+      "no_pdf": true
+    },
+    {
+      "slug": "runninghub",
+      "name": "RunningHub",
+      "initials": "RH",
+      "summary": "Anbieter von Cloud-Workflows für generative Modelle. Das Paper zu RH-H3 Infinite nennt als Autor das RunningHub AI Research Team; die Gewichte liegen im eigenen Archiv auf Hugging Face.",
+      "detail": "Anbieter von Cloud-Workflows für generative Modelle. Das Paper zu RH-H3 Infinite nennt als Autor das RunningHub AI Research Team; die Gewichte liegen im eigenen Archiv auf Hugging Face.",
+      "limits": "Die Zuordnung folgt dem Autorennamen des Papers und dem Archiv. Ein gehosteter Dienst für dieses Modell ist nicht belegt; ein Tarif wird nicht genannt.",
+      "published": "2026-12-25",
+      "checked": "2026-12-25",
+      "sources": [
+        "rh-h3-infinite-202612-card"
+      ],
+      "facts": [
+        {
+          "label": "Projekt",
+          "value": "RH-H3 Infinite",
+          "source": "rh-h3-infinite-202612-card"
         }
       ],
       "no_pdf": true
@@ -17349,6 +17390,102 @@
           "label": "Speicher",
           "value": "24 Gigabyte im Strom, 32 Gigabyte offline",
           "source": "pixrenderer-202612-repo"
+        }
+      ]
+    },
+    {
+      "slug": "rh-h3-infinite",
+      "name": "RH-H3 Infinite",
+      "initials": "RH",
+      "seo_title": "RH-H3 Infinite: Echtzeit aus acht Karten",
+      "summary": "RH-H3 Infinite erzeugt Bild und Ton zusammen als Strom in Echtzeit. Basis ist der Diffusionstransformator MiniMax-H3 mit 33 Milliarden Parametern, der auf acht RTX 5090 über zwei PCIe-Schalter läuft. Die Gewichte liegen als eine Datei mit 11,67 GiB offen; eine gehostete Anbieter-API ist nicht verifiziert.",
+      "detail": "Ein festes Fenster begrenzt die Arbeit je Schritt: 37 Videolatenten, davon sieben geerbt und 30 neu, dazu die passenden Tonabschnitte. Vier Entrauschungsschritte je Fenster durch Self-Forcing-Destillation, Rotation gefaltet in eine NVFP4-RHT16-Packung, eine sparse Maske taktet PCIe-Transfers und Kernel-Nachladen. Die eine Gewichtsdatei speichert alle 50 Schichten in festem Kachelformat und wird ohne Umrechnung auf die Karten verteilt.",
+      "access": "Ein Archiv ohne Zugangsschranke, eine Datei für RH-H3 und eine zweite für SenseNova-Realita. Dazu kommen Bauteile aus dem offiziellen MiniMax-H3-Archiv und ein Latent-Upscaler. Laufzeit auf CUDA 13.0, übersetzt für sm_120, geprüft auf RTX 5090. Für dieses Porträt wurde kein Modell ausgeführt.",
+      "license": "Der Checkpoint bleibt unter der MiniMax-H3-Community-Lizenz, der Laufzeitcode und die Kernel stehen unter Apache 2.0, die Realita-Datei folgt der Lizenz des Ausgangsmodells.",
+      "limits": "Alle Leistungszahlen stammen vom Projekt: Echtzeitfaktor 0,9932 und 0,9942 auf acht Karten, 0,966 im Serverbetrieb, 2,34 mit vier Karten im Puffer. Eine unabhängige Nachmessung fehlt. Eine Karte schafft nur das Kinoprofil mit 27,3 Sekunden für 5 Sekunden Film.",
+      "rich_model": {
+        "api": "RunningHub-Official/RH-H3-Infinite-Weights (Gewichte)",
+        "headline": "Ein Strom aus Bild und Ton",
+        "answer": "RH-H3 Infinite erzeugt Bild und Ton zusammen als Strom in Echtzeit. Basis ist der Diffusionstransformator MiniMax-H3 mit 33 Milliarden Parametern, der auf acht RTX 5090 über zwei PCIe-Schalter läuft. Die Gewichte liegen als eine Datei mit 11,67 GiB offen; eine gehostete Anbieter-API ist nicht verifiziert.",
+        "technical": "Ein festes Fenster begrenzt die Arbeit je Schritt: 37 Videolatenten, davon sieben geerbt und 30 neu, dazu die passenden Tonabschnitte. Vier Entrauschungsschritte je Fenster durch Self-Forcing-Destillation, Rotation gefaltet in eine NVFP4-RHT16-Packung, eine sparse Maske taktet PCIe-Transfers und Kernel-Nachladen. Die eine Gewichtsdatei speichert alle 50 Schichten in festem Kachelformat und wird ohne Umrechnung auf die Karten verteilt.",
+        "practical": "Ein Archiv ohne Zugangsschranke, eine Datei für RH-H3 und eine zweite für SenseNova-Realita. Dazu kommen Bauteile aus dem offiziellen MiniMax-H3-Archiv und ein Latent-Upscaler. Laufzeit auf CUDA 13.0, übersetzt für sm_120, geprüft auf RTX 5090. Für dieses Porträt wurde kein Modell ausgeführt.",
+        "input": "Text, Bild und Tonvorgaben",
+        "output": "Video 768 mal 1344 und Stereo-Ton, 24 Bilder je Sekunde",
+        "context": "Fensterweise, kein festes Limit im Betrieb",
+        "pricing_note": "Kein Preis. Betrieb auf eigener Hardware; die Quellen nennen keinen gehosteten Tarif.",
+        "sections": [
+          [
+            "Wie rechnet das Modell?",
+            "Ein festes Fenster begrenzt die Arbeit je Schritt: 37 Videolatenten, davon sieben geerbt und 30 neu, dazu die passenden Tonabschnitte. Vier Entrauschungsschritte je Fenster durch Self-Forcing-Destillation, Rotation gefaltet in eine NVFP4-RHT16-Packung, eine sparse Maske taktet PCIe-Transfers und Kernel-Nachladen. Die eine Gewichtsdatei speichert alle 50 Schichten in festem Kachelformat und wird ohne Umrechnung auf die Karten verteilt."
+          ],
+          [
+            "Welche Hardware braucht es?",
+            "Acht Karten für den Echtzeitbetrieb über zwei PCIe-Schalter ohne NVLink, Spitze je Karte 15,5 bis 25,9 GiB. Vier Karten im Puffer, eine Karte im Kinoprofil. Dazu kommen Textencoder, Audiokodierer und Upscaler als eigene Downloads."
+          ],
+          [
+            "Wie belastbar sind die Angaben?",
+            "Alle Leistungszahlen stammen vom Projekt: Echtzeitfaktor 0,9932 und 0,9942 auf acht Karten, 0,966 im Serverbetrieb, 2,34 mit vier Karten im Puffer. Eine unabhängige Nachmessung fehlt. Eine Karte schafft nur das Kinoprofil mit 27,3 Sekunden für 5 Sekunden Film."
+          ]
+        ],
+        "faq": [
+          [
+            "Welche Lizenz gilt?",
+            "Der Checkpoint steht unter der MiniMax-H3-Community-Lizenz, der Laufzeitcode unter Apache 2.0."
+          ],
+          [
+            "Gibt es eine gehostete API?",
+            "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt."
+          ],
+          [
+            "Wie viel Hardware braucht der Echtzeitbetrieb?",
+            "Acht RTX 5090 über zwei PCIe-Schalter; eine Karte schafft nur kurze Clips."
+          ]
+        ],
+        "name": "RH-H3 Infinite",
+        "date": "2026-12-25",
+        "checked": "2026-12-25",
+        "source": "rh-h3-infinite-202612-card",
+        "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights"
+      },
+      "company": "runninghub",
+      "published": "2026-12-25",
+      "checked": "2026-12-25",
+      "sources": [
+        "rh-h3-infinite-202612-card",
+        "rh-h3-infinite-202612-api",
+        "rh-h3-infinite-202612-commits",
+        "rh-h3-infinite-202612-paper"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "RunningHub-Official/RH-H3-Infinite-Weights",
+          "source": "rh-h3-infinite-202612-api"
+        },
+        {
+          "label": "Basis",
+          "value": "MiniMax-H3 mit 33 Milliarden Parametern",
+          "source": "rh-h3-infinite-202612-api"
+        },
+        {
+          "label": "Gewichtsdatei",
+          "value": "11,67 GiB, 932 Tensoren",
+          "source": "rh-h3-infinite-202612-card"
+        },
+        {
+          "label": "Lizenz",
+          "value": "MiniMax-H3-Community-Lizenz, Code Apache 2.0",
+          "source": "rh-h3-infinite-202612-card"
+        },
+        {
+          "label": "Gewichte veröffentlicht",
+          "value": "14. Dezember 2026, 21:58 UTC",
+          "source": "rh-h3-infinite-202612-commits"
+        },
+        {
+          "label": "Paper",
+          "value": "arXiv 2612.24571 vom 15. Dezember 2026",
+          "source": "rh-h3-infinite-202612-paper"
         }
       ]
     }

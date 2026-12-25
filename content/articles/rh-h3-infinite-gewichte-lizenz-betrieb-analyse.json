@@ -1,0 +1,157 @@
+{
+  "slug": "rh-h3-infinite-gewichte-lizenz-betrieb-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "RH-H3 Infinite: Gewichte, Lizenz und Betrieb",
+  "dek": "Eine offene Datei, zwei Lizenzen und ein Echtzeitanspruch, der an acht Karten hängt. Was das Archiv enthält, was noch dazukommt und was fehlt.",
+  "published": "2026-12-25T17:42:27+01:00",
+  "modified": "2026-12-25T17:42:27+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RH-H3 Infinite",
+    "Lizenz",
+    "Betrieb",
+    "NVFP4"
+  ],
+  "key_takeaways": [
+    "Eine Datei mit 11,67 GiB, ohne Zugangsschranke, mit Prüfsumme. [1]",
+    "Checkpoint unter MiniMax-H3-Community-Lizenz, Laufzeitcode unter Apache 2.0. [1]",
+    "Gewichte seit dem 14. Dezember offen; der Pressebericht vom 25. Dezember ist kein Start. [3]"
+  ],
+  "hero": {
+    "alt": "Eine einzelne Grafikkarte mit Kühlkörper vor goldgelbem Grund, körnig im Risodruck.",
+    "caption": "Die Karte steht für den Betrieb, der über den Anspruch entscheidet.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Die Gewichte von RH-H3 Infinite liegen als eine Datei mit 11,67 GiB offen, ohne Zugangsschranke. Der Checkpoint steht unter der MiniMax-H3-Community-Lizenz, der Laufzeitcode unter Apache 2.0. Für den Echtzeitbetrieb nennt das Projekt acht RTX 5090; eine Karte schafft nur das Kinoprofil. Eine gehostete Anbieter-API ist nicht verifiziert. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Archiv liegt"
+    },
+    {
+      "t": "p",
+      "x": "Das Hauptarchiv enthält die Datei rh_h3_infinite_exp4c_g080_nvfp4.safetensors mit 11,67 GiB, also 12.528.603.744 Bytes, und 932 Tensoren. In der Datei stecken alle 50 Transformatorschichten, die AdaLN-Projektionen und die Kopfdaten der Konfiguration. Ein vortrainiertes LoRA mit Rang 128 ist bereits in FP32 eingerechnet, dazu eine Kurven-Variante der AdaLN-Modulation. Eine Prüfsumme liegt als eigene Datei bei. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im selben Archiv liegt eine zweite Datei für SenseNova-Realita mit 11,91 GiB. Das ist ein anderes Modell mit eigener Lizenz, keine Variante von RH-H3 Infinite. Wer nur RH-H3 will, lädt eine Datei. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was noch dazukommt"
+    },
+    {
+      "t": "p",
+      "x": "Die Datei ist nicht allein lauffähig. Aus dem offiziellen MiniMax-H3-Archiv kommen der Videokodierer, der Audiokodierer, der Textencoder Qwen3-VL-32B samt Tokenizer, Prozessor und Zeitplan, dazu die Konfiguration des Transformators; die großen BF16-Gewichte dort werden übersprungen. Für höhere Auflösungen kommt ein Latent-Upscaler eines Drittanbieters dazu. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Laufzeit ist auf die Hardware zugeschnitten: CUDA 13.0, übersetzt für sm_120, geprüft auf RTX 5090 mit PCIe-Gen5-Schalter. Das Projekt schreibt ausdrücklich, dass daraus keine allgemeine Zusage für andere Blackwell-Karten folgt. Wer andere Hardware hat, muss selbst prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Lizenz gilt"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint ist eine quantisierte Ableitung von MiniMax-H3 und bleibt unter der MiniMax-H3-Community-Lizenz. Der Laufzeitcode, die eigenen CUDA- und Triton-Kernel und die Quantisierungsskripte stehen unter Apache 2.0. Die Realita-Datei folgt der Lizenz des Ausgangsmodells. Für kommerzielle Nutzung sind damit die Bedingungen des Basismodells maßgeblich, nicht die des Codes. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "11,67 GiB, 932 Tensoren, Prüfsumme als eigene Datei. [1]",
+        "Laufzeitcode Apache 2.0, Checkpoint unter MiniMax-H3-Community-Lizenz. [1]",
+        "Eine Karte: 27,3 Sekunden für 5 Sekunden Film. Acht Karten: Echtzeit. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Die Datumsführung"
+    },
+    {
+      "t": "p",
+      "x": "Der Gewichts-Upload datiert auf den 14. Dezember, 21:58 UTC. Die beiden Dokumentations-Commits folgen am 15. Dezember um 00:03 und 00:04 UTC. Das Paper wurde am 15. Dezember eingereicht, die zweite Fassung am 16. Dezember. Ein Pressebericht vom 25. Dezember ist damit kein neuer Start, sondern eine spätere Meldung über ein Modell, das seit zehn Tagen offen liegt. [1] [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Datei geladen wird"
+    },
+    {
+      "t": "p",
+      "x": "Der Reiz der einen Datei liegt im Laden. Statt Gewichte beim Start zusammenzusetzen und zu quantisieren, liest die Laufzeit Kacheln direkt von der Platte auf die Karte, ohne sie umzurechnen. Nach Angaben des Projekts sinkt die Ladezeit dadurch auf 2,71 Sekunden für eine Karte und 5,44 Sekunden für acht, gegenüber 17 bis 18 Sekunden beziehungsweise 89,9 Sekunden im alten Aufbau. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb heißt das weniger Wartezeit beim Start und weniger Spitzenlast auf der Platte. Es heißt nicht, dass weniger Speicher gebraucht wird: Die Kacheln liegen am Ende trotzdem auf den Karten, und die Spitze je Karte nennt das Projekt mit 15,5 bis 25,9 GiB im Serverbetrieb. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Betrieb verlangt"
+    },
+    {
+      "t": "p",
+      "x": "Der Echtzeitanspruch hängt an acht Karten. Vier Karten erreichen im Pufferbetrieb einen Faktor von 2,34, eine Karte im Kinoprofil 27,3 Sekunden für 5 Sekunden Film bei 20,12 GiB Spitze. Wer eine einzelne Karte hat, bekommt also kurze Clips, keinen Strom. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen die Nebenkosten: Der Textencoder ist ein eigenes großes Modell, der Upscaler ein weiterer Download, und die Kernel sind auf eine Kartenfamilie zugeschnitten. Ein Betrieb auf gemieteter Hardware ist möglich, aber nicht beschrieben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Für wen das gedacht ist"
+    },
+    {
+      "t": "p",
+      "x": "Das Archiv richtet sich an Betreiber, die einen eigenen Knoten stellen und den Stack beherrschen. Wer einen Dienst sucht, den er buchen kann, findet hier nichts: Es gibt keine Anmeldung, keinen Endpunkt und keinen Tarif, nur Dateien und Anleitungen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer erst prüfen will, ob das Modell zu einer Aufgabe passt, braucht dafür eigene Hardware. Eine Karte reicht für kurze Versuche im Kinoprofil, für den Strom nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Leistungszahlen stammen vom Projekt. Die numerische Übereinstimmung der Quantisierung ist auf eigener Hardware geprüft: bei einer Karte ohne Abweichung, bei vier Karten mit einem Kosinusunterschied von höchstens 1,2 mal zehn hoch minus fünf. Das ist eine Prüfung der Rechenwege, keine unabhängige Messung der Bild- und Tonqualität. Eine gehostete API ist nicht belegt; wer das prüfen will, braucht eigene Hardware mit dem passenden Stack. [1] [2] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RH-H3-Infinite: Modellkarte mit Dateien, Prüfsummen und Laufzeitanleitung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: RH-H3-Infinite-Weights mit Lizenzangabe und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/RunningHub-Official/RH-H3-Infinite-Weights",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Commit-Verlauf des Gewichtsarchivs",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights/commits/main",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite: Real-Time and Long-Horizon Audiovisual Generation with a 33B Diffusion Transformer",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.24571",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "api-preise-vergleichen"
+  ]
+}

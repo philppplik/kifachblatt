@@ -1,0 +1,153 @@
+{
+  "slug": "rh-h3-infinite-echtzeit-acht-karten-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "RH-H3 Infinite: Echtzeit aus acht Karten",
+  "dek": "Ein 33-Milliarden-Modell erzeugt Bild und Ton im Strom, mit festem Fenster, vier Schritten und einer Gewichtsdatei. Was den Takt trägt.",
+  "published": "2026-12-25T17:42:18+01:00",
+  "modified": "2026-12-25T17:42:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RH-H3 Infinite",
+    "Video-Rendering",
+    "Streaming",
+    "NVFP4"
+  ],
+  "key_takeaways": [
+    "33 Milliarden Parameter auf acht RTX 5090, zwei Läufe von je 600 Sekunden in Echtzeit. [4]",
+    "Vier Entrauschungsschritte je Fenster durch Self-Forcing-Destillation. [4]",
+    "Eine Gewichtsdatei mit 11,67 GiB ersetzt LoRA, Zwischenstufe und Schriftsätze. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Tonband-Recorder mit zwei Spulen vor violettem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Die Spulen stehen für einen Strom, der ohne Ende weiterläuft.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "RH-H3 Infinite erzeugt Bild und Ton zusammen in Echtzeit: 33 Milliarden Parameter auf acht RTX 5090, zwei Läufe von je 600 Sekunden bei 768 mal 1344 Pixeln und 24 Bildern je Sekunde, mit einem Echtzeitfaktor von 0,9932 und 0,9942. Die Gewichte liegen als eine Datei mit 11,67 GiB offen; eine gehostete Anbieter-API ist nicht verifiziert. [1] [2] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "Basis ist MiniMax-H3, ein Diffusionstransformator mit 33 Milliarden Parametern, der Video und Ton in einem gemeinsamen Entrauschungslauf erzeugt. RunningHub baut darauf einen Betrieb, der nicht einzelne Clips rechnet, sondern einen Strom: Ein festes Fenster begrenzt die Arbeit je Schritt, die Ausgabe wird laufend veröffentlicht. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist der Unterschied zu einem Clip-Modell. Bei einem Clip wächst der Speicher mit der Länge, und die Rechenzeit je Sekunde Material steigt an. Beim Fenster bleibt die Arbeit je Schritt gleich, dafür sieht das Modell immer wieder seine eigenen Vorhersagen. Genau darin liegt das Risiko: Fehler aus einem Fenster gehen ins nächste. [4]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "33 Milliarden Parameter, 50 Transformatorschichten. [4]",
+        "600,167 Sekunden Ton und Video je Lauf, 768 mal 1344 bei 24 Bildern je Sekunde. [4]",
+        "Echtzeitfaktor 0,9932 und 0,9942 auf acht Karten, 0,966 im Serverbetrieb. [1] [4]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Fenster funktioniert"
+    },
+    {
+      "t": "p",
+      "x": "Ein Fenster enthält 37 Videolatenten, davon sieben geerbte und 30 neu zu erzeugende, dazu die passenden Tonabschnitte. Die erzeugten Latenten gehen vor dem Dekodieren zurück in den Eingang. RunningHub trennt dabei zwei Arten von Korrektur: solche an der Bedingung und solche an den neuen Latenten. Über zehn Minuten senkt die gemeinsame Korrektur den Abstand der Kovarianzen zum ersten Fenster in allen zehn getesteten Skriptzyklen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Der Takt ist knapp bemessen. Die mittleren Abstände zwischen dekodierten Fenstern sinken laut Paper von 4,275 auf 4,216 Sekunden und liegen damit unter dem Budget von 4,25 Sekunden für die Wiedergabe. Ein Puffer von wenigen hundert Millisekunden trägt den Betrieb, nicht ein großer Vorsprung. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Vier Schritte und eine Datei"
+    },
+    {
+      "t": "p",
+      "x": "Die Destillation ist der zweite Hebel. Statt vieler Entrauschungsschritte rechnet RH-H3 Infinite mit vier Schritten je Fenster, trainiert im Verfahren des Self-Forcing, bei dem das Modell seine eigenen Ausgaben als Eingang sieht. Das hält den Fehler über lange Läufe klein, ohne den Rechenaufwand je Fenster zu erhöhen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen als eine Datei mit 11,67 GiB vor, die alle 50 Transformatorschichten in einem festen Kachelformat speichert. Beim Laden werden die Kacheln ohne Umrechnung auf die Karten verteilt; eine Quantisierung im Betrieb entfällt. Nach Angaben des Projekts ersetzt das eine 20 GB große INT8-Zwischenstufe, ein separates LoRA mit 1,4 GB, sechs ältere Dateien und einen Download von 135 GB in BF16. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die acht Karten zusammenspielen"
+    },
+    {
+      "t": "p",
+      "x": "Acht Karten hängen über zwei PCIe-Schalter zusammen, ohne NVLink. Die Aufteilung läuft über Shard-Transfers und lokale Akkumulation, ohne einen eigenen All-Reduce-Schritt. Eine sparse Maske taktet sowohl die Übertragungen über PCIe als auch die Nachladephasen der Rechenkerne, damit die Karten nicht aufeinander warten. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Sprachanteilen sinkt die angeforderte Datenmenge je Kartenpaar um 66,81 Prozent, weil dann weniger Schichten gebraucht werden. Das ist die Art Optimierung, die einen Echtzeitbetrieb überhaupt möglich macht: nicht schnellere Karten, sondern weniger Verkehr zwischen ihnen. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Karte schafft"
+    },
+    {
+      "t": "p",
+      "x": "Auf einer einzelnen 5090 läuft das Kinoprofil mit zwei Auflösungsstufen: 27,3 Sekunden für 5 Sekunden Film und 87,0 Sekunden für 15 Sekunden, mit einer Spitze von 20,12 GiB. Eine Technik namens Curve-AdaLN senkt den Speicher für die Modulationsparameter um den Faktor 335; die Spitze der DiT-Zuteilung liegt bei 21,60 GiB an den Prüfpunkten 15, 30 und 60 Sekunden eines 768p-Renders. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Mit vier Karten im Pufferbetrieb liegt der Echtzeitfaktor bei 2,34, also weit über eins. Erst mit acht Karten im Serverbetrieb fällt er auf 0,966. Echtzeit ist damit eine Aussage über einen vollen Knoten, nicht über eine Karte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich das zum Clip-Betrieb verhält"
+    },
+    {
+      "t": "p",
+      "x": "Ein Clip-Modell rechnet einmal und ist fertig. Hier läuft ein Strom, und der Unterschied zeigt sich in der Bilanz: Der Speicher bleibt über die Laufzeit konstant, weil jedes Fenster nur seine eigenen Latenten hält. Genau das macht die zehn Minuten möglich, ohne dass der Bedarf mit der Länge steigt. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Der Preis dafür ist die Rückkopplung. Jedes Fenster erbt sieben Latenten aus dem vorherigen und muss damit umgehen, dass diese aus einer Vorhersage stammen. Das Team behandelt das als eigenes Problem und misst es eigens, statt es als Nebenwirkung zu verbuchen. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Zahlen stammen vom Projekt. Zwei Läufe von je zehn Minuten sind ein Nachweis, dass es läuft, keine Messreihe über verschiedene Inhalte. Eine unabhängige Nachmessung fehlt, ein gehosteter Dienst ist nicht belegt. Die Gewichte wurden am 14. Dezember hochgeladen, das Paper folgte am 15. Dezember. [1] [3] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RH-H3-Infinite: Modellkarte mit Dateien, Prüfsummen und Laufzeitanleitung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: RH-H3-Infinite-Weights mit Lizenzangabe und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/RunningHub-Official/RH-H3-Infinite-Weights",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Commit-Verlauf des Gewichtsarchivs",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights/commits/main",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite: Real-Time and Long-Horizon Audiovisual Generation with a 33B Diffusion Transformer",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.24571",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "architekturen-im-ueberblick",
+    "multimodale-modelle"
+  ]
+}
