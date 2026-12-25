@@ -1,0 +1,169 @@
+{
+  "slug": "caspian-ocr-mini-cpu-erkennung-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Caspian OCR Mini: 12 Megabyte für den CPU-Scanner",
+  "dek": "Pulse Labs nennt 12,39 MB Startdateien im ausgewogenen CPU-Profil. Caspian gibt Wörter mit Position aus. Wo liegen die Grenzen?",
+  "published": "2026-12-26T00:41:34+01:00",
+  "modified": "2026-12-26T00:41:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Caspian OCR Mini",
+    "Texterkennung",
+    "CPU",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "12,39 MB Startdateien, 40,73 MB für alle Erkennerwege im ausgewogenen CPU-Profil laut Pulse Labs. [1] [2]",
+    "Für jedes Wort Text, Konfidenz und vier Eckpunkte. [1]",
+    "73,88 über sieben Aufgaben, Platz eins unter sieben Systemen. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein Federhalter neben einem Tintenfass vor korallenrotem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Feder und Tinte stehen für Schrift, die als Text zurückkommt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Caspian OCR Mini liest gedruckten Text und Handschrift auf Prozessoren. Für das ausgewogene CPU-Profil nennt Pulse Labs 12,39 MB Startdateien und 40,73 MB für alle Erkennerwege. Die Gewichte sind unter einer eigenen Lizenz abrufbar. Ein Dateicommit ist vom 18. Dezember, eine öffentliche Berichterstattung vom 24. Dezember. Der Zeitpunkt der öffentlichen Freigabe ist nicht belegt. [1] [2] [3] [4] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell liefert"
+    },
+    {
+      "t": "p",
+      "x": "Für jedes Wort gibt Caspian den Text, eine Konfidenz und vier Eckpunkte im Originalbild zurück. Das ist mehr als eine Textzeile: Mit den Eckpunkten lässt sich die Ausgabe auf das Dokument zurückrechnen, etwa für Formulare oder für eine Prüfoberfläche, in der ein Mensch nachbessert. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Gedacht ist das für den Betrieb ohne Grafikkarte. Die Dateien arbeiten nach dem Herunterladen offline; ein Dienst im Netz ist nicht nötig. Das ist der Punkt, an dem solche Modelle für Kanzleien, Archive oder Behörden interessant werden, weil die Dokumente das Haus nicht verlassen. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Start 12,39 Megabyte, alle Wege 40,73 Megabyte. [1]",
+        "18,50 Seiten je Sekunde auf 16 Kernen. [1]",
+        "17 ONNX-Dateien, Modell 1.0.0 mit SDK 1.0.3. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie es aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Vier Bauteile arbeiten hintereinander. Ein Ausrichtungsmodell prüft Vierteldrehungen, damit eine schiefe Seite gerade verarbeitet wird. Ein Detektor findet je Zeile eine Mittelregion und zwei Zeilengrenzen. Ein Router mit vier Klassen entscheidet für jede Zeile, welcher Erkenner zuständig ist, und lädt dessen Gewichte nur bei Bedarf nach. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Daher die zwei Größen: Der Start reicht für gedrucktes Englisch, die weiteren Erkenner kommen dazu, wenn Handschrift oder andere Schriftbilder auftauchen. Für gedrucktes Englisch reicht laut Anbieter der Startsatz. Andere Dokumente können das Nachladen weiterer Modelle erfordern. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell selbst besteht aus 17 Dateien im ONNX-Format. Die Messungen des Herstellers liefen mit SDK 1.0.1 auf denselben Dateien; die Auslieferung paart Modell 1.0.0 mit SDK 1.0.3, das unter anderem Zeilen an Seitenrändern repariert. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es sich zu großen OCR-Modellen verhält"
+    },
+    {
+      "t": "p",
+      "x": "Viele aktuelle Dokumentenmodelle sind große Bild-Sprach-Modelle, die eine ganze Seite verstehen und dabei eine Grafikkarte brauchen. Caspian geht den anderen Weg: kleine Erkenner, die zeilenweise arbeiten und auf Prozessoren laufen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Unterschied zeigt sich im Betrieb. Ein großes Modell beantwortet Fragen zum Dokument, Caspian gibt Wörter mit Position zurück. Für das Abtippen eines Stapels Formulare ist die zweite Form die passendere, für das Verstehen eines Vertrags die erste. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen sagen"
+    },
+    {
+      "t": "p",
+      "x": "Der Hersteller nennt einen Mittelwert von 73,88 über sieben Aufgaben auf einem zurückgehaltenen Satz von 1.269 Einheiten, damit Platz eins unter sieben Systemen und 4,23 Punkte vor dem nächsten. Über die sechs öffentlichen Aufgaben sind es 72,05 auf 954 Einheiten, 3,76 Punkte vor dem Vergleich. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Durchsatz liegt bei 18,50 Seiten je Sekunde auf 16 Prozessorkernen mit gemischtem Material. Diese Zahl hängt an der Kernzahl, an der Seitenart und daran, welche Erkenner geladen werden mussten. Sie ist eine Herstellerangabe aus einer festen Anordnung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Konfidenz nützt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Konfidenz je Wort ist für den Betrieb wertvoller als eine Genauigkeit über die ganze Seite. Man kann eine Schwelle setzen, alle Wörter darunter markieren und nur diese einem Menschen zeigen. Das senkt die Nacharbeit auf den Teil, der sie braucht. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die vier Eckpunkte machen dasselbe für die Anzeige: Das Wort lässt sich im Originalbild hervorheben, statt es in einer Textliste zu suchen. Für Formulare, in denen Felder an festen Stellen stehen, ist das der praktische Unterschied zu einer reinen Textausgabe. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo der Ansatz an Grenzen stößt"
+    },
+    {
+      "t": "p",
+      "x": "Zeilenweise Erkennung setzt voraus, dass der Detektor die Zeilen findet. Bei Tabellen, mehrspaltigen Layouts oder überlappenden Stempeln wird das schwerer, und die Durchschnittswerte über Aufgaben sagen dazu wenig. Der Bericht nennt sechs öffentliche und eine zurückgehaltene Aufgabe, aber keine Aufschlüsselung nach Layoutart. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch zu Schriftsystemen bleibt es allgemein: Der Start deckt gedrucktes Englisch ab, weitere Erkenner kommen dazu. Welche Sprachen und welche Handschriften damit abgedeckt sind, steht nicht in einer Liste, die hier geprüft wurde. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein genauer Zeitpunkt, ab dem die Dateien öffentlich abrufbar waren, ist nicht belegt; belegt sind ein Dateicommit vom 18. Dezember und eine öffentliche Berichterstattung vom 24. Dezember. Eigene Messungen wurden hier nicht gemacht, und ein bezahlter Aufruf fand nicht statt. Und ob die Genauigkeit bei schlechten Scans, handschriftlichen Notizen oder Tabellen hält, sagen die Durchschnittswerte nicht. [2] [3] [6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pulse Labs: technischer Bericht zu Caspian OCR Mini mit Messwerten und Aufbau",
+      "publisher": "Pulse Labs",
+      "url": "https://engineering.runpulse.com/caspian-ocr-mini",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Caspian OCR Mini: Modellkarte mit Aufbau, Messwerten und Lizenzverweis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/pulse-ai/Caspian-OCR-Mini",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Caspian OCR Mini: Commit-Verlauf des Gewichtsarchivs",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/pulse-ai/Caspian-OCR-Mini/commits/main",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Pulse Open-Weights Model License 1.2 im Originaltext",
+      "publisher": "GitHub",
+      "url": "https://github.com/Pulse-Software-Corp/caspian-ocr-mini/blob/main/LICENSE",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Caspian OCR Mini mit Lizenzfeld und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/pulse-ai/Caspian-OCR-Mini",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Öffentliche Berichterstattung vom 24. Dezember",
+      "publisher": "FindGoodAI",
+      "url": "https://www.findgoodai.com/ai-outpost/pulse-caspian-ocr-mini-cpu-document-ocr-20261224/",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "architekturen-im-ueberblick"
+  ]
+}
