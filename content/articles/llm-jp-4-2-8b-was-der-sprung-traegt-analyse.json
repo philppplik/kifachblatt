@@ -1,0 +1,151 @@
+{
+  "slug": "llm-jp-4-2-8b-was-der-sprung-traegt-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "LLM-jp 4.2 8B: Was der Sprung auf 67,14 trägt",
+  "dek": "LLM-jp 4.2 8B Thinking steigt von 55,45 auf 67,14 Punkte. Warum der Zuwachs aus der Nachschulung kommt und was die Gesamtnote aus fünf Bereichen verdeckt.",
+  "published": "2026-12-25T05:40:12+01:00",
+  "modified": "2026-12-25T05:40:12+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Reasoning-Modell",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "Die Gesamtnote mittelt fünf Bereiche mit je 20 Prozent. [1]",
+    "4.1 und 4.2 starten vom selben vortrainierten Checkpoint. [1]",
+    "Alle Werte sind Anbieterangaben ohne unabhängige Messung. [1, 2]"
+  ],
+  "hero": {
+    "alt": "Eine hellgraue Präzisionswaage mit drei Gewichten auf violettem Grund.",
+    "caption": "Die Gewichte stehen für fünf Bereiche, die gleich viel zählen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Der Sprung von 55,45 auf 67,14 Punkte entsteht allein in der Nachschulung: 4.1 und 4.2 teilen denselben vortrainierten Checkpoint. Die Gesamtnote ist der Mittelwert aus fünf gleich gewichteten Bereichen, und die größten Zuwächse liegen bei Agentenaufgaben und beim Schlussfolgern. Alle Werte stammen vom Anbieter."
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Bewertet werden fünf Bereiche mit je 20 Prozent Gewicht: Wissen, Schlussfolgern, Programmieren, Anweisungen befolgen und Agentenaufgaben. Für Wissen zählen JamC-QA, JMMLU, MMLU-ProX in Japanisch und Englisch, HellaSwag und JEMHopQA; für Schlussfolgern JGPQA Diamond, GPQA Diamond, MCLM MATH-100, PolyMath, MATH-500 und AIME 2024 bis 2026; für Programmieren JHumanEval, HumanEval+ und LiveCodeBench v6; für Anweisungen M-IFEval und IFBench; für Agenten Terminal-Bench 2.1, SWE-bench Verified und BFCL V4 [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Gesamtnote ist das Mittel dieser fünf Bereichsnoten, nicht ein Mittel über alle Einzelbenchmarks. Ein Bereich mit drei Prüfungen wiegt damit so viel wie einer mit sieben. Wer die Zahl übernimmt, übernimmt diese Gewichtung mit [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die vier Bereiche Wissen, Schlussfolgern, Programmieren und Anweisungen laufen null-schuss, also ohne Beispiele im Prompt. Die Agentenprüfungen laufen anders: Dort mittelt der Anbieter vier Läufe mit verschiedenen Zufallsstarts [1]. Ein Vergleich zwischen den Bereichen ist deshalb nur innerhalb derselben Regel zulässig."
+    },
+    {
+      "t": "h2",
+      "x": "Derselbe Startpunkt, andere Nachschulung"
+    },
+    {
+      "t": "p",
+      "x": "4.1 und 4.2 teilen sich laut Modellkarte denselben vortrainierten Checkpoint; er heißt llm-jp-4-8b-base [1, 2]. Der Unterschied entsteht in der Nachschulung: erst überwachtes Feintuning und eine Präferenzoptimierung, dann je eine eigene Lernphase für Mathematik, Wettbewerbsprogrammierung und Fehlerbehebung in Software, danach die Zusammenführung der drei Spezialisten und eine Destillation aus mehreren Lehrern [1, 2]. Der Gesamtwert stieg von 55,45 auf 67,14, mit Zuwächsen in allen fünf Bereichen. Die größten Sprünge liegen bei Agentenaufgaben mit 19,89 und beim Schlussfolgern mit 15,85 Punkten [1]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Gesamtnote über fünf Bereiche",
+      "alt": "Balkendiagramm: LLM-jp-4.1-8B-thinking 55,45; LLM-jp-4.2-8B-thinking 67,14; Qwen3.5-9B 67,02 Punkte.",
+      "caption": "Gesamtnote als Mittel der fünf Bereiche, Skala 0 bis 100, Angaben des Anbieters. [1]",
+      "labels": [
+        "4.1-8B",
+        "4.2-8B",
+        "Qwen3.5-9B"
+      ],
+      "series": [
+        {
+          "name": "Punkte",
+          "values": [
+            55.45,
+            67.14,
+            67.02
+          ]
+        }
+      ],
+      "y_label": "Punkte"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Zahlen herkommen"
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wurde null-schuss mit einer angepassten Fassung von Swallow Evaluation Instruct; bei den Agentenprüfungen mittelt der Anbieter vier Läufe mit verschiedenen Zufallsstarts. Für 4.2 galt durchgehend reasoning_effort=high, Temperatur 0,8, top_p 1,0 und top_k 64 [1]. Diese Einstellungen gehören zur Zahl: Ein Vergleichslauf mit anderem Aufwand oder anderer Stichprobe kann abweichen."
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter ordnet 4.2 in eine Gruppe von acht Modellen unter zehn Milliarden Parametern ein und nennt für Qwen3.5-9B 67,02 Punkte, also praktisch gleichauf. 4.2 liegt bei Anweisungen vorn und beim Schlussfolgern zurück [1]. Die Modellkarte sagt außerdem, dass die Inferenzeinstellungen je Modell variierten [1]. Der Vergleich mit Qwen3.5-9B ist damit kein Lauf unter gleichen Bedingungen, sondern eine Zusammenstellung aus derselben Anbieterwertung. Eine unabhängige Nachmessung ist in den geprüften Quellen nicht belegt."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Sprung nicht sagt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Plus von 11,7 Punkten in einem Mittel aus fünf Bereichen kann aus einem einzigen Bereich kommen. Hier sind es zwei: Agentenaufgaben und Schlussfolgern. Beide Bereiche bestehen aus wenigen Prüfungen, und bei den Agentenaufgaben sind vier Läufe gemittelt. Wer wissen will, ob das Modell die eigene Aufgabe besser löst, kommt um einen eigenen Fragensatz nicht herum [1]."
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt ist der Adressat. Der Anbieter bezeichnet die Modelle ausdrücklich als Forschungsmodelle und nicht für den direkten Einsatz in Produktivdiensten [1]. Die Lizenz ist Apache 2.0, die Gewichte sind ohne Zugangsschranke abrufbar, und das Repository umfasst elf Dateien mit 8,59 Milliarden Parametern in BF16 [3]."
+    },
+    {
+      "t": "p",
+      "x": "Zu den Gewichten kommen die Daten aus Feintuning, Präferenzoptimierung und Verstärkungslernen. Die Korpora für Vortraining und Mitteltraining sind überwiegend öffentlich, einzelne Teile bleiben aus Lizenzgründen zurückgehalten [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Prüfungen enthalten englische und japanische Aufgaben. JMMLU, JamC-QA, JGPQA Diamond, MCLM MATH-100 und M-IFEval sind japanische Prüfungen. MMLU-ProX geht auf Japanisch und Englisch ein, PolyMath in dieser Auswertung nur auf Japanisch [1]. Ein guter Wert hier sagt wenig über andere Sprachen."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Für ein 8B-Modell mit japanischem Schwerpunkt ist ein solcher Zuwachs ohne neuen Vortrainingslauf bemerkenswert: Die Arbeit steckt in Daten, Lernverfahren und Zusammenführung, nicht in mehr Rechenzeit am Anfang. Ob die 67,14 trägt, entscheidet sich daran, ob die Prüfungen die eigenen Aufgaben abbilden. Die fünf Bereiche sind ein guter Anfang für diese Prüfung, bleiben aber ein Katalog des Anbieters. Die Reihe endet hier ohnehin nicht: 32B-A3B und 33B sind angekündigt und stehen mit ihren Architekturdaten schon in der Modellkarte [1, 2]. Das 8B-Modell ist der erste Schritt, nicht das Endmodell."
+    }
+  ],
+  "sources": [
+    {
+      "title": "llm-jp/llm-jp-4.2-8b-thinking: Modellkarte, Prüfungen und Lizenzen",
+      "publisher": "LLM-jp / Hugging Face",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLM-jp: Ankündigung der Reihe 4.2 mit Nachschulung und Auswertung",
+      "publisher": "National Institute of Informatics, LLM-jp",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: llm-jp-4.2-8b-thinking mit Dateien und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Sammlung der LLM-jp-4.2-Modelle",
+      "publisher": "LLM-jp / Hugging Face",
+      "url": "https://huggingface.co/collections/llm-jp/llm-jp-42-models",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "test-time-compute-reasoning-modelle-analyse",
+    "modelle-und-agenten-evaluieren",
+    "closed-book-thinking-notizen-decodezeit-analyse"
+  ]
+}

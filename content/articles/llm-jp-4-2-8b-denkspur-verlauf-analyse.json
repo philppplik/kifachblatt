@@ -1,0 +1,140 @@
+{
+  "slug": "llm-jp-4-2-8b-denkspur-verlauf-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "LLM-jp 4.2 8B: Warum die Denkspur im Verlauf bleibt",
+  "dek": "LLM-jp 4.2 behält die Denkspur eines Auftrags und löscht sie beim nächsten. Was die neue Vorlage im Betrieb ändert und worauf die Modellkarte hinweist.",
+  "published": "2026-12-25T05:40:12+01:00",
+  "modified": "2026-12-25T05:40:12+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Chat-Template",
+    "Agentenbetrieb"
+  ],
+  "key_takeaways": [
+    "4.2 behält Überlegungen im laufenden Auftrag, nicht darüber hinaus. [1, 2]",
+    "Die Vorlagenversion entscheidet über das Antwortverhalten. [2]",
+    "Der mitgelieferte Tokenizer ist Pflicht, openai-harmony passt nicht. [2]"
+  ],
+  "hero": {
+    "alt": "Zwei leere Filmspulen auf goldgelbem Grund, verbunden durch ein kurzes Bandstück.",
+    "caption": "Die kurze Verbindung steht für eine Denkspur, die nur einen Auftrag lang hält.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "LLM-jp 4.2 ändert, wie die Denkspur im Verlauf bleibt: Innerhalb eines Auftrags bleiben die Überlegungen vor einem Werkzeugaufruf stehen, beim nächsten Auftrag fallen sie weg. Wer den Verlauf selbst zusammenbaut, muss diese Regel kennen, sonst weicht das Verhalten vom Training ab."
+    },
+    {
+      "t": "h2",
+      "x": "Was sich am Gesprächsverlauf ändert"
+    },
+    {
+      "t": "p",
+      "x": "Bis 4.1 entfernte die Vorlage alle früheren Überlegungen aus dem Verlauf; das Projekt nennt das drop-all. 4.2 behält die Überlegungen eines laufenden Auftrags und entfernt sie, sobald der nächste Auftrag beginnt; das Projekt nennt das interleaved. Die Vorlagenversion 2.1.1 setzt diese Einstellung als Standard, 2.1 führte dafür die Option reasoning_history ein, deren Standard noch none war [1, 2]."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Vorlage v2.0 für LLM-jp-4.1: frühere Überlegungen werden entfernt, drop-all.",
+        "Vorlage v2.1: Option reasoning_history, Standard none.",
+        "Vorlage v2.1.1 für LLM-jp-4.2: Überlegungen bleiben im laufenden Auftrag, toolloop."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Der Grund ist praktisch: Bei Terminal-Bench und SWE-bench ruft ein Modell Werkzeuge dutzendfach auf. Bleibt die Begründung vor dem Aufruf im Verlauf, kann das Modell beim nächsten Schritt nachlesen, was es vermutet hatte und was der Aufruf ergeben hat [1]."
+    },
+    {
+      "t": "p",
+      "x": "Konkret enthält der Verlauf eines Auftrags dann mehrere Abschnitte: Überlegung, Werkzeugaufruf, Ergebnis, nächste Überlegung. Beim nächsten Auftrag bleiben nur die Anweisung, die Werkzeugergebnisse und die Antwort übrig [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Grenze bei einem Auftrag liegt"
+    },
+    {
+      "t": "p",
+      "x": "Die Überlegungen bleiben nur innerhalb des einen Auftrags sichtbar. Sobald eine neue Anweisung kommt, verschwinden sie. Das hält den Verlauf kurz und verhindert, dass alte Vermutungen neue Entscheidungen verzerren [1]. Für eigene Auswertungen heißt das: Ein Verlauf, der alle Überlegungen behält, ist nicht der Verlauf, mit dem trainiert wurde, und einer, der alle entfernt, auch nicht."
+    },
+    {
+      "t": "p",
+      "x": "Wer das Verhalten prüfen will, baut zwei Verläufe: einen mit den Überlegungen des laufenden Auftrags und einen ohne. Prüf zuerst, ob sich die gerenderten Eingaben wie erwartet unterscheiden. Gleiche Antworten in einem einzelnen Lauf zeigen nicht, dass die eigene Anbindung die Überlegungen verworfen hat."
+    },
+    {
+      "t": "h2",
+      "x": "Woher die Trainingsdaten kommen"
+    },
+    {
+      "t": "p",
+      "x": "Die Daten für das überwachte Feintuning stammen überwiegend von gpt-oss-120b, der dieselbe Verlaufsregel nutzt. Vor dem Training wurden Überschneidungen mit den Prüfsätzen entfernt und Einträge zur Modellidentität gefiltert [1]. Das ist der Punkt, an dem sich Datenqualität und Prüfungsnähe entscheiden, und der Anbieter legt ihn offen. Für die Agentenaufgaben kamen acht Umgebungen zusammen, fünf davon unverändert übernommen, drei mit neuen Aufgaben [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Daten aus Feintuning, Präferenzoptimierung und Verstärkungslernen sind veröffentlicht. Wer die Vorlage nachbaut, kann daran prüfen, wie die Verläufe in den Trainingsdaten tatsächlich aussehen [1, 3]."
+    },
+    {
+      "t": "p",
+      "x": "Die Nachschulung selbst lief in drei Stufen: Feintuning und Präferenzoptimierung, dann je eine eigene Lernphase für Mathematik, Wettbewerbsprogrammierung und Fehlerbehebung, danach die Zusammenführung der Spezialisten und eine Destillation aus mehreren Lehrern [1]. Für den Betrieb zählt davon nur, was im Verlauf ankommt: die Regel, welche Überlegungen bleiben."
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Betrieb bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Stolpersteine stehen in der Modellkarte. Die Vorlage ist an das Harmony-Antwortformat angelehnt, aber der Tokenizer weicht von dem ab, den die Bibliothek openai-harmony erwartet; direktes Tokenisieren mit dieser Bibliothek funktioniert nicht, es muss der mitgelieferte Tokenizer sein [2]. Und der Tokenizer beruht auf einem Unigram-Modell mit Byte-Rückfall aus dem llm-jp-tokenizer v4.0 [2]."
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt der Umfang: 8,59 Milliarden Parameter in BF16, 65.536 Token Kontext, elf Dateien im Repository [3]. Wer das Modell hinter einer eigenen Schnittstelle betreibt, sollte die Vorlagenversion im Protokoll festhalten. Ein Wechsel der Vorlage ändert das Antwortverhalten, ohne dass sich an den Gewichten etwas ändert."
+    },
+    {
+      "t": "p",
+      "x": "Weil die Überlegungen eines Auftrags im Verlauf bleiben, wächst der Verlauf schneller als bei drop-all. Bei langen Werkzeugketten ist das ein Posten im Kontextbudget, den die alte Vorlage nicht hatte [2]. Neben den Standardgewichten gibt es eine FP8- und eine GGUF-Fassung; Vorlage und Tokenizer sollten aus dem Modell-Repository kommen, nicht aus einer fremden Sammlung [2, 3]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der Wechsel von drop-all zu interleaved ist keine Formsache. Er entscheidet, welche Zwischenschritte ein Modell sieht, und er erklärt einen Teil der Zuwächse bei Agentenaufgaben. Kurz gesagt: Für 4.1 entfernte die Vorlage bereits frühere Denkspuren; mit 4.2 können sie bis zum Ende des Auftrags in der Eingabe bleiben. Wer das Modell einsetzt, sollte die Vorlage aus dem Repository verwenden, ihre Version notieren und die Verlaufsregel in eigenen Tests nachbilden. Alles andere misst ein anderes Modell als das, das trainiert wurde."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM-jp: Ankündigung der Reihe 4.2 mit Nachschulung und Auswertung",
+      "publisher": "National Institute of Informatics, LLM-jp",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "llm-jp/llm-jp-4.2-8b-thinking: Modellkarte, Prüfungen und Lizenzen",
+      "publisher": "LLM-jp / Hugging Face",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: llm-jp-4.2-8b-thinking mit Dateien und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Sammlung der LLM-jp-4.2-Modelle",
+      "publisher": "LLM-jp / Hugging Face",
+      "url": "https://huggingface.co/collections/llm-jp/llm-jp-42-models",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "inferenz-server-betrieb",
+    "agenten-architekturen",
+    "llm-betrieb-monitoring"
+  ]
+}
