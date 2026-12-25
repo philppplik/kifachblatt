@@ -1,0 +1,147 @@
+{
+  "slug": "sage-ncp-preview-9b-vier-token-konzept-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Sage-NCP-Preview-9B: Vier Token als eine Einheit",
+  "dek": "Sage-NCP-Preview-9B fasst vier Token zu einem Konzept zusammen und spart damit Rechenzeit im Netz. Was die Architektur verspricht und wo der Beleg hängt.",
+  "published": "2026-12-25T10:41:00+01:00",
+  "modified": "2026-12-25T10:41:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Architektur",
+    "Langkontext"
+  ],
+  "key_takeaways": [
+    "Das Konzeptziel schätzt vier Token auf einmal. [1]",
+    "Nur der mittlere Teil rechnet auf einem Viertel der Positionen. [1]",
+    "Der Geschwindigkeitsvergleich gilt für LMDeploy, nicht für den Transformers-Pfad. [1]"
+  ],
+  "hero": {
+    "alt": "Ein schwarzweißer Filmstreifen mit Vierergruppen von Bildfeldern vor violettem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Jede Vierergruppe steht für vier Token, die zu einem Konzept zusammengefasst werden.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Sage-NCP-Preview-9B sagt nicht nur das nächste Token voraus, sondern zusätzlich ein Konzept für die folgenden vier Token. Der Anbieter nennt das Next Concept Prediction. Die 16 Vorhersageschichten arbeiten dadurch auf einem Viertel der Positionen. Ein gehosteter Endpunkt ist nicht belegt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Shanghai AI Laboratory veröffentlicht die Reihe Sage-NCP-Preview-9B seit dem 22. Dezember auf Hugging Face: Base, Instruct, Agent und Blender, dazu Base-Long, Base-Agentic und Zwischenstände aus dem Vortraining. Alle Varianten teilen eine dichte Architektur mit 8,9 Milliarden Parametern in BF16. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das zweite Ziel vorhersagt"
+    },
+    {
+      "t": "p",
+      "x": "Der Encoder fasst die verborgenen Zustände von vier Token zu einem Konzept zusammen. Ein Vorhersager schätzt daraus das Konzept der nächsten vier Token. Der Decoder erzeugt diese vier Token dann einzeln, gestützt auf die Schätzung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Prompt von 4.096 Token bearbeitet jede der 16 Vorhersageschichten 1.024 Positionen. Eine Schicht auf Tokenebene hätte viermal so viele. Encoder und Decoder sehen weiterhin jedes Token; gespart wird nur im mittleren Teil des Netzes, und genau dort sitzt der größte Teil der Rechenzeit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Schichten aufgeteilt sind"
+    },
+    {
+      "t": "p",
+      "x": "Acht Encoderschichten stehen 16 Vorhersageschichten und acht Decoderschichten gegenüber. Innerhalb jeder Vierergruppe folgen drei Gated-DeltaNet-Schichten auf eine Schicht mit Multi-head Latent Attention. Gelernte Restverbindungen reichen Zustände vom Encoder und vom Vorhersager an den Decoder weiter. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Konzept ist ein Vektor mit 4.096 Dimensionen. Er entsteht aus 32 Codebüchern mit je 128 Vektoren der Dimension 128. Für jedes Codebuch bewertet ein eigener Kopf die Einträge, die 32 gewichteten Summen werden verkettet. Der Vorhersager schätzt also kein Wort, sondern eine Lage in einem gelernten Raum. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "8,90 Milliarden Parameter, 4.096 versteckte Einheiten, 12.288 im Feed-Forward-Teil.",
+        "Kontext 262.144 Token, Positionskodierung mit YaRN, Faktor 32 ab 8.192 Token.",
+        "16 Vorhersageschichten auf je 1.024 Positionen bei 4.096 Token Prompt. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Zusage an der Laufzeit hängt"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter nennt einen Vergleich: Der Base-Checkpoint habe 2,60-mal so schnell dekodiert wie Qwen3.5-9B-Base und dabei 42,8 GiB Spitzenbelegung gehalten, bei 16 gleichzeitigen Anfragen mit je 192.000 Eingabetoken auf einer H200. Das ist ein Stresstest des Anbieters mit dessen eigenem Servierpfad. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Referenzimplementierung in Transformers nutzt keinen Zwischenspeicher: Sie berechnet das Präfix bei jedem Dekodierschritt neu und verlangt einen ungepolsterten Prompt. Der Geschwindigkeitsvorteil steht damit nicht für den einfachen Python-Pfad, sondern für LMDeploy mit angepassten Kernen und einer geprüften Wheel-Datei. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Kontextlänge ist eine Angabe mit Bedingungen. Das Modell ist auf 262.144 Token ausgelegt, die Positionskodierung skaliert mit YaRN um den Faktor 32 von 8.192 Token. Der API-Server von LMDeploy startet mit 8.192 Token je Sitzung; Gespräch, Werkzeugdefinitionen, Werkzeugergebnisse, Denkspur und Antwort zählen alle auf dieses Budget. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was an der Reihe sonst dranhängt"
+    },
+    {
+      "t": "p",
+      "x": "Base hat 8.192 Token Kontext und keine Chat-Vorlage; Instruct, Agent und Blender haben 262.144. Agent startet mit aktivierter Denkspur, Instruct antwortet standardmäßig direkt und öffnet die Denkspur nur auf Wunsch, Blender ist auf Python-Skripte für Blender 5.0 mit einem festen Systemprompt ausgelegt. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Instruct ist kein mit Verstärkungslernen trainiertes Modell. Vier überwachte Feintuning-Läufe wurden in FP32 zusammengeführt und als BF16 gespeichert, zwei davon für Mathematik und Instruktionsbefolgung, zwei für allgemeine Aufgaben. Die Karte nennt das ausdrücklich, weil der Schritt sonst als Nachschulung mit Belohnungsmodell gelesen würde. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Tokenizer hat 248.320 Einbettungszeilen. Die Karte führt außerdem getrennte Köpfe für Werkzeugaufrufe und ein Antwortschema mit Denkspur, das den Umgang mit abgeschnittenen Antworten regelt: Endet die Ausgabe vor dem schließenden Denkspur-Tag, gilt sie als unvollständig. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Sammlung führt mehr als zehn Einträge, darunter Pretrain-Merges und zwei Vortrainingsschritte. Wer die Reihe prüfen will, kann damit auch Zwischenstände laden; für den Betrieb sind die vier Hauptvarianten gedacht. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb relevant ist noch die Werkzeugdefinition: Funktionsschemata gehen als tools an die Chat-Vorlage, die Antwort wird vor der Ausführung geprüft, und erst danach folgt der nächste Zug. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt. Die Karten beschreiben Gewichte und zwei lokale Wege, Transformers und LMDeploy; für dieses Paket wurde kein Modell ausgeführt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Architektur ist damit gut dokumentiert, ihre Wirkung aber nur in Anbieterzahlen. Ob das Konzeptziel bei kurzen Prompts, bei langen Werkzeugketten oder beim Feintuning trägt, sagt keine der Quellen. Der Vergleich in der Modellkarte misst das Endergebnis, nicht den Beitrag der einzelnen Bauteile. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "internlm/Sage-NCP-Preview-9B-Instruct: Modellkarte, Architektur, Prüfwerte und Lizenz",
+      "publisher": "InternLM / Hugging Face",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Sage-NCP-Preview-9B-Instruct mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Instruct",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Sammlung Sage-NCP-Preview-9B mit allen Varianten und Zwischenständen",
+      "publisher": "InternLM / Hugging Face",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "inferenz-server-betrieb",
+    "architekturen-im-ueberblick"
+  ]
+}
