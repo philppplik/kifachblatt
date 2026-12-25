@@ -1,0 +1,166 @@
+{
+  "slug": "tinyasr-streaming-zweiter-pass-analyse",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "TinyASR: Streaming und zweiter Pass getrennt messen",
+  "dek": "TinyASR aktualisiert beim Sprechen und rechnet danach noch einmal. Warum die beiden Durchgänge getrennt zu messen sind und was die Tempozahlen bedeuten.",
+  "published": "2026-12-25T04:41:48+01:00",
+  "modified": "2026-12-25T04:41:48+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TinyASR",
+    "On-Device",
+    "Latenz"
+  ],
+  "key_takeaways": [
+    "Der laufende Durchgang und der zweite Lauf liefern verschiedene Ergebnisse. [1, 2]",
+    "Die Tempozahlen gelten für den zweiten Lauf mit beam=4, nicht für die Reaktionszeit im Streaming. [1, 2, 3]",
+    "Modellkarte und README nennen unterschiedliche Werte für dasselbe Gerät. [1, 2]"
+  ],
+  "hero": {
+    "alt": "Ein Tonbandgerät mit zwei Spulen auf blauem Grund.",
+    "caption": "Zwei Spulen stehen für den laufenden und den abschließenden Durchgang.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "TinyASR arbeitet in zwei Durchgängen: Streaming aktualisiert den offenen Satz, ein zweiter Lauf liest die fertige Aufnahme noch einmal mit vollem Kontext. Die Geschwindigkeitsangaben gelten für diesen zweiten Lauf mit beam=4 und weichen zwischen den beiden Veröffentlichungen voneinander ab."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Durchgänge, zwei Zusagen"
+    },
+    {
+      "t": "p",
+      "x": "Der laufende Durchgang zeigt Text, während gesprochen wird, und korrigiert den offenen Satz fortlaufend. Der zweite Durchgang arbeitet über die abgeschlossene Aufnahme mit vollem Kontext und liefert das Ergebnis, das man speichert [1, 2]. Für den zweiten Lauf nennt das Projekt einen konstanten Tonspeicher von 2 bis 3 MiB, weil er in Abschnitten arbeitet [2]."
+    },
+    {
+      "t": "p",
+      "x": "Für eine Abnahme sind das zwei verschiedene Zusagen: Zeit bis zum ersten sichtbaren Wort und Zeit bis zum endgültigen Text. Wer nur eine Zahl misst, misst die falsche."
+    },
+    {
+      "t": "p",
+      "x": "Der laufende Durchgang gibt Text in kurzen Abständen aus und korrigiert den offenen Satz dabei. Wie lang diese Abstände sind, steht in den geprüften Unterlagen nicht. Für Diktat zählt die Verzögerung bis zum sichtbaren Wort, für Untertitel zusätzlich, wie stark der noch offene Satz nachträglich springt [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Die Geschwindigkeitszahlen"
+    },
+    {
+      "t": "p",
+      "x": "Für den zweiten Durchgang mit beam=4 führt die Benchmark-Seite 38,7-fache Echtzeit auf einem Samsung Galaxy Z Fold7 und 120-fache auf macOS an [3]. Die Modellkarte nennt 39-, 120- und 60-fache Echtzeit auf Fold7, M5 Pro und Chrome auf M5 Pro mit vier Threads. Das GitHub-README nennt 48- und 155-fache Echtzeit für Fold7 und M5 Pro, dazu rund 65-fache für WebAssembly mit einem Thread, oder gut 90-fache in Chrome mit vier Threads [1, 2]."
+    },
+    {
+      "t": "table",
+      "caption": "Echtzeitfaktor im zweiten Durchgang mit beam=4, laut Projekt. ¹ Hardware und Thread-Zahl laut Modellkarte und README; die Benchmark-Tabelle beschriftet die Spalte nur mit macOS. [1, 2, 3]",
+      "head": [
+        "Gerät",
+        "Modellkarte",
+        "README",
+        "Benchmark-Seite"
+      ],
+      "rows": [
+        [
+          "Galaxy Z Fold7",
+          "39-fach",
+          "48-fach",
+          "38,7-fach"
+        ],
+        [
+          "Apple M5 Pro, 4 Threads¹",
+          "120-fach",
+          "155-fach",
+          "120-fach (macOS)"
+        ],
+        [
+          "Browser auf M5 Pro",
+          "60-fach, 4 Threads",
+          "65-fach, 1 Thread; gut 90-fach, 4 Threads in Chrome",
+          "Nicht ausgewiesen"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die Quellen nennen für dieselben Geräte verschiedene Werte. Beim Browser unterscheiden sich die angegebenen Testbedingungen, und ein datierter, vergleichbarer Vorher-nachher-Test ist nicht belegt. Daraus lässt sich kein Tempogewinn ableiten [1, 2, 3]."
+    },
+    {
+      "t": "h2",
+      "x": "Was den Durchsatz bestimmt"
+    },
+    {
+      "t": "p",
+      "x": "Die Bibliothek ist in Rust geschrieben und nutzt SIMD-Kerne für ARM mit i8mm, dotprod und NEON, für x86_64 mit AVX-512 VNNI, AVX-VNNI und AVX2 sowie für WebAssembly mit SIMD128 und Relaxed SIMD [2]. Welcher Kern greift, hängt vom Gerät ab; ein Telefon ohne i8mm rechnet anders als ein Laptop der letzten Generation. Die Gewichte bleiben als INT4 im Speicher, laut Modellkarte sind das rund 46 MB im Betrieb [1]."
+    },
+    {
+      "t": "p",
+      "x": "Im Browser läuft die Bibliothek als WebAssembly-Modul. Das README nennt SIMD128 und Relaxed SIMD; welche Möglichkeiten verfügbar sind, hängt von Browser und Gerät ab [2]. Die Demo ersetzt keine Messung auf dem Zielgerät."
+    },
+    {
+      "t": "h2",
+      "x": "Was vor dem Modell läuft"
+    },
+    {
+      "t": "p",
+      "x": "Vor dem Modell sitzt Silero VAD, das Abschnitte mit Sprachaktivität erkennen soll. Die Sprachidentifikation tinylid hat einen eigenen Encoder mit 78 Sprachen und rund 4 MiB und hört nur, was die VAD gefunden hat [1, 2]. Dazu kommen Endpunkterkennung, Groß- und Kleinschreibung, Zeichensetzung und Wortzeitstempel; Absätze teilt tinypar ab etwa 300 Zeichen [1]."
+    },
+    {
+      "t": "p",
+      "x": "Für eine Messung heißt das: Die Kette ist länger als das Modell. VAD-Abbruch, Endpunkterkennung und Absatzteilung kosten Zeit, die in einer reinen Modellmessung nicht auftaucht."
+    },
+    {
+      "t": "h2",
+      "x": "Was zu messen ist"
+    },
+    {
+      "t": "p",
+      "x": "Vier Werte reichen für eine belastbare Abnahme: Zeit vom Beginn der Sprache bis zum ersten sichtbaren Wort, Zeit bis zum endgültigen Text, Rechenzeit pro Tonminute auf dem Zielgerät und der Speicherbedarf im Betrieb. Dazu gehört die Angabe, ob der zweite Durchgang mitlief und mit welchem beam [3]. Wer die Zahlen des Projekts übernimmt, sollte Aufnahme, Gerät, Thread-Zahl und beam im Protokoll festhalten; ohne diese vier Angaben sind zwei Messungen nicht vergleichbar."
+    },
+    {
+      "t": "p",
+      "x": "Die Benchmark-Seite trennt nach Prüfsatz und Sprache. Auf FLEURS meldet sie für Englisch 7,77 Prozent Wortfehler; die Modellkarte nennt für Kantonesisch 11,1 Prozent Zeichenfehler, eine andere Metrik [1, 3]. Eine Durchsatzzahl ohne Aussage zu Sprache und Fehlerrate hilft bei der Abnahme wenig."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "TinyASR ist ein sauber geschnittenes Projekt für den Betrieb auf dem Gerät: kleine Pakete, zwei Betriebsarten, eine Bibliothek ohne weitere Abhängigkeiten, und mit GPL-3.0-or-later eine Lizenz, die Weitergabe an Bedingungen knüpft [1, 2]. Die Geschwindigkeitsversprechen sind Herstellerangaben aus einem festen Aufbau. Wer sie übernimmt, sollte sie auf dem eigenen Gerät und mit der eigenen Sprache nachmessen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TelegramMessenger/TinyASR: Modellkarte, Pakete, Lizenz und Messwerte",
+      "publisher": "Telegram Messenger / Hugging Face",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Bibliothek, README und Lizenz im Quelltext",
+      "publisher": "dkaraush / GitHub",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Benchmark über 73 Sprachen und 209 Prüfsätze",
+      "publisher": "dkaraush / tinyasr",
+      "url": "https://dkaraush.github.io/tinyasr/benchmark.html",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: TinyASR mit Dateiliste, Lizenz und Anlagedatum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/TelegramMessenger/TinyASR",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "fish-audio-realtime1-mini-sprecherwechsel-analyse",
+    "audio-sprach-ki",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "slug": "tinyasr-sprachpakete-abdeckung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "TinyASR: Was ein Sprachpaket mit 30 MiB abdeckt",
+  "dek": "TinyASR liefert 38 Pakete für 75 Sprachen, meist mehrere je Paket. Was die Paketnamen verraten und wie Teams die Fehlerquoten je Sprache lesen.",
+  "published": "2026-12-25T04:41:48+01:00",
+  "modified": "2026-12-25T04:41:48+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TinyASR",
+    "Spracherkennung",
+    "Sprachpakete"
+  ],
+  "key_takeaways": [
+    "Vielsprachige Pakete werden als Ganzes geladen, etwa fr-de für Französisch und Deutsch. [2]",
+    "Die Modellkarte nennt 75 Sprachen und Schriftvarianten, der Benchmark 73 Sprachen. [1, 3]",
+    "Alle Fehlerquoten sind Angaben des Projekts, ohne unabhängige Messung. [3, 5]"
+  ],
+  "hero": {
+    "alt": "Ein Stapel ineinandergeschobener Blechdosen auf korallfarbenem Grund.",
+    "caption": "Die gestapelten Dosen stehen für Pakete, die mehrere Sprachen gemeinsam tragen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "TinyASR liefert 38 Pakete für 75 Sprachen, und die meisten Pakete tragen mehrere Sprachen. Wer Deutsch braucht, lädt auch Französisch. Für die Abnahme zählt deshalb nicht die Zahl der Sprachen, sondern welche Pakete der eigene Fall wirklich braucht und wie sie auf den eigenen Aufnahmen abschneiden."
+    },
+    {
+      "t": "h2",
+      "x": "Was in den 38 Paketen steckt"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter liefert 38 Sprachpakete im Format tzf.gz, dazu drei Hilfsdateien: tinylid für die Sprachidentifikation, tinypar für Absätze und Silero VAD für die Sprachaktivität [1]. Die Dateinamen zeigen die Gruppierung: en-es-it-pt, fr-de, hi-mr-ur, nl-sv-no-da-is-af, bg-sr-hr-bs-sl-mk, ta-te-kn-ml, gu-bn-pa-si-or-as [2]. Ein Paket ist damit keine Sprache, sondern ein Bündel, das gemeinsam trainiert wurde und gemeinsam geladen wird."
+    },
+    {
+      "t": "p",
+      "x": "Die Paketgröße liegt zwischen 28,7 MiB für Khmer und 37,9 MiB für Kantonesisch [1]. Wer nur Deutsch braucht, lädt fr-de und damit das gemeinsame Modell für Französisch und Deutsch. Bei mehreren Zielsprachen entscheidet die Zahl der Pakete über den Platzbedarf, nicht die Zahl der Sprachen."
+    },
+    {
+      "t": "p",
+      "x": "Für automatische Sprachauswahl kann die Anwendung die gesprochene Sprache mit tinylid erkennen und das passende Paket wählen. Ist die Sprache bereits bekannt, lässt sich das Modell direkt auswählen [1, 2]."
+    },
+    {
+      "t": "h2",
+      "x": "75 Sprachen, 73 im Benchmark"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt 75 Sprachen und Schriftvarianten, die Benchmark-Seite führt 73 Sprachen über 209 Prüfsätze mit bis zu 400 Aufnahmen je Satz [1, 3]. Die Modellkarte listet teils mehrere Schreibvarianten separat, etwa Japanisch in Kanji und Kana, Hiragana und Katakana. Die beiden Zahlen sind deshalb nicht direkt gleichzusetzen; eine vollständige Zuordnung erklärt das Projekt in den geprüften Unterlagen nicht."
+    },
+    {
+      "t": "p",
+      "x": "Für die Planung ist die Zahl der Pakete die belastbarere Größe. Aus ihr folgen Download, Speicher und die Frage, welche Sprachen sich ein Paket teilen."
+    },
+    {
+      "t": "p",
+      "x": "Neben den 38 Laufzeitpaketen liegen Float32-Checkpoints für alle 40 Modelle im Repository, 30 ursprünglich trainierte und 10 aus den quantisierten Gewichten dequantisierte, dazu Rezepte für Finetuning, Checkpoint-Mittelung und Quantisierung [1]. Das Repository kommt damit auf 11,4 GB, obwohl die Laufzeitpakete zusammen nur gut ein Gigabyte belegen [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Fehlerquote hoch ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Benchmark-Seite nennt für TinyASR 12,3 Prozent im Mittel über 209 Prüfsätze. Dieser Sammelwert verbindet Wortfehlerraten (WER) und bei entsprechend gekennzeichneten Sprachen Zeichenfehlerraten (CER). Die Vergleichssysteme decken unterschiedlich viele Prüfsätze ab. Einzelwerte auf FLEURS reichen in der Modellkarte von 4,9 Prozent Wortfehlern für Italienisch bis 34,8 Prozent für Kurmandschi [1, 3]."
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Wortfehlerrate für Deutsch auf zwei Prüfsätzen",
+      "alt": "Auf FLEURS misst das Projekt für TinyASR 7,7 und Apple Speech 6,8 Prozent, auf Common Voice 17 9,4 und 7,5 Prozent.",
+      "caption": "WER für Deutsch in Prozent. Pro Prüfsatz dieselbe Vergleichszeile aus der Modellkarte. Anbieterwerte, gerundet. [1]",
+      "labels": [
+        "FLEURS",
+        "Common Voice 17"
+      ],
+      "series": [
+        {
+          "name": "TinyASR",
+          "values": [
+            7.7,
+            9.4
+          ]
+        },
+        {
+          "name": "Apple Speech",
+          "values": [
+            6.8,
+            7.5
+          ]
+        },
+        {
+          "name": "ML Kit",
+          "values": [
+            13.6,
+            15.9
+          ]
+        }
+      ],
+      "y_label": "Prozent",
+      "unit": " %"
+    },
+    {
+      "t": "p",
+      "x": "Die Spalten der Benchmark-Tabelle haben unterschiedlich viele Prüfsätze, 209 bei tinyasr und 197 bei den Whisper-Modellen, 60 bei den beiden Cohere-Modellen [3]. Ein Durchschnitt über verschiedene Aufgabenmengen ist deshalb nur ein grober Anhaltspunkt und kein Rangvergleich."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen nicht zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Die gezeigten Werte stammen vom Projekt selbst. Die Modellkarte verweist auf die eigene Benchmark-Seite [1, 3]. Eine unabhängige Messung konnten wir in den geprüften Quellen nicht belegen. Trainiert wurde laut Modellkarte überwiegend auf YODAS v3, einem Korpus aus frei lizenzierten YouTube-Aufnahmen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was Teams prüfen sollten"
+    },
+    {
+      "t": "p",
+      "x": "Eine Abnahme sollte mit dem eigenen Material arbeiten: Namen, Straßen, Fachwörter, Dialekte und Mikrofonqualität. Dazu drei Fragen je Sprache: Welches Paket enthält sie, wie viele Pakete müssen geladen werden, und wie verhält sich die Fehlerquote bei Schriften, in denen die Zeichenebene zählt, also Chinesisch, Japanisch und Koreanisch [1]?"
+    },
+    {
+      "t": "p",
+      "x": "Für Deutsch nennt die Modellkarte 7,7 Prozent Wortfehler auf FLEURS und 9,4 Prozent auf Common Voice 17, mit Zeichenfehlern von 2,1 und 2,9 Prozent [1]. Das sind Durchschnittswerte über vorgelesene und gelesene Sätze, keine Telefonate und keine Meetings."
+    },
+    {
+      "t": "p",
+      "x": "Die Lizenz gehört in dieselbe Prüfung. Bibliothek, quantisierte Modelle und die Float32-Checkpoints stehen unter GPL-3.0-or-later, und die Modellkarte bittet ausdrücklich darum, bei einer Weitergabe den Quellcode der eigenen App offenzulegen [1]. Was das für den eigenen Fall bedeutet, klärt die Rechtsprüfung."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "TinyASR zielt auf viele Sprachen bei kleinem Speicherbedarf: rund 30 bis 38 MiB je Paket, rund 60 Millionen Parameter, Telefon und Browser als Zielgeräte [1, 3]. Der Vergleich zeigt für einzelne Sprachen Vorteile gegenüber vorinstallierten Diensten, aber keinen pauschalen Qualitätsvorsprung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TelegramMessenger/TinyASR: Modellkarte, Pakete, Lizenz und Messwerte",
+      "publisher": "Telegram Messenger / Hugging Face",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: TinyASR mit Dateiliste, Lizenz und Anlagedatum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/TelegramMessenger/TinyASR",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Benchmark über 73 Sprachen und 209 Prüfsätze",
+      "publisher": "dkaraush / tinyasr",
+      "url": "https://dkaraush.github.io/tinyasr/benchmark.html",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Bibliothek, README und Lizenz im Quelltext",
+      "publisher": "dkaraush / GitHub",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face Space: Open ASR Leaderboard TinyASR",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/spaces/hf-audio/open-asr-leaderboard-tinyasr",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "transkription-zusammenfassung",
+    "zonos3-small-transkript-sprecher-abnahme-analyse",
+    "audio-sprach-ki"
+  ]
+}
