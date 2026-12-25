@@ -1,0 +1,159 @@
+{
+  "slug": "pixrenderer-vae-frei-messwerte-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "PixRenderer: Was die Zahlen zum VAE-Verzicht tragen",
+  "dek": "Schneller und sparsamer als mit VAE, weniger Farbdurchsickerung, stabilerer Körperbau. Was die Vergleiche zeigen und was offen bleibt.",
+  "published": "2026-12-25T13:53:00+01:00",
+  "modified": "2026-12-25T13:53:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-Rendering",
+    "Benchmark-Methodik",
+    "Streaming"
+  ],
+  "key_takeaways": [
+    "2,1-fach schneller und 46 Prozent weniger Speicher als mit VAE. [1] [2]",
+    "Farbdurchsickerung 39,0 statt 44,5 Prozent. [1]",
+    "Der Wert 25,65 Bilder je Sekunde gilt für eine nicht veröffentlichte Engine. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein Halter mit drei Glas-Farbfiltern vor blauem Grund, körnig im Risodruck.",
+    "caption": "Die Filter stehen für Referenzfarben, die nicht ins Ergebnis wandern sollen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "PixRenderer verspricht Streaming mit 2,1-facher Geschwindigkeit und 46 Prozent weniger Speicher als dasselbe Modell mit 3D-VAE. Die Farbdurchsickerung sinkt von 44,5 auf 39,0 Prozent, der Fehler im Kopf-Körper-Verhältnis liegt 61 Prozent unter dem von EdenLive. Alle Werte stammen aus dem Projekt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die erste Zahl betrifft den Betrieb: Ohne VAE an beiden Enden läuft der Strom schneller und braucht weniger Speicher, und zwar mit fester Größe, egal wie lang das Video wird. Das ist der Kern des Ansatzes, weil der VAE bei wenigen Schritten zum Flaschenhals wird. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die zweite Zahl betrifft die Farbe: Ein Anteil von 39,0 Prozent der Referenzfarben erreicht das Ergebnis, beim gleichen Modell mit 3D-VAE sind es 44,5 Prozent. Weniger ist hier besser, weil die Farbe aus dem Prompt und dem Startbild kommen soll. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "2,1-fach schneller und 46 Prozent weniger Speicher als mit 3D-VAE. [1] [2]",
+        "Farbdurchsickerung 39,0 statt 44,5 Prozent. [1]",
+        "Kopf-Körper-Fehler 61 Prozent unter EdenLive. [1] [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die Vergleiche taugen"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich mit EdenLive betrifft eine einzelne Eigenschaft: Wie stark verändert sich der Körperbau, wenn eine Figur die Bewegung einer anderen übernimmt? Der Fehler im Kopf-Körper-Verhältnis sei 61 Prozent kleiner. Beide Modelle haben 5 Milliarden Parameter, was den Vergleich fair macht. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Vergleich ist der mit demselben Modell samt 3D-VAE. Das ist der saubere Fall: gleiche Gewichte, ein Bauteil getauscht. Die Zahlen 2,1-fach und 46 Prozent sagen damit etwas über den VAE, nicht über das Modell insgesamt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen nicht sagen"
+    },
+    {
+      "t": "p",
+      "x": "Alle Werte stammen aus dem Projekt, teils aus dem Paper, teils aus dem Repository. Eine unabhängige Messung fehlt, und die Testclips sind Beispiele des Teams. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die native Ausgabe liegt laut Karte bei 1280 mal 704 Pixeln und 24 Bildern je Sekunde. Der Wert von 25,65 Bildern je Sekunde steht im Paper und gilt für eine Zwei-Grafikkarten-Engine, die ausdrücklich noch nicht veröffentlicht ist. Beides darf man nicht in einen Satz ziehen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Speicherbedarf ist gemessen, aber nicht relativiert: 24 Gigabyte für den Strom und 32 für das Offline-Modell sind Angaben für eine Karte, ohne Angabe zur Auflösung im jeweiligen Fall. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Vergleich mit EdenLive zu lesen ist"
+    },
+    {
+      "t": "p",
+      "x": "EdenLive ist ein Streaming-Renderer mit ebenfalls 5 Milliarden Parametern. Der Vergleich betrifft nur eine Eigenschaft, nämlich wie stark sich der Körperbau verschiebt, wenn eine Figur die Bewegung einer anderen übernimmt. Das ist ein enger Test, aber ein sinnvoller, weil er genau die Schwäche trifft, an der strukturkonditionierte Modelle scheitern. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vergleich über die Bildqualität insgesamt fehlt. Wer die 61 Prozent als Gesamturteil liest, überdehnt die Zahl. Sie sagt etwas über Proportionen bei übertragener Bewegung, nichts über Schärfe, Beleuchtung oder Bewegungskohärenz. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen für den Betrieb bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Werkzeugkette zählt vor allem die Speichergrenze, weil sie bestimmt, welche Karte man braucht. 24 Gigabyte im Strom passen auf eine einzelne Karte der oberen Mittelklasse, 32 Gigabyte für das Offline-Modell verlangen mehr. Die Gewichte von 10 Gigabyte und der Textencoder von 11 Gigabyte kommen beim ersten Start dazu. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer beides auf derselben Karte fahren will, sollte den Puffer einplanen, den der Decoder und der Zwischenspeicher brauchen. Das Repository nennt keine Summe, sondern nur die Grenzen für den jeweiligen Betriebsmodus. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür das taugt"
+    },
+    {
+      "t": "p",
+      "x": "Für Spiel-Engines und Simulatoren ist der Ansatz naheliegend: Die Engine liefert weiter grobe Strukturen, das Modell macht daraus ein fotorealistisches Bild, und das in einem Takt, der zum Werkzeug passt. Der Vorteil wächst mit der Länge, weil der Speicher nicht mitwächst. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt; wer das prüfen will, braucht eine eigene Karte mit mindestens 24 Gigabyte und die offenen Gewichte. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "PixRenderer ist ein Forschungsmodell, kein Produkt. Der Beitrag ist der Verzicht auf den VAE an beiden Enden, und die Zahlen dazu sind plausibel angelegt, weil der Hauptvergleich die gleichen Gewichte nutzt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, den die Zahlen offenlassen, ist die Qualität bei langen Clips. Der Speicher bleibt konstant, aber ob die Farben über Minuten stabil bleiben, sagen die Beispiele nicht. Genau dort scheitern viele Streaming-Ansätze. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis heißt es: Die Geschwindigkeit ist belegt, die Langzeitstabilität nicht. Wer den Renderer für eine Szene über mehrere Minuten plant, sollte eigene Tests einplanen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Enderfga/PixRenderer: Repository mit Startanleitung, Beispielen und Hinweisen zum Speicher",
+      "publisher": "GitHub",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: PixRenderer mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Enderfga/PixRenderer",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "multimodale-modelle"
+  ]
+}

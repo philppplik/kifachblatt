@@ -1,0 +1,147 @@
+{
+  "slug": "pixrenderer-ohne-vae-architektur-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "PixRenderer: Ohne VAE in vier Schritten",
+  "dek": "Der Renderer verzichtet an beiden Enden auf den 3D-VAE und liest Pixel direkt aus dem eingefrorenen Modell. Was das technisch bedeutet.",
+  "published": "2026-12-25T13:53:00+01:00",
+  "modified": "2026-12-25T13:53:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-Rendering",
+    "Streaming",
+    "Diffusion"
+  ],
+  "key_takeaways": [
+    "Der VAE entfällt am Eingang und am Ausgang. [1]",
+    "Ein Encoder mit 5,47 und ein Dekoder mit 26,7 Millionen Parametern ersetzen ihn. [1]",
+    "Zwölf Bilder je Block, vier Schritte, 24 Gigabyte Speicher im Strom. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein altes Ausziehfernrohr aus Messing und Leder vor orangem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Das Rohr steht für einen Blick, der sich Stück für Stück aufbaut.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "PixRenderer macht aus einer groben Struktur, etwa Tiefenbild, Maske oder Klötzchen, ein fotorealistisches Video und rechnet dabei ohne VAE. Das 5-Milliarden-Modell erzeugt alle zwölf Bilder in vier Schritten. Die Gewichte liegen offen unter Apache 2.0, eine gehostete Anbieter-API ist nicht verifiziert. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der VAE das Problem war"
+    },
+    {
+      "t": "p",
+      "x": "In heutigen Renderern kodiert ein 3D-VAE die Struktur hinein und die Bilder heraus. Das bremst die Eingabe, färbt die Ausgabe mit den Farben der Referenz und braucht zum Dekodieren länger als die vier Entrauschungsschritte selbst. PixRenderer entfernt den VAE an beiden Enden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Am Eingang steht ein kompakter kausaler Faltungsencoder mit 5,47 Millionen Parametern. Er bildet jeden eintreffenden Strukturblock direkt in Latenten ab, die das Backbone versteht, und hält einen kleinen zeitlichen Zwischenspeicher für den Strom. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Am Ausgang liest ein Dekoder mit 26,7 Millionen Parametern die letzte verborgene Schicht des eingefrorenen Modells, und zwar nur im letzten Entrauschungsschritt. Zwei Faltungsstufen heben die Auflösung, ein Modul für zeitliche Fusion gleicht Flackern zwischen benachbarten Bildern aus. Der bisherige 3D-VAE-Dekoder mit 555 Millionen Parametern entfällt damit. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Encoder 5,47 Millionen, Dekoder 26,7 Millionen Parameter statt 555 Millionen im VAE. [1]",
+        "Vier Schritte je Block, zwölf Bilder je Block. [1] [2]",
+        "24 Gigabyte Grafikkartenspeicher im Strom, 32 Gigabyte offline. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Steuerung funktioniert"
+    },
+    {
+      "t": "p",
+      "x": "Die Farbe der Referenz soll nicht ins Ergebnis wandern. Deshalb trainiert das Team den Encoder mit zufälliger Drehung der Farbkanäle bei gleichbleibender Helligkeit. Graustufenreferenzen wie Tiefenbilder bleiben unverändert, farbige Masken wechseln ihre Farbe, und der Encoder lernt Kanten statt Farben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Stärke der Bindung ist ein Zahlenwert zwischen 0,25 und 1. Bei 1 folgt das Video den Strukturen genau, kleinere Werte mischen Rauschen dazu und lockern grobe Vorgaben. Der Wert geht als Zeitschritt ins Modell, damit es den Grad der Lockerung kennt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Struktur und Zielbild liegen im selben Sequenzformat, ausgerichtet über eine positionsbezogene Einbettung. Die Strukturmarken werden je Block nur einmal durch das Netz geschickt und über alle vier Schritte zwischengespeichert; das spart den größten Teil der Rechenzeit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Modell entstanden ist"
+    },
+    {
+      "t": "p",
+      "x": "Basis ist Wan2.2-TI2V-5B. Das Backbone bleibt beim Training des Dekoders eingefroren; der Dekoder lernt offline gegen die Ausgabe des 3D-VAE aus demselben Latent, damit die vier Schritte nicht durch einen zweiten Fehler verwaschen werden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb nennt das Repository 24 Gigabyte Grafikkartenspeicher für den Strom und 32 Gigabyte für das Offline-Modell. Beim ersten Start werden die Gewichte mit rund 10 Gigabyte und der Textencoder mit rund 11 Gigabyte geladen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es sich zum Betrieb mit VAE verhält"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich im Paper nutzt dasselbe Backbone mit und ohne 3D-VAE. Mit VAE wächst der Speicher mit der Länge des Videos, weil die Zwischenstände für den ganzen Clip gehalten werden. Im Strom entfällt das, weil jeder Block nur seine eigenen Marken sieht und danach vergisst. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Unterschied ist die Steuerbarkeit. Weil der Grad der Bindung ein Wert zwischen 0,25 und 1 ist, lässt sich derselbe Clip einmal streng nach Tiefenkarte und einmal locker nach grober Maske rendern, ohne die Gewichte zu tauschen. Im Betrieb ist das praktischer als zwei getrennte Modelle, und es erklärt, warum das Team den Wert als Eingabe und nicht als feste Einstellung behandelt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Dauerbetrieb zählt außerdem, dass die Auflösung der Zwischenbilder klein bleibt. Die Struktur wird grob kodiert, die Schärfe entsteht erst im Dekoder, und der läuft einmal je Block statt einmal je Bild. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt# Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt; für dieses Paket wurde kein Modell ausgeführt. Die Gewichte liegen seit dem 25. Dezember im Archiv, unter Apache 2.0 und ohne Zugangsschranke. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt als native Ausgabe 1280 mal 704 Pixel bei 24 Bildern je Sekunde. Der höhere Durchsatz von 25,65 Bildern je Sekunde stammt aus dem Paper und gehört zu einer Zwei-Grafikkarten-Engine, die noch nicht freigegeben ist. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Encoder läuft auf der Karte mit, nicht in einem eigenen Dienst. Weil er so klein ist, passt er neben das Backbone, ohne dass ein zweiter Speicherbereich nötig wird. Das ist der Grund, warum das Team von einem einzigen Modell spricht und nicht von einer Kette. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Nachteil bleibt: Wer die Struktur erst im Betrieb erzeugt, muss sie selbst liefern. Tiefenkarten aus einer Engine sind dafür der gedachte Fall, eine Kamera allein reicht nicht. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Enderfga/PixRenderer: Repository mit Startanleitung, Beispielen und Hinweisen zum Speicher",
+      "publisher": "GitHub",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: PixRenderer mit Dateien, Lizenz und Datum",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Enderfga/PixRenderer",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "architekturen-im-ueberblick",
+    "multimodale-modelle"
+  ]
+}

@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "pixrenderer-202612-paper": {
+      "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "accessed": "2026-12-25"
+    },
+    "pixrenderer-202612-repo": {
+      "title": "Enderfga/PixRenderer: Repository mit Startanleitung und Speicherhinweisen",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "accessed": "2026-12-25"
+    },
+    "pixrenderer-202612-api": {
+      "title": "Hugging Face API: PixRenderer mit Dateien, Lizenz und Datum",
+      "url": "https://huggingface.co/api/models/Enderfga/PixRenderer",
+      "accessed": "2026-12-25"
+    },
     "worldverse-202612-paper": {
       "title": "WorldVerse: Any Views To Compose, One World To Traverse",
       "url": "https://arxiv.org/abs/2612.39578",
@@ -6430,6 +6445,27 @@
           "label": "Projekt",
           "value": "WorldVerse",
           "source": "worldverse-202612-card"
+        }
+      ],
+      "no_pdf": true
+    },
+    {
+      "slug": "nus",
+      "name": "National University of Singapore",
+      "initials": "NUS",
+      "summary": "Hochschule, an der das Team hinter PixRenderer arbeitet. Die Institutionszuordnung stammt aus dem Paper; Mitautoren kommen von weiteren Einrichtungen.",
+      "detail": "Hochschule, an der das Team hinter PixRenderer arbeitet. Die Institutionszuordnung stammt aus dem Paper; Mitautoren kommen von weiteren Einrichtungen.",
+      "limits": "Die Zuordnung folgt der Autorenliste des Papers. Ein kommerzielles Angebot oder ein gehosteter Dienst ist nicht belegt.",
+      "published": "2026-12-25",
+      "checked": "2026-12-25",
+      "sources": [
+        "pixrenderer-202612-api"
+      ],
+      "facts": [
+        {
+          "label": "Projekt",
+          "value": "PixRenderer",
+          "source": "pixrenderer-202612-api"
         }
       ],
       "no_pdf": true
@@ -17218,6 +17254,101 @@
           "label": "Freigabe der Gewichte",
           "value": "24. Dezember 2026",
           "source": "worldverse-202612-api2"
+        }
+      ]
+    },
+    {
+      "slug": "pixrenderer",
+      "name": "PixRenderer",
+      "initials": "PR",
+      "seo_title": "PixRenderer: Rendern ohne VAE",
+      "summary": "PixRenderer macht aus groben Strukturen wie Tiefenkarten, Masken oder Klötzchen ein fotorealistisches Video und rechnet dabei ohne VAE. Das Modell mit 5 Milliarden Parametern erzeugt zwölf Bilder je Block in vier Schritten. Die Gewichte liegen offen unter Apache 2.0; eine gehostete Anbieter-API ist nicht verifiziert.",
+      "detail": "Zwei kleine Module ersetzen den 3D-VAE: ein kausaler Faltungsencoder mit 5,47 Millionen Parametern am Eingang und ein Dekoder mit 26,7 Millionen am Ausgang, der nur die letzte verborgene Schicht liest. Strukturmarken werden je Block einmal durch das eingefrorene Backbone geschickt und über alle vier Schritte zwischengespeichert. Die Stärke der Strukturbindung ist ein Wert zwischen 0,25 und 1.",
+      "access": "Ein Archiv ohne Zugangsschranke, 32 Dateien, Apache 2.0, angelegt am 25. Dezember 2026. Startanleitung im verlinkten Repository. Für dieses Porträt wurde kein Modell ausgeführt.",
+      "license": "Apache License 2.0. Als Basis dient Wan2.2-TI2V-5B; dessen Bedingungen gelten zusätzlich.",
+      "limits": "Alle Qualitätsangaben stammen aus dem Projekt: 2,1-fach schneller und 46 Prozent weniger Speicher als mit 3D-VAE, Farbdurchsickerung 39,0 statt 44,5 Prozent, Kopf-Körper-Fehler 61 Prozent unter EdenLive. Eine unabhängige Messung fehlt. Die native Ausgabe liegt laut Karte bei 1280 mal 704 Pixeln und 24 Bildern je Sekunde; der Wert 25,65 gilt für eine noch nicht veröffentlichte Zwei-Grafikkarten-Engine.",
+      "rich_model": {
+        "api": "Enderfga/PixRenderer (Gewichte)",
+        "headline": "Strukturen rein, Film raus",
+        "answer": "PixRenderer macht aus groben Strukturen wie Tiefenkarten, Masken oder Klötzchen ein fotorealistisches Video und rechnet dabei ohne VAE. Das Modell mit 5 Milliarden Parametern erzeugt zwölf Bilder je Block in vier Schritten. Die Gewichte liegen offen unter Apache 2.0; eine gehostete Anbieter-API ist nicht verifiziert.",
+        "technical": "Zwei kleine Module ersetzen den 3D-VAE: ein kausaler Faltungsencoder mit 5,47 Millionen Parametern am Eingang und ein Dekoder mit 26,7 Millionen am Ausgang, der nur die letzte verborgene Schicht liest. Strukturmarken werden je Block einmal durch das eingefrorene Backbone geschickt und über alle vier Schritte zwischengespeichert. Die Stärke der Strukturbindung ist ein Wert zwischen 0,25 und 1.",
+        "practical": "Ein Archiv ohne Zugangsschranke, 32 Dateien, Apache 2.0, angelegt am 25. Dezember 2026. Startanleitung im verlinkten Repository. Für dieses Porträt wurde kein Modell ausgeführt.",
+        "input": "Tiefenkarte, Maske oder Klötzchen plus Text",
+        "output": "Video, 1280 mal 704 Pixel",
+        "context": "Nicht dokumentiert; Blöcke zu zwölf Bildern",
+        "pricing_note": "Kein Preis. Betrieb auf eigener Hardware; die Quellen nennen keinen gehosteten Tarif.",
+        "sections": [
+          [
+            "Wie rechnet das Modell?",
+            "Zwei kleine Module ersetzen den 3D-VAE: ein kausaler Faltungsencoder mit 5,47 Millionen Parametern am Eingang und ein Dekoder mit 26,7 Millionen am Ausgang, der nur die letzte verborgene Schicht liest. Strukturmarken werden je Block einmal durch das eingefrorene Backbone geschickt und über alle vier Schritte zwischengespeichert. Die Stärke der Strukturbindung ist ein Wert zwischen 0,25 und 1."
+          ],
+          [
+            "Was braucht der Betrieb?",
+            "Zwölf Bilder je Block, vier Entrauschungsschritte, Auflösung der Zwischenbilder klein. Das Repository nennt 24 Gigabyte Grafikkartenspeicher für den Strom und 32 Gigabyte für das Offline-Modell, dazu rund 10 Gigabyte Gewichte und 11 Gigabyte für den Textencoder."
+          ],
+          [
+            "Wie belastbar sind die Angaben?",
+            "Alle Qualitätsangaben stammen aus dem Projekt: 2,1-fach schneller und 46 Prozent weniger Speicher als mit 3D-VAE, Farbdurchsickerung 39,0 statt 44,5 Prozent, Kopf-Körper-Fehler 61 Prozent unter EdenLive. Eine unabhängige Messung fehlt. Die native Ausgabe liegt laut Karte bei 1280 mal 704 Pixeln und 24 Bildern je Sekunde; der Wert 25,65 gilt für eine noch nicht veröffentlichte Zwei-Grafikkarten-Engine."
+          ]
+        ],
+        "faq": [
+          [
+            "Welche Lizenz gilt?",
+            "Apache 2.0, zusätzlich gelten die Bedingungen des Basismodells Wan2.2-TI2V-5B."
+          ],
+          [
+            "Gibt es eine gehostete API?",
+            "Ein gehosteter Endpunkt eines Anbieters ist nicht belegt."
+          ],
+          [
+            "Wie viel Speicher braucht der Betrieb?",
+            "24 Gigabyte Grafikkartenspeicher im Strom, 32 Gigabyte für das Offline-Modell."
+          ]
+        ],
+        "name": "PixRenderer",
+        "date": "2026-12-25",
+        "checked": "2026-12-25",
+        "source": "pixrenderer-202612-api",
+        "url": "https://huggingface.co/api/models/Enderfga/PixRenderer"
+      },
+      "company": "nus",
+      "published": "2026-12-25",
+      "checked": "2026-12-25",
+      "sources": [
+        "pixrenderer-202612-paper",
+        "pixrenderer-202612-repo",
+        "pixrenderer-202612-api"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "Enderfga/PixRenderer",
+          "source": "pixrenderer-202612-api"
+        },
+        {
+          "label": "Parameter",
+          "value": "5 Milliarden, aufgebaut auf Wan2.2-TI2V-5B",
+          "source": "pixrenderer-202612-api"
+        },
+        {
+          "label": "Lizenz",
+          "value": "Apache 2.0",
+          "source": "pixrenderer-202612-api"
+        },
+        {
+          "label": "Paper",
+          "value": "arXiv 2612.41443 vom 24. Dezember 2026",
+          "source": "pixrenderer-202612-paper"
+        },
+        {
+          "label": "Freigabe der Gewichte",
+          "value": "25. Dezember 2026",
+          "source": "pixrenderer-202612-api"
+        },
+        {
+          "label": "Speicher",
+          "value": "24 Gigabyte im Strom, 32 Gigabyte offline",
+          "source": "pixrenderer-202612-repo"
         }
       ]
     }
