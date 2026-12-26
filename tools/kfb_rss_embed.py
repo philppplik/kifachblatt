@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KI Fachblatt: Doku-Seite und skriptfreies Build-Zeit-Widget fuer den RSS-Feed (wie bei Intelligenz Welt).
+"""KI Fachblatt: Doku-Seite und skriptfreies Build-Zeit-Widget für den RSS-Feed (wie bei Intelligenz Welt).
 Schreibt embed-rss-feed/index.html (Doku) und embed-rss-feed/de/index.html (Widget). Stdlib only."""
 from base64 import b64encode
 from datetime import timezone
@@ -90,11 +90,11 @@ def write_widget(root_dir, base):
 def docs_inner(base):
     return ('<div class="legal"><div class="kicker">Einbetten</div><h1>RSS-Feed einbetten</h1>'
             '<p>Binde die aktuellen KI-Schlagzeilen des KI Fachblatts in deine Website ein.</p>'
-            '<section><h2>Feed-Adresse fuer Reader und CMS</h2>'
+            '<section><h2>Feed-Adresse für Reader und CMS</h2>'
             f'<p><a href="{FEED}"><code>{base}{FEED}</code></a></p>'
             '<p>Kopiere die XML-Adresse in deinen RSS-Reader oder in ein RSS- bzw. Feed-Modul deines CMS. Die XML-Adresse liefert Daten, aber kein fertiges Design. Behalte beim Anzeigen den Link zur Originalquelle und die Quellenangabe bei. Der Feed ist keine pauschale Lizenz zur Uebernahme ganzer Beitraege oder Bilder.</p></section>'
             '<section><h2>Widget per HTML einbauen</h2>'
-            '<p>Kopiere den Code in einen HTML-Block. Das Widget zeigt bis zu fuenf Eintraege mit Links. Passe die Hoehe nach Bedarf an. Wenn dein CMS iframes blockiert, nutze stattdessen sein RSS-Modul oder verlinke den Feed. Falls deine Website eine Content Security Policy verwendet, muss sie <code>https://kifachblatt.de</code> in <code>frame-src</code> zulassen.</p>'
+            '<p>Kopiere den Code in einen HTML-Block. Das Widget zeigt bis zu fünf Einträge mit Links. Passe die Höhe nach Bedarf an. Wenn dein CMS iframes blockiert, nutze stattdessen sein RSS-Modul oder verlinke den Feed. Falls deine Website eine Content Security Policy verwendet, muss sie <code>https://kifachblatt.de</code> in <code>frame-src</code> zulassen.</p>'
             f'<pre tabindex="0"><code>{escape(snippet(base))}</code></pre>'
             '<p>Das Widget kommt ohne Skripte und Tracking aus. Beim Einbetten laedt der Browser trotzdem eine Seite vom KI Fachblatt; wenn du das vermeiden willst, binde stattdessen einen normalen Link ein.</p>'
             f'<p><a href="{PATH}de/">Widget oeffnen</a></p></section></div>')
@@ -103,5 +103,5 @@ def write_docs(root_dir, base, simple_page, shell_top, shell_bottom):
     p = Path(root_dir) / 'embed-rss-feed'
     p.mkdir(parents=True, exist_ok=True)
     (p / 'index.html').write_text(simple_page('RSS-Feed einbetten | KI Fachblatt',
-        'KI-Schlagzeilen des KI Fachblatts einbetten: RSS-Feed-Adresse fuer Reader und CMS plus skriptfreies iframe-Widget.',
+        'KI-Schlagzeilen des KI Fachblatts einbetten: RSS-Feed-Adresse für Reader und CMS plus skriptfreies iframe-Widget.',
         base + PATH, docs_inner(base), shell_top, shell_bottom), encoding='utf-8')
