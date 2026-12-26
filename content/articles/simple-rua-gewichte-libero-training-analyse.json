@@ -1,0 +1,149 @@
+{
+  "slug": "simple-rua-gewichte-libero-training-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Simple-RUA: Robotertraining nur in LIBERO",
+  "dek": "OneTN veröffentlicht Simple-RUA mit Gewichten auf Basis von Qwen4-35B-A3B. Trainiert wurde in LIBERO, getrennt geprüft in weiteren Umgebungen.",
+  "published": "2026-12-27T00:01:31+01:00",
+  "modified": "2026-12-27T00:01:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Simple-RUA",
+    "OneTN",
+    "Robotik",
+    "Verstärkungslernen"
+  ],
+  "key_takeaways": [
+    "Basis: Qwen/Qwen4-35B-A3B. [2] [7]",
+    "24 Safetensors-Dateien mit rund 113,65 GB. [4]",
+    "Gewichtscommit am 18. Dezember 2026. [3]"
+  ],
+  "hero": {
+    "alt": "Ein mechanischer Greifer mit seitlichen Backen im orangefarbenen Druckraster.",
+    "caption": "Der Greifer steht für das Nachtraining von Roboteraktionen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Simple-RUA ist ein Forschungsmodell auf Basis von Qwen4-35B-A3B. Das Team trainierte es mit Verstärkungslernen auf Aufgaben einer einzigen Simulationsfamilie. Gewichtsdateien sind am 18. Dezember im Hugging-Face-Repository dokumentiert. Die Ergebnisse betreffen das Zusammenspiel von Modell und Robotikschnittstelle, nicht eine eigenständig nutzbare Robotersteuerung aus dem Download."
+    },
+    {
+      "t": "h2",
+      "x": "Was im Dezember veröffentlicht wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektchronik nennt den 18. Dezember 2026 für Gewichte, Werkzeuge, Evaluation und Trainingscode. Auf Hugging Face ist das Modellpaket mit einem Datei-Commit vom 18. Dezember um 07:29:03 UTC dokumentiert. Der erste sichtbare GitHub-Commit mit dem Code hat den Zeitstempel 19. Dezember um 05:45:34 UTC. Die Projektchronik nennt keine Zeitzone. Die beiden Versionshistorien zeigen also unterschiedliche Ereignisse. Keine von beiden belegt die Minute, ab der etwas zum ersten Mal öffentlich abrufbar war. [1] [3] [6]"
+    },
+    {
+      "t": "p",
+      "x": "In der Hub-Historie folgen eine Änderung der Modellkarte am 22. Dezember und ein Commit für die Abbildungen am 25. Dezember. Sie sind kein Beleg für eine zweite Gewichtsveröffentlichung. Der Modellname lautet OneTN/Simple-RUA. Er bezeichnet ein anderes Projekt als RLinf/RUA-R1. Dessen Ergebnisse sind nicht Teil der Auswertung zu Simple-RUA. Dass im Code Danksagungen an RLinf stehen, macht die beiden Modelle nicht identisch. [1] [2] [3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Drei Trainingsstufen mit insgesamt 120 Aktualisierungen. [2]",
+        "40 LIBERO-Aufgaben, keine Roboterdemonstrationen im Nachtraining. [1] [2]",
+        "Apache 2.0 für die Modellgewichte. [2] [8]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die Gewichte enthalten"
+    },
+    {
+      "t": "p",
+      "x": "Die Dateiliste enthält 24 Safetensors-Teile. Die ausgewiesenen Größen dieser Dateien ergeben zusammen 113.646.722.384 Bytes, also rund 113,65 Gigabyte in Dezimaleinheiten. Das ist die Summe der Gewichtsteile, keine Angabe dazu, wie viel Arbeitsspeicher ein fertiges System braucht. Die Modellkarte nennt BF16 und dasselbe Modellformat wie bei der Basis. Der Hub weist keine Zugangshürde aus. Die Karte und die Modelllizenz nennen Apache 2.0. [2] [4] [7] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Der Begleitcode steht laut GitHub ebenfalls unter Apache 2.0. Für einzelne Bestandteile Dritter verweist das Team auf deren eigene Bedingungen, darunter die Segmentierungskomponente SAM 3. Darum ist die Lizenzangabe für die Modellgewichte keine pauschale Lizenzangabe für alle Teile einer Robotikanwendung. Die Dokumentation beschreibt einen selbst betriebenen Modellserver. Das ist kein Nachweis für eine separat angebotene gehostete Schnittstelle. [1] [2] [8]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Nachtraining ändert"
+    },
+    {
+      "t": "p",
+      "x": "Das Team nennt Qwen/Qwen4-35B-A3B als Ausgangspunkt. Der Roboteragent entstand laut Karte in drei Stufen mit insgesamt 120 Aktualisierungen. Trainiert wurde auf 40 Aufgaben aus LIBERO, ohne Roboterdemonstrationen und ohne überwachtes Nachtraining. Das Verfahren heißt Robot-Use Policy Optimization, kurz RUPO. Es soll unterscheiden, welche Aufgaben und Entscheidungen zum Ergebnis einer Folge von Aktionen beitragen. Damit ist das Training des Agenten gemeint, nicht die Entstehung des zugrunde liegenden Sprach-Bild-Modells. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die veröffentlichte Modellkarte nennt außerdem zwei Kameraperspektiven, eine feste Kamera und eine Kamera am Handgelenk. Das Modell bekommt das Bild und die Rückmeldung auf den letzten Aufruf. Die Werkzeuge übernehmen Beobachtung und Ausführung. Das Modell wählt laut Team, was als Nächstes passieren soll. Die veröffentlichte Erfolgsquote entsteht in diesem Aufbau. Sie beschreibt nicht, was die Gewichtsdateien ohne Bildaufbereitung, Umgebung und Werkzeugschicht leisten würden. [1] [2] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was außerhalb des Trainings geprüft wurde"
+    },
+    {
+      "t": "p",
+      "x": "Das Team trainierte laut Karte nur auf LIBERO. RoboLab und der digitale Zwilling des G1-D werden deshalb als Transfer in getrennten Simulationsumgebungen ausgewertet. Die Projektseite dokumentiert darüber hinaus Versuche mit einem physischen G1-D. Diese Versuche liefern Beispiele, aber keine belastbare Fehlerquote für den späteren Betrieb. Laut Karte gab es für jede reale Aufgabe und jeden verglichenen Agenten nur einen Lauf. [2] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Veröffentlichung ist damit vor allem als Ausgangspunkt für die Forschung einzuordnen. Gewichte, Auswertungslisten und eine Beschreibung der Schnittstelle helfen, die Aussagen nachzuvollziehen. Die Grenzen bleiben Teil des Ergebnisses: Trainingsdaten aus einer Simulationsfamilie, andere Bedingungen bei den Transferprüfungen und nur wenige Läufe am realen Roboter. Die getrennten Versuchsreihen sagen mehr aus als ein pauschales Urteil zur Einsatzreife. [1] [2] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein weiterer Unterschied zwischen den Quellen betrifft die Rolle der Datierung. Die Modellkarte erklärt, was der veröffentlichte Stand tun soll. Die Dateiliste sagt, welche Teile der Hub aktuell führt. Die Chronik beschreibt, was das Team im Dezember als Veröffentlichung bezeichnet. Erst zusammen beantworten diese Quellen die Frage nach Inhalt und Zeitpunkt. Der aktuellste Zeitstempel am Hub ist dafür allein zu grob: Er kann auch eine Änderung am Text oder an Bildern markieren. [1] [2] [3] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Simple-RUA: Projektchronik, Code und Messprotokoll",
+      "publisher": "GitHub",
+      "url": "https://github.com/Lin-future/simple-rua",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Modellkarte mit Ergebnissen und Grenzen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OneTN/Simple-RUA/raw/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Gewichtscommit und spätere Kartenpflege",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OneTN/Simple-RUA/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Dateiliste der Modellgewichte",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OneTN/Simple-RUA/tree/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Forschungsprojekt und Hardwareversuche",
+      "publisher": "Projektseite",
+      "url": "https://lin-future.github.io/simple-rua",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Erster sichtbarer Code-Commit",
+      "publisher": "GitHub",
+      "url": "https://github.com/Lin-future/simple-rua/commit/df97db980262b0d38f2699a04898637e1c654275",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Hub-Metadaten und Zugang",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OneTN/Simple-RUA",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Apache-Lizenzdatei des Modells",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OneTN/Simple-RUA/raw/main/LICENSE",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "rua-r1-roboteragent-simulatortraining-analyse",
+    "openhumaniom-basis-simulationspolicy-analyse",
+    "agenten-architekturen"
+  ]
+}

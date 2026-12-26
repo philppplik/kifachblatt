@@ -108,7 +108,7 @@ def render(site,out):
   for x in d[g]:
    p=path(g,x['slug']);keys=list(x['sources']);body='<div class="p-topline">%s · Portrait</div><h1>%s</h1><p class="p-lead">%s</p><p class="p-stand">Quellen geprüft am %s · Redaktion: Philipp Paulik</p>'%(label,E(x['name']),E(x['summary']),fmt_de(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']))
    if g=='models':
-    co=next(c for c in d['companies'] if c['slug']==x['company']);body+='<p><a class="p-link" href="%s">Entwickler: %s →</a></p>'%(path('companies',co['slug']),E(co['name']))
+    co=next(c for c in d['companies'] if c['slug']==x['company']);role='Veröffentlichendes Hub-Konto' if x['slug']=='simple-rua' and co['slug']=='onetn' else 'Entwickler';body+='<p><a class="p-link" href="%s">%s: %s →</a></p>'%(path('companies',co['slug']),E(role),E(co['name']))
    body+='<div class="p-layout"><div><section class="p-panel"><h2>%s</h2><p>%s</p></section>'%('Technische Einordnung' if technical else 'Kurz erklärt',E(x['detail'] if technical or g=='models' else x['summary']))
    if g=='models':
     body+='<section class="p-panel"><h2>Zugang &amp; Nutzung</h2><p>%s</p><p>%s</p></section>'%(E(x['access']),E(x['license']))
