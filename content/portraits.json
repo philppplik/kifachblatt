@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "haas-ja-v1-5-202612-card": {
+      "title": "Haas-ja-v1.5: Modellkarte mit Architektur, Messwerten und Lizenzen",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+      "accessed": "2026-12-25"
+    },
+    "haas-ja-v1-5-202612-note": {
+      "title": "Third Intelligence: Release-Notiz zu Haas-ja-v1.5",
+      "url": "https://third-intelligence.com/en/posts/haas-ja-v1-5-release",
+      "accessed": "2026-12-25"
+    },
+    "haas-ja-v1-5-202612-onnx": {
+      "title": "Haas-ja-v1.5-ONNX: Builds für ONNX Runtime mit Größen und Messwerten",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5-ONNX",
+      "accessed": "2026-12-25"
+    },
     "sherryomni-1-0-202612-card": {
       "title": "SherryOmni 1.0: Modellkarte mit Aufbau, Messwerten und Lizenz",
       "url": "https://huggingface.co/valendra/sherryomni-1.0",
@@ -19484,6 +19499,105 @@
           "label": "Archiv",
           "value": "angelegt am 22. Dezember 2026",
           "source": "sherryomni-1-0-202612-api"
+        }
+      ]
+    },
+    {
+      "slug": "haas-ja-v1-5",
+      "name": "Haas-ja-v1.5",
+      "initials": "H1.5",
+      "seo_title": "Haas-ja-v1.5: japanische Spracherkennung auf dem Gerät",
+      "summary": "Haas-ja-v1.5 ist ein japanisches Spracherkennungsmodell unter Apache 2.0. Es schreibt in einem Modell sowohl im Nachhinein als auch live mit, kann wörtlich oder sinngemäß ausgeben und auf eine vorher aufgenommene Stimme fokussieren. Dazu gibt es Builds für ONNX Runtime, die ohne PyTorch laufen.",
+      "detail": "Aufbau: FastConformer mit 24 Schichten und 8-facher Unterabtastung, dazu ein Transducer-Decoder mit Dauerausgabe. Das Vorhersagenetz nutzt Kimi Delta Attention. Der Fokusmodus hängt ein Sprechermerkmal aus einem ReDimNet2-B6-Netz über eine Modulation an den Eingang des ersten Encoderblocks; ohne Aufnahme bleibt das Modell unkonditioniert. 629,0 Millionen Parameter, Eingabe 16 Kilohertz mono.",
+      "access": "Gewichte offen bei Hugging Face unter Apache 2.0, Betrieb über die Bibliothek NeMo oder das Projekt Haas-ASR. Für Endgeräte liegen Builds für ONNX Runtime in INT8 mit 733 Megabyte und in FP16 mit 1,29 Gigabyte vor, für Windows, Linux, macOS und Android. Ein gehosteter Dienst des Anbieters ist nicht belegt; für dieses Porträt wurde nichts ausgeführt.",
+      "license": "Apache 2.0 für Gewichte und ONNX-Builds. Keine gesonderte Beschränkung auf Forschung in den geprüften Quellen.",
+      "limits": "Die 5,11 Prozent Zeichenfehlerrate gelten für Japanisch auf dem eigenen Prüfsatz asr-ja-bench v2.0 und sind Herstellerangaben, keine allgemeine Fehlerrate. Die Karte nennt acht öffentliche Prüfsätze, die Release-Notiz sechs; welcher Stand gilt, ist nicht geklärt. Die Karte führt das Modell auf Platz vier von 36 verglichenen Systemen, die Release-Notiz nennt nur zwei kommerzielle Systeme davor.",
+      "rich_model": {
+        "api": "third-intelligence/Haas-ja-v1.5 (Gewichte)",
+        "headline": "Ein Modell für Nachhinein, Livebetrieb und eine Stimme",
+        "answer": "Haas-ja-v1.5 ist ein japanisches Spracherkennungsmodell unter Apache 2.0. Es schreibt in einem Modell sowohl im Nachhinein als auch live mit, kann wörtlich oder sinngemäß ausgeben und auf eine vorher aufgenommene Stimme fokussieren. Dazu gibt es Builds für ONNX Runtime, die ohne PyTorch laufen.",
+        "technical": "Aufbau: FastConformer mit 24 Schichten und 8-facher Unterabtastung, dazu ein Transducer-Decoder mit Dauerausgabe. Das Vorhersagenetz nutzt Kimi Delta Attention. Der Fokusmodus hängt ein Sprechermerkmal aus einem ReDimNet2-B6-Netz über eine Modulation an den Eingang des ersten Encoderblocks; ohne Aufnahme bleibt das Modell unkonditioniert. 629,0 Millionen Parameter, Eingabe 16 Kilohertz mono.",
+        "practical": "Gewichte offen bei Hugging Face unter Apache 2.0, Betrieb über die Bibliothek NeMo oder das Projekt Haas-ASR. Für Endgeräte liegen Builds für ONNX Runtime in INT8 mit 733 Megabyte und in FP16 mit 1,29 Gigabyte vor, für Windows, Linux, macOS und Android. Ein gehosteter Dienst des Anbieters ist nicht belegt; für dieses Porträt wurde nichts ausgeführt.",
+        "input": "16 Kilohertz mono, 128 Mel-Bänder",
+        "output": "Text, wörtlich oder sinngemäß",
+        "context": "Streaming mit 5,6 Sekunden linkem Kontext",
+        "pricing_note": "Kein Preis für die Gewichte. Der Betrieb auf eigener Hardware verlangt keine Lizenzgebühr; für den Durchsatz nennt die Karte 23.217 RTFx auf einer H200 mit dem schnellen Inferenzpfad des Projekts.",
+        "sections": [
+          [
+            "Wie ist das Modell aufgebaut?",
+            "Aufbau: FastConformer mit 24 Schichten und 8-facher Unterabtastung, dazu ein Transducer-Decoder mit Dauerausgabe. Das Vorhersagenetz nutzt Kimi Delta Attention. Der Fokusmodus hängt ein Sprechermerkmal aus einem ReDimNet2-B6-Netz über eine Modulation an den Eingang des ersten Encoderblocks; ohne Aufnahme bleibt das Modell unkonditioniert. 629,0 Millionen Parameter, Eingabe 16 Kilohertz mono."
+          ],
+          [
+            "Wie kommt man an die Gewichte?",
+            "Offen bei Hugging Face unter Apache 2.0, ohne Zugangsschranke. Betrieb über die Bibliothek NeMo oder das Projekt Haas-ASR. Für Endgeräte liegen Builds für ONNX Runtime bereit: INT8 mit 733 Megabyte und FP16 mit 1,29 Gigabyte, für Windows, Linux, macOS und Android, ohne PyTorch. Ein gehosteter Dienst des Anbieters ist nicht belegt."
+          ],
+          [
+            "Wie genau ist es?",
+            "Fehlerrate nach Sprechweise: 5,11 Prozent im Nachhinein-Betrieb, 5,55 Prozent im Standard-Streaming bei 0,8 Sekunden algorithmischer Verzögerung. Die Verzögerung lässt sich zwischen 0,56 und 1,12 Sekunden einstellen. Unter Rauschen sinkt die mittlere Fehlerrate von 6,07 auf 5,07 Prozent. Alle Werte sind Herstellerangaben auf dem eigenen Prüfsatz für Japanisch, keine allgemeine Fehlerrate. Die Karte nennt acht öffentliche Prüfsätze, die Release-Notiz sechs; die Karte führt Platz vier von 36 Systemen, die Release-Notiz nur zwei kommerzielle Systeme davor."
+          ],
+          [
+            "Was erlaubt die Lizenz?",
+            "Apache 2.0 für Gewichte und ONNX-Builds. Keine gesonderte Beschränkung auf Forschung in den geprüften Quellen."
+          ]
+        ],
+        "faq": [
+          [
+            "Für welche Sprachen gilt das Modell?",
+            "Nur für Japanisch; die Karte weist keine anderen Sprachen aus."
+          ],
+          [
+            "Läuft es ohne Grafikkarte?",
+            "Ja. Die ONNX-Builds laufen über ONNX Runtime auf CPU und Endgeräten, ohne PyTorch und NeMo."
+          ],
+          [
+            "Was macht der Fokusmodus?",
+            "Mit einer kurzen Aufnahme einer Stimme folgt das Modell dieser Sprecherin oder diesem Sprecher, auch wenn andere Stimmen dazwischenreden. Ohne Aufnahme arbeitet es unkonditioniert."
+          ]
+        ],
+        "name": "Haas-ja-v1.5",
+        "date": "2026-12-18",
+        "checked": "2026-12-26",
+        "source": "haas-ja-v1-5-202612-card",
+        "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5"
+      },
+      "company": "third-intelligence",
+      "published": "2026-12-18",
+      "checked": "2026-12-26",
+      "sources": [
+        "haas-ja-v1-5-202612-card",
+        "haas-ja-v1-5-202612-note",
+        "haas-ja-v1-5-202612-onnx"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "third-intelligence/Haas-ja-v1.5",
+          "source": "haas-ja-v1-5-202612-card"
+        },
+        {
+          "label": "Parameter",
+          "value": "629,0 Millionen",
+          "source": "haas-ja-v1-5-202612-card"
+        },
+        {
+          "label": "Lizenz",
+          "value": "Apache 2.0",
+          "source": "haas-ja-v1-5-202612-card"
+        },
+        {
+          "label": "Fehlerrate",
+          "value": "5,11 Prozent Zeichenfehler, Japanisch",
+          "source": "haas-ja-v1-5-202612-card"
+        },
+        {
+          "label": "Endgerät",
+          "value": "ONNX INT8 mit 733 Megabyte",
+          "source": "haas-ja-v1-5-202612-onnx"
+        },
+        {
+          "label": "Veröffentlichung",
+          "value": "18. Dezember 2026",
+          "source": "haas-ja-v1-5-202612-note"
         }
       ]
     }
