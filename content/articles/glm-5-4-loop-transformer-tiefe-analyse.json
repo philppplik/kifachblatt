@@ -1,0 +1,208 @@
+{
+  "slug": "glm-5-4-loop-transformer-tiefe-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "GLM-5.4: Ein Modell, das seine Schichten zweimal rechnet",
+  "dek": "Z.ai lässt 28 Schichten zweimal durchlaufen. Was der Herstellervergleich mit 30 Milliarden Parametern zeigt und was beim Flaggschiff offenbleibt.",
+  "published": "2026-12-26T07:31:01+01:00",
+  "modified": "2026-12-26T07:31:01+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GLM-5.4",
+    "Loop Transformer",
+    "Z.ai",
+    "Architektur"
+  ],
+  "key_takeaways": [
+    "28 Schichten laufen zweimal, 750 Milliarden Parameter. [1]",
+    "Den kontrollierten Vergleich veröffentlicht Z.ai für 30 Milliarden Parameter, nicht für das Flaggschiff. [1]",
+    "Kontext bis eine Million Token, Ausgabe bis 128.000. [3]"
+  ],
+  "hero": {
+    "alt": "Eine Filmrolle läuft zweimal durch dasselbe Projektorgatter, blau grundiert und gerastert.",
+    "caption": "Die zweite Runde durch dieselben Schichten steht für den Loop Transformer.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "GLM-5.4 ist Z.ais erstes Flaggschiff mit Loop Transformer: Bei rund 750 Milliarden Parametern durchläuft es 28 Schichten des Basismodells zweimal. Den kontrollierten Vergleich zwischen einer Variante mit und ohne Schleife veröffentlicht Z.ai für ein kleineres Modell mit 30 Milliarden Parametern. Die behauptete Gleichwertigkeit mit Modellen von zwei bis drei Billionen Parametern belegt dieser Versuch nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum dieselben Schichten zweimal laufen"
+    },
+    {
+      "t": "p",
+      "x": "In einem üblichen Transformer läuft jede Schicht einmal pro Durchlauf. Z.ai lässt einen Block von 28 Schichten zweimal über dieselben Gewichte laufen und verfeinert dabei den Zwischenzustand des ersten Durchlaufs. Das Modell rechnet damit tiefer, ohne dass Parameter dazukommen. Die Idee ist alt: Der Universal Transformer von 2018 hat geteilte Tiefe vorgeschlagen. Neu ist der Weg dorthin. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Z.ai hat nicht von Grund auf neu trainiert, sondern ein fertiges Basismodell weiter trainiert. Der Blog sagt, aus dem Stand trainierte Schleifenmodelle blieben bei gleichem Rechenbudget hinter Modellen ohne Schleife zurück. Der Umbau eines vorhandenen Modells koste dagegen wenig zusätzliche Rechnung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Eingriffe, die den Betrieb tragen"
+    },
+    {
+      "t": "p",
+      "x": "Wer mittlere Schichten eines fertigen Modells in eine Schleife legt, bekommt ein Problem mit der Skala: Werden die Zwischenzustände einfach überschrieben, wachsen die Aktivierungen von Durchlauf zu Durchlauf. Z.ai setzt deshalb ein Tor je Token und Durchlauf, das neue Werte anteilig zurückschreibt. Im ersten Durchlauf schreibt das Tor vorsichtig, im zweiten öffnet es. Auf schwierigen Token schreibt schon der erste Durchlauf mehr. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt ein geteilter Zwischenspeicher für die Aufmerksamkeit. Eine naive Umsetzung würde für jeden Durchlauf den vollen Speicher anlegen. Stattdessen erbt der zweite Durchlauf die Auswahl des ersten und führt nur ein eigenes gleitendes Fenster mit. Ein zusätzlicher Durchlauf kostet damit ein Fenster statt des ganzen Kontexts, was bei einer Million Token Kontext den Unterschied macht. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die dritte Änderung betrifft die dünn besetzte Aufmerksamkeit: Der zweite Durchlauf verwendet die Indizes des ersten weiter, statt sie neu zu berechnen. Laut Blog kostet das praktisch keine Qualität. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "750 Milliarden Parameter, 28 Schichten zweimal durchlaufen. [1]",
+        "Kontext bis eine Million Token, Ausgabe bis 128.000. [3]",
+        "282 Safetensors-Dateien, Konfiguration in MXFP8. [6] [7]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die Messung trägt"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "GLM-5.4: Was die Schleife beim 30-Milliarden-Modell ändert",
+      "labels": [
+        "AIME25",
+        "GPQA-Diamond",
+        "AA-LCR",
+        "MMLU-Pro",
+        "IFBench"
+      ],
+      "series": [
+        {
+          "name": "Mit Schleife minus Basis",
+          "values": [
+            11.25,
+            8.68,
+            7.34,
+            3.4,
+            3.27
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 12,
+      "unit": " Punkte",
+      "alt": "Differenz der angezeigten Benchmarkwerte: 11,25 bei AIME25, 8,68 bei GPQA-Diamond, 7,34 bei AA-LCR, 3,40 bei MMLU-Pro und 3,27 bei IFBench.",
+      "caption": "Eigene Grafik, Differenzen aus der Tabelle von Z.ai berechnet. Beide Varianten haben 30 Milliarden Parameter; die Schleifenvariante brauchte laut Z.ai rund 10 Prozent mehr Trainingsrechnung. Kein Vergleich des 750-Milliarden-Modells. [1]",
+      "source": "Z.ai, Tabelle zum Vergleich bei gleicher Parameterzahl"
+    },
+    {
+      "t": "p",
+      "x": "Der belastbare Teil ist ein Vergleich bei gleicher Parametergröße. Auf einem 30-Milliarden-Modell mit derselben Architektur wie das Flaggschiff verglich Z.ai eine Schleifen- und eine normale Fassung, mit rund zehn Prozent mehr Trainingsrechnung für die Schleife. Die Schleife gewann bei Mathematik, wissenschaftlichem Schlussfolgern und langem Kontext, also dort, wo die langen Gedankenketten liegen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Befund: Die Antworten wurden kürzer, je nach Test aber sehr unterschiedlich. Die Tabelle zeigt bei AIME25 rund 2 Prozent weniger Ausgabetoken, bei GPQA-Diamond 11,7 Prozent und bei MMLU-Pro 14,9 Prozent. Z.ai deutet das als Verschiebung vom sichtbaren Nachdenken in die zusätzliche Rechentiefe. Die Firma gibt an, die Architektur schrittweise an Basismodellen mit 1, 4, 30 und 750 Milliarden Parametern erprobt zu haben. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Die Aussage, GLM-5.4 erreiche das Leistungsniveau von Modellen mit zwei bis drei Billionen Parametern, ist eine Herstellerangabe. Die dargestellte Vergleichstabelle zeigt das 30-Milliarden-Modell, nicht das Flaggschiff. Der arXiv-Bericht beschreibt GLM-5, nicht diese Ablation zu GLM-5.4. [1] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Gewichte, Lizenz, Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Bei Hugging Face sind inzwischen 282 Safetensors-Dateien gelistet; die Konfiguration nennt MXFP8. Der Blog hatte die Veröffentlichung im November noch nach einer Sicherheitsprüfung angekündigt. Die API nennt den 23. Dezember als letzte Änderung des Repositories. Das ist kein Beleg für den Zeitpunkt der ersten Veröffentlichung der Gewichte. [1] [6] [7]"
+    },
+    {
+      "t": "p",
+      "x": "Die eigene Lizenz gestattet unter anderem Nutzung, Veränderung, Weitergabe und Verkauf unter Auflagen. Betreibt der Lizenznehmer oder ein verbundenes Unternehmen Model-as-a-Service und liegt der gemeinsame Umsatz über eine beliebige Zwölfmonatsperiode bei mehr als einer Milliarde US-Dollar, ist vor jeder kommerziellen Nutzung eine Sicherheitsprüfung durch Z.ai nötig. Produkte mit fest eingebetteten Modellfunktionen und die bloße Weiterleitung an fremdgehostete Modelle fallen laut Lizenz nicht unter diese Definition. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb nennt die Karte SGLang, vLLM, TokenSpeed und Transformers. Z.ai gibt bis zu 200 Token je Sekunde außerhalb der Spitzenzeit an und 70 bis 80 in der Spitze. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Z.ai benennt selbst die auffälligste Schwäche: Das Modell verheddert sich in sehr langen Denkschleifen. Der Hersteller hält dagegen, dass diese Selbstkorrektur die Trefferquote über die reine Größe hinaus hebt. Ein Beleg aus dem Betrieb fehlt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Offen ist auch, wie sich die Schleife bei mehr Durchläufen verhält. Z.ai schreibt, man prüfe, wie die Erträge mit Schleifenzahl und Modellgröße weiterlaufen. Ein eigener Aufruf wurde für diese Analyse nicht gemacht. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+      "publisher": "Z.ai",
+      "url": "https://z.ai/blog/glm-5.4",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "GLM-5.4: Modellkarte",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "GLM-5.4: Übersicht der Entwicklerdokumentation",
+      "publisher": "Z.ai",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering (arXiv 2602.15763)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2602.15763",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "GLM-5.4 License",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Dateiliste des Repositories GLM-5.4",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-5.4/tree/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: GLM-5.4 mit Konfiguration und Zählern",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "architekturen-im-ueberblick",
+    "inferenz-server-betrieb",
+    "multimodale-modelle"
+  ],
+  "faq": [
+    {
+      "q": "Wird jede Schicht doppelt gerechnet?",
+      "a": "Nein. Z.ai beschreibt einen Block aus 28 Schichten, der zweimal mit geteilten Gewichten durchlaufen wird. [1]"
+    },
+    {
+      "q": "Ist die Schleife bei gleichem Trainingsaufwand nachgewiesen?",
+      "a": "Nein. Im 30-Milliarden-Vergleich blieb die Parameterzahl gleich, der Trainingsaufwand lag für die Schleifenvariante aber laut Hersteller rund zehn Prozent höher. [1]"
+    },
+    {
+      "q": "Belegt der Versuch den Vergleich mit Zwei-Billionen-Modellen?",
+      "a": "Nein. Der Versuch vergleicht zwei Varianten mit jeweils 30 Milliarden Parametern. [1]"
+    }
+  ]
+}
