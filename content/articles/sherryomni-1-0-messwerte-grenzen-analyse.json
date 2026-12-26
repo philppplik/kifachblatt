@@ -1,0 +1,135 @@
+{
+  "slug": "sherryomni-1-0-messwerte-grenzen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SherryOmni 1.0: Was die Sprachtests messen",
+  "dek": "Im BF16-Vergleich meldet Valendra 93,70 Prozent in BBH und 653 Millisekunden bis zu ersten Audiodaten. Der Aufbau begrenzt beide Aussagen.",
+  "published": "2026-12-26T06:45:53+01:00",
+  "modified": "2026-12-26T06:45:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SherryOmni",
+    "Benchmark-Methodik",
+    "Sprachassistent",
+    "VoiceBench"
+  ],
+  "key_takeaways": [
+    "BF16: 93,70 Prozent BBH, 91,87 OpenBookQA. [1]",
+    "NVFP4 spart 54,4 Prozent Größe, kostet 17 BBH-Fragen. [1]",
+    "Deutsch: 64,29 Prozent in der Entwicklungsreihe. [1]"
+  ],
+  "hero": {
+    "alt": "Ein einzelner Kopfhörer vor violettem Grund, körnig im Risodruck.",
+    "caption": "Der Kopfhörer steht für eine Antwort, die man hört statt liest.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Valendra meldet im Vergleich der drei Exporte 93,70 Prozent in BBH und 91,87 Prozent in OpenBookQA für BF16. In diesem Durchlauf kamen die ersten PCM-Daten im Median nach 653 Millisekunden beim Client an. FP8 und NVFP4 kamen im selben Aufbau auf 507 und 491 Millisekunden. Das misst den Datenempfang, nicht hörbare Wiedergabe. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Fassungen kosten"
+    },
+    {
+      "t": "p",
+      "x": "Die Downloads belegen laut Modellkarte 122,75 GB (BF16), 70,08 GB (FP8) und 55,99 GB (NVFP4). In OpenBookQA lagen die kleineren Exporte in dieser Messreihe leicht vorn. NVFP4 kam beim zusätzlichen spanischen Sprachtest auf den BF16-Wert, beantwortete aber 17 der 1.000 BBH-Fragen weniger richtig. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zeitmessung ist vorsichtig beschrieben: sechs Wiederholungen einer synthetischen spanischen Frage je Fassung, gemessen wird die Ankunft des ersten Tons beim Client, nicht die Wiedergabe. Ein früherer BF16-Lauf lag bei 483 Millisekunden, weshalb die Karte selbst keinen allgemeinen Geschwindigkeitsvorteil behauptet. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "122,75 Gigabyte BF16, 55,99 in NVFP4. [1]",
+        "Werkzeugaufrufe: 8 von 8 Wetter, 8 von 8 Zeit. [1]",
+        "VoiceBench: 938 von 1.000 auf BBH. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was Werkzeugaufrufe leisten"
+    },
+    {
+      "t": "p",
+      "x": "Bei 20 gesprochenen Anfragen wählte das Modell die richtige Funktion für alle acht Wetter- und alle acht Zeitanfragen und rief in allen vier unpassenden Fällen nichts auf. Verlangte man zusätzlich eine exakte Übereinstimmung der Stadt, sanken die Werte auf sieben von acht und fünf von acht. Das ist ein ehrlicher Test auf zwei Funktionen, mehr nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte räumt weitere Grenzen ein: Ein Aufruf pro Runde, keine erzwungenen Aufrufe über den Parser, parallele Aufrufe nicht belegt. Wer Werkzeuge braucht, sollte die eigenen Schemata prüfen und nicht die acht von acht als Zusage lesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es im Vergleich steht"
+    },
+    {
+      "t": "p",
+      "x": "In einem früheren BF16-Lauf nennt Valendra 93,80 Prozent für BBH und 91,87 für OpenBookQA. Die daneben veröffentlichten VoiceBench-Werte anderer Systeme, etwa Launa V1 mit 95,90 und 95,82 Prozent, stammen aus abweichenden Prompts, Beispielen und Ausgabebudgets. Die Zahlen sind einzelne Aufgabenwerte, keine belastbare Rangfolge. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei den Sprachen auffällt"
+    },
+    {
+      "t": "p",
+      "x": "Die spanische Bankaufgabe aus echten Anrufen löst das Modell in 95,97 Prozent der Fälle aus Sprache, aus dem Transkript in 263 von 273. Sechs Anfragen gelingen nur über Sprache, sieben nur über Text. In der älteren Entwicklungsreihe fällt die Treppe deutlich ab: 95,71 Prozent für Spanisch, 95,24 für Englisch, 85,71 für Portugiesisch, 83,33 für Französisch, 76,19 für Italienisch und 64,29 Prozent für Deutsch. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die 64,29 Prozent für Deutsch stammen aus 27 von 42 korrekt erkannten Absichten in einer älteren Messreihe. Sprecher und Aufgaben unterscheiden sich zwischen Sprachen. Der Test misst weder die Qualität eines freien Dialogs noch die Aussprache und erlaubt keine Rangfolge der Sprachen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Sprachaufgabe aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Für die spanische Bankaufgabe wurden echte Anruferaufnahmen verwendet, und das Modell musste eine von 14 Absichten erkennen. In der Entwicklungsreihe gab es zehn Beispiele je Absicht für Spanien und drei für die anderen Länder, mit Absichtsbeschreibungen auf Spanisch für Spanien und auf Englisch anderswo. Die Bewertung verglich Sprache gegen Transkript und zeigte, dass das Modell aus Sprache fast so gut arbeitet wie aus Text. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die geprüfte Fassung nennt die Karte 262 von 273 richtige Antworten aus Sprache und 263 von 273 aus dem Transkript. Sechs Anfragen gelingen nur über Sprache, sieben nur über Text; das ist der interessantere Teil, weil es zeigt, dass die beiden Wege unterschiedliche Fehler machen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen nicht zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Die Testreihen sind klein und selbst gebaut: 273 spanische Anfragen, 20 Werkzeugaufrufe, zwei Aufgaben aus VoiceBench. Die Werte für höhere Denkstufen stammen aus Entwicklungsbauten mit anderer Bedienung und belegen keinen Effekt der Denkstufe. Ein Vergleich mit fremden Systemen ist nur so gut wie die gemeinsame Rangliste, aus der die Zahlen stammen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb bleibt der praktische Punkt wichtiger als die Rangliste: Ein Modell, das während des Schreibens spricht, muss mit Unterbrechungen umgehen können, und das liegt beim Client, nicht beim Modell. Ein eigener Aufruf wurde hier nicht gemacht. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0: Modellkarte mit Aufbau, Messwerten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: SherryOmni 1.0 mit Lizenzfeld und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/valendra/sherryomni-1.0",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "SherryOmni: How Far Can One GPU Take You? (arXiv 2612.40932)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.40932",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

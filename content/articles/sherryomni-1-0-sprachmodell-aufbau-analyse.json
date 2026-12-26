@@ -1,0 +1,147 @@
+{
+  "slug": "sherryomni-1-0-sprachmodell-aufbau-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "SherryOmni 1.0: Sprache direkt ins Modell",
+  "dek": "Ein Sprachassistent auf Qwen4-35B-A3B, der Audio ohne Transkript verarbeitet und beim Schreiben schon spricht. Was drinsteckt und was der Betrieb braucht.",
+  "published": "2026-12-26T06:45:53+01:00",
+  "modified": "2026-12-26T06:45:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SherryOmni",
+    "Sprachassistent",
+    "Qwen4",
+    "Lizenzmix"
+  ],
+  "key_takeaways": [
+    "Audio geht ohne Transkript ins Modell. [1]",
+    "Sechs Stimmen, vier Denkstufen, 32.768 Token Kontext. [1]",
+    "MIT für eigene Teile, Apache 2.0 für die Bestandteile. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein einzelnes Kohlemikrofon vor korallenrotem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Das Mikrofon steht für eine Aufnahme, die direkt ins Modell geht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SherryOmni 1.0 ist ein mehrsprachiger Sprachassistent auf Basis von Qwen4-35B-A3B. Es nimmt Sprache oder Text, hält den Gesprächsverlauf und kann zu sprechen beginnen, während es die Antwort noch schreibt. Das Audio geht über einen akustischen Encoder direkt ins Sprachmodell, ohne Zwischentranskript. Die Gewichte liegen offen als BF16-Schnappschuss. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum das mehr ist als ein Anstrich"
+    },
+    {
+      "t": "p",
+      "x": "Eine herkömmliche Kette erstellt erst eine Abschrift und gibt sie dann an ein Sprachmodell. SherryOmni leitet stattdessen Merkmale aus dem Audiosignal über FastConformer und Projektor an Qwen4 weiter. Das vermeidet einen separaten Transkriptionsschritt. Wie zuverlässig das Modell etwa Betonung oder Zögern auswertet, geht daraus nicht hervor. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt den Ablauf als Diagramm: Sprache und Gesprächsverlauf laufen in das Basismodell, von dort geht es entweder zur Antwort, die über einen Sprechblock und einen Wellenformdecoder zu Ton wird, oder zu einem Werkzeugaufruf, dessen Ergebnis die Anwendung zurückgibt. Das ist eine echte Anpassung des Basismodells und keine Formatvariante: Der akustische Teil ist in die Gewichte eingerechnet, nicht als Vorschaltung davorgelegt. Wer die Karte liest, findet dafür den Begriff der verschmolzenen akustischen Aktualisierung. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "FastConformer und Projektor vor dem Sprachmodell. [1]",
+        "Rund 38,2 Gigabyte Arbeitsspeicher für die N-Gramm-Tabelle. [1]",
+        "Integrationen nur über feste Quellstände. [1] [3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell mitbringt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt sechs Stimmen, vier Denkstufen von keiner bis sehr hoch, Werkzeugaufrufe aus Sprache oder Text und ein Kontextfenster von 32.768 Token. Denken und Sprechen sind getrennt: Eine reine Denkrunde gibt keinen Ton aus. Der Ton kommt als rohes PCM mit 24 Kilohertz, die Eingabe als Mono-WAV mit 16 Kilohertz und 20 Millisekunden bis 30 Sekunden je Abschnitt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den nativen vLLM-Omni-Pfad dokumentiert Valendra eine Karte mit 96 GB und BF16-Gewichten. Die N-Gramm-Tabelle belegt in dieser Konfiguration allein rund 38,2 GiB Arbeitsspeicher. Das ist ein dokumentierter Aufbau, keine allgemeine Mindestanforderung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man es startet"
+    },
+    {
+      "t": "p",
+      "x": "Die Integrationen sind noch nicht im Hauptzweig der verbreiteten Bibliotheken. Die Karte verweist deshalb auf feste Quellstände: einen Transformers-Zweig für den lokalen Lauf, einen SGLang-Omni-Zweig für den rundenbasierten Betrieb und einen vLLM-Omni-Zweig für den Streaming-Betrieb. Der offene Pull-Request bei Transformers ist ausdrücklich nicht als fester Bestandteil zu behandeln. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Wichtig ist eine Einstellung beim Server: Das Nachrichtenformat muss auf openai stehen, sonst kann die automatische Erkennung Audio vor die vorangehenden Anweisungen schieben. Für Werkzeuge kommen ein eigener Parser und die automatische Auswahl dazu; ein Werkzeugaufruf braucht eine Runde, in der das Modell nicht spricht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Lizenz regelt"
+    },
+    {
+      "t": "p",
+      "x": "Die Lizenz ist geteilt und die Karte sagt das klar. Valendra Tech S.L. stellt die eigenen Änderungen unter MIT. Das Basismodell Qwen4-35B-A3B steht unter Apache 2.0 mit Urheberrecht bei Alibaba Cloud, der Encoder von Cohere Transcribe 2.0 ebenfalls unter Apache 2.0, und die Sprech- und Wellenformteile stammen aus Qwen3-Omni, dessen Bericht die Freigabe als Apache 2.0 ausweist. Die Plattform führt das Modell entsprechend als gemischte Lizenz. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Laut Modellkarte erteilt die MIT-Lizenz für Valendras Beiträge keine zusätzlichen Rechte an fremden Trainingsaufnahmen oder Sprecheridentitäten. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich Unterbrechungen verhalten"
+    },
+    {
+      "t": "p",
+      "x": "Ein Assistent, der während des Schreibens spricht, muss zuhören können, während er selbst redet. Die Karte beschreibt das als Fähigkeit, die der Client liefern muss: Aufnahme, Erkennung des Sprecherwechsels und Steuerung der Wiedergabe. Ein kompatibler Client kann während der Ausgabe weiterhören, eine Unterbrechung erkennen und die Antwort abbrechen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist keine Kleinigkeit, sondern der Unterschied zwischen einem Telefonat und einem Wechselsprechen. Ohne Client bleibt das Modell rundenbasiert, und die Verzögerung zwischen Frage und Antwort wird hörbar. Wer eine Sprachbedienung plant, muss diesen Teil mitplanen, sonst wirkt die Fähigkeit größer, als sie im Betrieb ist. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Quellen dokumentieren Eigenbetrieb, aber keinen gehosteten Endpunkt. Das Repository wurde am 22. Dezember angelegt; die Commit-Historie verzeichnet den vollständigen BF16-Dateistand am 24. Dezember und die Lizenzklärung am 25. Dezember. Die Metadaten zeigen ein öffentliches Repository ohne Freigabeschranke. Der früheste öffentliche Zugriff ist nicht belegt. Kein eigener Modellaufruf. [1] [2] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0: Modellkarte mit Aufbau, Messwerten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: SherryOmni 1.0 mit Lizenzfeld und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/valendra/sherryomni-1.0",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Transformers Pull Request 52381: sherry_omni-Integration",
+      "publisher": "GitHub",
+      "url": "https://github.com/huggingface/transformers/pull/52381",
+      "accessed": "2026-12-25"
+    },
+    {
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/commits/main",
+      "title": "Hugging Face: SherryOmni-Commit-Historie",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/blob/main/LICENSE",
+      "title": "Lizenz für Valendras Beiträge",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "architekturen-im-ueberblick",
+    "multimodale-modelle",
+    "inferenz-server-betrieb"
+  ]
+}
