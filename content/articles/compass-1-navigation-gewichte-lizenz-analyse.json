@@ -1,0 +1,159 @@
+{
+  "slug": "compass-1-navigation-gewichte-lizenz-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Compass 1: Navigation mit einer Kamera",
+  "dek": "Compass 1 verbindet Bildhistorie und Bewegungsvorhersage. Jetzt sind Gewichte verfügbar. Welche Bestandteile unterschiedliche Lizenzbedingungen haben.",
+  "published": "2026-12-26T20:52:39+01:00",
+  "modified": "2026-12-26T20:52:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Compass 1",
+    "OpenDriveLab",
+    "Robotik",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "Gewichtscommit vom 25. Dezember. [3]",
+    "Zwei Safetensors-Dateien mit zusammen rund 9,13 GB. [5] [6]",
+    "Kein separater Basisdownload zur Inferenz. [2]"
+  ],
+  "hero": {
+    "alt": "Ein Kameraobjektiv in rotem Druckraster auf hellem Papier.",
+    "caption": "Das Objektiv steht für die einzelne RGB-Kamera.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Compass 1 ist ein Navigationsmodell für Roboter mit einer einzelnen RGB-Kamera. Es verbindet Sprachanweisungen, Bildverlauf und Bewegungsvorhersage. Seit dem dokumentierten Gewichtscommit vom 25. Dezember lässt sich der veröffentlichte Prüfpunkt laut Modellkarte ohne separaten Basisdownload nutzen. Für Projektdateien und mitgelieferte NVIDIA-Bestandteile gelten unterschiedliche Lizenzangaben."
+    },
+    {
+      "t": "h2",
+      "x": "Was am 25. Dezember neu war"
+    },
+    {
+      "t": "p",
+      "x": "OpenDriveLab legt in seiner Projektchronik drei Schritte auseinander. Die GitHub-Chronik nennt den 10. November für Projektseite und Preprint. Die Projektseite ist auf den 9. November datiert, ebenso die erste arXiv-Einreichung. [4] [7] Am 22. Dezember folgten nach Angaben des Projekts die Trainingsdaten und der Trainingscode. Erst am 25. Dezember dokumentiert die Chronik den Prüfpunkt aus dem Training mit realen Navigationsdaten sowie die Inferenzsoftware für den Unitree Go2. Die Gewichte sind damit der Anlass dieser Veröffentlichung, nicht die Vorstellung des Forschungsprojekts im November. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Versionshistorie von Hugging Face nennt für den Upload der Inferenzdateien am 25. Dezember 13:08:26 UTC. Das ist die Zeit des Commits. Sie beantwortet nicht, zu welcher Minute ein Dritter das Repository erstmals ohne Zugangsantrag öffnen konnte. Zum Quellenabruf war das Repository öffentlich und ohne zusätzliche Zugangshürde gelistet. [2] [3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Projektstart im November: GitHub nennt den 10., Projektseite und arXiv den 9. November. [1] [4] [7]",
+        "Trainingsdaten und Code am 22. Dezember. [1]",
+        "Gewichte und Inferenzsoftware am 25. Dezember. [1] [3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was aus einem Kamerabild wird"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite beschreibt Navigation anhand einer einzelnen RGB-Kamera und mit einer räumlich organisierten Bildhistorie. Der Zweck ist nicht, aus jedem Bild eine vollständige Karte der Welt zu rekonstruieren. Das Modell soll Beobachtungen so festhalten, dass es später eine bereits gesehene Stelle als Bezugspunkt verwenden kann. Das ist etwa dann nützlich, wenn eine Sprachanweisung auf den Ausgangspunkt oder auf ein inzwischen nicht mehr sichtbares Objekt verweist. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die technische Arbeit verbindet zwei Aufgaben: Fragen zur aktuellen Situation und zum bisherigen Weg beantworten sowie künftige Bilder und Aktionen vorhersagen. Letzteres liefert eine Art Vorschau auf die Bewegung. Der Bildverlauf wird laut Projekt nicht Bild für Bild mitgeführt, sondern über ausgewählte Ansichten organisiert. So berichtet das Team von knapp zwei Minuten nutzbarer visueller Historie. Das ist eine Angabe zur dokumentierten Architektur, keine Garantie für jedes Gelände oder jede Kameraposition. [1] [4] [7]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Als Basis nennt die Karte NVIDIA Cosmos3-Edge. Neben der Hauptdatei mit 7.718.133.712 Bytes listet der Hub den eingefrorenen Video-Autoencoder mit 1.409.400.600 Bytes. Beide sind Safetensors-Dateien; zusammen ergeben sie 9.127.534.312 Bytes. Konfiguration, Tokenizer und Vorverarbeitung kommen hinzu. Die Summe ist weder der Speicherbedarf auf der GPU noch die Größe aller Repository-Dateien. Laut Karte ist für die Inferenz kein eigener Download des Basismodells nötig. [2] [5] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation trennt Rechenserver und Roboterclient. Die Referenzsoftware beschreibt eine lokale Inferenz und nennt den Unitree Go2 als Ziel der bereitgestellten Client-Software. Dass der Hub Gewichte zum Download anbietet, bedeutet nicht, dass das Team zugleich einen eigenen gehosteten Navigationsdienst gestartet hat. Ein solcher Start ist in den geprüften Quellen nicht belegt. Auch das Training mit einer Basisfassung und das Ausführen eines fertigen Prüfpunkts sind unterschiedliche Arbeitsschritte. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Lizenz nicht für alles gleich ist"
+    },
+    {
+      "t": "p",
+      "x": "Im Projekt-Repository gilt laut README grundsätzlich CC BY-NC-ND 4.0 für Code und Assets, sofern nichts anderes angegeben ist. Die Hub-Karte ordnet mitgelieferte NVIDIA-Modellmaterialien wie den Video-Autoencoder, den Tokenizer und die Vorverarbeitungsdateien der OpenMDW-Lizenz 1.1 zu. Deren Text regelt unter anderem, welche Hinweise bei der Weitergabe der erfassten Bestandteile erhalten bleiben müssen. Diese Angabe lässt sich nicht pauschal auf das gesamte Projekt oder auf Rechte Dritter übertragen. [1] [2] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Weitergabe oder kommerzielle Nutzung kommt es also darauf an, welche Bestandteile tatsächlich genutzt werden. Die Hub-Metadaten weisen keine einzelne Lizenz für das gesamte Gewichts-Repository aus. Die NVIDIA-Datei ersetzt keine gesonderte Klärung des Umfangs der Rechte an den nachtrainierten Gewichten. Gerade weil alles im selben Ordner abrufbar ist, ist die Zuordnung zu den einzelnen Bestandteilen wichtiger als das Etikett „offen“. [2] [8] [9]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Technik einzuordnen ist"
+    },
+    {
+      "t": "p",
+      "x": "Eine einzelne Kamera begrenzt, was das System in einem Moment sehen kann. Der Verlauf ergänzt in diesem Ansatz die aktuelle Aufnahme, bleibt aber selbst eine Auswahl vergangener Perspektiven. Man sollte die Bildhistorie deshalb nicht mit fest vermessener Umgebung oder vollständiger Sicht auf Hindernisse verwechseln. Die Studie untersucht Navigation anhand vorgegebener Aufgaben, nicht jede mögliche Umgebung und nicht andere Roboterfunktionen wie Manipulation. [4] [7]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenDriveLab: Projektchronik, Code und Lizenz",
+      "publisher": "GitHub",
+      "url": "https://github.com/OpenDriveLab/Compass/",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenDriveLab: Modellkarte und Herkunft der Komponenten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OpenDriveLab/Compass-1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: Gewichtscommit und Historie",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OpenDriveLab/Compass-1/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: Projektseite und Versuchsergebnisse",
+      "publisher": "Archon Robotics",
+      "url": "https://www.archon.tech/research/compass1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: Dateigröße der Hauptgewichte",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OpenDriveLab/Compass-1/tree/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: Dateigröße des Video-Autoencoders",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OpenDriveLab/Compass-1/tree/main/vae",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: Technischer Bericht",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.12087",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: OpenMDW-Lizenz für NVIDIA-Materialien",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OpenDriveLab/Compass-1/raw/main/LICENSE-OpenMDW-1.1.txt",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: Hub-Metadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OpenDriveLab/Compass-1",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
