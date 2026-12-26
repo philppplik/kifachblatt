@@ -2,6 +2,31 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "deformer-202612-card": {
+      "title": "DeFormer: Modellkarte mit Stämmen, Messwerten und Lizenz",
+      "url": "https://huggingface.co/facebook/DeFormer",
+      "accessed": "2026-12-25"
+    },
+    "deformer-202612-api": {
+      "title": "Hugging Face API: DeFormer mit Gate-Feld und Zeitstempeln",
+      "url": "https://huggingface.co/api/models/facebook/DeFormer",
+      "accessed": "2026-12-26"
+    },
+    "deformer-202612-commits": {
+      "title": "Hugging Face: Commit-Verlauf des Repositories DeFormer",
+      "url": "https://huggingface.co/api/models/facebook/DeFormer/commits/main",
+      "accessed": "2026-12-25"
+    },
+    "deformer-202612-paper": {
+      "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems (arXiv 2612.27220)",
+      "url": "https://arxiv.org/abs/2612.27220",
+      "accessed": "2026-12-25"
+    },
+    "deformer-202612-project": {
+      "title": "DeFormer: Projektseite mit Hörbeispielen",
+      "url": "https://facebookresearch.github.io/DeFormer",
+      "accessed": "2026-12-25"
+    },
     "haas-ja-v1-5-202612-card": {
       "title": "Haas-ja-v1.5: Modellkarte mit Architektur, Messwerten und Lizenzen",
       "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
@@ -19598,6 +19623,107 @@
           "label": "Veröffentlichung",
           "value": "18. Dezember 2026",
           "source": "haas-ja-v1-5-202612-note"
+        }
+      ]
+    },
+    {
+      "slug": "deformer",
+      "name": "DeFormer",
+      "initials": "DF",
+      "seo_title": "DeFormer: Musik in zwölf Stämme trennen",
+      "summary": "DeFormer trennt eine Musikeinspielung in zwölf Stämme, die Instrumentenfamilien entsprechen: Schlagzeug, Bass, Gesang, Klavier, akustische und elektrische Gitarre, Bläser, gestimmtes Schlagwerk, Tasten, Sitar, Geräusche und Streicher. Es arbeitet in einem gemeinsamen latenten Raum und gibt alle Stämme in einem Durchlauf aus.",
+      "detail": "Der Aufbau trennt nicht jedes Instrument einzeln, sondern führt je Stamm einen Strom durch einen gemeinsamen latenten Raum, in dem sich die Ströme über Aufmerksamkeit im Zeit-Frequenz-Bereich austauschen. Ein gemeinsamer Decoder setzt alle Ströme zurück in Audio. Gerechnet wird auf 44,1 Kilohertz Stereo in Fenstern von vier Sekunden, die für ganze Songs überlappend zusammengesetzt werden.",
+      "access": "Gewichte offen bei Hugging Face unter CC BY-NC 4.0, ohne Zugangsschranke: Der Plattform-Eintrag meldet kein Gate, und eine Datei des Repositories ließ sich am 26. Dezember ohne Anmeldung abrufen. Das Zugangsformular in der Karte ist ein Rest und blockiert nichts. Vier Prüfpunkte stehen bereit: die beiden Modelle aus dem Papier mit 155,8 Millionen Parametern und die kleineren Fassungen DeFormer-S mit 46,0 und DeFormer-M mit 152,5 Millionen. Der Code liegt im Repository von Meta Research. Für dieses Porträt wurde nichts ausgeführt.",
+      "license": "CC BY-NC 4.0. Die Gewichte sind damit nicht für kommerzielle Nutzung freigegeben; der Zugang ist zusätzlich über ein Formular geregelt. Wer Musik damit bearbeitet, muss die Bedingungen der Lizenz selbst prüfen.",
+      "limits": "Die Werte sind Signal-Rausch-Verhältnisse aus dem Papier, gemessen auf einem internen Testsatz und auf MoisesDB, nicht von Dritten nachgemessen. Die zwölf Stämme sind Familien, keine zwölf garantiert getrennten Instrumente: Bläser, Streicher, Tasten und gestimmtes Schlagwerk bündeln jeweils mehrere Klänge. Bei gestimmtem Schlagwerk und Geräuschen liegen die Werte zwischen 0,1 und 2,6 Dezibel, bei Sitar und Streichern zwischen 3,2 und 5,9.",
+      "rich_model": {
+        "api": "facebook/DeFormer (Gewichte)",
+        "headline": "Zwölf Stämme in einem Durchlauf",
+        "answer": "DeFormer trennt eine Musikeinspielung in zwölf Stämme, die Instrumentenfamilien entsprechen: Schlagzeug, Bass, Gesang, Klavier, akustische und elektrische Gitarre, Bläser, gestimmtes Schlagwerk, Tasten, Sitar, Geräusche und Streicher. Es arbeitet in einem gemeinsamen latenten Raum und gibt alle Stämme in einem Durchlauf aus.",
+        "technical": "Der Aufbau trennt nicht jedes Instrument einzeln, sondern führt je Stamm einen Strom durch einen gemeinsamen latenten Raum, in dem sich die Ströme über Aufmerksamkeit im Zeit-Frequenz-Bereich austauschen. Ein gemeinsamer Decoder setzt alle Ströme zurück in Audio. Gerechnet wird auf 44,1 Kilohertz Stereo in Fenstern von vier Sekunden, die für ganze Songs überlappend zusammengesetzt werden.",
+        "practical": "Gewichte offen bei Hugging Face unter CC BY-NC 4.0, ohne Zugangsschranke: Der Plattform-Eintrag meldet kein Gate, und eine Datei des Repositories ließ sich am 26. Dezember ohne Anmeldung abrufen. Das Zugangsformular in der Karte ist ein Rest und blockiert nichts. Vier Prüfpunkte stehen bereit: die beiden Modelle aus dem Papier mit 155,8 Millionen Parametern und die kleineren Fassungen DeFormer-S mit 46,0 und DeFormer-M mit 152,5 Millionen. Der Code liegt im Repository von Meta Research. Für dieses Porträt wurde nichts ausgeführt.",
+        "input": "44,1 Kilohertz Stereo, Fenster von vier Sekunden",
+        "output": "zwölf Tonspuren als WAV",
+        "context": "ganze Songs über überlappende Fenster",
+        "pricing_note": "Kein Preis. Die Gewichte sind kostenlos, aber nicht kommerziell nutzbar; Rechenzeit entsteht auf eigener Hardware.",
+        "sections": [
+          [
+            "Wie trennt das Modell?",
+            "Der Aufbau trennt nicht jedes Instrument einzeln, sondern führt je Stamm einen Strom durch einen gemeinsamen latenten Raum, in dem sich die Ströme über Aufmerksamkeit im Zeit-Frequenz-Bereich austauschen. Ein gemeinsamer Decoder setzt alle Ströme zurück in Audio. Gerechnet wird auf 44,1 Kilohertz Stereo in Fenstern von vier Sekunden, die für ganze Songs überlappend zusammengesetzt werden."
+          ],
+          [
+            "Wie kommt man an die Gewichte?",
+            "Offen bei Hugging Face, ohne Zugangsschranke: Der Plattform-Eintrag meldet kein Gate, und eine Datei des Repositories ließ sich am 26. Dezember ohne Anmeldung abrufen. Das Zugangsformular in der Karte ist ein Rest und blockiert nichts. Vier Prüfpunkte stehen bereit, darunter DeFormer-S mit 46,0 und DeFormer-M mit 152,5 Millionen Parametern. Der Code liegt im Repository von Meta Research."
+          ],
+          [
+            "Wie gut sind die Werte?",
+            "Mittleres Signal-Rausch-Verhältnis über alle Stämme: 7,88 Dezibel für DeFormer-M und 7,36 für DeFormer-S auf dem internen Testsatz, 5,29 und 4,93 auf MoisesDB. Die beiden Modelle aus dem Papier liegen darunter. Über Gesang, Schlagzeug und Bass erreicht DeFormer-M 11,26, 15,72 und 16,63 Dezibel. Die zwölf Stämme sind Familien, keine zwölf garantiert getrennten Instrumente: Bläser, Streicher, Tasten und gestimmtes Schlagwerk bündeln jeweils mehrere Klänge. Bei gestimmtem Schlagwerk und Geräuschen liegen die Werte zwischen 0,1 und 2,6 Dezibel."
+          ],
+          [
+            "Was erlaubt die Lizenz?",
+            "CC BY-NC 4.0. Die Gewichte sind damit nicht für kommerzielle Nutzung freigegeben; der Zugang ist zusätzlich über ein Formular geregelt. Wer Musik damit bearbeitet, muss die Bedingungen der Lizenz selbst prüfen."
+          ]
+        ],
+        "faq": [
+          [
+            "Sind das zwölf einzelne Instrumente?",
+            "Nein. Es sind zwölf Familien; Bläser, Streicher, Tasten und gestimmtes Schlagwerk bündeln jeweils mehrere Instrumente."
+          ],
+          [
+            "Darf ich es kommerziell nutzen?",
+            "Die Gewichte stehen unter CC BY-NC 4.0, also nicht für kommerzielle Nutzung. Der Abruf braucht kein Formular; der Zugangshinweis in der Karte ist veraltet."
+          ],
+          [
+            "Welche Fassung soll ich nehmen?",
+            "Für den Anfang DeFormer-M mit 152,5 Millionen Parametern; DeFormer-S ist mit 46,0 Millionen deutlich kleiner und liegt bei den Messwerten darunter."
+          ]
+        ],
+        "name": "DeFormer",
+        "date": "2026-12-18",
+        "checked": "2026-12-26",
+        "source": "deformer-202612-card",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      },
+      "company": "meta",
+      "published": "2026-12-18",
+      "checked": "2026-12-26",
+      "sources": [
+        "deformer-202612-card",
+        "deformer-202612-api",
+        "deformer-202612-commits",
+        "deformer-202612-paper",
+        "deformer-202612-project"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "facebook/DeFormer",
+          "source": "deformer-202612-card"
+        },
+        {
+          "label": "Stämme",
+          "value": "zwölf Instrumentenfamilien",
+          "source": "deformer-202612-card"
+        },
+        {
+          "label": "Größen",
+          "value": "S mit 46,0 und M mit 152,5 Millionen Parametern",
+          "source": "deformer-202612-card"
+        },
+        {
+          "label": "Lizenz",
+          "value": "CC BY-NC 4.0",
+          "source": "deformer-202612-card"
+        },
+        {
+          "label": "Zugang",
+          "value": "Offen, kein Gate; das Formular in der Karte ist ein Rest",
+          "source": "deformer-202612-api"
+        },
+        {
+          "label": "Archiv",
+          "value": "ein Commit vom 18. Dezember 2026",
+          "source": "deformer-202612-commits"
         }
       ]
     }
