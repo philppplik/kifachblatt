@@ -1,0 +1,145 @@
+{
+  "slug": "worldflow-zustand-vor-pixel-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "WorldFlow: erst der Zustand, dann das Bild",
+  "dek": "Ein Videomodell, das zuerst Aufbau und Bewegung vorhersagt und daraus Bilder rendert. Fuenf Sekunden bei 768 mal 448, mit drei Modellfamilien im Betrieb.",
+  "published": "2026-12-26T14:49:13+01:00",
+  "modified": "2026-12-26T14:49:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldFlow",
+    "Videogenerierung",
+    "KlingAI",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "Zwei Stufen: Zustandsgenerator und Renderer. [1]",
+    "32,75 GB ohne vortrainierte Abhaengigkeiten. [2]",
+    "LTX-2-Community-Lizenz mit Umsatzschwelle. [2]"
+  ],
+  "hero": {
+    "alt": "Eine Glaskugel steht auf einer Flaeche, blau grundiert mit weichem Verlauf im Hintergrund.",
+    "caption": "Die Kugel steht für den Zustand, aus dem das Bild erst entsteht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "WorldFlow zerlegt die Videogenerierung in zwei Schritte: Erst entsteht ein Zustand, der Aufbau und Bewegung beschreibt, dann wird daraus ein Bild. Das Modell erzeugt fünf Sekunden bei 768 mal 448 Bildpunkten und 24 Bildern pro Sekunde. Die Gewichte stehen unter der LTX-2-Community-Lizenz, nicht unter einer offenen Lizenz."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell trennt"
+    },
+    {
+      "t": "p",
+      "x": "Die meisten Videomodelle sagen Farben, Texturen und Bewegung in einem Zug vorher. WorldFlow trennt das. Ein Zustandsgenerator sagt aus einem Text eine Folge von Merkmalen vorher, die Aufbau und Bewegung festhalten; ein Renderer macht daraus Bilder. Die Merkmale stammen aus einem vortrainierten Bildmodell der V-JEPA-Reihe, und jedes Merkmal behält alle 1.664 Kanäle dieser Darstellung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Schritt arbeitet im Latentraum eines Videomodells und nutzt denselben Text. Laut Projektseite lernt der Renderer damit Farbe, Textur und Licht, während der Zustand die Struktur liefert. Für die Bewertung ist das interessant, weil sich der Zustand speichern und erneut verwenden lässt. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Zustand mathematisch ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Merkmale werden normalisiert und liegen danach auf einer Kugeloberfläche. Ein gerader Weg zwischen Rauschen und Daten schneidet diese Fläche, ein Weg auf der Oberfläche folgt der kürzesten Verbindung. Das Team vergleicht beide Varianten und berichtet, dass die Variante auf der Kugel mit Geschwindigkeitsvorhersage den niedrigsten Fehlerwert an jedem geprüften Punkt erreicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detail, das den Aufwand erklärt: Der Zustandsgenerator sagt keine sauberen Merkmale vorher, sondern die Richtung der Bewegung auf der Fläche. Das ist der Unterschied zwischen einem Ziel und einem Weg dorthin. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Fünf Sekunden bei 24 Bildern pro Sekunde sind 120 Einzelbilder. Der Zustandsgenerator erzeugt dafür eine sparsame Folge von Merkmalen, nicht ein Merkmal je Bild. Wie viele es genau sind, steht in den geöffneten Quellen nicht; die Anleitung nennt nur die Zahl der Kanäle. Wer den Speicherbedarf planen will, muss diesen Punkt selbst messen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Prüfpunkte bilden die Grundpipeline: der Zustandsgenerator mit 26,27 Gigabyte und der Renderer mit 6,47 Gigabyte, zusammen 32,75 Gigabyte ohne die vortrainierten Abhängigkeiten. Dazu kommen fünf weitere Renderer für Tiefe, Segmentierung, optischen Fluss, DensePose und Körperhaltung, jeder 6,47 Gigabyte. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Zustandsgenerator 26,27 GB. [2]",
+        "Renderer 6,47 GB. [2]",
+        "Sieben Pruefpunkte unter einer Lizenz. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Die Abhängigkeiten sind nicht optional. Die gefrorenen Renderer-Schichten, der VAE und der Textverbinder stammen aus LTX-2.3, die Textkodierung aus Gemma 3 mit 12 Milliarden Parametern. Für Gemma muss die Lizenz auf der Modellseite angenommen und ein Konto mit Lesezugriff verwendet werden. Wer die Daten für eine Feinabstimmung vorbereitet, braucht zusätzlich den Encoder der V-JEPA-Reihe. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Speicher des Repositories liegt bei 65,1 Gigabyte; die Plattform zählt keine Downloads und drei Markierungen. Die Anlage erfolgte am 21. Dezember, der Freigabe-Commit am selben Tag um 23:27 Uhr, zwei Nachträge an der Karte folgten am 23. Dezember. [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die sieben Prüfpunkte tragen sprechende Namen: Zustand, Bild, Tiefe, Segmentierung, Fluss, DensePose und Haltung. Jeder Renderer enthält laut Karte nur die gelernte Zustandsprojektion und die angepassten Aufmerksamkeitsparameter, nicht das ganze Videomodell. Das erklärt, warum alle sechs Renderer gleich groß sind. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man es betreibt"
+    },
+    {
+      "t": "p",
+      "x": "Der Betrieb läuft über ein Kommandozeilenwerkzeug mit einem ausführlichen englischen Text als Eingabe. Die Anleitung empfiehlt, kurze Eingaben vorher mit einem Sprachmodell zu einem langen Text auszubauen, weil beide Stufen mit demselben detaillierten Text arbeiten. Ausgegeben wird eine Videodatei und die gespeicherte Zustandsdatei. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Feinabstimmung rät das Team, die erste Stufe anzupassen und den Renderer festzuhalten; die zweite Stufe lässt sich getrennt für Farbe und Licht nachziehen. Der Standard für die Stapelgröße liegt bei 32 für die erste und 8 für die zweite Stufe. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Lizenz verlangt"
+    },
+    {
+      "t": "p",
+      "x": "Alle sieben Prüfpunkte sind Ableitungen und stehen unter der LTX-2-Community-Lizenz samt Abschnitt 4, Anhang A und einer Richtlinie zur zulässigen Nutzung. Der eigene Code steht unter Apache 2.0, die Gewichte nicht. Wer die Gewichte weitergibt, muss die Dokumente mitgeben und die Änderungen kennzeichnen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt ist wirtschaftlich relevant: Ab einem Jahresumsatz von 10 Millionen Dollar verlangt die Lizenz eine kostenpflichtige Lizenz. Erzeugte Videos sind als KI-generiert zu kennzeichnen. Für Forschung ist die Nutzung freigegeben, für Produkte nicht ohne Weiteres. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldFlow: Projektseite und Anleitung auf GitHub",
+      "publisher": "GitHub",
+      "url": "https://github.com/KlingAIResearch/WorldFlow",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Modellkarte TianxingWu/WorldFlow",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: TianxingWu/WorldFlow mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/TianxingWu/WorldFlow",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste TianxingWu/WorldFlow",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/TianxingWu/WorldFlow/commits/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen",
+    "llm-quantisierung-verfahren-grundlagen"
+  ]
+}

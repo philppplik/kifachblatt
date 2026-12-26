@@ -1,0 +1,141 @@
+{
+  "slug": "aurorua-27b-roboter-werkzeuge-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "AuroRUA-27B: ein Modell, das Werkzeuge bedient",
+  "dek": "Ein Sprach-Bild-Modell auf Qwen3.8-27B, das einen Roboter ueber Werkzeugaufrufe steuert. Trainiert in der Simulation, geprueft an zwei realen Armen.",
+  "published": "2026-12-26T14:49:26+01:00",
+  "modified": "2026-12-26T14:49:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA-27B",
+    "Robotik",
+    "Werkzeugaufrufe",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "27,36 Milliarden Parameter auf Qwen3.8-27B. [3]",
+    "Steuerung ueber Werkzeugaufrufe statt Bewegungsfolgen. [1]",
+    "Apache 2.0, Werkzeuge mit eigenen Lizenzen. [2]"
+  ],
+  "hero": {
+    "alt": "Ein zweifingriger Robotergreifer steht auf einer Flaeche, korallenrot mit praegeartiger Kante.",
+    "caption": "Der Greifer steht für die Handlung, die ueber Werkzeuge ausgefuehrt wird.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "AuroRUA-27B ist ein Sprach-Bild-Modell, das einen Roboter über Werkzeugaufrufe steuert. Es baut auf Qwen3.8-27B auf und wurde nur in der Simulation mit einem Roboterarm trainiert. Laut Projektbericht überträgt es sich auf einen zweiten Simulator und auf zwei reale Arme. Die Gewichte stehen unter Apache 2.0."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell tut"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell antwortet nicht mit einer Bewegungsfolge, sondern mit einem Werkzeugaufruf. Jede Runde liest es die Aufgabe und die letzten Ergebnisse der Werkzeuge, schreibt eine kurze Begründung und ruft genau ein Werkzeug auf. Die Umgebung führt den Aufruf aus und schickt Text und Bilder zurück. Aus dieser Schleife entsteht eine Handlung. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Werkzeugsatz ist bewusst breit. Es gibt Werkzeuge für den Zustand des Roboters, für Bilder und Ausschnitte, für Abfragen in die Tiefenkarte, für Segmentierung und Greifplanung, für einfache Bewegungen und für eine gelernte Steuerung. Der Agent kann damit zwischen Wegen wählen, statt einen festen Ablauf zu wiederholen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Werkzeuge sind in Gruppen sortiert, und die Gruppen sind der eigentliche Bauplan. Sechs Werkzeuge liefern Beobachtungen: Zustand, Bild, Ausschnitt, Kameradaten, Lagebeschreibung und ein Ablagefach für Zwischenergebnisse. Drei rechnen Bildpunkte über die Tiefenkarte in Weltkoordinaten um. Drei bedienen ein Segmentierungsmodell, eine Auswahl der Maske und die Greifplanung. Sechs führen einfache Bewegungen aus, und ein Werkzeug startet eine gelernte Steuerung. Ein letztes beendet die Aufgabe. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Zuerst lernt das Modell aus Demonstrationen eines Lehrers. Danach folgt eine Stufe, die das Team reflexive Feinabstimmung nennt: Das Modell arbeitet eigene fehlgeschlagene Versuche erneut ab. Es setzt an der Runde an, in der der Fehler entstanden ist, und bekommt zusätzlich eine Einschätzung eines Prüfmodells, das den Ablauf liest. Damit lernt es, wo es suchen soll und wie. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "27,36 Milliarden Parameter. [3]",
+        "Zwei Teile mit 54,7 GB. [3]",
+        "Vier Umgebungen für die Bewertung. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde ausschließlich in der Simulation mit den Bauteilen der LIBERO-Reihe und einem einzelnen Arm des Typs Franka. Die Prüfung erfolgt auf zwei Simulatoren und an zwei realen Aufbauten des Typs AgileX Piper, einzeln und mit zwei Armen. Das ist der Punkt, an dem sich zeigt, ob ein solches Modell mehr gelernt hat als die Simulation. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Jede Antwort ist kurz gehalten: eine Begründung in ein bis drei Sätzen, dann der Aufruf. Die Karte zeigt als Beispiel eine Szene mit Schüssel und Flasche, in der das Modell erst die sichtbaren Flächen abtastet, um beide zu lokalisieren, und dann einen Bildpunkt in Weltkoordinaten umrechnet. Der Aufruf wird im XML-Format der Basis übergeben, nicht als freier Text. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Dienst läuft mit abgeschaltetem Denkmodus und einer Temperatur von null. Für einen Roboter ist das die richtige Wahl, weil zwei Läufe mit derselben Eingabe dieselbe Bewegung ergeben sollen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen in zwei Teilen mit zusammen 54,7 Gigabyte in halber Genauigkeit; die Plattform zählt 27,36 Milliarden Parameter. Dazu kommen Lizenz, Karte, Tokenizer und Konfiguration. Achtzehn Dateien, keine Zugangshürde, Apache 2.0. Zum Zeitpunkt der Kontrolle zählt die Plattform 85 Downloads und eine Markierung. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Betrieb läuft über einen Dienst mit offener Schnittstelle. Die Karte nennt ein Kontextfenster von 98.304 Token und bis zu 64 Bilder je Anfrage; die Bilder werden auf eine kurze Kante von 65.536 und eine lange von 1.048.576 Bildpunkten gebracht. Getestet wurde auf einer Grafik mit 80 Gigabyte. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zusätzlich gebraucht wird"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell allein reicht nicht. Die Werkzeuge rufen drei weitere Modelle auf: eine gelernte Steuerung aus der π-0.5-Reihe für die LIBERO-Aufgaben, ein Segmentierungsmodell der SAM-3-Reihe und ein Netz für Greifpunkte. Das Segmentierungsmodell ist gegatet, der Zugang muss beantragt werden. Alle drei bringen eigene Lizenzen mit und sind nicht Teil des Pakets. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Bewertung braucht vier getrennte Umgebungen mit festgeschriebenen Paketversionen: eine für den Agenten und die Simulation, eine für die Wahrnehmung, eine für den Dienst und eine für den zweiten Simulator. Das ist aufwendig, aber nachvollziehbar, weil jede Abhängigkeit auf einen Commit festgelegt ist. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was noch fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Das Team nennt drei Punkte als kommend: ein kleineres Modell mit 4 Milliarden Parametern, die Trainingsdaten beider Stufen und einen eigenen Prüfpunkt für die realen Arme. Wer heute mit dem Modell arbeitet, arbeitet mit dem Stand vom 22. Dezember und ohne die Daten, mit denen es trainiert wurde. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA: Projektseite und Anleitung auf GitHub",
+      "publisher": "GitHub",
+      "url": "https://github.com/ruili3/auro-rua",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Modellkarte ruili3/AuroRUA-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: ruili3/AuroRUA-27B mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/ruili3/AuroRUA-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste ruili3/AuroRUA-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/ruili3/AuroRUA-27B/commits/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen"
+  ]
+}

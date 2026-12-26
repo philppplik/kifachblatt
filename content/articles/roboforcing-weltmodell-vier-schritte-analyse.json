@@ -1,0 +1,145 @@
+{
+  "slug": "roboforcing-weltmodell-vier-schritte-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "RoboForcing: 30 Milliarden Parameter in vier Schritten",
+  "dek": "Ein Videoweltmodell mit 30 Milliarden Parametern, von denen pro Token 2,9 Milliarden gerechnet werden. 81 Bilder in 101 Durchlaeufen statt 1.621.",
+  "published": "2026-12-26T14:49:26+01:00",
+  "modified": "2026-12-26T14:49:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RoboForcing",
+    "Weltmodell",
+    "Robotik",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "30,09 Milliarden Parameter, 2,91 Milliarden aktiv. [2]",
+    "101 Durchlaeufe statt 1.621. [1]",
+    "80 GB Grafik, 62 bis 64 GiB Spitze. [2]"
+  ],
+  "hero": {
+    "alt": "Drei ineinandergreifende Zahnraeder auf einer Flaeche, orange grundiert mit grobem Punktraster.",
+    "caption": "Die Zahnraeder stehen für den blockweisen Aufbau der Berechnung.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "RoboForcing ist ein Videomodell mit 30 Milliarden Parametern, von denen pro Token nur 2,9 Milliarden gerechnet werden. Es erzeugt Videosequenzen, die auf Hand- und Greiferbewegungen reagieren, und braucht dafür vier Schritte statt vierzig. Die Gewichte stehen unter Apache 2.0, die Textkodierung und der Videokompressionsteil kommen separat."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "RoboForcing sagt vorher, wie sich eine Szene unter einer Handlung verändert. Es ist kein Steuerungsmodell für einen Roboter, sondern ein Weltmodell: Es erzeugt Bilder, die zeigen, was passieren würde. Trainiert wurde es mit 7.227 Stunden Video aus menschlichen und robotischen Manipulationen, insgesamt 6,18 Millionen Ausschnitte. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufbau ist ein Videotransformator mit 48 Schichten und einer Breite von 2.048. In jedem Vorwärtsblock sitzt eine Mischung aus 128 Experten, von denen die acht besten je Token aktiv werden, plus ein geteilter Experte. Das erklärt die Zahlen: 30,09 Milliarden Parameter insgesamt, 2,91 Milliarden aktiv je Token. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Handlung ins Modell kommt"
+    },
+    {
+      "t": "p",
+      "x": "Hand und Greifer werden gleich behandelt. Beide werden in ein Raster aus 42 Punkten in der Bildebene übersetzt, das als Wärmekarte ins Modell geht. Damit funktioniert dasselbe Modell für eine menschliche Hand und für einen zweifingrigen Greifer, ohne dass die Ansteuerung vereinheitlicht werden müsste. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt die Kamera. Lage und Brennweite jeder Ansicht gehen in jede Aufmerksamkeitsschicht ein, nicht nur als Zusatzinformation am Rand. Das ist der Grund, warum das Modell mit einer Ansicht am Kopf und zwei an den Handgelenken arbeitet. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die vier Schritte bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Ein üblicher Videotransformator rechnet einen Ausschnitt in vielen Schritten aus, mit doppelter Auswertung für die Führung. RoboForcing arbeitet blockweise: vier Entrauschungsschritte je Block aus vier Bildern, dann ein Schritt, der den Zwischenspeicher fortschreibt. Für einen Ausschnitt von 81 Bildern sind das 101 Blockdurchläufe statt 1.621 beim vierzigstufigen Lehrer, also sechzehnmal weniger. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "56,23 GB in sechs Teilen. [2]",
+        "2,91 Milliarden aktiv je Token. [2]",
+        "Vier Schritte, kein Fuehrungsdurchlauf. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde in drei Stufen: erst beidseitig auf dem ganzen Ausschnitt, dann ursächlich mit einem Lehrer, dann mit Destillation auf vier Schritte und einer eigenen Rollout-Runde, in der das Modell seine eigenen Ausgaben bewertet. Der veröffentlichte Stand ist der Mittelwert der letzten Runde, Schritt 900. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Leinwandformate sind vorgesehen: eine Ansicht am Kopf mit 416 mal 240 Bildpunkten und 390 Token je Zwischenschritt, oder drei Ansichten mit Kopf und beiden Handgelenken, 416 mal 368 und 598 Token. Das dritte Format ist der Grund für den Speicherbedarf: Mehr Ansichten kosten mehr Zwischenspeicher, und der wächst mit jedem Block. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vier-Schritt-Plan ist fest vorgegeben: Rauschstufen von 1,0 über 0,9 und 0,75 auf 0,5, ohne doppelte Auswertung, danach ein Schritt, der den sauberen Zustand in den Zwischenspeicher schreibt. Diese Reihenfolge ist Teil des Pakets, nicht eine Einstellung, die man frei wählen könnte. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Sechs Teile in halber Genauigkeit mit zusammen 56,23 Gigabyte, dazu eine Zuordnungsdatei, eine Trainingskonfiguration mit den Statistiken der Handlungsdaten und eine Prüfsummendatei. Zwölf Dateien, keine Zugangshürde. Die Plattform bestätigt Apache 2.0 und zählt zum Zeitpunkt der Kontrolle keine Downloads und keine Markierungen. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb braucht es zwei weitere Teile: eine Textkodierung der Qwen3-VL-Reihe mit 4 Milliarden Parametern und den Videokompressionsteil eines Basismodells. Beide kommen aus einem separaten Repository und sind nicht enthalten. Die Karte nennt als Voraussetzung eine Grafik mit 80 Gigabyte und einen Spitzenbedarf von 62 bis 64 Gigabyte. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Trainingsdaten sind gemischt: menschliche und robotische Aufnahmen, mehrere Aufbauten, mehrere Kamerapositionen. Die Karte nennt die Stundenzahl und die Zahl der Ausschnitte, aber keine Aufteilung nach Aufbau. Wer wissen will, wie viel Roboterdaten enthalten sind, findet dazu nichts. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt zur Einordnung: Das Modell ist als Weltmodell gebaut, nicht als Steuerung. Es braucht eine Handlung als Eingabe und liefert Bilder. Wer damit einen Roboter bewegen will, braucht zusätzlich eine Steuerung, die aus den Bildern eine Handlung ableitet. Die Projektseite zeigt solche Aufnahmen, der Code enthält nach eigener Beschreibung nur Architektur und Inferenz. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann es erschien"
+    },
+    {
+      "t": "p",
+      "x": "Der erste Gewichts-Commit stammt vom 17. Dezember, ein zweiter am 19. Dezember fügte Lizenz, Papierverweis und Codeverweis hinzu. Eine datierte Ankündigung des Anbieters ließ sich nicht prüfen; die Zitation in der Karte führt als Autor noch eine offene Stelle. [2] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RoboForcing: Projektseite und Anleitung auf GitHub",
+      "publisher": "GitHub",
+      "url": "https://github.com/unia0735/roboforcing-code",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Modellkarte rickchains/RoboForcing",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/rickchains/RoboForcing",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: rickchains/RoboForcing mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/rickchains/RoboForcing",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste rickchains/RoboForcing",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/rickchains/RoboForcing/commits/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "multimodale-modelle",
+    "llm-quantisierung-verfahren-grundlagen",
+    "inferenz-und-kosten-verstehen"
+  ]
+}

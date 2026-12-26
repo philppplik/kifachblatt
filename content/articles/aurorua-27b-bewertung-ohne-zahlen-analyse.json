@@ -1,0 +1,145 @@
+{
+  "slug": "aurorua-27b-bewertung-ohne-zahlen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "AuroRUA-27B: offene Bewertung ohne Zahlen",
+  "dek": "Das Paket enthaelt Code, Aufgabenlisten und feste Umgebungen für zwei Simulatoren. Trefferzahlen fehlen in den geoeffneten Quellen.",
+  "published": "2026-12-26T14:49:26+01:00",
+  "modified": "2026-12-26T14:49:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA-27B",
+    "Robotik",
+    "Benchmark-Methodik",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "Vier getrennte Umgebungen mit festen Versionen. [1]",
+    "Keine Trefferzahlen veroeffentlicht. [1] [2]",
+    "Zwei Werkzeugmodelle mit eigenen Lizenzen. [1]"
+  ],
+  "hero": {
+    "alt": "Eine Sanduhr aus Holz steht auf einer Flaeche, goldgelb grundiert mit harter Schattenkante.",
+    "caption": "Die Sanduhr steht für die Bewertung, die noch aussteht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Der Bericht zu AuroRUA-27B beschreibt eine Bewertung auf zwei Simulatoren und zwei realen Armen, veröffentlicht aber keine Trefferzahlen. Wer die Leistung prüfen will, muss die Auswertung selbst fahren. Das Paket liefert dafür Code, Aufgabenlisten und festgeschriebene Umgebungen, aber keine Ergebnisdatei."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Bewertung umfasst"
+    },
+    {
+      "t": "p",
+      "x": "Die Auswertung besteht aus zwei Teilen. Der erste ist die LIBERO-Reihe mit einer erweiterten Fassung, die als LIBERO-PRO bezeichnet wird und in zwei Aufgabenfamilien geteilt ist: Position und Aufgabe. Der zweite ist ein zweiter Simulator mit 39 Aufgaben für einen Arm. Beide laufen über dieselbe Schleife wie das Modell im Betrieb. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Jede Runde schreibt ihre Ergebnisse in eine Datei: Ausgang, Zahl der Runden, Zahl der Token, den Zustand der Simulation mit Erfolgsmarke, ein Video und die Liste aller Werkzeugaufrufe. Das ist mehr, als viele Veröffentlichungen liefern, und es macht eine Prüfung im Detail möglich. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufbau erlaubt zudem, einzelne Aufgaben nachzufahren. Läufe sind fortsetzbar: Ein erneuter Aufruf überspringt fertige Episoden, und zwei Knoten können die beiden Aufgabenfamilien parallel bearbeiten. Für eine Prüfung über Nacht ist das praktisch, für eine schnelle Einordnung nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Es fehlen die Zahlen. Weder die Modellkarte noch die Projektseite nennen eine Trefferquote für LIBERO-PRO oder den zweiten Simulator. Es fehlen auch Angaben zu Versuchen je Aufgabe, zur Streuung und zu den Rechenkosten je Episode. Ohne diese Werte lässt sich das Modell nicht gegen andere einordnen. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "LIBERO-PRO und ein zweiter Simulator. [1]",
+        "80 GB Grafik getestet. [2]",
+        "Keine Trefferzahlen. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt betrifft die realen Arme. Der Bericht sagt, das Modell übertrage sich auf einen realen Aufbau mit zwei Armen, der im Training nicht vorkam. Belege in Form von Zahlen oder einer Reihe von Versuchen stehen in den geöffneten Quellen nicht; es gibt Bilder und kurze Aufnahmen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Einordnung hilft ein Blick auf das, was das Team selbst ankündigt. Ein kleineres Modell mit 4 Milliarden Parametern, die Trainingsdaten und ein Prüfpunkt für die realen Arme stehen als kommende Punkte in der Liste. Solange diese drei fehlen, ist die Bewertung weder vollständig noch wiederholbar, und der Bericht bleibt die einzige Quelle für die Übertragung auf reale Arme. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie belastbar der Aufbau ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufbau der Bewertung ist sauber beschrieben. Vier getrennte Umgebungen, jede mit einer Sperrdatei für die genauen Paketversionen, jede Abhängigkeit auf einen Commit festgelegt, ein eigener Dienst für das Modell. Wer die Auswertung wiederholen will, kann das mit vertretbarem Aufwand tun. Das ist der eigentliche Wert des Pakets. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vorbehalt bleibt: Zwei der Werkzeuge rufen fremde Modelle auf, eines davon ist gegatet. Wer die Bewertung nachfährt, muss den Zugang zu diesem Modell haben. Ohne ihn läuft nur ein Teil der Aufgaben, und die Ergebnisse sind nicht vergleichbar. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Grenzen sind"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell ist in der Simulation mit einem Arm trainiert. Alles, was darüber hinausgeht, ist eine Übertragung, die der Bericht behauptet und die sich mit den veröffentlichten Mitteln nur eingeschränkt prüfen lässt. Wer einen Roboter damit steuert, steuert ein System, dessen Grenzen nicht vermessen sind. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen die Lizenzen der Werkzeuge. Das Modell selbst steht unter Apache 2.0, die aufgerufenen Modelle nicht. Für einen kommerziellen Aufbau müssen alle Teile einzeln geprüft werden, und mindestens eines davon verlangt eine Freigabe. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein dritter Punkt betrifft die Aufgaben selbst. Die beiden Aufgabenfamilien der LIBERO-Reihe prüfen unterschiedliche Dinge: einmal die Lage der Gegenstände, einmal die Aufgabe als Ganzes. Ein Modell kann in der einen Familie gut und in der anderen schwach sein, und ohne getrennte Zahlen bleibt dieser Unterschied unsichtbar. Genau diese Trennung fehlt in den geöffneten Quellen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Zeitschrift ist das ein sauberer Fall: Das Paket ist offen und prüfbar, die Behauptung bleibt aber unbelegt. Wer darüber schreibt, sollte den Unterschied zwischen beidem deutlich machen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was daraus folgt"
+    },
+    {
+      "t": "p",
+      "x": "AuroRUA-27B ist ein offener Baukasten für Robotik-Agenten: Gewichte, Schleife, Werkzeuge und Auswertung in einem Paket, alles nachvollziehbar versioniert. Was fehlt, ist die Messung. Ein solches Paket ist für Forschung wertvoll und für eine Entscheidung über einen Einsatz noch nicht ausreichend. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA: Projektseite und Anleitung auf GitHub",
+      "publisher": "GitHub",
+      "url": "https://github.com/ruili3/auro-rua",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Modellkarte ruili3/AuroRUA-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: ruili3/AuroRUA-27B mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/ruili3/AuroRUA-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste ruili3/AuroRUA-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/ruili3/AuroRUA-27B/commits/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
