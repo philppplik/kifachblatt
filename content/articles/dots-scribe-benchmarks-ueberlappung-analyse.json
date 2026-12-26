@@ -1,0 +1,143 @@
+{
+  "slug": "dots-scribe-benchmarks-ueberlappung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "dots.scribe: 91,9 Prozent im Überlappungstest",
+  "dek": "Auf NOTSOFAR-1 meldet Dots Studio 91,90 Prozent Treffer bei anhaltenden Überlappungen und 5,43 Prozent Diarisierungsfehler.",
+  "published": "2026-12-26T05:50:04+01:00",
+  "modified": "2026-12-26T05:50:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dots.scribe",
+    "Benchmark-Methodik",
+    "Spracherkennung",
+    "Sprecherzuordnung"
+  ],
+  "key_takeaways": [
+    "91,90 Prozent Überlappung auf NOTSOFAR-1. [1]",
+    "5,43 Prozent Diarisierungsfehler, 23,25 Prozent Wortfehler. [1]",
+    "Mini: 4,70 Gigabyte in BF16, bis 40 Minuten mit vLLM. [2]"
+  ],
+  "hero": {
+    "alt": "Eine einzelne Stimmgabel vor blauem Grund, körnig im Risodruck.",
+    "caption": "Die Stimmgabel steht für einen Ton, der sich gegen andere abheben muss.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Auf dem blinden CHiME-8-Benchmark NOTSOFAR-1 nennt die Karte für das 30B-Modell 91,90 Prozent erfasste Überlappung, 5,43 Prozent Diarisierungsfehler und 23,25 Prozent Wortfehler mit Zeitbedingung. Über sechs zweisprachige Sitzungsgruppen sind es 84,57 Prozent Überlappung, 6,28 Prozent Diarisierungsfehler und 14,62 Prozent Wortfehler. Die kleine Variante liegt nahe daran. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Werte messen"
+    },
+    {
+      "t": "p",
+      "x": "Die Diarisierungsfehlerrate erfasst übersehene und fälschlich erkannte Sprechzeit sowie Zuordnungsfehler. Im Test gilt eine Toleranz von 250 Millisekunden um die Referenzgrenzen. Der Wortfehlerwert mit Zeitbedingung zählt Wörter im Englischen und Zeichen im Mandarin, die innerhalb von fünf Sekunden an der richtigen Stelle stehen. Die Überlappungserfassung zählt Abschnitte von mindestens 600 Millisekunden, die zu mindestens der Hälfte erfasst sind. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die drei Werte zusammen sind aussagekräftiger als einer allein: Ein System kann wenige Wortfehler haben und trotzdem die Hälfte der Zwischenrufe verlieren. Genau diese Lücke schließt die Überlappungserfassung, und sie ist der Wert, mit dem das Team wirbt. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Sechs Sitzungsgruppen, 2.359 Aufnahmen. [1] [2]",
+        "NOTSOFAR-1: 160 blinde Einzelkanal-Sitzungen. [2]",
+        "Andere Systeme: 19,6 bis 85,4 Prozent Überlappung. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was die kleine Variante kostet"
+    },
+    {
+      "t": "p",
+      "x": "dots.scribe-mini erreicht auf den sechs Gruppen 81,42 Prozent Überlappung, 6,26 Prozent Diarisierungsfehler und 15,23 Prozent Wortfehler. Auf NOTSOFAR-1 sind es 93,02 Prozent Überlappung, 6,26 Prozent Diarisierungsfehler und 25,56 Prozent Wortfehler. Bei der Überlappung liegt sie auf diesem Satz sogar über dem großen Modell, bei der zeitgebundenen Transkription und der Diarisierung hat sie höhere Fehlerraten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist der Speicherbedarf: 4,70 Gigabyte in BF16 statt eines Vielfachen davon beim 30B-Modell. Für den Prozessorlauf nennt die Karte 9,4 Gigabyte in FP32. Wer Mitschnitte lokal und ohne Karte verarbeitet, kommt damit aus. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man es betreibt"
+    },
+    {
+      "t": "p",
+      "x": "Drei Wege sind beschrieben: speech.cpp für Metal und Prozessor mit bis zu 20 Minuten je Aufruf, vLLM offline mit bis zu 40 Minuten für die kleine Variante, und Transformers lokal. Für die kleine Variante reserviert der vLLM-Aufruf 22.000 Ausgabetoken bei 20 Minuten und 44.000 bei 40 Minuten; bei dichter Rede oder langen Pausen kann das Modell ins Wiederholen geraten, der Anbieter empfiehlt in diesem Fall kürzere Abschnitte. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die große Variante hat ein Ausgabebudget von 40.960 Token als Vorgabe, was nach Angabe der Karte für etwa 48 Minuten bei 64K Kontext reicht. Das ist eine Rechnung des Herstellers und keine gemessene Grenze. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Testreihen abdecken"
+    },
+    {
+      "t": "p",
+      "x": "Die sechs zweisprachigen Gruppen kommen aus AMI, AliMeeting und AISHELL-4 und umfassen 2.359 Aufnahmen, kurze und lange Sitzungen, Englisch und Mandarin. Der blinde Satz NOTSOFAR-1 umfasst 160 Einzelkanal-Sitzungen, die das Team nicht zum Entwickeln verwendet hat. Das ist eine breitere Grundlage als ein einzelner Testsatz, und die Trennung in Entwicklung und blinde Prüfung ist der richtige Aufbau. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vorbehalt bleibt: Die Gruppen sind Sitzungen, keine Telefonate und keine Vorlesungen. Wer andere Aufnahmearten hat, sieht andere Werte. Die Karte nennt für die Auswertung eine Normalisierung von Pausen bei 600 Millisekunden in den Sitzungsgruppen, beim blinden Satz die unveränderte Referenz; das ist ein Detail, das die Vergleichbarkeit zwischen den Zeilen einschränkt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es gegen andere Systeme steht"
+    },
+    {
+      "t": "p",
+      "x": "Für den blinden Satz nennt die Karte eine Spanne anderer Systeme bei der Überlappungserfassung von 19,6 bis 85,4 Prozent. Der eigene Wert von 91,90 liegt darüber. Solche Spannen sind mit Vorsicht zu lesen, weil nicht klar ist, welche Systeme einzeln geprüft wurden und mit welchem Aufbau; als Größenordnung taugt der Abstand trotzdem. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen für den Betrieb bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Ein Diarisierungsfehler von 5,43 Prozent heißt: Etwa jeder zwanzigste Sprechanteil landet beim falschen Sprecher. Für eine Mitschrift, die Menschen lesen, ist das brauchbar; für eine Auswertung, die Redeanteile je Person zählt, ist es zu viel, ohne dass jemand nachsieht. Wer Kennzahlen aus Sitzungen zieht, sollte die Zuordnung deshalb stichprobenartig prüfen und die Zahlen als Schätzung behandeln. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Wortfehlerwert von 23,25 Prozent auf dem blinden Satz ist der schwächste der drei Werte und der wichtigste für die Lesbarkeit. Er liegt deutlich über dem der Sitzungsgruppen, was am Material liegt: Einzelkanalaufnahmen mit Raummikrofon sind schwerer als kontrollierte Sitzungskorpora. Wer eigene Aufnahmen hat, sollte mit diesem Wert rechnen und nicht mit dem besseren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Werte sind Herstellerangaben; die Testreihen sind selbst zusammengestellt, die Auswertung für 40 Minuten ist unvollständig. Sprecherkennungen können in langen Sitzungen wandern, und eine Identifizierung von Personen ist nicht Teil des Modells. Wer den Ablauf produktiv braucht, sollte die eigene Aufnahmeart prüfen, weil Sitzungsmitschnitte mit Raummikrofon anders aussehen als Telefonate. Ein eigener Aufruf wurde hier nicht gemacht. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "dots.scribe: Modellkarte mit Architektur, Messwerten und Grenzen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "dots.scribe-mini: Modellkarte mit Destillation, Messwerten und Betrieb",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "dots.scribe: Repository mit Laufzeit, speech.cpp und Changelog",
+      "publisher": "GitHub",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "ki-dienste-absichern"
+  ]
+}

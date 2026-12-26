@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "dots-scribe-202612-card": {
+      "title": "dots.scribe: Modellkarte mit Architektur, Messwerten und Grenzen",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "accessed": "2026-12-25"
+    },
+    "dots-scribe-202612-mini": {
+      "title": "dots.scribe-mini: Modellkarte mit Destillation, Messwerten und Betrieb",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "accessed": "2026-12-25"
+    },
+    "dots-scribe-202612-repo": {
+      "title": "dots.scribe: Repository mit Laufzeit, speech.cpp und Changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "accessed": "2026-12-25"
+    },
     "sage-a1-5-27b-202612-card": {
       "title": "Sage-A1.5-27B: Modellkarte mit Fähigkeiten, Messwerten und Betrieb",
       "url": "https://huggingface.co/InternScience/Sage-A1.5-27B",
@@ -6911,6 +6926,27 @@
           "label": "Projekt",
           "value": "Sage-A1.5-27B",
           "source": "sage-a1-5-27b-202612-card"
+        }
+      ],
+      "no_pdf": true
+    },
+    {
+      "slug": "dots-studio",
+      "name": "Dots Studio",
+      "initials": "DO",
+      "summary": "Studio, das eigene offene Modelle für Sprachverarbeitung veröffentlicht. Das Paket dots.scribe umfasst ein 30B-Modell und eine kleine Variante für Sitzungsmitschriften mit Sprecherzuordnung, beide unter Apache 2.0.",
+      "detail": "Studio, das eigene offene Modelle für Sprachverarbeitung veröffentlicht. Das Paket dots.scribe umfasst ein 30B-Modell und eine kleine Variante für Sitzungsmitschriften mit Sprecherzuordnung, beide unter Apache 2.0.",
+      "limits": "Die Zuordnung folgt den Modellkarten und dem Repository. Rechtsform, Sitz und Gründungsjahr sind in den geöffneten Quellen nicht belegt.",
+      "published": "2026-12-17",
+      "checked": "2026-12-25",
+      "sources": [
+        "dots-scribe-202612-card"
+      ],
+      "facts": [
+        {
+          "label": "Projekt",
+          "value": "dots.scribe",
+          "source": "dots-scribe-202612-card"
         }
       ],
       "no_pdf": true
@@ -19041,6 +19077,101 @@
           "label": "Formate",
           "value": "BF16 Safetensors",
           "source": "sage-a1-5-27b-202612-api"
+        }
+      ]
+    },
+    {
+      "slug": "dots-scribe",
+      "name": "dots.scribe",
+      "initials": "DS",
+      "seo_title": "dots.scribe: Mitschriften mit Sprecherzuordnung",
+      "summary": "dots.scribe verschriftlicht Mandarin und Englisch in Sitzungen mit mehreren Sprechenden und erkennt überlappende Sprache ausdrücklich. Jeder Beitrag kommt mit lokaler Sprecherkennung, Zeiten und Text; Personen werden nicht identifiziert. Das 30B-Modell und die kleine Variante stehen unter Apache 2.0.",
+      "detail": "Das 30B-Modell nutzt die Thinker-Architektur des Qwen3-Omni als Mischungsexpertennetz, Audio als Eingabe, Text als Ausgabe, Bildencoder in den Gewichten, Sprachausgabe abgeschaltet. Zeitmarken setzt das Modell selbst alle zwei Sekunden. Die kleine Variante basiert auf Qwen3-ASR-1.7B, ist aus dem 30B-Modell destilliert und hat mit Audioencoder etwa 2,35 Milliarden Parameter.",
+      "access": "Offene Gewichte bei Hugging Face in BF16, dazu FP8 für das große Modell. Betrieb über speech.cpp auf Metal oder Prozessor bis 20 Minuten je Aufruf, über vLLM offline bis 40 Minuten für die kleine Variante, oder lokal mit Transformers. Ein gehosteter Dienst ist nicht belegt; für dieses Porträt wurde nichts ausgeführt.",
+      "license": "Apache License 2.0 für beide Modelle, ohne Zusatzbedingungen. Die Karten nennen keine Schwelle und keinen Vorbehalt für Wettbewerber.",
+      "limits": "Alle Messwerte sind Herstellerangaben: 91,90 Prozent Überlappung und 5,43 Prozent Diarisierungsfehler auf einem blinden Sitzungssatz, 84,57 und 6,28 auf sechs zweisprachigen Gruppen. Sprecherkennungen können in langen Sitzungen wandern; eine Identifizierung von Personen ist nicht Teil des Modells. Die Auswertung für 40 Minuten ist unvollständig.",
+      "rich_model": {
+        "api": "dots-studio/dots.scribe (Gewichte)",
+        "headline": "Gleichzeitige Stimmen statt Auslassungen",
+        "answer": "dots.scribe verschriftlicht Mandarin und Englisch in Sitzungen mit mehreren Sprechenden und erkennt überlappende Sprache ausdrücklich. Jeder Beitrag kommt mit lokaler Sprecherkennung, Zeiten und Text; Personen werden nicht identifiziert. Das 30B-Modell und die kleine Variante stehen unter Apache 2.0.",
+        "technical": "Das 30B-Modell nutzt die Thinker-Architektur des Qwen3-Omni als Mischungsexpertennetz, Audio als Eingabe, Text als Ausgabe, Bildencoder in den Gewichten, Sprachausgabe abgeschaltet. Zeitmarken setzt das Modell selbst alle zwei Sekunden. Die kleine Variante basiert auf Qwen3-ASR-1.7B, ist aus dem 30B-Modell destilliert und hat mit Audioencoder etwa 2,35 Milliarden Parameter.",
+        "practical": "Offene Gewichte bei Hugging Face in BF16, dazu FP8 für das große Modell. Betrieb über speech.cpp auf Metal oder Prozessor bis 20 Minuten je Aufruf, über vLLM offline bis 40 Minuten für die kleine Variante, oder lokal mit Transformers. Ein gehosteter Dienst ist nicht belegt; für dieses Porträt wurde nichts ausgeführt.",
+        "input": "Audio, Mandarin und Englisch",
+        "output": "JSON mit Sprecherzahl und Abschnitten aus Sprecher, Zeiten und Text",
+        "context": "Bis 20 Minuten je Aufruf, mit vLLM bis 40 Minuten",
+        "pricing_note": "Kein Preis für die Gewichte. Der Aufwand liegt in der Hardware: 4,70 Gigabyte in BF16 für die kleine Variante, 9,4 Gigabyte in FP32 auf dem Prozessor, eine Karte für das 30B-Modell.",
+        "sections": [
+          [
+            "Wie funktioniert das Modell?",
+            "Das 30B-Modell nutzt die Thinker-Architektur des Qwen3-Omni als Mischungsexpertennetz, Audio als Eingabe, Text als Ausgabe, Bildencoder in den Gewichten, Sprachausgabe abgeschaltet. Zeitmarken setzt das Modell selbst alle zwei Sekunden. Die kleine Variante basiert auf Qwen3-ASR-1.7B, ist aus dem 30B-Modell destilliert und hat mit Audioencoder etwa 2,35 Milliarden Parameter."
+          ],
+          [
+            "Was erlaubt die Lizenz?",
+            "Apache License 2.0 für beide Modelle, ohne Zusatzbedingungen. Die Karten nennen keine Schwelle und keinen Vorbehalt für Wettbewerber."
+          ],
+          [
+            "Wie belastbar sind die Angaben?",
+            "Alle Messwerte sind Herstellerangaben: 91,90 Prozent Überlappung und 5,43 Prozent Diarisierungsfehler auf einem blinden Sitzungssatz, 84,57 und 6,28 auf sechs zweisprachigen Gruppen. Sprecherkennungen können in langen Sitzungen wandern; eine Identifizierung von Personen ist nicht Teil des Modells. Die Auswertung für 40 Minuten ist unvollständig."
+          ]
+        ],
+        "faq": [
+          [
+            "Identifiziert dots.scribe Personen?",
+            "Nein. Die Sprecherkennungen gelten nur innerhalb einer Aufnahme und ordnen keine Namen zu."
+          ],
+          [
+            "Welche Sprachen sind belegt?",
+            "Mandarin und Englisch; für andere Sprachen nennt die Karte nichts."
+          ],
+          [
+            "Läuft das Modell ohne Grafikkarte?",
+            "Die kleine Variante läuft über speech.cpp auf Metal oder Prozessor, das 30B-Modell braucht eine Karte."
+          ]
+        ],
+        "name": "dots.scribe",
+        "date": "2026-12-17",
+        "checked": "2026-12-25",
+        "source": "dots-scribe-202612-card",
+        "url": "https://huggingface.co/dots-studio/dots.scribe"
+      },
+      "company": "dots-studio",
+      "published": "2026-12-17",
+      "checked": "2026-12-25",
+      "sources": [
+        "dots-scribe-202612-card",
+        "dots-scribe-202612-mini",
+        "dots-scribe-202612-repo"
+      ],
+      "facts": [
+        {
+          "label": "Modell-IDs",
+          "value": "dots-studio/dots.scribe und dots-studio/dots.scribe-mini",
+          "source": "dots-scribe-202612-card"
+        },
+        {
+          "label": "Architektur",
+          "value": "Thinker des Qwen3-Omni, Audio rein, Text raus",
+          "source": "dots-scribe-202612-card"
+        },
+        {
+          "label": "Parameter",
+          "value": "30B im großen Modell, 2,35 Milliarden mit Encoder im Mini",
+          "source": "dots-scribe-202612-mini"
+        },
+        {
+          "label": "Sprachen",
+          "value": "Mandarin und Englisch",
+          "source": "dots-scribe-202612-mini"
+        },
+        {
+          "label": "Lizenz",
+          "value": "Apache 2.0",
+          "source": "dots-scribe-202612-card"
+        },
+        {
+          "label": "Laufzeiten",
+          "value": "speech.cpp, vLLM, Transformers",
+          "source": "dots-scribe-202612-repo"
         }
       ]
     }

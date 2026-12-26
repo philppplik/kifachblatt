@@ -1,0 +1,135 @@
+{
+  "slug": "dots-scribe-familie-ueberlappung-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "dots.scribe: Zwischenrufe als Aufgabe",
+  "dek": "Zwei Modelle für Sitzungsmitschriften, die gleichzeitige Stimmen nicht wegwerfen. Wie der Aufbau funktioniert und wo die Grenzen liegen.",
+  "published": "2026-12-26T05:50:04+01:00",
+  "modified": "2026-12-26T05:50:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dots.scribe",
+    "Spracherkennung",
+    "Sprecherzuordnung",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "30B-Modell und Mini, beide Apache 2.0. [1] [2]",
+    "Erkennt überlappende Sprache statt sie zu verwerfen. [1]",
+    "Sprecherkennungen gelten je Aufnahme, keine Identifizierung. [2]"
+  ],
+  "hero": {
+    "alt": "Ein einzelnes Richtmikrofon vor violettem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Das Mikrofon steht für eine Aufnahme, in der mehrere Stimmen zugleich ankommen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "dots.scribe ist ein Modellpaket für Besprechungsmitschriften mit Sprecherzuordnung. Es verschriftlicht Mandarin und Englisch und gibt je Redebeitrag eine lokale Sprecherkennung, Start- und Endzeit und den Text. Die Kennungen gelten nur innerhalb einer Aufnahme; Personen werden nicht identifiziert. Das Paket umfasst ein 30B-Modell und eine kleine Variante, beide Apache 2.0. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was anders ist als bei gewöhnlicher Spracherkennung"
+    },
+    {
+      "t": "p",
+      "x": "Der Ausgangspunkt ist der Cocktail-Party-Fall: Mehrere Menschen sprechen gleichzeitig, und übliche Systeme verlieren dabei einen Teil des Inhalts. dots.scribe setzt dort an und erkennt überlappende Sprache ausdrücklich, statt sie zu verwerfen oder mit einem externen Diarisierer nachzubearbeiten. Die Karte beschreibt das als durchgehenden Ablauf ohne gleitende Fenster. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist der eigentliche Unterschied zu einem Transkriptionsdienst, der pro Sprecher einen Kanal erwartet. Wer Mitschnitte aus Konferenzen, Sitzungen oder Videos mit Zwischenrufen auswertet, hat genau dieses Problem; für ein sauberes Interview bringt die Fähigkeit wenig. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Thinker-Architektur des Qwen3-Omni, Audio rein, Text raus. [1]",
+        "Zeitmarken alle zwei Sekunden aus dem Modell selbst. [1]",
+        "Mini: 2,35 Milliarden Parameter mit Audioencoder. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie das 30B-Modell gebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Es nutzt die Thinker-Architektur des Qwen3-Omni als Mischungsexpertennetz, mit Audio als Eingabe und Text als Ausgabe. Der Bildencoder bleibt in den Gewichten, die Sprachausgabe ist abgeschaltet. Es gibt Fassungen in BF16 und FP8. Dazu kommen Zeitmarken, die das Modell selbst setzt: alle zwei Sekunden ein Marker, aus dem die Segmentzeiten entstehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Ausgabe ist ein JSON mit einer Sprecherzahl und einer Liste von Abschnitten, jeder mit Sprecher, Start, Ende und Text. Die Sprecherkennungen können in langen Sitzungen wandern; die Karte sagt das offen. Wer Auswertungen darauf aufbaut, sollte sie je Aufnahme prüfen und nicht über Aufnahmen hinweg vergleichen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die kleine Variante ist"
+    },
+    {
+      "t": "p",
+      "x": "dots.scribe-mini basiert auf Qwen3-ASR-1.7B. Das Team hat Wissen aus dem 30B-Modell in die kleine Variante destilliert und sie danach mit demselben Bestärkungslernen wie das große Modell trainiert. Mit Audioencoder kommt sie auf etwa 2,35 Milliarden Parameter, die BF16-Gewichte belegen 4,70 Gigabyte. Sie transkribiert ebenfalls Mandarin und Englisch mit Sprecherzuordnung. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Preis dafür ist Größe: Die Mini-Gewichte belegen laut Modellkarte 4,70 GB in BF16. Das ist die Dateigröße, nicht der Speicherbedarf im Betrieb. Wer nur gelegentlich mitschneidet, kann deshalb mit der kleinen beginnen und nur bei Bedarf auf die große wechseln; die Werte liegen nah beieinander, wie der zweite Artikel zeigt. Für den lokalen Betrieb gibt es speech.cpp, das auf Metal oder Prozessor läuft und je Aufruf bis zu 20 Minuten annimmt. Die große Variante bleibt auf dieser Seite bei 20 Minuten je Anfrage; die kleine kann mit vLLM offline bis 40 Minuten, wobei die Bewertung für diese Länge noch unvollständig ist. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Zeitmarken entstehen"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt ein eigenes Verfahren: Das Modell setzt im laufenden Text alle zwei Sekunden eine Marke, aus der die Laufzeit und damit die Segmentgrenzen abgeleitet werden. Das ist geschickt, weil die Zeit damit aus demselben Durchlauf kommt wie der Text und kein zweiter Schritt nötig ist. Die Grenzen sind dadurch so genau wie die Marken, nicht wie eine externe Uhr. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung heißt das: Wer Zeiten braucht, um Beiträge zu schneiden, bekommt sie mitgeliefert. Wer absolute Genauigkeit im Millisekundenbereich braucht, sollte die Grenzen prüfen, weil sie an den Marken hängen und nicht an einer Messung des Signals. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür es gedacht ist und wofür nicht"
+    },
+    {
+      "t": "p",
+      "x": "Gedacht ist es für Sitzungen und Gespräche mit mehreren Sprechenden, in denen Zwischenrufe und Überschneidungen vorkommen. Die Testreihen stammen aus Sitzungskorpora mit kurzen und langen Aufnahmen sowie aus einem blinden Satz mit Einzelkanalaufnahmen, also aus realistischem Material mit Raummikrofon. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Es dient nicht der Sprecheridentifizierung. Deutsch gehört nicht zu den in der Modellkarte ausdrücklich genannten Sprachen. Auch für ein ruhiges Interview mit zwei Sprechenden ist der Aufwand größer als nötig, weil das Modell auf Überlappung optimiert ist. Wer eine reine Verschriftlichung braucht, ist mit einem schlankeren Modell besser bedient. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Bewertung stammt vom Hersteller. Eine Sprecheridentifizierung gibt es nicht, und die Karte sagt das ausdrücklich. Für Deutsch ist nichts belegt; die Beispiele sind Mandarin und Englisch. Ein eigener Aufruf wurde für diese Analyse nicht gemacht. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "dots.scribe: Modellkarte mit Architektur, Messwerten und Grenzen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "dots.scribe-mini: Modellkarte mit Destillation, Messwerten und Betrieb",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "dots.scribe: Repository mit Laufzeit, speech.cpp und Changelog",
+      "publisher": "GitHub",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "architekturen-im-ueberblick",
+    "multimodale-modelle",
+    "inferenz-server-betrieb"
+  ]
+}
