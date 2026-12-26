@@ -1,0 +1,147 @@
+{
+  "slug": "jiwawa1-2-3b-kompression-tensornetz-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Jiwawa1.2-3B: Schrumpfen statt neu bauen",
+  "dek": "Ein 4,2-Milliarden-Modell auf 3,0 Milliarden komprimiert, mit Tensornetz-Schichten statt Quantisierung. Wie das geht und was es auf einer Karte braucht.",
+  "published": "2026-12-26T05:53:10+01:00",
+  "modified": "2026-12-26T05:53:10+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Jiwawa",
+    "Tensornetz",
+    "Kompression",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "3,01 Milliarden Textparameter aus 4,21 Milliarden. [1]",
+    "18 dichte Bloecke durch Tensornetz-Schichten ersetzt. [1]",
+    "Laeuft auf einer RTX 5090 mit 32 Gigabyte. [1]"
+  ],
+  "hero": {
+    "alt": "Eine einzelne hydraulische Presse vor violettem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Die Presse steht fuer ein Modell, das kleiner gepresst wird.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Jiwawa1.2-3B ist ein Forschungsmodell für mathematisches Denken, das nicht von Grund auf trainiert wurde. Das Team hat das offene Basismodell Qwen3.5-4B von 4,21 auf 3,01 Milliarden Textparameter komprimiert, indem es 18 dichte Feedforward-Blöcke durch Tensornetz-Schichten ersetzt hat. Die Gewichte stehen unter Apache 2.0. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Kompression tut"
+    },
+    {
+      "t": "p",
+      "x": "Der Ablauf ist schrittweise und vorsichtig. Zuerst werden die 18 dichten Blöcke bestimmt, die den geringsten gemessenen Einfluss haben. Dann wird jeder einzeln durch eine Tensornetz-Schicht ersetzt, und nach jedem Ersetzen wird die neue Schicht so trainiert, dass sie die Ausgabeverteilung des eingefrorenen Lehrers trifft. Erst danach kommt der nächste Block. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist der Unterschied zu einer Quantisierung. Eine reine Gewichtsquantisierung ändert die numerische Darstellung, ohne die Zahl der Gewichte zu verringern. Hier verschwinden Parameter: Aus 4,21 Milliarden werden 3,01 Milliarden, und das Modell hat danach eine andere Architektur, nicht nur eine kleinere Zahlenauflösung. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "24 lineare und 8 volle Aufmerksamkeitsschichten. [1]",
+        "41,2 Milliarden Token, rund 10.800 Kartenstunden. [1]",
+        "Kontext 262.144, geprueft nur bis 128.000. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Modell aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Aufmerksamkeit ist hybrid: 24 Schichten arbeiten linear, 8 mit voller Aufmerksamkeit. Dazu kommen 18 Tensornetz-Blöcke und 14 dichte Blöcke. Diese Mischung ist der eigentliche Gegenstand der Forschung; das Team untersucht, wie viel Denkfähigkeit ein Modell mit weniger Parametern behalten kann. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Danach folgt eine Nachschulung in fünf Stufen: von der Gedankenkette über den Werkzeuggebrauch mit Python bis zur Feinabstimmung auf geprüften Lösungen. Insgesamt liefen dabei 41,2 Milliarden Token über rund 10.800 Beschleunigerstunden auf Sugon-8000-Karten. Bei fünf Yuan je Kartenstunde ergibt das rund 54.000 Yuan, nach Angabe des Teams etwa 8.000 Dollar. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man es betreibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Entwickler berichten von einem BF16-Lauf mit bis zu 256K Kontext auf einer RTX 5090 mit 32 GB und ihrer vLLM-Erweiterung. Transformers ohne diese Erweiterung wird nicht unterstützt. Empfohlen werden Temperatur 1,0, Top-p 0,95, Top-k 20 und eine Presence-Strafe von 0,5. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Kontext ist mit 262.144 Positionen angegeben, trainiert wurde die Nachschulung aber nur bis 128.000 Token; darüber hinaus ist die Qualität nicht geprüft. Wer lange Aufgaben plant, sollte sich an diese Grenze halten und nicht an die Zahl aus der Konfiguration. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Offenlegung unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Das Team veröffentlicht nicht nur die Endgewichte, sondern jeden Zwischenstand nach jeder Stufe, die vollständige öffentliche Datenmischung mit Stichprobenanteilen, die Trainingskurven bei Weights & Biases und einen Bericht, der nach eigener Aussage vollständig genug ist, um den Ablauf auf einem anderen Trainingssystem nachzubauen. Der Trainingscode selbst bleibt zurück, weil er an die Clusterumgebung gebunden ist. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Nachprüfbarkeit ist das mehr, als üblich ist. Wer die Kompression untersucht, kann an jedem Zwischenstand ansetzen, statt nur das Endergebnis zu sehen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der Weg für kleine Teams interessant ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell von Grund auf zu trainieren heißt, Sprache und Grundlagen für jede Größe neu zu lernen. Das kostet Daten und Rechenzeit, und beides wächst mit dem Ehrgeiz. Der hier beschriebene Weg dreht das um: Man startet bei einem fertigen Modell, wählt die Blöcke mit dem geringsten Einfluss und ersetzt sie. Die Grundlagen bleiben, die Größe sinkt, und die Nachschulung zielt auf das, was das Modell können soll. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Preis dafür ist Abhängigkeit. Wer von einem offenen Basismodell startet, erbt dessen Lizenz, dessen Daten und dessen Fehler. Die Karte sagt, dass die Trainingsdaten unter den Lizenzen der ursprünglichen Datensätze bleiben; für eine eigene Veröffentlichung ist das ein Punkt, den man prüfen muss. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Rezeptur wert ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht ist nach Angabe des Teams so genau, dass man den Ablauf auf einem anderen Trainingssystem nachbauen kann: mit den Gleichungen der Tensornetz-Schicht, den 18 Indizes der ersetzten Blöcke, den Zielen je Stufe, den Tokenbudgets, den Lernraten und dem Auswertungsverfahren. Das ist mehr als eine Modellkarte und weniger als ein Repository. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Kompression erforschen will, kann an jedem Zwischenstand ansetzen und die Wirkung einzelner Entscheidungen prüfen. Wer nur ein Modell braucht, wird von dieser Tiefe nichts haben und sich an den Werten orientieren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt das Modell ausdrücklich eine Forschungsveröffentlichung und kein Produkt. Ein gehosteter Dienst ist nicht belegt, Messwerte gibt es nur für Mathematikaufgaben. Ein eigener Aufruf wurde für diese Analyse nicht gemacht. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jiwawa1.2-3B: Modellkarte mit Aufbau, Messwerten und Rezeptur",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Jiwawa/Jiwawa1.2-3B",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Jiwawa1.2-3B mit Lizenzfeld und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Jiwawa/Jiwawa1.2-3B",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Institut für theoretische Physik der CAS: Ankündigung vom 14. Dezember 2026",
+      "publisher": "CAS",
+      "url": "https://itp.cas.cn/xw/ttxw/202612/t20261214_8325110.html",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "architekturen-im-ueberblick",
+    "inferenz-server-betrieb",
+    "multimodale-modelle"
+  ]
+}

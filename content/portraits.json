@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "jiwawa1-2-3b-202612-card": {
+      "title": "Jiwawa1.2-3B: Modellkarte mit Aufbau, Messwerten und Rezeptur",
+      "url": "https://huggingface.co/Jiwawa/Jiwawa1.2-3B",
+      "accessed": "2026-12-25"
+    },
+    "jiwawa1-2-3b-202612-api": {
+      "title": "Hugging Face API: Jiwawa1.2-3B mit Lizenzfeld und Zeitstempeln",
+      "url": "https://huggingface.co/api/models/Jiwawa/Jiwawa1.2-3B",
+      "accessed": "2026-12-25"
+    },
+    "jiwawa1-2-3b-202612-cas": {
+      "title": "Institut für Theoretische Physik der CAS: Ankündigung vom 14. Dezember 2026",
+      "url": "https://itp.cas.cn/xw/ttxw/202612/t20261214_8325110.html",
+      "accessed": "2026-12-25"
+    },
     "dots-scribe-202612-card": {
       "title": "dots.scribe: Modellkarte mit Architektur, Messwerten und Grenzen",
       "url": "https://huggingface.co/dots-studio/dots.scribe",
@@ -6947,6 +6962,27 @@
           "label": "Projekt",
           "value": "dots.scribe",
           "source": "dots-scribe-202612-card"
+        }
+      ],
+      "no_pdf": true
+    },
+    {
+      "slug": "cas-itp",
+      "name": "Institut für Theoretische Physik (CAS)",
+      "initials": "CI",
+      "summary": "Institut der Chinesischen Akademie der Wissenschaften, das eigene kleine Sprachmodelle für mathematisches Denken veröffentlicht. Die Jiwawa-Reihe setzt auf Tensornetz-Kompression großer offener Basismodelle statt auf Training von Grund auf.",
+      "detail": "Institut der Chinesischen Akademie der Wissenschaften, das eigene kleine Sprachmodelle für mathematisches Denken veröffentlicht. Die Jiwawa-Reihe setzt auf Tensornetz-Kompression großer offener Basismodelle statt auf Training von Grund auf.",
+      "limits": "Die Zuordnung folgt Modellkarte und Institutsankündigung. Trägerstruktur, Rechtsform und Finanzierung sind in den geöffneten Quellen nicht belegt.",
+      "published": "2026-12-14",
+      "checked": "2026-12-25",
+      "sources": [
+        "jiwawa1-2-3b-202612-card"
+      ],
+      "facts": [
+        {
+          "label": "Projekt",
+          "value": "Jiwawa1.2-3B",
+          "source": "jiwawa1-2-3b-202612-card"
         }
       ],
       "no_pdf": true
@@ -19172,6 +19208,101 @@
           "label": "Laufzeiten",
           "value": "speech.cpp, vLLM, Transformers",
           "source": "dots-scribe-202612-repo"
+        }
+      ]
+    },
+    {
+      "slug": "jiwawa1-2-3b",
+      "name": "Jiwawa1.2-3B",
+      "initials": "JW",
+      "seo_title": "Jiwawa1.2-3B: Kompression statt Neubau",
+      "summary": "Jiwawa1.2-3B ist ein Forschungsmodell für mathematisches Denken mit 3,01 Milliarden Textparametern. Es entsteht durch Tensornetz-Kompression des offenen Basismodells Qwen3.5-4B und fünf Stufen Nachschulung. Die Gewichte, alle Zwischenstände und die Rezeptur stehen offen unter Apache 2.0.",
+      "detail": "Hybride Aufmerksamkeit mit 24 linearen und 8 vollen Schichten, dazu 18 Tensornetz-Blöcke und 14 dichte Blöcke. Ausgangspunkt ist Qwen3.5-4B mit 4,21 Milliarden Textparametern; 18 dichte Blöcke mit dem geringsten Einfluss wurden einzeln ersetzt und gegen die Ausgabeverteilung des eingefrorenen Lehrers nachtrainiert. Danach fünf Stufen Nachschulung, insgesamt 41,2 Milliarden Token.",
+      "access": "Offene Gewichte bei Hugging Face in BF16, dazu jeder Zwischenstand nach jeder Stufe, die Datenmischung, Trainingskurven und ein Bericht in Rezepturtiefe. Betrieb nur über vLLM mit mitgelieferter Erweiterung, auf einer RTX 5090 mit 32 Gigabyte; Transformers allein wird nicht unterstützt. Ein gehosteter Dienst ist nicht belegt.",
+      "license": "Apache License 2.0 für Gewichte, Zwischenstände, Erweiterung und Protokolle. Die Trainingsdaten bleiben unter den Lizenzen der ursprünglichen Datensätze.",
+      "limits": "Alle Messwerte sind Herstellerangaben: 87,78 Prozent mit Python-Werkzeugen und 84,12 Prozent ohne auf 153 Wettbewerbsaufgaben, zehn Läufe je Aufgabe. Die Vergleichswerte stammen aus unterschiedlichen Verfahren. Der Kontext ist mit 262.144 Positionen angegeben, geprüft aber nur bis 128.000. Das Modell ist als Forschungsveröffentlichung gekennzeichnet, nicht als Produkt.",
+      "rich_model": {
+        "api": "Jiwawa/Jiwawa1.2-3B (Gewichte)",
+        "headline": "Kleiner gerechnet, gezielt nachgeschult",
+        "answer": "Jiwawa1.2-3B ist ein Forschungsmodell für mathematisches Denken mit 3,01 Milliarden Textparametern. Es entsteht durch Tensornetz-Kompression des offenen Basismodells Qwen3.5-4B und fünf Stufen Nachschulung. Die Gewichte, alle Zwischenstände und die Rezeptur stehen offen unter Apache 2.0.",
+        "technical": "Hybride Aufmerksamkeit mit 24 linearen und 8 vollen Schichten, dazu 18 Tensornetz-Blöcke und 14 dichte Blöcke. Ausgangspunkt ist Qwen3.5-4B mit 4,21 Milliarden Textparametern; 18 dichte Blöcke mit dem geringsten Einfluss wurden einzeln ersetzt und gegen die Ausgabeverteilung des eingefrorenen Lehrers nachtrainiert. Danach fünf Stufen Nachschulung, insgesamt 41,2 Milliarden Token.",
+        "practical": "Offene Gewichte bei Hugging Face in BF16, dazu jeder Zwischenstand nach jeder Stufe, die Datenmischung, Trainingskurven und ein Bericht in Rezepturtiefe. Betrieb nur über vLLM mit mitgelieferter Erweiterung, auf einer RTX 5090 mit 32 Gigabyte; Transformers allein wird nicht unterstützt. Ein gehosteter Dienst ist nicht belegt.",
+        "input": "Text",
+        "output": "Text mit Gedankenkette oder Python-Werkzeugaufrufen",
+        "context": "262.144 Positionen, Nachschulung bis 128.000",
+        "pricing_note": "Kein Preis für die Gewichte. Das Team nennt die Trainingskosten: 41,2 Milliarden Token, rund 10.800 Kartenstunden auf Sugon 8000, etwa 54.000 Yuan oder rund 8.000 Dollar.",
+        "sections": [
+          [
+            "Wie funktioniert das Modell?",
+            "Hybride Aufmerksamkeit mit 24 linearen und 8 vollen Schichten, dazu 18 Tensornetz-Blöcke und 14 dichte Blöcke. Ausgangspunkt ist Qwen3.5-4B mit 4,21 Milliarden Textparametern; 18 dichte Blöcke mit dem geringsten Einfluss wurden einzeln ersetzt und gegen die Ausgabeverteilung des eingefrorenen Lehrers nachtrainiert. Danach fünf Stufen Nachschulung, insgesamt 41,2 Milliarden Token."
+          ],
+          [
+            "Was erlaubt die Lizenz?",
+            "Apache License 2.0 für Gewichte, Zwischenstände, Erweiterung und Protokolle. Die Trainingsdaten bleiben unter den Lizenzen der ursprünglichen Datensätze."
+          ],
+          [
+            "Wie belastbar sind die Angaben?",
+            "Alle Messwerte sind Herstellerangaben: 87,78 Prozent mit Python-Werkzeugen und 84,12 Prozent ohne auf 153 Wettbewerbsaufgaben, zehn Läufe je Aufgabe. Die Vergleichswerte stammen aus unterschiedlichen Verfahren. Der Kontext ist mit 262.144 Positionen angegeben, geprüft aber nur bis 128.000. Das Modell ist als Forschungsveröffentlichung gekennzeichnet, nicht als Produkt."
+          ]
+        ],
+        "faq": [
+          [
+            "Ist das eine Quantisierung?",
+            "Nein. 18 dichte Blöcke wurden durch Tensornetz-Schichten ersetzt, das Modell hat 3,01 statt 4,21 Milliarden Textparameter und eine andere Architektur."
+          ],
+          [
+            "Läuft es mit Transformers?",
+            "Nein. Der Betrieb ist nur über vLLM mit der mitgelieferten Erweiterung vorgesehen, auf einer Karte mit 32 Gigabyte."
+          ],
+          [
+            "Sind die Trainingsdaten offen?",
+            "Die Mischung und die Stichprobenanteile sind veröffentlicht; die Daten selbst bleiben unter den Lizenzen der ursprünglichen Datensätze."
+          ]
+        ],
+        "name": "Jiwawa1.2-3B",
+        "date": "2026-12-14",
+        "checked": "2026-12-25",
+        "source": "jiwawa1-2-3b-202612-card",
+        "url": "https://huggingface.co/Jiwawa/Jiwawa1.2-3B"
+      },
+      "company": "cas-itp",
+      "published": "2026-12-14",
+      "checked": "2026-12-25",
+      "sources": [
+        "jiwawa1-2-3b-202612-card",
+        "jiwawa1-2-3b-202612-api",
+        "jiwawa1-2-3b-202612-cas"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "Jiwawa/Jiwawa1.2-3B",
+          "source": "jiwawa1-2-3b-202612-api"
+        },
+        {
+          "label": "Parameter",
+          "value": "3,01 Milliarden Textparameter",
+          "source": "jiwawa1-2-3b-202612-card"
+        },
+        {
+          "label": "Ausgangsmodell",
+          "value": "Qwen3.5-4B mit 4,21 Milliarden Textparametern",
+          "source": "jiwawa1-2-3b-202612-card"
+        },
+        {
+          "label": "Kontext",
+          "value": "262.144 Positionen, geprüft bis 128.000",
+          "source": "jiwawa1-2-3b-202612-card"
+        },
+        {
+          "label": "Lizenz",
+          "value": "Apache 2.0",
+          "source": "jiwawa1-2-3b-202612-card"
+        },
+        {
+          "label": "Ankündigung",
+          "value": "14. Dezember 2026",
+          "source": "jiwawa1-2-3b-202612-cas"
         }
       ]
     }
