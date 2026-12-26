@@ -1,0 +1,139 @@
+{
+  "slug": "pangram-4-2-fehlerraten-grenzen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Pangram 4.2: Was 0,0107 Prozent Fehlalarm aussagen",
+  "dek": "Eine Million menschliche Texte, 126.846 synthetische: Pangram nennt Fehlerraten je Bereich. Warum daraus kein Beweis über einen einzelnen Text folgt.",
+  "published": "2026-12-26T03:30:30+01:00",
+  "modified": "2026-12-26T03:30:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pangram",
+    "KI-Detektor",
+    "Fehlerraten",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "0,0107 Prozent Fehlalarme auf einer Million menschlicher Texte. [1]",
+    "1,77 Prozent übersehene Texte über zwölf Frontier-Modelle. [1]",
+    "Juristische Gutachten: 23 Prozent Fehlerrate. [1]"
+  ],
+  "hero": {
+    "alt": "Eine einzelne Federwaage mit rundem Zifferblatt und Haken vor blauem Grund, körnig im Risodruck.",
+    "caption": "Die Waage steht für ein Maß, das nur im Mittel stimmt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Pangram 4.2 nennt 0,0107 Prozent Fehlalarme auf einer Million menschlicher Texte und 1,77 Prozent übersehene KI-Texte über zwölf Frontier-Modelle. Beide Zahlen gelten für Gruppen von Dokumenten. Über einen einzelnen Text sagt ein Detektorwert nichts Sicheres, und die Karte selbst warnt vor falschen Anschuldigungen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Fehlerraten definiert sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Definition entscheidet über die Zahl. Ein Fehlalarm ist hier ein vollständig menschlicher Text, den das Modell als irgendetwas anderes als 100 Prozent menschlich einstuft. Ein übersehener Fall ist ein vollständig erzeugtes Dokument, das als irgendetwas anderes als 100 Prozent KI gilt. Das ist streng: Schon ein leicht abweichender Abschnitt zählt als Fehler. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auf 1.000.000 Dokumenten aus FineWeb zwischen 50 und 3.000 Wörtern liegt der Fehlalarm bei 0,0107 Prozent. Nach Länge aufgeschlüsselt sind es 0,019 Prozent bei 50 bis 249 Wörtern und 0,007 bis 0,011 Prozent in den längeren Stufen. Kurze Texte sind erwartungsgemäß das schwächste Feld. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "FineWeb Englisch: 0,0107 Prozent auf 1.000.000 Texten. [1]",
+        "Zwölf Frontier-Modelle: 98,23 Prozent erkannt. [1]",
+        "Juristische Gutachten: 23 Prozent übersehen. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was bei Mehrsprachigkeit auffällt"
+    },
+    {
+      "t": "p",
+      "x": "Für 996.273 Dokumente in 104 Sprachen nennt die Karte 0,007 Prozent Fehlalarme, für die 23 offiziell unterstützten Sprachen 0,009 Prozent. Ein Fünftel der Fehlalarme in den unterstützten Sprachen entfällt auf Türkisch, mit 0,03 Prozent auf 38.287 Beispielen. Wer türkische Texte prüft, arbeitet also mit einer anderen Fehlerrate als die Überschrift vermuten lässt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie gut Frontier-Modelle erkannt werden"
+    },
+    {
+      "t": "p",
+      "x": "Der Hauptwert stammt aus 126.846 erzeugten Dokumenten von zwölf Modellen, angeregt durch 12.000 Prompts aus LMSYS-Chat-1M und mit hoher Denkleistung erzeugt. Die Erkennungsrate liegt je Modell zwischen 97,1 und 99,2 Prozent, zusammengefasst bei 98,23 Prozent, also 1,77 Prozent Fehlerrate. Der Satz deckt mehr Modellfamilien ab als die Spezialtests. Eine unabhängige Messung ist das nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Domänenwerte zeigen die Grenze. Bei langen kreativen Texten später Frontier-Modelle liegt die Fehlerrate bei 0,3 Prozent, bei Aufsätzen und Erzählungen über sechs Modelle bei 0,2 Prozent. Bei zurückgehaltenen juristischen Gutachten sind es 23 Prozent. Im Herstellertest wurden die erzeugten Gutachten damit deutlich seltener vollständig erkannt als die Kreativtexte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei gemischtem Text passiert"
+    },
+    {
+      "t": "p",
+      "x": "Auch gemischte Texte sind möglich. Das Modell teilt Dokumente in Abschnitte und vergibt drei Kennzeichnungen: menschlich, KI-unterstützt, KI-erzeugt. Die Kurzklassifikation fasst das zusammen, wenn mindestens 90 Prozent der Zeichen menschlich sind oder mindestens 80 Prozent erzeugt; dazwischen heißt das Ergebnis gemischt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Bewertung ist das der ehrlichere Zuschnitt, weil er Graustufen zulässt. Es macht die Zahl aber auch schwerer zu lesen: Ein Dokument mit 88 Prozent menschlichem Text gilt als gemischt, obwohl der Detektor den größten Teil als menschlich einstuft. Wer die Kopfzeile zitiert, zitiert eine Schwelle und keine Messung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zusätzlich gibt es je Abschnitt einen Wert dafür, ob ein Werkzeug zur nachträglichen Vermenschlichung von KI-Text verwendet wurde. Auch das ist eine Wahrscheinlichkeit und kein Nachweis; die Karte nennt eine intern kalibrierte Schwelle, ab der das Feld wahr wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Detektor nicht beweist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detektorwert ist eine Einschätzung eines Textes, kein Nachweis über die Autorschaft oder eine Absicht. Würde dieselbe Quote für 100.000 tatsächlich menschliche Dokumente gelten, wären rechnerisch etwa elf davon fälschlich markiert. Für Prüfungsarbeiten lässt sich die FineWeb-Quote nicht voraussetzen. Die Karte sagt das selbst und nennt Rufschaden und psychische Belastung als mögliche Folgen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis folgt daraus ein Umgang, den die Karte stützt: Ergebnis als Hinweis behandeln, Abschnitte ansehen statt nur die Kopfzeile, bei gemischtem Text die betroffenen Stellen prüfen, und die Entscheidung bei einem Menschen lassen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Aufruf technisch bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Schnittstelle nutzt, wählt die Reihe, nicht die Punktversion. Der Selektor heißt pangram-4; die Antwort meldet im Feld version die tatsächlich verwendete Punktversion, in den Unterlagen mit 4.0 und 4.1 als Beispiel. Ein Aufruf ohne Modellangabe wird übergangsweise auf default aufgelöst, neue Integrationen sollen den Selektor ausdrücklich senden. 4.2 ist damit ein Stand innerhalb der Reihe und kein eigener Selektor. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Laut offizieller Preisseite kostet Individual monatlich 20 US-Dollar plus Steuern mit 10 US-Dollar API-Guthaben außerhalb des Tests. Professional kostet 65 US-Dollar plus Steuern mit 200 US-Dollar API-Guthaben pro Monat. Separates Entwicklerguthaben ist möglich. Für diese Analyse wurde kein Konto eröffnet und kein API-Aufruf gemacht. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pangram 4.2: Modellkarte mit Fehlerraten und Änderungsliste",
+      "publisher": "Pangram",
+      "url": "https://www.pangram.com/research/model-card/pangram-4-2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Pangram Labs: Schnittstellenbeschreibung der Erkennung mit Modellselektor",
+      "publisher": "Pangram Labs",
+      "url": "https://docs.pangram.com/api-reference/ai-detection",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Pangram: Preise und enthaltene Guthaben für die Schnittstelle",
+      "publisher": "Pangram",
+      "url": "https://www.pangram.com/pricing",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "ki-in-schule-ausbildung",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}

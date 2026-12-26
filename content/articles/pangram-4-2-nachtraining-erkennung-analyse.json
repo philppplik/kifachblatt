@@ -1,0 +1,127 @@
+{
+  "slug": "pangram-4-2-nachtraining-erkennung-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Pangram 4.2: Was das Nachtraining ändert",
+  "dek": "Die Architektur bleibt, das Training wird nachgezogen: 4.2 erkennt neue Frontier-Modelle besser und senkt Fehlalarme. Was sich ändert und was nicht.",
+  "published": "2026-12-26T03:30:30+01:00",
+  "modified": "2026-12-26T03:30:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pangram",
+    "KI-Detektor",
+    "Nachtraining",
+    "Modellkarte"
+  ],
+  "key_takeaways": [
+    "Architektur und Vorhersage unverändert, nur neu trainiert. [1]",
+    "Fehlerrate bei kreativem Text von 48 auf 0,3 Prozent. [1]",
+    "Fehlalarme über elf menschliche Bereiche von 0,014 auf 0,009 Prozent. [1]"
+  ],
+  "hero": {
+    "alt": "Ein einzelner Handstempel aus Holz mit dunkler Gummifläche vor korallenrotem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Der Stempel steht für ein Urteil, das auf einen Text gedrückt wird.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Pangram 4.2 ist ein nachtrainierter Stand derselben Modellreihe. Die Architektur und das Vorhersageverfahren bleiben unverändert, ergänzt werden die Trainingsdaten und einige Fehler in der Vorverarbeitung. Die Fehlerrate bei neuen Frontier-Modellen sinkt laut Karte deutlich, der Anteil nicht vollständig erkannter Texte in einem schwierigen Satz langer KI-Kreativtexte von 48 auf 0,3 Prozent. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was 4.2 von 4.1 unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte vom 23. Dezember 2026 nennt drei Punkte. Erstens die Erkennung neuer Modelle: Auf dem schwierigsten eigenen Satz fällt die Fehlerrate für Texte von GPT-6.3 Astra von 7,1 auf 2,2 Prozent. Zweitens schwierige Schreibarten: Bei langen, kreativ erzeugten Texten sinkt die Fehlerrate von 48 auf 0,3 Prozent, während die Fehlalarme über elf menschliche Schreibbereiche von 0,014 auf 0,009 Prozent fallen. Drittens Vorverarbeitung: Seltene Unicode-Zeichen konnten den Wert leicht verschieben und in gemischtem Text einzelne Abschnitte umetikettieren; das ist behoben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Muster ist aufschlussreich. Der größte Sprung liegt nicht bei der Erkennung von Sachtexten, sondern bei kreativem Schreiben. Die Begründung der Autoren: Neue Frontier-Modelle schreiben deutlich anders als frühere, und der alte Trainingssatz deckte diesen Stil nicht ab. Ein Detektor ist damit so aktuell wie seine Beispiele. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "GPT-6.3 Astra: Fehlerrate 7,1 auf 2,2 Prozent. [1]",
+        "Kreatives Schreiben: 48 auf 0,3 Prozent. [1]",
+        "Fehlalarme: 0,014 auf 0,009 Prozent. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Modell arbeitet"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte verweist auf den technischen Bericht zu EditLens und beschreibt die Ausgabe genauer als den Aufbau. Das Modell sagt auf Token-Ebene voraus und teilt den Text in Abschnitte, die es einem von drei Werten zuordnet: menschlich geschrieben, KI-unterstützt oder KI-erzeugt. Die Abschnitte sind vollständig und überlappen nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auf Dokumentebene kommen Anteile je Kennzeichnung, Zählungen der Abschnitte und eine kurze Einordnung. Die Kurzklassifikation ist an Schwellen gebunden: menschlich ab 90 Prozent menschlicher Zeichen, KI ab 80 Prozent erzeugter Zeichen, sonst gemischt. Jeder Abschnitt trägt zusätzlich eine kalibrierte Konfidenz und einen Wert dafür, ob ein Werkzeug zur nachträglichen Vermenschlichung von KI-Text im Spiel war. Die Felder sind dieselben wie in der Vorgängerversion, mit gleicher Bedeutung; die Schnittstelle der Reihe 4 hat sich dafür nicht geändert. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür es gedacht ist und wofür nicht"
+    },
+    {
+      "t": "p",
+      "x": "Gedacht ist der Detektor für erzählende Prosa ab 50 Wörtern in vollständigen Sätzen; längere Stücke liefern mehr Anhaltspunkte. Ausdrücklich außerhalb liegen Code und Auszeichnungssprache, maschinelle Übersetzungen, automatische Transkripte, Inhaltsverzeichnisse, Literaturlisten, Achsenbeschriftungen, mathematische Notation und stark formatierte Texte wie Gedichte oder Rezepte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb heißt das: Kopf- und Fußzeilen, Anweisungen und Beiwerk vor dem Prüfen entfernen, rohen Text oder DOCX statt PDF nehmen, weil die PDF-Auswertung Artefakte erzeugen kann, und PDF-Ergebnisse immer nachkontrollieren. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wird auf einem lizenzierten Korpus menschlicher Dokumente, auf künstlichen Spiegeln dieser Dokumente und auf schwierigen Gegenbeispielen; für 4.2 kamen Erzeugnisse der späten Frontier-Modelle hinzu. Nutzertexte werden laut Karte nie zum Training verwendet. Unterstützt werden 23 Sprachen, darunter Deutsch. Die Liste reicht von Englisch und Spanisch über Arabisch, Chinesisch und Japanisch bis Türkisch, Ungarisch und Vietnamesisch; außerhalb der Liste kann das Modell durch Übertragung arbeiten, belastbare Werte gibt es dafür nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Einsatz bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detektor dieser Bauart sitzt selten allein. Er sitzt in einem Ablauf: Text kommt an, wird geprüft, das Ergebnis landet bei jemandem, der entscheidet. Die Karte beschreibt genau diese Rolle, wenn sie von Konfidenz je Abschnitt und von einer kurzen Einordnung spricht statt von einem Urteil. Wer den Wert als Türöffner für ein Gespräch nutzt, arbeitet mit dem Werkzeug, wie es gebaut ist; wer ihn als Bescheid nutzt, überdehnt es. Ein Detektorwert ist kein Autorschaftsbeweis. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für Verlage und Hochschulen ist der Unterschied praktisch. Eine Redaktion kann Abschnitte mit hoher KI-Wahrscheinlichkeit gezielt nachlesen, statt einen ganzen Beitrag zu verwerfen. Eine Prüfstelle kann Auffälligkeiten sammeln und dann mit dem Autor sprechen. In beiden Fällen bleibt die Entscheidung dort, wo sie hingehört, und der Detektor liefert nur den Anlass. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in den Daten steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte ist eine Selbstdarstellung des Herstellers; unabhängige Nachstellungen der neuen Werte sind nicht belegt. Sie enthält aber einen Abschnitt, der in solchen Dokumenten selten ist: falsche Anschuldigungen könnten Ruf und Psyche schädigen, das Modell habe eine Fehlerrate über null, und man wolle den Umgang mit den Ergebnissen besser erklären. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pangram 4.2: Modellkarte mit Fehlerraten und Änderungsliste",
+      "publisher": "Pangram",
+      "url": "https://www.pangram.com/research/model-card/pangram-4-2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Pangram Labs: Schnittstellenbeschreibung der Erkennung mit Modellselektor",
+      "publisher": "Pangram Labs",
+      "url": "https://docs.pangram.com/api-reference/ai-detection",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Pangram 4: Migrationsleitfaden mit Selektor und Antwortfeldern",
+      "publisher": "Pangram",
+      "url": "https://www.pangram.com/blog/pangram-4-migration-guide",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "architekturen-im-ueberblick",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "ki-dienste-absichern"
+  ]
+}
