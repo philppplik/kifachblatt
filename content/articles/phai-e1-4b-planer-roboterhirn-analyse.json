@@ -1,0 +1,165 @@
+{
+  "slug": "phai-e1-4b-planer-roboterhirn-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Phai-E1: ein 4B-Planer als Roboterhirn",
+  "dek": "Qwen3.5-4B, nachtrainiert auf über 100.000 Roboterbahnen: Phai-E1 zerlegt Aufgaben und ruft Werkzeuge auf. Ein Motorcontroller ist es ausdrücklich nicht.",
+  "published": "2026-12-26T18:50:02+01:00",
+  "modified": "2026-12-26T18:50:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Phai-E1",
+    "PhaiModelLab",
+    "Robotik",
+    "Qwen3.5"
+  ],
+  "key_takeaways": [
+    "Zwei Safetensors-Teile mit 9.125.769.401 Bytes. [2]",
+    "Über 100.000 echte Roboterbahnen für das Nachtraining. [1]",
+    "Apache 2.0 laut Metadaten, Basismodell mit eigenen Bedingungen. [2] [1]"
+  ],
+  "hero": {
+    "alt": "Ein Zirkel aus Messing steht auf einer Fläche, korallenrot grundiert mit grobem Punktraster.",
+    "caption": "Der Zirkel steht für das Zerlegen einer Aufgabe in Schritte.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Phai-E1 ist ein Planer mit 4B Parametern auf Basis von Qwen3.5-4B Instruct. Er zerlegt Aufgaben in Schritte, ruft Werkzeuge auf und plant neu, wenn ein Schritt scheitert. Motoren steuert er nicht. Laut Metadaten stehen die Gewichte unter Apache 2.0, das Basismodell bringt eigene Bedingungen mit."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "Phai-E1 versteht sich als Denk- und Planungsschicht eines Robotersystems. Es nimmt multimodale Eingaben, also Text und Bilder, und gibt strukturierte Werkzeugaufrufe aus. Ein externer Auswerter, etwa ein Bewegungsplaner oder eine Skill-Bibliothek, setzt sie um. Planung und Steuerung sind damit getrennt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter nennt drei Fähigkeiten: mehrstufige Planung, Zerlegung einer Aufgabe in Teilschritte und erneute Planung, wenn der Auswerter einen Fehler oder einen unerwarteten Zustand meldet. Im zweiten Fall überarbeitet das Modell den Plan und gibt neue Werkzeugaufrufe aus. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt eine Stufe: Nachtraining mit überwachten Beispielen auf mehr als 100.000 echten Roboterbahnen aus mehreren Robotertypen und Szenen, ergänzt um Bahnen aus Simulationen. Abgedeckt sind Planung, Aufgabenzerlegung, Werkzeugaufrufe und erneute Planung. Ein Verfahren wie Verstärkungslernen oder eine Ablation nennt die Karte nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Basis ist Qwen3.5-4B in der Instruct-Fassung. Die Plattform führt das Basismodell in den Metadaten und die Sprachen Chinesisch und Englisch. Deutsch steht nicht in der Liste. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Basis Qwen3.5-4B Instruct. [1]",
+        "Sprachen Chinesisch und Englisch. [2]",
+        "Gated: false, 16 Downloads. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt zur Größe: 4B Parameter sind für ein Planungsmodell klein, und der Anbieter wirbt mit geringem Speicherbedarf und Betrieb auf dem Roboter selbst oder an der Kante. Belege für Laufzeit oder Speicherbedarf auf benannter Hardware stehen in den geöffneten Quellen nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt zur Einordnung der Aufgabe: Die Plattform führt das Modell in der Sparte Bild-Text-zu-Text, nicht in einer Sparte für Robotiksteuerung. Das passt zur Beschreibung: Das Modell sieht Bilder und Text und antwortet mit Text, der als Werkzeugaufruf gelesen wird. Die Bewegung entsteht erst in der Schicht darunter. [2] [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Safetensors-Gewichtsdateien mit zusammen 9.078.620.368 Bytes laut Dateiliste, dazu eine Indexdatei, Tokenizer, Chat-Vorlage, Prozessor- und Vorverarbeitungskonfiguration. Außerdem liegen fünf Balkengrafiken der Auswertung und ein Demonstrationsvideo im Repository. Die Metadaten führen als Lizenz Apache 2.0; die Karte verweist zusätzlich auf die Bedingungen des Basismodells. [6] [2] [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es in ein System kommt"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter bindet das Modell an sein eigenes Framework, PhanthyMotus. Die Karte nennt die Agentenschleife, einen MCP-Datenbus und das Skillsystem als Schnittstellen. Wer das Modell außerhalb dieses Rahmens betreibt, muss diese Schicht selbst bauen. Ein gehostetes Angebot mit Preis oder eine eigene Schnittstelle des Anbieters ist in den geöffneten Quellen nicht belegt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist die praktische Frage hinter dem Paket: Die Gewichte sind frei abrufbar, der Nutzen hängt aber an der Umgebung, für die sie gebaut wurden."
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Metadaten zeigen einen Downloadzähler und keinen vorgeschalteten Zugangsantrag. Daraus lässt sich keine Aussage über Qualität oder das Alter der öffentlichen Freischaltung ableiten. ModelScope listet das Modell ebenfalls und nennt den 24. Dezember als Änderungsdatum. [2] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Anbieter selbst einschränkt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt vier Grenzen. Erstens: Planungsschicht, kein Regler, nicht für die direkte Ansteuerung gedacht. Zweitens: auf Planung in der Robotik zugeschnitten, allgemeine Aufgaben können anders ausfallen als beim Basismodell. Drittens: Pläne und Werkzeugaufrufe können Fehler oder unsichere Aktionen enthalten, vor dem Einsatz am echten Roboter empfiehlt der Anbieter eine menschliche Prüfung und eine Sicherheitsrückfallebene. Viertens: Nutzer müssen Recht und Lizenzbedingungen einhalten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der dritte Punkt ist der wichtigste für die Praxis. Ein Planer, der Werkzeugaufrufe ausgibt, verschiebt die Verantwortung für die Ausführung an die nachgelagerte Schicht. Wer die Sicherheit dort nicht prüft, verlässt sich auf ein 4B-Modell."
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Es fehlen Werte zur Laufzeit, zum Speicherbedarf auf benannter Hardware und zur Trefferquote bei der Aufgabenzerlegung. Es fehlt außerdem eine Beschreibung der Trainingsdaten über die Zahl der Bahnen hinaus: keine Angabe zu Robotertypen, Aufgabenverteilung oder Filterung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "PhanthyMotus datiert die Ankündigung auf den 23. Dezember. Die Hugging-Face-Historie dokumentiert am 24. Dezember nach UTC erst die Anlage des Repositorys und dann den Datei-Upload. Wann die Gewichte erstmals öffentlich abrufbar waren, ist daraus nicht ersichtlich. [3] [5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte PhaiModelLab/Phai-E1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/PhaiModelLab/Phai-E1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: PhaiModelLab/Phai-E1 mit Lizenz und Größe",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/PhaiModelLab/Phai-E1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste PhaiModelLab/Phai-E1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/PhaiModelLab/Phai-E1/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ModelScope: Modellseite PhaiModelLab/Phai-E1",
+      "publisher": "ModelScope",
+      "url": "https://modelscope.cn/models/PhaiModelLab/Phai-E1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "PhanthyMotus: Ankündigung zu Phai-E1 vom 23. Dezember",
+      "publisher": "Phanthy Motus",
+      "url": "https://motus.phanthy.com/en/updates",
+      "accessed": "2026-12-26"
+    },
+    {
+      "url": "https://huggingface.co/api/models/PhaiModelLab/Phai-E1/tree/main",
+      "title": "Hugging Face: Dateiliste zu Phai-E1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "inferenz-und-kosten-verstehen",
+    "multimodale-modelle"
+  ]
+}
