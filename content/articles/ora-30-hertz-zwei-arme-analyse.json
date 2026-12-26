@@ -1,0 +1,147 @@
+{
+  "slug": "ora-30-hertz-zwei-arme-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Ora: 30 Hertz Arme aus einem Sprachmodell",
+  "dek": "Ein Robotermodell mit 9 Milliarden Parametern, das Begründung und Bewegung im selben Tokenstrom führt. Eine Million Token Kontext, fünf Codes je Schritt.",
+  "published": "2026-12-26T17:49:09+01:00",
+  "modified": "2026-12-26T17:49:09+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ora",
+    "Robotik",
+    "Sprachmodell",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "9,44 Milliarden Parameter auf Qwen3.5-9B. [3]",
+    "4.098 zusätzliche Token im Wortschatz. [2]",
+    "167 Millisekunden je Schritt bei 30 Hertz. [2]"
+  ],
+  "hero": {
+    "alt": "Zwei abgewetzte Lederarbeitshandschuhe übereinander auf einer Fläche, blau grundiert und gerastert.",
+    "caption": "Die Handschuhe stehen für die zwei Arme, die das Modell zugleich führt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ora ist ein Robotermodell mit 9 Milliarden Parametern, das auf Qwen3.5-9B aufbaut und Sprache sowie Bewegung in einem einzigen Tokenstrom führt. Es steuert zwei Arme mit 30 Hertz und hält dabei ein Kontextfenster von einer Million Token. Die Gewichte stehen unter Apache 2.0 und sind ohne Zugangshürde abrufbar."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "Ora nennt sich selbst ein Echtzeit-Aktionsmodell. Der Kern ist ein Sprachmodell, das nicht nur Text ausgibt, sondern auch Bewegung: Bei jedem Schritt entscheidet das erste erzeugte Token, ob eine Denkrunde beginnt oder ein Aktionsblock von fünf Token folgt. Ein eigener Aktionskopf, ein externer Speicher oder ein Diffusionsverfahren sind nicht nötig. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufbau ist bewusst schlicht gehalten. Zum Wortschatz der Basis kommen 4.096 Aktionscodes und zwei Steuerzeichen, zusammen 4.098 Token. Dazu kommt ein eingefrorener Auswerter mit 12,6 Millionen Parametern, der die fünf Codes in 100 Zahlen übersetzt: für jeden Arm eine Verschiebung, eine Drehung und ein Greifsignal, über fünf Schritte hinweg. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein Schritt abläuft"
+    },
+    {
+      "t": "p",
+      "x": "Alle 167 Millisekunden wird ein neuer Schritt fällig. Das Modell liest dann drei Kamerabilder und den Zustand der Arme, zusammen rund 1.000 Token, und erzeugt fünf Aktionscodes. Diese fünf Codes decken fünf Schritte bei 30 Hertz ab, also ein Sechstel einer Sekunde Bewegung. Weil die Ausgabe so kurz ist, bleibt die Rechenzeit planbar. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "9,44 Milliarden Parameter. [3]",
+        "1 Million Token Kontext. [2]",
+        "Sechs Prüfpunkte in der Familie. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, der die Bewegung ruhig macht: Das Modell sagt nicht die Bewegung ab dem aktuellen Bild voraus, sondern ein Stück voraus. Aus der Beobachtung zum Zeitpunkt t entstehen Ziele für die Bilder t plus 5 bis t plus 9. Damit hat die Berechnung ein volles Fenster von 167 Millisekunden, während der vorige Block noch läuft, und die Blöcke können ohne Überblendung aneinander anschließen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Gedächtnis funktioniert"
+    },
+    {
+      "t": "p",
+      "x": "Eine Million Token in einem Fenster ist für Bilder viel. Das Modell teilt deshalb in zwei Arten von Runden. Anweisungen, Unterbrechungen und jede Denkrunde bleiben dauerhaft im Speicher der vollen Aufmerksamkeit. Gewöhnliche Beobachtungen mit ihren fünf Aktionscodes werden verworfen, sobald der nächste Schritt kommt; sie laufen nur durch den festen Zustand der linearen Aufmerksamkeitsschichten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Basis bringt dafür 24 lineare Schichten und 8 Schichten mit voller Aufmerksamkeit mit. Beim Training wird dieselbe Maske verwendet wie beim Betrieb, damit kein Unterschied zwischen Übung und Einsatz entsteht. Ein durchgehendes Positionsverfahren hält die langen Folgen im nativen Bereich von 262.000 Positionen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detail zur Bewegung: Vor dem Lernen der Codes werden die Werte um die Ruhelage herum normiert und mit einer Kennlinie gestaucht, die kleine Bewegungen feiner auflöst. Der Anbieter nennt dafür eine Verringerung der Drift des ruhenden Arms um den Faktor 4,5. Das klingt nach einem Detail, ist aber der Grund, warum die Arme bei Stillstand ruhig bleiben. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt betrifft die Sprache. Das Modell antwortet in ein bis zwei Sätzen und setzt dabei die genannten Gegenstände direkt in Bildkoordinaten. Es gibt keine Werkzeugaufrufe und keinen erzeugten Code; die Begründung ist Teil desselben Tokenstroms wie die Bewegung. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Womit es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter nennt rund 13.000 Stunden Robotererfahrung in 808.000 Dokumenten. Davon stammen etwa 96 Prozent aus echter beidhändiger Fernsteuerung über fast 2.000 Aufgaben, 3 Prozent aus Simulation und 1 Prozent aus synthetischen Daten. Fehler der Bediener bleiben im Kontext, werden aber beim Lernen der Bewegung ausgeblendet. Dazu kommen allgemeine Sprach- und Bilddaten, damit die Basis ihre Fähigkeiten behält. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Vortraining lief auf 256 Karten des Typs H200 mit Sequenzen von 1,5 Millionen Token. Danach folgten 200 Aktualisierungen mit einer Verstärkungsmethode über 104 Aufgaben, davon 29 aus der Simulationsreihe ABC und 75 aus dem Tischaufbau. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen als eine Datei mit 18,88 Gigabyte; die Plattform zählt 9,44 Milliarden Parameter in halber Genauigkeit. Dazu kommen die Kameraverarbeitung, ein eigener Tokenizer für Aktionen mit 101 Megabyte und Konfigurationsdateien. Vierzehn Dateien, keine Zugangshürde, Apache 2.0. Zum Zeitpunkt der Kontrolle zählt die Plattform 6.153 Downloads und 28 Markierungen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Hinweis zur Einordnung: Die Familie umfasst sechs Prüfpunkte, drei für die Steuerung und drei für einen Vorschlagsbeschleuniger, jeweils in halber, in acht Bit und in vier Bit. Dieses Paket ist die Referenzfassung vor der Quantisierung. [1] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ora: Projektseite und Anleitung auf GitHub",
+      "publisher": "GitHub",
+      "url": "https://github.com/amazon-far/Ora",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora: Projektseite mit Ergebnissen und Methodik",
+      "publisher": "Projektseite",
+      "url": "https://ora-omni.github.io",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Amazon-FAR/Ora-BF16 mit Lizenz und Größe",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Amazon-FAR/Ora-BF16",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste Amazon-FAR/Ora-BF16",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Amazon-FAR/Ora-BF16/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Modellkarte Amazon-FAR/Ora-BF16",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
