@@ -1,0 +1,142 @@
+{
+  "slug": "eta-rl-27b-benchmarks-sim-grenzen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "ETA-RL-27B: 79,27 Prozent in der Simulation",
+  "dek": "1.736 von 2.190 Episoden gelingen im eigenen Prüfstand, auf ungesehenen Aufgaben 190 von 250. Was die Zahlen tragen und wo die Simulation endet.",
+  "published": "2026-12-26T10:47:51+01:00",
+  "modified": "2026-12-26T10:47:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ETA-RL-27B",
+    "Benchmark-Methodik",
+    "Robotik",
+    "Simulation"
+  ],
+  "key_takeaways": [
+    "1.736 von 2.190 Episoden, 79,27 Prozent. [1]",
+    "Ohne eigene Aufgabenkriterien 68,24 statt 79,27 Prozent. [1]",
+    "VLABench ungesehen: 23,89 auf 76,00 Prozent. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Labyrinth aus der Aufsicht, dessen Schatten den gelaufenen Weg nachzeichnet, violett grundiert.",
+    "caption": "Der Schattenweg steht für den simulierten Lauf, der nicht der Realität entspricht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Im eigenen Prüfstand über 438 Aufgaben löst ETA-RL-27B 1.736 von 2.190 Episoden, also 79,27 Prozent. Auf einem ungesehenen Benchmark steigt die Quote von 23,89 auf 76,00 Prozent. Alles läuft in Simulation und in BF16; für echte Roboter sagt das nichts, und die Karte sagt das selbst."
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt einen eigenen Prüfstand aus sechs Simulatoren mit zusammen 438 Aufgaben und 2.190 Episoden. Jede Episode wird von einem deterministischen Prüfer ausgewertet, nicht von einem Menschen. Insgesamt gelingen 1.736 Episoden, das sind 79,27 Prozent. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Verteilung ist aufschlussreich. Am stärksten ist das Modell bei den einfachen Aufgaben aus LIBERO-Standard mit 86,92 Prozent und bei den zwei Varianten von LIBERO-Pro mit 81,25 und 86,00 Prozent. Deutlich darunter liegen die beiden Aufgaben mit zwei Armen und die Küchenszenen: RoboTwin 2.0 kommt auf 66,00 Prozent, RoboCasa auf 60,85 Prozent, RoboSuite auf 74,55 Prozent. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Zuordnung",
+      "x": "Die 190 von 250, die durch die Meldungen gehen, stammen aus einem anderen Test: dem ungesehenen VLABench mit fünf Spuren. Sie sind nicht der Gesamtwert des Prüfstands und nicht mit den 79,27 Prozent zu verrechnen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Ablationen zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Der interessantere Teil steht unter der Ergebnistabelle. Nimmt man die selbst gesetzten Prüfkriterien aus den Aufgaben heraus, steigt der Wert leicht auf 79,73 Prozent, also um 0,46 Prozentpunkte. Der Unterschied ist klein genug, um als Rauschen durchzugehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Deutlich anders sieht es aus, wenn man auf die unveränderten Aufgabenbeschreibungen der Benchmarks zurückgeht, ohne die eigenen Kriterien: Dann fallen die Werte auf 68,24 Prozent. Auf einer Teilmenge, LIBERO-40, bleiben 84,50 Prozent. Der Abstand von gut elf Punkten ist der ehrlichste Satz der Karte, weil er zeigt, wie viel die eigene Aufgabenformulierung trägt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo der Sprung herkommt"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem ungesehenen VLABench steigt die Erfolgsquote von 23,89 Prozent beim Ausgangsmodell auf 76,00 Prozent nach dem Nachtraining. Das ist der stärkste Beleg für einen Lerneffekt, den die Karte liefert, weil hier keine Aufgabe aus dem Training stammt. Die Episodeenzahl ist mit 250 allerdings klein, und die Basislinie stammt vom selben Team. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ob der Sprung an der Nachschulung hängt oder an der Art, wie der Agent seine Werkzeuge benutzt, lässt sich aus der Karte nicht trennen. Beides wurde gleichzeitig verändert: Das Modell hat gelernt, in einem Rahmen mit Werkzeugaufrufen zu arbeiten, und es wurde auf Erfolg in der Simulation nachtrainiert. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "LIBERO-Standard: 86,92 Prozent. [1]",
+        "RoboCasa: 60,85 Prozent. [1]",
+        "RoboTwin 2.0 mit zwei Armen: 66,00 Prozent. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Ein Vergleich mit anderen Robotik-Agenten fehlt in der Karte. Die Tabelle stellt nur Fassungen desselben Modells gegenüber, und die Basislinie auf VLABench stammt aus dem eigenen Haus. Wer wissen will, wo das Modell im Feld steht, findet dafür keine Zahl; die Karte liefert dafür den Aufbau, mit dem sich eine solche Messung nachholen lässt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen nicht zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Alle Werte gelten in BF16 unter dem eigenen Prüfaufbau. Die Karte schreibt selbst, dass sie keine gleiche Leistung auf physischen Robotern versprechen und dass quantisierte Fassungen nicht geprüft wurden. Wer aus 79,27 Prozent einen Roboter im Lager ableitet, überliest den Satz. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Vorbehalt steckt im Aufbau: Die Prüfer sind Teil desselben Systems, das die Aufgaben stellt. Ein Agent, der gelernt hat, diese Prüfer zu erfüllen, kann in einer anderen Umgebung anders handeln. Die Karte nennt als schwierige Fälle lange Ketten mit viel Kontakt und enge Toleranzen, also genau die Aufgaben, bei denen ein Prüfer in der Simulation gnädig sein kann. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein eigener Test zeigen müsste"
+    },
+    {
+      "t": "p",
+      "x": "Wer den Schritt prüfen will, braucht drei Dinge: eine Aufgabe, die nicht aus den sechs Simulatoren stammt, eine Messung mit dem eigenen Roboter und eine Kontrolle, wie oft der Agent einen Schritt wiederholt, ohne voranzukommen. Die Karte liefert dafür die Bausteine, aber keine dieser drei Messungen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb auf eigener Hardware bleibt der Checkpoint mit acht Dateien in BF16 und 262.144 Token Kontext der Ausgangspunkt; das Entwurfsmodell daneben verkürzt nur die Dekodierzeit und ändert die Qualität nicht. Ein eigener Aufruf wurde für diese Analyse nicht gemacht. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B: Modellkarte mit Prüfwerten, Aufbau und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: ETA-RL-27B mit Lizenz, Dateien und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OpenMOSS-Team/ETA-RL-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ETA-RL-27B-DSpine: Entwurfsmodell für spekulatives Dekodieren",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenMOSS/OpenETA: Framework-Repository mit Commit-Verlauf",
+      "publisher": "GitHub",
+      "url": "https://github.com/OpenMOSS/OpenETA",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren"
+  ]
+}

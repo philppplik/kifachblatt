@@ -1,0 +1,158 @@
+{
+  "slug": "eta-rl-27b-roboter-agent-rl-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "ETA-RL-27B: Ein Roboter-Agent mit prüfbaren Belohnungen",
+  "dek": "OpenMOSS trainiert ein 27-Milliarden-Modell mit nachprüfbaren Belohnungen für Robotikaufgaben. Was im Checkpoint steckt und wie der Agent Werkzeuge nutzt.",
+  "published": "2026-12-26T10:49:58+01:00",
+  "modified": "2026-12-26T10:49:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ETA-RL-27B",
+    "Robotik",
+    "RLVR",
+    "OpenMOSS"
+  ],
+  "key_takeaways": [
+    "27 Milliarden Parameter, aus Qwen3.8-27B nachtrainiert. [1]",
+    "Checkpoint als RL-Schritt 436, acht Safetensors-Dateien in BF16. [1]",
+    "Entwurfsmodell DSpine mit 3,8 Gibibyte für schnelleres Dekodieren. [3]"
+  ],
+  "hero": {
+    "alt": "Ein Roboterarm setzt einen Stein auf eine markierte Zielfläche, orange grundiert und gerastert.",
+    "caption": "Der Griff auf die Zielfläche steht für die prüfbare Belohnung im Training.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "ETA-RL-27B ist ein Modell mit 27 Milliarden Parametern für Roboteraufgaben, das OpenMOSS mit nachprüfbaren Belohnungen nachtrainiert hat. Es sieht mehrere Kamerabilder und Gelenkdaten, ruft Werkzeuge über eine MCP-Schnittstelle auf und steht unter Apache 2.0. Der Checkpoint ist RL-Schritt 436; ein Entwurfsmodell für schnelleres Dekodieren liegt daneben."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell ist ein Sprachmodell mit Bildverständnis, das als Agent für Robotikaufgaben gebaut ist. Es nimmt mehrere Kameraansichten, auch mit Tiefenkanal, und die Rohdaten der Gelenke auf, plant mehrstufige Handgriffe und gibt Befehle über eine Schnittstelle aus, die als Clean MCP bezeichnet wird. Ein eigenes Paket für Roboter-Schnittstellen liegt optional daneben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Basis ist Qwen3.8-27B. Der veröffentlichte Stand ist als RL-Schritt 436 bezeichnet, also ein Zwischenstand einer längeren Nachschulung und kein Endmodell. Die Karte nennt ihn den vollständigen, nicht quantisierten Checkpoint in BF16. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "48 Schichten mit linearer und 16 mit voller Aufmerksamkeit. [1]",
+        "Kontext bis 262.144 Token. [1]",
+        "DSpine greift Merkmale aus fünf Schichten ab. [3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Womit trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Der Kern ist bestärkendes Lernen mit nachprüfbaren Belohnungen. Statt einer Bewertung durch Menschen gibt es Prüfer, die eine Episode auswerten und daraus die Belohnung bilden. Die Karte beschreibt Aufgaben aus sechs Simulatoren, in denen Erfolg messbar ist: Objekte an der richtigen Stelle, Türen geöffnet, Griffe ausgeführt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Ansatz ist eine Antwort auf ein bekanntes Problem: Belohnungen aus menschlichem Urteil sind teuer und unzuverlässig, Prüfer in einer Simulation sind reproduzierbar, aber sie belohnen nur, was sie messen können. Die Karte räumt ein, dass die Ergebnisse unter dem eigenen Prüfaufbau gelten und keine gleiche Leistung auf echten Robotern versprechen. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Zuordnung",
+      "x": "Die Karte berichtet eine eigene Auswertung in BF16 mit deterministischen Prüfern über fünf offene Agentenrahmen. Das ist eine Messung des Anbieters am eigenen Prüfstand, keine unabhängige Nachmessung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Agent mit der Umgebung spricht"
+    },
+    {
+      "t": "p",
+      "x": "Der Agent läuft in bestehenden Programmierumgebungen: Die Karte nennt fünf Rahmen, darunter solche mit Namen wie codex und kimi_code. Statt eines eigenen Protokolls nutzt das Modell den Werkzeugaufruf, den diese Rahmen ohnehin anbieten; die Steuerung der Simulation oder des Roboters ist ein Werkzeug wie jedes andere. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist praktisch relevant, weil damit die Umgebung austauschbar bleibt. Wer einen eigenen Roboter anbinden will, schreibt ein Werkzeug und kein neues Modell. Der Preis ist, dass die Qualität der Anbindung davon abhängt, wie gut die Werkzeugbeschreibungen sind. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Checkpoint steckt"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint besteht aus acht Safetensors-Dateien in BF16, dazu Konfiguration, Prozessor, Tokenizer und eine Chat-Vorlage, die für Werkzeugaufrufe mit Bildern gebraucht wird. Die Konfiguration nennt 48 Schichten mit linearer Aufmerksamkeit und 16 mit voller Aufmerksamkeit, bei einer Kontextlänge von 262.144 Token. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt ein Entwurfsmodell für spekulatives Dekodieren. Es hat fünf Schichten mit gleitendem Fenster, ein Blockmaß von 16 und belegt rund 3,8 Gibibyte. Es greift Merkmale aus fünf Schichten des Hauptmodells ab und ist auf genau diesen Schritt abgestimmt; mit einem anderen Checkpoint sinkt die Trefferquote der Vorschläge. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Prüfaufbau ist selbst ein Stück Arbeit: fünf offene Agentenrahmen, in denen das Modell läuft, ein einheitlicher Werkzeugkatalog und Prüfer je Aufgabe. Die Karte betont, dass die Hauptreihe ohne Ausnahmen von der Infrastruktur gerechnet wurde. Das ist der Versuch, einen Vergleichswert herzustellen, den sonst jede Umgebung anders erzeugt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis heißt das: Der Agent ist nicht als fertiges Programm gebaut, sondern als Modell, das in vorhandene Programme passt. Wer ihn ausprobiert, braucht eine dieser Umgebungen, die Werkzeugbeschreibungen für die eigene Simulation und eine klare Definition, wann eine Aufgabe als gelöst gilt. Ohne diese Definition ist der Erfolgswert nicht nachvollziehbar. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Dienst ist nicht belegt, und ein Gewichtedownload ist offen: Der Plattform-Eintrag führt das Repository als nicht gesperrt. Für dieses Paket wurde nichts ausgeführt, weder Modell noch Simulation. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Offen ist auch die Trainingsmenge. Die Karte nennt keine Zahl der Trainingsschritte, keine Datenmischung und keine Rechenzeit; sie beschreibt den Prüfaufbau, nicht das Rezept. Wer den Schritt 436 einordnen will, muss das Framework lesen: Der jüngste Commit im Repository stammt vom 25. Dezember, ein eigener Release ist dort nicht ausgewiesen. [1] [4] [5] [6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B: Modellkarte mit Prüfwerten, Aufbau und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: ETA-RL-27B mit Lizenz, Dateien und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/OpenMOSS-Team/ETA-RL-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ETA-RL-27B-DSpine: Entwurfsmodell für spekulatives Dekodieren",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenMOSS/OpenETA: Framework-Repository",
+      "publisher": "GitHub",
+      "url": "https://github.com/OpenMOSS/OpenETA",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "GitHub API: Commit-Verlauf des Repositories OpenETA",
+      "publisher": "GitHub",
+      "url": "https://api.github.com/repos/OpenMOSS/OpenETA/commits?per_page=3",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "GitHub: Releases des Repositories OpenETA",
+      "publisher": "GitHub",
+      "url": "https://github.com/OpenMOSS/OpenETA/releases",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "inferenz-server-betrieb"
+  ]
+}
