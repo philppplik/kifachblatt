@@ -1,0 +1,162 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-26",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-26T06:56:57+01:00",
+  "modified": "2026-12-26T06:56:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Fernerkundung",
+    "Robotik",
+    "Audio"
+  ],
+  "sources": [
+    {
+      "title": "VegBench: Evaluating the Ecological Resolution of Geospatial Models with Expert Field Surveys",
+      "publisher": "arXiv; Gillespie, Sierra, Valencia, Wang und Beery",
+      "url": "https://arxiv.org/html/2612.40122v1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Fast Touch Processing via Tactile Token Pruning",
+      "publisher": "arXiv; TU Dresden",
+      "url": "https://arxiv.org/html/2612.40345v1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Human vs. AI: Do Automated Audio Aesthetic Scores By Meta Audiobox Overlap with Human Perceived Music Complexity? A Study of Popular Drum Patterns",
+      "publisher": "arXiv; Polish Academy of Sciences",
+      "url": "https://arxiv.org/pdf/2612.41032v1",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "key_takeaways": [
+    "Auf kalifornischen Kontrollflächen mit kartiertem Expertentyp liegt der hierarchische Trefferwert veröffentlichter Vegetationskarten laut VegBench-Preprint 36,1 Prozent über dem von OlmoEarth. [1] Bei diesem Maß gibt es auch dann Teilpunkte, wenn nur eine gröbere Vegetationsklasse stimmt. [1]",
+    "Auf einem Jetson AGX Xavier war die Vorhersage mit einem für Tactile Token Pruning trainierten ViT-L laut Preprint im Mittel über vier Tastaufgaben um den Faktor 3,51 schneller als mit einem ViT-L ohne Kürzung. [2] Gemessen wurde mit einzelnen Eingaben und FP32. [2]",
+    "Bei 40 Schlagzeugmustern in der WAV-Fassung korrelierte der Audiobox-Wert für Produktionskomplexität laut Preprint mit den früher erhobenen Hörerurteilen zur Rhythmuskomplexität mit einem Spearman-Wert von 0,29. [3] Der Zusammenhang war statistisch nicht signifikant (p = 0,072). [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 26. Dezember 2026, 06:47 Uhr MEZ. Drei Preprints prüfen, wie fein Modelle Vegetation unterscheiden, welche Teile eines Tastbilds ein Modell braucht und wie ein Audiowert zu Hörerurteilen passt."
+    },
+    {
+      "t": "h2",
+      "x": "VegBench: Grobe Vegetationsklassen sind leichter zu erkennen"
+    },
+    {
+      "t": "callout",
+      "title": "Fachkarten und OlmoEarth auf denselben Kontrollflächen",
+      "x": "Auf kalifornischen Kontrollflächen mit kartiertem Expertentyp liegt der hierarchische Trefferwert veröffentlichter Vegetationskarten laut VegBench-Preprint 36,1 Prozent über dem von OlmoEarth. [1] Bei diesem Maß gibt es auch dann Teilpunkte, wenn nur eine gröbere Vegetationsklasse stimmt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team vereinheitlichte 43.227 Gelände-Erhebungen aus Kalifornien von 1978 bis 2023 und erfasste 359 sogenannte Allianzen, also Gruppen verwandter Pflanzengemeinschaften. [1] VegBench prüft bis zu acht Ebenen, von breiten Klassen bis zu einzelnen Pflanzengesellschaften. [1] Die Trefferquoten sanken bei feineren Klassen in allen getesteten Modellgruppen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team trainierte für die getesteten Basismodelle einen Klassifikator auf ihren unveränderten Merkmalsvektoren. [1] Bei feinen Klassen lagen einige Modelle mit Satellitenbildern mittlerer Auflösung nahe an einfachen Vergleichsverfahren mit Standort- und Umweltdaten. [1] Beim Vergleich mit publizierten Fachkarten können Kontrollaufnahmen auch in nachträgliche Kartenkorrekturen eingeflossen sein. [1] Für ein Projekt mit dokumentiertem Kartenentwurf lag bereits die unkorrigierte Karte vor den Modellen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Untersucht wurde natürliche Vegetation innerhalb kalifornischer Kartierungsprojekte, keine Übertragung auf weit entfernte Regionen. [1] Die Erhebungen waren keine gleichmäßige Zufallsstichprobe des Bundesstaats. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Tastbilder: Wie ein Modell Bildfelder zusammenfasst"
+    },
+    {
+      "t": "callout",
+      "title": "Laufzeitvergleich mit und ohne Token-Kürzung",
+      "x": "Auf einem Jetson AGX Xavier war die Vorhersage mit einem für Tactile Token Pruning trainierten ViT-L laut Preprint im Mittel über vier Tastaufgaben um den Faktor 3,51 schneller als mit einem ViT-L ohne Kürzung. [2] Gemessen wurde mit einzelnen Eingaben und FP32. [2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Tastbilder: Laufzeitgewinn je Aufgabe",
+      "labels": [
+        "Objekt erkennen",
+        "Greiferfolg vorhersagen",
+        "Kraft schätzen",
+        "Position schätzen"
+      ],
+      "series": [
+        {
+          "name": "Laufzeitverhältnis",
+          "values": [
+            3.17,
+            2.84,
+            3.61,
+            4.44
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 5,
+      "unit": "-fach",
+      "alt": "Laufzeitverhältnis ohne zu mit Kürzung beim ViT-L: 3,17 für Objekterkennung, 2,84 für Greiferfolg, 3,61 für Kraftschätzung und 4,44 für Positionsschätzung.",
+      "caption": "Eigene Grafik nach Tabelle II. ViT-L auf Jetson AGX Xavier, einzelne Eingaben, FP32, Kürzung bereits im Training. Dargestellt ist die Laufzeit ohne Kürzung geteilt durch die Laufzeit mit Kürzung, keine Vorhersagegüte. [2]",
+      "source": "Haufe, Mayr und Calandra, Tabelle II"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem optischen Tastsensor verformt Druck eine elastische Oberfläche; die Kamera hält die Verformung als Bild fest. [2] Das Dresdner Team verglich jedes Tastbild mit einem Referenzbild ohne Kontakt und bestimmte pro Eingabe eine Schwelle für die Bildänderung. [2] Stark veränderte Felder bleiben einzeln erhalten, schwach veränderte werden vor dem ersten Transformer-Block zu einem gemeinsamen Hintergrund-Token gemittelt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ohne manuelle Anpassung der Schwelle blieben je nach Aufgabe im Mittel rund 12 bis 27 Prozent der Bildfelder einzeln erhalten. [2] Ob sich der Zeitgewinn ohne Güteverlust erzielen ließ, hing von der Aufgabe ab: Bei der Vorhersage des Greiferfolgs stieg die mittlere Trefferquote, bei Kraft- und Positionsschätzung hatte der ungekürzte ViT-L den niedrigsten Fehler. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem ViT-Small verschlechterten sich die Ergebnisse für alle vier Aufgaben, wenn das Team erst beim Test kürzte statt schon beim Training. [2] Anderes Licht kann Änderungen vortäuschen; bei mehreren Eingaben pro Stapel verringert das Auffüllen der unterschiedlich langen Folgen den Vorteil. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Audiobox: Schlagzahl und gefühlte Rhythmuskomplexität"
+    },
+    {
+      "t": "callout",
+      "title": "Vergleich mit Hörerurteilen zu 40 Schlagzeugmustern",
+      "x": "Bei 40 Schlagzeugmustern in der WAV-Fassung korrelierte der Audiobox-Wert für Produktionskomplexität laut Preprint mit den früher erhobenen Hörerurteilen zur Rhythmuskomplexität mit einem Spearman-Wert von 0,29. [3] Der Zusammenhang war statistisch nicht signifikant (p = 0,072). [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Autor der Polish Academy of Sciences prüfte rekonstruierte Pop-Rhythmen, die mit denselben Schlagzeugklängen abgespielt wurden. [3] Die Vergleichsurteile stammen aus einem früheren Hörversuch mit 220 Personen. [3] Im neuen Preprint bewertet die veröffentlichte Audiobox-Version dieselben Muster ohne Nachtraining. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Anzahl der Schlagereignisse korrelierte sowohl mit dem Audiobox-Wert für Produktionskomplexität (0,59) als auch mit dem Hörerurteil (0,62). [3] Bei den Hörerurteilen lag der Zusammenhang mit einem Maß für Synkopen höher (0,76): Es erfasst Schläge an metrisch schwachen Stellen, auf die eine Pause an einer stärkeren Stelle folgt. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Ergebnis schließt eine moderate Übereinstimmung nicht aus. [3] Der Test deckt einen kleinen Ausschnitt westlicher Popmusik ab; die Zahl der Schläge wurde im Versuch nicht konstant gehalten, während sich nur die Synkopierung änderte. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was bedeutet hierarchische Genauigkeit bei VegBench?",
+      "a": "Auch eine Zuordnung zu einer richtigen, aber zu groben Vegetationsklasse zählt teilweise. Die volle Punktzahl gibt es für die richtige Allianz. [1]"
+    },
+    {
+      "q": "Lässt sich die Kürzung ohne Training nachrüsten?",
+      "a": "Im getesteten ViT-Small verschlechterten sich die Ergebnisse bei allen vier Aufgaben gegenüber Modellen, die schon mit Kürzung trainiert worden waren. [2]"
+    },
+    {
+      "q": "Misst Audiobox dasselbe wie der Hörversuch?",
+      "a": "Für die 40 Muster fand der Preprint keinen statistisch gesicherten Zusammenhang zwischen dem getesteten Audiobox-Wert und den Hörerurteilen. Ein moderater Zusammenhang bleibt mit den Daten vereinbar. [3]"
+    }
+  ],
+  "title": "Forschung: Pflanzenkarten, Tastbilder und Rhythmus",
+  "dek": "VegBench misst ökologische Detailtreue, ein Robotiktest bündelt Teile von Tastbildern, ein Akustikvergleich stellt Audiobox neben Hörerurteile.",
+  "related": [
+    "news-ueberblick-abend-2026-12-25",
+    "news-ueberblick-mittag-2026-12-24"
+  ],
+  "hero": {
+    "alt": "Eine elfenbeinfarbene quadratische Platte mit einer dunklen ovalen Vertiefung vor orangefarbenem Grund.",
+    "caption": "Die Vertiefung steht für die Stelle, an der sich das Bild eines optischen Tastsensors bei Kontakt verändert.",
+    "ai_generated": true
+  }
+}
