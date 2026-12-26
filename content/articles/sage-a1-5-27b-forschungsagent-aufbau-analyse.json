@@ -1,0 +1,135 @@
+{
+  "slug": "sage-a1-5-27b-forschungsagent-aufbau-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Sage-A1.5-27B: Ein 27B-Agent für Forschung",
+  "dek": "Ein dichtes Modell aus Shanghai, das Fragen in Teilaufgaben zerlegt, Ergebnisse prüft und Werkzeuge nutzt. Was im Aufbau steckt und was der Betrieb braucht",
+  "published": "2026-12-26T05:46:05+01:00",
+  "modified": "2026-12-26T05:46:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-A1.5",
+    "Shanghai AI Lab",
+    "Agenten",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "27 Milliarden Parameter, dicht, Apache 2.0. [1] [2]",
+    "262.144 Token nativ, 524.288 mit Skalierung. [1]",
+    "Selbstprüfung landet im Denkfeld, nicht im Text. [1]"
+  ],
+  "hero": {
+    "alt": "Ein einzelner Zirkel aus Messing vor goldgelbem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Der Zirkel steht für eine Untersuchung, die Schritt für Schritt abgesteckt wird.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Sage-A1.5-27B ist ein dichtes Modell mit 27 Milliarden Parametern aus dem Shanghai AI Laboratory, gebaut für Forschungsaufgaben mit mehreren Schritten: Recherche, Analyse, Prüfung. Es baut auf Qwen3.8-27B und dem Vorgänger Sage-A1.5 auf und teilt eine Forschungsfrage selbst in Teilaufgaben, die Unteragenten bearbeiten. Die Gewichte stehen unter Apache 2.0. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell tut"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt drei Fähigkeiten, die zusammen den Reiz ausmachen. Die erste ist die Aufteilung: Das Modell zerlegt eine Frage in unabhängige Aufgaben und gibt sie an Unteragenten, die jeweils ein eigenes Kontextfenster haben. Die zweite ist die Prüfung: Im selben Zug soll es den eigenen Fortschritt gegen die Belege abgleichen und den Plan ändern, wenn Ergebnisse einander widersprechen. Die dritte ist der Werkzeuggebrauch über Funktionen, die man selbst bereitstellt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Selbstbericht landet nicht in der Antwort, sondern im Denkfeld. Wer den Ablauf auswertet, muss deshalb beide Felder lesen, sonst fehlt die Begründung. Das ist eine praktische Einzelheit mit Folgen für jede Pipeline, die nur den sichtbaren Text speichert. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Dicht, kein Mischungsexpertennetz. [1]",
+        "Bild-Text-Eingabe, Sprachausgabe. [1] [2]",
+        "Elf Hauptdateien plus Bild- und MTP-Dateien. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie es technisch aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Plattform zählt 28 Milliarden Parameter in BF16, die Karte spricht von 27 Milliarden und nennt es dicht, also ohne Mischungsexperten. Der Modelltyp ist als Bild-Text-Eingabe mit Sprachausgabe geführt, die Architekturkennung verweist auf die Qwen-3.5-Familie. Elf Hauptdateien plus getrennte Dateien für Bildverarbeitung und Mehrfachtoken-Vorhersage liegen im Archiv. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Kontext beträgt nativ 262.144 Token. Wer mehr braucht, kann ihn mit einer Skalierung der Positionskodierung auf 524.288 verdoppeln; die Karte zeigt dafür fertige Startbefehle für beide Laufzeiten. Das ist eine Betriebsoption und keine Eigenschaft, die von selbst gilt: Sie verlangt einen Schalter und ein anderes Rotationsverhalten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb sind zwei Wege beschrieben, SGLang und vLLM, jeweils mit spekulativer Dekodierung über die eigene Mehrfachtoken-Vorhersage und mit Vorgaben für die Auswertung von Denk- und Werkzeugausgabe. Empfohlen werden Temperatur 1,0, Top-p 0,95 und Top-k 20. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man die Unteragenten ansteuert"
+    },
+    {
+      "t": "p",
+      "x": "Die Aufteilung läuft nicht von selbst. Das Modell schlägt Aufgaben vor, ausgeführt werden sie von einem Gerüst, das die Unteragenten startet und ihre Ergebnisse zurückgibt. Die Karte verweist auf ein eigenes Bewertungsverzeichnis mit Skripten und Aufgabendefinitionen, in dem genau dieser Ablauf steckt. Wer das Modell ohne ein solches Gerüst betreibt, bekommt einen einzelnen Assistenten mit Werkzeugen, aber keine parallele Untersuchung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Praktisch heißt das: Der Nutzen liegt weniger im Modell allein als in der Verbindung aus Modell und Gerüst. Zwei Teams mit demselben Modell und verschiedenen Gerüsten können sehr unterschiedliche Ergebnisse bekommen. Wer die Fähigkeit einkauft, sollte deshalb fragen, welches Gerüst gemeint ist. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was es von den Vorgängern unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Die Abgrenzung zur Familie ist wichtig, weil der Name in die Irre führt. Sage-Decision-1.5 und Sage-NCP sind eigene Modelle; dieses hier ist ein Forschungsagent auf Basis von Qwen3.8-27B, der die Technik des Vorgängers Sage-A1.5 weiterführt. Die Karte nennt das nicht als Neuheit, sondern als Grundlage, und genau so sollte man es lesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Betrieb verlangt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Fenster von 262.144 Token ist keine Kleinigkeit für den Speicher. Die Startbefehle der Karte setzen deshalb einen quantisierten Zwischenspeicher, eine feste Speicherquote und eine Aufteilung des Vorabrechnens in Blöcke. Die spekulative Dekodierung über die Mehrfachtoken-Vorhersage ist Teil des empfohlenen Aufbaus, nicht ein Zusatz für Sparfüchse. Wie sich die Abschaltung auf Speicher und Durchsatz auswirkt, wurde hier nicht gemessen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Verdopplung auf 524.288 Token kommt ein zweiter Satz Schalter hinzu, darunter ein eigenes Rotationsverfahren mit Faktor zwei. Die Karte gibt die Befehle vollständig an, was den Einstieg erleichtert und zugleich zeigt, wie viele Stellschrauben daran hängen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte dokumentiert den Eigenbetrieb. Ein gehosteter Anbieterzugang ist in den geprüften Quellen nicht belegt. Ein genauer Freischaltzeitpunkt lässt sich nicht belegen: Das Archiv wurde am 22. Dezember um 03:58 UTC angelegt, die Web-Historie zeigt den ersten Upload unter dem 21. Dezember, die Commit-API datiert ihn auf den 22. Dezember um 03:59 UTC. Keines dieser Felder belegt einen öffentlichen Freischaltzeitpunkt. Ein eigener Aufruf wurde für diese Analyse nicht gemacht. [1] [2] [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-A1.5-27B: Modellkarte mit Fähigkeiten, Messwerten und Betrieb",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/InternScience/Sage-A1.5-27B",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Sage-A1.5-27B mit Lizenzfeld und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/InternScience/Sage-A1.5-27B",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-A1.5-27B: Commit-Verlauf des Gewichtsarchivs",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/InternScience/Sage-A1.5-27B/commits/main",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "architekturen-im-ueberblick",
+    "inferenz-server-betrieb"
+  ]
+}
