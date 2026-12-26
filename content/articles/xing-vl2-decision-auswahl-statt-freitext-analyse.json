@@ -1,0 +1,131 @@
+{
+  "slug": "xing-vl2-decision-auswahl-statt-freitext-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Xing-VL2.0-Decision: Auswahl statt Freitext",
+  "dek": "Ein Modell, das aus bis zu 255 vorgegebenen Antworten eine auswählt und keine Texte schreibt. Wie der Auswerter arbeitet und wo die Grenzen liegen.",
+  "published": "2026-12-26T12:53:31+01:00",
+  "modified": "2026-12-26T12:53:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing-VL2.0-Decision",
+    "China Telecom",
+    "Bildklassifikation",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "Bis zu 255 Antworten, Rueckgabe mit Wert je Option. [1]",
+    "26,1 Milliarden Parameter auf Qwen3.8-27B. [2]",
+    "Keine Texte, keine Koordinaten, keine Rahmen. [1]"
+  ],
+  "hero": {
+    "alt": "Ein schwerer Hebelschalter auf einer Metallplatte, blau grundiert mit schablonenartiger Textur.",
+    "caption": "Der Schalter steht fuer die Entscheidung zwischen vorgegebenen Moeglichkeiten.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Xing-VL2.0-Decision ist kein Modell, das Texte schreibt. Es bekommt ein bis vier Bilder, eine Frage und eine Liste von Antwortmöglichkeiten und gibt die gewählte Möglichkeit mit einer Wahrscheinlichkeit für jede Option zurück. Das Paket hat 26,1 Milliarden Parameter und steht unter Apache 2.0. Ein Text, Koordinaten oder Rahmen liefert es nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell tut"
+    },
+    {
+      "t": "p",
+      "x": "Die Aufgabe ist eine Auswahl, keine Formulierung. Die Karte beschreibt den Ablauf so: Bilder, Frage, optionale Zusatzangaben, dann eine Liste mit bis zu 255 Möglichkeiten. Zurück kommen der Code der gewählten Antwort, ihr Text und ein Wert je Möglichkeit. Die Codes folgen einer Konfigurationsdatei, beginnen bei A und laufen nach Z alphabetisch weiter. Bei nur einer Möglichkeit ist der Wert immer eins. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Damit ist das Modell für Prüfungen gebaut, bei denen die Antwort schon feststeht und nur die Zuordnung fehlt: Welches Fahrzeug steht vorn, ist die Tür offen, welche Kategorie trifft zu. Die Karte sagt ausdrücklich, dass keine freie Erzeugung, keine Koordinaten und keine Rahmen möglich sind. Wer Boxen braucht, ist hier falsch. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Auswerter funktioniert"
+    },
+    {
+      "t": "p",
+      "x": "Aufbauend auf Qwen3.8-27B in halber Genauigkeit, arbeitet das Modell mit voller Aufmerksamkeit in beide Richtungen und einer eigenen wiederkehrenden Schicht. Statt eines Sprachkopfs sitzt am Ende eine lineare Ausgabe mit 255 Plätzen; für eine Frage mit drei Möglichkeiten werden die ersten drei Werte gelesen. Der Zustand wird aus dem letzten Token gebildet, nicht Satz für Satz fortgeschrieben. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Bis zu 255 Antworten. [1]",
+        "26,1 Milliarden Parameter. [2]",
+        "Nur Auswahl, kein Freitext. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Das Eingabebudget liegt bei 32.768 Token und bis zu 1.638.400 Bildpunkten je Bild. Zwei Ebenenbereiche, die Ebenen 24 bis 35 und 36 bis 47, werden mit einem Gewicht von 0,25 gemischt. Die Entscheidung läuft über eine Temperatur von 0,902 und eine Zusammenführung der Werte aus mehreren Durchgängen. Diese Angaben stehen so in der Karte; wer das Modell nachbaut, muss sie übernehmen, weil ein üblicher Erzeugungsablauf die Ausgabe nicht reproduziert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Bildvorbereitung macht"
+    },
+    {
+      "t": "p",
+      "x": "Vor der Entscheidung läuft eine Texterkennung über die Bilder: ein kleines Modell aus der Paddle-Reihe mit einer Kantenlänge von 960 Bildpunkten, einer Mindestkonfidenz von 0,30 und bis zu 1.024 erkannten Token. Die Erkennung ist Teil des Pakets, nicht eine Zutat des Nutzers. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt eine Prüfregel. Liegt der beste Wert unter 0,85, kann das Modell das Bild gespiegelt, unscharf oder in höherer Auflösung erneut vorlegen, die Reihenfolge der Möglichkeiten umdrehen oder die Bildwerte gegen reine Textwerte stellen. Ein Feld in der Antwort zählt diese Durchgänge. Bei Bildpaaren aus einer bewegten Kamera entfällt die Erkennung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen in elf Teilen, dazu ein eigener Auslesekopf mit 2,6 Megabyte, die Konfiguration der Antwortcodes, die Texterkennung, das Prüfwerkzeug und eine Prüfsummendatei. Achtundvierzig Dateien, keine Zugangshürde, Apache 2.0. Die Plattform bestätigt Lizenz und Parameterzahl und zählt zum Zeitpunkt der Kontrolle 46 Downloads. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Versionsliste zeigt drei Schritte am 15. Dezember: die Anlage, die Freigabe der Gewichte und am selben Tag eine Erweiterung auf bis zu 255 Antwortcodes samt Dokumentation des Prüfablaufs. Eine eigene Ankündigung mit Minute gab es nicht. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb nennt die Karte zwei Bedingungen. Pro Grafik wird ein Arbeiter gefahren, nicht mehrere; während einer Anfrage ersetzt das Paket zwei Funktionen der Transformers-Bibliothek für Faltung und Drehlage. Andere Arbeiten mit dieser Bibliothek gehören deshalb in einen eigenen Prozess. Wer das Modell in eine bestehende Umgebung stellt, muss diese Trennung einhalten, sonst stören sich die Läufe. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein weiterer Punkt betrifft die Reihenfolge der Möglichkeiten. Die Prüfregel kann sie umdrehen und beide Ergebnisse vergleichen; damit lässt sich erkennen, ob das Modell eher die erste Möglichkeit wählt. Ein solcher Vorzug ist bei Auswahlmodellen üblich und wird hier nicht als Kennzahl berichtet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Name verschweigt"
+    },
+    {
+      "t": "p",
+      "x": "Der Zusatz im Namen ist ein Datum, der 15. Dezember. Das Modell ist damit kein Start dieser Woche, sondern ein nachgeholter Fund. Für die Einordnung ist das wichtig, weil die Zahlen in der Zwischenzeit nicht von Dritten geprüft wurden. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte Xing-VL2.0-Decision-20261215",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Xing-VL2.0-Decision-20261215 mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste Xing-VL2.0-Decision-20261215",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing-VL2.0-Decision-20261215/commits/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen",
+    "llm-quantisierung-verfahren-grundlagen"
+  ]
+}

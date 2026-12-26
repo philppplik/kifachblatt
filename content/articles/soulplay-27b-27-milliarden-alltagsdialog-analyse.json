@@ -1,0 +1,141 @@
+{
+  "slug": "soulplay-27b-27-milliarden-alltagsdialog-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "SoulPlay-27B: 27 Milliarden für den Alltagsdialog",
+  "dek": "Ein zweisprachiges Dialogmodell auf Qwen3.8-27B, laut Anbieter auf MetaX-C550-Karten trainiert. Was im Paket steckt und was die Lizenz erlaubt.",
+  "published": "2026-12-26T12:53:31+01:00",
+  "modified": "2026-12-26T12:53:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SoulPlay-27B",
+    "TensorPlay",
+    "Sprachmodell",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "27,8 Milliarden Parameter, Apache 2.0, ohne Zugangshuerde. [2]",
+    "18 Teile mit 51,75 Gigabyte in halber Genauigkeit. [1]",
+    "Quantisierungen ab 15,84 Gigabyte fuer eine Karte. [1]"
+  ],
+  "hero": {
+    "alt": "Ein altes Waehldtelefon aus Bakelit steht auf einer Tischflaeche, goldgelb grundiert und grob gerastert.",
+    "caption": "Das Telefon steht fuer das Alltagsgespraech, auf das dieses Modell zugeschnitten ist.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SoulPlay-27B ist ein offenes Sprachmodell mit 27,8 Milliarden Parametern für den Alltagsdialog auf Chinesisch und Englisch. Es baut auf Qwen3.8-27B auf, wurde laut Anbieter auf MetaX-C550-Grafikkarten trainiert und steht unter Apache 2.0. Die Gewichte liegen ohne Zugangshürde bereit, samt Quantisierungen für eine einzelne Grafikkarte mit 24 Gigabyte."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "TensorPlay hat SoulPlay-27B am 26. Dezember veröffentlicht. Der Anbieter beschreibt es als zweisprachiges Dialogmodell für Chinesisch und Englisch, das aus Qwen3.8-27B hervorgegangen ist und gemeinsam mit dem eigenen Ökosystem aus Trainings-, Inferenz- und Lernwerkzeugen entstanden ist. Trainiert wurde nach Anbieterangabe durchgängig auf Grafikkarten des Typs MetaX C550. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Schwerpunkt liegt auf dem Ton, nicht auf Aufgaben. Die Modellkarte verspricht knappe Antworten in der ersten Person, ohne mehrseitige Belehrungen, ohne Vorlagen und ohne ungefragte Formatierung. Dazu kommen laut Karte erkennbare Grenzen in belastenden Gesprächen und Verweise auf Fachstellen. Wer ein Modell für Programmierung, Beweise oder Werkzeugketten sucht, ist hier falsch adressiert; der Anbieter schreibt das selbst in die Grenzen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist ein Punkt, der in der Ankündigung nur nebenbei steht: Das Modell behält laut Karte die Bildfähigkeit seiner Basis. Es ist damit kein reines Textmodell, auch wenn die Beispiele im Beitrag nur Text sind. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen in halber Genauigkeit als achtzehn Safetensors-Teile mit zusammen 51,75 Gigabyte; die Plattform zählt 27,8 Milliarden Parameter. Daneben gibt es eine Fassung mit vier Bit pro Gewicht, die als einzelne Datei 18,12 Gigabyte belegt und auf eine Karte mit 24 Gigabyte passt. [4] Für den lokalen Betrieb mit llama.cpp oder Ollama sind vier Quantisierungen hinterlegt, von Q4_K_M mit 15,84 Gigabyte bis Q8_0 mit 27,05 Gigabyte. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Zu jeder Quantisierung nennt der Anbieter Bits pro Gewicht und eine Speicherempfehlung, für Q4_K_M etwa 24 Gigabyte Grafikspeicher oder 32 Gigabyte gemeinsamen Speicher. Das ist der praktische Teil des Pakets: Die Angaben erlauben eine Entscheidung vor dem Download, nicht erst nach dem ersten Speicherfehler. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "27,8 Milliarden Parameter, Apache 2.0. [2]",
+        "51,75 Gigabyte in halber Genauigkeit. [1]",
+        "Q4_K_M mit 15,84 Gigabyte. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Der Beitrag nennt außerdem empfohlene Werte für die Texterzeugung: Temperatur 0,7, top_p 0,9, top_k 20, Wiederholungssperre 1,05 und ein Kontextfenster von 8.192 Token. Diese Werte stehen im GGUF-Repository auch als fertige Konfigurationsdatei für Ollama, zusammen mit Prüfsummen für alle vier Dateien. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es sich betreiben lässt"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter führt drei Wege vor: den eigenen Server mit OpenAI-kompatibler Schnittstelle, den lokalen Betrieb über Ollama oder llama.cpp und den Dienst über vLLM mit dem Qwen3-Auswerter für Denkschritte. Ein Standard für die Denktiefe ist auf mittel gesetzt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die achtzehn Teile der vollen Fassung lassen sich einzeln laden. Wer über eine langsame Leitung lädt, kann mit einer Quantisierung anfangen und die volle Fassung später nachziehen; die Prüfsummen gelten je Datei. Für den Bildpfad liegt im Quantisierungs-Repository zusätzlich ein eigener Projektor mit 884,6 Megabyte, ohne den die Bildfähigkeit der Basis nicht nutzbar ist. [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt fehlt in allen drei Wegen: eine gehostete Schnittstelle mit Preis. Der Anbieter verweist auf ein eigenes Portal und eine Integration in seine Chat-Plattform, die laut Beitrag noch läuft. Wer das Modell nutzen will, betreibt es selbst. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein vierter Punkt betrifft die Herkunft. Das Modell ist eine Feinabstimmung, keine Eigenentwicklung: Basis, Aufbau und Tokenizer kommen von Qwen. Was TensorPlay beigesteuert hat, sind nach eigenen Angaben die Daten und der Trainingslauf auf fremder Hardware. Wer die Qualität einordnen will, muss deshalb auch die Basis kennen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Lizenz erlaubt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter Apache 2.0, ohne Zugangshürde und ohne Zustimmungsformular; die Plattform bestätigt beides. Damit ist die kommerzielle Nutzung grundsätzlich offen, solange die Bedingungen der Lizenz eingehalten werden. Die Basis Qwen3.8-27B bringt ihre eigenen Bedingungen mit, die für abgeleitete Gewichte weiter gelten können. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Praktisch ist die Lizenz der Grund, warum das Modell überhaupt prüfbar ist: Ohne Zugangshürde und ohne Zustimmungsformular lässt sich das Paket laden und messen, ohne vorher eine Anfrage zu stellen. Genau das fehlt bei den meisten Modellen dieses Jahrs, die zwar offen genannt werden, aber erst nach einem Formular liefern. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vorbehalt bleibt inhaltlich: Ein Dialogmodell, das in belastenden Gesprächen auf Fachstellen verweist, ersetzt keine solche Stelle. Der Anbieter schreibt diesen Satz selbst in die Karte, und er gehört in jede Bewertung dieses Modells. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TensorPlay: Ankündigung zu SoulPlay-27B vom 26. Dezember",
+      "publisher": "TensorPlay",
+      "url": "https://www.tensorplay.cn/blog/posts/soulplay-27b-release/",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: AATensorPlay/SoulPlay-27B mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/AATensorPlay/SoulPlay-27B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: AATensorPlay/SoulPlay-27B-GGUF mit Quantisierungen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/AATensorPlay/SoulPlay-27B-GGUF",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Modellkarte AATensorPlay/SoulPlay-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/AATensorPlay/SoulPlay-27B",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "llm-quantisierung-verfahren-grundlagen",
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen"
+  ]
+}

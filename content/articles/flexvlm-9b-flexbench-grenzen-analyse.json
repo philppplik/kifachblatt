@@ -1,0 +1,141 @@
+{
+  "slug": "flexvlm-9b-flexbench-grenzen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "FlexVLM-9B: 75,35 Prozent im eigenen Hauptsplit",
+  "dek": "Im Trainingsbereich lenkt das Modell in drei von vier Fällen richtig um, außerhalb in jedem fünften. Was die Werte trennt und welche Messgrößen fehlen.",
+  "published": "2026-12-26T12:53:31+01:00",
+  "modified": "2026-12-26T12:53:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FlexVLM-9B",
+    "FlexBench",
+    "Benchmark-Methodik",
+    "Videoverstaendnis"
+  ],
+  "key_takeaways": [
+    "75,35 Prozent Umlenken im Trainingsbereich. [1]",
+    "21,56 Prozent ausserhalb des Trainings. [1]",
+    "Keine Latenz, kein Speicherbedarf, kein Vergleich. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Projektorobjektiv steht auf einer Flaeche, orange grundiert mit weichem Rand im Druck.",
+    "caption": "Die Linse steht fuer den Blick auf bewegte Bilder, den das Modell auswertet.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Der Anbieter misst FlexVLM-9B auf seinem eigenen Vergleich FlexBench. Im Hauptsplit lenkt das Modell in 75,35 Prozent der Fälle um, im zweiten Split in 21,56 Prozent. Beide Zahlen stammen vom Hersteller, eine unabhängige Nachprüfung fehlt. Latenz und Rechenbedarf nennt die Karte nicht, obwohl beides den Einsatz entscheidet."
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen wird"
+    },
+    {
+      "t": "p",
+      "x": "FlexBench prüft zwei Dinge getrennt. Erstens, ob das Modell im richtigen Moment umlenkt, also eine neue Bildinformation aufnimmt. Zweitens, ob es sonst weiterläuft, statt grundlos abzubrechen. Dazu kommen zwei Abstandswerte: wie weit die erste Erwähnung des neuen Ereignisses vom richtigen Punkt entfernt liegt und wie viele Token dazwischen vergehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Hauptsplit, also im Trainingsbereich, liegt das Umlenken bei 75,35 Prozent und das Fortsetzen bei 93,43 Prozent. Der mittlere Abstand beträgt 0,644, die erste Erwähnung beginnt im Schnitt 15,8 Token nach dem Ereignis. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "75,35 Prozent im Hauptsplit. [1]",
+        "21,56 Prozent ausserhalb. [1]",
+        "Kein Vergleich mit anderen Modellen. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Im zweiten Split, der außerhalb des Trainings liegt, bricht das Umlenken auf 21,56 Prozent ein, während das Fortsetzen mit 99,54 Prozent fast vollständig bleibt. Der Abstandswert sinkt auf 0,503, die erste Erwähnung kommt mit 42,8 Token deutlich später. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Einbruch bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Der Unterschied zwischen 75,35 und 21,56 Prozent ist der eigentliche Befund. Ein Modell, das im Trainingsbereich gut umlenkt und außerhalb nur jede fünfte Lage erkennt, hat die Regel nicht gelernt, sondern die Beispiele. Die Karte führt den zweiten Split als Prüfung außerhalb des Trainings und nennt ihn zurückgehalten; die Zahl steht also offen in der Quelle und wird nicht versteckt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis heißt das: In einer Umgebung, die dem Training ähnelt, ist das Umlenken brauchbar, in einer fremden Lage nicht. Wer das Modell für eine Brille oder eine Ansage einplanen will, muss mit dem zweiten Wert rechnen, nicht mit dem ersten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das hohe Fortsetzen im zweiten Split ist kein Gegenbeweis. Ein Modell, das fast immer weiterläuft, hat wenig Gelegenheit, falsch umzulenken; der Wert sagt nur, dass es selten grundlos abbricht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die beiden Splits prüfen zudem nicht dasselbe. Der Hauptsplit stammt aus dem Trainingsthema, der zweite aus einem anderen Bereich mit anderer Bildsprache und anderer Aufgabe. Ein Teil des Unterschieds kommt daher aus dem Thema, nicht aus dem Modell. Die Karte trennt die beiden Werte sauber, zieht aber keine Linie zwischen Thema und Verfahren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Es fehlen Werte zur Geschwindigkeit, zum Speicherbedarf und zur Frage, wie viele Bilder ein Durchlauf verkraftet. Für ein Modell, das während der Ausgabe neue Bilder verarbeitet, sind das die entscheidenden Größen. Ohne sie bleibt offen, ob das Verfahren in Echtzeit läuft oder nur im Nachhinein. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Es fehlt außerdem eine unabhängige Prüfung. Die Plattform verzeichnet zum Zeitpunkt der Kontrolle einen Download und eine Markierung, also praktisch keine Nutzung. Wer die Zahlen prüfen will, ist auf die eigenen Werkzeuge des Anbieters angewiesen, die als Repository verlinkt sind. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Produktentscheidung sind die beiden Werte nur zusammen brauchbar. Der Hauptsplit sagt, ob das Verfahren überhaupt funktioniert; der zweite sagt, wie viel davon beim Wechsel der Umgebung übrig bleibt. Wer nur den ersten Wert liest, plant mit dem Doppelten dessen, was außerhalb des Trainings zu erwarten ist. Die Karte stellt beide Zahlen nebeneinander, überlässt die Gewichtung aber dem Leser. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vergleich mit anderen Modellen fehlt vollständig. FlexBench ist ein Vergleich des Anbieters; kein anderer Anbieter meldet Werte darauf, und in einer öffentlichen Rangliste taucht das Modell nicht auf. Die Zahlen taugen damit für die Frage, ob das Verfahren trägt, nicht für die Frage, ob es besser ist als ein anderes. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Grenzen liegen"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter zieht die Grenze selbst und deutlich: Das Modell darf nicht für Navigation für blinde oder sehbehinderte Menschen, nicht für autonomes Fahren und nicht für Entscheidungen in Notlagen verwendet werden. Die Prüfung auf solchen Videos belege keine Zuverlässigkeit. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt die Lizenz: Die Feinabstimmung steht unter CC BY NC 4.0 und ist ausdrücklich auf nichtkommerzielle akademische Forschung beschränkt. Die Basis Qwen3.5-9B bleibt unter Apache 2.0, doch das gilt für die Basis, nicht für dieses Paket. Wer damit ein Produkt bauen will, braucht eine andere Grundlage. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte xpeng-robotics/FlexVLM-9B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: xpeng-robotics/FlexVLM-9B mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/xpeng-robotics/FlexVLM-9B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste xpeng-robotics/FlexVLM-9B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/xpeng-robotics/FlexVLM-9B/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste xpeng-robotics/FlexVLM-9B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/xpeng-robotics/FlexVLM-9B/tree/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}

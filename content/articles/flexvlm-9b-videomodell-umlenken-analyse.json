@@ -1,0 +1,137 @@
+{
+  "slug": "flexvlm-9b-videomodell-umlenken-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "FlexVLM-9B: ein Videomodell, das mitten im Satz umlenkt",
+  "dek": "Ein Modell, das während einer laufenden Videobeschreibung entscheidet, ob es neue Bilder aufnimmt oder den Satz fortsetzt. Zwei Stufen, eine enge Lizenz.",
+  "published": "2026-12-26T12:53:31+01:00",
+  "modified": "2026-12-26T12:53:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FlexVLM-9B",
+    "Videoverstaendnis",
+    "Destillation",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "9,4 Milliarden Parameter auf Basis von Qwen3.5-9B. [2]",
+    "Zwei Stufen: ueberwachtes Lernen, dann Destillation. [1]",
+    "Feinabstimmung nur fuer nichtkommerzielle Forschung. [1]"
+  ],
+  "hero": {
+    "alt": "Eine Filmklappe lehnt an einer Wand, violett grundiert und von grobem Korn ueberzogen.",
+    "caption": "Die Klappe steht fuer den Schnitt mitten in der laufenden Beschreibung.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "FlexVLM-9B ist ein Bild-Sprachmodell, das eine Videobeschreibung mitten im Satz anhalten und neu ausrichten kann, wenn während des Schreibens neue Bilder eintreffen. Es baut auf Qwen3.5-9B auf und hat 9,4 Milliarden Parameter. Die Feinabstimmung steht unter einer Lizenz für nichtkommerzielle Forschung, die Basis unter Apache 2.0."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell anders macht"
+    },
+    {
+      "t": "p",
+      "x": "Die meisten Bild-Sprachmodelle bekommen ein Bild oder eine feste Bildfolge und schreiben dann einen Text darüber. FlexVLM-9B arbeitet mit einem Strom: Während die Antwort entsteht, kommen weitere Bilder hinzu, und das Modell entscheidet bei jedem Schritt, ob es den Satz fortsetzt oder die Beschreibung neu ausrichtet. Diese Entscheidung ist kein freier Text, sondern ein gelerntes Steuerzeichen vor der Fortsetzung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Anwendungsfall ist konkret beschrieben: eine laufende Beschreibung, die dann korrigiert werden muss, wenn ein neues Bild etwas Wichtiges zeigt. Das ist die Lage bei einer Brille, die Umgebung ansagt, oder bei einer Überwachung, die einen Satz bereits begonnen hat. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt zwei Stufen. In der ersten wird das Modell mit überwachten Beispielen auf dem Hauptdatensatz warmgelaufen, in der zweiten von einem eingefrorenen Lehrer destilliert. Der Lehrer sieht während dieser Stufe die richtige Aktion und Hinweise auf Ereignisse, der Schüler nur die Bilder und den unfertigen Text. Damit lernt der Schüler eine Entscheidung, die er aus den sichtbaren Eingaben allein treffen muss. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Als Abstand zwischen Lehrer und Schüler dient die Jensen-Shannon-Divergenz mit einem Gewicht von 0,5. Der Hauptdatensatz umfasst 3.465 Beispiele aus 435 Videos, gerechnet in Abschnitten von 16 Token. Der zweite Datensatz, FlexBench-EgoBlind, bleibt für die Prüfung außerhalb des Trainings vollständig zurückgehalten. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "9,4 Milliarden Parameter. [2]",
+        "3.465 Beispiele aus 435 Videos. [1]",
+        "Feinabstimmung unter CC BY NC 4.0. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Das Vorgehen ist für diese Art Aufgabe ungewöhnlich sauber beschrieben. Trainings- und Prüfteil sind getrennt, der Lehrer ist eingefroren, und die Karte nennt die Zahl der Beispiele. Wer die Ergebnisse nachvollziehen will, hat damit eine Grundlage, die über eine Kurve hinausgeht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Aufruf ist die Rollenverteilung ungewöhnlich. Die Nutzerseite enthält die Anweisung und die ersten Bilder. Die Assistenzseite enthält den angefangenen Text und direkt danach die neu eingetroffenen Bilder. Im zweiten Datensatz kommt zusätzlich eine Anweisung zur Bildhilfe in die erste Nachricht. Wer das Modell einbettet, muss diese Reihenfolge einhalten, sonst sieht es eine Lage, für die es nicht trainiert wurde. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen als eine Safetensors-Datei mit 18,8 Gigabyte; dazu kommen Konfiguration, Tokenizer, Prozessor, Lizenztexte und eine Prüfsummendatei. Insgesamt zwölf Dateien, keine Zugangshürde. Die Plattform zählt 9,4 Milliarden Parameter und bestätigt die Lizenz der Feinabstimmung. [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Stand ist als eigenes Repository verlinkt, FlexVLM-9B-SFT, also die erste Stufe ohne Destillation. Wer den Beitrag der zweiten Stufe messen will, kann beide vergleichen; die Karte selbst stellt die Zahlen nicht nebeneinander. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vorbehalt gehört zum Verfahren selbst. Bei jedem neuen Bild muss das Modell erneut über den gesamten bisherigen Text und die Bilder laufen; die Entscheidung ist billig, der Kontext wächst aber mit jeder Fortsetzung. Für eine lange Beschreibung bedeutet das steigende Kosten pro Schritt, und die Karte nennt dazu keine Zahlen. Wer das Modell in einem Gerät mit kleinem Speicher einplanen will, muss diesen Punkt selbst messen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann es veröffentlicht wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Anlage des Repositories am 24. Dezember ist nicht die Veröffentlichung. Der eigentliche Upload der Gewichte trägt den Titel einer Freigabe und ist auf den 25. Dezember datiert; die Versionsliste zeigt beide Schritte getrennt. Eine eigene Ankündigung mit Datum und Freischaltminute ließ sich nicht prüfen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Offen bleibt auch die Herkunft der Videos. Die Karte nennt drei Datensätze als Grundlage der eigenen Aufgaben, darunter einen Unfalldatensatz und einen Datensatz für egozentrische Bildhilfe, und schreibt, dass keine Originalvideos weitergegeben werden. Was aus diesen Quellen in die Trainingsdaten übernommen wurde, steht dort nicht. Wer die Rechtelage prüfen muss, kommt mit der Karte allein nicht weiter. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, der in der Karte steht und in eine Bewertung gehört: Das Modell darf nicht auf dem Benchmark PaSBench-Video geprüft oder berichtet werden, weil Trainingsvideos von dort stammen. Wer die Prüfung trotzdem fährt, misst einen Teil des Trainings. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte xpeng-robotics/FlexVLM-9B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: xpeng-robotics/FlexVLM-9B mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/xpeng-robotics/FlexVLM-9B",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste xpeng-robotics/FlexVLM-9B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/xpeng-robotics/FlexVLM-9B/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste xpeng-robotics/FlexVLM-9B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/xpeng-robotics/FlexVLM-9B/tree/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "multimodale-modelle",
+    "agenten-architekturen",
+    "llm-quantisierung-verfahren-grundlagen"
+  ]
+}
