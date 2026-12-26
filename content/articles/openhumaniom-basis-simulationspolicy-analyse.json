@@ -1,0 +1,141 @@
+{
+  "slug": "openhumaniom-basis-simulationspolicy-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "OpenHumaniom: eine Basis, zwei sehr verschiedene Stände",
+  "dek": "OpenHumaniom-base dient zum Nachtraining, HUMANO-Joint zur Simulation. Warum weder die Lizenz noch die Erfolgsquoten für beide Stände zugleich gelten.",
+  "published": "2026-12-26T20:52:41+01:00",
+  "modified": "2026-12-26T20:52:41+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenHumaniom",
+    "Logos Intelligence Team",
+    "Robotik",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "Basis: Nachtraining nötig, kein eigener Steuerungsbenchmark. [1]",
+    "HUMANO-Joint: spezialisierte Inferenzfassung für die Simulation. [2]",
+    "Nur für die Basis ist eine Gewichtslizenz ausgewiesen. [1] [2] [5] [6]"
+  ],
+  "hero": {
+    "alt": "Ein Modellgelenk in blauem Punktraster auf hellem Papier.",
+    "caption": "Das Gelenk steht für die Anpassung an einen bestimmten Roboter.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "OpenHumaniom-base ist ein Ausgangspunkt fürs Nachtraining, keine fertige Robotersteuerung. Der zweite veröffentlichte Stand, HUMANO-Joint, enthält eine auf einen Simulator zugeschnittene Policy. Die beiden gehören zur selben Modellfamilie, aber nur für die Basis nennt die Modellkarte ausdrücklich Apache 2.0. Die Simulationsergebnisse lassen sich der Basis nicht zuschreiben."
+    },
+    {
+      "t": "h2",
+      "x": "Was veröffentlicht wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Versionshistorien zeigen zwei Veröffentlichungen an aufeinanderfolgenden Tagen. Der als Release bezeichnete Upload für OpenHumaniom-base liegt am 25. Dezember 2026 um 10:44:27 UTC. Das Paket HUMANO-Joint ist am 26. Dezember um 05:14:49 UTC als eigener Commit dokumentiert. Die Minuten geben den Stand der Repositories wieder, nicht den ersten bestätigten öffentlichen Zugriff. Zum Abruf waren beide Repositories öffentlich und ohne zusätzliche Zugangshürde gelistet. [3] [4] [5] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Die Trennung ist für die technische Einordnung wichtig. Der erste Ordner soll ein Forschungsteam beim Training einer eigenen Policy unterstützen. Der zweite enthält eine bereits trainierte Policy für die HUMANO-Simulation. Eine Policy ist hier das Modell, das aus Beobachtungen und Aufgabenbeschreibungen Aktionswerte berechnet. Ob diese Aktionswerte für einen bestimmten Roboter sinnvoll sind, hängt von der Bedeutung der Ausgabekanäle und der jeweiligen Umgebung ab. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Basis: Release-Commit vom 25. Dezember. [3]",
+        "HUMANO-Joint: Paket-Commit vom 26. Dezember. [4]",
+        "Die Commit-Zeiten sind keine nachgewiesenen öffentlichen Freischaltzeiten. [3] [4]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Basis aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt einen Sprach-Bild-Encoder auf Basis von Qwen3.5 mit 24 Sprachschichten. Für Video- und Aktionsvorhersage nennt sie 28 LTX-Transformerschichten und zwei parallele Aktionsexperten. Die Zwischendarstellungen des Encoders fließen über 24 Verbindungen in die Aufmerksamkeitsblöcke. Die Basis verwendet 289 Aktionskanäle je Schritt, aufgeteilt in 218 Kanäle für Manipulation und 71 für Bewegung. Der Zustandsvektor am Eingang hat 358 Kanäle. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Zahlen beschreiben eine gemeinsame Datenform, keine fertigen Steuerbefehle. Laut Karte fehlen der Basis eine Zielroboter-Identität und kalibrierte Werte für die Aktionsnormalisierung. Die Ausgabeprojektionen starten bei null. Das Nachtraining muss daher nicht nur ein Verhalten lernen, sondern auch die Daten und Aktionswerte für einen konkreten Aufbau zuordnen. Für die unveränderte Basis nennt die Karte keinen eigenen Steuerungsbenchmark. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Simulations-Policy ergänzt"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Ordner bündelt Gewichte, Modellcode, Prozessor, Kamerageometrie, Normierungsstatistiken und Einstellungen für die Ausführung im Benchmark. Die Karte sagt, dass zur Inferenz für dieses Paket keine separate Basisdatei nötig ist. Sie beschreibt die spezialisierte Fassung für 100 Aufgaben in einer Simulationsumgebung und dokumentiert ausdrücklich keine Prüfung am physischen Roboter. Die bereits aufbereitete Policy ist deshalb nicht mit einer allgemeinen Freigabe zur Steuerung eines echten Geräts gleichzusetzen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch innerhalb dieses Pakets ist der Stand wichtig. Die veröffentlichte Modellkarte unterscheidet die ursprüngliche Policy, aus deren Test die Erfolgsquoten stammen, vom neu verpackten Prüfpunkt. Ein einzelner Vergleich ergab für eine Beobachtung dieselbe Aktionsausgabe. Die Karte sagt ausdrücklich, dass es für die verpackte Fassung keine zweite vollständige Auswertung mit Rückkopplung gab. Die Veröffentlichung macht damit ein Artefakt verfügbar, ersetzt aber keine Wiederholung des gesamten Tests. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Größe und Lizenz bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Der Hub meldet für die einzelne BF16-Gewichtsdatei der Basis 11.161.631.702 Bytes. Für die entsprechende Datei der Simulations-Policy sind es 11.124.444.176 Bytes. Das sind Dateigrößen, keine Angaben zum Arbeitsspeicher im Betrieb. Die Karte der Basis erklärt ihre Gewichte und den mitgelieferten Humaniom-Code als Apache-2.0-lizenziert und verweist für Komponenten und Daten Dritter auf deren eigene Bedingungen. [1] [5] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Simulations-Policy nennen weder die geprüfte Karte noch ihre Hub-Metadaten eine ausdrückliche Gewichtslizenz. Dasselbe Familienetikett oder ein öffentlicher Download ergänzt diese fehlende Angabe nicht. Wer die Policy weitergeben oder eigenständig nutzen will, muss daher zuerst die Rechte für genau dieses Paket klären. Eine eigenständige gehostete Schnittstelle des Anbieters ist in den geprüften Quellen für keinen der beiden Stände belegt. [1] [2] [5] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die beiden Stände zusammengehören"
+    },
+    {
+      "t": "p",
+      "x": "Das gemeinsame Forschungsziel ist, Beobachtungen und Bewegung in einer übertragbaren Modellarchitektur zu verbinden. Der Einsatz in einem bestimmten Aufbau ist aber gerade der Schritt, den die Basis offenlässt. Die Simulationsfassung demonstriert die Festlegung auf einen Aufbau. Sie beantwortet nicht, ob eine andere Kamera, andere Gelenke oder andere Aufgaben mit derselben Policy funktionieren würden. Genau für solche Unterschiede trennt die Dokumentation zwischen Basistraining und weiterem Nachtraining. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenHumaniom: Modellkarte der Basis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-base/raw/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom: Modellkarte der Simulations-Policy",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-HUMANO-Joint/raw/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom: Versionshistorie der Basis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-base/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom: Versionshistorie von HUMANO-Joint",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-HUMANO-Joint/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom: Hub-Metadaten der Basis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-base",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom: Hub-Metadaten von HUMANO-Joint",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-HUMANO-Joint",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "far-1-omni-modell-robotik-analyse",
+    "multiverse-ash-robotik-analyse",
+    "agenten-architekturen"
+  ]
+}
