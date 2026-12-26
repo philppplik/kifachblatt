@@ -1,0 +1,157 @@
+{
+  "slug": "wax-weltaktionsmodell-geteilte-bewegung-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "WAX: eine geteilte Bewegung für zwölf Roboter",
+  "dek": "Zwei Stufen, eine gemeinsame Beschreibung der Bewegung: WAX lernt aus 10.000 Stunden menschlicher und 250 Stunden Roboterdaten. Eine Lizenzangabe fehlt.",
+  "published": "2026-12-26T17:53:29+01:00",
+  "modified": "2026-12-26T17:53:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WAX",
+    "Horizon Robotics",
+    "Robotik",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "10.000 Stunden menschliche und 250 Stunden robotische Daten. [6]",
+    "32 Befehle je Block mit 14 Werten je Befehl. [4]",
+    "Keine Lizenzangabe in Karte, Metadaten oder Dateiliste. [1] [2] [3]"
+  ],
+  "hero": {
+    "alt": "Eine gegliederte Künstlerpuppe aus Holz steht auf einer Fläche, violett grundiert mit feinem Punktraster.",
+    "caption": "Die Puppe steht für die eine Bewegung, die Mensch und Roboter teilen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "WAX ist ein Welt-Aktions-Modell für verschiedene Roboter. Es lernt aus menschlichen und robotischen Aufnahmen eine gemeinsame Darstellung der Bewegung im Arbeitsraum und passt sich dann an die Gelenke des jeweiligen Roboters an. Die Gewichte sind abrufbar, aber es liegt keine Lizenz vor: Herunterladen heißt nicht, dass die Weiterverwendung erlaubt ist."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell trennt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Roboterarm und eine menschliche Hand bewegen sich nicht in derselben Sprache. Der eine wird über Gelenkwinkel gesteuert, die andere über eine Handstellung. WAX trennt deshalb zwei Dinge: eine gemeinsame Beschreibung der Bewegung im Raum und die Übersetzung in die Gelenke eines bestimmten Aufbaus. Die erste Stufe lernt aus menschlichen und robotischen Daten, die zweite führt die Gelenksteuerung ein, ohne die gemeinsame Beschreibung aufzugeben. [1] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt ein zweiter Teil, der die Bilder betrifft. Das Modell sagt voraus, wie sich eine Szene als Nächstes verändert, und nutzt diese Vorhersage, um seine Aktionen zu führen. Der Anbieter nennt das eine Verankerung in der visuellen Umgebung. Ein eigener Aufmerksamkeitsweg reicht die vorhergesagten Merkmale an die Aktionserzeugung weiter. [1] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Womit es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Das Papier nennt die Datenmengen offen: rund 10.000 Stunden menschlicher Aufnahmen und nur 250 Stunden robotischer Daten. Das Verhältnis ist der Kern des Ansatzes, weil menschliche Aufnahmen billiger zu bekommen sind als robotische. Ob die Übertragung trägt, hängt daran, wie gut die gemeinsame Darstellung die Unterschiede zwischen den Aufbauten auffängt. [6]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Rund 10.000 Stunden menschliche Aufnahmen. [6]",
+        "250 Stunden robotische Daten. [6]",
+        "Zwei Prüfpunkte, keine Lizenz. [1] [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, den das Papier betont: Das Nachtraining auf einen bestimmten Roboter behält die Aufgabe im Raum bei und ergänzt die Gelenkaufsicht. Wer nur die Gelenke trainiert, verliert die gemeinsame Grundlage; wer nur im Raum trainiert, kann den Roboter nicht genau genug steuern. Die Reihenfolge ist also Teil des Verfahrens und nicht eine Feinheit. [6]"
+    },
+    {
+      "t": "p",
+      "x": "Das Papier nennt vier Vergleichssätze, auf denen das Verfahren geprüft wurde: Mind2Act, RoboDojo, DexJoCo und HandsOn. Von diesen vier Vergleichen ist RoboDojo im Gewichts-Repository abgedeckt. Der zweite Prüfpunkt dort ist für Bench2Dex, das nicht zu den vier im Papier genannten Vergleichen gehört. Für DexJoCo und HandsOn enthält das Repository keine eigenen Prüfpunkte. [3] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Im Repository liegen zwei Prüfpunkte, je einer für eine Benchmark-Umgebung, mit den jeweiligen Gewichten, einem Textencoder, einem Tokenizer, einem Bildkompressor und Normwerten. Dazu kommen je eine Konfigurationsdatei für die Auswertung und eine Prüfsumme. Für den einen Aufbau ist außerdem eine Robotermodell-Datei enthalten. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die beiden Prüfpunkte gehören zur selben Familie. Der eine ist für einen zweiarmigen Aufbau in einer Simulationsumgebung gedacht, der andere für zwölf Roboter über 26 Aufgaben. Es handelt sich nicht um ein neues Grundmodell, sondern um zwei Auswertestände desselben Verfahrens. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt zur Rechenlast: Ein Block von 32 Befehlen mit 14 Werten je Befehl sind 448 Zahlen, die in einem Durchlauf entstehen. Beim ersten Aufbau sind dafür 20 Entrauschungsschritte nötig, beim zweiten zehn. Weniger Schritte bedeuten schnellere Antworten, aber auch weniger Gelegenheit, eine Bewegung zu verfeinern. [4] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Steuerung aussieht"
+    },
+    {
+      "t": "p",
+      "x": "Im ersten Aufbau nutzt die Steuerung bis zu 20 vergangene Beobachtungen von drei Kameras und rechnet je Aktionsblock 20 Entrauschungsschritte. Ein Block enthält 32 absolute Befehle mit je zwölf Gelenkpositionen und zwei Greiferöffnungen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Im zweiten Aufbau kommen Brust- und Handgelenkbilder, der Roboterzustand und eine Sprachangabe hinein, die Beobachtungen liegen eine Sekunde auseinander. Je Abfrage laufen zehn Entrauschungsschritte, und der Regler führt bis zu 20 Ziele mit 20 Hertz aus, bevor neu geplant wird. Taktile Daten nutzt das Modell in beiden Aufbauten nicht. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt zur Abgrenzung: WAX ist kein Sprach-Bild-Modell, das auf Anfrage handelt, sondern ein Modell, das Bewegung vorhersagt und daraus Befehle ableitet. Der Unterschied ist praktisch: Es gibt keine freie Beschreibung der Aufgabe, sondern eine Vorgabe, die in Gelenkbewegung übersetzt wird. [1] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Lizenz angeht"
+    },
+    {
+      "t": "p",
+      "x": "Hier ist Vorsicht nötig. Weder die Modellkarte noch die Metadaten der Plattform noch die Dateiliste enthalten eine Lizenzangabe. Die Gewichte sind ohne Zugangshürde abrufbar, aber daraus folgt keine Erlaubnis zur Weiterverwendung. Wer das Modell einsetzen will, muss die Bedingungen beim Anbieter klären. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Papier steht unter einer nicht ausschließlichen Lizenz von arXiv und ist damit ein Text, keine Freigabe der Gewichte. Beides getrennt zu behandeln ist der einzige saubere Weg. [6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte HorizonRobotics/WAX",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/HorizonRobotics/WAX",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: HorizonRobotics/WAX mit Lizenz und Größe",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/HorizonRobotics/WAX",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste HorizonRobotics/WAX",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/HorizonRobotics/WAX/tree/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Auswertung für RoboDojo im Repository",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/HorizonRobotics/WAX/raw/main/RoboDojo/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Auswertung für Bench2Dex im Repository",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/HorizonRobotics/WAX/raw/main/Bench2Dex/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WAX: Preprint auf arXiv (2612.06185) mit Verfahren und Ergebnissen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.06185",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
