@@ -1,0 +1,197 @@
+{
+  "slug": "neutrino-2-4-8-gigabyte-lokal-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Neutrino-2: 26,4 Milliarden Parameter in 4,80 Gigabyte",
+  "dek": "Die Nvidia-Datei misst 4,80 Gigabyte. Im Herstellertest hält das Modell 98,8 Prozent des Vergleichsmittels, verliert aber bei einzelnen Aufgaben mehr.",
+  "published": "2026-12-26T07:31:01+01:00",
+  "modified": "2026-12-26T07:31:01+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Neutrino-2",
+    "Quantisierung",
+    "Lokale Modelle",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "4,80 Gigabyte statt 52,14 in 16 Bit. [1]",
+    "86,97 statt 88,01 Prozent im Mittel über neun Benchmarks des Herstellers. [1]",
+    "131.072 Token Kontext bei 6,3 Gigabyte Gesamtbedarf im MacBook-Air-Test des Herstellers mit Fermion-KV. [1]"
+  ],
+  "hero": {
+    "alt": "Ein hydraulisches Presswerk drückt einen Stapel Metallplatten zu einem dichten Block, auf goldgelbem Grund.",
+    "caption": "Der Pressvorgang steht für die Verdichtung der Gewichte auf 4,80 Gigabyte.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Fermion Research komprimiert ein Modell mit 26,4 Milliarden Parametern: Die Nvidia-Datei misst 4,80 Gigabyte, die Apple-Datei 4,84. Im eigenen Test erreicht Neutrino-2 86,97 statt 88,01 Prozent im Mittel über neun Benchmarks. Auf dem M5 MacBook Air gibt Fermion 102,1 Token je Sekunde bei der Ausgabe an, mit einem zusätzlichen Spekulationskopf. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was da komprimiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Neutrino-2 ist kein neues Modell, sondern eine verdichtete Fassung. Das Basismodell Inkling-2-Mini von Thinking Machines Lab hat 26,4 Milliarden Parameter und steht unter Apache 2.0. Fermion Research hat die Gewichte auf 4,80 Gigabyte gebracht, gegenüber 52,14 Gigabyte in 16 Bit und 19,53 Gigabyte in der offiziellen Fassung. Die Schleifenarchitektur des Ausgangsmodells bleibt erhalten, nur kleiner gerechnet. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Datei für Apple-Rechner ist 4,84 Gigabyte groß, die für Nvidia-Karten 4,80. Ein Manifest listet Prüfsummen, und das Werkzeug prüft sie beim ersten Start. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Genauigkeit kostet"
+    },
+    {
+      "t": "p",
+      "x": "Der Hersteller vergleicht beide Fassungen auf neun Benchmarks mit 11.689 Aufgaben, einem Denkbudget von 30.000 Token und einer festen Auswertung für die Anweisungstreue. Im Mittel bleiben 86,97 gegen 88,01 Prozent, also 98,8 Prozent. Das ist ein Durchschnitt, und die Verluste sind ungleich verteilt. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Neutrino-2: Ergebnisse in vier Aufgabenbereichen",
+      "labels": [
+        "MATH-500",
+        "HumanEval+",
+        "GPQA-Diamond",
+        "IFEval"
+      ],
+      "series": [
+        {
+          "name": "Neutrino-2",
+          "values": [
+            98.4,
+            93.29,
+            78.79,
+            89.65
+          ]
+        },
+        {
+          "name": "Offizielle Fassung",
+          "values": [
+            98.4,
+            92.68,
+            85.61,
+            92.98
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 100,
+      "unit": " %",
+      "alt": "Beide Fassungen liegen bei MATH-500 bei 98,4 Prozent. Neutrino-2 liegt bei HumanEval+ knapp vorn, bei GPQA-Diamond und IFEval zurück.",
+      "caption": "Eigene Grafik aus der Modellkarte. Vier ausgewählte Ergebnisse aus dem Herstellertest mit neun Benchmarks und 30.000 Token Denkbudget; IFEval nach strengem Prompt-Kriterium. [1]",
+      "source": "Fermion Research, Neutrino-2-Modellkarte"
+    },
+    {
+      "t": "p",
+      "x": "Auf Mathematik und Code hält die kleine Fassung mit oder liegt vorn: MATH-500 gleichauf bei 98,40 Prozent, HumanEval+ bei 93,29 gegen 92,68. Die Einbrüche sitzen beim Fachwissen und beim Befolgen von Formaten: GPQA-Diamond fällt auf 78,79 von 85,61 Prozent, das sind 92,0 Prozent der Ausgangsleistung, und die Anweisungstreue auf 89,65 von 92,98. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Zuordnung",
+      "x": "Beim GPQA-Diamond verliert die komprimierte Fassung 6,82 Prozentpunkte, bei IFEval 3,33. In diesen Messreihen bleiben Mathematik und Code näher an der offiziellen Fassung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Woher die Geschwindigkeit kommt"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahl von über 100 Token je Sekunde gilt mit einem zusätzlichen Spekulationskopf von 131 Megabyte, der den nächsten Token vorwegnimmt und vom Modell prüfen lässt. Ohne diesen Kopf bleiben auf demselben MacBook Air 44,4 Token je Sekunde. Auf der CPU allein sind es 17,3. Oberhalb von 32.768 Token Kontext tritt der Kopf zurück. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auf einer H100 nennt Fermion 2.073 Token je Sekunde als Gesamtdurchsatz bei einem Batch von 288. Das ist nicht die Ausgabe einer einzelnen Anfrage und deshalb nicht mit den 102,1 Token je Sekunde auf dem Laptop gleichzusetzen. Die Laptop-Vergleiche liefen laut Modellkarte auf demselben Gerät, aber mit unterschiedlichen Metal-Laufzeiten. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "4,80 Gigabyte statt 52,14 in 16 Bit. [1]",
+        "86,97 statt 88,01 Prozent im Mittel über neun Benchmarks des Herstellers. [1]",
+        "131.072 Token Kontext bei 6,3 Gigabyte Gesamtbedarf im MacBook-Air-Test des Herstellers mit Fermion-KV. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Kontext im Speicher"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Teil der Arbeit ist der Zwischenspeicher. Fermion-KV legt den Kontext in vier Bit ab und hält damit 131.072 Token in 0,85 Gigabyte. Mit den Gewichten kommt das auf 6,3 Gigabyte, was auf ein MacBook Air mit 16 Gigabyte passt. Mit voller Genauigkeit wären es 4,48 Gigabyte für den Zwischenspeicher und 9,9 Gigabyte insgesamt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auf einer Nvidia-Karte mit 8 Gigabyte hält die Vier-Bit-Fassung 32.000 Token, für die vollen 131.072 braucht es 16 Gigabyte. Der Zwischenspeicher liegt derzeit als kompilierte Datei bei; der Quelltext soll später folgen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich mit anderen stark verdichteten Fassungen steht in derselben Karte: Majorana-1 kommt bei 5,6 Gigabyte auf 98,3 Prozent, Bonsai 2.5 27B bei 6,0 Gigabyte auf 97,4, LookAtMyQuant v4 bei 4,7 Gigabyte auf 93,6 Prozent. Die Werte stammen teils aus eigenen Läufen, teils aus den Karten der Anbieter; die Zahl der Aufgaben unterscheidet sich. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Voreinstellungen zielen auf sparsamen Betrieb: mittlere Denkstufe, 16.384 Token für die Antwort, ein Denkbudget von 12.288 Token auf der höchsten Stufe und eine Absicherung gegen endlose Denkschleifen. Der Kontext startet bei 32.000 Token und lässt sich auf 131.072 erhöhen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Für die Gewichte gilt die Fermion Community License 1.1. Private, nicht kommerzielle Nutzung und berechtigte Forschung oder Lehre sind kostenlos. Unternehmen dürfen die Materialien kommerziell nutzen, wenn sie zusammen mit verbundenen Unternehmen sowohl im letzten Geschäftsjahr unter einer Million US-Dollar Bruttoumsatz blieben als auch insgesamt weniger als eine Million US-Dollar Finanzierung eingeworben haben. Vor dem kommerziellen Einsatz müssen sie sich registrieren. Für Unternehmen außerhalb dieser Regeln gibt es bis zu 30 Tage zur Evaluation; für den anschließenden Einsatz brauchen sie eine kommerzielle Lizenz. Collider und das Kommandozeilenwerkzeug stehen laut Modellkarte unter Apache 2.0. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Vergleichstabellen sind eigene Zusammenstellungen, teils mit Werten anderer Anbieter. Die Punkte je Gigabyte sind eine Rechnung von Fermion, keine genormte Kennzahl. Wer das Modell produktiv einsetzt, sollte die eigenen Aufgaben messen; für diese Analyse wurde nichts ausgeführt. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Neutrino-2: Modellkarte mit Messwerten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "publisher": "Fermion Research",
+      "url": "https://fermionresearch.com/research/neutrino-2",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Fermion Community License 1.1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2/raw/main/LICENSE.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Neutrino-2-Draft",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/FermionResearch/Neutrino-2-Draft",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "edgein-omni-2b-lokal-lizenz-analyse",
+    "llm-quantisierung-verfahren-grundlagen",
+    "inferenz-und-kosten-verstehen"
+  ],
+  "faq": [
+    {
+      "q": "Sind 4,80 Gigabyte auch der Arbeitsspeicherbedarf?",
+      "a": "Nein. Das ist die Größe der Nvidia-Gewichtedatei. Speicherbedarf im Betrieb hängt auch von Kontext, Zwischenspeicher und Laufzeit ab. [1]"
+    },
+    {
+      "q": "Was bedeuten die 98,8 Prozent?",
+      "a": "Das ist das Verhältnis der Mittelwerte 86,97 zu 88,01 Prozent im Herstellertest. Es ist keine Trefferquote und gilt nicht für jede Aufgabe. [1]"
+    },
+    {
+      "q": "Gelten 102,1 Token pro Sekunde auch beim vollen Kontext?",
+      "a": "Die Zahl stammt aus dem Laptop-Test mit Spekulationskopf. Oberhalb von 32.768 Kontexttoken setzt dieser Kopf laut Modellkarte aus. [1]"
+    }
+  ]
+}
