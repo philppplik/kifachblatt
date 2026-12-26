@@ -1,0 +1,147 @@
+{
+  "slug": "rehearse-4b-robotersteuerung-gpu-stunden-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Rehearse-4B: Robotersteuerung für 10,69 GPU-Stunden",
+  "dek": "Eine Steuerung auf Qwen3.5-4B, die aus zwei Kamerabildern einen Greiferbefehl macht. Drei überwachte Stufen, offene Gewichte und offene Trainingsdaten.",
+  "published": "2026-12-26T15:47:43+01:00",
+  "modified": "2026-12-26T15:47:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Rehearse-4B",
+    "Robotik",
+    "Überwachtes Lernen",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "5,17 Milliarden Parameter auf Qwen3.5-4B. [2]",
+    "2.656 Aktualisierungen, 169.984 Antworten. [1]",
+    "0,692 Sekunden je Entscheidung auf einer A100. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Roboterarm mit Zweifingergreifer greift nach einer offenen Schublade, goldgelb grundiert und gerastert.",
+    "caption": "Der Arm steht für die Steuerung, die aus Bildern einen Befehl macht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Rehearse-4B ist eine Robotersteuerung auf Basis von Qwen3.5-4B. Sie liest zwei Kamerabilder, den Zustand des Roboters und den bisherigen Verlauf und gibt einen Befehl für den Greifer aus. Das Nachtraining kostete laut Anbieter 10,69 A100-GPU-Stunden. Die Gewichte stehen unter Apache 2.0 und sind ohne Zugangshürde abrufbar."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell tut"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell bekommt pro Runde zwei Bilder von 512 mal 512 Bildpunkten: eine feste Kamera und eine am Handgelenk. Dazu kommen der Zustand des Roboters und die Erinnerung an die letzte Aktion. Die Antwort ist ein einzelner Befehl in einem JSON-Block mit sieben Werten: drei für die Verschiebung in Zentimetern, drei für die Drehung im Bogenmaß und einer für die Öffnung des Greifers. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist ein schmaler Ausgaberaum, und genau darin liegt der Reiz. Ein Modell, das nur Zahlen für eine Bewegung liefert, lässt sich in eine bestehende Steuerung einhängen, ohne dass jemand Text auswerten muss. Der Verlauf bleibt im Gespräch, damit das Modell nach einem Fehlgriff weiterarbeiten kann. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Alle drei Stufen sind überwachtes Lernen. Die erste Stufe übt, Anweisungen und gemerkte Ziele in relative Befehle zu übersetzen, mit 32 Aktualisierungen und 0,545 GPU-Stunden. Die zweite Stufe trainiert das Sehen: Bewegung ableiten, Folgen abschätzen, auf verfehlte Aktionen reagieren, mit 64 Aktualisierungen und 0,486 Stunden. Die dritte Stufe ist das eigentliche Nachtraining auf vollständigen Aufgaben über 2,5 Durchläufe, mit 2.560 Aktualisierungen und 9,663 Stunden. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "10,694 A100-GPU-Stunden. [1]",
+        "5,17 Milliarden Parameter. [2]",
+        "22 Dateien, keine Zugangshürde. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Zusammen sind das 2.656 Aktualisierungen und 169.984 überwachte Antworten. Auf acht Karten des Typs A100 mit 80 Gigabyte dauerte der Lauf eine Stunde, 20 Minuten und 12 Sekunden. Der Anbieter schreibt ausdrücklich dazu, was in dieser Zahl nicht steckt: das Vortraining der Basis, die Aufbereitung der Daten, die Läufe eines Lehrermodells, die Merkmalsextraktion und alle Entwicklungsversuche. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte zeigt als Beispiel eine Aufgabe aus der Küche: eine schwarze Schale in die untere Schublade legen und diese schließen. Der Anbieter nennt dafür 19 Aktionen auf einer A100. Die Aufzeichnung setzt sich laut Karte aus 13,45 Sekunden gemessener Entscheidungszeit und 10,60 Sekunden Bewegung bei 20 Hertz zusammen; Simulation und Rendern sind nicht mitgezählt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt betrifft die Daten. Der Anbieter veröffentlicht den Trainingsdatensatz mit den Dialogen, den Bildern, den Masken für die überwachten Stellen und der Reihenfolge der Stapel. Wer das Modell nachvollziehen will, hat damit die Grundlage und nicht nur die Gewichte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen als eine Safetensors-Datei mit 10,35 Gigabyte; die Plattform zählt 5,17 Milliarden Parameter in halber Genauigkeit. Dazu kommen Lizenz, Karte, Tokenizer, Konfiguration und Prüfsummen. 22 Dateien einschließlich Unterordner, keine Zugangshürde. [4] Zum Zeitpunkt der Kontrolle zählt die Plattform keine Downloads und keine Markierungen. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detail aus der Versionsliste: Der erste Gewichts-Commit am 26. Dezember um 08:26 UTC (09:26 MEZ) trägt noch den Namen Tesuji-4B, die Karte wurde danach auf Rehearse-4B umgestellt. Wer ältere Verweise findet, sieht denselben Stand unter zwei Namen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, der in der Karte fehlt, ist die Größe des Kontexts. Das Modell führt den ganzen Verlauf mit, und bei 19 Aktionen in einer Aufgabe wächst dieser Verlauf mit jedem Schritt. Wie viele Token das Fenster fasst und was bei langen Aufgaben passiert, steht nicht in den geöffneten Quellen. Wer das Modell einbettet, muss das selbst messen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie schnell es antwortet"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter nennt für eine einzelne A100 im Mittel 0,692 Sekunden je Entscheidung, gemessen über 320 Entscheidungen aus 80 Startpunkten. Der Median liegt bei 0,672 Sekunden, das 95-Prozent-Quantil bei 0,792. Eigene Optimierungen für dieses Modell seien nicht verwendet worden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt zur Einordnung: Die Zahl misst die Zeit von einer vorbereiteten Beobachtung bis zum ausgewerteten Befehl. Die Simulation, das Rendern der Bilder und die Vorbereitung der nächsten Beobachtung sind nicht enthalten. Für einen echten Roboter kommt beides obendrauf. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Betrieb braucht"
+    },
+    {
+      "t": "p",
+      "x": "Das Beispiel in der Karte nutzt die Transformers-Bibliothek in Version 5.10.4, PyTorch, Accelerate und Pillow auf einer Karte mit halber Genauigkeit. Der Denkmodus der Basis ist abgeschaltet, die Erzeugung läuft ohne Stichprobe. Wer das Modell einbettet, muss die Reihenfolge der Nachrichten einhalten: Systemanweisung, dann Zustand und Erinnerung, dann die beiden Bilder mit ihren Marken. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: zcheng256/Rehearse-4B-LIBERO mit Lizenz und Größe",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/zcheng256/Rehearse-4B-LIBERO",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/zcheng256/Rehearse-4B-LIBERO/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/zcheng256/Rehearse-4B-LIBERO/tree/main?recursive=true",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Auswertungsdatensatz rehearse-4b-libero-eval-results",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
