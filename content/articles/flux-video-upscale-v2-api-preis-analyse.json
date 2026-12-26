@@ -1,0 +1,142 @@
+{
+  "slug": "flux-video-upscale-v2-api-preis-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "FLUX Video Upscale V2: 60 Sekunden, 5-fach, gleicher Preis",
+  "dek": "Black Forest Labs hebt die Grenzen des Video-Upscalings: bis 60 Sekunden, bis 5-fach, Originalton synchron. Der Satz je Megapixelsekunde bleibt.",
+  "published": "2026-12-26T10:53:51+01:00",
+  "modified": "2026-12-26T10:53:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FLUX Video Upscale V2",
+    "Black Forest Labs",
+    "API",
+    "Preise"
+  ],
+  "key_takeaways": [
+    "Neuer Endpunkt /v1/flux-tools/video-upscale-v2. [1]",
+    "Bis 60 Sekunden und 30 Bilder je Sekunde, Ton synchron. [1]",
+    "0,035 Dollar Precise, 0,05 Dollar Creative je Megapixelsekunde. [1]"
+  ],
+  "hero": {
+    "alt": "Eine Filmspule wickelt sich in einer Spirale auf, korallenrot grundiert und gerastert.",
+    "caption": "Die Spirale steht für die Skalierung in einem Durchgang.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Black Forest Labs hat am 22. Dezember 2026 FLUX Video Upscale V2 veröffentlicht. Der neue Endpunkt skaliert bis 5-fach, nimmt Clips bis 60 Sekunden bei bis zu 30 Bildern je Sekunde und behält den Originalton. Der Preis bleibt bei 0,035 Dollar je Megapixelsekunde in Precise und 0,05 Dollar in Creative."
+    },
+    {
+      "t": "h2",
+      "x": "Was neu ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Release-Notiz nennt fünf Punkte: feinere Details, mehr Treue zur Vorlage, klareren Text im Bild, weniger Artefakte und saubere Linien bei Anime. Dazu kommen höhere Grenzen und ein schnellerer Precise-Modus, der auf einem 20-Sekunden-Clip in 4K bis zu doppelt so schnell sein soll. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die technisch interessante Änderung steckt in einer Zahl: Die Ausgabe ist auf 13,75 Megapixel je Einzelbild gedeckelt. Wer aus 480p in einem Durchgang 4K erreichen will, kommt mit dem Faktor 5 hin, aber nur solange die Pixeldecke nicht greift. Große Quellen werden deshalb weniger stark vergrößert als der eingestellte Faktor verspricht. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Skalierung 1 bis 5 im Creative-Modus. [1]",
+        "Deckel von 13,75 Megapixel je Bild. [1]",
+        "Alter Endpunkt läuft automatisch auf V2. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Endpunkt arbeitet"
+    },
+    {
+      "t": "p",
+      "x": "Es gibt einen neuen Pfad für Werkzeuge, und den alten gibt es weiter. Aufrufe an die bisherige Adresse laufen laut Notiz automatisch auf den V2-Modellen, mit gleichem Anfrageformat, gleichen Webhooks und gleichem Preis. Wer nichts ändert, bekommt die neue Qualität ohne Migration; wer neu baut, nimmt den neuen Pfad. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Ablauf bleibt asynchron: ein Aufruf mit Videoadresse oder Base64, dann eine Kennung und eine Abrufadresse, die man abfragt, bis das Ergebnis bereitsteht. Die Steuerung erfolgt über drei Stellschrauben: Skalierungsfaktor, Modus und optional eine Szenenbeschreibung, die das Ergänzen von Details lenkt. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Ablauf bleibt derselbe wie bei anderen Werkzeugen dieser Art: Ein Auftrag wird angenommen, das Ergebnis entsteht nicht sofort, und der Aufrufer holt es später ab. Für Stapelverarbeitung heißt das, dass die Wartezeit nicht im eigenen Prozess verbraucht wird, sondern beim Anbieter liegt; für eine einzelne Datei fühlt sich das wie eine kurze Wartezeit mit Abfrage an. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Preis bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Die Abrechnung läuft über Megapixelsekunden: Megapixel je Ausgabebild mal Ausgabedauer in Sekunden. Ein Megapixel ist dabei nicht eine Million Pixel, sondern 1.048.576 Pixel, also 1024 mal 1024. Ein 4K-Bild mit 3840 mal 2160 Pixeln zählt damit als 7,9 Megapixel, nicht als 8,3. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Wichtig für jede Rechnung ist eine Fußnote im Preisblatt: Die Sätze gelten für die Ausgabe mit 24 Bildern je Sekunde. Wird eine höhere Bildrate angefordert und unterstützt, steigt der Preis proportional. Die Produktanleitung nennt die Formel ohne diesen Faktor, ein Drittanbieter schreibt für seine Plattform, die Bildrate ändere den Preis nicht. Wer kalkuliert, sollte deshalb bei 24 Bildern je Sekunde bleiben und höhere Raten getrennt prüfen. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel auf dieser Grundlage, eigene Rechnung: ein 20-Sekunden-Clip in 4K mit 24 Bildern je Sekunde ergibt 7,9 mal 20, also rund 158 Megapixelsekunden. In Precise sind das etwa 5,54 Dollar, in Creative etwa 7,91 Dollar. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich mit dem Vorgänger ist damit einfach: Der Satz je Einheit ist gleich geblieben, aber man bekommt längere Clips und mehr Spielraum beim Faktor. Ob das ein gutes Geschäft ist, hängt davon ab, wie oft ein Lauf brauchbar ist; die Notiz nennt keine Trefferquote. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Ein Preisvergleich über Anbieter hinweg ist mit dieser Einheit nicht möglich. Andere Dienste rechnen je Sekunde, je Auflösungsstufe oder pauschal; erst die Umrechnung auf dieselbe Ausgabefläche und dieselbe Bildrate macht Zahlen vergleichbar. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt betrifft die Einordnung als Werkzeug: Der Dienst liefert fertige Dateien, keine Gewichte, und die Verbesserungen der Qualität sind nicht messbar belegt. Wer ihn in eine Produktionskette hängt, sollte deshalb eine eigene Abnahme mit dem eigenen Material definieren, statt sich auf die Beispielfälle der Dokumentation zu verlassen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Grenzen sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Eingabe ist begrenzt: Die Dokumentation nennt 60 Sekunden, 2K Auflösung und bei einem Drittanbieter 50 Megabyte Dateigröße. Clips mit mehr als 30 Bildern je Sekunde behalten nicht alle Bilder, 50 werden zu 25 und 60 zu 30 Bildern je Sekunde. Der Ton bleibt synchron. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Gewichtedownload ist nicht belegt. Das Angebot ist ein Werkzeug über eine Schnittstelle, kein offenes Modell; wer es nutzt, arbeitet in der Umgebung des Anbieters. Für diese Analyse wurde nichts ausgeführt. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Black Forest Labs: Release-Notizen mit dem Eintrag vom 22. Dezember 2026",
+      "publisher": "Black Forest Labs",
+      "url": "https://docs.bfl.ml/release-notes",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Black Forest Labs: Anleitung FLUX Video Upscale mit Grenzen und Modi",
+      "publisher": "Black Forest Labs",
+      "url": "https://docs.bfl.ml/flux_tools/flux_video_upscale",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Black Forest Labs: Preisblatt mit Fußnoten zur Abrechnung",
+      "publisher": "Black Forest Labs",
+      "url": "https://docs.bfl.ml/quick_start/pricing",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Replicate: FLUX Video Upscale V2 mit Eingabegrenzen",
+      "publisher": "Replicate",
+      "url": "https://replicate.com/black-forest-labs/flux-video-upscale-v2",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "inferenz-und-kosten-verstehen",
+    "multimodale-modelle",
+    "inferenz-server-betrieb"
+  ]
+}
