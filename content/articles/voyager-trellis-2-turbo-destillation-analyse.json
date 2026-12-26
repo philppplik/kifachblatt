@@ -1,0 +1,187 @@
+{
+  "slug": "voyager-trellis-2-turbo-destillation-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Voyager TRELLIS.2 Turbo: Vier Schritte statt zwölf",
+  "dek": "Eine eigene Destillation der Formstufe, ein fremdes LoRA für die zweite, alles andere unverändert. Was Turbo wirklich ändert und wo der Engpass bleibt.",
+  "published": "2026-12-26T03:17:54+01:00",
+  "modified": "2026-12-26T03:17:54+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TRELLIS.2",
+    "3D-Modell",
+    "Destillation",
+    "MIT"
+  ],
+  "key_takeaways": [
+    "Die 512er-Formstufe ist auf vier Schritte destilliert, ohne Führung. [1]",
+    "Die 1024er-Stufe nutzt ein fremdes Vier-Schritt-LoRA, hereingemischt. [1]",
+    "Struktur- und Texturflüsse bleiben bei zwölf Schritten. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Steinmeißel mit Holzgriff vor blauem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Der Meißel steht für die Form, die in Stufen entsteht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Voyager TRELLIS.2 Turbo ist eine eigene Destillation des 3D-Modells TRELLIS.2 von Microsoft, keine Veröffentlichung von Microsoft. Die Gewichte liegen unter MIT, als BF16 und INT8, und laden in unverändertem ComfyUI. Geändert sind die Formstufen, nicht das ganze Modell, und nur eine davon ist eigene Arbeit. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was genau destilliert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt es Zeile für Zeile. Die Formstufe bei 512 Pixeln ist die eigene Arbeit: von zwölf Schritten auf vier Schritte ohne classifier-free guidance (CFG) destilliert. Die Formstufe bei 1024 Pixeln ist ein fremdes LoRA, das vier Schritte erreicht, hereingemischt. Der Rest bleibt, wie er war. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Unverändert sind der dünnbesetzte Strukturfluss mit zwölf Schritten und Führung 7,5, die Texturflüsse bei beiden Auflösungen mit zwölf Schritten, dazu VAE, Dekoder und Bildencoder. Das ist der Grund, warum die Beschleunigung nicht überall gleich ausfällt. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "512er-Formstufe: vier Schritte, ohne Führung. [1]",
+        "1024er-Stufe: fremdes Vier-Schritt-LoRA, gemischt. [1]",
+        "Textur- und Strukturflüsse: zwölf Schritte, unverändert. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Stufen getrennt sind"
+    },
+    {
+      "t": "p",
+      "x": "TRELLIS.2 arbeitet in zwei Auflösungsstufen. Erst entsteht eine grobe Form bei 512 Pixeln, dann wird sie bei 1024 Pixeln verfeinert und mit Textur versehen. Wer nur die erste Stufe beschleunigt, spart weniger als wer beide beschleunigt. Deshalb nennt die Karte für 512 und 1024 verschiedene Faktoren. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der verbleibende Engpass liegt entsprechend woanders: Nach der Destillation machen die nicht destillierten Struktur- und Texturflüsse den größten Teil der Rechenzeit aus. Das steht ausdrücklich in der Karte, samt dem Hinweis, dass die Destillation dieser Flüsse das Ziel der nächsten Fassung ist. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was man herunterlädt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte kommen als einzelne Datei im safetensors-Format, dazu eine Konfiguration. Die Datei lädt in ComfyUI mit den eingebauten TRELLIS.2-Knoten, ohne eigene Erweiterung; für den vollen Ablauf mit schnellerem Export gibt es ein eigenes Knotenpaket. Auch das ursprüngliche Layout lädt über die Pipeline-Schnittstelle. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository enthält neben den Gewichten Beispielbilder, Arbeitsabläufe und eine Attributionsdatei. Für die Gewichte gilt MIT. Der benötigte DINOv3-Bildencoder ist nicht enthalten und steht unter Metas eigener Lizenz. Das Projekt ist laut Karte nicht mit Microsoft verbunden oder von Microsoft empfohlen. [1] [6] [7]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Ablauf bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Wer den Ablauf behält, tauscht eine Datei. Die Gewichte laden in ComfyUI mit den eingebauten Knoten, die Konfiguration setzt vier Schritte und Führung 1 für die Formflüsse und lässt die Struktur- und Texturflüsse auf den Standardwerten. Ein Eingriff in die Knoten ist dafür nicht nötig. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für das Arbeiten mit Varianten nennt die Karte einen eigenen Knoten, der zehn Vorschauen in einem Durchlauf erzeugt, und einen Verfeinerungsschritt, der aus einer gewählten Vorschau das fertige Modell macht. Das ist ein Arbeitsablauf, kein Bestandteil der Gewichte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Grenzen des Ansatzes liegen"
+    },
+    {
+      "t": "p",
+      "x": "Der Gewinn hängt an der Auflösung und an der Karte. Auf einer H100 fällt er bei 512 Pixeln kleiner aus als bei 1024, auf einer L40S umgekehrt kleiner bei 1024. Wer nur eine Stufe fährt, sieht den Faktor der anderen nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Woher die Gewichte stammen"
+    },
+    {
+      "t": "p",
+      "x": "Basis ist microsoft/TRELLIS.2-4B unter MIT. Die Destillation der 512er-Formstufe ist die Eigenleistung von Voyager; das LoRA für die 1024er-Stufe stammt von anderen Autoren und ist mit Namensnennung eingebunden. Wer die Karte als Ganzes liest, sieht damit drei Herkünfte: Microsoft als Basis, Voyager für die eine Stufe, Dritte für die andere. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Archiv liegt"
+    },
+    {
+      "t": "p",
+      "x": "Das Archiv enthält die Gewichte in zwei Genauigkeiten, dazu Konfigurationsdateien, Arbeitsabläufe für ComfyUI und eine Attributionsdatei, die die Herkunft der eingebundenen Teile offenlegt. Ein Prüfbericht zur Fassung liegt ebenfalls dabei. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die BF16-Datei ist die, mit der die Messungen liefen. Die INT8-Fassung ist für kleinere Speicher gedacht; eigene Zahlen dazu nennt die Karte nicht, und gemessen wurde hier nichts. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür das im Alltag nützlich ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell aus einem Bild ist der Schritt vor dem Rendern: Wer schnell viele Varianten braucht, um eine Form zu wählen, spart mit kürzeren Läufen Zeit und Kartenstunden. Die Vorschau-Funktion mit zehn Varianten in einem Durchlauf zielt genau darauf. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Endfassung zählt dagegen weniger die Zeit als die Formtreue. Wer ein Modell für einen Druck oder eine Fertigung braucht, prüft die Textur und die Silhouette am fertigen GLB und nicht am Faktor. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein genauer Zeitpunkt, ab dem die Dateien öffentlich abrufbar waren, ist nicht belegt. Dateisatz-Commits sind für den 22. und 24. Dezember belegt; ein öffentlicher Bericht erschien am 25. Dezember. Für diese Analyse wurde nichts ausgeführt und nichts gemessen. [1] [3] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voyager TRELLIS.2 Turbo: Modellkarte mit Destillation, Messwerten und Lizenzen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Voyager TRELLIS.2 Turbo mit Lizenzfeld und Basis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/voyager-so/TRELLIS.2-Turbo",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager TRELLIS.2 Turbo: Commit-Verlauf des Gewichtsarchivs",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo/commits/main",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Öffentliche Berichterstattung am 25. Dezember",
+      "url": "https://gogashare.com/en/news/trellis2-turbo-45x-export-20261225/",
+      "publisher": "Gogashare",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Voyager: Python-Paket und separater Vergleich",
+      "url": "https://github.com/voyager-so/voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "MIT-Lizenz der Voyager-Gewichte",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo/blob/main/LICENSE",
+      "publisher": "Voyager",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Meta: DINOv3-Encoder und separate Lizenz",
+      "url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "publisher": "Meta",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "architekturen-im-ueberblick"
+  ]
+}

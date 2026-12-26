@@ -1,0 +1,179 @@
+{
+  "slug": "voyager-trellis-2-turbo-beschleunigung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Voyager TRELLIS.2 Turbo: 4,55× im vollen Ablauf",
+  "dek": "Voyagers H100-Test umfasst den ComfyUI-Ablauf mit VoyagerFastExport. Ein separater Python-Vergleich mit gleichem Exporter misst rund 1,3–1,5×.",
+  "published": "2026-12-26T03:18:01+01:00",
+  "modified": "2026-12-26T03:18:01+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TRELLIS.2",
+    "3D-Modell",
+    "Benchmark-Methodik",
+    "ComfyUI"
+  ],
+  "key_takeaways": [
+    "4,29-fach bei 512 und 4,55-fach bei 1024 auf einer H100. [1]",
+    "Im separaten Python-Test mit demselben Exporter meldet Voyager rund 1,3–1,5× auf H100. [1] [5]",
+    "Gehosteter Weg: Median 7,2 Sekunden, anderer Ablauf. [1]"
+  ],
+  "hero": {
+    "alt": "Ein zusammengeklappter Zollstock vor goldgelbem Grund, körnig im Risodruck.",
+    "caption": "Der Zollstock steht für einen Abstand, der genau gemessen sein will.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Voyager meldet 4,55× bei 1024 auf H100 für den vollständigen ComfyUI-Ablauf mit Turbo-Gewichten und VoyagerFastExport im Voyager-Knotenpaket. In einem separaten Python-Test mit demselben Exporter für beide Modelle sind es rund 1,3–1,5× pro Asset auf H100. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Tabelle zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wurde auf zwei Karten, bei zwei Auflösungen, mit je neun warmen Läufen und dem Median. Auf einer H100: 34,09 auf 7,95 Sekunden bei 512 Pixeln, das sind 4,29-fach; 47,20 auf 10,37 Sekunden bei 1024 Pixeln, 4,55-fach. Auf einer L40S: 33,03 auf 8,93 Sekunden bei 512, 3,70-fach; 48,02 auf 15,46 Sekunden bei 1024, 3,10-fach. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Verglichen wurde das unveränderte Modell mit den nativen Knoten und nativem Export gegen die Turbo-Gewichte mit dem Voyager-Knotenpaket samt schnellem Export. Beide Abläufe zielten auf 700.000 Dreiecke und 2048er Texturen. Die erreichten Dreieckszahlen liegen dicht beieinander. Daraus folgt keine identische Bild- oder Geometriequalität. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "H100: 34,09 auf 7,95 Sekunden bei 512. [1]",
+        "H100: 47,20 auf 10,37 Sekunden bei 1024. [1]",
+        "L40S: 3,70-fach bei 512, 3,10-fach bei 1024. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was der Wert nicht sagt"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahl enthält den Export. Das schreibt die Karte selbst: Die Messung beginnt kurz vor dem Absenden und endet beim Abschlussereignis von ComfyUI, und jedes GLB wurde auf der Platte geprüft. Der Vorteil kommt also aus zwei Quellen, den Gewichten und dem schnelleren Export. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der saubere Vergleich steht daneben: Im separaten Python-Vergleich mit demselben Exporter meldet Voyager rund 1,3–1,5× pro Asset auf H100. Für den nativen GLB-Export in ComfyUI nennt die Karte dagegen keinen Zeitgewinn pro Asset durch den reinen Austausch der Gewichte. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der gehostete Weg zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Voyager dokumentiert auch einen gehosteten Entwurfsweg. In der gezeigten Messung entsteht ein Modell mit rund 10.000 Dreiecken, und die Serverzeit auf einer warmen H100 liegt bei 4,3 bis 16,8 Sekunden, im Median 7,2 Sekunden. Das ist ein anderer Ablauf als der ComfyUI-Vergleich und deshalb nicht mit ihm zu verrechnen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zur Qualität gesagt wird"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte behauptet keinen messbaren Qualitätsverlust: Alle fünf Kennzahlen des GSO-Datensatzes und ein eigener Formtest mit 60 Objekten lägen im 95-Prozent-Intervall des Originals. Bei 30 Objekten liegen die Unterschiede zwischen den TRELLIS.2-Zeilen im Rauschen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist eine Herstelleraussage mit einer nachvollziehbaren Methode. Eine unabhängige Nachstellung fehlt, und die Zahlen beziehen sich auf die genannten Datensätze, nicht auf beliebige Eingabebilder. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man die Zahlen liest"
+    },
+    {
+      "t": "p",
+      "x": "Neun warme Läufe je Ablauf, Median statt Mittelwert: Das ist eine saubere Anlage gegen Ausreißer. Beide Abläufe zielen auf dieselbe Dreieckszahl und dieselbe Texturgröße, und die erreichten Zahlen weichen nur um Hunderterstellen ab. Was fehlt, ist der kalte Start, also das erste Modell nach dem Laden der Gewichte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch fehlen andere Karten und andere Eingabebilder. Zwei Karten und ein Satz Beispiele sind ein Anfang, keine Landkarte. Wer den Faktor für die eigene Umgebung braucht, muss ihn dort messen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was 4,5-fach im Betrieb heißt"
+    },
+    {
+      "t": "p",
+      "x": "47,20 und 10,37 Sekunden ergeben im veröffentlichten Test 36,83 Sekunden Unterschied pro Lauf. Das sind Zeiten für einzelne warme Läufe mit dem jeweiligen Knotenpaket und Exporter, keine Messung des Durchsatzes einer Produktionsanlage. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Planung ist der eigene Exportpfad entscheidend. Der Faktor aus dem Python-Test lässt sich nicht auf den nativen ComfyUI-Export übertragen. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich die beiden Zahlen zuordnen lassen"
+    },
+    {
+      "t": "p",
+      "x": "Die 4,55-fach gehören zum vollständigen Paket, die 1,3- bis 1,5-fach zu den Gewichten allein. Zwischen beiden liegt der Export. Wer den Faktor in einer Präsentation nennt, sollte deshalb sagen, welchen Ablauf er meint; sonst verspricht er eine Verbesserung, die nur mit dem eigenen Knotenpaket entsteht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Planung heißt das: Der schnelle Export ist ein eigener Hebel, und er lässt sich getrennt prüfen. Wer ihn nicht einsetzen kann oder will, sollte den eigenen Exportpfad messen, statt einen der Herstellerfaktoren zu übernehmen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Voyager veröffentlicht die Gewichte unter MIT auf Basis von Microsoft TRELLIS.2; für den separat benötigten DINOv3-Encoder gilt eine eigene Lizenz. Ein genauer öffentlicher Start ist nicht belegt. Dateisatz-Commits datieren auf den 22. und 24. Dezember; ein öffentlicher Bericht erschien am 25. Dezember. Eigene Messungen wurden hier nicht gemacht. [1] [3] [4] [6] [7]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voyager TRELLIS.2 Turbo: Modellkarte mit Destillation, Messwerten und Lizenzen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: Voyager TRELLIS.2 Turbo mit Lizenzfeld und Basis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/voyager-so/TRELLIS.2-Turbo",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager TRELLIS.2 Turbo: Commit-Verlauf des Gewichtsarchivs",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo/commits/main",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Öffentliche Berichterstattung am 25. Dezember",
+      "url": "https://gogashare.com/en/news/trellis2-turbo-45x-export-20261225/",
+      "publisher": "Gogashare",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Voyager: Python-Paket und separater Vergleich",
+      "url": "https://github.com/voyager-so/voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "MIT-Lizenz der Voyager-Gewichte",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo/blob/main/LICENSE",
+      "publisher": "Voyager",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Meta: DINOv3-Encoder und separate Lizenz",
+      "url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "publisher": "Meta",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "architekturen-im-ueberblick"
+  ]
+}

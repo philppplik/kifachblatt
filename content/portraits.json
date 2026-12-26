@@ -2,6 +2,26 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "trellis-2-turbo-202612-card": {
+      "title": "Voyager TRELLIS.2 Turbo: Modellkarte mit Destillation, Messwerten und Lizenzen",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
+      "accessed": "2026-12-25"
+    },
+    "trellis-2-turbo-202612-api": {
+      "title": "Hugging Face API: Voyager TRELLIS.2 Turbo mit Lizenzfeld und Basis",
+      "url": "https://huggingface.co/api/models/voyager-so/TRELLIS.2-Turbo",
+      "accessed": "2026-12-25"
+    },
+    "trellis-2-turbo-202612-commits": {
+      "title": "Voyager TRELLIS.2 Turbo: Commit-Verlauf des Gewichtsarchivs",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo/commits/main",
+      "accessed": "2026-12-25"
+    },
+    "trellis-2-turbo-202612-dino": {
+      "title": "Meta: DINOv3-Bildencoder und eigene Lizenz",
+      "url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "accessed": "2026-12-26"
+    },
     "caspian-ocr-mini-202612-report": {
       "title": "Pulse Labs: technischer Bericht zu Caspian OCR Mini mit Messwerten und Aufbau",
       "url": "https://engineering.runpulse.com/caspian-ocr-mini",
@@ -6690,6 +6710,27 @@
           "label": "Projekt",
           "value": "Caspian OCR Mini",
           "source": "caspian-ocr-mini-202612-report"
+        }
+      ],
+      "no_pdf": true
+    },
+    {
+      "slug": "voyager",
+      "name": "Voyager",
+      "initials": "VG",
+      "summary": "Anbieter, der TRELLIS.2 destilliert und eigene Werkzeuge dafür veröffentlicht. Das Projekt ist nicht mit Microsoft verbunden und wird von Microsoft weder unterstützt noch empfohlen.",
+      "detail": "Anbieter, der TRELLIS.2 destilliert und eigene Werkzeuge dafür veröffentlicht. Das Projekt ist nicht mit Microsoft verbunden und wird von Microsoft weder unterstützt noch empfohlen.",
+      "limits": "Die Zuordnung folgt Modellkarte und Archiv. Das Basismodell stammt von Microsoft; ein gehosteter Dienst von Voyager ist belegt, ein offener Tarif je Modell nicht.",
+      "published": "2026-12-26",
+      "checked": "2026-12-25",
+      "sources": [
+        "trellis-2-turbo-202612-card"
+      ],
+      "facts": [
+        {
+          "label": "Projekt",
+          "value": "Voyager TRELLIS.2 Turbo",
+          "source": "trellis-2-turbo-202612-card"
         }
       ],
       "no_pdf": true
@@ -18245,6 +18286,107 @@
           "label": "Dateisatz",
           "value": "18. Dezember 2026",
           "source": "caspian-ocr-mini-202612-api"
+        }
+      ]
+    },
+    {
+      "slug": "trellis-2-turbo",
+      "name": "Voyager TRELLIS.2 Turbo",
+      "initials": "VT",
+      "seo_title": "Voyager TRELLIS.2 Turbo: 3D-Form in vier Schritten",
+      "summary": "Voyager TRELLIS.2 Turbo ist eine Destillation des 3D-Modells TRELLIS.2: Die Formstufe bei 512 Pixeln rechnet in vier Schritten statt zwölf, die Stufe bei 1024 nutzt ein eingebundenes Vier-Schritt-LoRA. Die Gewichte liegen unter MIT, als BF16 und INT8, und laden in unverändertem ComfyUI.",
+      "detail": "Geändert sind die Formflüsse: bei 512 eine eigene Destillation auf vier Schritte ohne classifier-free guidance (CFG), bei 1024 ein fremdes Vier-Schritt-LoRA, hereingemischt. Unverändert bleiben der dünnbesetzte Strukturfluss mit zwölf Schritten und Führung 7,5, die Texturflüsse, VAE, Dekoder und Bildencoder. Der größte Teil der Rechenzeit liegt nach der Destillation bei den nicht destillierten Flüssen.",
+      "access": "Gewichte als einzelne safetensors-Datei plus Konfiguration, Laden mit den eingebauten TRELLIS.2-Knoten in ComfyUI; ein Knotenpaket beschleunigt den Export. Dazu ein gehosteter Weg mit rund 10.000 Dreiecken je Modell. Für dieses Porträt wurde nichts ausgeführt.",
+      "license": "MIT für die Gewichte. Basis ist microsoft/TRELLIS.2-4B unter MIT; das LoRA für die 1024er-Stufe stammt von anderen Autoren und ist mit Namensnennung eingebunden. Das Projekt ist nicht mit Microsoft verbunden. Der benötigte DINOv3-Bildencoder ist nicht enthalten und steht unter Metas eigener Lizenz.",
+      "limits": "Alle Beschleunigungswerte sind Herstellerangaben: 4,29-fach bei 512 und 4,55-fach bei 1024 auf einer H100, 3,70- und 3,10-fach auf einer L40S, jeweils für den vollständigen ComfyUI-Ablauf mit eigenem Export. In einer separaten Python-Messung mit demselben Exporter meldet Voyager für die Gewichte rund 1,3–1,5× pro Asset auf H100. Ein genauer öffentlicher Start ist nicht belegt.",
+      "rich_model": {
+        "api": "voyager-so/TRELLIS.2-Turbo (Gewichte)",
+        "headline": "Vier Schritte für die Form, zwölf für die Textur",
+        "answer": "Voyager TRELLIS.2 Turbo ist eine Destillation des 3D-Modells TRELLIS.2: Die Formstufe bei 512 Pixeln rechnet in vier Schritten statt zwölf, die Stufe bei 1024 nutzt ein eingebundenes Vier-Schritt-LoRA. Die Gewichte liegen unter MIT, als BF16 und INT8, und laden in unverändertem ComfyUI.",
+        "technical": "Geändert sind die Formflüsse: bei 512 eine eigene Destillation auf vier Schritte ohne classifier-free guidance (CFG), bei 1024 ein fremdes Vier-Schritt-LoRA, hereingemischt. Unverändert bleiben der dünnbesetzte Strukturfluss mit zwölf Schritten und Führung 7,5, die Texturflüsse, VAE, Dekoder und Bildencoder. Der größte Teil der Rechenzeit liegt nach der Destillation bei den nicht destillierten Flüssen.",
+        "practical": "Gewichte als einzelne safetensors-Datei plus Konfiguration, Laden mit den eingebauten TRELLIS.2-Knoten in ComfyUI; ein Knotenpaket beschleunigt den Export. Dazu ein gehosteter Weg mit rund 10.000 Dreiecken je Modell. Für dieses Porträt wurde nichts ausgeführt.",
+        "input": "Ein Bild",
+        "output": "Texturiertes GLB, rund 700.000 Dreiecke im Messaufbau",
+        "context": "Kein Kontextfenster; zwei Auflösungsstufen",
+        "pricing_note": "Kein Preis für die Gewichte. Der gehostete Weg kostet nach Karte ein Guthaben je Entwurf; ein Preis je Modell in Dollar wird nicht genannt.",
+        "sections": [
+          [
+            "Was ist destilliert?",
+            "Geändert sind die Formflüsse: bei 512 eine eigene Destillation auf vier Schritte ohne classifier-free guidance (CFG), bei 1024 ein fremdes Vier-Schritt-LoRA, hereingemischt. Unverändert bleiben der dünnbesetzte Strukturfluss mit zwölf Schritten und Führung 7,5, die Texturflüsse, VAE, Dekoder und Bildencoder. Der größte Teil der Rechenzeit liegt nach der Destillation bei den nicht destillierten Flüssen."
+          ],
+          [
+            "Wie schnell ist es?",
+            "Zwei Auflösungsstufen mit getrennten Faktoren. Gemessen mit neun warmen Läufen je Ablauf, Median, Ziel 700.000 Dreiecke und 2048er Texturen."
+          ],
+          [
+            "Wie belastbar sind die Angaben?",
+            "Alle Beschleunigungswerte sind Herstellerangaben: 4,29-fach bei 512 und 4,55-fach bei 1024 auf einer H100, 3,70- und 3,10-fach auf einer L40S, jeweils für den vollständigen ComfyUI-Ablauf mit eigenem Export. In einer separaten Python-Messung mit demselben Exporter meldet Voyager für die Gewichte rund 1,3–1,5× pro Asset auf H100. Ein genauer öffentlicher Start ist nicht belegt."
+          ]
+        ],
+        "faq": [
+          [
+            "Ist das ein Microsoft-Release?",
+            "Nein. Basis ist TRELLIS.2 von Microsoft, die Destillation stammt von Voyager; das Projekt ist nicht mit Microsoft verbunden."
+          ],
+          [
+            "Welche Lizenz gilt?",
+            "MIT für die Gewichte; das eingebundene LoRA für die 1024er-Stufe stammt von Dritten. Für den nicht enthaltenen DINOv3-Encoder gilt Metas eigene Lizenz."
+          ],
+          [
+            "Gilt der Faktor 4,5 für die Gewichte allein?",
+            "Nein. 4,55× bei 1024 auf H100 gilt für den vollständigen ComfyUI-Ablauf mit VoyagerFastExport. Rund 1,3–1,5× auf H100 stammen aus einem separaten Python-Test mit demselben Exporter."
+          ]
+        ],
+        "name": "Voyager TRELLIS.2 Turbo",
+        "date": "2026-12-26",
+        "checked": "2026-12-25",
+        "source": "trellis-2-turbo-202612-card",
+        "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo"
+      },
+      "company": "voyager",
+      "published": "2026-12-26",
+      "checked": "2026-12-25",
+      "sources": [
+        "trellis-2-turbo-202612-card",
+        "trellis-2-turbo-202612-api",
+        "trellis-2-turbo-202612-commits",
+        "trellis-2-turbo-202612-dino"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "voyager-so/TRELLIS.2-Turbo",
+          "source": "trellis-2-turbo-202612-api"
+        },
+        {
+          "label": "Basis",
+          "value": "microsoft/TRELLIS.2-4B",
+          "source": "trellis-2-turbo-202612-api"
+        },
+        {
+          "label": "Lizenz",
+          "value": "MIT",
+          "source": "trellis-2-turbo-202612-api"
+        },
+        {
+          "label": "512er-Formstufe",
+          "value": "vier Schritte, ohne Führung",
+          "source": "trellis-2-turbo-202612-card"
+        },
+        {
+          "label": "1024er-Stufe",
+          "value": "Vier-Schritt-LoRA Dritter, gemischt",
+          "source": "trellis-2-turbo-202612-card"
+        },
+        {
+          "label": "Dateisatz",
+          "value": "Commits vom 22. und 24. Dezember 2026",
+          "source": "trellis-2-turbo-202612-commits"
+        },
+        {
+          "label": "Bildencoder",
+          "value": "DINOv3, nicht im Gewichtsarchiv; separate Meta-Lizenz",
+          "source": "trellis-2-turbo-202612-dino"
         }
       ]
     }
