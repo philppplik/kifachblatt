@@ -6,7 +6,7 @@
   "title": "Ling-3.3-flash: 25 Milliarden aktiv von 564 Milliarden",
   "dek": "Der MoE-Kern hat 512 Experten, 72 Schichten und ein hybrides Aufmerksamkeitsmuster. Was die Modellkarte zur Architektur und zum Betrieb sagt.",
   "published": "2026-12-25T13:48:54+01:00",
-  "modified": "2026-12-26T04:42:34+01:00",
+  "modified": "2026-12-26T08:48:37+01:00",
   "author": "philipp-paulik",
   "tags": [
     "Ling-3.3",
@@ -15,7 +15,7 @@
     "Langkontext"
   ],
   "key_takeaways": [
-    "564 Milliarden Parameter gesamt, 25 Milliarden je Token aktiv. [1]",
+    "564 Milliarden Parameter in der Safetensors-Statistik, 25 Milliarden je Token aktiv. [1]",
     "512 Experten, acht davon plus ein geteilter je Token. [1]",
     "Eine Million Token Kontext über lineare und komprimierte Aufmerksamkeit. [1]"
   ],
@@ -28,7 +28,7 @@
     {
       "t": "callout",
       "title": "Kurzantwort",
-      "x": "Ling-3.3-flash ist ein multimodales MoE-Modell mit 25 Milliarden aktivierten Parametern pro Token. Die Kopfzahl nennt 560 Milliarden Gesamtparameter, die Architekturtabelle 564 Milliarden. Es verarbeitet Text, Bild und Video in einem Kontext von einer Million Token. Ein eigener Self-serve-Endpunkt des Anbieters ist nicht belegt; DeepInfra listet einen gehosteten Zugang, den wir am 26. Dezember geprüft haben. [1] [2] [8] [9]"
+      "x": "Ling-3.3-flash ist ein multimodales MoE-Modell mit 25 Milliarden aktivierten Parametern pro Token. Die Modellkarte nennt 560 Milliarden Gesamtparameter; die Safetensors-Statistik bei Hugging Face weist 564 Milliarden aus. Es verarbeitet Text, Bild und Video in einem Kontext von einer Million Token. Ein eigener Self-serve-Endpunkt des Anbieters ist nicht belegt; DeepInfra listet einen gehosteten Zugang, den wir am 26. Dezember geprüft haben. [1] [2] [8] [9]"
     },
     {
       "t": "h2",
@@ -36,7 +36,7 @@
     },
     {
       "t": "p",
-      "x": "Die beiden Größen beschreiben nicht dasselbe: 564 Milliarden sind der Speicherbedarf der Gewichte in BF16, 25 Milliarden die Rechenarbeit je Token. Beides ist kein Hinweis auf die Hardware, die im Betrieb nötig ist; die Karte nennt dafür eigene Rezepte. [1]"
+      "x": "Die beiden Zahlen zählen Parameter, nicht Bytes oder Rechenoperationen: 564 Milliarden in der Safetensors-Statistik, 25 Milliarden je Token aktiv. Der Speicherbedarf hängt unter anderem von der Präzision ab. Für die nötige Hardware nennt die Modellkarte eigene Rezepte. [1]"
     },
     {
       "t": "p",
@@ -45,7 +45,7 @@
     {
       "t": "ul",
       "items": [
-        "564 Milliarden Parameter gesamt, 25 Milliarden aktiv je Token. [1]",
+        "564 Milliarden Parameter in der Safetensors-Statistik, 25 Milliarden aktiv je Token. [1]",
         "72 Schichten, davon 63 mit linearer und 9 mit komprimierter Aufmerksamkeit. [1]",
         "512 geroutete Experten, 8 aktiv plus 1 geteilter, Vokabular 157.184. [1]"
       ]
@@ -88,7 +88,11 @@
     },
     {
       "t": "p",
-      "x": "Der Zusatz flash bezieht sich auf die aktivierten Parameter, nicht auf die Gesamtgröße: 25 Milliarden je Token sind der Rechenaufwand, 564 Milliarden der Speicher. Ein Modell dieser Bauart lässt sich damit auf einer Maschine mit acht Beschleunigern betreiben, wenn die Expertenverteilung passt. [1]"
+      "x": "Der Zusatz flash bezieht sich auf die aktivierten Parameter, nicht auf die Gesamtgröße: 25 Milliarden Parameter sind je Token aktiv; die Safetensors-Statistik zählt das gesamte Modell. Ein Modell dieser Bauart lässt sich damit auf einer Maschine mit acht Beschleunigern betreiben, wenn die Expertenverteilung passt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Durchsatz nennt die Pressemitteilung eine Zahl mit engen Bedingungen: Im Codegenerierungstest bei 128.000 bis 256.000 Eingabetokens erreicht die maximale Anfragedurchsatzrate das 2,75-Fache von Ling-3.2-flash, auf derselben Hardware (acht H20-3E) und mit dem spekulativen Dekodierer DSpark. Bei 20.000 bis 128.000 Tokens liegt der Zuwachs bei 51,9 bis 63,6 Prozent. Das ist ein Spitzenwert unter gleichen Latenzvorgaben, keine allgemeine Geschwindigkeit des Modells. [10]"
     },
     {
       "t": "p",
@@ -108,11 +112,11 @@
     },
     {
       "t": "p",
-      "x": "Seit dem 25. Dezember nennt Ant Ling Preise für Ling-3.3-flash: 2,20 CNY je Million Eingabetokens, 8,80 CNY für die Ausgabe und 0,22 CNY für einen Cache-Treffer, dazu Dollar-Raten von 0,35, 1,40 und 0,035 für Drittanbieter. Die Modellübersicht und die Chat-API-Doku führen 3.3 weiterhin nicht als abrufbaren Endpunkt, und bei OpenRouter taucht das Modell unter den inclusionAI-Einträgen nicht auf. Die Preise sind also gelistet, der Zugang ist es nicht. [4] [5] [6] [7]"
+      "x": "Seit dem 25. Dezember nennt Ant Ling Preise für Ling-3.3-flash: 2,20 CNY je Million Eingabetokens, 8,80 CNY für die Ausgabe und 0,22 CNY für einen Cache-Treffer, dazu Dollar-Raten von 0,35, 1,40 und 0,035 für Drittanbieter. Die Modellübersicht und die Chat-API-Doku führen 3.3 weiterhin nicht als abrufbaren Endpunkt, und bei OpenRouter taucht das Modell unter den inclusionAI-Einträgen nicht auf. Die Preise von Ant sind also gelistet; Ants eigener Zugang bleibt unbestätigt. [4] [5] [6] [7]"
     },
     {
       "t": "p",
-      "x": "Ein separates Ankündigungsdatum ist nicht verifiziert. Die Karte selbst spricht von der Veröffentlichung am ersten Tag und verweist auf ein Trainingsinhalt-Dokument, das den Datenumfang offenlegt. [1] [3]"
+      "x": "Die Zeitachse ist jetzt getrennt belegbar: Das Archiv liegt seit dem 24. Dezember, die Startanleitung für den ersten Tag stammt vom 25. Dezember, und Ant Group hat die Veröffentlichung am 26. Dezember 2026 in einer eigenen Pressemitteilung aus Hangzhou angekündigt. Diese Mitteilung bestätigt MIT-Lizenz, 560 Milliarden Parameter, 25 Milliarden aktiv je Token und den Kontext von einer Million Token. Ein eigener abrufbarer API-Endpunkt steht auch dort nicht. [1] [3] [10]"
     },
     {
       "t": "p",
@@ -188,6 +192,12 @@
       "title": "DeepInfra: API-Dokumentation Ling-3.3-flash mit Kontextgrenze",
       "publisher": "DeepInfra",
       "url": "https://deepinfra.com/inclusionAI/Ling-3.3-flash/api",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ant Group: Pressemitteilung zur Open-Source-Veröffentlichung von Ling-3.3-flash",
+      "publisher": "Ant Group",
+      "url": "https://www.antgroup.com/en/news-media/press-releases/1798263000000",
       "accessed": "2026-12-26"
     }
   ],
