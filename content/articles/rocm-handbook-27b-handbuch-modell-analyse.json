@@ -1,0 +1,127 @@
+{
+  "slug": "rocm-handbook-27b-handbuch-modell-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "ROCm-Handbook-27B: Ein Handbuch als Modell",
+  "dek": "Ein auf Qwen3.8-27B feinabgestimmtes Modell beantwortet Fragen zu AMD ROCm, mit mitgelieferten Fundstellen. AMD dokumentiert Chinesisch als Sprache.",
+  "published": "2026-12-26T03:44:52+01:00",
+  "modified": "2026-12-26T03:44:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AMD",
+    "ROCm",
+    "Qwen3.8",
+    "SGLang"
+  ],
+  "key_takeaways": [
+    "Antwortet nur aus Referenztext, der in der Frage steht. [1]",
+    "262.144 Token Kontext, Bild eingaben mit 1.024 bis 16.384 Token. [1] [2]",
+    "Denkt nicht, obwohl die Modellliste Denken meldet. [1]"
+  ],
+  "hero": {
+    "alt": "Ein einzelner Schraubenschlüssel vor korallenrotem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Der Schlüssel steht für ein Werkzeug, das nur zu einer Schraube passt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "ROCm-Handbook-27B ist kein allgemeines Sprachmodell, sondern ein Nachschlagewerk als Modell. Es beantwortet Entwicklerfragen zu AMD ROCm: Installation, Treiber, Frameworks, Inferenz-Engines, Hardware. Das Modellblatt nennt Chinesisch als Sprache. Die Vorlage fordert Antworten aus den mitgelieferten Fundstellen; wie zuverlässig das Modell sie einhält, wurde hier nicht getestet. Feinabgestimmt ist es auf Qwen3.8-27B, das ist eine Herstellerangabe ohne weitere Belege. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was es tut"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell ist auf Fragen zu einer bestimmten Softwareumgebung zugeschnitten. In der Anleitung steht der Ablauf ausdrücklich: erst die ROCm-Dokumentation oder eigenes Material durchsuchen, dann drei bis fünf Fundstellen in die Frage legen, dann fragen. Die Vorlage verlangt, nur aus diesen Stellen zu antworten, am Ende die verwendeten Nummern zu nennen und zu sagen, wenn die Stellen die Antwort nicht enthalten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die dokumentierte Vorlage soll Antworten mit nummerierten Quellenangaben liefern. Das ist der eigentliche Unterschied zu einem allgemeinen Modell: Die Belegstelle kommt aus der Frage, nicht aus den Gewichten. Die Genauigkeit hängt damit an der Suche, die man davor setzt; die Dokumentation verweist dafür auf das Einbettungsmodell Qwen3-Embedding-8B im selben Katalog. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Sprache: Chinesisch, Antworten direkt ohne Denkblock. [1]",
+        "Engine SGLang, Zustand experimentell. [1]",
+        "Datum des Katalogeintrags 25. Dezember, Eintrag vom 24. Dezember. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell technisch mitbringt"
+    },
+    {
+      "t": "p",
+      "x": "Der Katalog nennt 262.144 Token Kontext, gerechnet über Eingabe und Ausgabe zusammen. Bilder nimmt es über einen Bildteil in der Nachricht an, entweder als eingebettete Daten oder als Verweis auf eine Adresse, die der Server lädt; mehrere Bilder je Nachricht sind möglich. Die verrechneten Bildtoken stehen laut Modellblatt in der Antwort: 1.024 Token für ein Bild mit 1.024 Pixeln Kantenlänge, 16.384 für eines mit 4.096. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ausgabe gibt es als Strom, als JSON-Objekt oder nach einem JSON-Schema, AMD dokumentiert Werkzeugaufrufe mit tool_choice; sie wurden hier nicht getestet. Das Modell denkt nicht: Es nimmt jeden Wert für die Denkstufe an und ignoriert ihn, die Zahl der Denk-Token ist immer null. Die Liste der Modelle meldet für dieses Modell trotzdem eine Denkfähigkeit, was in die Irre führt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Systemtext ist erlaubt, aber höchstens einer und nur an erster Stelle; sonst kommt ein Fehler zurück. Die Rolle muss system heißen. Die Dokumentation empfiehlt Temperatur null und rät, in einem Gespräch mit mehreren Runden die Fundstellen nur an die aktuelle Frage zu hängen und frühere Antworten ohne ihre Belege im Verlauf zu lassen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo es läuft und wie stabil das ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Engine ist SGLang, der Zustand ist als experimentell gekennzeichnet. Der Katalogeintrag datiert vom 24. Dezember, der Katalog selbst vom 25. Dezember. Der Zugang läuft über Token Factory auf der China-Seite von AMDs Entwicklerportal; die Dokumentation sagt ausdrücklich, dass es das Angebot nur dort gibt und die Plattform die Modelle selbst auswählt und wechselt. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Freischaltzeitpunkt für den Zugang ist nicht belegt; die Dokumentation sagt nur, wann der Eintrag im Katalog auftauchte, und dass die Plattform Modelle jederzeit ändern kann. Der Modellname muss genau so gesendet werden, wie er im Katalog steht; für die aktuelle Verfügbarkeit verweist AMD auf die Modellliste der Schnittstelle, nicht die Dokumentationsseite. Ein Katalogeintrag allein garantiert also nicht, dass ein Modell veröffentlicht ist. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Quellen über Werkzeuge sagen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellseite führt Werkzeugaufrufe als unterstützt und nennt die Auswahlwerte auto, none, required und einen benannten Funktionsnamen. Der Katalog sagt im selben Atemzug, dass jedes Chat-Modell des Dienstes Funktionsaufrufe über tools und tool_choice unterstützt. In der Spezifikationstabelle steht bei diesem Modell ein Kreuz in der dritten Spalte, die aber \"denkt standardmäßig\" heißt und nicht \"Werkzeuge\". Die dokumentierten Werkzeugaufrufe wurden hier nicht getestet. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist eine zweite Stelle: Die Modellliste meldet für das Modell eine Denkfähigkeit, obwohl es nie denkt und die Zahl der Denk-Token immer null ist. Auch das ist eine Angabe, die man gegen die Modellseite lesen muss statt gegen die Liste. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Veröffentlichung der Gewichte ist nicht belegt, ein Stammbaum über die Angabe \"feinabgestimmt auf Qwen3.8-27B\" hinaus fehlt, und Messwerte zur Antwortqualität nennt die Dokumentation nicht. Ein Testaufruf wurde für diese Analyse nicht gemacht. Wer das Modell einsetzen will, muss die Qualität an eigenen ROCm-Fragen selbst messen. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ROCm-Handbook-27B: Modellseite mit Grenzen, Bildkosten und Fragevorlage",
+      "publisher": "AMD Radeon Cloud Docs",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/rocm-handbook-27b/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Modellkatalog: Spezifikationen und Punktepreise je Million Token",
+      "publisher": "AMD Radeon Cloud Docs",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Token Factory: Schlüssel, Basisadresse und Tageskontingent",
+      "publisher": "AMD Radeon Cloud Docs",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "inferenz-server-betrieb",
+    "architekturen-im-ueberblick",
+    "ki-dienste-absichern"
+  ]
+}
