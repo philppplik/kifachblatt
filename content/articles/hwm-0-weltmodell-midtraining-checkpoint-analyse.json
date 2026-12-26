@@ -1,0 +1,185 @@
+{
+  "slug": "hwm-0-weltmodell-midtraining-checkpoint-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "HWM-0: ein Weltmodell als Grundlage für Robotik",
+  "dek": "HWM-0 lernt aus rund 108.200 Stunden, versteht Szenen und sagt Bilder und Bewegungen voraus. Der neue Prüfpunkt dient als Ausgangspunkt fürs Nachtraining.",
+  "published": "2026-12-26T19:53:28+01:00",
+  "modified": "2026-12-26T19:53:28+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "HWM-0",
+    "Horizon Robotics",
+    "Weltmodell",
+    "Robotik"
+  ],
+  "key_takeaways": [
+    "108.200 Stunden und 5,68 Millionen Episoden. [5]",
+    "17.334.270.585 Bytes laut Hub-Speicherkennzahl für das Repository, keine Summe der Gewichtsdateien. [2]",
+    "Apache 2.0 für Gewichte, eigene Bedingungen für Benchmark-Daten. [1]"
+  ],
+  "hero": {
+    "alt": "Ein hölzerner Kreisel im orangefarbenen Punktraster auf hellem Papier.",
+    "caption": "Der Kreisel steht für die Vorhersage der nächsten Bewegung.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "HWM-0 ist ein Weltmodell, das laut Anbieter aus rund 108.200 Stunden menschlicher, robotischer und simulierter Erfahrung lernt: Es versteht die Szene, sagt künftige Bilder voraus und leitet daraus Bewegungen ab. Der neue Prüfpunkt ist der Ausgangspunkt fürs Nachtraining, unter Apache 2.0 und ohne Zugangshürde."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "HWM-0 steht für Horizon World Model. Der Bericht beschreibt drei Teile, die zusammen wirken: ein Sprach-Bild-Modell, das die Szene und die Aufgabe versteht, einen Videotransformator, der künftige Bilder vorhersagt, und einen Aktionstransformator, der aus den Videomerkmalen Bewegung ableitet. Die semantischen Darstellungen der ersten Stufe steuern beide Vorhersagezweige, die visuellen Vorhersagen fließen in die Aktionserzeugung. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Der Anspruch ist Einheitlichkeit: ein Modell für Verstehen, Vorhersage und Handeln, trainiert auf menschlichen Videos, Roboteraufnahmen und Simulationen zugleich. Der Bericht begründet das mit geteilten Strukturen in Aufgabe, Bilddynamik und Bewegung im Raum, die über verschiedene Körper hinweg ähnlich bleiben. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Womit es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht nennt einen Korpus von rund 108.200 Stunden aus 5,68 Millionen Episoden. Dazu kommen rund 120 Millionen Frage-Antwort-Paare und 26,8 Millionen markierte Teilschritte. Die Projektseite fasst dieselben Größen gröber zusammen: über 100.000 Stunden und mehr als 5,6 Millionen Episoden. [5] [6]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "108.200 Stunden, 5,68 Millionen Episoden. [5]",
+        "Drei Trainingsstufen bis zum gemeinsamen Ziel. [5]",
+        "Offener Zugang, 36 Downloads. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Das Training läuft in drei Stufen. Stufe eins trainiert das Sprach-Bild-Modell auf Verstehen und Teilschritt-Vorhersage. Stufe zwei trainiert den Videotransformator auf künftige Bilder. Stufe drei optimiert Video- und Aktionszweig gemeinsam mit einem maskierten Fluss-Verfahren, wobei Masken fehlende Ziele, ruhende Steuergrößen und Auffüllung ausschließen. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was auf der Plattform liegt"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository enthält einen Zwischenstand im sogenannten HWM0Pipeline-Format: einen Textencoder mit zwei Gewichtsteilen, einen Transformator, einen Bildkompressor, einen Scheduler, einen Prozessor und die Konfigurationsdateien. Dazu kommen Lizenz, Hinweisdatei, Prüfsummen und Zitationsdatei. Der Hub meldet 17.334.270.585 Bytes für das Repository insgesamt, keine Summe ausschließlich der Gewichtsdaten und keinen Bedarf an Arbeitsspeicher. Der Download ist ohne Zugangshürde verfügbar. [2] [3] Die Hub-Kennzahl ist keine Summe der Gewichtsdateien."
+    },
+    {
+      "t": "p",
+      "x": "Wichtig für die Einordnung: Dieser Stand ist ausdrücklich der Ausgangspunkt für das Nachtraining. Die Karte schreibt, er initialisiere das Nachtraining und lasse sich für LIBERO, LIBERO-Plus und LIBERO-Pro direkt verwenden. Die RoboDojo-Ergebnisse in Tabelle 2 des Berichts betreffen dagegen HWM-E2E mit eigener Planungsschicht. Die Möglichkeit, den Zwischenstand direkt für die drei LIBERO-Varianten einzusetzen, weist ihm noch keine der berichteten Erfolgsquoten zu. [1] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Hinweisdatei nennt auch die Herkunft der Bausteine: Der Sprach-Bild-Zweig wurde aus RynnBrain1.1-2B initialisiert. Die Standardstände verwenden zudem den eingefrorenen Video-Autoencoder aus Wan2.2-TI2V-5B-Diffusers. Der frühere RoboDojo-Vorschaustand hat laut derselben Datei eine andere Architektur. Das ist ein weiterer Grund, Varianten und Versionsstände getrennt zu nennen. [9]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sonst noch veröffentlicht ist"
+    },
+    {
+      "t": "p",
+      "x": "Neben dem Zwischenstand liegen im selben Konto neun spezialisierte Prüfpunkte, darunter zwei für RoboDojo: eine frühere Vorschau und einen späteren Stand. Dazu kommen Mind2Act, RoboCasa365, RoboTwin, RoboLab, Bench2Dex, HandsOn und DexJoCo. Die Hub-Liste benennt ihre Umgebung, belegt aber nicht für jeden Prüfpunkt die exakte Zuordnung zu einem Tabellenwert. [7]"
+    },
+    {
+      "t": "p",
+      "x": "WAX ist ein separates Projekt desselben Anbieters, kein früherer Name von HWM-0. Wer eine Auswertung nachvollziehen will, muss bei beiden Modellen zuerst den eingesetzten Prüfpunkt und das Protokoll bestimmen. Dieselbe Benchmark-Bezeichnung auf zwei Karten reicht dafür nicht. [1] [7]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Lizenz erlaubt"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter Apache 2.0. Die Karte nennt die Pflichten beim Weitergeben: Lizenz beilegen, geänderte Dateien kennzeichnen, Urheber- und Hinweisvermerke erhalten, auch die in der Hinweisdatei. Für den vollen Wortlaut verweist sie auf Abschnitt 4 der Lizenz. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, der leicht überlesen wird: Benchmark-Code und Benchmark-Daten stehen unter eigenen Bedingungen. Die Apache-Lizenz der Gewichte deckt sie nicht ab. Wer eine Auswertung weiterverbreitet, muss beide Regelwerke prüfen. Das Papier selbst steht unter der nicht ausschließlichen Lizenz von arXiv. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte liefert eine Versionsmarke und Prüfsummen. Das hilft, die Dateien einem Stand zuzuordnen. Beides beantwortet aber nicht, wie schnell die Pipeline in einer konkreten Roboterumgebung reagiert oder wie viel Grafikspeicher sie dort benötigt. Dazu nennt die Karte keine Messwerte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Gewichtscommit datiert auf den 25. Dezember um 07:34:23 UTC. Der v1.0-Tag zeigt heute auf den späteren Metadatencommit um 07:50:26 UTC; der Transformer im Dateibaum trägt den früheren Commit. Diese Einträge belegen keinen Zeitpunkt der ersten öffentlichen Freischaltung. [3] [8] [10]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte HorizonRobotics/HWM-0",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/HorizonRobotics/HWM-0",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: HorizonRobotics/HWM-0 mit Lizenz und Größe",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/HorizonRobotics/HWM-0",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste HorizonRobotics/HWM-0",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/HorizonRobotics/HWM-0/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM: Code und Anleitung auf GitHub",
+      "publisher": "GitHub",
+      "url": "https://github.com/HorizonRobotics/HWM",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0: Technischer Bericht auf arXiv (2612.24933)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.24933",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0: Projektseite mit Korpus- und Ergebnisangaben",
+      "publisher": "Projektseite",
+      "url": "https://horizonrobotics.github.io/HWM",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: spezialisierte Prüfpunkte von Horizon Robotics",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models?author=HorizonRobotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Versionsmarke v1.0",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/HorizonRobotics/HWM-0/refs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0: Lizenz- und Herkunftshinweise zur Version v1.0",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/HorizonRobotics/HWM-0/raw/v1.0/NOTICE.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Dateibaum von HWM-0 unter v1.0",
+      "url": "https://huggingface.co/api/models/HorizonRobotics/HWM-0/tree/v1.0?expand=true",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "wax-weltaktionsmodell-geteilte-bewegung-analyse"
+  ]
+}
