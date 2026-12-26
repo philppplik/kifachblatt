@@ -1,0 +1,149 @@
+{
+  "slug": "mobius-1-decision-bench-kalibrierung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "MOBIUS 1.0: 95,14 Prozent auf dem Decision Bench",
+  "dek": "95,14 Prozent auf dem Decision Bench, Kalibrierungsfehler 0,03, 1.024 Fragen in 2,7 Sekunden. Was die Herstellerzahlen tragen und was nicht.",
+  "published": "2026-12-26T03:24:47+01:00",
+  "modified": "2026-12-26T03:24:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS",
+    "Decision Bench",
+    "Kalibrierung",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "95,14 Prozent auf bench-v4, 1.019 von 1.071 Fragen. [1]",
+    "Kalibrierungsfehler 0,03 auf der zurückgehaltenen Hälfte. [1]",
+    "1.024 Fragen in 2,7 Sekunden auf einer MI325X. [1]"
+  ],
+  "hero": {
+    "alt": "Ein einzelner Rechenschieber aus Holz vor orangem Grund, körnig im Risodruck.",
+    "caption": "Der Rechenschieber steht für Messwerte, die man nachrechnen muss.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Auf dem Decision Bench nennt das Projekt 95,14 Prozent, gemessen mit dem eigenen Prüfstand des Benchmarks über die öffentliche Schnittstelle, Platz eins von 62 Läufen. Dazu kommen ein Kalibrierungsfehler von 0,03 und Laufzeiten: 128 Fragen in 542 Millisekunden, 1.024 Fragen in 2,7 Sekunden. Alles Herstellerangaben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hauptzahl bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "1.019 von 1.071 Fragen richtig, gemessen auf bench-v4 mit dem Prüfstand des Benchmarks selbst. Das ist insofern sauber, als nicht das eigene Skript die Note vergibt. Es bleibt aber eine Messung des Projekts auf einem öffentlichen Satz, den andere ebenfalls nutzen; eine unabhängige Nachstellung fehlt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich mit 62 Läufen ist eine Rangfolge innerhalb dieses Benchmarks, keine Aussage über andere Aufgaben. Wer Dokumente aus dem eigenen Haus verarbeitet, hat andere Verteilungen als der Satz. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "1.019 von 1.071 Fragen richtig, Prüfstand des Benchmarks. [1]",
+        "Kalibrierungsfehler 0,03, zurückgehaltene Hälfte. [1]",
+        "128 Fragen: 542 Millisekunden, 1.024 Fragen: 2,7 Sekunden. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Kalibrierung zählt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Wahrscheinlichkeit ist nur nützlich, wenn sie stimmt. Der erwartete Kalibrierungsfehler von 0,03 ist die mittlere, gewichtete Abweichung zwischen gemeldeten Wahrscheinlichkeiten und beobachteten Trefferquoten in Gruppen auf der zurückgehaltenen Hälfte des öffentlichen Testsatzes. Daraus folgt keine Drei-Punkte-Garantie für einzelne Wahrscheinlichkeiten oder neue Daten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb ist das der eigentliche Wert. Man kann eine Schwelle setzen, alles darunter an einen Menschen geben und die Menge der Nacharbeit planen. Ohne Kalibrierung wäre die Zahl nur Dekoration. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Laufzeiten sagen"
+    },
+    {
+      "t": "p",
+      "x": "Die Zeiten gelten für einen Text von 2.000 Token, im Median, auf einer AMD Instinct MI325X mit FP8 und der eigenen Laufzeit. 128 Fragen brauchen 542 Millisekunden, 1.024 Fragen 2,7 Sekunden. Die 92 Millisekunden stammen aus einer separaten Messung: Median über 750 einzeln gesendete Anfragen des Jev-Latenztests, mit BF16 und FP32-Auslese, auf derselben GPU. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist die Skalierung: 1.024 Fragen brauchen im Test etwa fünfmal so lange wie 128, obwohl es achtmal so viele Fragen zur selben Eingabe sind. Das Lesen der Eingabe fällt einmal an, die Fragen kommen danach billiger. Genau das ist der beworbene Vorteil. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich hinkt allerdings an einer Stelle. Die 2,7 Sekunden gelten für die eigene Laufzeit mit FP8 auf einer Karte der oberen Klasse. Für kleinere Hardware oder BF16 nennt die Karte keinen direkt vergleichbaren 1.024-Fragen-Wert. Wer die Latenz plant, sollte die eigene Kombination messen und nicht die Zahl aus der Ankündigung übernehmen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das praktisch heißt"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Klassifizierung im Durchlauf ist das schnell genug, um sie vor eine teure Verarbeitung zu setzen, auch wenn dieselbe Anfrage mehrfach laufen muss: erst prüfen, ob ein Dokument persönliche Daten enthält, dann entscheiden, wohin es geht. Die Antworten kommen mit Wahrscheinlichkeit, also lässt sich die Grenze ziehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Zugang ist belegt: eine kostenlose Schnittstelle mit Schlüssel und eine Demo ohne Schlüssel. Für den Dauerbetrieb ist der eigene Betrieb naheliegend, weil die Gewichte offen sind; BF16 braucht dafür eine große Karte, INT4 deutlich weniger. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Spezialwerte sagen"
+    },
+    {
+      "t": "p",
+      "x": "Neben der Hauptzahl stehen Werte für einzelne Aufgabentypen. Beim Extrahieren liegt die exakte Trefferquote bei 0,995, also fast immer die richtige Zeichenkette nach Normalisierung. Beim Textabschnitt nennt die Karte einen strengen F1-Wert, bei dem Etikett und beide Grenzen stimmen müssen; für benannte Entitäten liegt er bei 0,758, für personenbezogene Daten bei 0,710. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Bildverfolgung, also das Verfolgen eines Objekts über Momente, liegt bei 0,794 beziehungsweise 0,797, je nachdem ob ein oder zwei Momente in der Sekunde ausgewertet werden. Die Dokumentauswertung auf CORD und FUNSD nennt die Karte 93,32, als Referenzwert aus dem eigenen Vision-Lauf des Projekts, nicht als unabhängige Messung. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Zahlen sind nützlicher als die Rangliste, weil sie die Leistung nach Aufgabentyp aufschlüsseln und zeigen, wo das Modell stark ist: Felder auslesen und Textstellen finden. Die Kennzahl zur Bildverfolgung misst dagegen den Anteil ausreichend genau platzierter Boxen bei sichtbarem Ziel. Wer nur die 95,14 liest, sieht diesen Unterschied nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ob die Genauigkeit auf eigenen Dokumenten hält, sagen die Benchmarks nicht, und die Rangliste sagt auch nichts über die Kosten im Betrieb. Ein eigener Test ist mit den offenen Gewichten möglich und bleibt die einzige belastbare Grundlage für eine Entscheidung. Für diese Analyse gab es keinen eigenen Modellaufruf. Die Karte nennt eine kostenlose API mit Schlüssel und eine Demo ohne Schlüssel. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1: Modellkarte mit Aufbau, Grenzen und Messwerten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: MOBIUS-1 mit Lizenzfeld und Zeitstempel",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/vllm-sr/mobius-1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 INT4: Gewichtsarchiv der kleineren Fassung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-INT4",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1: Evaluationsprotokoll und Messwerte",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/blob/main/EVALUATION.md",
+      "publisher": "MOBIUS-Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "modelle-und-agenten-evaluieren",
+    "architekturen-im-ueberblick"
+  ]
+}

@@ -2,6 +2,21 @@
   "schema_version": 1,
   "reviewed": "2026-12-08",
   "sources": {
+    "mobius-1-202612-card": {
+      "title": "MOBIUS-1: Modellkarte mit Aufbau, Messwerten und Lizenz",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "accessed": "2026-12-25"
+    },
+    "mobius-1-202612-api": {
+      "title": "Hugging Face API: MOBIUS-1 mit Lizenzfeld und Zeitstempel",
+      "url": "https://huggingface.co/api/models/vllm-sr/mobius-1",
+      "accessed": "2026-12-25"
+    },
+    "mobius-1-202612-int4": {
+      "title": "MOBIUS-1 INT4: Gewichtsarchiv der kleineren Fassung",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-INT4",
+      "accessed": "2026-12-25"
+    },
     "trellis-2-turbo-202612-card": {
       "title": "Voyager TRELLIS.2 Turbo: Modellkarte mit Destillation, Messwerten und Lizenzen",
       "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
@@ -6731,6 +6746,27 @@
           "label": "Projekt",
           "value": "Voyager TRELLIS.2 Turbo",
           "source": "trellis-2-turbo-202612-card"
+        }
+      ],
+      "no_pdf": true
+    },
+    {
+      "slug": "vllm-sr",
+      "name": "vLLM Semantic Router",
+      "initials": "VSR",
+      "summary": "Team hinter dem vLLM Semantic Router, einer offenen Routing-Schicht für Sprachmodelle. Es veröffentlicht mit MOBIUS eine eigene Modellfamilie für Entscheidungen und betreibt dazu einen gehosteten Zugang.",
+      "detail": "Team hinter dem vLLM Semantic Router, einer offenen Routing-Schicht für Sprachmodelle. Es veröffentlicht mit MOBIUS eine eigene Modellfamilie für Entscheidungen und betreibt dazu einen gehosteten Zugang.",
+      "limits": "Die Zuordnung folgt Modellkarte und API-Eintrag. Ein Unternehmen hinter dem Projekt ist nicht belegt; die Karte nennt nur das Team.",
+      "published": "2026-12-25",
+      "checked": "2026-12-25",
+      "sources": [
+        "mobius-1-202612-card"
+      ],
+      "facts": [
+        {
+          "label": "Projekt",
+          "value": "MOBIUS-1",
+          "source": "mobius-1-202612-card"
         }
       ],
       "no_pdf": true
@@ -18387,6 +18423,101 @@
           "label": "Bildencoder",
           "value": "DINOv3, nicht im Gewichtsarchiv; separate Meta-Lizenz",
           "source": "trellis-2-turbo-202612-dino"
+        }
+      ]
+    },
+    {
+      "slug": "mobius-1",
+      "name": "MOBIUS-1",
+      "initials": "MO",
+      "seo_title": "MOBIUS-1: Entscheidungen ohne erzeugten Text",
+      "summary": "MOBIUS-1 liest eine Eingabe einmal und beantwortet dazu viele Fragen, ohne Text zu erzeugen. Je Frage kommen Antwort und Wahrscheinlichkeit zurück. Die Gewichte stehen offen unter Apache 2.0, dazu gibt es eine kostenlose Schnittstelle mit Schlüssel und eine Demo ohne Schlüssel.",
+      "detail": "Rund 28,4 Milliarden Parameter: ein Sprachmodell mit 26,51 Milliarden, ein Bildturm mit Adapter und statt des Sprachkopfs eine Auslese mit 1,7 Millionen Parametern. Fragen sind typisiert als Auswahl, Ja oder Nein, Bewertung, Extraktion, Textspanne, Prüfung, Beziehung, Bildrahmen und Verfolgung. Bis zu 4.096 Fragen je Anfrage in der vLLM-SR-Laufzeit, bis zu 128 je Aufruf von model.decide(), jeweils zur selben Eingabe; 65.536 Positionen für Eingabe und längste Frage.",
+      "access": "Offene Gewichte bei Hugging Face in BF16, dazu Fassungen in FP8 und INT4. Einbindung über Transformers mit trust_remote_code oder über die Laufzeit vLLM-SR. Kostenlose Schnittstelle unter app.vllm-sr.ai mit Schlüssel, eine Demo ohne Schlüssel; für dieses Porträt wurde nichts ausgeführt.",
+      "license": "Apache 2.0 für die Gewichte. Die Karte nennt keine weiteren Bedingungen, keine Schwelle und keinen Vorbehalt für Wettbewerber.",
+      "limits": "Alle Messwerte sind Herstellerangaben: 95,14 Prozent auf bench-v4, Platz eins von 62 Läufen, gemessen mit dem Prüfstand des Benchmarks über die öffentliche Schnittstelle; Kalibrierungsfehler 0,03; 1.024 Fragen in 2,7 Sekunden auf einer AMD Instinct MI325X mit FP8. Eine unabhängige Nachstellung ist nicht belegt. Der Name 30B bezieht sich auf das Basismodell, die Summe liegt bei 28,4 Milliarden.",
+      "rich_model": {
+        "api": "vllm-sr/mobius-1 (Gewichte)",
+        "headline": "Viele Antworten aus einem Lesevorgang, ohne Text",
+        "answer": "MOBIUS-1 liest eine Eingabe einmal und beantwortet dazu viele Fragen, ohne Text zu erzeugen. Je Frage kommen Antwort und Wahrscheinlichkeit zurück. Die Gewichte stehen offen unter Apache 2.0, dazu gibt es eine kostenlose Schnittstelle mit Schlüssel und eine Demo ohne Schlüssel.",
+        "technical": "Rund 28,4 Milliarden Parameter: ein Sprachmodell mit 26,51 Milliarden, ein Bildturm mit Adapter und statt des Sprachkopfs eine Auslese mit 1,7 Millionen Parametern. Fragen sind typisiert als Auswahl, Ja oder Nein, Bewertung, Extraktion, Textspanne, Prüfung, Beziehung, Bildrahmen und Verfolgung. Bis zu 4.096 Fragen je Anfrage in der vLLM-SR-Laufzeit, bis zu 128 je Aufruf von model.decide(), jeweils zur selben Eingabe; 65.536 Positionen für Eingabe und längste Frage.",
+        "practical": "Offene Gewichte bei Hugging Face in BF16, dazu Fassungen in FP8 und INT4. Einbindung über Transformers mit trust_remote_code oder über die Laufzeit vLLM-SR. Kostenlose Schnittstelle unter app.vllm-sr.ai mit Schlüssel, eine Demo ohne Schlüssel; für dieses Porträt wurde nichts ausgeführt.",
+        "input": "Text, JSON, Bilder, Video bis 10 Minuten, PDF bis 50 Seiten",
+        "output": "Je Frage eine Antwort mit Wahrscheinlichkeit, kein erzeugter Text",
+        "context": "65.536 Positionen für Eingabe und längste Frage",
+        "pricing_note": "Kein Preis für die Gewichte. Der kostenlose Zugang läuft über einen Schlüssel; ein bezahlter Tarif wird nicht genannt. Der Aufwand liegt in der Hardware: rund 64 Gigabyte für BF16, 36 GiB für FP8, rund 21 GiB GPU-Speicher im typischen INT4-Betrieb (15,7 GB Gewichte).",
+        "sections": [
+          [
+            "Wie funktioniert das Modell?",
+            "Rund 28,4 Milliarden Parameter: ein Sprachmodell mit 26,51 Milliarden, ein Bildturm mit Adapter und statt des Sprachkopfs eine Auslese mit 1,7 Millionen Parametern. Fragen sind typisiert als Auswahl, Ja oder Nein, Bewertung, Extraktion, Textspanne, Prüfung, Beziehung, Bildrahmen und Verfolgung. Bis zu 4.096 Fragen je Anfrage in der vLLM-SR-Laufzeit, bis zu 128 je Aufruf von model.decide(), jeweils zur selben Eingabe; 65.536 Positionen für Eingabe und längste Frage."
+          ],
+          [
+            "Was erlaubt die Lizenz?",
+            "Apache 2.0 für die Gewichte. Die Karte nennt keine weiteren Bedingungen, keine Schwelle und keinen Vorbehalt für Wettbewerber."
+          ],
+          [
+            "Wie belastbar sind die Angaben?",
+            "Alle Messwerte sind Herstellerangaben: 95,14 Prozent auf bench-v4, Platz eins von 62 Läufen, gemessen mit dem Prüfstand des Benchmarks über die öffentliche Schnittstelle; Kalibrierungsfehler 0,03; 1.024 Fragen in 2,7 Sekunden auf einer AMD Instinct MI325X mit FP8. Eine unabhängige Nachstellung ist nicht belegt. Der Name 30B bezieht sich auf das Basismodell, die Summe liegt bei 28,4 Milliarden."
+          ]
+        ],
+        "faq": [
+          [
+            "Erzeugt MOBIUS Text?",
+            "Nein. Es gibt je Frage eine Antwort und eine Wahrscheinlichkeit zurück, ohne Ausgabetoken."
+          ],
+          [
+            "Wie viele Fragen gehen auf einmal?",
+            "Bis zu 4.096 je Anfrage mit der Laufzeit vLLM-SR, bis zu 128 je Aufruf von model.decide(), jeweils zur selben Eingabe."
+          ],
+          [
+            "Welche Lizenz gilt?",
+            "Apache 2.0 für die Gewichte, ohne weitere Bedingungen in der Karte."
+          ]
+        ],
+        "name": "MOBIUS-1",
+        "date": "2026-12-25",
+        "checked": "2026-12-25",
+        "source": "mobius-1-202612-card",
+        "url": "https://huggingface.co/vllm-sr/mobius-1"
+      },
+      "company": "vllm-sr",
+      "published": "2026-12-25",
+      "checked": "2026-12-25",
+      "sources": [
+        "mobius-1-202612-card",
+        "mobius-1-202612-api",
+        "mobius-1-202612-int4"
+      ],
+      "facts": [
+        {
+          "label": "Modell-ID",
+          "value": "vllm-sr/mobius-1",
+          "source": "mobius-1-202612-api"
+        },
+        {
+          "label": "Parameter",
+          "value": "rund 28,4 Milliarden, davon 26,51 Milliarden Sprachmodell",
+          "source": "mobius-1-202612-card"
+        },
+        {
+          "label": "Formate",
+          "value": "BF16, FP8, INT4",
+          "source": "mobius-1-202612-card"
+        },
+        {
+          "label": "Lizenz",
+          "value": "Apache 2.0",
+          "source": "mobius-1-202612-card"
+        },
+        {
+          "label": "Kontext",
+          "value": "65.536 Positionen für Eingabe und längste Frage",
+          "source": "mobius-1-202612-card"
+        },
+        {
+          "label": "Letzte Änderung am Dateisatz",
+          "value": "25. Dezember 2026",
+          "source": "mobius-1-202612-api"
         }
       ]
     }

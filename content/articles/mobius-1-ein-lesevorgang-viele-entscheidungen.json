@@ -1,0 +1,143 @@
+{
+  "slug": "mobius-1-ein-lesevorgang-viele-entscheidungen",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "MOBIUS 1.0: Ein Lesevorgang, tausende Entscheidungen",
+  "dek": "Mit der vLLM-SR-Laufzeit beantwortet MOBIUS bis zu 4.096 Fragen zur selben Eingabe, ohne Text zu erzeugen.",
+  "published": "2026-12-26T03:24:31+01:00",
+  "modified": "2026-12-26T03:24:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS",
+    "Entscheidungsmodell",
+    "Apache-2.0",
+    "vLLM"
+  ],
+  "key_takeaways": [
+    "Bis zu 4.096 Fragen je vLLM-SR-Anfrage, bis zu 128 je Aufruf von model.decide(), jeweils zur selben Eingabe. [1]",
+    "Rund 28,4 Milliarden Parameter, Auslese statt Sprachkopf. [1]",
+    "Kein erzeugter Text, aber eine Wahrscheinlichkeit je Antwort. [1]"
+  ],
+  "hero": {
+    "alt": "Eine einzelne Leselupe mit geriffeltem Metallgriff vor violettem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Die Lupe steht für das eine Lesen, aus dem viele Antworten kommen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "MOBIUS 1.0 ist kein Chatmodell. Es liest eine Eingabe einmal und beantwortet dazu viele Fragen gleichzeitig, ohne ein Wort zu erzeugen. Zur selben Eingabe sind bis zu 4.096 Fragen je vLLM-SR-Anfrage oder bis zu 128 je Aufruf von model.decide() möglich. Das sind keine parallelen Chats. Die Gewichte liegen offen unter Apache 2.0, dazu gibt es einen kostenlosen Zugang mit Schlüssel. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell tut"
+    },
+    {
+      "t": "p",
+      "x": "Man beschreibt die Entscheidung in eigenen Worten: welche Optionen, welche Stufen, welche Felder. Das Modell gibt je Frage eine Antwort und eine Wahrscheinlichkeit zurück. Es schreibt keine Begründung und keinen Text; in der Beispielausgabe stehen null Ausgabetoken. Das ist der Unterschied zu einem Sprachmodell, das man bittet, eine Klasse zu nennen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Praktisch heißt das: Die Frage ist kein Prompt, sondern ein Datenfeld mit Typ, Anweisung und den erlaubten Antworten. Wer zehn Dokumente mit denselben dreißig Feldern prüft, schreibt die Fragen einmal und schickt sie jedem Dokument mit. Das spart Vorlagen und Nachbearbeitung, weil die Antwort schon in der Form kommt, die man ablegen will. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Nutzen liegt im Zuschnitt: Wer aus einem Dokument zwanzig Felder braucht, stellt zwanzig Fragen und bekommt zwanzig Antworten mit Sicherheit, statt zwanzig Antworten zu erzeugen und sie zu zerlegen. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Kern: Auswahl, Ja oder Nein, Bewertung. [1]",
+        "Erweiterungen: Extrahieren, Spanne, Prüfen, Beziehung, Rahmen, Verfolgen. [1]",
+        "Grenze je Frage: 65.536 Positionen mit der Eingabe zusammen. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wie es aufgebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell hat rund 28,4 Milliarden Parameter: ein Sprachmodell mit 26,51 Milliarden, einen Bildturm mit Adapter und statt des Sprachkopfs eine kleine Auslese mit 1,7 Millionen Parametern. Diese Auslese erzeugt die Antworten und ihre Wahrscheinlichkeiten. Erweiterungen fügen je rund 0,1 Milliarden hinzu, die Beziehungserkennung etwa 0,3. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Name 30B kommt vom Basismodell, nicht von der Summe. Wer die Zahlen nachrechnet, landet bei 28,4 und nicht bei 30. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Fragen sind typisiert. Kern sind Auswahl, Ja oder Nein und eine Bewertung; Erweiterungen decken Extrahieren, Textspanne, Prüfen, Beziehung, Bildrahmen und Verfolgen ab. Je Typ gibt es eine eigene Ausgabeform. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was es verarbeitet"
+    },
+    {
+      "t": "p",
+      "x": "Text und JSON, Bilder, Videos bis zehn Minuten und PDFs bis 50 Seiten. Der Kontext umfasst 65.536 Positionen für die Eingabe und die längste Frage zusammen; Bilder dürfen bis 1,6 Megapixel groß sein, bis zu 64 je Anfrage. Das ist keine Grenze für ein ganzes Buch, sondern für ein Dokument und seine Fragen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei den Formaten gibt es drei Fassungen: BF16 als dieses Archiv, FP8 und INT4. BF16 braucht eine Karte mit rund 64 Gigabyte, FP8 kommt mit 36 GiB aus, INT4 mit 15,7 Gigabyte Gewichten und typisch etwa 21 GiB GPU-Speicher laut INT4-Karte, bei den längsten Eingaben etwa 26 GiB. Für kleine Versuche reicht laut Karte auch ein Prozessor. [1] [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Unterschied zu einem Agenten ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Agent führt Schritte aus und erzeugt dabei Text, oft in mehreren Runden, und jede Runde kostet Zeit und Geld. MOBIUS entscheidet und hört auf, in einem Durchlauf. Für Weiterleitungen, Prüfungen, Feldbelegung oder Bewertungen kann das reichen. Ob es günstiger ist, hängt vom eigenen Betrieb ab. Für eine Antwort, die ein Mensch lesen soll, ist es das falsche Werkzeug. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man es betreibt"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Wege sind beschrieben. Der einfache ist die Bibliothek mit trust_remote_code=True; sie lädt die Gewichte und beantwortet Fragen aus einer Liste. Der schnellere ist die eigene Laufzeit vLLM-SR, die laut Karte die hohe Zahl von 4.096 Fragen je Anfrage trägt. Der Bibliotheksaufruf model.decide() unterstützt bis zu 128 Fragen pro Aufruf. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb zählt der Speicher. BF16 braucht eine Karte mit rund 64 Gigabyte, FP8 eine mit 36, INT4 kommt mit 15,7 Gigabyte Gewichten und typisch etwa 21 GiB GPU-Speicher laut INT4-Karte, bei den längsten Eingaben etwa 26 GiB aus. Die Modellkarte ordnet die 99,3 Prozent gleichen Antworten gegenüber BF16 der FP8-Fassung zu, nicht INT4. [1] [3] [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt außerdem eine Versionsfalle: Wer zwei Fassungen des Remote Codes im selben Python-Prozess lädt, kann laut Karte einen Fehler auslösen; v1.1 behebt das. Wer die Gewichte einbindet, sollte die Revision festnageln statt dem Hauptzweig zu folgen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Zahlen stammen vom Projekt. Ein eigener Aufruf wurde für diese Analyse nicht gemacht. Die Lizenz ist Apache 2.0, der kostenlose Zugang läuft über einen Schlüssel; ob er dauerhaft kostenlos bleibt, sagt die Karte nicht. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1: Modellkarte mit Aufbau, Grenzen und Messwerten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face API: MOBIUS-1 mit Lizenzfeld und Zeitstempel",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/vllm-sr/mobius-1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 INT4: Gewichtsarchiv der kleineren Fassung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-INT4",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "architekturen-im-ueberblick"
+  ]
+}
