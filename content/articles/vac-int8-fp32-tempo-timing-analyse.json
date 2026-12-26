@@ -1,0 +1,137 @@
+{
+  "slug": "vac-int8-fp32-tempo-timing-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "VAC: kleinerer Export, nicht immer schneller",
+  "dek": "VAC misst im INT8-Export rund ein Viertel der FP32-Datei. Die Anbieterwerte zeigen Unterschiede bei Tempo und Timing, aber keinen unabhängigen Hörtest.",
+  "published": "2026-12-26T21:51:13+01:00",
+  "modified": "2026-12-26T21:51:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "ONNX",
+    "Sprachsynthese",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "INT8 und FP32 auf zwei CPU-Threads bei 50 Sätzen je Stimme verglichen. [1]",
+    "INT8 ist je nach Stimme schneller oder langsamer. [1]",
+    "Ausgabedauer kann um etwa 100 Millisekunden abweichen. [1]"
+  ],
+  "hero": {
+    "alt": "Eine Stimmgabel in goldfarbenem Druck auf hellem Papier.",
+    "caption": "Die Stimmgabel steht für den Unterschied zwischen Klang und Timing.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Der kleinere VAC-Export schrumpft auf rund 10,81 Megabyte. In den internen Tests des Anbieters läuft INT8 auf der CPU je nach Stimme schneller oder langsamer als FP32. Auch die Dauer kann abweichen. Die veröffentlichten Qualitätswerte sind automatische Schätzungen und kein unabhängiger Hörtest."
+    },
+    {
+      "t": "h2",
+      "x": "Warum es zwei Testtabellen gibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt eine Auswertung für die PyTorch-Variante in FP32 mit 100 zurückgehaltenen Sätzen je Stimme. Dort liegt der mittlere UTMOS-Wert von VAC bei 3,971 gegenüber 4,370 für Kokoro-82M. UTMOS ist eine automatische Schätzung der Sprachqualität, keine Abstimmung unter Testhörern. Die Tabelle nennt ferner eine mittlere Wortfehlerrate von 4,17 Prozent für VAC. Hier bedeutet das: Ein Spracherkennungsmodell schreibt die synthetische Stimme mit und sein Transkript wird am vorgesehenen Text gemessen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die zweite Tabelle nutzt ONNX Runtime, zwei CPU-Threads und 50 zurückgehaltene Sätze je Stimme. Sie stellt FP32 und INT8 unmittelbar nebeneinander. Diese beiden Tabellen sind nicht austauschbar. Unterschiedliche Laufzeitumgebungen und Stichproben können die Werte verschieben. Wer die Auswirkungen der Quantisierung einordnen will, sollte sich deshalb an den direkten Vergleich innerhalb der zweiten Tabelle halten. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "44.222.786 Bytes für den FP32-Graphen. [4]",
+        "10.808.758 Bytes für den INT8-Graphen. [4]",
+        "Interne ONNX-Messung, kein unabhängiger Hörtest. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Klein heißt nicht immer schneller"
+    },
+    {
+      "t": "p",
+      "x": "In der ONNX-Tabelle steigt der Tempowert bei af_heart von 4,0 auf 4,9 Echtzeitfaktoren. Bei am_echo sinkt er dagegen von 5,1 auf 4,8. Die Richtung hängt damit im dokumentierten CPU-Test von der Stimme ab. Die pauschale Aussage, INT8 liefere in jeder Konfiguration schnelleres Audio, wäre nicht durch die Daten gedeckt. Erst recht sagen diese Werte nichts Verlässliches über einen anderen Prozessor oder einen anderen Ausführungsmotor. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Wortfehlerrate steigt bei am_echo in derselben Tabelle von 3,6 auf 4,2 Prozent. Der automatisch berechnete UTMOS-Wert liegt zugleich bei 3,804 in FP32 und 3,808 in INT8. Wer nur die zweite Zahl zitiert, könnte eine Verbesserung vermuten, obwohl die erste Kennzahl in die andere Richtung weist. Kleine Unterschiede sind ohne Streuungsangaben und Hörvergleich keine verlässliche Rangfolge. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Timing ist eine eigene Eigenschaft"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt für einen Teil der Eingaben eine mögliche Abweichung der Ausgabedauer von bis zu ungefähr 100 Millisekunden. Sie schreibt diese Beobachtung dem quantisierten Export zu. Das ist ein anderer Messgegenstand als die Verständlichkeit. Auch bei vergleichbaren Qualitätsschätzungen muss eine erzeugte Datei deshalb nicht genau gleich lang sein. Beim Einsatz mit Untertiteln oder fest zugeschnittenen Clips kann schon eine kleine Veränderung der Dauer relevant sein. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die vier Hörbeispiele beantworten eine engere Frage als ein Hörtest. Laut Karte spricht jede Stimme darin einen anderen Satz. Das gibt einen Eindruck vom Klang einer Stimme, trennt aber den Einfluss des Textes nicht vom Einfluss der Stimme. Die Karte bietet außerdem Vergleichsclips mit Kokoro für dieselben Sätze. Das ist für eine eigene Hörprobe hilfreich, ersetzt aber keine Bewertung mit mehr Material, definierten Kriterien und unabhängigen Hörern. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die kleinere Datei belegt"
+    },
+    {
+      "t": "p",
+      "x": "Die Dateiliste ist die solidere Quelle für die Größenfrage. Sie weist 10.808.758 Bytes für den INT8-Graphen und 44.222.786 Bytes für FP32 aus. Damit ist die kleinere Variante ungefähr ein Viertel so groß. Ob sie im Betrieb weniger Arbeitsspeicher benötigt oder auf dem Zielgerät schneller startet, lässt sich daraus nicht direkt bestimmen. Beides hängt auch von Bibliotheken und Vorverarbeitung ab. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Veröffentlichung liefert somit zwei prüfbare Exportdateien und Herstellerwerte zum Vergleich. Sie belegt keine allgemeine Qualitätsführerschaft. Sinnvoll ist die getrennte Betrachtung von Dateigröße, Verarbeitungstempo, Verständlichkeit und Timing. Eine Anwendung, die kurze englische Hinweise abspielt, gewichtet diese Punkte möglicherweise anders als ein Projekt, das Clips auf vorhandene Zeitmarken abstimmt. Die Modellkarte nennt kein Ergebnis für Deutsch und keinen unabhängigen Vergleich. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zur Einordnung des Tempowerts hilft die Einheit: Der Echtzeitfaktor stellt die Dauer des erzeugten Audios in Beziehung zur benötigten Rechenzeit. Er ist kein Messwert für die Wartezeit bis zur ersten Ausgabe. Gerade bei sehr kurzen Texten können Aufbereitung und Start des Ausführungsmotors auffallen, die ein reiner Graphenvergleich nicht für jede Anwendung abbildet. Die Tabelle ist eine Orientierung für die dort beschriebene Konfiguration, keine Zusicherung für einen vollständigen Dienst. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC: Modellkarte und Messprotokolle",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Versionshistorie und Gewichtsupload",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Hub-Metadaten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Dateiliste und exakte Größen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Hinweise zu Bestandteilen Dritter",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/NOTICE",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Browser-Demo des Anbieters",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/spaces/Seedyai/Vac-TTS-Demo",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "llm-quantisierung-verfahren-grundlagen",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}

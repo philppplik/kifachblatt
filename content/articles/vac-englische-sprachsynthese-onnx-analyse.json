@@ -1,0 +1,141 @@
+{
+  "slug": "vac-englische-sprachsynthese-onnx-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "VAC: vier englische Stimmen in einem kleinen Modell",
+  "dek": "VAC bietet vier englische Stimmen und zwei ONNX-Exporte. Der kleine Export misst rund 10,81 MB, die Textvorverarbeitung greift auf Kokoro-Technik zurück.",
+  "published": "2026-12-26T21:51:13+01:00",
+  "modified": "2026-12-26T21:51:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Seedyai",
+    "Sprachsynthese",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "Laut Anbieter 9,91 Millionen Parameter und vier Stimmen. [1]",
+    "44,22 MB für FP32, 10,81 MB für INT8. [4]",
+    "Kokoro-Textaufbereitung, keine Kokoro-82M-Gewichte im Paket. [1] [5]"
+  ],
+  "hero": {
+    "alt": "Eine Mikrofonkapsel in dunkelblauem Druck auf hellem Papier.",
+    "caption": "Das Mikrofon steht für die vier englischen Stimmen des Modells.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "VAC ist ein englisches Sprachsynthesemodell mit laut Anbieter 9,91 Millionen Parametern und vier Stimmen. Seine zwei ONNX-Exporte verwenden dieselbe Modellarchitektur und unterscheiden sich in der Genauigkeit der gespeicherten Gewichte. Die kleinere Datei ist rund 10,81 Megabyte groß. Für die Textvorbereitung nutzt VAC Technik aus dem Kokoro-Umfeld."
+    },
+    {
+      "t": "h2",
+      "x": "Was veröffentlicht wurde"
+    },
+    {
+      "t": "p",
+      "x": "Seedyai bündelt für VAC zwei ONNX-Dateien, zwei PyTorch-Gewichtsdateien, eine Konfiguration und eine Demoumgebung. Die Hub-Historie datiert den ersten Commit auf den 25. Dezember 2026. Der als Upload des Modellpakets bezeichnete Commit ist jünger: Er stammt vom 26. Dezember, 01:12:36 UTC. Später am selben Tag folgt ein Commit mit dem Verweis auf die Browser-Demo. Das sind Versionszeiten. Eine erste öffentliche Freischaltminute ist damit nicht belegt. [1] [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Metadaten weisen Apache 2.0 aus. Das Repository enthält sowohl eine Lizenzdatei als auch Hinweise zu Bestandteilen Dritter. Bei der Einordnung kommt es darauf an, ob von VAC selbst, der externen Textaufbereitung oder den für Trainingsmaterial verwendeten Quellen die Rede ist. „Kokoro“ im Hub-Schlagwort ist weder ein Beleg für identische Gewichte noch ein Hinweis, dass es zwei voneinander unabhängige VAC-Modelle gibt. [1] [3] [5]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Ein Modell, vier englische Stimmen. [1]",
+        "Paketcommit am 26. Dezember, 01:12:36 UTC. [2]",
+        "Apache 2.0 für VAC, separate Hinweise zu Bestandteilen Dritter. [3] [5]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Eine Architektur, vier Stimmen"
+    },
+    {
+      "t": "p",
+      "x": "Laut Karte teilen sich die vier auswählbaren Stimmen dieselben 9,91 Millionen Parameter. Die Stimme wird über einen Eintrag in einer Stiltabelle gewählt. Es sind keine vier separat herunterladbaren Sprachmodelle. Der veröffentlichte Umfang ist Englisch, mit amerikanischen und britischen Stimmvarianten. Weitere Sprachen nennt der Anbieter als Vorhaben. Das ist keine Zusage, dass der aktuelle Stand etwa deutschen Text zuverlässig vorliest. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell erzeugt laut Karte eine Wellenform mit 24 Kilohertz. Es nimmt im ONNX-Graphen keine freie Texteingabe entgegen: Vor der Synthese werden Schriftzeichen erst in Laute und dann in die passenden Token übersetzt. Diese Vorverarbeitung ist nicht im ONNX-Graphen enthalten. Der kleine Export beschreibt deshalb die Größe der Modellkomponente, nicht die Größe jeder vollständigen Anwendung, die auf einem Gerät laufen soll. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Beziehung zu Kokoro besteht"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte sagt, das Modell sei mit zufällig initialisierten Gewichten gestartet. Zugleich nennen Karte und Hinweisdatei synthetische Kokoro-82M-Sprachausgaben als Teil der Trainingsgrundlage. Die Textaufbereitung verwendet das Kokoro-Phonemvokabular und dazugehörige Werkzeuge. Teile der Laufzeitkomponenten bauen auf offenem Kokoro-Code auf. Die Gewichte von Kokoro-82M selbst sind laut Hinweisdatei nicht enthalten und laut Karte für die Inferenz nicht erforderlich. Diese Aussagen passen zusammen, weil Trainingsmaterial, Programmcode, Vorverarbeitung und Modellgewichte unterschiedliche Dinge sind. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die beiden Dateigrößen bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Laut Dateiliste misst der FP32-Graph 44.222.786 Bytes und der INT8-Graph 10.808.758 Bytes. Die kleinere Variante speichert quantisierte Gewichte. Nicht alle Berechnungen der Anwendung laufen damit automatisch in Acht-Bit-Arithmetik. Auch der Speicherbedarf beim Ausführen lässt sich aus den Dateigrößen allein nicht ablesen. Dazu gehören unter anderem der Ausführungsmotor sowie die Textvorverarbeitung. Die beiden PyTorch-Dateien sind eine weitere Verpackungsform des veröffentlichten Modells. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter verlinkt auch eine Browser-Demo; die Karte nennt außerdem einen lokal betreibbaren Demo-Server. Ein verlinktes Web-Interface ist kein Nachweis für eine separat angebotene Schnittstelle. Ein eigener API-Start oder ein Preis ist in den geprüften Quellen nicht belegt. Für die Auswahl zwischen den Dateien ist deshalb zuerst zu klären, welcher Ausführungsmotor im eigenen Aufbau tatsächlich genutzt wird und ob die Textvorverarbeitung bereits an anderer Stelle vorhanden ist. [1] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich das Angebot einordnen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Der Anlass für die Veröffentlichung ist das Inferenzpaket, nicht eine unabhängig nachgewiesene Qualitätsstufe. Wer auf wenig Speicherplatz zielt, hat eine kleinere Datei zur Wahl. Wer denselben Zeitverlauf für bereits abgestimmte Audiosegmente braucht, sollte nach den dokumentierten Unterschieden der Formate urteilen. Der Anbieter nennt bei einem Teil der Eingaben leichte Abweichungen der Ausgabedauer. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein weiterer Unterschied betrifft die Aufteilung der Komponenten. In PyTorch liegen Textseite und Decoder in zwei Dateien. Bei ONNX stellt jedes der beiden Formate dagegen einen exportierten Graphen bereit. Dass sich das Format ändert, macht daraus kein neues Training und keine neue Stimme. Die dokumentierten Eingaben für die ONNX-Dateien bleiben Phonem-Token, Stimmindex und Sprechtempo. Der Unterschied zwischen einer austauschbaren Modelldatei und einer fertigen Vorleseanwendung bleibt damit auch bei der kleineren Datei bestehen. [1] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC: Modellkarte und Messprotokolle",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Versionshistorie und Gewichtsupload",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Hub-Metadaten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Dateiliste und exakte Größen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Hinweise zu Bestandteilen Dritter",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/NOTICE",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Browser-Demo des Anbieters",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/spaces/Seedyai/Vac-TTS-Demo",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "llm-quantisierung-verfahren-grundlagen",
+    "neutts-mini-1-lokal-sprachsynthese-analyse",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
