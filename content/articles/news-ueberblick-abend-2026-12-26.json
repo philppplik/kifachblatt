@@ -1,0 +1,168 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-26",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-26T15:50:00+01:00",
+  "modified": "2026-12-26T15:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Astronomie",
+    "KI-Inferenz",
+    "Softwaremigration"
+  ],
+  "sources": [
+    {
+      "title": "Digital Tycho: Benchmarking scientific discovery by AI through active telescope observations",
+      "publisher": "arXiv; Fudan University",
+      "url": "https://arxiv.org/html/2612.40894v1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "publisher": "arXiv; Hashgrid und University of Bucharest",
+      "url": "https://arxiv.org/html/2612.40502v1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Code Migration Benchmark: Evaluating AI Models’ Autonomous Code Migration Performance",
+      "publisher": "arXiv; Vals AI",
+      "url": "https://arxiv.org/html/2612.40054v1",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "key_takeaways": [
+    "In einem simulierten Teleskoptest erhielten laut Preprint nur drei von 19 Agentenkonfigurationen Punkte für die richtige Form des veränderten Kraftgesetzes. [1] Gute Zahlenwerte allein reichten dafür nicht. [1]",
+    "Bei Qwen3-4B sinkt der belegte Grafikspeicher beim Erzeugen neuer Tokens mit 32.000 Kontexttokens auf einer NVIDIA L4 laut Preprint von 12,87 GB auf 8,70 GB, wenn eine Sequenz verarbeitet wird. [2] KVBits komprimiert den Zwischenspeicher für frühere Tokens, nicht die Gewichte des Sprachmodells. [2]",
+    "Claude Fable 5 kommt im Test zur Programmmigration laut Preprint auf 55,1 Prozent im nach Quellprojekten gewichteten Mittel der verdeckten Verhaltenstests. [3] Das ist keine Quote vollständig übertragener Programme. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 26. Dezember 2026, 15:50 Uhr MEZ. Drei Preprints prüfen, wie Agenten Beobachtungen für eine Theorie auswählen, wie viel Platz der Modellkontext braucht und ob ein umgeschriebenes Programm sich noch wie das Original verhält."
+    },
+    {
+      "t": "h2",
+      "x": "Digital Tycho: Mit einem Teleskop eine Hypothese prüfen"
+    },
+    {
+      "t": "callout",
+      "title": "Die Form des Kraftgesetzes ist eine eigene Prüfung",
+      "x": "In einem simulierten Teleskoptest erhielten laut Preprint nur drei von 19 Agentenkonfigurationen Punkte für die richtige Form des veränderten Kraftgesetzes. [1] Gute Zahlenwerte allein reichten dafür nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team an der Fudan University lässt Agenten auf einem simulierten Planeten Aufnahmezeit, Standort, Ausrichtung und Vergrößerung wählen. [1] Sie bekommen ein Bild statt der Koordinaten der Himmelskörper. [1] Aus ihren Beobachtungen sollen sie unter anderem relative Massen, Achsneigung und ein leicht verändertes Gravitationsgesetz ableiten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Prüfsoftware unterscheidet zwischen dem numerischen Übereinstimmen der Kraft und dem Erkennen ihrer funktionalen Form. [1] Selbst das unveränderte Newtonsche Gesetz erreicht ohne Bilder im Aufgabenpool im Erwartungswert 24,15 von 27,92 Punkten für die numerische Kraft allein. [1] Das ist keine Gesamtnote und kein Vergleich auf denselben zufällig zugeteilten Aufgaben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Agentenkonfigurationen unterschieden sich etwa bei Anleitung, Rechenbudget und Beobachtungsverfahren; die Ziehungen waren nicht identisch. [1] Die Studie vergleicht ganze Läufe, nicht isoliert die Sprachmodelle. [1] Die ideale Kamera und die festen Sterne lassen reale Messunsicherheit außen vor. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "KVBits: Einen Speicher für mehrere Modellschichten teilen"
+    },
+    {
+      "t": "callout",
+      "title": "Messung beim Erzeugen neuer Tokens, nicht beim Einlesen",
+      "x": "Bei Qwen3-4B sinkt der belegte Grafikspeicher beim Erzeugen neuer Tokens mit 32.000 Kontexttokens auf einer NVIDIA L4 laut Preprint von 12,87 GB auf 8,70 GB, wenn eine Sequenz verarbeitet wird. [2] KVBits komprimiert den Zwischenspeicher für frühere Tokens, nicht die Gewichte des Sprachmodells. [2]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Qwen3-4B: Grafikspeicher auf einer NVIDIA L4",
+      "labels": [
+        "Eine Sequenz",
+        "Zwei Sequenzen",
+        "Drei Sequenzen"
+      ],
+      "series": [
+        {
+          "name": "bf16 ohne KVBits",
+          "values": [
+            12.87,
+            17.59,
+            22.31
+          ]
+        },
+        {
+          "name": "Mit KVBits",
+          "values": [
+            8.7,
+            8.88,
+            9.16
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 24,
+      "unit": " GB",
+      "alt": "Bei einer, zwei und drei Sequenzen benötigt die bf16-Variante 12,87, 17,59 und 22,31 GB Grafikspeicher, KVBits 8,70, 8,88 und 9,16 GB.",
+      "caption": "Grafikspeicher beim Erzeugen neuer Tokens bei 32.000 Kontexttokens pro Sequenz. Gemessen auf einer NVIDIA L4 mit 24 GB. Dargestellt sind nur gleich große Läufe, die mit beiden Verfahren auf die GPU passten. [2]",
+      "source": "Bicsi, Tabelle 3"
+    },
+    {
+      "t": "p",
+      "x": "Lucian Bicsi von Hashgrid und der University of Bucharest speichert für einen älteren Token die Schlüssel und Werte aller Schichten gemeinsam in einem Code mit 2.048 Bytes. [2] Jede Schicht liest nur einen Teil davon und rechnet mit dem Code, statt alle Werte zuerst wieder ins ursprüngliche Zahlenformat zu bringen. [2] Einige Tokens am Anfang und Ende bleiben in voller Genauigkeit gespeichert. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Qwen3-4B erreicht mit dem komprimierten Speicher im Mittel über acht LongBench-Aufgaben 56,92 statt 57,31 Punkte. [2] Im RULER-Test zur Verfolgung von Variablen bei 32.000 Tokens löst die komprimierte Variante 40,0 Prozent statt 50,0 Prozent; bei den drei anderen dort ausgewiesenen Suchaufgaben ändert sich der Wert nicht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Einlesen eines Prompts berichtet der Autor keine kürzere Wartezeit. [2] Der zusätzliche Codec belegt selbst Speicher, was laut Preprint bei einem einzelnen kurzen Prompt ins Gewicht fällt. [2] Tests mit deutlich größeren Modellen und längeren Denkspuren stehen aus. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Code Migration: Das Verhalten zählt, nicht die Ähnlichkeit des Codes"
+    },
+    {
+      "t": "callout",
+      "title": "Verdeckte Tests am tatsächlich gebauten Programm",
+      "x": "Claude Fable 5 kommt im Test zur Programmmigration laut Preprint auf 55,1 Prozent im nach Quellprojekten gewichteten Mittel der verdeckten Verhaltenstests. [3] Das ist keine Quote vollständig übertragener Programme. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Team von Vals AI prüfte 23 Modelle an zwei Aufgabengruppen: 30 Open-Source-Kommandozeilenprogramme in modernen Sprachen und zehn Übertragungen von COBOL zu Java. [3] Bei den Kommandozeilenprogrammen wurde jedes Quellprojekt in vier Zielsprachen übertragen; im Gesamtergebnis zählt jedes Quellprojekt gleich viel. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Claude Fable 5 erreicht im Mittel 60,1 Prozent bei den Kommandozeilenaufgaben und 40,0 Prozent bei den COBOL-Aufgaben. [3] GPT 5.5 erreicht 36,9 beziehungsweise 70,0 Prozent. [3] Die Tests vergleichen beobachtbares Verhalten wie Ausgaben oder erzeugte Dateien nach dem Übersetzen, nicht die Ähnlichkeit des Quelltexts. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Alle Modelle arbeiteten mit derselben Agentenumgebung ohne Netzzugang. [3] Die modernen Aufgaben decken keine vollständigen Webanwendungen ab. [3] Eine getrennte Bewertung der Codequalität erfolgte durch ein Sprachmodell; wie gut dessen Urteile mit denen von Menschen übereinstimmen, wurde nicht geprüft. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Haben die Agenten echte Planeten beobachtet?",
+      "a": "Nein. Sie erhielten Bilder aus einem Simulator. [1] Die Forschenden änderten dessen Kraftgesetz absichtlich, damit das bekannte Newtonsche Gesetz nur eine Näherung war. [1]"
+    },
+    {
+      "q": "Sind 2.048 Bytes der gesamte Speicherbedarf je Token?",
+      "a": "Nur die komprimierten Einträge im KV-Cache haben diese Größe. [2] Der Test lässt einige Tokens in voller Genauigkeit; das Modell und der zusätzliche Codec brauchen ebenfalls Speicher. [2]"
+    },
+    {
+      "q": "Zählt ein nur teilweise funktionierendes Programm im Migrationstest?",
+      "a": "Ja. Pro Aufgabe zählt der Anteil bestandener Verhaltenstests; ein nicht baubares Programm erhält keine Punkte. [3]"
+    }
+  ],
+  "title": "Forschung: Simulierte Planeten, KV-Cache und Softwaremigration",
+  "dek": "Ein Teleskop-Benchmark trennt Messwert und Gesetz, KVBits komprimiert den Modellkontext und ein Migrationstest vergleicht das Verhalten ganzer Programme.",
+  "related": [
+    "news-ueberblick-mittag-2026-12-26",
+    "news-ueberblick-abend-2026-12-25"
+  ],
+  "hero": {
+    "alt": "Ein heller Stecker mit zwei Stiften wirft auf blauem Grund den Schatten eines Steckers mit drei Stiften.",
+    "caption": "Stecker und Schatten stehen für die Übertragung eines Programms in eine andere Sprache, ohne sein Verhalten zu ändern.",
+    "ai_generated": true
+  }
+}
