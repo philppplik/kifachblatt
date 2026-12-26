@@ -1,0 +1,153 @@
+{
+  "slug": "tazo-decision-v1-audioentscheidungen-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Tazo Decision v1: Audioentscheidungen statt Freitext",
+  "dek": "Ein Modell, das aus einer Aufnahme und einer Frage je vorgegebener Antwort einen Wert liefert. Wie es gebaut ist und was der Betrieb braucht.",
+  "published": "2026-12-26T13:47:31+01:00",
+  "modified": "2026-12-26T13:47:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tazo Decision v1",
+    "Audio",
+    "Sprachassistenten",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "Rund 76 Millionen trainierte Parameter auf Qwen2.5-Omni-7B. [1]",
+    "311 Megabyte Datei, Basis muss separat geladen werden. [2] [3]",
+    "Bis zu 32 Optionen, kein Freitext. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Studiomikrofon auf einer Flaeche, korallenrot grundiert mit hartem Farbschnitt.",
+    "caption": "Das Mikrofon steht fuer die Entscheidung, die direkt aus dem Ton kommt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Tazo Decision v1 ist ein Audiomodell, das keine Texte schreibt, sondern aus einer Aufnahme und einer Frage die Wahrscheinlichkeit für jede vorgegebene Antwort liefert. Es baut auf Qwen2.5-Omni-7B auf, trainiert sind nur rund 76 Millionen eigene Parameter. Die Datei ist 311 Megabyte groß, die Basis muss getrennt geladen werden."
+    },
+    {
+      "t": "h2",
+      "x": "Wofür das Modell gedacht ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Sprachassistent trifft am Telefon ständig kleine Entscheidungen: Ist der Anrufer fertig, oder macht er nur eine Pause? Spricht er mit dem Assistenten oder mit jemandem im Raum? War das eine Unterbrechung, oder hört das System sich selbst? Ein allgemeines Audiomodell kann solche Fragen beantworten, aber als Fließtext, der erst ausgewertet werden muss und keine belastbare Sicherheit mitbringt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Tazo Decision v1 dreht das um. Es gibt eine feste Liste von Antworten, und das Modell liefert für jede einen Wert. Damit kann es keine Antwort außerhalb der Liste geben, und die Werte lassen sich mit Schwellen prüfen. Die Ankündigung nennt als Vorbild ausdrücklich ein früheres Modell derselben Bauart und beschreibt die eigene Arbeit als Umsetzung dieses Gedankens für Audio. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Entscheidung entsteht"
+    },
+    {
+      "t": "p",
+      "x": "Der Kern ist ein Satz von 32 besonderen Marken im Wortschatz. Im Prompt bekommt jede Antwortmöglichkeit eine solche Marke. Das Modell liest den ganzen Prompt einmal, und der Wert für eine Option ist das Produkt aus dem letzten verborgenen Zustand und einer eigenen Ausgabe-Einbettung dieser Marke. Über die Optionen der Frage läuft dann eine Normalisierung. Es gibt keinen Erzeugungszyklus, und es passen bis zu 32 Optionen in eine Frage. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Reihenfolge im Prompt ist bewusst gewählt: erst das Audio, dann Frage und Optionen. Weil das Sprachmodell ursächlich rechnet, ist alles bis zum Ende des Audios gleich, unabhängig von der Frage. Eine Aufnahme lässt sich damit einmal verarbeiten und mit mehreren Fragen belegen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte der Basis bleiben eingefroren. Dazu kommen zwei Anpassungen. In jedem Vorwärtsblock des Sprachmodells sitzt eine Mischung aus vier gerouteten Experten und einem geteilten Experten, jeweils Rang acht, mit Auswahl der zwei besten pro Token. In den oberen acht der 32 Blöcke des Audio-Encoders sitzt eine Anpassung mit Rang acht. Zusammen sind das rund 76 Millionen Parameter, etwa ein Prozent der Basis. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "76 Millionen trainierte Parameter. [1]",
+        "311 Megabyte Datei. [2]",
+        "Bis zu 32 Optionen je Frage. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde in zwei Stufen. Die erste trainiert nur den Encoder und die Marken, rund 1,7 Millionen Parameter, auf etwa 106.000 Multiple-Choice- und Ja-Nein-Fragen. Die zweite fügt die Expertenmischung hinzu und wiederholt einen Teil der ersten Daten. Der Anbieter nennt als Grund für die Mischung, dass sich verschiedene Hörfähigkeiten gegenseitig verdrängen, wenn sie sich einen einzigen Adapter teilen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Trainingslauf brauchte laut Beitrag eine A100 mit 40 Gigabyte und rund 43 Stunden. Der Lastausgleich blieb zwischen dem 1,00- und 1,11-fachen des Idealwerts, die Token verteilten sich also fast gleichmäßig auf die Experten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository enthält eine Safetensors-Datei mit 311 Megabyte, eine Konfiguration, ein Ladeskript und eine Datei mit den Messwerten. Die Plattform zählt 77,8 Millionen Parameter in einfacher Genauigkeit und bestätigt die Lizenz. Wer das Modell nutzt, lädt zusätzlich Qwen2.5-Omni-7B; dessen Lizenz gilt für diesen Teil. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für kurze Aufnahmen nennt die Karte rund 18 Gigabyte Grafikspeicher im Betrieb mit halber Genauigkeit. Das Audio wird auf 16 Kilohertz und einen Kanal gebracht. Getestet wurde auf einer A100 mit 40 Gigabyte. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, der in der Beschreibung des Verfahrens steckt: Der Bildteil der Basis wird nicht verwendet. Qwen2.5-Omni-7B bringt einen Bildturm mit, der hier stillgelegt ist; das Modell hört also nur. Für ein Entscheidungsmodell am Telefon ist das folgerichtig, es verkleinert aber nicht den Speicherbedarf, weil die Basis vollständig geladen wird. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Aufruf gibt es drei Formen: eine Frage mit Optionen, eine Frage ohne Optionen als Ja-Nein-Frage und ein Stapel mehrerer Fragen in einem Durchlauf. Ein Clip gehört zu einer Frage; wer mehrere Aufnahmen vergleichen will, muss sie mit einer kurzen Stille verbinden und im Kontext beschreiben, wo welche liegt. Die Karte empfiehlt außerdem, die Reihenfolge der Optionen über verglichene Aufrufe hinweg gleich zu lassen. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann es erschien"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte liegen seit dem 12. Dezember im Repository, die Ankündigung ist auf den 18. Dezember datiert, die öffentliche Demo folgte am 19. Dezember. Ein Angebot als gehostete Schnittstelle mit Preis ist nicht belegt; die Demo läuft als Anwendung im Browser. [1] [5] [6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tazo Labs: Ankündigung zu tazo-decision-v1 vom 18. Dezember",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: tazolabs/tazo-decision-v1 mit Lizenz und Groesse",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/tazolabs/tazo-decision-v1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste tazolabs/tazo-decision-v1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/tazolabs/tazo-decision-v1/tree/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Modellkarte tazolabs/tazo-decision-v1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Demo tazolabs/tazo-decision-v1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/spaces/tazolabs/tazo-decision-v1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste tazolabs/tazo-decision-v1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/tazolabs/tazo-decision-v1/commits/main",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "inferenz-und-kosten-verstehen",
+    "multimodale-modelle",
+    "agenten-architekturen"
+  ]
+}
