@@ -6,7 +6,7 @@
  "title": "OCRia-1: LlamaIndex' 4B-Parser liest Tabellen und Charts",
  "dek": "Dokument-Parsing als Markdown: Tabellen als HTML, Diagramme als Datentabellen, Formeln als LaTeX. ParseBench-Spitzenwerte, offene Gewichte mit Lizenzgrenzen.",
  "published": "2026-11-29T07:19:57+01:00",
- "modified": "2026-12-06T16:35:00+01:00",
+ "modified": "2026-12-26T03:34:11+01:00",
  "author": "philipp-paulik",
  "tags": [
   "OCRia",
@@ -20,7 +20,7 @@
   "OCRia-1 ist ein 4B-Vision-Language-Modell von LlamaIndex auf Basis von Qwen3.5-4B: Es liest ein Seitenbild und schreibt die Seite als Markdown, Tabellen als HTML mit colspan/rowspan, Diagramme als Datentabellen.",
   "Auf den ParseBench-Ranglisten meldet die Karte 85,24 (ParseBench 2, Rang 7 von 61) und 84,65 (ParseBench 1, Rang 2 von 158), jeweils bestes Open-Weight-Modell - wobei ParseBench von LlamaIndex selbst gepflegt wird.",
   "Trainiert auf 100.979 Seiten (82.943 reale, 18.036 synthetische), mit SFT, verstärkendem Lernen gegen prüfbare Belohnungen und Checkpoint-Mittelung aus zwei RL-Ständen.",
-  "Tempo laut Report: rund 4.700 Token/s auf einer B200 im optimierten Serving-Stack; die offenen BF16-Gewichte auf Standard-vLLM sind mit 320 bis 330 Token/s etwa neunmal langsamer.",
+  "Tempo laut Report: rund 4.700 Token/s reine Dekodierung bei einer Anfrage auf einer B200 im optimierten Stack. Im End-to-End-Vergleich, einschließlich der Zeit bis zum ersten Token, ist der optimierte Stack laut Bericht etwa neunmal so schnell wie das offene BF16-Modell auf Standard-vLLM.",
   "Die Lizenz (OCRia-1 Model and Code License, auf Open RAIL-M aufbauend) ist kein Open Source: kostenlos für Forschung, privat und Firmen unter 2 Mio. USD Umsatz und Finanzierung; darüber und für konkurrierende Parsing-Produkte wird eine kommerzielle Lizenz nötig."
  ],
  "hero": {
@@ -45,7 +45,7 @@
   {
    "title": "OCRia-1 Technical Report (arXiv 2611.00092)",
    "publisher": "arXiv",
-   "url": "https://arxiv.org/abs/2611.00092",
+   "url": "https://arxiv.org/abs/2611.00092v2",
    "accessed": "2026-11-29"
   },
   {
@@ -161,7 +161,7 @@
   },
   {
    "t": "p",
-   "x": "Die Report-Spitzenwerte - rund 4.700 Token/s bei einer Anfrage und 10,2 Seiten pro Sekunde bei 64 parallelen Anfragen auf einer B200 - gelten für den LlamaParse-Serving-Stack: NVFP4/FP8-Quantisierung, ein 0,69B-Block-Diffusions-Spekulator (DFlash 2) und eigene vLLM-Kernel. Das offene Repo enthält die unoptimierten BF16-Gewichte; auf Standard-vLLM dekodieren sie laut Karte 320 bis 330 Token/s pro Seite, etwa neunmal langsamer [1][3]. Für llama.cpp und Ollama gibt es GGUF-Builds (BF16 und Q8_0) im Schwestern-Repo; der Q8_0-Build soll auf einer ParseBench-2-Stichprobe gleichauf mit den BF16-Gewichten liegen [1][4]."
+   "x": "Die Spitzenwerte gelten für den LlamaParse-Serving-Stack auf einer B200: NVFP4/FP8-Quantisierung, ein 0,69B-Block-Diffusions-Spekulator (DFlash 2) und eigene vLLM-Kernel. Bei einer Anfrage misst der Report 4.734 Token/s reine Dekodierung, ohne die Zeit bis zum ersten Token (rund 4.700 in der Modellkarte). Bei 64 parallelen Anfragen sind es 10,21 Seiten/s (rund 10,2 in der Karte) [1][3]. Das offene Repo enthält die BF16-Gewichte. Die Modellkarte nennt für sie auf Standard-vLLM rund 320 bis 330 Token/s für eine einzelne Seite. Der Report stellt in Anhang E.1 und Abbildung 5 die End-to-End-Raten gegenüber: 321 bis 333 Token/s für BF16 und rund 3.000 für den optimierten Stack, einschließlich der Zeit bis zum ersten Token. Die Mediananfrage mit rund 1.300 Ausgabetokens dauerte im optimierten Stack 0,41 Sekunden vom Start bis zum letzten Token. Daraus kommt der Faktor von etwa neun. Wer 4.734 durch 321 bis 333 teilt, mischt reine Dekodierung mit End-to-End und erhält keinen vergleichbaren Faktor [3]. Für llama.cpp und Ollama gibt es GGUF-Builds (BF16 und Q8_0) im Schwestern-Repo; der Q8_0-Build soll auf einer ParseBench-2-Stichprobe gleichauf mit den BF16-Gewichten liegen [1][4]."
   },
   {
    "t": "h2",
@@ -186,7 +186,7 @@
   }
  ],
  "method": "Recherche am 29. November 2026 gegen 6:12 Uhr UTC (7:12 Uhr MEZ). Modellkarte von llamaindex/OCRia-1 (vollständig gelesen, inklusive aller Benchmark-, Speed-, Trainings- und Lizenzabschnitte), Plattform-API zu OCRia-1 (Metadaten, Dateiliste, Parameterzählung) und OCRia-1-GGUF, Technical Report arXiv 2611.00092 (geöffnet). Alle Messwerte stammen vom Hersteller; eigene Läufe haben wir nicht durchgeführt.",
- "limitations": "Alle Genauigkeits- und Tempowerte sind Herstellerangaben ohne unabhängige Gegenprüfung. ParseBench, die zentrale Rangliste, wird von LlamaIndex selbst gepflegt; die Karte weist selbst darauf hin. Die 4.700 Token/s gelten nur für den nicht offengelegten Serving-Stack, nicht für die offenen Gewichte. Die Werte hängen vom Rendering ab: Mehr Bild-Token pro Seite (2.451 statt 1.240) heben den olmOCR-bench-Wert laut Karte um 2,4 Punkte. Die Lizenz ist kein Open Source und begrenzt kommerzielle Nutzung.",
+ "limitations": "Alle Genauigkeits- und Tempowerte sind Herstellerangaben ohne unabhängige Gegenprüfung. ParseBench, die zentrale Rangliste, wird von LlamaIndex selbst gepflegt; die Karte weist selbst darauf hin. Die 4.700 Token/s gelten nur für den nicht offengelegten Serving-Stack und nur für die reine Dekodierung, nicht für die offenen Gewichte; der End-to-End-Vergleich mit dem Faktor neun schließt die Zeit bis zum ersten Token ein. Die Werte hängen vom Rendering ab: Mehr Bild-Token pro Seite (2.451 statt 1.240) heben den olmOCR-bench-Wert laut Karte um 2,4 Punkte. Die Lizenz ist kein Open Source und begrenzt kommerzielle Nutzung.",
  "faq": [
   {
    "q": "Was ist OCRia-1?",
@@ -198,7 +198,7 @@
   },
   {
    "q": "Wie schnell ist es?",
-   "a": "Im optimierten LlamaParse-Stack rund 4.700 Token/s auf einer B200 (Report). Die offenen BF16-Gewichte auf Standard-vLLM schaffen laut Karte 320 bis 330 Token/s pro Seite; GGUF-Builds für llama.cpp und Ollama liegen im Schwestern-Repo."
+   "a": "Im optimierten LlamaParse-Stack auf einer B200 rund 4.700 Token/s reine Dekodierung bei einer Anfrage. End-to-End, einschließlich der Zeit bis zum ersten Token, nennt der Bericht rund 3.000 Token/s im optimierten Stack und 321 bis 333 für die offenen BF16-Gewichte auf Standard-vLLM. Das ist etwa Faktor neun. GGUF-Builds für llama.cpp und Ollama liegen im Schwestern-Repo."
   },
   {
    "q": "Wie belastbar sind die Benchmark-Werte?",
