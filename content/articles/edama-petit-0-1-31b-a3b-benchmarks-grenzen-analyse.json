@@ -1,0 +1,143 @@
+{
+  "slug": "edama-petit-0-1-31b-a3b-benchmarks-grenzen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Edama Petit 0.1: Japanisch vorn, Werkzeuge hinten",
+  "dek": "Third Intelligence testet 19 Modelle. Edama schneidet bei japanischem Wissen gut ab, beim Werkzeugaufruf meist schlechter als die Vergleichsmodelle.",
+  "published": "2026-12-26T03:33:47+01:00",
+  "modified": "2026-12-26T03:33:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Edama",
+    "Benchmark-Methodik",
+    "Japanisch",
+    "Sprachmodell"
+  ],
+  "key_takeaways": [
+    "JamC-QA 81,5 und 79,7, jeweils vorn unter den japanischen Modellen. [1]",
+    "SWE-bench Live: 7,5 Prozent über 281 Aufgaben. [1]",
+    "Werkzeugaufruf: 29,9 von möglichen 60 Punkten. [1]"
+  ],
+  "hero": {
+    "alt": "Ein einzelnes Messingzahnrad vor violettem Grund, körnig im Risodruck.",
+    "caption": "Das Zahnrad steht für ein Getriebe, das an einer Stelle noch nicht greift.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Bei japanischem Wissen liegt Edama Petit 0.1 vorn unter den japanischen Modellen im Vergleich, bei Werkzeugaufrufen und kurzem Code hinten. Das Team hat Edama und 18 weitere Modelle auf demselben eigenen Prüfstand laufen lassen und räumt ein, dass die Werte dadurch von den Angaben der anderen Anbieter abweichen und oft darunter liegen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie gemessen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Der Prüfstand basiert auf lighteval und läuft gegen einen vLLM-Server, mit dem empfohlenen Denkbudget von 32.768 Token und 4.096 Token für die Antwort. Jedes Vergleichsmodell lief mit seinen eigenen empfohlenen Einstellungen. Bei Aufgaben mit Mehrfachziehung wurde gemittelt: acht Läufe bei GPQA Diamond, vier bei den AIME-Jahren und HMMT. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Urteile fielen nicht vom Modell selbst: MT-Bench und die japanischen Aufgaben bewertete GLM-5.3-Flash, die einfache japanische Wissensprüfung ein Gemma-4-Modell mit 26 Milliarden Parametern ohne Denkblock. Das ist ein üblicher Aufbau und trotzdem eine Abhängigkeit: Ein anderer Richter verschiebt die Werte. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "GPQA Diamond 72,7, AIME 2024 86,7. [1]",
+        "SWE-bench Verified 47,1 mit festem Gerüst. [1]",
+        "Gesamtwertung Platz acht von 19. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wo das Modell vorne liegt"
+    },
+    {
+      "t": "p",
+      "x": "Die japanischen Wissensprüfungen sind die Stärke. JamC-QA erreicht 81,5 und 79,7, die japanische Kulturprüfung 59,5, JMMLU 87,0, die einfache japanische Wissensprüfung 28,4. In allen vier Fällen steht das Modell an der Spitze der japanischen Vergleichsgruppe, teils deutlich vor Modellen mit mehr Parametern. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch beim allgemeinen Wissen hält es mit: MMLU 87,8, MMLU-Pro 82,7, GPQA Diamond 72,7, AIME 2024 86,7, MATH500 99,0. In der Gesamtwertung über alle Aufgaben liegt es auf Platz acht von 19 mit einem Wert von 27,1, hinter Modellen wie Gemma 4 31B und Qwen3.6 27B vor Qwen3-235B-A22B-Instruct (Rang 11), aber hinter Qwen3-235B-A22B-Thinking-2507 (Rang 7). [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Rangfolge zustande kommt"
+    },
+    {
+      "t": "p",
+      "x": "Für die Gesamtwertung hat das Team die Einzelwerte zu einer Rangfolge verdichtet, indem es jede Aufgabe als ein Spiel unter allen Modellen behandelt und daraus einen Wert nach TrueSkill berechnet, gemittelt über 500 zufällige Reihenfolgen der Aufgaben. Aufgaben mit vielen Teilergebnissen zählen mehrfach, SWE-bench Live etwa einmal je Programmiersprache. Modelle mit weniger gemessenen Aufgaben haben dadurch unsicherere Werte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Verfahren hat eine Grenze: Es fasst sehr verschiedene Aufgaben zu einer Zahl zusammen, und die Auswahl der Aufgaben bestimmt das Ergebnis. Wer nur Japanisch braucht, liest die Einzelwerte und nicht die Rangfolge. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo es zurückfällt"
+    },
+    {
+      "t": "p",
+      "x": "Kurzer Code und Werkzeuge sind die Schwachstelle. HumanEval+ 86,5 und LiveCodeBench v6 61,0 liegen unter Modellen gleicher Größe. Beim Werkzeugaufruf nennt die Karte 29,9 von möglichen 60 Punkten, weil die agentischen Kategorien des Benchmarks nicht gelaufen sind; die Zahl ist damit nicht mit der offiziellen Rangliste vergleichbar. Im einfachen Aufruf scheiterten 320 von 400 Aufgaben, weil kein auswertbarer Aufruf entstand. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Repository-Betrieb sieht es ähnlich aus: SWE-bench Verified 47,1, SWE-bench Live 7,5 Prozent über 281 Aufgaben. Diese Werte gelten für ein festes Gerüst mit einem generischen Agenten und einem Versuch je Aufgabe; mit anderen Gerüsten arbeite das Modell noch nicht gut, schreibt das Team. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Team selbst einräumt"
+    },
+    {
+      "t": "p",
+      "x": "Die Liste der bekannten Probleme ist ungewöhnlich offen: instabiles Denken auf schweren Aufgaben mit Null-Token und Wiederholungen, Denkblöcke ohne Ende, unbeabsichtigte Werkzeugaufrufe, Sprachmischung im Gespräch und in kurzen Antworten regionale Dialekte. Sicherheit wurde nur mit japanischen Prüfungen getestet; der Einsatz in der Praxis ist nicht geprüft. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Vergleich nicht zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Die Tabelle vergleicht 19 Modelle, aber nicht alle auf jeder Aufgabe; bei den teuren Prüfungen fehlen die reinen Schnittstellenmodelle und teils die großen Referenzmodelle. Wo ein Wert fehlt, steht ein Strich, und die Rangfolge wird dadurch unsicherer. Für die Frage, ob ein Modell für eine bestimmte Aufgabe taugt, ist die Einzeltabelle deshalb aussagekräftiger als der Gesamtwert. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt betrifft die Vergleichbarkeit mit anderen Veröffentlichungen. Weil das Team alle Modelle mit demselben Prüfstand, den jeweils empfohlenen Stichprobeneinstellungen und demselben Denkbudget, soweit anwendbar, laufen ließ, liegen die Werte häufig unter den Angaben der Anbieter, die mit eigenen Gerüsten und mehr Versuchen arbeiten. Die Werte lassen sich innerhalb dieses Prüfstands besser vergleichen als mit anderen Messungen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was daraus folgt"
+    },
+    {
+      "t": "p",
+      "x": "Wer ein kleines, offenes Modell für japanische Texte sucht, bekommt hier einen Stand, der bei Wissen und Sprache überzeugt und bei Automatisierung und Code noch nicht. Das Modell wurde nicht für den Produktivbetrieb validiert. Die Herstellerwerte anderer Anbieter sollten wegen abweichender Testbedingungen nicht direkt daneben gestellt werden. Ein eigener Aufruf wurde für diese Analyse nicht gemacht. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "edama-petit-0.1-31b-a3b: Modellkarte mit Aufbau, Messwerten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "edama-petit-0.1-31b-a3b-gguf: Quantisierungen und Speicherbedarf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Third Intelligence: Ankündigung der Vorschau vom 16. Dezember 2026",
+      "publisher": "Third Intelligence",
+      "url": "https://third-intelligence.com/en/posts/edama-petit-0-1-31b-a3b-preview",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}

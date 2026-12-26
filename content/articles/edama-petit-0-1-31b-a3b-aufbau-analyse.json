@@ -1,0 +1,131 @@
+{
+  "slug": "edama-petit-0-1-31b-a3b-aufbau-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Edama Petit 0.1: Von Grund auf, 3,2 Milliarden aktiv",
+  "dek": "Ein Modell ohne geerbte Gewichte: Hybrid aus Mamba-2, Attention und Mischungsexperten mit 31,2 Milliarden Parametern. Was drinsteckt und was fehlt.",
+  "published": "2026-12-26T03:33:34+01:00",
+  "modified": "2026-12-26T03:33:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Edama",
+    "Mamba-2",
+    "Mischungsexperten",
+    "Apache-2.0"
+  ],
+  "key_takeaways": [
+    "31,2 Milliarden Parameter, davon rund 3,2 Milliarden je Token aktiv. [1]",
+    "52 Schichten: 23 Mamba-2, 23 Mischungsexperten, 6 mit Attention. [1]",
+    "Kontext empfohlen 64.000 Token, geprüft nur bis dorthin. [1]"
+  ],
+  "hero": {
+    "alt": "Ein einzelnes Klangholz aus Holz mit Schlägel vor goldgelbem Grund, gerastert wie ein Siebdruck.",
+    "caption": "Das Klangholz steht für einen Ton, der aus einem einzigen Schlag entsteht.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Edama Petit 0.1 ist ein Denkmodell aus Japan, von Grund auf trainiert, ohne geerbte Gewichte. Es kombiniert Mamba-2, Attention und ein Mischungsexpertennetz mit 31,2 Milliarden Parametern, von denen je Token etwa 3,2 Milliarden aktiv sind. Empfohlen und geprüft sind rund 64.000 Token; der Konfigurationswert 262.144 ist keine Freigabe für längere Eingaben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Name bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "edama steht für Efficiently Developed AI Models and Agents, also für knapp entwickelte Modelle und Agenten. Der Zusatz petit ist Programm: 31,2 Milliarden Parameter klingen nach einem großen Modell, aktiv sind je Token aber nur etwa 3,2 Milliarden. Genau das ist der Sinn des Mischungsexpertenaufbaus, denn gerechnet wird nur ein Bruchteil des Netzes. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Ankündigung vom 16. Dezember fällt knapp aus: Man habe das Modell von Grund auf trainiert, ohne Gewichte eines bestehenden Modells zu übernehmen, und stelle es Forschern und Entwicklern als Vorschau bereit. Einzelheiten zur Entwicklung und zu den Messwerten sollten später folgen; die Modellkarte enthält sie inzwischen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in den Gewichten steckt"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufbau folgt dem Nemotron-3-Nano-Muster von NVIDIA, umgesetzt als NemotronHForCausalLM. Von den 52 Schichten sind 23 Mamba-2, 23 Mischungsexperten und 6 mit voller Attention. Es gibt 128 geroutete Experten und einen gemeinsamen, je Token werden sechs geroutete aktiv. Die versteckte Breite liegt bei 2.688. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Tokenizer stammt vom CALM3-22B von CyberAgent und wurde um besondere Token für Werkzeugaufrufe ergänzt; das Vokabular umfasst 65.280 Einträge. Trainiert wurde auf öffentlich zugänglichen japanischen und englischen Korpora, danach überwachte Feinabstimmung und Bestärkungslernen. Die Entwickler sind Kan Hatakeyama, Holy-fox und Atsushi Saito. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist die Herkunft der Bauform. Ein japanisches Team greift ein Architekturmuster von NVIDIA auf, das selbst schon ein Hybrid aus Zustandsraum und Attention ist, und setzt es mit eigenem Training um. Die Mamba-Schichten tragen den größten Teil der Sequenzarbeit, die wenigen Attention-Schichten verbinden weit auseinanderliegende Stellen. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "128 geroutete und ein gemeinsamer Experte, sechs aktiv. [1]",
+        "Vokabular 65.280, Tokenizer vom CALM3-22B. [1]",
+        "BF16 rund 62 Gigabyte, INT4-nahe Fassung 19,6. [1] [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was der Kontext wirklich kann"
+    },
+    {
+      "t": "p",
+      "x": "In der Konfiguration steht eine Fensterlänge von 262.144 Token. Die Karte sagt ausdrücklich, dass Qualität und Stabilität nur bis etwa 64.000 Token geprüft sind und längere Fenster in dieser Vorschau nicht unterstützt werden. Wer die Zahl aus der Konfiguration als Freigabe liest, überdehnt das Modell. Empfohlen werden 64.000 Token, das vLLM-Beispiel setzt 65.536 (64K). [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man es betreibt"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell rechnet standardmäßig im Denkblock. Wer ihn überspringen will, setzt beim Chat-Template eine Option. Für schwere Aufgaben empfiehlt die Karte ein Budget von 32.768 Token fürs Denken und 4.096 Token für die Antwort danach; endet der Denkblock nicht, wird er hart geschlossen und die Antwort erzwungen. Das ist eine Vorsichtsmaßnahme, keine Feinheit: Ohne Grenze denkt das Modell auf schweren Aufgaben weiter, bis die Wiederholung einsetzt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte in BF16 belegen rund 62 Gigabyte. Damit passt das Modell auf eine Karte mit 80 Gigabyte, lässt dort laut Karte aber nur etwa 10 Gigabyte für Zwischenspeicher und Aktivierungen, was Kontextlänge und Parallelität begrenzt. Für kleinere Maschinen gibt es Fassungen in FP8 mit 32,6 Gigabyte, in NVFP4 mit 19,6 und als GGUF zwischen 17,8 und 33,2 Gigabyte, dazu MLX für Apple-Rechner. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Betrieb ist für vLLM beschrieben, mit eigenen Schaltern für Denkausgabe und Werkzeugaufrufe. Ein gehosteter Dienst des Anbieters ist nicht belegt; verfügbar sind die Gewichte. Die Gewichte stehen unter Apache 2.0. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was es nicht ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt das Modell ausdrücklich eine Forschungsvorschau, nicht für den Produktivbetrieb geprüft und nicht für Entscheidungen über Gesundheit, Sicherheit, Rechte oder Finanzen gedacht. Das Chat-Template enthält noch Platzhalter für Bild- und Videoeingaben aus der Vorlage, das Modell nimmt solche Eingaben aber nicht an. Es ist ein Textmodell, und das bleibt es in dieser Fassung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer es ausprobiert, sollte die Zahlen zum Speicher ernst nehmen. Der Zwischenspeicher für den Kontext wächst mit der Länge, und begrenzt auf einer 80-Gigabyte-Karte die Zahl paralleler Anfragen. Wie viele gleichzeitig passen, hängt vom konkreten Betrieb ab. Für den Dauerbetrieb ist eine kleinere Quantisierung deshalb nicht nur eine Frage des Preises, sondern der Frage, wie viele Anfragen gleichzeitig laufen sollen. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "edama-petit-0.1-31b-a3b: Modellkarte mit Aufbau, Messwerten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "edama-petit-0.1-31b-a3b-gguf: Quantisierungen und Speicherbedarf",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Third Intelligence: Ankündigung der Vorschau vom 16. Dezember 2026",
+      "publisher": "Third Intelligence",
+      "url": "https://third-intelligence.com/en/posts/edama-petit-0-1-31b-a3b-preview",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "related": [
+    "architekturen-im-ueberblick",
+    "inferenz-server-betrieb",
+    "agenten-architekturen"
+  ]
+}
