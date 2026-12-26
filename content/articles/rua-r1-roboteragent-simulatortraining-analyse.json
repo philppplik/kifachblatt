@@ -1,0 +1,157 @@
+{
+  "slug": "rua-r1-roboteragent-simulatortraining-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "RUA-R1: Robotertraining ohne Demonstrationen",
+  "dek": "RUA-R1 nutzt Qwen3.8-27B und trainiert in sieben Simulatoren weiter. Die offenen Gewichte gehören zur zweiten Stufe, Stage1 ist ein Zwischenstand.",
+  "published": "2026-12-26T21:51:13+01:00",
+  "modified": "2026-12-26T21:51:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RUA-R1",
+    "RLinf",
+    "Robotik",
+    "Verstärkungslernen"
+  ],
+  "key_takeaways": [
+    "Basis: Qwen/Qwen3.8-27B. [1] [4]",
+    "18 BF16-Teile, rund 54,71 GB Gewichte. [1] [2]",
+    "Stage1 ist ein Trainingszwischenstand. [1] [6]"
+  ],
+  "hero": {
+    "alt": "Eine Ratsche in violettem Druckraster auf hellem Papier.",
+    "caption": "Die Ratsche steht für die kurzen Folgen von Roboteraktionen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "RUA-R1 baut auf Qwen/Qwen3.8-27B auf. Das Team trainierte den Roboteragenten nach eigenen Angaben ausschließlich mit Online-Verstärkungslernen in Simulatoren, ohne Roboterdemonstrationen und ohne überwachtes Nachtraining. Veröffentlicht sind die Gewichte der zweiten Stufe unter Apache 2.0. Stage1 ist ein Zwischenstand derselben Modellfamilie."
+    },
+    {
+      "t": "h2",
+      "x": "Was neu verfügbar ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Hugging-Face-Eintrag RLinf/RUA-R1 enthält den finalen Stand der zweiten Trainingsstufe. In den Modellkarte stehen 18 BF16-Gewichtsteile im Safetensors-Format. Der Hub weist dafür 54.713.721.612 Bytes aus. Das ist die Summe für die ausgewiesenen Gewichtsteile, nicht der Speicherbedarf eines laufenden Systems. Das Repository war beim Abruf ohne zusätzliche Zugangshürde verfügbar. Die Karte und die beiliegende Lizenzdatei nennen Apache 2.0. [1] [2] [8]"
+    },
+    {
+      "t": "p",
+      "x": "Die Preprint-Einreichung ist auf den 24. Dezember 2026 datiert. An diesem Tag verzeichnet der Hub mehrere Gewichtscommits; der jüngste in der geprüften Historie liegt bei 17:59:36 UTC. Ein Commit für eine einzelne Datei ist kein Nachweis, dass das vollständige Paket ab dieser Sekunde öffentlich zugänglich war. Einen bestätigten ersten öffentlichen Zeitpunkt geben die geprüften Quellen nicht her. [3] [4]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "65 Aktualisierungen im ersten Stand. [1]",
+        "200 Aktualisierungen insgesamt im finalen Stand. [1]",
+        "Apache 2.0 für die veröffentlichten Gewichte. [1] [8]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Vom Sprach-Bild-Modell zum Roboteragenten"
+    },
+    {
+      "t": "p",
+      "x": "Auf der Karte steht als Basis ausdrücklich Qwen/Qwen3.8-27B. Die in den technischen Metadaten bezeichnete Architekturklasse enthält hingegen die Zeichenfolge Qwen3_5. Das ist kein Beleg für ein anderes Basismodell: Die Karte unterscheidet zwischen der Herkunft der Gewichte und der Softwareklasse, mit der das Modell verarbeitet wird. Auch der Preprint nennt Qwen3.8-27B als Ausgangspunkt des Nachtrainings. [1] [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren beschreiben das Training als Online-Verstärkungslernen. Das Modell erprobt dabei Handlungen in der laufenden Simulation und erhält Rückmeldungen zu den Folgen. Es lernt für diese Phase also nicht aus einem vorgegebenen Satz erfolgreich ausgeführter Roboterbahnen. „Ohne Demonstrationen“ bezieht sich auf das Robotik-Nachtraining. Daraus folgt nicht, dass die Sprach-Bild-Basis selbst ohne vorheriges Training oder ohne menschliche Daten entstanden wäre. [1] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Schnittstelle zählt"
+    },
+    {
+      "t": "p",
+      "x": "Das Team setzt auf eine einheitliche Schicht zwischen Agent und Roboter. Sie bündelt Kamera- und Tiefenbeobachtungen, ein gemeinsames räumliches Bezugssystem und die Ausführung kurzer Folgen von Aktionen. So können unterschiedliche Simulatoren und Aufbauten mit derselben Eingabe- und Ausgabeform beschrieben werden. Die Schicht nimmt dem Agenten aber nicht die Entscheidung ab, welche Bewegung zur Aufgabe passt. Das bleibt der Teil, den das Nachtraining verbessern soll. [1] [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Baustein verteilt die Simulationsläufe so, dass unterschiedliche Laufzeiten weniger Leerlauf verursachen. Die Lernstrategie verbindet mehr Vielfalt bei den Umgebungen mit einer Auswahl von Aufgaben, an denen das Modell noch lernen kann. Die Autoren führen ihre Ergebnisse daher nicht auf einen einzelnen Trick zurück. Sie ändern zwischen den Stufen sowohl die Zusammensetzung des Trainings als auch den Umfang. [1] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Stage1 ist, und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "Die erste Stufe umfasst laut Karte 65 Aktualisierungen in fünf Simulatoren. In der zweiten kommen RoboTwin 2.0 und RoboDojo hinzu. Der finale Stand hat nach insgesamt 200 Aktualisierungen 13.890 Szenarien über sieben Simulatoren, fünf Physik- und Rendering-Engines und zehn Roboteraufbauten im beschriebenen Trainingsspektrum. Der separat abrufbare Stage1-Checkpoint ist eine Momentaufnahme dieses Trainings, kein zweites Modell-Release mit eigener Architektur. [1] [4] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Wer nur das neue Gewichtspaket betrachtet, sieht die dahinterliegende Schnittstelle und die Versuchsbedingungen nicht. Gerade bei Robotik sind sie Teil der Aussage: Ein Modell, das in einer bestimmten Simulation oder Versuchsanordnung erfolgreich ist, ist dadurch nicht für einen anderen Aufbau freigegeben oder geprüft. Der Bericht beschreibt einzelne physische Versuche gesondert. Ein eigener gehosteter Dienst mit Preis ist in den hier geprüften Quellen nicht belegt. [1] [4] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Vielfalt der Simulatoren ändern soll"
+    },
+    {
+      "t": "p",
+      "x": "Wenn ein Agent immer in derselben simulierten Welt übt, kann er Merkmale ausnutzen, die nur dort gelten. Die Autoren nennen Unterschiede bei Physik, Kameras und Greifern als Gründe für den Wechsel zwischen Umgebungen. Ihr Ansatz soll deshalb nicht nur mehr Wiederholungen derselben Aufgabe liefern, sondern verschiedene Versionen der Aufgabe. Das kann Abhängigkeiten von einzelnen Simulationsdetails reduzieren, belegt aber nicht, dass alle Unterschiede zur physischen Welt erfasst sind. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt dafür Aktionen in kurzen Folgen, statt nach jedem einzelnen Befehl ein neues Ergebnis zu verlangen. So können mehrere zusammenhängende Bewegungen geplant werden. Kurze Folgen begrenzen zugleich, wie viel ausgeführt wird, bevor wieder Beobachtungen berücksichtigt werden. Das ist eine Frage der Schnittstelle und keine Eigenschaft, die ein Download allein garantiert. [1] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RLinf: Modellkarte und vollständige Ergebnistabellen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RLinf/RUA-R1/raw/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RUA-R1: Hub-Metadaten und Gewichtsgröße",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/RLinf/RUA-R1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RUA-R1: Versionshistorie der Gewichte",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/RLinf/RUA-R1/commits/main",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RUA-R1: Technischer Bericht",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.41437",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RUA-R1: Projektseite mit Simulation und Hardwareversuchen",
+      "publisher": "Projektseite",
+      "url": "https://rua-r1.github.io",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RUA-R1: Karte des Zwischenstands Stage1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RLinf/RUA-R1-Stage1/raw/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RLinf: Projektzweig für RUA-R1",
+      "publisher": "GitHub",
+      "url": "https://github.com/RLinf/RLinf/tree/reproduce/rua-r1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RUA-R1: Apache-Lizenzdatei",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/RLinf/RUA-R1/raw/main/LICENSE",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "multimodale-modelle",
+    "inferenz-und-kosten-verstehen"
+  ]
+}
