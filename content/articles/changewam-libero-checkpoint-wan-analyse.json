@@ -1,0 +1,153 @@
+{
+  "slug": "changewam-libero-checkpoint-wan-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "ChangeWAM-LIBERO: Was im Download steckt",
+  "dek": "Die Gewichte für ChangeWAM-LIBERO sind seit einem Dezember-Commit dokumentiert. Die Forschungssteuerung braucht zusätzliche Komponenten aus Wan.",
+  "published": "2026-12-27T05:53:17+01:00",
+  "modified": "2026-12-27T05:53:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ChangeWAM-LIBERO",
+    "LIBERO",
+    "Robotik",
+    "World-Action-Modelle"
+  ],
+  "key_takeaways": [
+    "Gewichtscommit am 17. Dezember 2026. [3]",
+    "Eine Gewichtsdatei von rund 12,11 GB; Wan-Komponenten separat. [4] [5]",
+    "Keine ausdrücklich ausgewiesene Gewichte-Lizenz im Hub-Eintrag. [1] [2] [4]"
+  ],
+  "hero": {
+    "alt": "Eine violette Kamerablende mit überlappenden Lamellen auf hellem Papier.",
+    "caption": "Die Kamerablende steht für die Bildinformationen, aus denen die Steuerung lernt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "ChangeWAM-LIBERO ist ein Forschungscheckpoint für simulierte Roboteraufgaben. Der öffentlich abrufbare Download ist seit einem Hub-Commit vom 17. Dezember dokumentiert. Er enthält die trainierte Steuerung und Vorhersagekomponenten, braucht zur Inferenz aber zusätzliche eingefrorene Wan-Bestandteile. Das Verfahren verbindet die Vorhersage von Veränderungen im Bild mit der Planung von Roboteraktionen."
+    },
+    {
+      "t": "h2",
+      "x": "Was im Dezember tatsächlich veröffentlicht wurde"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper zu ChangeWAM wurde laut arXiv am 26. November 2026 eingereicht. Der Hub-Eintrag jjxjiaxue/ChangeWAM-LIBERO folgte im Dezember. In der Versionshistorie steht am 17. Dezember um 12:43:17 UTC ein ausdrücklich als Veröffentlichung für LIBERO bezeichneter Commit. Das Datum belegt den Commit, nicht die erste öffentliche Abrufminute. Die Gewichte wurden jetzt entdeckt, sind nach der dokumentierten Chronik aber kein neuer Start vom 27. Dezember. [2] [3] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Dateiliste enthält eine Gewichtsdatei von 12.107.666.997 Bytes, rund 12,11 Gigabyte. Das Repository ist laut Hub nicht zugangsbeschränkt. Weder die Modellkarte noch die Metadaten oder die Dateiliste weisen eine ausdrückliche Lizenz für die Gewichte aus. Das Paper ist mit CC BY 4.0 gekennzeichnet. Diese Angabe gilt für das Paper und belegt keine entsprechende Lizenz für den Checkpoint. Öffentlicher Abruf und ein Recht zur Weiterverbreitung sind verschiedene Fragen. [1] [2] [4] [6]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Die Policy ist für Bild- und Zustandsdaten aus LIBERO ausgelegt. [1]",
+        "Wan-VAE, UMT5-Textencoder und Tokenizer kommen separat. [1] [5]",
+        "Aktionsvorhersage ohne Generierung eines Zukunftsvideos. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Warum eine Datei nicht genügt"
+    },
+    {
+      "t": "p",
+      "x": "Laut Modellkarte enthält der Checkpoint die trainierte Policy und ihre Vorhersageköpfe. Das Repository nennt als separate, eingefrorene Komponenten den variationalen Autoencoder (VAE) aus Wan sowie den UMT5-Textencoder und den zugehörigen Tokenizer aus Wan-Distributionen. Die Datei mit der Policy ersetzt diese Teile nicht. Darum ist die Dateigröße weder die Gesamtgröße des benötigten Aufbaus noch ein belastbarer Wert für dessen Speicherbedarf zur Laufzeit. [1] [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Hinzu kommen die für LIBERO vorgesehene Modellkonfiguration, Normalisierungsdaten und eine passende Simulationsumgebung. Die Policy verarbeitet RGB-Bilder einer Frontkamera und einer Kamera am Roboterhandgelenk, einen Roboterzustand und eine Sprachaufgabe. Laut Karte erzeugt sie 32 Aktionen mit je sieben Komponenten und plant nach zehn Aktionen neu. Das beschreibt das Format der veröffentlichten Simulationseinbindung. Es sagt nicht, dass andere Kameras oder Greifer dieselben Eingaben und Ausgaben übernehmen könnten. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich Bild und Bewegung gegenseitig informieren"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper beschreibt ChangeWAM als Zusatz für Modelle, die Weltzustände vorhersagen und Aktionen für Roboter erzeugen. Die Bildseite soll nicht allein vorhersagen, wie die Szene später aussieht. Sie lernt auch, wo sich Bild und Tiefe gegenüber der Ausgangslage ändern. Die Aktionsseite soll umgekehrt aus möglichen Aktionen ableiten, wie sich der Roboter bewegt. Diese Information hilft der Bildseite dabei, Veränderungen mit dem Verhalten des Roboters in Verbindung zu bringen. [7]"
+    },
+    {
+      "t": "p",
+      "x": "Beim veröffentlichten LIBERO-Stand wird laut Karte für die Aktionsvorhersage kein Zukunftsvideo erzeugt. Das Paper beschreibt, wie die aus der Videovorhersage gelernten Merkmale dennoch die Aktionsseite informieren. Der Unterschied ist wichtig: Das Training mit einem bildbezogenen Ziel und die Ausgabe eines fertig erzeugten Videos im laufenden Betrieb sind zwei verschiedene Dinge. Aus dem Wegfall der Videoausgabe folgt für sich genommen auch keine feste Reaktionszeit für einen anderen Aufbau. [1] [7]"
+    },
+    {
+      "t": "h2",
+      "x": "Was aus Paper und Modellkarte jeweils folgt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte ordnet die Datei dem in LIBERO trainierten Aufbau „4D-WAM + ChangeWAM“ zu. Das Paper untersucht dieselbe Methode auch in anderen Modellvarianten, in RoboTwin und in gesonderten Hardwareversuchen. Das sind zusätzliche Aussagen über die Methode, nicht zusätzliche Fähigkeiten, die mit der LIBERO-Datei ausgeliefert oder für sie gemessen wurden. Die Karte weist ausdrücklich darauf hin, dass Aktionsformat, Kameras und Normalisierung für LIBERO ausgelegt sind. [1] [5] [7]"
+    },
+    {
+      "t": "p",
+      "x": "Der veröffentlichte Stand ist damit ein Forschungspaket zum Studium einer konkreten simulierten Policy. Die öffentlich einsehbare Dokumentation beschreibt Modellkomponenten und Evaluationsverfahren. Sie belegt weder eine separat gehostete Schnittstelle noch eine für andere Roboter fertig eingerichtete Anwendung. Wer die Veröffentlichung einordnet, sollte den Novembertermin für das Paper, den Dezembertermin für die Gewichte und den Umfang der ausgelieferten Policy getrennt benennen. [1] [3] [5] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Export geprüft wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Validierungsnotiz unterscheidet die vollständigen Benchmarkreihen vor dem Export von den Prüfungen der herunterladbaren Fassung. Für den Export verglich das Team Gewichte und vorhergesagte Aktionen mit dem ursprünglichen Checkpoint. Es nennt außerdem je eine Simulationsepisode in LIBERO-Plus und LIBERO-Pro mit den exportierten Gewichten. Dieser Abgleich kann zeigen, ob der Export im vorgesehenen Aufbau grundsätzlich funktioniert. Er ist keine Wiederholung der gesamten Benchmarks und ersetzt keine vollständige Auswertung der bereitgestellten Datei. [8]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ChangeWAM-LIBERO: Modellkarte und Versuchsprotokoll",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/jjxjiaxue/ChangeWAM-LIBERO/raw/main/README.md",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO: Hub-Metadaten und Zugriff",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO: Versionshistorie",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/commits/main",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO: Dateiliste und Größe",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/tree/main",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: Forschungsrepository und Wan-Komponenten",
+      "publisher": "GitHub",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: Einreichung und Lizenz des Papers",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.36356",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: Verfahren, Versuchstabellen und Hardwareaufbau",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2611.36356v1",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: Benchmark- und Exportprüfungen",
+      "publisher": "GitHub",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM/blob/main/validation/README.md",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "related": [
+    "simple-rua-gewichte-libero-training-analyse",
+    "openhumaniom-basis-simulationspolicy-analyse",
+    "multimodale-modelle"
+  ]
+}
