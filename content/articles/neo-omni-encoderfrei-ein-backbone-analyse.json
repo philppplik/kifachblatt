@@ -1,0 +1,164 @@
+{
+  "slug": "neo-omni-encoderfrei-ein-backbone-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Neo-Omni: ein Netz für Ton, Bild und Text",
+  "dek": "Zwei Checkpoints ohne getrennte Audio- oder Bildencoder. Was die Metadaten belegen, welche Lizenz fehlt und was die Anbieterwerte nicht zeigen.",
+  "published": "2026-12-27T13:02:58+01:00",
+  "modified": "2026-12-27T13:02:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Neo-Omni",
+    "BeierLab",
+    "Multimodal",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "2,91 und 10,27 Milliarden Parameter in halber Genauigkeit. [3] [4]",
+    "Kein Lizenzfeld in den Hub-Metadaten. [3] [4]",
+    "Video mit einem Bild pro Sekunde und höchstens 256 Bildern. [1] [5]"
+  ],
+  "hero": {
+    "alt": "Ein Filmstreifen auf Koralle, dessen Perforation zu Schallwellen wird.",
+    "caption": "Der Streifen steht für das eine Band, das Ton und Bild zusammenführt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Neo-Omni kommt in zwei Größen, 2B und 9B, beide ohne getrennte Audio- oder Bildencoder. Ein einzelnes Netz verarbeitet Ton, Bild und Text auf einer gemeinsamen Zeitachse. Die Hub-Metadaten belegen beide Pakete, weisen aber keine Lizenz für die Gewichte aus. Ein Preprint fehlt noch."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Pakete, ein Aufbau"
+    },
+    {
+      "t": "p",
+      "x": "Am 27. Dezember 2026 kurz nach 09:07 UTC sind zwei Checkpoints unter dem Konto nn-wang im Hub erschienen: Neo-Omni-v1-1226-2B und Neo-Omni-v1-1226-9B. Beide Einträge sind laut Metadaten weder gesperrt noch privat. Das Projekt-Repository auf GitHub stammt vom 23. Dezember. Ein Preprint ist dort angekündigt, aber noch nicht veröffentlicht. [3] [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dateiliste zeigt bei beiden Größen dasselbe Bild: Gewichte im Safetensors-Format in halber Genauigkeit, dazu Konfiguration, Tokenizer-Dateien und eine Chat-Vorlage. Der kleinere Eintrag liegt in zwei Teilen mit zusammen 5,83 Gigabyte, der größere in fünf Teilen mit 20,54 Gigabyte. Die Metadaten zählen 2.914.883.456 und 10.267.704.192 Parameter. Der Name 2B beschreibt damit keine exakte Grenze, sondern eine gerundete Größenklasse. [3] [4]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Größe",
+        "Parameter",
+        "BF16-Dateien"
+      ],
+      "rows": [
+        [
+          "2B",
+          "2,91 Mrd.",
+          "5,83 GB"
+        ],
+        [
+          "9B",
+          "10,27 Mrd.",
+          "20,54 GB"
+        ]
+      ],
+      "caption": "Werte aus den Hub-Metadaten vom 27. Dezember 2026. Dateigröße inklusive aller Safetensors-Teile. [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Netz statt getrennter Bausteine"
+    },
+    {
+      "t": "p",
+      "x": "Der Modellkarte zufolge gibt es keine separat vortrainierten Audio- und Bildencoder. Leichte Einbettungsschichten bilden Bildflecken, Ton und Wörter auf dieselbe Tokenfolge ab, die ein einziges Netz verarbeitet. Das ist der Kern des Anspruchs, encoderfrei zu sein. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für Video und Ton beschreibt die Karte eine gemeinsame Zeitachse. Die Positionskodierung vergibt einem Bild zu einem Zeitpunkt und dem gleichzeitig aufgenommenen Ton dieselbe zeitliche Position. Räumliche Positionen innerhalb des Bildes bleiben erhalten. Das Modell kann damit einen Ton sowohl einem Zeitpunkt als auch dem Sichtbaren zuordnen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Training lief laut Repository in drei Stufen: zuerst Spracherkennung und Übersetzung, dann allgemeines Audio- und Audio-Video-Verständnis, zuletzt überwachte Feinabstimmung. Als zusätzliche Trainingsdaten nennt das Repository schätzungsweise 80,81 Milliarden Token. Eine Schätzung ist keine gemessene Zahl und bleibt hier als Angabe des Projekts stehen. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Betrieb voraussetzt"
+    },
+    {
+      "t": "p",
+      "x": "Der Name der Familie stammt aus dem Repository: NEO-Omni versteht Audio, Bilder, Video und Text in einem einzigen Netz ohne getrennte Encoder. Die Karte führt als Zusatz die Stichwörter Audio, Video und Bild-Text. Ein Preprint mit Methodenteil fehlt bislang, deshalb bleiben alle Aussagen zur Architektur Angaben des Projekts. [1] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Für den lokalen Betrieb ist die Dateiliste die nützlichere Auskunft. Sie enthält nur Gewichte in halber Genauigkeit. Quantisierte Fassungen für kleinere Grafikkarten sind nicht dabei. Wer 9B ausprobieren will, braucht also Platz für gut 20 Gigabyte Gewichte plus Laufzeitpuffer. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt außerdem die beteiligten Einrichtungen. Die Autorenliste führt USTC, SenseTime Research und NTU. Das Repository hat bislang einen Beitragenden und keine offenen Fehlermeldungen. Ein junges Projekt mit einem einzigen Pflegekonto ist kein Qualitätsurteil, erklärt aber, warum Betriebserfahrungen außerhalb der Anleitung fehlen. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung verlangt Python 3.12, eine CUDA-fähige Grafikkarte mit BF16 und für Video FFmpeg ab Version 6. Der Lader lädt keine Gewichte nach; der Pfad zum entpackten Checkpoint muss selbst gesetzt werden. Videos laufen standardmäßig mit einem Bild pro Sekunde und höchstens 256 Bildern. Wer längere Aufnahmen prüfen will, muss mit dieser Grenze rechnen. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Anbieterwerte zu lesen sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte meldet für 2B einen Mittelwert von 56,26 und für 9B 59,68 über elf Audio- und Audio-Video-Benchmarks. Jeder Test zählt gleich. Der Mittelwert ist damit eine Setzung des Projekts und keine geprüfte Gesamtnote. Für Gemma 4 12B Unified nennt dieselbe Tabelle 51,34, für Qwen3-Omni-30B-A3B 63,26 und für MiniCPM-o 4.5 62,24. Unabhängige Nachprüfungen sind nicht belegt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Drei der elf Prüfungen brauchen laut Karte eine eigene Bewertung: Big Bench Audio, MER-UniBench und die offenen Fragen in MMAU-Pro. Streng automatische Auswertungen können von den berichteten Werten abweichen. Die Zahlen sind also Anbieterangaben mit einem dokumentierten Bewertungsproblem, keine Vergleichsmessung unter gleichen Bedingungen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "In den Hub-Metadaten steht kein Lizenzfeld; die Kartenangaben enthalten nur Schlagwörter. Damit sind Nutzungsrechte für die Gewichte nicht ausgewiesen. Wer die Dateien kommerziell einsetzen will, findet dafür in den geprüften Quellen keine Grundlage. Eine frei nutzbare Veröffentlichung ist das nicht. [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Auch ein gehosteter Dienst mit Preis ist nicht belegt. Das Repository verweist auf eine Demo im Browser, nennt aber keinen geprüften Endpunkt mit Bedingungen. Für eine eigene Bewertung bleibt der lokale Lauf mit den genannten Voraussetzungen. Wer den Aufwand scheut, kann die beiden Größen nicht einfach über eine Schnittstelle gegeneinander laufen lassen. [5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte Neo-Omni-v1-1226-2B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hugging Face: Modellkarte Neo-Omni-v1-1226-9B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hugging Face API: Neo-Omni-v1-1226-2B mit Größe, Zeitstempel und Metadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nn-wang/Neo-Omni-v1-1226-2B",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hugging Face API: Neo-Omni-v1-1226-9B mit Größe, Zeitstempel und Metadaten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nn-wang/Neo-Omni-v1-1226-9B",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni: Projektseite mit Anleitung, Trainingsstufen und Ergebnissen",
+      "publisher": "GitHub",
+      "url": "https://github.com/BeierLab/NEO-Omni",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "related": [
+    "youtu-vl2-32b-bild-kontext-analyse",
+    "stepaudio-3-preview-wechsel-analyse",
+    "audio-sprach-ki"
+  ]
+}
