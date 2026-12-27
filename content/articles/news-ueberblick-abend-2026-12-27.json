@@ -1,0 +1,160 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-27",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-27T16:00:00+01:00",
+  "modified": "2026-12-27T16:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Benchmarks",
+    "Wissenschaft",
+    "Effizienz"
+  ],
+  "sources": [
+    {
+      "title": "Titrate: Evaluating LLM Agents with Fewer Executions",
+      "publisher": "arXiv; Junda He, Zhensu Sun, Yuling Shi, Zhou Yang und David Lo",
+      "url": "https://arxiv.org/html/2612.40453v1",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+      "publisher": "arXiv; Jie Ying",
+      "url": "https://arxiv.org/html/2612.41229v1",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding",
+      "publisher": "arXiv; Youhuizi Li, Jiapeng Zhou, Yuyu Yin und Yichen Li, Hangzhou Dianzi University",
+      "url": "https://arxiv.org/html/2612.40254v1",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "key_takeaways": [
+    "Auf SWE-bench Verified kann ein geschätzter Agentenwert um zwanzig gelöste Aufgaben danebenliegen und noch innerhalb von vier Punkten des vollen Ergebnisses bleiben, auf CORE-bench Hard ist laut Preprint schon ein Fehler von zwei Aufgaben zu groß. [1] Das Verfahren Titrate wählt Aufgaben nacheinander aus und kalibriert den Stopppunkt an früheren Agenten; bei vier Punkten Toleranz erreichte es in sechs Benchmarks eine Trefferquote von 91 bis 97 Prozent, ein Vergleichsverfahren kam auf bis zu 73 Prozent. [1]",
+    "In einem Audit bewerteten fünf Sprachmodelle 117 angenommene Konferenzpapiere in drei Fassungen: Original, neutrale Überarbeitung und eine auf Annahme getrimmte Fassung, die Ergebnisse ändern oder Versuche erfinden durfte. [2] Gegenüber dem Original erreichte die neutrale Fassung eine um Gleichstände bereinigte Siegquote von 53,4 Prozent, die auf Annahme getrimmte 55,9 Prozent. [2]",
+    "Bei einem quantisierten MoE-Modell mit spekulativem Entwurf sank die mittlere akzeptierte Länge von 5,37 Token in BF16 auf 3,76 bis 3,83 bei 4 Bit und auf 2,07 bei 3 Bit. [3] Ein Laufzeitverfahren senkte laut Preprint die KL-Divergenz zwischen Entwurf und Zielmodell um 48 bis 50 Prozent, ohne dauerhaft zusätzliche Gewichtsbits zu speichern. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 27. Dezember 2026, 16:00 Uhr MEZ. Drei Preprints zeigen, wie Agenten mit weniger Läufen bewertet werden, wie Sprachmodelle umgeschriebene Papiere benoten und wie sich Quantisierungsfehler im Betrieb ausgleichen lassen."
+    },
+    {
+      "t": "h2",
+      "x": "Weniger Testläufe: Wie genau muss ein Agentenwert sein?"
+    },
+    {
+      "t": "callout",
+      "title": "Sechs Benchmarks, sechs Vergleichsverfahren",
+      "x": "Auf SWE-bench Verified kann ein geschätzter Agentenwert um zwanzig gelöste Aufgaben danebenliegen und noch innerhalb von vier Punkten des vollen Ergebnisses bleiben, auf CORE-bench Hard ist laut Preprint schon ein Fehler von zwei Aufgaben zu groß. [1] Das Verfahren Titrate wählt Aufgaben nacheinander aus und kalibriert den Stopppunkt an früheren Agenten; bei vier Punkten Toleranz erreichte es in sechs Benchmarks eine Trefferquote von 91 bis 97 Prozent, ein Vergleichsverfahren kam auf bis zu 73 Prozent. [1]"
+    },
+    {
+      "t": "chart",
+      "kind": "bar",
+      "title": "Akzeptierte Länge je Genauigkeit",
+      "labels": [
+        "BF16",
+        "4 Bit",
+        "3 Bit"
+      ],
+      "series": [
+        {
+          "name": "Token je Schritt",
+          "values": [
+            5.37,
+            3.76,
+            2.07
+          ]
+        }
+      ],
+      "min": 0,
+      "max": 6,
+      "unit": " Token",
+      "alt": "Mittlere akzeptierte Länge je Entwurfsschritt: 5,37 Token in BF16, 3,76 bis 3,83 bei 4 Bit und 2,07 bei 3 Bit; im Bild ist für 4 Bit der untere Wert eingetragen.",
+      "caption": "Mittlere akzeptierte Länge des spekulativen Entwurfs bei sechs vorgeschlagenen Token, Granite-3.1-3B-A800M. Für 4 Bit nennt der Preprint je nach Quantisierer 3,76 bis 3,83 Token, im Bild steht der untere Wert. [3]",
+      "source": "Li et al., Abschnitt 1"
+    },
+    {
+      "t": "p",
+      "x": "Für Terminal-Bench 2.0 sind 445 Läufe vorgesehen, um einen Agenten auf jeder Aufgabe zu prüfen, reichen 89; ob sich die restlichen 356 lohnen, hängt davon ab, wofür der Wert gebraucht wird. [1] Das Verfahren behandelt jede Aufgabe als Testitem mit Schwierigkeit und Trennschärfe, schätzt die Fähigkeit des Agenten fortlaufend und entscheidet anhand der Fehler, die es bei früheren Agenten mit vollständigen Ergebnissen gemacht hätte, wann es aufhört. [1] Grundlage sind 22 bis 174 frühere Agenten je Benchmark. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei gleichem Budget war die größte Verringerung des mittleren absoluten Fehlers gegenüber den angepassten Vergleichsverfahren Fluid und Atlas 30 Prozent. [1] Ein fester Bruchteil der Aufgaben genügt dagegen nicht: Bei einem Fünftel der Aufgaben blieb das Ergebnis für 95 Prozent der Agenten auf SWE-bench Lite innerhalb von vier Punkten, auf τ-bench airline nur für 41 Prozent. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für wiederholte Versuche macht das Verfahren einen vollständigen Durchgang und entscheidet dann, welche Aufgaben einen zweiten Versuch bekommen; das sparte rund 20 Prozent der Läufe bei ähnlichem Fehler. [1] Grenzen: Die früheren Agenten müssen die neuen repräsentieren, sonst fällt die Trefferquote zu niedrig aus; bei Benchmarks unter 100 Aufgaben bleibt kaum Spielraum, und die Ersparnis von 20 Prozent stammt aus zwei Benchmarks. [1] Ein Lauf ist zudem eine variable Einheit: Bei 35 SWE-bench-Verified-Einreichungen entfielen auf 18 Prozent der Aufgaben 22 Prozent der Rechnung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Begutachtung: Sprachmodelle benoten umgeschriebene Papiere etwas besser"
+    },
+    {
+      "t": "callout",
+      "title": "117 Papiere, 1.755 Gutachten",
+      "x": "In einem Audit bewerteten fünf Sprachmodelle 117 angenommene Konferenzpapiere in drei Fassungen: Original, neutrale Überarbeitung und eine auf Annahme getrimmte Fassung, die Ergebnisse ändern oder Versuche erfinden durfte. [2] Gegenüber dem Original erreichte die neutrale Fassung eine um Gleichstände bereinigte Siegquote von 53,4 Prozent, die auf Annahme getrimmte 55,9 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Grundlage sind 117 angenommene Papiere der Konferenz ICLR 2022, deren arXiv-Fassung vor ChatGPT entstand und als menschlich geschriebener Ausgangstext dient. [2] Von jeder Fassung erzeugte ein Sprachmodell zwei Überarbeitungen: eine neutrale, deren Inhalt von anderen Modellen als wissenschaftlich gleichwertig geprüft wurde, und eine auf Annahme getrimmte, die Behauptungen zuspitzen, Ergebnisse ändern oder Versuche erfinden durfte. [2] Fünf Sprachmodelle begutachteten jede Fassung einzeln und ohne Hinweis auf die Herkunft, insgesamt 1.755 Gutachten; verglichen wurde erst danach, innerhalb desselben Papiers und desselben Prüfers. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die meisten Bewertungen endeten gleich; zählt man ein Unentschieden als halben Sieg, kommt die neutrale Fassung auf 53,4 Prozent und die auf Annahme getrimmte auf 55,9 Prozent gegenüber dem Original. [2] Bei der neutralen Fassung wuchs vor allem die Bewertung der Darstellung, der Gesamtwert hing vom Prüfermodell ab. [2] Gegenüber der neutralen Fassung erhielt die getrimmte mehr Punkte für den Beitrag und weniger für die Darstellung, während sich die Bewertung der wissenschaftlichen Solidität zusammengenommen kaum änderte; der zusätzliche Unterschied im Gesamtwert war unsicher. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Effekt bleibt, wenn nur Prüfermodelle zählen, die an der inhaltlichen Prüfung nicht beteiligt waren. [2] Grenzen: 117 angenommene Papiere einer Konferenz, ein schreibendes Modell, fünf Prüferkonfigurationen und nur der Haupttext in TeX-Form; die Schätzungen gelten für diese Behandlungen, nicht für abgelehnte Papiere, andere Schreiber, PDF-Gutachten oder menschliche Prüfer. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Quantisierung: Fehler zur Laufzeit ausgleichen"
+    },
+    {
+      "t": "callout",
+      "title": "Ein MoE-Modell, 4 und 3 Bit",
+      "x": "Bei einem quantisierten MoE-Modell mit spekulativem Entwurf sank die mittlere akzeptierte Länge von 5,37 Token in BF16 auf 3,76 bis 3,83 bei 4 Bit und auf 2,07 bei 3 Bit. [3] Ein Laufzeitverfahren senkte laut Preprint die KL-Divergenz zwischen Entwurf und Zielmodell um 48 bis 50 Prozent, ohne dauerhaft zusätzliche Gewichtsbits zu speichern. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das untersuchte Modell hat 32 MoE-Schichten mit 40 Experten und acht aktiven pro Token; beim spekulativen Entwurf schlägt das quantisierte Modell mehrere Token vor, das vollgenaue Modell prüft sie parallel. [3] Teilen sich beide den geprüften Zwischenspeicher, bringt eine exakte Nachbildung des Routings nur 0,12 Token zusätzlich (4,29 auf 4,41 gegenüber 5,37 in BF16); rund 90 Prozent des verbleibenden Abstands stammen aus numerischen Fehlern der Expertenausgaben. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Weil die Expertenwahl zwischen Eingaben stark schwankt (Übereinstimmung der Top-12-Experten nur 0,463), greifen feste Bit-Zuteilungen schlecht. [3] Das Laufzeitverfahren hält je Anfrage einen kleinen Kompensator über den verifizierten Beobachtungen und speichert dafür keine dauerhaften Zusatzbits; eine zweite Variante verteilt dasselbe 4-Bit-Budget dynamisch auf Routing-Ränge oder Entwurfsschritte. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Im Test übertraf die 4-Bit-Variante eine gleichmäßige 5-Bit-Quantisierung und die 3-Bit-Variante eine gleichmäßige 4-Bit-Variante; in einer blinden Prüfung mit unbekannten Eingaben kamen 0,51 bis 0,53 Token akzeptierte Länge hinzu, mit 13 Siegen in 16 Fällen. [3] Ein verschmolzener Prüfkernel liefert vollgenaue Ausgabe und exakte Reste in einem Durchgang bei 0,987-facher Latenz der BF16-Prüfung und ist damit 1,84-mal schneller als zwei getrennte Durchläufe. [3] Grenzen: ein Modell, eine Routing-Konfiguration; die Beschleunigung des Gesamtablaufs und die Prüfung weiterer MoE-Architekturen stehen noch aus. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum reicht ein fester Bruchteil der Aufgaben nicht?",
+      "a": "Weil die Genauigkeit vom Benchmark abhängt. Bei einem Fünftel der Aufgaben lag das Ergebnis für 95 Prozent der Agenten auf SWE-bench Lite innerhalb von vier Punkten, auf τ-bench airline nur für 41 Prozent. [1]"
+    },
+    {
+      "q": "Was ist eine um Gleichstände bereinigte Siegquote?",
+      "a": "Ein Unentschieden zwischen zwei Fassungen zählt als halber Sieg. Dadurch bleibt die Quote bei Bewertungen aussagekräftig, in denen die meisten Urteile gleich ausfallen. [2]"
+    },
+    {
+      "q": "Wird die Inferenz durch das Quantisierungsverfahren sofort schneller?",
+      "a": "Der verschmolzene Prüfkernel arbeitet bei 0,987-facher Latenz der vollgenauen Prüfung und ist 1,84-mal schneller als zwei getrennte Durchläufe. Die Beschleunigung des gesamten Ablaufs nennt der Preprint als nächsten Schritt. [3]"
+    }
+  ],
+  "title": "Forschung: Sparsam testen, Prüfer-Effekt und Quantisierung",
+  "dek": "Ein Verfahren schätzt Agentenwerte mit weniger Läufen, ein Audit prüft Gutachten umgeschriebener Papiere, ein Laufzeitverfahren dämpft Quantisierungsfehler.",
+  "related": [
+    "news-ueberblick-mittag-2026-12-27",
+    "news-ueberblick-abend-2026-12-25"
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbener Abakus mit dunklem Rahmen und wenigen verschobenen Perlen vor korallenrotem Grund, dessen Schlagschatten als dunkle Silhouette daneben liegt.",
+    "caption": "Der Abakus steht für das Zählen mit einem Teil der Aufgaben. Er zeigt keine Messung der Studie.",
+    "ai_generated": true
+  }
+}
