@@ -1,0 +1,144 @@
+{
+  "slug": "speechdecisionbench-audio-entscheidung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "SpeechDecisionBench: Entscheiden statt transkribieren",
+  "dek": "Der Sprachtest vergleicht direkte Audioverarbeitung mit einer Transkript-Kette. Gute Gesamtwerte verdecken Fehler in schwierigen Gesprächen.",
+  "published": "2026-12-27T07:13:04+01:00",
+  "modified": "2026-12-27T07:13:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SpeechDecisionBench",
+    "Sprachmodelle",
+    "Audio",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "7.672 Entscheidungen aus 1.901 synthetischen englischen Clips. [2]",
+    "ODS bewertet auch die Sicherheit der Antworten und ist keine Trefferquote. [2]",
+    "Harte Teilmenge mit einer bei der Auswahl eingesetzten Modellfamilie. [2]"
+  ],
+  "hero": {
+    "alt": "Ein Telefonhörer auf Blau wirft einen Schatten, der sich in zwei Pfeile teilt.",
+    "caption": "Der geteilte Schatten steht für die Entscheidung, die aus einer Aufnahme folgen soll.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "SpeechDecisionBench prüft, ob ein System aus einer Aufnahme die richtige vorgegebene Entscheidung ableitet. Der Preprint vergleicht direkte Audioverarbeitung mit einer Kette aus Transkription und Textentscheidung. Welche Variante besser abschneidet, hängt vom Modell und der Aufgabenauswahl ab. Der Test nutzt synthetisches Englisch und misst keine ausgeführten Aktionen."
+    },
+    {
+      "t": "h2",
+      "x": "Was nach dem Transkript noch schiefgehen kann"
+    },
+    {
+      "t": "p",
+      "x": "In einem Gespräch kann jemand eine Anweisung zurücknehmen, eine Zeit ändern oder sich auf einen von mehreren Vorschlägen beziehen. Selbst ein wortgetreues Transkript beantwortet nicht von allein, welche Aussage am Ende gilt. SpeechDecisionBench setzt an diesem Unterschied an. Das System bekommt eine Aufnahme und eine vorher festgelegte Frage. Es soll eine Antwort aus einem definierten Raum liefern, keinen Gesprächsverlauf mitschreiben und keinen Auftrag ausführen. Das Ziel ist, eine einzelne Entscheidung isoliert zu prüfen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper vom 22. Dezember 2026 unterscheidet drei Antwortformen: Ja oder Nein, Auswahl aus mehreren Optionen oder eine geordnete Bewertung. In der letzten Gruppe kann beispielsweise eine Stufe der Dringlichkeit gefragt sein. Die richtige Antwort hängt von den gesprochenen Informationen ab. Der Test ist damit enger als eine Prüfung kompletter Sprachassistenten: Eine korrekte Antwort belegt weder eine gelungene Werkzeugausführung noch eine verlässliche Einhaltung aller Regeln in einem längeren Ablauf. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Gesamtzahl ist keine Trefferquote"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren zählen 7.672 Entscheidungen aus 1.901 englischen Audioclips. Ein Clip kann mehrere Fragen liefern, weshalb die Zahl der Antworten nicht der Zahl der Aufnahmen entspricht. Für die Hauptkennzahl bewerten die Autoren die Wahrscheinlichkeiten der drei Antwortformen mit jeweils eigenen Fehlermaßen. Die drei Kategorien erhalten dasselbe Gewicht. Wer einer falschen Antwort hohe Sicherheit zuschreibt, kann daher schlechter abschneiden als ein System, das seine Unsicherheit besser abbildet. Der Overall Decision Score, kurz ODS, ist keine einfache Quote der richtig beantworteten Fragen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Vergleich mit Whisper zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Die Studie setzt jedes untersuchte Audiomodell einmal direkt auf die Aufnahme an und einmal hinter Whisper-Large-v3. In der zweiten Variante bekommt das nachgelagerte Modell ein Transkript. Das hält innerhalb eines solchen Paares das entscheidende Modell konstant, wechselt aber den Eingabeweg. Die Modellkarte von Whisper beschreibt es als Spracherkenner. In diesem Aufbau fällt Whisper nicht selbst die geprüfte Entscheidung. [2] [3]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Audio",
+        "Direkt",
+        "Mit Whisper"
+      ],
+      "rows": [
+        [
+          "Volltest",
+          "88,7",
+          "90,7"
+        ],
+        [
+          "Challenge",
+          "69,5",
+          "68,6"
+        ]
+      ],
+      "caption": "Voxtral Small, ODS × 100, nicht Trefferquote. Werte aus Tabellen 4 und 5 des Preprints. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Voxtral Small kommt auf der vollen Stichprobe mit Whisper auf 90,7 ODS-Punkte, ohne Whisper auf 88,7. Im schwierigeren Ausschnitt dreht sich die Reihenfolge für dasselbe Paar um: 69,5 direkt, 68,6 nach Transkription. Dort überlappen die Unsicherheitsbereiche der Schätzungen. Das ist kein gesicherter kleiner Vorsprung für den Direktweg. Die stärkere Aussage ist, dass die Reihenfolge des Punktschätzers von der Aufgabenauswahl abhängt. [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Tabelle nennt für den Direktweg bei Voxtral Small im vollen Test 0,40 Sekunden pro Entscheidung im Median, mit Whisper 0,76 Sekunden. Das sind Laufzeiten des Studienaufbaus mit je einem Clip in Verarbeitung. Sie geben keine allgemeine Antwortzeit vor und messen nicht, wie früh ein System während eines noch laufenden Gesprächs entscheiden könnte. Der Benchmark legt beiden Wegen den vollständigen Audioclip vor. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der schwierige Ausschnitt keine neutrale Rangliste ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Challenge-Auswahl enthält 1.230 mittelschwere und schwere Entscheidungen. Bei der Auswahl haben laut Paper zwei Gemma-Modelle den Text bewertet. Im Volltest wurden Gemma und Voxtral als Modellfamilien verglichen. [5] Die Autoren nehmen deshalb die beiden Varianten des beteiligten Gemma-4-12B-IT aus der Rangfolge dieses Ausschnitts. Die schwierigere Menge ist für eine Fehleranalyse nützlich, aber nicht unabhängig vom Verfahren, das ihre Schwierigkeit festlegt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Tonspur setzt eine Grenze: Die Clips sind synthetisch, englisch und stammen aus einem einzigen Sprachsynthesesystem. Geräusche und Raumklang wurden erzeugt, nicht in echten Gesprächen aufgenommen. Das Paper kündigt die Veröffentlichung des Datensatzes an; es ist nicht selbst der Datendownload. Für eine Übertragung auf den Betrieb wären Aufnahmen mit natürlicher Sprechweise, Überlappungen und echten Änderungen im Gespräch eine eigene Prüfung. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung eines eigenen Sprachsystems wären zwei getrennte Fragen sinnvoll: Wie häufig erkennt es eine Rücknahme, und wie oft wählt es bei vielen ähnlichen Optionen die richtige? Das Paper meldet für alle zehn geprüften Systeme geringere Auswahlgenauigkeit bei elf bis zwanzig Optionen als bei drei bis zehn. Wer nur die Gesamtzahl verfolgt, sieht solche Unterschiede zwischen Aufgabenformen nicht. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SpeechDecisionBench: Einreichung und Fragestellung",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.36113",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "SpeechDecisionBench: Methode, Volltest und Challenge",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.36113v1",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Whisper Large v3: Modellkarte zur Spracherkennung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/openai/whisper-large-v3",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Voxtral Small: Modellkarte zu Audio und Text",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Gemma 4 12B IT: Modellkarte",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/google/gemma-4-12B-it",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "related": [
+    "tazo-decision-v1-audioentscheidungen-analyse",
+    "audio-sprach-ki",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "slug": "langkontext-kuerzung-beleg-erhalt-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Langkontext: Wenn Kürzen den Beleg entfernt",
+  "dek": "Eine Studie vergleicht bei gleichem Tokenbudget verschiedene Kürzungen. Im Kopiertest misst sie separat, ob der entscheidende Beleg erhalten bleibt.",
+  "published": "2026-12-27T07:13:04+01:00",
+  "modified": "2026-12-27T07:13:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Langkontext",
+    "MRCR v2",
+    "AA-LCR",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "Bei gleichem Fenster kann die Auswahl den entscheidenden Text verändern. [2]",
+    "MRCR trennt vollständigen Beleg und exakte Wiedergabe. [2] [3]",
+    "Beim untersuchten LongBench-v2-Ausschnitt kein signifikanter Vorteil der kombinierten Auswahl. [2]"
+  ],
+  "hero": {
+    "alt": "Ein heller Papierstreifen mit einem rechteckigen Ausschnitt auf Orange.",
+    "caption": "Die Lücke im Papier steht für den Beleg, der beim Kürzen verloren gehen kann.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Wenn ein langer Eingabetext gekürzt wird, kann der entscheidende Beleg verschwinden. Eine Studie vergleicht bei gleichem Tokenbudget das Abschneiden der Mitte mit einer Auswahl nach der Frage. In einem Kopiertest zeigt sie getrennt, ob der Zieltext erhalten blieb und ob das Modell ihn anschließend korrekt wiedergab."
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Kontextfenster nicht alles erklärt"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Tests können demselben Modell gleich viele Token geben und dennoch verschiedene Fähigkeiten messen. Wird ein Text in der Mitte gekürzt, entscheidet die ursprüngliche Position, was übrig bleibt. Ein bestimmter Absatz kann dann fehlen, obwohl das Modell ihn bei vollständiger Eingabe korrekt nutzen würde. Der Preprint von Engin Deniz Dogu, Adarsh Vatsa und William Eiers vergleicht diese Kürzung mit Verfahren, die Textabschnitte anhand der Frage auswählen und die ausgewählten Abschnitte in ihrer ursprünglichen Reihenfolge einsetzen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Design trennt zwei Fragen: Wie gut passt die Auswahl den Text an das vorhandene Budget an? Und was macht das Modell aus dem Text, den es tatsächlich sieht? Eine größere Eingabe oder eine andere Modellversion sind für diesen Vergleich nicht erforderlich. Die Methode ist allerdings keine Garantie, dass jede benötigte Stelle gefunden wird. Das hängt auch davon ab, wie ähnlich Frage und Beleg formuliert sind und ob die Antwort mehrere Dokumente braucht. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Kopiertest macht fehlende Belege sichtbar"
+    },
+    {
+      "t": "p",
+      "x": "In MRCR v2 stehen mehrere ähnlich formulierte Aufgaben mit unterschiedlichen Antworten in einem langen künstlichen Gespräch. Das Modell soll eine bestimmte Antwort wiedergeben. Die Autoren wissen hier, welcher Gesprächsbeitrag vollständig vorhanden sein muss. Darum können sie messen, wie oft ein Kürzungsverfahren den Zielbeitrag vollständig erhält. Die Studie verlangt für die Wiedergabe eine exakte Übereinstimmung. Das ursprüngliche Benchmarkverfahren erlaubt laut Paper dagegen Teilpunkte nach Textähnlichkeit. Die Zahlen sind daher nicht unmittelbar mit einem beliebigen MRCR-Ergebnis vergleichbar. [2] [3]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Auswahl",
+        "Zieltext",
+        "Exakt"
+      ],
+      "rows": [
+        [
+          "Mittelschnitt",
+          "18 %",
+          "15,0 %"
+        ],
+        [
+          "Kombiniert",
+          "71 %",
+          "43,3 %"
+        ],
+        [
+          "BM25",
+          "86 %",
+          "55,0 %"
+        ]
+      ],
+      "caption": "MRCR v2, 65.536 Token, Qwen3.6 ohne Denkmodus, 120 Fragen je Zeile. Zieltext: Zielbeitrag vollständig erhalten. Tabelle 4. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei 65.536 Token erhält die Mittenkürzung laut Studie den Zielbeitrag in 18 Prozent der MRCR-Fälle vollständig. Die fragebezogene kombinierte Auswahl kommt auf 71 Prozent, die Variante mit dem lexikalischen BM25-Ranking auf 86 Prozent. Die exakte Wiedergabe liegt in derselben Reihenfolge bei 15,0, 43,3 und 55,0 Prozent. Die Zahlen stammen aus dem ausgewiesenen Versuch mit Qwen3.6 ohne Denkmodus. Das sind zwei verschiedene Messgrößen: „Text erhalten“ heißt nicht automatisch „Text richtig abgeschrieben“. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren stellen außerdem Code und Ausgaben zu den einzelnen Antworten bereit. [6]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren nutzen außerdem einen Vergleich, der die Zielstelle schon kennt und ihr beim Kürzen Vorrang gibt. Das ist kein Verfahren für Fälle, in denen man die Antwort noch nicht kennt. Es hilft hier vielmehr zu unterscheiden, ob dem Modell der Text fehlt oder ob es einen vorhandenen Beleg nicht richtig nutzt. Die Studie meldet für ihr kombiniertes Auswahlverfahren auf den Fällen mit vollständigem Zieltext ähnliche Leseergebnisse wie bei diesem Vergleich mit bekannter Zielstelle. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wieso ein zweiter Benchmark anders ausfällt"
+    },
+    {
+      "t": "p",
+      "x": "AA-LCR stellt Fragen zu Dokumentgruppen, bei denen mehrere Stellen zusammengeführt werden können. Dort meldet das Paper beim gleichen Budget von 65.536 Token 40 Prozent für den Mittelschnitt und 64 Prozent für die kombinierte Auswahl. Die vollständige Eingabe dient in diesem Vergleich mit 65 Prozent als eigener Bezugspunkt. Die Belegstellen lassen sich dort aber nicht so eindeutig wie im Kopiertest lokalisieren. Diese Werte messen Antwortqualität, nicht den Anteil vollständig erhaltener Zielpassagen. [2] [4]"
+    },
+    {
+      "t": "p",
+      "x": "In der ausgewählten Teilmenge von LongBench v2 war der Zugewinn der kombinierten Auswahl laut Paper bei keinem untersuchten Fenster statistisch signifikant. Die Autoren erklären, dass der Wert des Kontexts dort in ihrem Aufbau geringer ausfiel. Unterschiede in Auswahl, Aufgabentyp und Bewertung machen es deshalb unzulässig, eine einzige Verbesserungszahl auf alle langen Dokumente zu übertragen. [2] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Angaben einen Test nachvollziehbar machen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Ergebnis zu langen Eingaben sollte nennen, welche Teile bei Überlänge tatsächlich ins Modell gehen. Wenn sich notwendige Belege markieren lassen, ist ihr Erhalt eine eigene sinnvolle Kennzahl. Dazu gehört eine zweite Messung für den Umgang mit den vorhandenen Belegen. Wo diese Stellen nicht eindeutig bekannt sind, sollte die Auswertung das sagen, statt den Fehler einer Antwort allein dem Modell oder allein der Kürzung zuzuschreiben. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Studie prüft keine allgemeine Rangfolge von Sprachmodellen. Selbst die Unterschiede durch den Denkmodus hängen davon ab, welcher Text erhalten bleibt. Die Autoren kennzeichnen diesen Teil der Auswertung als explorativ und weisen darauf hin, dass sich mit dem Denkmodus auch das Dekodierverfahren ändert. Ein Effekt lässt sich daher nicht ohne Weiteres einer einzigen Einstellung zuschreiben. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Query-Aware Truncation: Einreichung und Überblick",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.27807",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Query-Aware Truncation: Methoden und Ergebnistabellen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.27807v1",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Google DeepMind: Referenz für MRCR v2",
+      "publisher": "GitHub",
+      "url": "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/mrcr_v2",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Artificial Analysis: AA-LCR-Datensatz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "LongBench v2: Originalstudie",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2412.15204",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Query-Aware Truncation: Forschungsrepository",
+      "publisher": "GitHub",
+      "url": "https://github.com/engindenizdogu/query-aware-truncation",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "related": [
+    "gemini-decision-2-langkontext-belegpruefung-analyse",
+    "intellect-4-kontext-verdichtung-harness-analyse",
+    "doclayout-mm-rag-pdf-belege-kontextbudget-analyse"
+  ]
+}
