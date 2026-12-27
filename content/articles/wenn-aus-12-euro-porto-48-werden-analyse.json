@@ -1,0 +1,205 @@
+{
+  "slug": "wenn-aus-12-euro-porto-48-werden-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Wenn aus 12 Euro Porto 48 werden",
+  "dek": "Die Summe stimmt, alle Zahlen sind da, trotzdem landet der falsche Betrag beim Porto. Ein PDF-Versuch mit 288 Ausgaben zeigt, was vor dem Import zu prüfen ist.",
+  "published": "2026-12-27T17:58:00+01:00",
+  "modified": "2026-12-27T17:58:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PDF-Extraktion",
+    "Dokumentenanalyse",
+    "PyMuPDF",
+    "Poppler",
+    "Tabellenbelege"
+  ],
+  "key_takeaways": [
+    "48 synthetische PDFs mal 6 Extraktionseinstellungen ergeben 288 Ausgaben; in 72 davon vertauscht die Paarung Porto und Druck, die Summe bleibt immer 60 Euro. [1]",
+    "PyMuPDF sortiert, Poppler normal und Poppler -layout paarten in diesem Versuch alle 48 Dateien richtig, unsortierte Folgen nur die Hälfte. [1]",
+    "Geprüft wurden digitale Muster ohne Struktur-Tags, kein KI-Modell, keine Scans und keine echten Rechnungen; eine Häufigkeit im Alltag ist daraus nicht ableitbar. [1]"
+  ],
+  "hero": {
+    "alt": "Druckwerkstatt am Abend mit blanken Briefumschlägen, Papierstapeln und einer Messing-Briefwaage auf einer Holzwerkbank.",
+    "caption": "Symbolbild: Briefumschläge und Druckbögen in einer Werkstatt. Die Beträge im Versuch standen in synthetischen PDFs, nicht auf Papier. · KI-generiert",
+    "ai_generated": true,
+    "credit": "KI Fachblatt (KI-generiert)"
+  },
+  "sources": [
+    {
+      "accessed": "2026-12-27",
+      "publisher": "OnTheRice",
+      "title": "Wenn aus 12 Euro Porto 48 werden, Recherchebericht und Prüfbogen R4 (redaktionell übermittelt)",
+      "url": "https://ontherice.org/"
+    },
+    {
+      "accessed": "2026-12-27",
+      "publisher": "PyMuPDF",
+      "title": "Appendix 1: Details on Text Extraction",
+      "url": "https://pymupdf.readthedocs.io/en/2.0/app1.html#htmlquality"
+    },
+    {
+      "accessed": "2026-12-27",
+      "publisher": "Debian Manpages / Poppler",
+      "title": "pdftotext(1) – Portable Document Format (PDF) to text converter",
+      "url": "https://manpages.debian.org/unstable/poppler-utils/pdftotext.1.en.html"
+    },
+    {
+      "accessed": "2026-12-27",
+      "publisher": "arXiv",
+      "title": "DocILE Benchmark for Document Information Localization and Extraction",
+      "url": "https://arxiv.org/abs/2302.05658"
+    }
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Sie prüfen die Kosten eines Briefversands. In der PDF-Datei stehen 12 Euro für Porto und 48 Euro für Druck. Die Software meldet ebenfalls 60 Euro. Wie viel davon hat sie dem Porto zugeordnet? In einem Versuch von OnTheRice lautet die Antwort in einem Teil der Fälle: 48 Euro. Beide Einzelbeträge sind vertauscht, die Summe stimmt trotzdem. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Seite wurde für den Versuch selbst erstellt. Beim Auslesen mit PyMuPDF 1.26.6 ohne Sortierung folgten in einer Datei nach der Überschrift die Angaben „Porto“, „48,00“, „Druck“ und „12,00“. Die Auswertungsregel sammelte die Namen und die Einzelbeträge getrennt und verband dann den ersten Namen mit dem ersten Betrag, den zweiten mit dem zweiten. Erst diese Regel machte aus richtig gelesenen Zahlen eine falsche Zuordnung. Ein Sprachmodell, das nur die fertigen Paare erhält, bekäme bereits falsche Daten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Seite, 24 Reihenfolgen"
+    },
+    {
+      "t": "p",
+      "x": "Ein PDF muss keine Tabellenstruktur enthalten. Es kann erst das Wort „Porto“ oben links platzieren und anschließend die 48 unten rechts. Das Auge folgt der Zeile. Die ausgelesene Textfolge kann dagegen der Reihenfolge folgen, in der das Programm die Seite geschrieben hat. Die PyMuPDF-Dokumentation beschreibt genau das: Plain Text kommt in der ursprünglichen Reihenfolge des Erstellers, erst sort=True ordnet von oben links nach unten rechts neu. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für vier Felder gibt es 4 × 3 × 2 × 1 mögliche Schreibfolgen. OnTheRice erzeugte alle 24. Auf jeder Seite blieben die Felder an derselben Stelle. Als Gegenprobe wurden die Preise sichtbar getauscht und erneut 24 Dateien erzeugt. Zusammen sind das 48 synthetische PDFs, gelesen mit sechs Extraktionseinstellungen, also 288 Ausgaben. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Auslesen",
+        "Richtig",
+        "Vertauscht",
+        "Fehlt"
+      ],
+      "rows": [
+        [
+          "PyMuPDF unsortiert",
+          "24",
+          "24",
+          "0"
+        ],
+        [
+          "PyMuPDF sortiert",
+          "48",
+          "0",
+          "0"
+        ],
+        [
+          "pypdf plain",
+          "24",
+          "24",
+          "0"
+        ],
+        [
+          "Poppler normal",
+          "48",
+          "0",
+          "0"
+        ],
+        [
+          "Poppler -layout",
+          "48",
+          "0",
+          "0"
+        ],
+        [
+          "Poppler -raw",
+          "24",
+          "24",
+          "0"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Je Einstellung sind es 48 Ausgaben. Gezählt sind beide Paare richtig, beide vertauscht oder mindestens eine benötigte Angabe fehlt. In 72 der 288 Ausgaben vertauscht die Paarung Porto und Druck, während die Summe immer bei 60 Euro bleibt. Bei der Sortierung nach Lage stimmten mit PyMuPDF in beiden Serien alle 24 Dateien, ohne Sortierung jeweils zwölf. Zu jeder Schreibfolge gibt es eine mit vertauschten Zahlen, die Hälfte ergibt sich aus dem Aufbau. Über die Häufigkeit bei echten Belegen sagt das nichts aus. [1] Auch das Poppler-Handbuch warnt, dass -raw die Reihenfolge des Inhaltsstroms behält und im Normalbetrieb nicht empfohlen wird, während -layout die physische Anordnung erhält. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann die Sortierung selbst täuscht"
+    },
+    {
+      "t": "p",
+      "x": "Die Seiten jeder Serie sahen gleich aus. Das prüfte OnTheRice zweimal, mit MuPDF 1.26.11 und Poppler 25.03.0, jeweils mit 144 Punkten pro Zoll. Innerhalb derselben Serie und desselben Programms ergaben die RGB-Bilddaten jeweils denselben SHA-256-Prüfwert. Sichtbar identisch heißt also nicht intern identisch. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Was passiert bei zwei Kästen nebeneinander? In zwei weiteren Dateien steht links „Porto“ über 12 Euro, rechts „Druck“ über 48 Euro. Bei gleich hohen Überschriften klappte die Zuordnung mit allen sechs Einstellungen. Dann wurde nur „Druck“ acht Punkte höher gesetzt. Nun las die sortierte PyMuPDF-Ausgabe „DruckPorto“ am Stück. Die Suche erkannte die bekannten Namen auch ohne Zwischenraum, fand Druck zuerst und ordnete diesem Posten die 12 Euro links zu. Auch mit pdftotext -layout scheiterte die Paarung, die vier anderen Einstellungen bestanden diesen Fall. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Summe verdeckt"
+    },
+    {
+      "t": "p",
+      "x": "Beim ersten Beispiel steht beim Porto das Vierfache, also 300 Prozent zu viel, beim Druck 75 Prozent zu wenig. Der Betrag für die Überweisung ändert sich um null Euro. Wer beide Posten getrennt für das nächste Angebot kalkuliert, könnte trotzdem mit einem um 36 Euro zu hohen Portoansatz rechnen. Eine reine Summenprüfung hätte alle 72 fehlerhaften Ausgaben durchgelassen, weil 1.200 plus 4.800 Cent in jeder Reihenfolge 6.000 Cent ergeben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist kein Sonderfall der Buchhaltung, sondern eine Frage der Zuordnung. Auch der DocILE-Benchmark verlangt für die Erkennung von Positionen, dass ein Feld zum richtigen Posten gehört, statt nur irgendwo auf der Seite vorzukommen. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Test vor dem nächsten Import"
+    },
+    {
+      "t": "p",
+      "x": "Die Summenprüfung kann fehlende Beträge aufdecken. Ergänzen Sie sie um einen Vergleich der einzelnen Tabellenzeilen. Wählen Sie pro Vorlage eine freigegebene Testdatei mit zwei verschiedenen Preisen und halten Sie vorher fest, welche Zahl zu welchem Posten gehört. Tauschen Sie für die Gegenprobe die Preise sichtbar. Vergleichen Sie beide Vorlagen mit dem ausgelesenen Text und mit jedem Geldbetrag, der schließlich im Zielsystem steht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Fehlt ein Feld, stimmt ein Paar nicht oder lässt sich ein Name nicht eindeutig trennen, halten Sie den betroffenen Import zurück und lassen Sie die Zuordnung an der Vorlage prüfen. Wiederholen Sie beide Tests nach Änderungen am Programm, am KI-Modell oder an der Eingabe für das Modell. Nur wenn in beiden Fällen alle Werte und Paare stimmen, ist diese erste Probe bestanden. Sie ersetzt keine Prüfung weiterer Vorlagen. Geprüft wurden digitale Muster, keine Scans oder KI-Modelle. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Summe ist es egal, wo die 12 Euro stehen. Für Ihre nächste Kalkulation kann genau das entscheidend sein."
+    },
+    {
+      "t": "p",
+      "x": "Dieser Beitrag wurde mit KI-Unterstützung erstellt, redaktionell verantwortet."
+    },
+    {
+      "t": "p",
+      "x": "Research done by OnTheRice"
+    }
+  ],
+  "method": "OnTheRice erzeugte 48 synthetische PDFs ohne Struktur-Tags: alle 24 Schreibfolgen der vier Felder Porto, Druck, 12,00 und 48,00, plus eine zweite Serie mit sichtbar getauschten Preisen. Gelesen wurde mit sechs Einstellungen: PyMuPDF 1.26.6 unsortiert und sortiert, pypdf plain sowie Poppler 25.03.0 normal, -layout und -raw. Die Paarungsregel verband ersten Namen mit erstem Betrag und zweiten Namen mit zweitem Betrag; ein Treffer verlangte beide Paare richtig. Hauptversuch bis 26. Dezember 2026, Zusatztest mit zwei Kästen getrennt davon. Redaktionelle Fassung OTR-DE-PDF-20261227, mit ChatGPT erstellt und lokal ausgewertet. [1]",
+  "limitations": "Kein KI-Modell und keine Scans getestet, keine echten Rechnungen und keine Häufigkeit im Betrieb gemessen. Die 24 Schreibfolgen sind vollständig für vier Felder, aber keine Zufallsstichprobe und keine Verteilung realer Dokumente. Die Paarungsregel ist die eigene Regel des Versuchs; andere Pipelines mit Koordinaten oder Struktur-Tags können anders abschneiden. Der Zusatztest mit acht Punkten Höhenversatz ist ein bewusst gesuchtes Gegenbeispiel. [1]",
+  "faq": [
+    {
+      "q": "Heißt 72 von 288, dass ein Viertel echter Rechnungen falsch ausgelesen wird?",
+      "a": "Nein. Die Hälfte der Schreibfolgen vertauscht die Reihenfolge per Konstruktion, und drei der sechs Einstellungen folgen dieser Reihenfolge. Das ist ein Aufbau-Effekt an synthetischen Mustern, keine Häufigkeit bei echten Belegen. [1]"
+    },
+    {
+      "q": "Welche Einstellungen paarten im Versuch richtig?",
+      "a": "PyMuPDF sortiert, Poppler normal und Poppler -layout lagen bei 48 von 48 Dateien richtig. PyMuPDF unsortiert, pypdf plain und Poppler -raw vertauschten jeweils 24 von 48. [1]"
+    },
+    {
+      "q": "Warum hilft die Summenprüfung hier nicht?",
+      "a": "Weil 12 plus 48 in jeder Reihenfolge 60 ergibt. Die Summe prüft, ob Beträge fehlen, nicht ob sie zum richtigen Posten gehören. Dafür braucht es einen Zeilenvergleich mit bekannten Sollwerten. [1]"
+    },
+    {
+      "q": "Wurde ein KI-Modell getestet?",
+      "a": "Nein. Geprüft wurden Extraktionseinstellungen und eine einfache Paarungsregel an digitalen Mustern. Ein Modell, das nur die fertigen Paare erhält, bekäme in den vertauschten Fällen bereits falsche Daten. [1]"
+    },
+    {
+      "q": "Was sollte man vor dem nächsten Import konkret tun?",
+      "a": "Pro Vorlage eine Testdatei mit zwei verschiedenen Preisen und festgehaltenen Sollpaaren durchlaufen lassen, plus Gegenprobe mit sichtbar getauschten Preisen. Bei Abweichung den Import zurückhalten und die Zuordnung an der Vorlage prüfen. [1]"
+    }
+  ],
+  "related": [
+    "cohere-parse-5-1-tabellenbelege-analyse",
+    "docling-pdf-textebene-ocr-reparatur-analyse",
+    "dokumentenanalyse-ki"
+  ]
+}
