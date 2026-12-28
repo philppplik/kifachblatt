@@ -1,0 +1,173 @@
+{
+  "slug": "dm1-flash-fuenf-milliarden-eine-karte-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "DM1-Flash: fünf Milliarden Parameter auf einer 24-GB-Karte",
+  "dek": "Dexmal legt eine Robotik-Policy auf Qwen3.5-4B-Base offen: Denken und Greifen in einem Modell, Apache 2.0, 21,6 Gigabyte, ein Server für eine Karte.",
+  "published": "2026-12-28T10:10:09+01:00",
+  "modified": "2026-12-28T10:10:09+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DM1-Flash",
+    "Dexmal",
+    "Robotik",
+    "Lizenz"
+  ],
+  "key_takeaways": [
+    "5,40 Milliarden Parameter auf Qwen3.5-4B-Base, Apache 2.0. [1] [2]",
+    "21,6 Gigabyte in einem Safetensors-Teil, 24 Gigabyte Karte genügen. [1] [2]",
+    "50 Schritte mit 14 Werten, neun Roboterkonfigurationen. [1]"
+  ],
+  "hero": {
+    "alt": "Ein alter Aufziehroboter aus Blech steht vor korallrotem Grund und wirft einen harten Schatten nach rechts.",
+    "caption": "Der Blechroboter steht für ein kleines Modell, das auf eine einzelne Karte passt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Dexmal legt DM1-Flash als offene Gewichte vor: 5,40 Milliarden Parameter auf Basis von Qwen3.5-4B-Base, Apache 2.0, 21,6 Gigabyte in einem einzigen Safetensors-Teil. Beide Betriebsarten laufen auf einer Karte mit 24 Gigabyte. Ein Preprint fehlt, die Anbieterwerte sind nicht nachgeprüft, ein gehosteter Endpunkt ist nicht belegt. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Paket ohne Zugangsschranke"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository liegt seit dem 25. Dezember auf Hugging Face, angelegt um 04:10 UTC. Die offizielle Freigabe meldet das GitHub-Projekt im News-Eintrag vom 28. Dezember. Die Metadaten nennen 5.399.509.568 Parameter, alle in einfacher Genauigkeit gespeichert, dazu einen einzigen Gewichtsteil von 21.598.151.696 Bytes. Das Lizenzfeld trägt apache-2.0, die Lizenzdatei im Repository nennt dieselbe Lizenz. Der Zugang ist nicht beschränkt, das Feld gated steht auf false. [2] [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Als Basismodell führt der Modellbaum Qwen3.5-4B-Base. DM1-Flash steht damit in derselben Linie wie mehrere Robotikmodelle der letzten Wochen, die ein Sprachmodell mit Bildanteil nachtrainieren statt eine eigene Architektur aufzusetzen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der jüngste Eintrag der Versionsliste stammt vom 28. Dezember, 08:06 UTC, und ergänzt die Anleitung für vLLM-Omni. Acht Einträge zwischen dem 27. und dem 28. Dezember zeigen, wie schnell die Karte nachgezogen wurde: Abzeichen, Modellnamen, Verweise auf den technischen Bericht. [3]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfpunkt",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "5.399.509.568 in F32"
+        ],
+        [
+          "Gewichtsteil",
+          "21,6 GB, ein Safetensors"
+        ],
+        [
+          "Basismodell",
+          "Qwen3.5-4B-Base"
+        ],
+        [
+          "Lizenz",
+          "Apache 2.0"
+        ],
+        [
+          "Zugang",
+          "gated false, 3 Downloads am 28.12."
+        ]
+      ],
+      "caption": "Werte aus den Hub-Metadaten vom 28. Dezember 2026, 09:00 UTC. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Betriebsarten, ein Aktionsformat"
+    },
+    {
+      "t": "p",
+      "x": "DM1-Flash gibt Bewegungen als 50 Schritte mit je 14 Werten aus. Die 14 Werte sind für beide Arme gedacht: je drei für die Position in Metern, drei für den Rotationsvektor in Radiant und einer für die Greiferöffnung. Das Format gilt für neun hinterlegte Roboterkonfigurationen, von ALOHA über Franka und PiperX bis SO-101. Wer Gelenkwinkel statt Zielpunkte braucht, schaltet die Ausgabe auf joint, dann rechnet der Server die inverse Kinematik. Der Aufruf selbst ist ein Formular mit drei Kamerabildern, einem Vektor aus 14 Zahlen und dem Aufgabetext. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Denkmodus liefert das Modell zusätzlich einen Begründungstext und eine Antwort, im schnellen Modus geht es direkt auf die Bewegung. Auf Hopper-Karten nutzt der Denkmodus eine quantisierte Dekodierung in acht Bit, auf anderen Karten läuft dieselbe Stufe in halber Genauigkeit. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Wege führen zum Server. Dexinf, ein Rust-und-CUDA-Rahmen aus dem eigenen Haus, bietet eine HTTP-Schnittstelle mit einem Aufruf je Beobachtung. Der zweite Weg ist das vLLM-Omni-Image, das dieselben Gewichte über eine WebSocket-Verbindung im OpenPI-Format ausliefert. Beide Wege sind dokumentiert und beide auf eine Karte und eine Beobachtung je Anfrage begrenzt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Karte trägt"
+    },
+    {
+      "t": "p",
+      "x": "Getestet ist der Betrieb auf einer RTX 4090 mit 24 Gigabyte in beiden Modi. Auf einer H100 mit 80 Gigabyte haben die Entwickler nach eigener Angabe nur die Erkennung der Karte geprüft, nicht den Durchsatz. Das Modell belegt 20,2 Gigabyte auf der Platte und braucht beim Start rund 21 Gigabyte Arbeitsspeicher. RTX 4090 D, H100 PCIe und H200 stehen ausdrücklich auf der Liste der nicht unterstützten Karten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb heißt das: Ein Modell dieser Größe passt auf eine Arbeitsstation, nicht nur in ein Rechenzentrum. Ob der Durchsatz für einen laufenden Roboter reicht, sagen die Unterlagen nicht. Die Latenz steht im Feld metadata.latency_ms der Antwort, ein Wert je Aufruf. Eine Verteilung über viele Aufrufe fehlt, und damit auch eine Aussage darüber, wie gleichmäßig die Antwortzeit bleibt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Woher die Daten kommen"
+    },
+    {
+      "t": "p",
+      "x": "Die Ankündigung nennt über eine Million Stunden Roboterdaten aus mehreren Quellen: Egovideo, Aufnahmen aus Handgeräten, Bahnen verschiedener Roboter und Simulationsdaten. Zusätzlich seien 1.564 Manipulationsaufgaben in MuJoCo und Isaac Sim gebaut worden, bei denen eine Expertenstrategie eingriff, sobald ein Lauf stockte, und die Korrekturen wieder ins Training gingen. Diese Angaben stehen im Bericht eines Nachrichtenportals, nicht in einem Preprint. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Eine arXiv-Suche nach dem Modellnamen liefert am 28. Dezember keine Treffer. Der technische Bericht ist auf der Modellkarte nur als Verweis hinterlegt, ein Datensatz oder ein Prüfskript zur Nachrechnung fehlt. Ein gehosteter Endpunkt ist nicht belegt; die Karte zeigt ein Abzeichen für einen Online-Dienst, ohne Adresse und ohne Prüfung von außen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Andrang ist bislang klein: drei Downloads und vier Likes am Vormittag des 28. Dezember. Für die Einordnung der Ergebnisse heißt das, dass bisher nur die Entwickler selbst gemessen haben. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "5.399.509.568 Parameter in einfacher Genauigkeit, ein Gewichtsteil mit 21,6 Gigabyte. [2]",
+        "Apache 2.0 in Metadaten und Lizenzdatei, Zugang ohne Schranke. [1] [2]",
+        "Neun Roboterkonfigurationen, 50 Schritte mit 14 Werten je Aufruf. [1]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte Dexmal/DM1-Flash mit Betriebsarten und Ergebnistabellen",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Hugging Face API: Dexmal/DM1-Flash mit Lizenz, Parametern und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Dexmal/DM1-Flash",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste Dexmal/DM1-Flash",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Dexmal/DM1-Flash/commits/main",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "OpenDM: Projektseite mit Anleitung und Benchmark-Tabellen auf GitHub",
+      "publisher": "GitHub",
+      "url": "https://github.com/dexmal/opendm",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Pandaily: Bericht zur Veröffentlichung von DM1-Flash",
+      "publisher": "Pandaily",
+      "url": "https://pandaily.com/dexmal-open-sources-dm1-flash-5b-embodied-foundation-model",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "related": [
+    "wax-weltaktionsmodell-geteilte-bewegung-analyse",
+    "rehearse-4b-robotersteuerung-gpu-stunden-analyse",
+    "ora-30-hertz-zwei-arme-analyse"
+  ]
+}
