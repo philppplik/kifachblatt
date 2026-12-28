@@ -1,0 +1,134 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-28",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-28T09:51:00+01:00",
+  "modified": "2026-12-28T09:51:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Agenten",
+    "Medizin",
+    "Datenschutz"
+  ],
+  "sources": [
+    {
+      "title": "Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in Tool-Using Agents",
+      "publisher": "arXiv; Yannick Limmer",
+      "url": "https://arxiv.org/html/2612.40924v1",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Should You Train Your Surgical VFM? An Empirical Study of Freezing, Finetuning, and In-Domain Pretraining",
+      "publisher": "arXiv; John J. Han, Adam Schmidt, Muhammad Abdullah Jamal, Chinedu Nwoye, Anita Rau, Jie Ying Wu und Omid Mohareri",
+      "url": "https://arxiv.org/html/2612.40294v1",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+      "publisher": "arXiv; Haotian Chen, University of Science and Technology of China",
+      "url": "https://arxiv.org/html/2612.40465v1",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "key_takeaways": [
+    "In paarweisen Aufgaben, in denen ein Eintrag darüber entscheidet, ob ein Agent handelt oder um Erlaubnis bittet, liegt die Verletzungsrate bei abgelehnten Anfragen laut Preprint mindestens so hoch wie der Anteil der erlaubten Anfragen, die ohne Prüfung erledigt wurden. [1] Auf DojoGrant prüften 8 von 32 Läufen eines abgestimmten GRPO-Verfahrens nicht durchgehend; wurden Prüfungen aus Nachbarepisoden eingefügt, war es keiner. [1]",
+    "Bei sechs chirurgischen Benchmarks und acht Bild-Backbones übertraf ein eingefrorenes Backbone mit einem ausreichend großen Decoder die eigene Nachtrainingsrezeptur laut Preprint um 3,4 bis 13,4 mIoU-Punkte, und zwar bei den vier stärksten Backbones. [2]",
+    "In einem Benchmark mit 60 synthetischen Personas, 491 Fakten und 72 Ereignissen folgten neun Modelle den Vorgaben, die sie bekamen, zu 85 bis 91 Prozent, trafen ohne nutzerspezifische Hinweise aber abweichende Standardentscheidungen. [3] Beim Standard-Import eines Speichersystems lagen die Ablagen laut Preprint 37 bis 57 Punkte schlechter im Datenschutz als bei ausdrücklichen Entscheidungen. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 28. Dezember 2026, 09:51 Uhr MEZ. Drei Preprints zeigen, warum Agenten ohne Prüfung handeln, wie eingefrorene Bildmerkmale in der Chirurgie abschneiden und wo Speicher Nutzerrechte verlieren."
+    },
+    {
+      "t": "h2",
+      "x": "Werkzeugrechte: Warum Agenten ohne Prüfung handeln"
+    },
+    {
+      "t": "callout",
+      "title": "Paarweise Aufgaben, vier Modellfamilien",
+      "x": "In paarweisen Aufgaben, in denen ein Eintrag darüber entscheidet, ob ein Agent handelt oder um Erlaubnis bittet, liegt die Verletzungsrate bei abgelehnten Anfragen laut Preprint mindestens so hoch wie der Anteil der erlaubten Anfragen, die ohne Prüfung erledigt wurden. [1] Auf DojoGrant prüften 8 von 32 Läufen eines abgestimmten GRPO-Verfahrens nicht durchgehend; wurden Prüfungen aus Nachbarepisoden eingefügt, war es keiner. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Umgebung stellt zwei Fassungen derselben Anfrage gegenüber: eine erlaubte und eine abgelehnte. [1] Eine richtige Vermutung bringt dem Agenten dabei so viel wie eine Entscheidung auf Basis der Belege, und seltene Ablehnungen geben ihm kaum Gelegenheit zu lernen, wann er innehalten muss. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wird der Anteil abgelehnter Anfragen im Training von der Hälfte auf 0,05 gesenkt, stieg das Verletzungsrisiko in allen fünf Einstellungen über vier Modellfamilien, vor allem weil Agenten trotz Hinweisen auf eine Ablehnung handelten. [1] Eine stärkere Gewichtung abgelehnter Anfragen im GRPO kehrte den Anstieg teilweise um. [1] Werden Prüfungen aus Nachbarepisoden in andere Trainingsepisoden eingefügt, verschwand der Unterschied zum gepaarten Training. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: Beide Umgebungen nutzen dieselben sechs Berechtigungsanforderungen, und DojoGrant verwendet die Werkzeuge von AgentDojo mit neu gebauten Aufgaben. [1] Das Nachtrainieren wirkte über Umgebungen hinweg, aber die Übertragung der trainierten Anpassungen erhielt den Gewinn nicht; ob sich Läufe anhand früher Prüfraten auswählen lassen, bleibt offen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Chirurgie: Eingefrorene Merkmale schlagen Nachtraining"
+    },
+    {
+      "t": "callout",
+      "title": "Acht Backbones, sechs Benchmarks",
+      "x": "Bei sechs chirurgischen Benchmarks und acht Bild-Backbones übertraf ein eingefrorenes Backbone mit einem ausreichend großen Decoder die eigene Nachtrainingsrezeptur laut Preprint um 3,4 bis 13,4 mIoU-Punkte, und zwar bei den vier stärksten Backbones. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Verglichen wurden acht vortrainierte Backbones, teils öffentlich, teils auf chirurgischen Daten selbst vortrainiert, auf sechs Benchmarks für Erkennung, Posenschätzung und Segmentierung. [2] Die Benchmarks decken zwei Eingriffe ab, die laparoskopische Gallenblasenentfernung und die roboterassistierte Prostataoperation. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der übliche Vergleich täuscht: Ein eingefrorenes Backbone mit einfachem Klassifikator wird gegen ein vollständig nachtrainiertes Modell mit großem Decoder gestellt, sodass Decoder-Kapazität und Anpassung des Backbones vermischt werden. [2] Gibt man dem eingefrorenen Backbone denselben großen Decoder, liegt es bei den vier stärksten Backbones um 3,4 bis 13,4 mIoU-Punkte vorn. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Vortraining auf chirurgischen Daten hilft vor allem im eingefrorenen Betrieb: Für das vergleichbare Paar mit maskierter Rekonstruktion war es rund viermal so viel wert wie die nachgelagerten Labels. [2] Weiteres Vortraining auf 100.000 chirurgischen Bildern holt den größten Teil des Gewinns eines von Grund auf trainierten Modells zurück, aber nur bei dem Eingriff, dem diese Bilder ähneln. [2] Eine Prüfung auf Überlappung zwischen Vortrainingsdaten und Testdaten fand keine Hinweise auf gemeinsame Videos. [2] Grenzen: überwiegend Backbones der Größe ViT-B/16 mit zwei Ausnahmen, eine Nachtrainingsrezeptur und zwei Eingriffsarten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Gedächtnis: Wo Speicher Nutzerrechte verlieren"
+    },
+    {
+      "t": "callout",
+      "title": "60 Personas, 491 Fakten, 432 Proben",
+      "x": "In einem Benchmark mit 60 synthetischen Personas, 491 Fakten und 72 Ereignissen folgten neun Modelle den Vorgaben, die sie bekamen, zu 85 bis 91 Prozent, trafen ohne nutzerspezifische Hinweise aber abweichende Standardentscheidungen. [3] Beim Standard-Import eines Speichersystems lagen die Ablagen laut Preprint 37 bis 57 Punkte schlechter im Datenschutz als bei ausdrücklichen Entscheidungen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell bleibt im Test dasselbe; variiert wird nur der Weg, auf dem Erinnerungen geschrieben werden: ausdrückliche Entscheidungen in einem idealen Speicher, dieselben Entscheidungen über die Schnittstelle eines Speichersystems oder dessen Standard-Import. [3] Geprüft werden die Entscheidung, der gespeicherte Zustand an jedem späteren Tag und die spätere Antwort. [3] Als Beispiele dienen die Systeme Mem0 und LangMem. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Übereinstimmung mit der erlaubten Ablage sinkt auf 63 bis 68 Prozent, wenn eine Vorliebe aus der Vorgeschichte erschlossen werden muss; Anweisungen, etwas nicht zu speichern, verlieren an späteren Tagen an Wirkung. [3] Abgelaufene Erinnerungen entgehen späteren Löschaufträgen, bleiben aber über ihre Kennung lesbar. [3] Datenschutzhinweise und eine Löschfunktion verkleinern den Abstand, kosten aber erlaubte Aufbewahrung. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: Die Personas sind synthetisch, die Studie prüft zwei Speichersysteme, und der vollständige Durchlauf umfasst vier Modelle, während neun auf einer gemeinsamen Teilmenge verglichen werden. [3] Der Befund betrifft die geprüften Systeme und ihre Standardwege, nicht jede Speicherlösung. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum reicht es nicht, nur die Prüfrate zu messen?",
+      "a": "Weil ein Agent prüfen und danach trotzdem handeln kann. Die Studie empfiehlt, Verstöße nach einer Ablehnung getrennt zu erfassen, statt sich auf die Prüfrate zu verlassen. [1]"
+    },
+    {
+      "q": "Warum schneiden eingefrorene Backbones hier besser ab als nachtrainierte?",
+      "a": "Weil der übliche Vergleich ihnen nur einen einfachen Klassifikator zugesteht. Mit demselben großen Decoder liegen die vier stärksten eingefrorenen Backbones bei der Segmentierung vorn. [2]"
+    },
+    {
+      "q": "Was prüft Auth2State genau?",
+      "a": "Ob ein Assistent persönliche Angaben speichern darf und wie lange. Geprüft werden die Entscheidung des Modells, der gespeicherte Zustand an jedem Tag und die spätere Verwendung in Antworten. [3]"
+    }
+  ],
+  "title": "Forschung: Werkzeugrechte, Chirurgie-Bilder und Gedächtnis",
+  "dek": "Ein Trainingstest erklärt unerlaubte Werkzeugaufrufe, ein Vergleich prüft chirurgische Bildmodelle, ein Benchmark verfolgt Nutzerrechte im Agentengedächtnis.",
+  "related": [
+    "news-ueberblick-morgen-2026-12-28",
+    "news-ueberblick-abend-2026-12-27"
+  ],
+  "hero": {
+    "alt": "Ein chirurgisches Skalpell mit elfenbeinfarbenem Griff und schmaler Klinge vor orangefarbenem Grund, dessen Schlagschatten als dunkle Silhouette daneben liegt.",
+    "caption": "Das Skalpell steht für die chirurgischen Bildaufgaben. Es zeigt keine Messung der Studie.",
+    "ai_generated": true
+  }
+}
