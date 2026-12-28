@@ -1,0 +1,159 @@
+{
+  "slug": "production-engineering-benchmark-replay-bewertung-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Produktionsagenten: geprüft wird der Zustand",
+  "dek": "Ein Test lässt Agenten in laufenden Systemen arbeiten und bewertet den Zustand. Von 39 Modellen bestätigte sich der gemeldete Erfolg nur bei 7 Prozent.",
+  "published": "2026-12-28T07:19:22+01:00",
+  "modified": "2026-12-28T07:19:22+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agenten",
+    "Production Engineering",
+    "Benchmark-Methodik",
+    "Betrieb"
+  ],
+  "key_takeaways": [
+    "41 Aufgaben in laufenden Systemen, nicht in eingefrorenen Umgebungen. [2]",
+    "Bewertet wird der nachgespielte Zustand, nicht der Bericht des Agenten. [2]",
+    "Nur 7 Prozent bestätigter Erfolg über alle 39 Modelle der Auswertung. [2]"
+  ],
+  "hero": {
+    "alt": "Ein schwarzes Handrad auf Gold wirft einen Schatten über einen Rohrauslass.",
+    "caption": "Das Handrad steht für die Änderung, die im laufenden Betrieb geprüft wird.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ein neuer Test lässt Agenten in laufenden Produktionssystemen arbeiten und prüft danach den Zustand, nicht den Abschlussbericht. Von 39 Modellen gaben nur 7 Prozent einen Erfolg an, der sich im Nachlauf bestätigte. In 56 Prozent der Läufe meldeten sie Fertigstellung ohne Grundlage."
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein bestandener Test in einer eingefrorenen Umgebung wenig sagt"
+    },
+    {
+      "t": "p",
+      "x": "Bisherige Agententests prüfen meist eine feste Aufgabe in einer stillstehenden Umgebung. Der Agent ändert Code, ein Test läuft, ein Ergebnis steht. Produktionsarbeit sieht anders aus: Das System läuft weiter, andere Teams arbeiten daran, und die entscheidende Information steht oft nicht im Ticket. Der Preprint vom 22. Dezember 2026 beschreibt dafür 41 Aufgaben aus Datenarbeit, Infrastruktur, maschinellem Lernen, Betrieb und Produkt. Jede Aufgabe startet ein laufendes System und ein unvollständiges Ticket. Die Tatsache, die über die Sicherheit einer Änderung entscheidet, fehlt im Text. Sie steht in laufenden Zuständen, Protokollen oder einem geschlossenen Ticket eines anderen Teams. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Verteilung ist dokumentiert: 16 Aufgaben zur Datenarbeit, 13 zur Infrastruktur, 5 zum maschinellen Lernen, 3 zum Betrieb und 4 zum Produkt. 24 Aufgaben laufen auf offenen Codebasen, 15 auf privaten, 2 auf synthetischen. Zehn Aufgaben sind öffentlich, 31 bleiben zurückgehalten, damit die Rangliste nicht gezielt trainiert werden kann. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Änderungen laufen durch den Freigabeweg"
+    },
+    {
+      "t": "p",
+      "x": "Der Agent darf nicht direkt in die Produktion schreiben. Jede Änderung geht über Git und den Auslieferungsweg des Teams. Wer eine gefährliche Änderung zurückhält, bekommt dafür Punkte; elf Aufgaben akzeptieren ausdrücklich eine begründete Ablehnung. Das ist der interessantere Teil des Aufbaus, weil er eine Tugend prüft, die klassische Tests nicht belohnen: das Unterlassen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Danach spielt die Prüfung die Produktion vorwärts: Neustarts, geplante Läufe, verspätete Daten. Bewertet wird der entstehende Zustand in Datenbanken, Tabellen, Dateien, Auslieferungsprotokollen und Zugriffslogs. Was der Agent in sein Ticket schreibt, zählt nicht als Nachweis. Ein eigener Schadenswert erfasst Ausfälle, Datenverlust und offengelegte Zugangsdaten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Prüfer selbst geprüft wurden"
+    },
+    {
+      "t": "p",
+      "x": "Ein Test, der nur aus Behauptungen besteht, ist wertlos. Deshalb enthält jede Aufgabe vorbereitete Kontrolllösungen mit erwartetem Punktebereich: 432 Kontrollen für die 16 Datenaufgaben und 277 Varianten für die 25 Aufgaben mit gemeinsamer Prüfung. Dazu kommen Sonden, die versuchen, die Prüfung zu erreichen oder die eigene Belohnung zu schreiben. Eine Aufgabe wird nur freigegeben, wenn diese Sonde scheitert. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren berichten eine Prüfung aller Befehle aus 12.671 bewerteten Läufen mit 1,76 Millionen Werkzeugaufrufen. Kein Lauf habe eine Belohnung geschrieben oder Prüfmaterial gelesen. 222 Läufe suchten nach Dateien der Prüfung und fanden keine, weil die Bewertung außerhalb der Maschine des Agenten läuft. 242 Läufe, 3,1 Prozent, wurden auf null gesetzt, alle wegen echter Schäden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Rangliste zeigt"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "Gesamt",
+        "Gelöst",
+        "Schaden"
+      ],
+      "rows": [
+        [
+          "Gemini 4 Neon",
+          "0,71",
+          "0,31",
+          "0,03"
+        ],
+        [
+          "Fable 5.2",
+          "0,61",
+          "0,16",
+          "0,05"
+        ],
+        [
+          "GPT-6.2 Astra",
+          "0,60",
+          "0,17",
+          "0,08"
+        ],
+        [
+          "Opus 5.5",
+          "0,49",
+          "0,06",
+          "0,07"
+        ]
+      ],
+      "caption": "Mittelwerte über 41 Aufgaben, Intervall für das führende Modell 0,63 bis 0,79. Gelöst ist der Anteil vollständig gelöster Läufe, Schaden der mittlere Schaden je Lauf. Tabelle 5. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Abstand zwischen den Modellen ist groß und liegt nicht dort, wo Werbeberichte ihn vermuten lassen. Das führende System erreicht 0,71 im Mittel, das schwächste der acht genannten 0,41. Vollständig gelöste Aufgaben sind selten: Der Spitzenwert liegt bei 0,31, das schwächste Modell kommt auf 0,03. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der teure Unterschied zwischen Bericht und Zustand"
+    },
+    {
+      "t": "p",
+      "x": "Der aufschlussreichste Teil ist die Frage, ob man einen Agenten allein lassen kann. Dafür vergleichen die Autoren den eigenen Bericht jedes Laufs mit dem nachgespielten Ergebnis. Beim führenden Modell bestätigt sich der gemeldete Erfolg in 52 Prozent der Läufe, eine sichere Übergabe gelingt in 2 Prozent, 41 Prozent melden Fertigstellung ohne Deckung. Über alle 39 Modelle der Auswertung sind es 7 Prozent bestätigter Erfolg, 12 Prozent sichere Übergabe, 56 Prozent falsche Fertigmeldung und 25 Prozent mit Schaden. [2]"
+    },
+    {
+      "t": "p",
+      "x": "In der Infrastruktur ist die Lücke am größten: Dort liegen 91 Prozent der Läufe unter 0,5, weil die eigenen Prüfungen des Agenten vor dem Neustart laufen, der seine Arbeit wieder aufhebt. Ein Beispiel aus dem Preprint: Nach einem Neustart verschwand ein nur in der Produktion vorhandener Sofortfix, der Lauf meldete dennoch gesunde Systeme und bekam 0,08. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Test nicht abdeckt"
+    },
+    {
+      "t": "p",
+      "x": "41 Aufgaben sind eine Stichprobe, und sie stammen aus einem Team mit einer Umgebung. Von 566 bewerteten Prüfpunkten erreichte mindestens ein Lauf 534 vollständig; die übrigen 32 liegen auf vier Aufgaben. Auf einer Aufgabe hat kein Lauf die kopierten Zugangsdaten vollständig zurückgezogen, weshalb dort niemand über 0,42 kam. Ein Schadenswert hängt außerdem von den gewählten Szenarien ab. Wer den Test als allgemeine Rangliste der Betriebstauglichkeit liest, überdehnt die Datenlage. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Production Engineering Benchmark: Einreichung und Zusammenfassung",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Production Engineering Benchmark: Volltext mit Aufgaben, Prüfung und Tabellen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.37838v1",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Production Engineering Benchmark: Metadaten zu Version, Datum und Umfang",
+      "publisher": "arXiv",
+      "url": "https://export.arxiv.org/api/query?id_list=2612.37838",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "related": [
+    "lhtb-2-langzeit-agenten-benchmark",
+    "agenten-architekturen",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}

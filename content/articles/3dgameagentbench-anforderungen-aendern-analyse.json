@@ -1,0 +1,159 @@
+{
+  "slug": "3dgameagentbench-anforderungen-aendern-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "3DGameAgentBench: Wenn Anforderungen kippen",
+  "dek": "Ein Test baut 65 kleine 3D-Spiele über mehrere Runden und ändert dabei die Anforderungen. Endtests schneiden besser ab, zwei Modelle tauschen die Plätze.",
+  "published": "2026-12-28T07:19:22+01:00",
+  "modified": "2026-12-28T07:19:22+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "3DGameAgentBench",
+    "Coding-Agenten",
+    "Benchmark-Methodik",
+    "Anforderungswechsel"
+  ],
+  "key_takeaways": [
+    "65 Spiele mit 529 Anfragen über fünf bis elf Runden. [2]",
+    "Frühere Anforderungen 61,91 Punkte, letzte 30,79 Punkte im Mittel. [2]",
+    "Kein bestätigter Rückschritt in 20 nachgespielten Fehlern. [2]"
+  ],
+  "hero": {
+    "alt": "Ein schwarzer Joystick auf Violett mit drei versetzten Bewegungsspuren.",
+    "caption": "Die versetzten Spuren stehen für Anforderungen, die sich während der Arbeit ändern.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ein neuer Test lässt Programmieragenten 65 kleine 3D-Spiele über mehrere Runden bauen und ändert dabei die Anforderungen. Prüfungen zum letzten Stand schneiden deutlich besser ab als Prüfungen früherer Anforderungen. Zwei Modelle tauschen dadurch an der Spitze die Plätze. Der Aufbau trennt zwei Messreihen."
+    },
+    {
+      "t": "h2",
+      "x": "Anforderungen, die sich mitten im Bau ändern"
+    },
+    {
+      "t": "p",
+      "x": "Ein Programmieragent soll ein Spiel bauen. Nach zwei Runden kommt eine neue Anforderung, eine alte wird zurückgezogen. Genau das prüft der Preprint vom 24. Dezember 2026: 65 Aufgaben mit fünf bis elf Runden, insgesamt 529 Anfragen. Jede Anforderung ist in überprüfbare Einzeltests zerlegt, und zwar mit zwei Messreihen. Die eine prüft den Stand am Ende, die andere prüft Anforderungen aus früheren Runden weiter. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Umfang ist dokumentiert: 4.805 öffentliche Anforderungszeilen mit 25.291 Prüfungen, dazu 460 verborgene Zeilen mit 733 Prüfungen zum Abgabetermin. Für die Bewertung bleiben 1.071 eigenständige Prüfungen in 443 Bewertungsmodulen. 1.625 Builds wurden abgegeben. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Messreihen, zwei Ergebnisse"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Konfiguration",
+        "Gesamt",
+        "Früh",
+        "Zuletzt"
+      ],
+      "rows": [
+        [
+          "GPT-6.3-Astra, Codex",
+          "68,27",
+          "80,11",
+          "53,28"
+        ],
+        [
+          "GPT-6.2-Astra, Codex",
+          "67,75",
+          "77,45",
+          "55,13"
+        ],
+        [
+          "Gemini-4-Neon",
+          "59,08",
+          "77,87",
+          "38,19"
+        ],
+        [
+          "Opus 5.5, Claude Code",
+          "55,66",
+          "72,03",
+          "36,46"
+        ]
+      ],
+      "caption": "Module Score in Prozent über 1.071 Prüfungen, frühere und letzte Anforderungen getrennt. Durchschnitt aller 25 Konfigurationen 47,68. Tabelle 5. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Über 25 Kombinationen aus Modell und Werkzeugumgebung liegt der Durchschnitt bei 47,68 Punkten im Modulwert. Frühere Anforderungen werden mit 61,91 Punkten deutlich besser erfüllt als die letzten mit 30,79. Der Spielwert, also der Anteil vollständig bestandener Spiele, liegt im Mittel bei 4,75 Prozent. Einzelne Prüfungen bestehen die Modelle dagegen zu 68,78 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "An der Spitze steht GPT-6.3-Astra mit der Codex-Umgebung bei 68,27 Punkten im Gesamtwert. Auf die letzten Tests bezogen liegt es mit 53,28 hinter GPT-6.2-Astra mit 55,13, bei den früheren Tests führt es mit 80,11 gegen 77,45. Die beiden führen also je nach Messreihe. Der Unterschied im Gesamtwert beträgt 0,52 Punkte, und die Autoren geben für 1.000 gezogene Spielstichproben ein Intervall von minus 4,62 bis plus 5,46 an. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein bestandener Endtest verdeckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren zählen 1.525 Abgaben, für die beide Messreihen vorliegen. 53 davon bestanden jede Prüfung zum letzten Stand. Von diesen 53 fielen 25 bei mindestens einer früheren Anforderung durch, 16 bestanden auch dort alles, und bei 12 blieb das Urteil offen. Ein bestandener Endtest ist damit kein Nachweis, dass frühere Funktionen noch tragen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Rückverfolgung ist dagegen ernüchternd. Die Autoren spielten 20 von 33 fehlgeschlagenen Paaren aus Modell und Test nach, um zu sehen, wann der Fehler zuerst auftrat. Keiner dieser Nachläufe bestätigte einen echten Rückschritt. Ein Teil der Fehler war von Anfang an vorhanden oder blieb unklar. Wer aus einem einzelnen Fehlschlag auf eine Regression schließt, liegt hier oft falsch. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Jede Anforderung wird in überprüfbare Einzelfälle übersetzt. Eine Anforderungszeile gilt nur dann als bestanden, wenn alle zugehörigen Fälle bestehen; ein einziger Fehlschlag kippt sie. Das Urteil je Fall entsteht aus zwei Bewertungsaufrufen auf derselben Evidenz, bei Uneinigkeit entscheidet ein dritter. Ein Urteil braucht die Mehrheit der vorgesehenen Stimmen, sonst bleibt der Fall offen. Offene Fälle werden nicht als bestanden gezählt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die 25 Kombinationen entstehen, weil jedes Modell mit der Werkzeugumgebung seines Anbieters läuft: Codex, Claude Code, Kimi CLI, Qoder CLI und weitere. Ein Vergleich der Modelle ist damit immer auch ein Vergleich der Umgebungen. Die Autoren trennen das nicht, und sie können es mit diesem Aufbau auch nicht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Frage, wann ein Fehler entstand, nutzen die Autoren 19 dokumentierte Änderungen, von denen mindestens zwei spätere Anfragen haben. Daraus bauen sie vier Archive mit 2.116 Prüfpunkten und spielen die Builds erneut ab. Das ist der methodisch aufwendigste Teil, und er liefert das ernüchterndste Ergebnis: kein bestätigter Rückschritt in 20 Nachläufen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Bewertung mit Menschen übereinstimmt"
+    },
+    {
+      "t": "p",
+      "x": "27 Personen gaben 2.301 blinde Vergleiche über 63 Spiele ab. Für elf Konfigurationen lag die Rangkorrelation mit der menschlichen Spielstärke bei 0,891 insgesamt, bei 0,927 für die Endtests und 0,845 für die früheren Tests. Die Prüfungen werden also nicht beliebig, aber sie messen unterschiedliche Dinge. Die Abdeckung der automatischen Urteile lag bei 78,38 Prozent der geprüften Paare. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Test nicht leistet"
+    },
+    {
+      "t": "p",
+      "x": "Die Aufgaben sind synthetische Webspiele, keine echten Projekte mit echten Nutzern. Die Urteile stammen von Sprachmodellen, die mit Mehrheitsentscheid abstimmen; offene Fälle bleiben offen. Jede Konfiguration nutzt die Werkzeugumgebung ihres Anbieters, weshalb ein Teil des Abstands aus dem Werkzeug und nicht aus dem Modell kommen kann. Die menschliche Vergleichsgruppe umfasst elf Konfigurationen. Wer die Rangliste als allgemeine Aussage über Programmierfähigkeit liest, überdehnt sie. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "3DGameAgentBench: Einreichung und Zusammenfassung",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.41291",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "3DGameAgentBench: Volltext mit Aufgaben, Bewertung und Tabellen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.41291v1",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "3DGameAgentBench: Metadaten zu Version, Datum und Umfang",
+      "publisher": "arXiv",
+      "url": "https://export.arxiv.org/api/query?id_list=2612.41291",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "related": [
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "modelle-und-agenten-evaluieren",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
