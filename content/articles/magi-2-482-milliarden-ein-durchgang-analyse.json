@@ -1,169 +1,169 @@
 {
-  "slug": "magi-2-482-milliarden-ein-durchgang-analyse",
-  "lang": "de",
-  "section": "architektur",
-  "type": "analysis",
-  "title": "MAGI-2: 482 Milliarden Parameter, 27 je Token",
-  "dek": "Ein offener Videogenerator mit 965 Gigabyte Gewichten, der Bild und Ton in einem Durchgang erzeugt. Was im Repository liegt und was die Lizenz verlangt.",
-  "published": "2026-12-29T00:09:20+01:00",
-  "modified": "2026-12-29T00:09:20+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "MAGI-2",
-    "Sand AI",
-    "Videogenerierung",
-    "Lizenz"
-  ],
-  "key_takeaways": [
-    "482 Milliarden Parameter, knapp 27 Milliarden je Token. [1] [4]",
-    "965 Gigabyte Gewichte, acht Karten mit je 240 Gigabyte nötig. [1]",
-    "Kommerzielle Nutzung nur mit schriftlicher Lizenz, auch intern. [1]"
-  ],
-  "hero": {
-    "alt": "Eine rostige 16-mm-Filmspule steht vor orangefarbenem Grund und wirft einen harten Schatten nach rechts.",
-    "caption": "Die Spule steht für ein Modell, das Bild und Ton in einem Durchgang erzeugt.",
-    "ai_generated": true
+ "slug": "magi-2-482-milliarden-ein-durchgang-analyse",
+ "lang": "de",
+ "section": "architektur",
+ "type": "analysis",
+ "title": "MAGI-2: 482 Milliarden Parameter, 27 je Token",
+ "dek": "Ein offener Videogenerator mit 965 Gigabyte Gewichten, der Bild und Ton in einem Durchgang erzeugt. Was im Repository liegt und was die Lizenz verlangt.",
+ "published": "2026-12-29T00:19:40+01:00",
+ "modified": "2026-12-29T00:19:40+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "MAGI-2",
+  "Sand AI",
+  "Videogenerierung",
+  "Lizenz"
+ ],
+ "key_takeaways": [
+  "482 Milliarden Parameter, knapp 27 Milliarden je Token. [1] [4]",
+  "965 Gigabyte Gewichte, acht Karten mit je 240 Gigabyte nötig. [1]",
+  "Kommerzielle Nutzung nur mit schriftlicher Lizenz, auch intern. [1]"
+ ],
+ "hero": {
+  "alt": "Eine rostige 16-mm-Filmspule steht vor orangefarbenem Grund und wirft einen harten Schatten nach rechts.",
+  "caption": "Die Spule steht für ein Modell, das Bild und Ton in einem Durchgang erzeugt.",
+  "ai_generated": true
+ },
+ "body": [
+  {
+   "t": "callout",
+   "title": "Kurzantwort",
+   "x": "MAGI-2 legt 482 Milliarden Parameter als offene Gewichte ab, knapp 27 Milliarden davon rechnet jeder Schritt. Video und Ton entstehen in einem Durchgang, aus 16 Entrauschungsschritten ohne Klassifikator-freie Führung. Kommerzielle Nutzung verlangt eine eigene schriftliche Lizenz. Ein gehosteter Dienst ist nicht belegt, ein technischer Bericht fehlt noch. [1] [2]"
   },
-  "body": [
-    {
-      "t": "callout",
-      "title": "Kurzantwort",
-      "x": "MAGI-2 legt 482 Milliarden Parameter als offene Gewichte ab, knapp 27 Milliarden davon rechnet jeder Schritt. Video und Ton entstehen in einem Durchgang, aus 16 Entrauschungsschritten ohne Klassifikator-freie Führung. Kommerzielle Nutzung verlangt eine eigene schriftliche Lizenz. Ein gehosteter Dienst ist nicht belegt, ein technischer Bericht fehlt noch. [1] [2]"
-    },
-    {
-      "t": "h2",
-      "x": "Was im Repository liegt"
-    },
-    {
-      "t": "p",
-      "x": "Der Stapel liegt seit dem 28. Dezember, 15:57 UTC, auf Hugging Face, ohne Zugangsschranke. Er umfasst 41 Safetensors-Teile mit zusammen rund 965 Gigabyte in halber Genauigkeit, dazu eine Datei mit den Statistiken für die Ton-Latenten. Das Lizenzfeld nennt eine eigene Lizenz, die MAGI Model Community License v1.0, keine Standardlizenz. Die Hub-API führt die 41 Teile einzeln auf, dazu Index, Konfiguration und eine Statistikdatei für die Ton-Latenten. [2] [3]"
-    },
-    {
-      "t": "p",
-      "x": "Der Modellkarte zufolge hat das Netz 40 Schichten mit einer Breite von 6144. Die Schichten zwei bis 37 sind Mischung-von-Experten-Schichten mit 256 Experten je Kopf, acht davon aktiv je Token; die ersten zwei und die letzten zwei Schichten sind dicht. Video-, Ton- und Textmarken teilen sich eine Folge und liegen auf einer gemeinsamen Zeitachse. [1]"
-    },
-    {
-      "t": "p",
-      "x": "Nicht im Repository liegen die Bausteine, ohne die das Netz nicht läuft: der Textencoder Qwen3.5-27B mit 56 Gigabyte, das Video-VAE aus Wan2.2 mit 2,8 Gigabyte, das Ton-VAE aus earlab mit 0,6 Gigabyte und der Turbo-VAE-Decoder mit 0,4 Gigabyte. Jeder kommt aus einem eigenen Repository und steht unter der Lizenz seines Urhebers. [1]"
-    },
-    {
-      "t": "h2",
-      "x": "Ein Durchgang für Bild und Ton"
-    },
-    {
-      "t": "p",
-      "x": "Die Ausgabe des Basismodells ist 540p oder 720p bei 25 oder 12,5 Bildern je Sekunde, mit Stereo-Ton in 44,1 Kilohertz, direkt in dieser Größe erzeugt. Der Blog des Anbieters nennt 1080p bei 25 Bildern und bis zu 30 Sekunden; diese Werte entstehen in einem zusätzlichen Hochskalierungsschritt, der die Referenzbilder erneut einspeist, nicht im Basismodell. [1] [5]"
-    },
-    {
-      "t": "p",
-      "x": "Die Abtastung läuft über 16 Schritte ohne Klassifikator-freie Führung. Das ist wenig für ein Modell dieser Größe und der Grund, warum der Betrieb auf acht Karten passt. Der Bericht von vLLM zum Start rechnet für einen Zehn-Sekunden-Clip bei 1280 mal 720 nach: 250 Bilder ergeben 63 Zeitscheiben mit 45 mal 80 Positionen, also 226.800 Videomarken, dazu 431 Tonmarken. Beide Ströme laufen durch dieselben 40 Schichten, mit getrennten Rauschplänen, aber gemeinsamer Aufmerksamkeit. [4]"
-    },
-    {
-      "t": "h2",
-      "x": "Acht Karten mit 240 Gigabyte"
-    },
-    {
-      "t": "p",
-      "x": "Die Karte nennt als Betriebsanforderung acht Grafikprozessoren mit je rund 240 Gigabyte. Jede Karte hält etwa 146 Gigabyte des Transformers in halber Genauigkeit, die Spitze liegt bei rund 195 Gigabyte. Karten mit 80 oder 141 Gigabyte tragen die Gewichte nicht. Wer weniger Karten hat, kann die Experten kleiner rechnen, muss dann aber den Speicher für Aufmerksamkeit und Latenten neu durchrechnen. [1]"
-    },
-    {
-      "t": "p",
-      "x": "Der vLLM-Bericht zeigt, wie stark die Wahl der Experten-Genauigkeit den Speicher verschiebt: Mit FlashInfer in halber Genauigkeit liegt die Spitze bei 173,42 Gibibyte, mit NVFP4 bei 89,41, mit MXFP8 bei 114,73. Die Laufzeit blieb dabei nahezu gleich. [4]"
-    },
-    {
-      "t": "h2",
-      "x": "Was die Lizenz verlangt"
-    },
-    {
-      "t": "p",
-      "x": "Die Community-Lizenz erlaubt kostenlose nichtkommerzielle Nutzung: persönliches Lernen, gemeinnützige Lehre, akademische Forschung und gemeinnützige offene Projekte, einschließlich Änderungen und Weitergabe. Kommerzielle Nutzung braucht eine eigene schriftliche Lizenz, unabhängig vom Umfang, und schließt die interne Bewertung in einem Unternehmen ausdrücklich ein. Wer das Modell als Dienst anbietet, braucht sie ebenfalls. [1]"
-    },
-    {
-      "t": "p",
-      "x": "Zusätzlich verbietet die Lizenz, andere Modelle mit MAGI-2 oder seinen Ausgaben zu trainieren, feinabzustimmen oder zu destillieren, ohne schriftliche Erlaubnis. Feinabstimmungen, LoRAs und Quantisierungen des Modells selbst sind für nichtkommerzielle Zwecke erlaubt. Wer weitergibt, muss Lizenz und Hinweisdatei mitgeben, Änderungen kennzeichnen und Ableitungen als auf MAGI basierend benennen. Jede Nutzung unterliegt der Acceptable-Use-Policy in Anhang 1. Wer die Gewichte in einem Produkt einsetzen will, braucht deshalb vor dem ersten Test eine Antwort von opensource@sand.ai. [1]"
-    },
-    {
-      "t": "h2",
-      "x": "Was fehlt"
-    },
-    {
-      "t": "p",
-      "x": "Ein technischer Bericht ist angekündigt und noch nicht veröffentlicht; die Karte verweist für Details auf das Code-Repository. Ein gehosteter Dienst mit Preis ist nicht belegt, die Karte nennt an dieser Stelle keinen Anbieter. Die Downloadzahl wird nicht erfasst, die Zahl der Likes lag am 29. Dezember bei 174. [1] [2]"
-    },
-    {
-      "t": "table",
-      "head": [
-        "Prüfpunkt",
-        "Wert"
-      ],
-      "rows": [
-        [
-          "Parameter",
-          "482 Mrd., rund 27 Mrd. je Token"
-        ],
-        [
-          "Gewichte",
-          "rund 965 GB in 41 Teilen"
-        ],
-        [
-          "Ausgabe",
-          "540p oder 720p, 25 oder 12,5 fps, 44,1 kHz"
-        ],
-        [
-          "Betrieb",
-          "acht GPUs mit je rund 240 GB"
-        ],
-        [
-          "Lizenz",
-          "MAGI Model Community License v1.0"
-        ]
-      ],
-      "caption": "Werte aus Modellkarte und Hub-Metadaten vom 29. Dezember 2026. [1] [2]"
-    },
-    {
-      "t": "ul",
-      "items": [
-        "482 Milliarden Parameter, knapp 27 Milliarden je Token. [1] [4]",
-        "41 Safetensors-Teile, rund 965 Gigabyte in halber Genauigkeit. [1]",
-        "Textencoder, Video-VAE und Ton-VAE liegen in fremden Repositories. [1]"
-      ]
-    }
-  ],
-  "sources": [
-    {
-      "title": "Hugging Face: Modellkarte sand-ai/MAGI-2 mit Architektur, Dateien und Lizenz",
-      "publisher": "Hugging Face",
-      "url": "https://huggingface.co/sand-ai/MAGI-2",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "Hugging Face API: sand-ai/MAGI-2 mit Lizenzfeld, Zeitstempeln und Dateiliste",
-      "publisher": "Hugging Face",
-      "url": "https://huggingface.co/api/models/sand-ai/MAGI-2",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "Hugging Face API: Versionsliste sand-ai/MAGI-2",
-      "publisher": "Hugging Face",
-      "url": "https://huggingface.co/api/models/sand-ai/MAGI-2/commits/main",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "vLLM: Bericht zum Start von MAGI-2 mit Messungen auf acht B300",
-      "publisher": "vLLM",
-      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "Sand AI: Ankündigung von MAGI-2 mit Skalierung und Elo-Wert",
-      "publisher": "Sand AI",
-      "url": "https://sand.ai/blog/magi-2/",
-      "accessed": "2026-12-29"
-    }
-  ],
-  "related": [
-    "kling-4-5-preview-draft-kosten-pipeline-analyse",
-    "worldflow-zustand-vor-pixel-analyse",
-    "flux-video-upscale-v2-praxis-grenzen-analyse"
-  ]
+  {
+   "t": "h2",
+   "x": "Was im Repository liegt"
+  },
+  {
+   "t": "p",
+   "x": "Der Stapel liegt seit dem 28. Dezember, 15:57 UTC, auf Hugging Face, ohne Zugangsschranke. Er umfasst 41 Safetensors-Teile mit zusammen rund 965 Gigabyte in halber Genauigkeit, dazu eine Datei mit den Statistiken für die Ton-Latenten. Das Lizenzfeld nennt eine eigene Lizenz, die MAGI Model Community License v1.0, keine Standardlizenz. Die Hub-API führt die 41 Teile einzeln auf, dazu Index, Konfiguration und eine Statistikdatei für die Ton-Latenten. [2] [3]"
+  },
+  {
+   "t": "p",
+   "x": "Der Modellkarte zufolge hat das Netz 40 Schichten mit einer Breite von 6144. Die Schichten zwei bis 37 sind Mischung-von-Experten-Schichten mit 256 Experten je Kopf, acht davon aktiv je Token; die ersten zwei und die letzten zwei Schichten sind dicht. Video-, Ton- und Textmarken teilen sich eine Folge und liegen auf einer gemeinsamen Zeitachse. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Nicht im Repository liegen die Bausteine, ohne die das Netz nicht läuft: der Textencoder Qwen3.5-27B mit 56 Gigabyte, das Video-VAE aus Wan2.2 mit 2,8 Gigabyte, das Ton-VAE aus earlab mit 0,6 Gigabyte und der Turbo-VAE-Decoder mit 0,4 Gigabyte. Jeder kommt aus einem eigenen Repository und steht unter der Lizenz seines Urhebers. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Ein Durchgang für Bild und Ton"
+  },
+  {
+   "t": "p",
+   "x": "Die Ausgabe des Basismodells ist 540p oder 720p bei 25 oder 12,5 Bildern je Sekunde, mit Stereo-Ton in 44,1 Kilohertz, direkt in dieser Größe erzeugt. Der Blog des Anbieters nennt 1080p bei 25 Bildern und bis zu 30 Sekunden; diese Werte entstehen in einem zusätzlichen Hochskalierungsschritt, der die Referenzbilder erneut einspeist, nicht im Basismodell. [1] [5]"
+  },
+  {
+   "t": "p",
+   "x": "Die Abtastung läuft über 16 Schritte ohne Klassifikator-freie Führung. Das ist wenig für ein Modell dieser Größe und der Grund, warum der Betrieb auf acht Karten passt. Der Bericht von vLLM zum Start rechnet für einen Zehn-Sekunden-Clip bei 1280 mal 720 nach: 250 Bilder ergeben 63 Zeitscheiben mit 45 mal 80 Positionen, also 226.800 Videomarken, dazu 431 Tonmarken. Beide Ströme laufen durch dieselben 40 Schichten, mit getrennten Rauschplänen, aber gemeinsamer Aufmerksamkeit. [4]"
+  },
+  {
+   "t": "h2",
+   "x": "Acht Karten mit 240 Gigabyte"
+  },
+  {
+   "t": "p",
+   "x": "Die Karte nennt als Betriebsanforderung acht Grafikprozessoren mit je rund 240 Gigabyte. Jede Karte hält etwa 146 Gigabyte des Transformers in halber Genauigkeit, die Spitze liegt bei rund 195 Gigabyte. Karten mit 80 oder 141 Gigabyte tragen die Gewichte nicht. Wer weniger Karten hat, kann die Experten kleiner rechnen, muss dann aber den Speicher für Aufmerksamkeit und Latenten neu durchrechnen. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Der vLLM-Bericht zeigt, wie stark die Wahl der Experten-Genauigkeit den Speicher verschiebt: Mit FlashInfer in halber Genauigkeit liegt die Spitze bei 173,42 Gibibyte, mit NVFP4 bei 89,41, mit MXFP8 bei 114,73. Die Laufzeit blieb dabei nahezu gleich. [4]"
+  },
+  {
+   "t": "h2",
+   "x": "Was die Lizenz verlangt"
+  },
+  {
+   "t": "p",
+   "x": "Die Community-Lizenz erlaubt kostenlose nichtkommerzielle Nutzung: persönliches Lernen, gemeinnützige Lehre, akademische Forschung und gemeinnützige offene Projekte, einschließlich Änderungen und Weitergabe. Kommerzielle Nutzung braucht eine eigene schriftliche Lizenz, unabhängig vom Umfang, und schließt die interne Bewertung in einem Unternehmen ausdrücklich ein. Wer das Modell als Dienst anbietet, braucht sie ebenfalls. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Zusätzlich verbietet die Lizenz, andere Modelle mit MAGI-2 oder seinen Ausgaben zu trainieren, feinabzustimmen oder zu destillieren, ohne schriftliche Erlaubnis. Feinabstimmungen, LoRAs und Quantisierungen des Modells selbst sind für nichtkommerzielle Zwecke erlaubt. Wer weitergibt, muss Lizenz und Hinweisdatei mitgeben, Änderungen kennzeichnen und Ableitungen als auf MAGI basierend benennen. Jede Nutzung unterliegt der Acceptable-Use-Policy in Anhang 1. Wer die Gewichte in einem Produkt einsetzen will, braucht deshalb vor dem ersten Test eine Antwort von opensource@sand.ai. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Was fehlt"
+  },
+  {
+   "t": "p",
+   "x": "Ein technischer Bericht ist angekündigt und noch nicht veröffentlicht; die Karte verweist für Details auf das Code-Repository. Ein gehosteter Dienst mit Preis ist nicht belegt, die Karte nennt an dieser Stelle keinen Anbieter. Die Downloadzahl wird nicht erfasst, die Zahl der Likes lag am 29. Dezember bei 174. [1] [2]"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Prüfpunkt",
+    "Wert"
+   ],
+   "rows": [
+    [
+     "Parameter",
+     "482 Mrd., rund 27 Mrd. je Token"
+    ],
+    [
+     "Gewichte",
+     "rund 965 GB in 41 Teilen"
+    ],
+    [
+     "Ausgabe",
+     "540p oder 720p, 25 oder 12,5 fps, 44,1 kHz"
+    ],
+    [
+     "Betrieb",
+     "acht GPUs mit je rund 240 GB"
+    ],
+    [
+     "Lizenz",
+     "MAGI Model Community License v1.0"
+    ]
+   ],
+   "caption": "Werte aus Modellkarte und Hub-Metadaten vom 29. Dezember 2026. [1] [2]"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "482 Milliarden Parameter, knapp 27 Milliarden je Token. [1] [4]",
+    "41 Safetensors-Teile, rund 965 Gigabyte in halber Genauigkeit. [1]",
+    "Textencoder, Video-VAE und Ton-VAE liegen in fremden Repositories. [1]"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hugging Face: Modellkarte sand-ai/MAGI-2 mit Architektur, Dateien und Lizenz",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/sand-ai/MAGI-2",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "Hugging Face API: sand-ai/MAGI-2 mit Lizenzfeld, Zeitstempeln und Dateiliste",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/api/models/sand-ai/MAGI-2",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "Hugging Face API: Versionsliste sand-ai/MAGI-2",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/api/models/sand-ai/MAGI-2/commits/main",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "vLLM: Bericht zum Start von MAGI-2 mit Messungen auf acht B300",
+   "publisher": "vLLM",
+   "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "Sand AI: Ankündigung von MAGI-2 mit Skalierung und Elo-Wert",
+   "publisher": "Sand AI",
+   "url": "https://sand.ai/blog/magi-2/",
+   "accessed": "2026-12-29"
+  }
+ ],
+ "related": [
+  "kling-4-5-preview-draft-kosten-pipeline-analyse",
+  "worldflow-zustand-vor-pixel-analyse",
+  "flux-video-upscale-v2-praxis-grenzen-analyse"
+ ]
 }
