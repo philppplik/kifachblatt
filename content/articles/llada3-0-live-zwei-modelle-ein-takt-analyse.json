@@ -1,0 +1,193 @@
+{
+  "slug": "llada3-0-live-zwei-modelle-ein-takt-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "LLaDA3.0-Live: Zuhören, während es spricht",
+  "dek": "Ant Groups offenes Sprachmodell trennt Denken und Sprechen in zwei Modelle. Der Denker entwirft seine Token selbst. Die Lizenz der Sprecher-Gewichte fehlt.",
+  "published": "2026-12-29T11:24:39+01:00",
+  "modified": "2026-12-29T11:24:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0-Live",
+    "Ant Group",
+    "Full-Duplex",
+    "Sprachmodell"
+  ],
+  "key_takeaways": [
+    "Zwei Modelle in einem Paket: Denker mit 7,9 Milliarden Parametern, Sprecher mit 24 kHz. [1]",
+    "Eigenes Entwurfsverfahren mit 2,63 Token je Durchlauf statt 1,00. [5]",
+    "Sprecher-Gewichte ohne Lizenzdatei, Code unter Apache 2.0. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Ein messingfarbenes Hörrohr steht vor tiefblauem Grund, sein harter Schlagschatten bildet den Umriss eines geöffneten Mundes.",
+    "caption": "Das Hörrohr hört zu, der Schatten spricht: der Aufbau aus zwei Modellen in einem Bild.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "LLaDA3.0-Live ist ein offenes Sprachmodell für beide Richtungen: Es hört zu, während es spricht. Ein Denker mit 7,9 Milliarden Parametern, davon 1,3 Milliarden je Token aktiv, führt das Gespräch; ein Sprecher formt daraus 24-kHz-Audio in 80-Millisekunden-Schritten. Der Code steht unter Apache 2.0, eine Lizenz für die Sprecher-Gewichte weist das Repository nicht aus. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Modelle, ein Takt"
+    },
+    {
+      "t": "p",
+      "x": "Ant Groups Team aus Inclusion AI, AntAfu und der Venus-Gruppe hat den Stapel am 28. Dezember um 14:18 UTC auf Hugging Face angelegt, ohne Zugangsschranke. Der technische Bericht ist am selben Tag als arXiv-Eintrag 2612.44721 erschienen. [1] [2] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Das Paket besteht aus zwei Modellen mit eigenen Ordnern. Der Denker, im Bericht Thinker, verarbeitet alle 400 Millisekunden ein Stück 16-kHz-Audio und entscheidet, was als Nächstes geschieht. Der Sprecher, Talker, setzt Text in 24-kHz-Audio um, in Schritten von 80 Millisekunden. Ein Router verbindet beide Wortschätze. Wer nur einen Teil lädt, bekommt nach Angabe der Modellkarte kein lauffähiges Ganzes. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Denker ist ein Gemisch aus Experten auf Basis von Ling3.0-tiny: 7,9 Milliarden Parameter, 1,3 Milliarden je Token aktiv, 24 Schichten, 128 geroutete Experten und ein geteilter, acht davon aktiv. Der Audioencoder stammt aus Qwen3-Omni und hat 0,6 Milliarden Parameter. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Der eigene Entwurf"
+    },
+    {
+      "t": "p",
+      "x": "Der auffälligste Bauteil ist ein Verfahren, das ohne zweites Modell auskommt. Der Denker ist zugleich Entwerfer und Prüfer: Ein Pfad schlägt mehrere Token parallel vor, ein zweiter prüft sie autoregressiv und übernimmt den längsten passenden Anfang. Beide Pfade teilen sich Rückgrat und Ausgabekopf, deshalb muss jedes Audiostück nur einmal durch das Netz. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahlen dazu nennt der Bericht selbst: 2,63 Token je Durchlauf statt 1,00, rund 62 Prozent weniger sequenzielle Schritte bei gleicher Ausgabelänge. Auf vier H20-Karten, eine je Vergleichsmodell und 360 Anfragen je Konfiguration, liegt die 95-Prozent-Latenz bis zum ersten Texttoken bei 54,97 Millisekunden ohne und 57,52 Millisekunden mit CUDA Graph. Der Durchsatz steigt dabei von 129,34 auf 426,33 Token je Sekunde. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Vier Zustände im Gespräch"
+    },
+    {
+      "t": "p",
+      "x": "Der Denker gibt für jedes Audiostück einen von vier Zuständen aus: zuhören, schweigen, antworten oder ein kurzes Einwurfsignal, im Bericht Backchannel. In den beiden letzten Zuständen darf er bis zu fünf Token gesprochenen Text liefern. Erkennt er einen echten Einwurf statt eines Zwischenlautes, bricht der Server die Synthese ab, und der Client verwirft die schon gepufferten Frames. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Aufgaben laufen nebenher. Für einen Werkzeugaufruf gibt das Modell zuerst eine kurze gesprochene Bestätigung, dann den Auftrag zwischen zwei Marken. Der Rahmen fängt diesen Teil ab, damit er nicht vorgelesen wird, prüft ihn und schickt ihn an ein Backend. Das Ergebnis kommt als Zusammenfassung mit einem späteren Audiostück zurück. Im Bericht ist das an einer Wetterabfrage und an einer Sprachsteuerung des Desktop-Agenten Agent-Venus gezeigt. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie es trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "Der Denker durchläuft vier Vorstufen. Zuerst lernt nur der Projektor, auf etwa 10 Milliarden Token aus der Spracherkennung. Danach wird alles trainiert, auf rund 450 Milliarden Token, davon 300 Milliarden Text und 150 Milliarden Audio. Eine dritte Stufe hebt den Kontext von 8.192 auf 32.768 Token und bringt weitere 100 Milliarden Token. Die vierte Stufe führt das Entwurfsverfahren ein, mit Blöcken von acht Token und nochmals 100 Milliarden Token. Danach folgen drei Stufen Nachtraining, die letzte mit bestärkendem Lernen auf Antwortlatenz, Übergabegenauigkeit und Aufgabenabschluss. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Der Sprecher startet von Qwen3-TTS-12Hz-1.7B-Base und sieht etwa fünf Millionen Stunden chinesisches und englisches Audio. Es folgen rund 11.000 Stunden mit Anweisungen, Dialekten und Langform, dann 100 Stunden Aufnahmen nahe am Zielsprecher. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zum Ausführen nötig ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt Linux, Python 3.12, Transformers 5.2 und eine GPU mit BF16. Für ein Gespräch mit Denker und Sprecher reicht eine Karte, für gleichzeitige Sitzungen sind zwei vorgesehen, je eine pro Modell. Der Sprecher allein läuft auch auf der CPU. Der Download umfasst 17,08 Gigabyte für den Denker und 4,97 Gigabyte für den Sprecher, zusammen 22,09 Gigabyte. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Stapel enthält eigenen Python-Code, der beim Laden ausgeführt wird. Die Modellkarte rät ausdrücklich, diesen Code und die Abhängigkeiten vor dem Setzen von trust_remote_code zu prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Lizenzfrage"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte sagt, der Inferenzcode stehe unter Apache 2.0, Teile davon stammten aus SGLang. Im Repository liegt die Lizenzdatei im Ordner des Denkers. Der Ordner des Sprechers enthält keine Lizenzdatei, und die Hub-Metadaten führen kein Lizenzfeld. Wer die Gewichte des Sprechers weitergeben oder kommerziell einsetzen will, hat dafür keine ausdrückliche Erlaubnis. Das GitHub-Repository trägt Apache 2.0, betrifft aber den Code. [1] [2] [3]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Bauteil",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Denker",
+          "7,9 Mrd. Parameter, 1,3 Mrd. je Token aktiv"
+        ],
+        [
+          "Audioencoder",
+          "0,6 Mrd., Stück 400 ms"
+        ],
+        [
+          "Sprecher",
+          "24 kHz, Frames 80 ms"
+        ],
+        [
+          "Entwurfsverfahren",
+          "2,63 Token je Durchlauf"
+        ],
+        [
+          "Kontext",
+          "32.768 Token"
+        ],
+        [
+          "Download",
+          "17,08 + 4,97 GB, zusammen 22,09 GB"
+        ],
+        [
+          "Angelegt",
+          "28. Dezember 2026, 14:18 UTC"
+        ],
+        [
+          "Lizenz",
+          "Code Apache 2.0, Sprecher-Gewichte ohne Angabe"
+        ]
+      ],
+      "caption": "Werte aus Modellkarte, Hub-API und Bericht, abgerufen am 29. Dezember 2026. [1] [2] [5]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Zwei Modelle in einem Paket: Denker mit 7,9 Milliarden Parametern, Sprecher mit 24 kHz. [1]",
+        "Eigenes Entwurfsverfahren mit 2,63 Token je Durchlauf statt 1,00. [5]",
+        "Sprecher-Gewichte ohne Lizenzdatei, Code unter Apache 2.0. [1] [2]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte LLaDA3.0-Live mit Aufbau, Startrezepten und Lizenzhinweis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Hugging Face API: LLaDA3.0-Live mit Zeitstempeln, Dateigrößen und Zugangsstatus",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/LLaDA3.0-Live",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "GitHub: Repository LLaDA3.0-Live unter Apache 2.0",
+      "publisher": "GitHub",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: LLaDA3.0-Live, technischer Bericht 2612.44721",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: Volltext des Berichts mit allen Tabellen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.44721v1",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "related": [
+    "gemini-live-duplex-1-betriebsgrenzen-analyse",
+    "agent-venus-modellwechsel-lizenz-analyse",
+    "ling-3-3-flash-architektur-analyse"
+  ]
+}

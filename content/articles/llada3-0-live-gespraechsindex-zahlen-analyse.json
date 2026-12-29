@@ -1,0 +1,212 @@
+{
+  "slug": "llada3-0-live-gespraechsindex-zahlen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "LLaDA3.0-Live: 94,3 Punkte, vom Anbieter gemessen",
+  "dek": "Das offene Sprachmodell erreicht im Gesprächsindex 0,943 und liegt damit hinter zwei geschlossenen Systemen. Ein unabhängiger Nachtest fehlt bis heute.",
+  "published": "2026-12-29T11:24:39+01:00",
+  "modified": "2026-12-29T11:24:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0-Live",
+    "Ant Group",
+    "Benchmark-Methodik",
+    "Full-Duplex"
+  ],
+  "key_takeaways": [
+    "0,943 im Gesprächsindex, Dritter hinter zwei geschlossenen Systemen. [5]",
+    "53,0 Prozent Pass@1 bei Werkzeugdelegation, Argumente bleiben schwach. [5]",
+    "Alle Werte aus der eigenen Auswertung, kein Nachtest durch Dritte. [1] [5]"
+  ],
+  "hero": {
+    "alt": "Ein messingerner Messschieber hält einen Glaswürfel vor violettem Grund, im Glas bricht sich die Farbe.",
+    "caption": "Gemessen wird, was durchsichtig bleibt: die Zahlen des Anbieters über sein eigenes Modell.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Auf dem Gesprächsindex von Artificial Analysis erreicht LLaDA3.0-Live 0,943 von 1. GPT-Live steht bei 0,973, Gemini3.8-Live bei 0,961. Bei der Werkzeugdelegation liegt das Modell bei 53 Prozent, hinter GPT-Realtime mit 60. Ein unabhängiger Nachtest durch Dritte fehlt bislang. Alle Werte stammen aus der Auswertung des Anbieters. [4] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Gesprächsindex"
+    },
+    {
+      "t": "p",
+      "x": "Tabelle 8 des Berichts trennt vier Größen: Umgang mit Pausen, Übergabe des Gesprächs, Umgang mit Unterbrechungen und Zwischenlaute. LLaDA3.0-Live erreicht 0,92, 0,97, 0,91 und 0,97. Der Durchschnitt von 0,943 ist der beste Wert eines offenen Modells; als einziges offenes System liegt es in allen vier Größen über 0,90. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Spitze bilden geschlossene Systeme: GPT-Live mit 0,973 und Gemini3.8-Live mit 0,961. PersonaPlex kommt als offenes Modell auf 0,910, AmphionLive 9B auf 0,872. Bei Unterbrechungen liegt PersonaPlex mit 0,94 vor LLaDA3.0-Live mit 0,91. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Bei den Zwischenlauten, also kurzen Hörsignalen wie mm-hmm, steht das Modell mit 0,97 gleichauf mit GPT-Live und vor PersonaPlex mit 0,88. Genau dieser Punkt zählt im Alltag: Ein System, das bei jedem Zwischenlaut die Sprecherrolle abgibt, wirkt unnatürlich. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Latenzen"
+    },
+    {
+      "t": "p",
+      "x": "Auf Full-Duplex-Bench v1.0 beginnt das Modell 0,73 Sekunden nach dem Ende des Nutzerbeitrags zu antworten. Auf v1.5 hält es 0,60 Sekunden nach Beginn einer Unterbrechung inne und antwortet 0,99 Sekunden nach deren Ende. Nur Qwen-Audio-3.1-Realtime stoppt schneller, braucht aber 1,40 Sekunden bis zur nächsten Antwort. Der Bericht vermerkt, dass die Werte gehosteter Systeme die Netzwerkzeit nicht enthalten. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Werkzeuge und Argumente"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Delegation an ein Backend erreicht das Modell 53,0 Prozent Pass@1 auf Full-Duplex-Bench v3, mit drei verschiedenen Backends und jeweils gleichem Wert. Die Auswahl des richtigen Werkzeugs gelingt mit einem F1 zwischen 92,6 und 93,8 Prozent. Die Argumente sind die Schwachstelle: 59,0 bis 60,5 Prozent gegen 68,0 Prozent bei GPT-Realtime. Im Pass@1 liegt GPT-Realtime mit 60,0 Prozent sieben Punkte vorn. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist die Konstanz über die drei Backends: Qwen3.5-9B, DeepSeek4.1-Flash und Ling3.2-Flash liefern denselben Pass@1, unterscheiden sich bei der Argumentgenauigkeit aber um 1,5 Punkte. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Halbduplex bleibt schwach"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem halbduplex geführten τ-Voice kommt das Modell auf 18,6 Prozent Pass@1 und damit auf Platz zwei unter den offenen Systemen hinter AmphionLive 9B mit 23,4 Prozent. Geschlossene Systeme liegen weit darüber, Qwen-Audio-3.1-Realtime bei 82,0 Prozent. Nach Bereichen: Telekommunikation 27,6 Prozent, Flugbuchung 31,3, Einzelhandel 5,4. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Ablation zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich zwischen rein autoregressiver Fassung und der Fassung mit eigenem Entwurf mischt zwei Änderungen: eine zusätzliche Trainingsstufe und das Dekodierverfahren. Der Bericht sagt das selbst. Der Unterschied: Gesprächsindex 91,40 auf 94,30, Werkzeugdelegation 50,00 auf 53,00, allgemeines Audioverständnis 69,22 auf 73,61, Textaufgaben 56,95 auf 56,86. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Sprachausgabe zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Synthese prüft das Team selbst. Auf Seed-TTS-Eval steht die Zeichenfehlerrate bei 1,10 Prozent und die Wortfehlerrate bei 1,56 Prozent, im 400-Fall-Satz bei 1,67 Prozent gegen 3,52 bei Qwen3-Omni. Die Natürlichkeitsnote UTMOSv2 liegt bei 3,47 und damit hinter NemotronLabs-VoiceChat mit 3,73. Die erste Audiospur entsteht nach etwa 10 Millisekunden. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Spracherkennung als Gegenprobe"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Erkennung englischer Sprache liegt die Wortfehlerrate auf LibriSpeech clean bei 1,55 Prozent, der stärkste offene Duplex-Vergleich NemotronLabs-VoiceChat kommt auf 3,63. Auf der chinesischen Ausgabe von CommonVoice-15 dreht sich das Bild: 8,64 Prozent gegen 6,16 bei Realtime-Venus-Audio. Der Bericht nennt diese Ausreißer selbst. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Vergleiche zustande kamen"
+    },
+    {
+      "t": "p",
+      "x": "Die Geschwindigkeitswerte stammen aus einer eigenen Messung: 360 Anfragen je Konfiguration, vier H20-3e-Karten, jede Vergleichsbaureihe allein auf einer Karte, Stapelgröße eins, alle ohne SGLang. Für den Gesprächsindex und die übrigen Benchmarks übernimmt der Bericht die Vorgaben der jeweiligen Anbieter. Die Werte der gehosteten Systeme enthalten keine Netzwerkzeit, was den Vergleich mit lokal laufenden Modellen begünstigt. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein unabhängiger Prüfer, der die Läufe selbst fährt, fehlt. Die Zahlen sind damit nur so belastbar wie die Auswertung, die sie erzeugt hat. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Grenzen liegen"
+    },
+    {
+      "t": "p",
+      "x": "Dialektsteuerung ist mit 58,40 Prozent der schwächste der sechs steuerbaren Sprechmerkmale, auch wenn der Abstand zu GPT-Realtime 30,20 Punkte beträgt. Beim Tianjin-Dialekt liegt die Zeichenfehlerrate bei 36,20 Prozent gegen 21,58 bei Realtime-Venus-Audio. Auf MMLU-Pro kommt das Modell auf 50,00, Realtime-Venus-Audio auf 60,21. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Nachtest durch Dritte fehlt. Zwei der Prüfsätze stammen aus dem Haus: die Dialektliste und ein Satz von 400 Fällen für Zahlen, Beträge und gemischte Sprache. Die Werte bleiben damit Anbieterangaben, auch wenn sie gegen benannte Vergleichsmodelle laufen. [1] [5]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Test",
+        "Wert",
+        "Einordnung"
+      ],
+      "rows": [
+        [
+          "Gesprächsindex",
+          "0,943",
+          "Bestwert offen, Dritter gesamt"
+        ],
+        [
+          "Antwort nach Redewechsel",
+          "0,73 s",
+          "Bestwert im Vergleich"
+        ],
+        [
+          "Stopp nach Einwurf",
+          "0,60 s",
+          "Qwen-Audio-3.1 bei 0,41 s"
+        ],
+        [
+          "Werkzeugdelegation",
+          "53,0 % Pass@1",
+          "GPT-Realtime 60,0 %"
+        ],
+        [
+          "τ-Voice gesamt",
+          "18,6 % Pass@1",
+          "AmphionLive 9B 23,4 %"
+        ],
+        [
+          "Einzelhandel",
+          "5,4 % Pass@1",
+          "AmphionLive 9B 21,1 %"
+        ]
+      ],
+      "caption": "Anbieterangaben aus dem Bericht, keine unabhängige Nachprüfung. [4] [5]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "0,943 im Gesprächsindex, Dritter hinter zwei geschlossenen Systemen. [5]",
+        "53,0 Prozent Pass@1 bei Werkzeugdelegation, Argumente bleiben schwach. [5]",
+        "Alle Werte aus der eigenen Auswertung, kein Nachtest durch Dritte. [1] [5]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte LLaDA3.0-Live mit Aufbau, Startrezepten und Lizenzhinweis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Hugging Face API: LLaDA3.0-Live mit Zeitstempeln, Dateigrößen und Zugangsstatus",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/LLaDA3.0-Live",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "GitHub: Repository LLaDA3.0-Live unter Apache 2.0",
+      "publisher": "GitHub",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: LLaDA3.0-Live, technischer Bericht 2612.44721",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: Volltext des Berichts mit allen Tabellen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.44721v1",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "related": [
+    "gpt-live-1-2-vollduplex-video-analyse",
+    "fish-audio-realtime1-mini-sprecherwechsel-analyse",
+    "sophon-realtime-32b-tag-analyse"
+  ]
+}
