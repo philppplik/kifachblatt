@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-29",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-29T09:55:00+01:00",
+  "modified": "2026-12-29T09:55:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Sicherheit",
+    "Datenschutz",
+    "Inferenz"
+  ],
+  "sources": [
+    {
+      "title": "What a Compressed Model Reveals About Its Owner's Private Data",
+      "publisher": "arXiv; Alberto Fernández-Hernández, Cristian Pérez-Corral, Jose I. Mestre, Vicent Navarro Arroyo, Manuel F. Dolz und Enrique S. Quintana-Ortí",
+      "url": "https://arxiv.org/html/2612.45198v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+      "publisher": "arXiv; Yanli Jiang, Changsheng Lu und Siyu Xia",
+      "url": "https://arxiv.org/html/2612.45072v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+      "publisher": "arXiv; Xiaolin Lin, Jingcun Wang, Kai-Chiang Wu, Bing Li und Grace Li Zhang",
+      "url": "https://arxiv.org/html/2612.45079v1",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "key_takeaways": [
+    "Sind 96 eigene Dokumente in einem Bestand mit einem privaten Anteil von einem Achtel, sind auf OPT-350M 99 Prozent der 96 am besten wiedergegebenen Datensätze die des Unternehmens, auf GPT-2 77 Prozent. [1]",
+    "Eine gezielte Vergiftung eines dynamischen Graphgedächtnisses wirkte in sechs Kombinationen aus Datensatz und Verteidigung auch nach der Reparatur und lag dabei um bis zu 68,7 Prozent relativ über drei vergleichbaren Verfahren. [2]",
+    "Ein Entwurf, der auf höchstens 4.000 Token trainiert ist und einen Lesekopf des Zielmodells leiht, trägt Spekulation bis eine Million Token und nimmt dort im Schnitt 4,91 Token je Schritt an statt 1,87. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 29. Dezember 2026, 09:55 Uhr MEZ. Drei Preprints zeigen, was ein komprimiertes Modell über die Dokumente seines Besitzers verrät, wie eine Vergiftung die Reparatur eines Agentengedächtnisses übersteht und wie ein geborgter Lesekopf Spekulation über eine Million Token trägt."
+    },
+    {
+      "t": "h2",
+      "x": "Kompression: Was die Nachkalibrierung mitschickt"
+    },
+    {
+      "t": "callout",
+      "title": "99 und 77 Prozent Treffer",
+      "x": "Sind 96 eigene Dokumente in einem öffentlichen Bestand, in dem jedes achte Dokument privat ist, sind auf OPT-350M 99 Prozent der 96 am besten wiedergegebenen Datensätze die des Unternehmens, auf GPT-2 noch 77 Prozent. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer ein offenes Modell auf den eigenen Bestand zuschneidet, kalibriert die Kompression oft auf eigenen Dokumenten. Bei der Neuron-Absorption werden Neuronen entfernt und die übrigen Gewichte per kleinster Quadrate nachgepasst, damit das kleinere Modell auf diesen Dokumenten dasselbe ausgibt. Damit ist die Veröffentlichung zugleich eine kleine Nachkalibrierung auf privaten Daten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Angriff braucht nur das öffentliche Original, die Veröffentlichung und einen großen öffentlichen Bestand derselben Domäne. Wer jeden Datensatz durch beide Modelle schickt, sieht, dass die eigenen Daten am besten wiedergegeben werden. Mit größeren Kalibriersätzen verschwinden einzelne Dokumente, doch die Themenanteile des privaten Satzes lassen sich gegen eine selbst gebaute Schattenveröffentlichung schätzen. Wer beide Gewichte hat, kann die Differenz sogar ausrechnen; bei den beiden Sprachmodellen lässt sich die private Matrix zurückrechnen, bei den Klassifikatoren nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Ridge-Strafe auf die Nachkalibrierung versteckt einzelne Dokumente und macht das Modell bei kleinen Sätzen sogar genauer auf neuen Daten. Die Daten als Ganzes versteckt sie nicht: Dieselbe Strafe, die die Dokumenterkennung auf MNIST auf Zufallsniveau bringt, halbiert den Fehler der Themenschätzung, und auf GPT-2 senkt sie ihn mit 4.096 Dokumenten um 39 bis 48 Prozent auf etwa einen Prozentpunkt. Grenzen: geprüft wurden OPT-350M, GPT-2 und Klassifikatoren mit einer veröffentlichten Kompressionsroutine; der Angriff setzt Original, Veröffentlichung und einen großen öffentlichen Bestand voraus. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Gedächtnis: Eine Vergiftung, die die Reparatur übersteht"
+    },
+    {
+      "t": "callout",
+      "title": "Sechs Kombinationen, jedes Mal vorn",
+      "x": "In sechs Kombinationen aus Datensatz und Verteidigung erreichte die Vergiftung auf dem Gedächtnisrahmen Graphiti jedes Mal die höchste Erfolgsquote nach der Verteidigung, gegenüber drei vergleichbaren Verfahren um bis zu 68,7 Prozent relativ höher. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Dynamische Graphgedächtnisse ordnen Änderungen in Beziehungen über die Zeit. Wird eine Beziehung ungültig, bleibt sie mit Zeitstempel im Graphen. Die Studie zeigt, dass eine gezielte Vergiftung auch nach der Reparatur wirkt, weil indirekte Stützen für die falsche Antwort stehen bleiben, selbst wenn die direkt stützende Aussage entfernt wurde. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die drei Bausteine: implizite Beziehungsketten, die die falsche Antwort stützen; umgeschriebene Knoten, die die Stütze der richtigen Antwort schwächen; und Einheiten aus Text und Beziehung, die das Eingeschleuste verankern. Für die Ketten nutzt das Verfahren die freien Assoziationsnormen der University of South Florida und baut daraus mehrstufige Pfade vom Ausgangsknoten zur falschen Antwort. Eine gewöhnliche Nutzereingabe genügt, um den Angriff einzubringen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch nach dem Entfernen der direkt stützenden Aussagen blieb die Erfolgsquote hoch, was die Rolle der indirekten Belege belegt; die Assoziationsketten erwiesen sich in den Ablationen als wesentlich für diese Beständigkeit, und Versuche mit anderen Antwortmodellen bestätigen die Stabilität. Grenzen: geprüft wurde ein Gedächtnisrahmen, sechs Kombinationen aus Datensatz und Verteidigung, und der Angriff kommt über gewöhnliche Nutzereingaben statt über einen gezielten Angreifer mit Systemzugriff. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Inferenz: Der Zielmodell-Leser für den kleinen Entwurf"
+    },
+    {
+      "t": "callout",
+      "title": "4,91 statt 1,87 Token je Schritt",
+      "x": "Auf Qwen3.5-4B nimmt LendSpark über 20 lange Eingabesätze von 32.000 bis einer Million Token im Schnitt 4,91 Token je Schritt an, gegenüber 1,87 bei DSpark und 3,73 mit langem Nachtraining; bei etwa einer Million Token bleiben 3,97 bis 4,31 gegenüber 1,18 bis 1,62. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei der spekulativen Dekodierung schlägt ein kleiner Entwurf mehrere Token vor, das Zielmodell prüft sie in einem Durchlauf. Auf langen Eingaben muss der Entwurf entweder das ganze Kontextfenster mitlesen, was Training und Speicher treibt, oder ein gleitendes Fenster nutzen und verliert dann den fernen Text. Die Studie findet, dass eine Gruppe von Aufmerksamkeitsköpfen des Zielmodells beim Schreiben überwiegend auf den Satz mit der Antwort schaut, bei 128.000 Token ausgewählt und bei einer Million noch auffindbar. [3]"
+    },
+    {
+      "t": "p",
+      "x": "LEND gibt dem Entwurf eingefrorene Kopien dieser Köpfe, die dessen verborgene Zustände in Abfragen übersetzen und den Zwischenspeicher des Zielmodells lesen. Jede Entwurfsschicht schaut mit eigenen Gewichten auf ein kleines Fenster der letzten Token und nutzt das Gelesene über ein Tor. Auf höchstens 4.000 Token trainiert, tragen die Entwürfe bis eine Million Token, über zweihundertmal länger, bei festem Speicherbedarf; im Dienstsystem SGLang dekodiert das Gespann von 32.000 bis einer Million Token 3,1- bis 3,4-mal so schnell wie das Zielmodell allein. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Entwürfe LendFlash und LendSpark übertreffen ihre Vorlagen auf allen neun kurzen Eingabesätzen mit beiden Qwen3.5-Zielmodellen, und LendFly2 erreicht den höchsten Durchschnitt. Grenzen: gemessen wurde mit Qwen3.5-Zielmodellen auf den genannten Sätzen, die Entwürfe werden mit einem Rezept auf höchstens 4.000 Token trainiert, und die Beschleunigung hängt an der Annahmequote je Schritt. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum verrät die Kompression die eigenen Dokumente?",
+      "a": "Weil die Nachkalibrierung die übrigen Gewichte so anpasst, dass das kleinere Modell auf genau diesen Dokumenten dasselbe ausgibt. Wer Original und Veröffentlichung vergleicht, erkennt sie an der besten Wiedergabe. [1]"
+    },
+    {
+      "q": "Warum übersteht die Vergiftung die Reparatur?",
+      "a": "Weil indirekte Stützen im Graphen bleiben, auch wenn die direkt stützende Aussage entfernt wird. Das Modell zieht die verbliebenen Beziehungen heran und kommt wieder zur falschen Antwort. [2]"
+    },
+    {
+      "q": "Was leiht sich der kleine Entwurf beim Zielmodell?",
+      "a": "Eine Gruppe von Aufmerksamkeitsköpfen, die beim Schreiben auf den Satz mit der Antwort schaut. Eingefrorene Kopien lesen für den Entwurf den Zwischenspeicher des Zielmodells, während der Entwurf selbst nur ein kleines Fenster sieht. [3]"
+    }
+  ],
+  "title": "Forschung: Modellkompression, Speichervergiftung, LEND",
+  "dek": "Kompression verrät Dokumente ihres Besitzers, eine Vergiftung übersteht die Gedächtnisreparatur, ein geborgter Lesekopf trägt Spekulation bis 1 Million Token.",
+  "related": [
+    "news-ueberblick-morgen-2026-12-29",
+    "news-ueberblick-abend-2026-12-28"
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbenes Opernglas mit langem Band liegt auf einer Fläche und wirft einen einzigen harten Schatten, vor korallrotem Grund.",
+    "caption": "Ein geborgter Blick in die Ferne: Das Bild steht für einen Entwurf, der den Lesekopf des Zielmodells mitbenutzt.",
+    "ai_generated": true,
+    "ai_label": false
+  }
+}
