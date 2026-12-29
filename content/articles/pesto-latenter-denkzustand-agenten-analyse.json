@@ -1,0 +1,170 @@
+{
+  "slug": "pesto-latenter-denkzustand-agenten-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Pesto: Ein Denkzustand, der über Runden hält",
+  "dek": "Ein latenter Speicher soll verhindern, dass Agenten späte Antworten auf überholte Schlüsse stützen. Auf LongMemEval-S steigt die Quote von 81,7 auf 85,1.",
+  "published": "2026-12-29T07:35:00+01:00",
+  "modified": "2026-12-29T07:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pesto",
+    "Agenten",
+    "Langzeitgedächtnis",
+    "Benchmark-Methodik"
+  ],
+  "key_takeaways": [
+    "85,1 gegen 81,7 Punkte auf LongMemEval-S. [1]",
+    "96,0 gegen 90,1 bei der Übereinstimmung. [1]",
+    "9,14 statt 8,62 Sekunden Latenz, ein Aufruf je Schritt. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Holzkasten mit Karteikarten steht vor blauem Grund und wirft einen harten Schatten nach rechts.",
+    "caption": "Der Karteikasten steht für einen Zustand, der über viele Runden mitgeführt wird.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Pesto hält den Denkzustand eines Agenten über mehrere Runden fest, statt nur den Textverlauf zu verlängern. Auf LongMemEval-S steigt die Trefferquote von 81,7 auf 85,1, die Übereinstimmung von Antwort und Schlussfolgerung von 90,1 auf 96,0. Der Speicher kostet kaum Zeit: 9,14 statt 8,62 Sekunden und ein Aufruf je Schritt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Papier baut"
+    },
+    {
+      "t": "p",
+      "x": "Ein Agent, der über viele Runden arbeitet, trifft zwischendurch Schlüsse, die im Text nicht auftauchen. Geht der Zustand verloren, kann eine späte Antwort eine ältere Feststellung wiederholen, obwohl sie längst überholt ist. Pesto legt dafür einen latenten Speicher an: Ein Tor entscheidet, welche Evidenz aus einer Runde übernommen wird, und eine aufmerksame Verbindung führt sie in die nächste Rechnung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wird in zwei Schritten. Zuerst soll das Modell mit maskiertem Verlauf dieselben Vorhersagen treffen wie mit vollem Kontext, sodass der Speicher die fehlende Geschichte trägt. Danach wird die Antwortgenerierung darauf ausgerichtet, der gespeicherten Schlussfolgerung zu folgen, auch wenn Teile des Verlaufs fehlen. Der Zustand ist dabei kein Text, den ein Modell später nachliest, sondern ein Vektor, der in die nächste Rechnung eingeht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Worin sich der Ansatz von Textspeichern unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Die Vergleichsverfahren lassen sich in zwei Gruppen teilen. Die eine schreibt Erinnerungen als Text fort: MEM1 führt eine Textspeicherung über Abschnitte, SAVeR prüft und repariert Kandidaten für Denkschritte, bevor sie übernommen werden, ARMT gibt Informationen über rundenweise Assoziationen weiter. Die andere arbeitet im Verborgenen: MemGen erzeugt latente Erinnerungen, SeDeM hebt ausgewählte verborgene Zustände, SADA bildet Kontext auf temporäre Adaptergewichte ab. Pesto gehört zur zweiten Gruppe, hält den Zustand aber über Runden hinweg und führt ihn in die Antwortgenerierung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen zur Genauigkeit"
+    },
+    {
+      "t": "p",
+      "x": "Die Auswertung unter Qwen3.8-27B vergleicht zwölf Verfahren auf vier Datensätzen mit vier Kennzahlen: Trefferquote, Übereinstimmung von Antwort und Schlussfolgerung, Beibehaltung einer richtigen Schlussfolgerung und Korrektur einer falschen. Auf HotpotQA liegt Pesto bei 67,1 Punkten Trefferquote gegen 63,5 beim besten Vergleichsverfahren, bei der Übereinstimmung bei 94,6 gegen 87,5. Auf LongMemEval-S sind es 85,1 gegen 81,7 und 96,0 gegen 90,1. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Korrektur falscher Schlüsse bleibt erhalten: Der Wert dafür liegt bei 21,2 auf HotpotQA gegen 19,6 beim stärksten Vergleich. Das ist wichtig, weil ein Speicher, der einmal Gefasstes nur noch verteidigt, die Fehlerkorrektur verschlechtern würde. Über alle zehn Spalten der Tabelle liegt Pesto vorn, mit Streubereichen von 0,3 bis 0,9 Punkten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Speicher kostet"
+    },
+    {
+      "t": "p",
+      "x": "Tabelle 3 misst den Aufwand auf HotpotQA mit LLaMA-3.1-70B. Pesto braucht 9,14 Sekunden mittlere Latenz gegen 8,62 beim Verfahren mit vollem Kontext, 1,00 Modellaufrufe und 11,6 Einheiten Token gegen 11,8. Der Trainingsaufwand liegt bei 42,7, die Spitze beim Speicher bei 153,6 gegen 151,4. Der Zugewinn kommt also nicht aus mehr Kontext, sondern aus einem zusätzlichen Zustand, der mitläuft. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Verglichen mit Verfahren, die Textspeicher nachführen, ist das günstig: MEM1 liegt bei 6,08 Sekunden und 7,0 Token, SAVeR bei 10,37 Sekunden und 13,5 Token mit 2,91 Aufrufen. Pesto bleibt bei einem Aufruf je Schritt und knapp über dem Tokenbedarf des vollen Kontexts. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die vier Kennzahlen bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Die Trefferquote allein sagt wenig über einen Agenten, der über Runden denkt. Deshalb misst die Arbeit getrennt, ob die Antwort zur letzten Schlussfolgerung passt (Übereinstimmung), ob eine einmal richtig gezogene Schlussfolgerung erhalten bleibt (Beibehaltung) und ob eine falsche später korrigiert wird (Korrektur). Ein Speicher, der nur festhält, was einmal gesagt wurde, würde die dritte Kennzahl verschlechtern. Dass Pesto auch dort zulegt, ist der belastbarere Teil des Ergebnisses. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit stammt von einer Hochschulgruppe, ein Nachbau durch Dritte fehlt. Die Auswertung nutzt zwei Grundmodelle und fünf Datensätze, aber keine eigene Messung außerhalb dieser Kombination. Der Trainingsaufwand von 42,7 ist eine Angabe des Papiers ohne Einheit im Fließtext; die Tabelle nennt ihn ohne Erläuterung der Skala. Wer den Speicher in ein bestehendes System einbaut, muss außerdem prüfen, ob der gelernte Zustand mit dem eigenen Kontextfenster und der eigenen Rundenlänge zusammenpasst. Ob er über Tage trägt, sagt die Auswertung nicht; die Datensätze bleiben im Bereich einzelner Sitzungen. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Kennzahl",
+        "Pesto",
+        "Bestes Vergleichsverfahren"
+      ],
+      "rows": [
+        [
+          "HotpotQA, Trefferquote",
+          "67,1",
+          "63,5"
+        ],
+        [
+          "HotpotQA, Übereinstimmung",
+          "94,6",
+          "87,5"
+        ],
+        [
+          "LongMemEval-S, Trefferquote",
+          "85,1",
+          "81,7"
+        ],
+        [
+          "LongMemEval-S, Übereinstimmung",
+          "96,0",
+          "90,1"
+        ]
+      ],
+      "caption": "Auszug aus Tabelle 2 des Papiers, Qwen3.8-27B. Übereinstimmung meint, dass die Antwort zur letzten Schlussfolgerung passt. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "85,1 gegen 81,7 Punkte auf LongMemEval-S. [1]",
+        "96,0 gegen 90,1 bei der Übereinstimmung von Antwort und Schluss. [1]",
+        "Ein Modellaufruf je Schritt, 11,6 gegen 11,8 Token. [1]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "arXiv: LiveOPD, Abstract und Ergebnisse (2612.42984)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.42984",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: LiveOPD, Volltext mit Tabellen und Abbildungen (2612.42984v1)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.42984v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv-API: Metadaten zu 2612.42984 mit Datum und Lizenz",
+      "publisher": "arXiv",
+      "url": "https://export.arxiv.org/api/query?id_list=2612.42984",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: Pesto, Abstract und Motivation (2612.42852)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.42852",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: Pesto, Volltext mit Tabellen 1 bis 3 (2612.42852v1)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.42852v1",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "related": [
+    "lhtb-2-langzeit-agenten-benchmark",
+    "agenten-architekturen",
+    "eval-messlineal-kriterien-artefakte-analyse"
+  ]
+}

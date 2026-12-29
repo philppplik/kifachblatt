@@ -1,0 +1,179 @@
+{
+  "slug": "liveopd-basislinie-asynchrones-destillieren-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "LiveOPD: Die Basislinie entscheidet, nicht der Cache",
+  "dek": "Asynchrones Destillieren wird instabil, wenn Bewertungen veralten. Eine live gerechnete Basislinie hält es stabil und das Training schnell.",
+  "published": "2026-12-29T07:35:00+01:00",
+  "modified": "2026-12-29T07:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LiveOPD",
+    "Destillation",
+    "Training",
+    "Agenten"
+  ],
+  "key_takeaways": [
+    "Drift sinkt um Faktor 569 bei live gerechneter Basislinie. [1]",
+    "2,19- bis 2,25-mal schneller in der Mathematik. [1]",
+    "Neu gebaute KV-Caches lösen das Problem nicht. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Messinggyroskop steht vor korallrotem Grund, der Rotor zieht eine verwischte Kreisbahn.",
+    "caption": "Das Gyroskop steht für Stabilität, die aus der laufenden Rechnung kommt.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Wer verteilt trainiert, kämpft mit veralteten Rollouts. LiveOPD zeigt: Nicht der KV-Cache entscheidet über die Stabilität, sondern die Basislinie im Vorteil. Mit einer live gerechneten Basislinie sinkt die Drift um den Faktor 569, und das Training wird 2,2- bis 6,3-mal schneller. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum asynchron überhaupt nötig ist"
+    },
+    {
+      "t": "p",
+      "x": "Synchrones Destillieren wartet auf den langsamsten Arbeiter. Jeder Schritt braucht erst die Rollouts aller Arbeiter, dann die Bewertung durch den Lehrer, dann das Update. Bei langen Kontexten und mehreren Runden summiert sich das Warten, und die teuren Karten stehen still. Asynchron heißt: Arbeiter erzeugen weiter Rollouts, während der Trainer schon rechnet. Genau daraus entsteht die Lücke, um die es im Papier geht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Problem ist die Basislinie, nicht der Cache"
+    },
+    {
+      "t": "p",
+      "x": "Bei der On-Policy-Destillation erzeugt ein Schüler eigene Rollouts und bekommt dafür Bewertungen eines Lehrers. Wird asynchron trainiert, laufen die Gewichte weiter, während alte Rollouts noch in der Warteschlange stehen. Die Bewertungen passen dann nicht mehr zum aktuellen Modell. Das Team vergleicht zwei Auswege: den KV-Cache der Rollouts nach jedem Gewichtsupdate neu bauen oder die Wahrscheinlichkeit des Schülers im Vorteil live mitrechnen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Rechnung zeigt, dass nur der zweite Weg die Ursache trifft. Der Vorteil entsteht aus der Bewertung minus einer Basislinie. Ist diese Basislinie die alte Rollout-Wahrscheinlichkeit, zieht der Gradient den Schüler von seiner aktuellen Politik weg. Ist sie die live gerechnete Wahrscheinlichkeit, verschwindet dieser Zug. Der Anteil α mischt beide: α gleich null ist die alte, α gleich eins die live gerechnete Basislinie. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Mischung bewirkt"
+    },
+    {
+      "t": "p",
+      "x": "Für α unter eins lässt sich der Gradient exakt zerlegen: Jeder Wert unter eins enthält einen Anteil, der den Schüler von der Stichproben-Politik abstößt. Werte über eins fügen einen Anker hinzu, der ihn wieder heranzieht. Das erklärt, warum Zwischenwerte nicht harmlos sind: α gleich 0,25 versteckt laut Papier einen späten Einbruch, statt ihn zu verhindern. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wurde auf zwei Feldern. Im Nicht-Denk-Modus der Mathematik-Aufgaben sinkt die Off-Policy-Drift bei α gleich eins um den Faktor 569 gegenüber α gleich null, bei einem Modell, das von 4 auf 1,7 Milliarden Parameter destilliert wird. Im Denk-Modus stabilisiert schon α gleich 0,5. Auf Agenten mit 64.000 Token Kontext liegt der brauchbare Wert bei α gleich eins, in der Mathematik bei 1,25 mit Lernrate 10 hoch minus 6 und bei 2,0 mit 10 hoch minus 5. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Cache hilft nicht"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Weg, das Neuaufbauen der KV-Caches nach jedem Update, bringt bei α gleich eins keinen verlässlichen Gewinn und verhindert bei α gleich null weder Einbruch noch Längenblähung. In einem Lauf mit α gleich null zählt das Papier 283 abgeschnittene Auswertungen trotz neu gebauter Caches. Wer Caches behält und die Basislinie live rechnet, kommt dagegen ohne Neuaufbau aus. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist der praktische Punkt: Der Speicher für die Rollouts bleibt, die Arbeit für den Neuaufbau fällt weg. Das Team meldet dieselbe Qualität wie beim synchronen Verfahren, aber 2,19- bis 2,25-mal schneller in der Mathematik und 6,06- bis 6,31-mal schneller bei Agenten mit 64.000 Token Kontext. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das gemessen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Das Papier arbeitet mit zwei Prüfständen. Der erste sind 60 Läufe in der Mathematik, in denen ein 4-Milliarden-Modell auf 1,7 Milliarden Parameter destilliert wird, getrennt nach Denk- und Nicht-Denk-Modus. Der zweite sind mehrrundige Agenten mit 64.000 Token Kontext. In beiden Fällen liefert der Lehrer eine Bewertung je Token. Gemessen wird die Off-Policy-Drift, also der Abstand zwischen der Politik, die die Rollouts erzeugt hat, und der aktuellen, sowie abgeschnittene Auswertungen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Zahlen stammen aus dem Papier, ein Nachbau durch Dritte fehlt. Das Papier nennt 60 Läufe in der Mathematik und Agenten-Auswertungen, aber keine unabhängige Wiederholung. Die Lizenz ist CC BY-NC-ND 4.0, also keine Bearbeitung und keine kommerzielle Nutzung ohne Freigabe. Ein Trainingsrezept, das auf einem anderen Lehrer oder einer anderen Aufgabenmischung scheitert, wäre der nächste Test. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb bleibt eine praktische Frage: Der beste Wert für α hängt vom Aufgabenfeld ab. In der Mathematik mit hoher Lernrate braucht es 2,0, mit niedriger 1,25, auf Agenten genügt 1,0. Wer das Verfahren übernimmt, muss diesen Wert je Aufgabe einstellen und die Drift dabei beobachten. Ein fester Standardwert ist im Papier nicht genannt. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Feld",
+        "Einstellung",
+        "Wirkung"
+      ],
+      "rows": [
+        [
+          "Mathematik, Nicht-Denk-Modus",
+          "α 1,0",
+          "Drift minus Faktor 569"
+        ],
+        [
+          "Mathematik, Denk-Modus",
+          "α 0,5",
+          "stabilisiert"
+        ],
+        [
+          "Agenten, 64k Kontext",
+          "α 1,0",
+          "stabilisiert"
+        ],
+        [
+          "Tempo gegenüber synchron",
+          "Mathematik",
+          "2,19- bis 2,25-mal"
+        ],
+        [
+          "Tempo gegenüber synchron",
+          "Agenten",
+          "6,06- bis 6,31-mal"
+        ]
+      ],
+      "caption": "Werte aus dem Papier, gemessen an 60 Läufen in der Mathematik und Agenten mit 64.000 Token Kontext. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Drift sinkt um Faktor 569 bei live gerechneter Basislinie. [1]",
+        "Derselbe Stand wie synchron, aber 2,19- bis 6,31-mal schneller. [1]",
+        "Lizenz CC BY-NC-ND 4.0, keine kommerzielle Nutzung ohne Freigabe. [1]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "arXiv: LiveOPD, Abstract und Ergebnisse (2612.42984)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.42984",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: LiveOPD, Volltext mit Tabellen und Abbildungen (2612.42984v1)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.42984v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv-API: Metadaten zu 2612.42984 mit Datum und Lizenz",
+      "publisher": "arXiv",
+      "url": "https://export.arxiv.org/api/query?id_list=2612.42984",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: Pesto, Abstract und Motivation (2612.42852)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.42852",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "arXiv: Pesto, Volltext mit Tabellen 1 bis 3 (2612.42852v1)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.42852v1",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "related": [
+    "agenten-architekturen",
+    "inferenz-und-kosten-verstehen",
+    "llm-quantisierung-verfahren-grundlagen"
+  ]
+}
