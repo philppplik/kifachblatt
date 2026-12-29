@@ -160,6 +160,8 @@ def validate(blocks):
                 raise ValueError('Tabellenkopf und Zeilen müssen gleich lang sein')
         if 'ai_generated' in b and not isinstance(b['ai_generated'],bool):
             raise ValueError('ai_generated braucht true oder false')
+        if 'ai_label' in b and not isinstance(b['ai_label'],bool):
+            raise ValueError('ai_label braucht true oder false')
         if t=='quote' and b.get('url') and not re.fullmatch(r'https?://[^\s]+|/(?!/)[^\s]+',b['url']):
             raise ValueError('ungültiger Zitatlink')
         for name in ('title','source','credit','cite','unit','x_label','y_label','caption','lang'):
@@ -234,6 +236,6 @@ def render(b, inline, children):
         media=(f'<{t} controls preload="none" src="{src}"{size}{poster}>{track}<a href="{src}">Datei öffnen</a></{t}>'
                f'<details><summary>Textfassung</summary><p>{inline(b["transcript"])}</p></details>')
     credit = ' · '+esc(b['credit']) if b.get('credit') else ''
-    if b.get('ai_generated'):
+    if b.get('ai_generated') and b.get('ai_label', True):
         credit += ' · KI-generiert'
     return f'<figure class="fig story-media">{media}<figcaption>{inline(b["caption"])}{credit}</figcaption></figure>'

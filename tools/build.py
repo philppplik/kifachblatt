@@ -219,7 +219,7 @@ def body_html(a, children=None, chart_ids=None):
             out.append(chart_html(b, next(chart_ids), a['slug']))
         elif t == 'figure':
             w, h = jpeg_size('content/images/' + b['file'])
-            cap = cites(esc(b['caption'])) + (' · Illustration: KI-generiert' if b.get('ai_generated') and 'KI' not in b['caption'] else '')
+            cap = cites(esc(b['caption'])) + (' · Illustration: KI-generiert' if b.get('ai_generated') and b.get('ai_label', True) and 'KI' not in b['caption'] else '')
             out.append('<figure class="fig"><img src="/assets/articles/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (esc(b['file']), esc(b['alt']), w, h, cap))
         else:
             out.append(blocks.render(b, inline, nested))
@@ -229,7 +229,7 @@ def jsonld(a):
     s, h = a['slug'], a['hero']
     url = '%s/%s' % (BASE, s)
     img_url = '%s/assets/articles/%s.jpg' % (BASE, s)
-    credit = h.get('credit') or ('Illustration: KI-generiert' if h.get('ai_generated') else '')
+    credit = h.get('credit') or ('Illustration: KI-generiert' if h.get('ai_generated') and h.get('ai_label', True) else '')
     image = {'@type': 'ImageObject', '@id': url + '#image', 'url': img_url, 'contentUrl': img_url, 'width': 1600, 'height': 900,
              'caption': h['caption'], 'description': h['alt'], 'creator': {'@id': PERSON} if not h.get('ai_generated') else {'@id': ORG},
              'creditText': credit, 'copyrightNotice': '© %s KI Fachblatt (Philipp Paulik)' % a['published'][:4], 'license': BASE + '/redaktion#bilder-und-bildrechte', 'acquireLicensePage': BASE + '/redaktion#bilder-und-bildrechte'}
@@ -285,7 +285,7 @@ def article_page(a, shell_top, shell_bottom, arts):
     extra += ''.join('<meta property="article:tag" content="%s">' % esc(t) for t in a['tags'])
     out = [head(a['title'] + ' | KI Fachblatt', a['dek'], url, extra, 'article', BASE + img, jsonld(a)), shell_top]
     _dup = bool(h.get('credit')) and h['credit'].startswith('Eigene Grafik') and 'Eigene Grafik' in h['caption']
-    cap = esc(h['caption']) + ((' · ' + esc(h['credit'])) if h.get('credit') and not _dup else (' · Illustration: KI-generiert' if h.get('ai_generated') else ''))
+    cap = esc(h['caption']) + ((' · ' + esc(h['credit'])) if h.get('credit') and not _dup else (' · Illustration: KI-generiert' if h.get('ai_generated') and h.get('ai_label', True) else ''))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(mod))) if mod != pub else ''
     out.append('<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/thema/%s">%s</a></nav>' % (a['section'], SECTIONS[a['section']]))
     out.append('<article itemscope itemtype="https://schema.org/%s"><div class="art-head"><div class="kicker">%s</div><h1 itemprop="headline">%s</h1><p class="deck">%s</p>' % (TYPES[a['type']], SECTIONS[a['section']], esc(a['title']), esc(a['dek'])))
@@ -329,7 +329,7 @@ def redaktion_html():
     return '''<div class="legal"><div class="kicker">Redaktion</div><h1>Redaktionelle Grundsätze</h1>
 <p>Das KI Fachblatt erscheint im Verlag von Philipp Paulik, Neunkirchen-Seelscheid. Verantwortlich im Sinne des § 18 Abs. 2 MStV ist Philipp Paulik (<a href="/impressum">Impressum</a>, <a href="/redakteur/philipp-paulik">Autorenprofil</a>). Kontakt: <a href="mailto:philipp.l.paulik@gmail.com">philipp.l.paulik@gmail.com</a>.</p>
 <h2 id="ki-einsatz">Einsatz von KI</h2><p>Beiträge entstehen mit KI-Unterstützung: Recherche, Entwurf und Bildentwurf werden von KI-Werkzeugen unterstützt. Auswahl der Themen, Prüfung der Quellen und die Veröffentlichung verantwortet der Herausgeber. Jeder Beitrag nennt seine Quellen. Wir erfinden keine Zitate, Zahlen oder Studien und kennzeichnen Unsicherheit im Text.</p>
-<h2 id="bildrechte">Bilder und Bildrechte</h2><p>Von KI erzeugte Bilder tragen im Bild den Hinweis „KI-generiert“ und in der Bildunterschrift die Angabe „Illustration: KI-generiert“. Alle Bilder haben einen Alternativtext. Eigene Bilder des KI Fachblatts dürfen mit Quellenangabe (KI Fachblatt, kifachblatt.de) verlinkt und zitiert werden; für eine weitergehende Nutzung bitte per E-Mail anfragen.</p>
+<h2 id="bildrechte">Bilder und Bildrechte</h2><p>Fotorealistische Bilder, die mit KI erzeugt wurden, tragen im Bild den Hinweis „KI-generiert“ und in der Bildunterschrift die Angabe „Illustration: KI-generiert“. Illustrative Titelbilder entstehen ebenfalls mit KI-Unterstützung und sind in den strukturierten Bilddaten als KI-erzeugt gekennzeichnet. Alle Bilder haben einen Alternativtext. Eigene Bilder des KI Fachblatts dürfen mit Quellenangabe (KI Fachblatt, kifachblatt.de) verlinkt und zitiert werden; für eine weitergehende Nutzung bitte per E-Mail anfragen.</p>
 <h2 id="quellen">Quellen und Belege</h2><p>Wir bevorzugen Primärquellen: Veröffentlichungen, Modellkarten, technische Dokumentation und Messdaten. Eigene Tests werden nur beschrieben, wenn wir sie wirklich durchgeführt haben, mit Methode und Grenzen.</p>
 <h2 id="korrekturen">Korrekturen</h2><p>Fehler werden im Beitrag korrigiert. Bei inhaltlichen Änderungen setzen wir das Aktualisierungsdatum und vermerken die Korrektur im Text. Hinweise bitte per E-Mail an die oben genannte Adresse.</p>
 <h2 id="werbung">Werbung und Unabhängigkeit</h2><p>Das KI Fachblatt verkauft derzeit keine Anzeigen und nimmt keine bezahlten Beiträge an. Sollte sich das ändern, wird bezahlter Inhalt klar als solcher gekennzeichnet. Wir nehmen keine Stellung zu parteipolitischen Themen.</p></div>'''

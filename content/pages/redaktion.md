@@ -16,7 +16,7 @@ Beiträge entstehen mit KI-Unterstützung: Recherche, Entwurf und Bildentwurf we
 
 ## Bilder und Bildrechte
 
-Von KI erzeugte Bilder tragen im Bild den Hinweis „KI-generiert" und in der Bildunterschrift die Angabe „Illustration: KI-generiert". Alle Bilder haben einen Alternativtext. Eigene Bilder des KI Fachblatts dürfen mit Quellenangabe (KI Fachblatt, kifachblatt.de) verlinkt und zitiert werden; für eine weitergehende Nutzung bitte per E-Mail anfragen.
+Fotorealistische Bilder, die mit KI erzeugt wurden, tragen im Bild den Hinweis „KI-generiert" und in der Bildunterschrift die Angabe „Illustration: KI-generiert". Illustrative Titelbilder entstehen ebenfalls mit KI-Unterstützung und sind in den strukturierten Bilddaten als KI-erzeugt gekennzeichnet. Alle Bilder haben einen Alternativtext. Eigene Bilder des KI Fachblatts dürfen mit Quellenangabe (KI Fachblatt, kifachblatt.de) verlinkt und zitiert werden; für eine weitergehende Nutzung bitte per E-Mail anfragen.
 
 ## Quellen und Belege
 
