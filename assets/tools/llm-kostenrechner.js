@@ -148,8 +148,8 @@
         if (m.scheduled && priceSet(m, 0, false) !== m.scheduled) upcoming.push({ prov: prov, m: m });
       });
     });
+    $('kr-changes').hidden = !upcoming.length;
     if (upcoming.length) {
-      $('kr-changes').hidden = false;
       $('kr-changes-list').innerHTML = upcoming.map(function (u) {
         return '<li><b>' + esc(u.m.name) + '</b> (' + esc(u.prov.name) + '): ' + esc(u.m.scheduled.note) + '</li>';
       }).join('');
