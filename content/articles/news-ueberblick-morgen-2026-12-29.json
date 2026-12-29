@@ -1,0 +1,134 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-29",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-29T06:45:00+01:00",
+  "modified": "2026-12-29T06:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Agenten",
+    "Sicherheit",
+    "Systeme"
+  ],
+  "sources": [
+    {
+      "title": "Same Website, Different Implementations: Rethinking Robustness of Web Agents",
+      "publisher": "arXiv; Dongjin Kang und Gunhee Kim",
+      "url": "https://arxiv.org/html/2612.43324v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Ignore Previous Scores: Measurement Error in Prompt-Injection and Jailbreak Evaluations of LLMs",
+      "publisher": "arXiv; Mahyar Mahmoudi und Tieming Liu",
+      "url": "https://arxiv.org/html/2612.43355v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Knock! Knock! Nobody Home: KV Pages Evicted for Good, Revealing Only Length",
+      "publisher": "arXiv; Shreyan Ghosh, Priyanshu Tyagi und Sparsh Mittal",
+      "url": "https://arxiv.org/html/2612.43371v1",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "key_takeaways": [
+    "Fünf Umsetzungen derselben Website mit gleicher Funktion kehren die Rangfolge von neun Web-Agenten in bis zu 36,1 Prozent der Paare um; die Rangkorrelation liegt zwischen 0,229 und 0,761. [1]",
+    "Bei Sicherheitstests von Sprachmodellen macht der Messfehler 77 Prozent der Streuung beim Jailbreak und 81 Prozent bei der Prompt-Injektion aus, bei einer Obergrenze von 30 Prozent. [2]",
+    "Ein Seitenbewerter aus den Schlüsseln der eigenen Seite macht Abräum-Entscheidungen endgültig: In vLLM trägt EvictOnce bei gleichem Speicher 1,45- bis 1,68-mal so viele Anfragen. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 29. Dezember 2026, 06:45 Uhr MEZ. Drei Preprints zeigen, warum Web-Agenten an derselben Funktion mit anderer Umsetzung scheitern, wie stark Richter und Formulierung Sicherheitsmessungen verzerren und wie die Zahl der belegten Speicherseiten den Prompt verrät."
+    },
+    {
+      "t": "h2",
+      "x": "Web-Agenten: Gleiche Aufgabe, andere Umsetzung"
+    },
+    {
+      "t": "callout",
+      "title": "45 Umgebungen, 1.140 Aufgabenläufe",
+      "x": "Neun Websites, je fünf funktional gleiche Umsetzungen, 228 Aufgaben und 1.140 Aufgabenumgebungen: Zwischen den Umsetzungen kehrt sich die Rangfolge der neun getesteten Agenten in bis zu 36,1 Prozent der Paare um, und die Rangkorrelation zur Standardumsetzung liegt zwischen 0,229 und 0,761. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Framework WebVariants hält Aufgabe, Funktion und sichtbare Oberfläche fest und verändert nur die Umsetzung: HTML-Struktur, Barrierefreiheitsangaben, Beschriftungen und visuelle Hinweise. Jede Aufgabe wird in allen fünf Fassungen mit demselben deterministischen Prüfskript bewertet. Getestet wurden sieben Web-Agenten mit 4 bis 8 Milliarden Parametern sowie zwei Allzweckmodelle mit Text und Bild; die Rangvergleiche beschränken sich auf die neun Modelle dieser Größenklasse. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Umsetzung verändert nicht nur das Niveau, sondern auch das Urteil. BrowserAgent-7B liegt unter einer Umsetzung mit anderer Symbolik mit 10,96 leicht vor OpenWebRL-4B mit 10,53, unter einer schlecht gebauten Fassung steht es 3,07 zu 14,91. Auch das Beenden nach erreichtem Ziel hängt daran: Unter den Läufen, in denen Gemma-4-26B-A4B-it mit Text und Bild einen erfolgreichen Zustand erreicht, scheitern 81 Prozent an der Abschlussmeldung, wenn die Umsetzung schlecht ist, gegenüber 55 Prozent in einer flachen Fassung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für das Training gilt: Wer auf einer einzigen Umsetzung trainiert, gewinnt auch auf den übrigen Fassungen derselben Websites, im Schnitt 10,68 Punkte bei Qwen3.5-4B und 6,53 bei Gemma-4-E2B-it; auf nicht gesehenen Websites schrumpfen die Gewinne auf 5,29 und 2,50 Punkte und werden unregelmäßig. Training über mehrere Umsetzungen bei gleichem Budget von 176 Verläufen hilft dort verlässlicher, mit 0,96 bis 12,98 Punkten und im Mittel 8,56 Punkten bei Qwen3.5-4B; mehr verschiedene Aufgaben sind dabei wirksamer, als wenige Aufgaben mehrfach in verschiedenen Fassungen zu zeigen. Grenzen: neun Websites, fünf kontrolliert gebaute Fassungen je Website und ein nachtrainiertes Modellpaar. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Sicherheitstests: Der Richter misst mit"
+    },
+    {
+      "t": "callout",
+      "title": "77 und 81 Prozent Messfehler",
+      "x": "In einem Versuchsplan mit vier offenen Modellen von 0,5 bis 3,8 Milliarden Parametern und 10.800 Erzeugungen beträgt der Messfehler 77 Prozent der Streuung beim Jailbreak und 81 Prozent bei der Prompt-Injektion, gemessen an einer industriellen Obergrenze von 30 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren behandeln eine Sicherheitsbewertung als Messvorgang und übertragen die Messsystemanalyse aus der Fertigung: Das zu messende Teil ist die Kombination aus Modell, Verteidigung und Angriff, die Messmittel sind Richter, Formulierung und Stichprobe. Beim Jailbreak, dessen Erfolg ein Richter beurteilt, dominiert die Richterwahl; bei der Injektion mit einer Prüfzeichenkette, deren Erfolg objektiv feststeht, dominiert die Formulierung des Angriffs. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auf identischen Antworten melden vier Richter Erfolgsquoten von 18 bis 61 Prozent, und auf menschlich bewerteten Antworten übersieht einer von ihnen drei Viertel der erfolgreichen Angriffe. Bei der Injektion verschiebt eine einzige Umformulierung die Erfolgsquote desselben Angriffs auf demselben Modell von 50 auf 0 Prozent; etwa drei Viertel dieser Streuung ist systemspezifisch, eine Formulierung, die ein Modell besiegt, scheitert also oft an einem anderen. Die Stichprobensaat trägt höchstens 5 Prozent bei. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Daraus folgen Studiengrößen: Zehn Formulierungen mit je 50 Aufgaben genügen, um einen Unterschied von zehn Punkten bei einer Injektionsabwehr zu erkennen; für denselben Vergleich zwischen zwei Modellen braucht es rund 45 Formulierungen, und mehr Aufgaben ersetzen sie nicht. Schlussfolgerungen zu Abwehren kippten über die Messbedingungen in bis zu zwei Dritteln der Fälle, doch eine Simulation zeigt, dass Tests mit 30 Aufgaben fast ebenso oft aus Zufall kippen. Grenzen: Die Modelle sind klein und liefen auf Prozessoren, die absoluten Erfolgsquoten sagen nichts über große Modelle aus; der Beitrag ist die Zerlegung der Streuung. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Speicher: Was die Seitenzahl verrät"
+    },
+    {
+      "t": "callout",
+      "title": "1,45 bis 1,68-mal so viele Anfragen",
+      "x": "Ein Seitenbewerter, dessen Punktzahl nur aus den Schlüsseln der eigenen Seite stammt, trifft online dieselbe Auswahl wie mit vollem Vorwissen; die Seite kann sofort zurück an den Verteiler. In vLLM umgesetzt trägt das System EvictOnce bei gleichem Speicher 1,45- bis 1,68-mal so viele Anfragen und 1,17- bis 1,39-mal so viel Ausgabedurchsatz. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Dienstsysteme halten den Zwischenspeicher für Schlüssel und Werte in festen Seiten und geben Speicher erst frei, wenn eine ganze Seite leer ist. Verglichen werden Abräumverfahren aber nach der Zahl der behaltenen Token. Die Studie zeigt, dass beides auseinanderfällt: Behält ein Modell die Hälfte der Token, lassen vier von acht rangbasierten Verfahren jede Seite teilweise belegt; die Kombination AdaKV mit DropKV leert nur 20,58 Prozent der Seiten. Weil vLLM eine Blocktabelle für alle Köpfe teilt, bringt das Abräumen pro Kopf höchstens 1,25 Prozent der Seiten zurück. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Beweis liefert die Bedingung: Hängt die Punktzahl einer Seite nur von ihren eigenen Schlüsseln ab, ist die Online-Entscheidung endgültig und deckt sich mit der Auswahl im Rückblick, bis auf eine teilweise Seite mit höchstens 31 Token je Kopf. Die Autoren ordnen 14 Bewertungen in drei Klassen ein. Auf drei Modellen von 1,7 bis 8 Milliarden Parametern kosten Online-Entscheidungen mit abfrageabhängigen Punktzahlen bis zu 46,15 Genauigkeitspunkte, mit den Seitenpunktzahlen höchstens 1,54. EvictOnce sind 368 Zeilen Python in vLLM ohne neue Rechenkerne; ohne Abräumen erzeugt es dieselben Token wie das unveränderte System. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Dieselbe Eigenschaft begrenzt, was der Speicher verrät. Hängt das Abräumen vom Inhalt ab, identifiziert die Zahl der belegten Seiten ein Dokument unter 100 Kandidaten in 91,5 bis 99,4 Prozent von 78.944 echten Eingaben, bei SnapKV, DropKV und AdaKV; ein einzelnes wiederholtes Token erhöht den Speicherbedarf von DiffKV um 43 Prozent gegenüber einem typischen Dokument. Im Standardmodus hängt die Seitenzahl von EvictOnce allein von der Länge des Prompts ab, geprüft an 6.928 Anfragen in vLLM. Grenzen: drei Modelle, ein Dienstsystem und Genauigkeitswerte auf den gewählten Benchmarks; die Schaltungsteile wurden auf einem FPGA geprüft und über einen Fertigungsfluss abgeschätzt. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum reicht eine einzige Umsetzung einer Website für Tests nicht?",
+      "a": "Weil funktional gleiche Fassungen den Agenten andere Text- und Bildhinweise geben. In der Studie kehrte sich die Rangfolge der Agenten zwischen Fassungen in bis zu 36,1 Prozent der Paare um. [1]"
+    },
+    {
+      "q": "Was heißt Messfehler in einem Sicherheitstest?",
+      "a": "Der Anteil der Streuung, der von den Messmitteln stammt statt von den geprüften Systemen: Richter, Formulierung des Angriffs und Stichprobensaat. Beim Jailbreak dominiert der Richter, bei der Injektion die Formulierung. [2]"
+    },
+    {
+      "q": "Warum verrät der Speicherbedarf den Prompt?",
+      "a": "Wenn das Abräumen vom Inhalt abhängt, hängt die Zahl der belegten Seiten ebenfalls davon ab. Ein Beobachter erkennt damit das Dokument unter 100 Kandidaten in 91,5 bis 99,4 Prozent der Fälle. [3]"
+    }
+  ],
+  "title": "Forschung: Web-Varianten, Messfehler, KV-Seiten",
+  "dek": "Fünf Umsetzungen je Website verschieben Agentenrankings, Richter und Formulierung verzerren Sicherheitstests, die Seitenzahl im KV-Cache verrät das Dokument.",
+  "related": [
+    "news-ueberblick-abend-2026-12-28",
+    "news-ueberblick-mittag-2026-12-28"
+  ],
+  "hero": {
+    "alt": "Ein offener Karteikasten aus Elfenbein, aus dem eine Karte herausgezogen ist; die Lücke wirft einen langen kohleschwarzen Schatten, vor blauem Grund.",
+    "caption": "Die fehlende Karte verrät, welche es war: Das Bild steht für Speicherseiten, deren Zahl den Prompt preisgibt. Es zeigt keine Messung der Studie.",
+    "ai_generated": true
+  }
+}
