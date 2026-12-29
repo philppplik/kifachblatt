@@ -3,7 +3,7 @@
 The [German block reference](ARTIKEL.md) and [working example](beispiel.json) cover charts, columns, diagrams, multimedia, captions and manual ad slots. The optional `thumbnail` path points to a separate local image for editorial cards. See the [art direction guide](THUMBNAILS.md).
 
 Articles are JSON files in `content/articles/<slug>.json`, hero images in `content/images/<slug>.jpg`
-(1600x900 JPEG, max 350 KB). Illustrative AI covers carry no label; only photorealistic AI images get "KI-generiert" burned into the pixels and `"photoreal": true` in `hero`.
+(1600x900 JPEG, max 350 KB, "KI-generiert" burned into the pixels for AI images).
 
 Build: `python3 tools/build.py` (stdlib only). It validates every article, then writes
 `<slug>.html`, `thema/<section>.html`, `redaktion.html`, `assets/articles/*`, the magazine grid in

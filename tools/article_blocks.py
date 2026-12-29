@@ -234,6 +234,6 @@ def render(b, inline, children):
         media=(f'<{t} controls preload="none" src="{src}"{size}{poster}>{track}<a href="{src}">Datei öffnen</a></{t}>'
                f'<details><summary>Textfassung</summary><p>{inline(b["transcript"])}</p></details>')
     credit = ' · '+esc(b['credit']) if b.get('credit') else ''
-    if b.get('ai_generated') and b.get('photoreal'):
+    if b.get('ai_generated'):
         credit += ' · KI-generiert'
     return f'<figure class="fig story-media">{media}<figcaption>{inline(b["caption"])}{credit}</figcaption></figure>'
