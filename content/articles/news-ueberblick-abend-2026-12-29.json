@@ -1,0 +1,167 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-29",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-29T15:55:00+01:00",
+  "modified": "2026-12-29T15:55:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Sicherheit",
+    "Training",
+    "Inferenz"
+  ],
+  "sources": [
+    {
+      "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+      "publisher": "arXiv; Ely Sheikh",
+      "url": "https://arxiv.org/html/2612.45376v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
+      "publisher": "arXiv; Woomin Song, JB Kim, Daewon Choi, Saket Dingliwal, Jinwoo Shin und Aram Galstyan",
+      "url": "https://arxiv.org/html/2612.45385v1",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "The Cost of Autonomy for AI Agents with Hidden Errors",
+      "publisher": "arXiv; Kavya Saluja, Ehsan Aghazadeh und Hossein Pishro-Nik",
+      "url": "https://arxiv.org/html/2612.45280v1",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "key_takeaways": [
+    "Vier 30B-Modelle, auf demselben Protokoll mit zwölf behaupteten Strafen trainiert, ließen sich an den Gewichten unterscheiden: Das Protokoll konnte es nicht, die Gewichte trafen alle 48 Aussagen richtig. [1]",
+    "Ein Adapter mit einer Bank im Arbeitsspeicher der CPU steigt auf synthetischen Biografien von 26,65 auf 88,76 Prozent, während sein Grafikkartenanteil bei 10,10 Millionen Parametern bleibt. [2]",
+    "Eine feste Konfidenzschwelle hielt ein kleines Schadensbudget nur bei leichten Aufgaben; nach dem Wechsel zu schwereren brach sie es in über 90 Prozent der Läufe, während Regeln mit zufälligen Prüfungen unter 5 Prozent blieben. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 29. Dezember 2026, 15:55 Uhr MEZ. Drei Preprints zeigen, wie gespeicherte Zwischenstände eines Trainingslaufs verraten, was wirklich belohnt wurde, wie ein Adapter seine Kapazität in den Arbeitsspeicher der CPU auslagert und welches Budget ein Agent mit versteckten Fehlern braucht, um allein entscheiden zu dürfen."
+    },
+    {
+      "t": "h2",
+      "x": "Prüfprotokoll: Was die Gewichte über die Belohnung verraten"
+    },
+    {
+      "t": "callout",
+      "title": "48 von 48 Aussagen richtig",
+      "x": "Vier 30B-Modelle wurden auf demselben Protokoll trainiert, das zwölf Strafen behauptet, und zwar alle, keine oder die Hälfte davon. Das Protokoll kann die vier Läufe nicht unterscheiden, die Gewichte trafen alle 48 Aussagen richtig. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer ein Modell mit Belohnungen trainiert, schreibt ein Protokoll: welche Antworten der Bewerter wie bewertet hat. Von außen muss man diesem Protokoll glauben, auch wenn es unvollständig oder falsch ist. Die Studie liest stattdessen die zweite Spur, die im Modell selbst bleibt. Zwischen zwei gespeicherten Zwischenständen, den Checkpoints, mischt ein Trainingsschritt Tausende Antworten in eine einzige Gewichtsänderung. Jede trainierte Antwort schiebt die Zeilen ihrer Wörter nach oben, wenn sie über dem Durchschnitt ihrer Frage lag, und nach unten, wenn darunter. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Tabellen tragen die Spur. Die Ausgabematrix folgt der Belohnung und zeigt, was belohnt wurde. Die Eingebettung für das Lesen bewegt sich nur, wenn ein Text überhaupt trainiert wurde, unabhängig von der Bewertung. Wer beide Tabellen zwischen zwei Checkpoints vergleicht, sieht also sowohl, welche Texte das Modell gesehen hat, als auch, welche Antworten gut bewertet wurden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der deutlichste Fall ist ein öffentlicher 30B-Lauf, dessen Protokoll für Schritt 50 fehlt. Die Zeilen von bitcoin und vierzehn weiteren Wörtern bewegten sich trotzdem, und alle fünfzehn kommen in einer einzigen Quelldatei vor, dem Code einer Bibliothek für Webadressen. In drei Läufen wurden 479 Schritte einzeln versteckt: Die Gewichte bemerkten jede Lücke, und von den 449 Schritten mit zwei späteren Checkpoints ließen sich 435 exakt datieren, 14 um einen Schritt daneben. Mit LoRA, das nur kleine Zusatzmatrizen trainiert, verschwinden fehlende Schritte dagegen spurlos; die Belohnungen bleiben lesbar. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In einem 32B-Lauf ohne protokollierte Belohnungen benennen die Gewichte in 94,4 Prozent der Paare die belohnte der beiden Antworten auf dieselbe Frage. Die beste Schätzung allein aus dem Text, die von der Hälfte der Belohnungen gelernt hatte, kommt auf 87,3 Prozent. Auf einem Modell, das seine Antworten nur nachgeahmt hat, liegen die Gewichte mit 51,6 Prozent beim Münzwurf, es ist also die Belohnung und nicht die gute Schreibweise. In einem zweiten Lauf warf der Trainer jede Frage mit mehr als fünf Erfolgen von acht weg; der Text verrät diese Erfolge weiterhin, die Gewichte nicht, weil das Modell daraus nichts gelernt hat. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch falsche Protokolle fallen auf. In 600 Kopien wahrer Protokolle wurde jeder Erfolg mit einem bestimmten Wort in einen Misserfolg gedreht: Die Gewichte entdeckten 591 davon, bei 42 Fehlalarmen in 9.286 Fragen. Auf einem 8B-Modell mit vollem Training an Mathematikaufgaben trafen sie 119 von 120 Aussagen, ein Bit pro Wort alle 120; das hielt über AdamW, Hybrid Muon, gemittelte Checkpoints und PPO mit KL-Strafe und brach erst, als Pure Muon die Ausgabematrix direkt aktualisierte, auf 15 von 24. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Abschlusstest lief versiegelt auf einem 120B-Lauf, den die Autoren vorher nicht geöffnet hatten. Die Gewichte entdeckten 194 von 200 gefälschten Protokollen bei 10 Fehlalarmen in 3.324 Fragen, benannten den Erfolg aber nur in 80 Prozent der Paare, etwas seltener als eine Schätzung aus dem Text mit 83 Prozent. Ein Test fiel durch: Eine versteckte Belohnung von einer halben gelösten Aufgabe wurde nur in 44 Prozent der Versuche gefunden, gefordert waren 80 Prozent. Ein einziger zusätzlicher Checkpoint in der Mitte hob in einem 390 Schritte langen LoRA-Lauf die Treffer von 146 auf 197 von 200. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Aufwand bleibt klein: ein Fingerabdruck jeder Antwort mit der Wahrscheinlichkeit jedes Tokens, den der Trainer ohnehin berechnet, und eine Zusammenfassung der Gewichte mit zwei Bit pro Wort, 38 Kilobyte je Checkpoint und 640 Byte je Schritt mit LoRA. Grenzen: Gewichte können ein Protokoll widerlegen, aber nicht beweisen; wer die Methode kennt und die Gewichte hat, kann eine Belohnung verstecken, nach dem eigenen besten Versuch der Autoren blieben 29 von 60 gefälschten Protokollen sichtbar. Nur einer der öffentlichen Läufe mischt mehrere Aufgabenarten, die Analysen führten Sprachmodell-Agenten unter Anleitung aus, und keine andere Gruppe hat sie bisher wiederholt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Adapter: Kapazität im Arbeitsspeicher der CPU"
+    },
+    {
+      "t": "callout",
+      "title": "26,65 auf 88,76 Prozent",
+      "x": "Wächst die lexikalische Bank von 4.000 auf 128.000 Einträge, steigt die Trefferquote auf synthetischen Biografien von 26,65 auf 88,76 Prozent, während das GPU-Modul bei 10,10 Millionen Parametern bleibt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Feinabstimmung mit kleinen Zusatzmodulen stößt an eine Grenze, wenn eine Aufgabe viel neue Kapazität braucht: Größere Adapter belegen mehr Grafikkartenspeicher. LexA legt stattdessen eine große Bank lernbarer Wortvektoren in den Arbeitsspeicher der CPU und lässt nur ein kleines Tor- und Ausgabemodul auf der Grafikkarte. Welche Zeilen gebraucht werden, ergibt sich aus den Token selbst, also aus Ein-, Zwei- und Dreiwortfolgen, und steht fest, bevor die betroffene Schicht rechnet. Damit lassen sich die Vektoren rechtzeitig holen, und je Position sind es höchstens drei, unabhängig von der Größe der Bank. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Welche Wortfolgen eine eigene Zeile bekommen, entscheidet eine TF-IDF-artige Kennzahl aus dem Trainingsbestand. Das ist der Unterschied zu einer Auswahl nach Häufigkeit: Mit 32.000 Einträgen erreicht die Auswahl nach dieser Kennzahl 72,25 Prozent auf 8.000 Biografien, eine Hash-Adressierung 51,71, die Auswahl nach Häufigkeit 24,43 und eine zufällige 4,53 Prozent, obwohl die Häufigkeitsauswahl 94 Prozent der Tokenpositionen abdeckt und die TF-IDF-Auswahl nur 27,95. Für 98,67 Prozent der Personen enthält die Bank einen Eintrag, der nur zu ihrem Namen gehört. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem Wissensbenchmark WikiDYK mit Qwen2.5-1.5B erreicht LexA bei vergleichbarem aktivem Budget 33,63 Prozent im Durchschnitt der vier Teile, LoRA 25,64 und BoRA 26,83 Prozent; im höheren Budget liegt LexA bei 36,19 gegen 30,64 Prozent. Auf sieben allgemeinen Benchmarks mit Qwen3-1.7B kommt LexA auf 58,2 Prozent im Mittel, LoRA auf 57,0. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Nutzen liegt im Speicher. Wächst die Bank von 16.000 auf 256.000 Einträge, steigen die trainierbaren Parameter von 69,9 auf 840,6 Millionen, der Durchsatz bleibt aber bei etwa 25.600 überwachten Token je Sekunde, und der Spitzenspeicher der Grafikkarte wächst nur von 61,2 auf 63,8 GiB. Bei 256.000 Einträgen erreicht die Bank im Arbeitsspeicher 25.628 Token je Sekunde gegenüber 25.810 bei einer Bank auf der Grafikkarte und senkt den Spitzenverbrauch von 72,0 auf 63,8 GiB. Beim Schließen kostet die Auslagerung wenig: bei 256.000 Einträgen und 32 Anfragen gleichzeitig fällt der Spitzenverbrauch von 15,15 auf 12,44 GiB, der Durchsatz sinkt um 2,8 Prozent, bei einer Anfrage um 4,7 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Analyse zeigt, wo die Vektoren wirken. Maskiert man alle lexikalischen Einbettungen, fällt WikiDYK von 33,63 auf 3,17 Prozent und die Biografien von 85,78 auf 0,47 Prozent. Entscheidend sind die späten Schichten, deren Maskierung auf 4,97 beziehungsweise 16,97 Prozent drückt, und die Aufmerksamkeitsprojektionen stärker als die Vorwärtsschichten. Grenzen: gemessen wurde mit Qwen-Modellen auf den genannten Benchmarks, die Effizienzwerte stammen von einer einzelnen RTX 3090, und eine Bank mit einer Million Einträgen hilft auf 100.000 Biografien, senkt aber die Trefferquote auf 32.000. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reserve: Was Autonomie mit versteckten Fehlern kostet"
+    },
+    {
+      "t": "callout",
+      "title": "Über 90 Prozent der Läufe",
+      "x": "Eine feste Schwelle von 0,9 Konfidenz brach ein kleines Budget nie, solange die Aufgaben leicht blieben; bei schwereren Aufgaben brach sie es in über 90 Prozent der Läufe. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Agent, der Rückerstattungen bearbeitet, sieht, dass die Erstattung durchging, aber nicht, ob sie regelkonform war. Die Studie fragt, wie ein solcher Agent allein entscheiden darf und trotzdem mit hoher Wahrscheinlichkeit unter einem Schadensbudget bleibt. Der Ausgang hängt davon ab, ob sich die Welt ändern kann. Bleibt sie stabil, genügt ein Test am Anfang: Die Regel prüft so lange, bis der Befund gut genug ist, und entscheidet danach jede weitere Anfrage allein. [3]"
+    },
+    {
+      "t": "p",
+      "x": "In kontrollierten Klassen mit unabhängigen Fehlern braucht diese Regel das 0,99- bis 1,04-Fache der theoretischen Untergrenze, ein Verfahren ohne Kenntnis der Fehlerrate das 1,08- bis 1,31-Fache. Ändert sich die Welt, bricht dieselbe Regel das Budget ohne Vorwarnung, weil die Fehler genau dorthin wandern, wo nicht mehr geprüft wird: Ein Verfahren, das jede zwanzigste Entscheidung prüft, verletzte in 100 Prozent der Wiederholungen das Budget, und seine Prüfungen sahen nie einen Fehler. Mit zufälligen, geheimen Prüfungen derselben Rate verletzte kein Verfahren mehr als 0,1 Prozent der Wiederholungen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Wechsel von leichten zu schweren Aufgaben wurden Ströme aus je 6.000 Entscheidungen gebaut. Dort verletzten alle sieben Regeln ohne zufällige Prüfungen nach dem Wechsel häufiger das Budget als in der Kontrolle: das konforme Tor in 100 Prozent der Wiederholungen gegen 0, Learn-then-Test in 89 Prozent gegen keine. Kein gültiges Verfahren verletzte in irgendeiner Einstellung mehr als 2,4 Prozent der Wiederholungen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt eine Reserve, die auch ohne einen einzigen Fehler nötig ist. Bei 50 Dollar je Erstattung, einem Dollar je Anfrage und fünf Prozent Prüfungen muss das Geschäft mehr als 2.950 Dollar Budget erlauben, bevor der Agent sicher mehr Erstattungen allein bearbeiten darf, als das Budget im schlimmsten Fall deckt; ein Test, der keine Fehler annimmt, öffnet nach 149 korrekten Prüfungen. Steigen die Prüfungen mit dem Schaden, hebt sich die Automatisierung bei gleichem Prüfaufwand von 61 auf 66 Prozent, wenn zehn Prozent der Entscheidungen den zehnfachen Schaden tragen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: Geprüft wurden 335.042 Entscheidungen von Jev 1.13 aus 31 öffentlichen Benchmarks im Nachspielen, die Antwortschlüssel der Benchmarks gelten als Wahrheit und enthalten selbst Fehler; dazu kommen Läufe mit dem offenen Modell Kev-9B. Ein vorab festgelegter Nachtest verfehlte sein Kriterium knapp, mit 2.265,7 gegen exakt 2.307,75, und ein Überseher, der Fehler verpasst, verschiebt die Grenzen. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum verraten die Gewichte, was belohnt wurde?",
+      "a": "Weil jede trainierte Antwort die Zeilen ihrer Wörter in Richtung der Belohnung verschiebt: über dem Durchschnitt nach oben, darunter nach unten. Zwischen zwei Checkpoints lässt sich diese Verschiebung auslesen, auch wenn das Protokoll fehlt oder falsch ist. [1]"
+    },
+    {
+      "q": "Was liegt bei LexA im Arbeitsspeicher der CPU?",
+      "a": "Eine Bank lernbarer Vektoren für ausgewählte Wortfolgen. Welche Zeilen gebraucht werden, steht schon vor der Schicht fest, sodass nur diese Vektoren zur Grafikkarte wandern und die Bank beliebig wachsen kann. [2]"
+    },
+    {
+      "q": "Warum genügt ein Test am Anfang nicht?",
+      "a": "Weil Fehler nach einer Änderung genau auf die Entscheidungen wandern können, die nicht mehr geprüft werden. Dann hilft nur eine Reserve im Budget zusammen mit zufälligen, geheimen Prüfungen. [3]"
+    }
+  ],
+  "title": "Forschung: Belohnungen im Gewicht, CPU-Adapter, Reserve",
+  "dek": "Gewichte verraten, was ein Training belohnt hat, ein Adapter lagert Kapazität in den CPU-Speicher aus, ein Reservegesetz begrenzt die Autonomie von Agenten.",
+  "related": [
+    "news-ueberblick-morgen-2026-12-29",
+    "news-ueberblick-mittag-2026-12-29"
+  ],
+  "hero": {
+    "alt": "Ein versiegelter elfenbeinfarbener Umschlag, von hinten durchleuchtet, sodass die gefalteten Blätter im Inneren als helle Flächen sichtbar werden, vor violettem Grund.",
+    "caption": "Durchleuchtet statt geöffnet: Das Bild steht für Checkpoints, die zeigen, was im Training wirklich belohnt wurde.",
+    "ai_generated": true,
+    "ai_label": false
+  }
+}
