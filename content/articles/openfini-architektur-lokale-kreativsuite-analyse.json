@@ -1,0 +1,244 @@
+{
+  "slug": "openfini-architektur-lokale-kreativsuite-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "OpenFini: eine Kreativsuite ohne Framework",
+  "dek": "Reine JavaScript-Module, eine Engine ohne Fenster und eine Projektdatei mit eigener Git-Historie. Ein Blick in den Aufbau von OpenFini.",
+  "published": "2026-12-31T00:05:58+01:00",
+  "modified": "2026-12-31T00:05:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenFini",
+    "Architektur",
+    "Tauri",
+    "Git",
+    "Lokale Anwendungen"
+  ],
+  "key_takeaways": [
+    "Die Studios zeichnen nicht selbst: eine Display List mit Backends für Canvas, SVG und PDF trägt jede Ausgabe. [2]",
+    "Die Projektdatei ist ein ZIP mit 100.000-Einträge-Grenze, die Git-Historie liegt darin unter web/git. [4] [5]",
+    "Das CLI nutzt die Module der App und verweigert, was einen Renderer braucht, statt einen zweiten zu bauen. [2]"
+  ],
+  "hero": {
+    "alt": "Ein offener Werkzeugkasten aus gealtertem Metall vor goldenem Grund, die Fächer leer und in strengem Raster, ein Fach seitlich herausgezogen.",
+    "caption": "Werkzeug ohne Rahmen: was die Suite zusammenhält, ist der Kern.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "OpenFini ist eine Kreativsuite, die im Browser und als Desktop-App läuft, ohne Konto und ohne Telemetrie. Drei Entscheidungen tragen den Aufbau: reine JavaScript-Module ohne Framework, eine Engine, die von der Oberfläche getrennt ist, und eine Projektdatei, die ihre eigene Git-Historie mitbringt. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Suite, ein Kern"
+    },
+    {
+      "t": "p",
+      "x": "OpenFini bündelt Zeichnen, Bildbearbeitung, Layout, Websites, Dokumente und Film in einer Anwendung. Sie läuft als installierbare Web-App und als Desktop-Programm auf Windows, macOS und Linux, dort in einer Tauri-Hülle mit dem System-WebView statt eines mitgelieferten Chromium. Es gibt kein Konto, keine Telemetrie, und die Dateien bleiben auf dem Gerät. [1] [6]"
+    },
+    {
+      "t": "p",
+      "x": "Das Ungewöhnliche ist nicht die Funktionsliste, sondern die Bauweise. Der Code besteht aus reinen JavaScript-Modulen ohne Framework. Im Entwicklungsbetrieb liefert der Server den Ordner so aus, wie er dasteht, ohne Übersetzungsschritt. Erst für die Produktion bündelt und verkleinert esbuild den Code, und ein eigener Prüflauf achtet auf das Startbudget. [1] [6]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Trennung, auf der alles ruht"
+    },
+    {
+      "t": "p",
+      "x": "Die Studios zeichnen nicht selbst auf einen Bildschirm. Sie übersetzen das unveränderliche Dokumentenmodell in eine abstrakte Display List, und verschiedene Backends geben sie aus: der interaktive Canvas mit Zwischenspeicher je Element und getrennten Ebenen für Szene und Overlay, dazu SVG und PDF für den Export. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Trennung ist der Grund, warum derselbe Kern an vier Orten läuft: im Browser, in der Desktop-App, im KI-Assistenten und im Kommandozeilenwerkzeug, das gar kein Fenster hat. Wer eine Suite ohne Installation prüfen will, kommt hier ohne zweite Codebasis aus. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Projektdatei ist ein Archiv"
+    },
+    {
+      "t": "p",
+      "x": "Eine Datei mit der Endung ofini ist technisch ein standardkonformes ZIP. Vorn steht ein unkomprimierter Typ-Marker, danach folgen document.json mit Schema-Version, eingebettete Bilder, Pixel-Ebenen, Website-Dateien, Vorschaubilder und Metadaten. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Entpacken gelten harte Grenzen: 100.000 Einträge, ein Gigabyte je Eintrag, zwei Gigabyte insgesamt. Der Kommentar im Quelltext nennt den Grund offen, es ist ein Schutz gegen Zip-Bomben, weil die Bibliothek fflate alloziert, was die Kopfdaten ankündigen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Arbeit im Terminal heißt das: ofini ls zeigt den Inhalt, ofini unpack --pretty rückt document.json sauber ein, sodass sich Designänderungen mit git diff vergleichen lassen, und ofini pack setzt alles wieder zusammen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Git im Projekt, nicht daneben"
+    },
+    {
+      "t": "p",
+      "x": "Statt eine fertige Bibliothek einzubinden, bringt OpenFini eine eigene, synchrone Git-Implementierung mit: neun Module unter app/src/engine/git, zusammen knapp 100 Kilobyte Quelltext, die außer fflate für die Kompression nichts brauchen. Sie deckt Staging, Commits, Diffs nach Myers, Branches, Tags, Fast-Forward- und Drei-Wege-Merges mit Konfliktmarkern sowie gitignore-Regeln ab. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Sobald im Code-Studio ein Repository angelegt wird, liegt eine echte Git-Objektdatenbank im Projekt selbst, unter web/git mit HEAD, refs und zlib-komprimierten Objekten mit echten SHA-1-Hashes. Der Kommentar in core/ofini.js sagt es knapp: die Historie reist mit der Datei. Wer das Projekt als ZIP mit .git-Ordner exportiert, kann git log, git status und git fsck darauf laufen lassen. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Für Gegenstellen im Netz braucht es zwei Wege, weil Browser nicht direkt mit github.com sprechen können. GitHub läuft über die REST-Schnittstelle, andere Hoster über das Smart-HTTP-Protokoll mit eigenem Packfile-Lesen und -Schreiben, auf Wunsch über einen einstellbaren CORS-Proxy. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ohne Fenster läuft"
+    },
+    {
+      "t": "p",
+      "x": "Das Kommandozeilenwerkzeug liegt in einem eigenen Ordner, kommt ohne Abhängigkeiten aus und nutzt die Module der App direkt. Zwei Schnittstellen machen das möglich: die Textmessung wird im Terminal durch Näherungswerte der PDF-Standardschriften ersetzt, und Bilder werden als Platzhalter gelesen, die ihre Bytes mitbringen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist, was das Werkzeug verweigert. Formate, die einen Renderer brauchen, also Rasterbilder, Video oder PDF-Seiten mit Bildern, enden mit Rückgabewert 4 und dem Verweis auf die App, statt dass ein zweiter Renderer entsteht, der auseinanderläuft. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der MCP-Server ist standardmäßig aus. Im Terminal spricht er über die Standardein- und -ausgabe, in der Desktop-App über einen lokalen Port mit Token und Freigabe je Client; die Browserversion kann gar keinen Port öffnen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Zusammenarbeit und Assistent"
+    },
+    {
+      "t": "p",
+      "x": "Zusammenarbeit läuft über einen CRDT auf Basis von Datensätzen, der Änderungen direkt auf den unveränderlichen JSON-Modellen synchronisiert. Weil das Modell flach bleibt, teilen sich die Studios denselben Mechanismus, statt für jeden Baum eine eigene Lösung zu bauen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Assistent ist so gebaut, dass man ihm zusehen kann: Sein Zeiger geht auf jedes Objekt, das er ändert, und einzelne Schritte oder der ganze Lauf lassen sich zurücknehmen. KI ist aus, bis man sie einschaltet; dann wählt man einen Anbieter mit eigenem Schlüssel, Ollama, LM Studio oder ein Modell, das auf dem eigenen Rechner läuft. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Grenzen liegen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Teil des Aufbaus ist Ankündigung, nicht Auslieferung. Das Studio für Anwendungsoberflächen, das gegen Figma und Penpot antreten soll, steht im Architekturentscheid auf Vorschlag, nicht auf beschlossen. Das README markiert Funktionen als Beta oder als Vorschau in den Labs. [3] [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen die ehrlichen Näherungen: Textlayout im Terminal rechnet mit Standardmetriken, Zeilenumbrüche können also anders ausfallen als in der App. Wer die Suite nur über die Kommandozeile prüft, sieht einen Teil. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Bauteil",
+        "Entscheidung",
+        "Beleg"
+      ],
+      "rows": [
+        [
+          "Oberfläche",
+          "reine ES-Module, kein Framework, kein Übersetzungsschritt in der Entwicklung",
+          "README, building.md [1] [6]"
+        ],
+        [
+          "Zeichnen",
+          "Display List, Backends für Canvas, SVG und PDF",
+          "ADR 0032 [2]"
+        ],
+        [
+          "Datei",
+          "ZIP mit document.json, Grenzen 100.000 Einträge, 1 GB je Eintrag, 2 GB gesamt",
+          "core/ofini.js [4]"
+        ],
+        [
+          "Versionierung",
+          "eigene Git-Implementierung, neun Module, Historie unter web/git",
+          "engine/git [5]"
+        ],
+        [
+          "Automatisierung",
+          "CLI ohne Abhängigkeiten, MCP standardmäßig aus",
+          "ADR 0032, ADR 0034 [2] [3]"
+        ]
+      ],
+      "caption": "Belege aus dem Repository, Stand 30. Dezember 2026."
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Vergleich bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Für Leser, die eine Kreativsuite suchen, ist der Aufbau vor allem eine Wette: dass ein kleiner Kern ohne Abhängigkeiten viele Arbeitsbereiche tragen kann, statt für jedes Werkzeug eine eigene Anwendung zu bauen. Ob diese Wette aufgeht, entscheidet sich nicht an der Architektur, sondern daran, ob die Studios im Alltag tragen."
+    },
+    {
+      "t": "p",
+      "x": "OpenFini ist ein Projekt des Autors dieses Textes. Die Prüfung stützt sich deshalb auf den Quelltext und die Architekturentscheidungen im Repository, nicht auf eine unabhängige Messung."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenFini: README des Projekts",
+      "publisher": "GitHub",
+      "url": "https://github.com/philppplik/open-fini/blob/main/README.md",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "ADR 0032: The ofini command line tool reuses the pure engine modules in Node",
+      "publisher": "GitHub",
+      "url": "https://github.com/philppplik/open-fini/blob/main/docs/adr/0032-ofini-cli.md",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "ADR 0034: Proto Studio, a UI design studio whose canvas is real HTML and CSS",
+      "publisher": "GitHub",
+      "url": "https://github.com/philppplik/open-fini/blob/main/docs/adr/0034-proto-studio.md",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "app/src/core/ofini.js: Dateiformat und Grenzen beim Entpacken (OFINI_LIMITS)",
+      "publisher": "GitHub",
+      "url": "https://github.com/philppplik/open-fini/blob/main/app/src/core/ofini.js",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "app/src/engine/git: neun Module der eigenen Git-Implementierung",
+      "publisher": "GitHub",
+      "url": "https://github.com/philppplik/open-fini/tree/main/app/src/engine/git",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "docs/building.md: Bau, Entwicklungsserver und Größenprüfung",
+      "publisher": "GitHub",
+      "url": "https://github.com/philppplik/open-fini/blob/main/docs/building.md",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "mcp-verstehen",
+    "offene-gewichte-vs-open-source",
+    "agenten-architekturen"
+  ],
+  "faq": [
+    {
+      "q": "Ist OpenFini kostenlos?",
+      "a": "Ja. Der Code steht unter der MIT-Lizenz, es gibt keine Konten und keine Telemetrie. [1]"
+    },
+    {
+      "q": "Läuft OpenFini offline?",
+      "a": "Ja. Die Web-Fassung ist als installierbare App gebaut und arbeitet offline, die Desktop-Fassung liegt ohnehin lokal. Dateien bleiben auf dem Gerät. [1]"
+    },
+    {
+      "q": "Braucht OpenFini Node.js?",
+      "a": "Zum Benutzen nicht. Node ab Version 20 braucht nur, wer aus dem Quelltext baut oder das Kommandozeilenwerkzeug nutzt. [6] [2]"
+    },
+    {
+      "q": "Was ist eine ofini-Datei?",
+      "a": "Ein ZIP-Archiv mit Typ-Marker, document.json samt Schema-Version, Bildern, Ebenen und optional einer Git-Datenbank. ofini ls und ofini unpack --pretty zeigen den Inhalt. [4] [2]"
+    },
+    {
+      "q": "Kann ich mit anderen zusammenarbeiten?",
+      "a": "Ja. Die Zusammenarbeit läuft über einen CRDT auf den unveränderlichen JSON-Modellen. [3]"
+    }
+  ]
+}
