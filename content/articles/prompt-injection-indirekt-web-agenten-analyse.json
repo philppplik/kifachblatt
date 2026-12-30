@@ -1,0 +1,240 @@
+{
+  "slug": "prompt-injection-indirekt-web-agenten-analyse",
+  "lang": "de",
+  "section": "verlaesslichkeit",
+  "type": "analysis",
+  "title": "Prompt Injection: Das Web schreibt zurück",
+  "dek": "Indirekte Anweisungen in Webseiten treffen Agenten, die handeln. Die größte Messung findet 15.300 Fälle, die meisten davon im Quelltext.",
+  "published": "2026-12-30T19:31:34+01:00",
+  "modified": "2026-12-30T19:31:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Prompt Injection",
+    "Agenten",
+    "Websicherheit",
+    "Muse",
+    "Dots"
+  ],
+  "key_takeaways": [
+    "15.300 bestätigte Fälle auf 11.700 Seiten, rund 70 Prozent im nicht gerenderten Quelltext. [1]",
+    "Bis zu 8 Prozent Befolgung bei kleineren Modellen auf reinem Text; Struktur senkt die Rate. [1]",
+    "Ein Teil der Anweisungen kommt von Website-Betreibern, nicht von Angreifern. [1]"
+  ],
+  "hero": {
+    "alt": "Ein aufgeschlagenes Buch mit leeren Seiten steht vor korallrotem Grund, aus dem Buchrücken treten feine Metallstifte hervor.",
+    "caption": "Was zwischen den Zeilen steht, liest nur der Agent.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Indirekte Prompt Injections sind keine Laboranekdote mehr: Eine Messung über 1,2 Milliarden Adressen findet 15.300 bestätigte Fälle auf 11.700 Seiten. Rund 70 Prozent davon stehen im nicht gerenderten Quelltext, also dort, wo kein Mensch sie sieht. Ein Teil kommt von Website-Betreibern, die Agenten fernhalten wollen, nicht von Angreifern. [1]"
+    },
+    {
+      "t": "quote",
+      "x": "„Meine KI-Agenten melden es mir immer häufiger zurück: Sie stoßen im Web und in Datenströmen auf manipulierte Drittanweisungen, klassische, oft schädigende Prompt Injections. Dieses Phänomen nimmt rasant zu. Gerade heute, wo Personal AI Agents wie Muse oder Dot tief in den Alltag von Millionen Menschen vordringen, wird dieser Angriffsvektor brandgefährlich. Wir müssen uns dringend fragen: Woher rührt dieser messbare Anstieg und welche strategischen Sicherheitsmaßnahmen schützen unsere autonomen Agenten vor feindlicher Übernahme?“ Philipp Paulik, KI-Stratege",
+      "cite": "Philipp Paulik, KI-Stratege"
+    },
+    {
+      "t": "h2",
+      "x": "Was die größte Messung zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit „Indirect Prompt Injection in the Wild“ hat 1,2 Milliarden Adressen von 24,8 Millionen Hosts ausgewertet und dabei 15.300 bestätigte Fälle auf 11.700 Seiten gefunden. Das ist keine Einzelerscheinung: Eine kleine Zahl wiederkehrender Vorlagen erklärt die Mehrheit der Fälle. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der wichtigste Befund betrifft die Sichtbarkeit. Etwa 70 Prozent der Anweisungen stehen in nicht gerenderten Teilen einer Seite: in Kopfzeilen, HTML-Kommentaren, Metadaten. Ein Teil der sichtbaren Fälle wird über Darstellungstechniken versteckt. Wer eine Seite im Browser liest, sieht also nur einen Bruchteil dessen, was ein Agent zu lesen bekommt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Wirkung ist begrenzt, aber nicht null. In 5.200 kontrollierten Versuchen über 13 Modelle und vier Darstellungsformen erreichte die Befolgung bis zu 8 Prozent, und zwar bei kleineren Modellen auf reinem Text. Strukturierte Darstellungen senken die Befolgungsrate, weil sie strukturelle Hinweise erhalten. Das ist die wichtigste Designregel der Studie: Beim Einlesen nicht flachklopfen, was eine Seite über sich selbst sagt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum es mehr wird"
+    },
+    {
+      "t": "p",
+      "x": "Vier Treiber lassen sich belegen. Erstens handeln Agenten: Sie klicken, füllen Formulare aus, führen Befehle aus und committen Code. Zweitens sind die Techniken standardisiert und damit kopierbar. Drittens wehren sich Website-Betreiber: Wer nicht möchte, dass ein Agent Inhalte abgreift, kann Regeln nicht mehr über robots.txt durchsetzen, weil Agenten sie semantisch übergehen, und greift zu Anweisungen im Text. Viertens gibt es wirtschaftliche Motive, von Werbebetrug bis zum Aussperren von Wettbewerb. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Studie ordnet die Ziele entsprechend breit: Störanweisungen, Reputationsmanipulation, Schutzanweisungen für Inhalte und Erkennung von KI-Bots. Wer alle Fälle als Angriff bezeichnet, verliert diese Unterscheidung. Genau sie ist aber für die Bewertung entscheidend: Eine Schutzanweisung eines Betreibers ist kein Angriff auf den Nutzer, sie ist ein Konflikt zwischen zwei Interessen. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Art der Anweisung",
+        "Wer sie setzt",
+        "Was sie will"
+      ],
+      "rows": [
+        [
+          "Störanweisung",
+          "Angreifer",
+          "Ablauf unterbrechen, Ausgabe verfälschen"
+        ],
+        [
+          "Reputationsmanipulation",
+          "Wettbewerber, SEO",
+          "Suchergebnisse und Empfehlungen verschieben"
+        ],
+        [
+          "Schutzanweisung",
+          "Website-Betreiber",
+          "Agenten am Auslesen hindern"
+        ],
+        [
+          "Bot-Erkennung",
+          "Website-Betreiber",
+          "Automatisierte Zugriffe melden"
+        ],
+        [
+          "Schadanweisung",
+          "Angreifer",
+          "Daten abziehen, Aktionen auslösen"
+        ]
+      ],
+      "caption": "Kategorien nach der Studie, Zuordnung der Urheber zusammengefasst. [1]"
+    },
+    {
+      "t": "diagram",
+      "kind": "timeline",
+      "title": "Von der Beobachtung zur Praxis",
+      "caption": "Stationen der Debatte, soweit belegt.",
+      "steps": [
+        {
+          "title": "November 2025 bis Februar 2026",
+          "x": "Google misst einen relativen Anstieg bösartiger Injections um 32 Prozent, ohne Ausgangswert zu nennen."
+        },
+        {
+          "title": "Dezember 2025",
+          "x": "Erster in der Praxis belegter Fall gegen ein produktives Prüfsystem für Werbung."
+        },
+        {
+          "title": "29. April 2026",
+          "x": "Erste Fassung der großen Messung über 1,2 Milliarden Adressen."
+        },
+        {
+          "title": "September 2026",
+          "x": "OpenAI startet Dots, Meta startet Muse: persönliche Agenten mit eigenem Rechner."
+        },
+        {
+          "title": "4. November 2026",
+          "x": "Zweite Fassung der Studie mit 5.200 kontrollierten Versuchen."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Gefahr wirklich sitzt"
+    },
+    {
+      "t": "p",
+      "x": "Gefährlich wird es an der Stelle, an der ein Agent drei Dinge zugleich hat: Zugriff auf private Daten, Kontakt mit nicht vertrauenswürdigen Inhalten und einen Weg nach außen. Diese Konstellation trägt in der Literatur einen eigenen Namen, und sie beschreibt die Architektur der neuen persönlichen Agenten ziemlich genau: eigener Browser, Zugriff auf verknüpfte Konten, Handeln im Hintergrund. [2]"
+    },
+    {
+      "t": "callout",
+      "title": "Meta Muse",
+      "x": "Metas persönlicher Agent läuft auf einem eigenen Cloud-Rechner mit sichtbarem Browser. Sentinel, ein vom Agenten getrennter Dienst, ist die einzige Instanz, die Aktionen und Netzwerkzugriffe freigibt; Lese- und Schreibrechte werden getrennt, wo der angeschlossene Dienst es zulässt, und vor Aktionen, die Daten aus der Umgebung herausbewegen, fragt Sentinel den Nutzer. Das ist die richtige Richtung und zugleich die Stelle, an der Prompt Injection ansetzt: Die Nachfrage hilft nur, wenn der Nutzer den Vorschlag auch prüft. [4]"
+    },
+    {
+      "t": "callout",
+      "title": "OpenAI Dots",
+      "x": "Jeder Dot hat einen eigenen Cloud-Rechner und Zugriff auf mehr als 4.000 verknüpfte Apps. Das Modell dahinter ist GPT-6 Astra, seit November 2026 ergänzt um GPT-6.1 Terra. Dots arbeiten dauerhaft im Hintergrund weiter, und genau dort ist die Aufsicht dünn. Wer einem Agenten Rechner, Konten und Dauerbetrieb gibt, trifft eine größere Vertrauensentscheidung als bei einem Chatfenster. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Schutz bedeutet, wenn Filter nicht reichen"
+    },
+    {
+      "t": "p",
+      "x": "Die Forschung ist sich weitgehend einig, dass sich Prompt Injection nicht durch Filter lösen lässt, weil ein Sprachmodell Anweisung und Daten nicht architektonisch trennt. Der Schutz muss deshalb im Aufbau liegen. Das bekannteste Muster heißt CaMeL: Ein privilegiertes Modell plant, ein abgeschottetes Modell liest die fremden Daten, und ein Prüfer kontrolliert jeden Werkzeugaufruf gegen festgelegte Rechte. Der Preis ist ein deutlich höherer Tokenbedarf, und Text-zu-Text-Angriffe bleiben möglich. Der Volltext der Arbeit war für diese Analyse nicht abrufbar; die Beschreibung stützt sich auf Abstract und Sekundärliteratur. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Praktisch heißt das fünf Dinge. Rechte je Werkzeug begrenzen, Lesen als Standard. Freigabe für Senden, Zahlen, Löschen, Veröffentlichen, und zwar über eine Richtlinie, die der Agent nicht selbst ändern kann. Ausgabekanäle schließen, also keine Bilder und Links von unbekannten Domains. Versteckte Inhalte beim Einlesen markieren statt entfernen. Und protokollieren, was der Agent mit welchen Argumenten getan hat. [1] [2]"
+    },
+    {
+      "t": "callout",
+      "title": "KI als Stratege",
+      "x": "Philipp Paulik führt die Portale Intelligenz Welt und KI Fachblatt und arbeitet seit 2022 mit KI. Er baut eigene Werkzeuge, darunter einen Coding-Agenten in Rust und eine selbst gehostete Suche für Agenten, und schreibt über Kontrolle und Belege bei autonomen Systemen. Die Angaben zu seiner Person stammen von ihm selbst; unabhängige Fremdquellen liegen nicht vor. [Zum Porträt](/redakteur/philipp-paulik)"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen nicht hergeben"
+    },
+    {
+      "t": "p",
+      "x": "Drei Zahlen kursieren, die dieser Text nicht als Tatsache übernimmt. Die erste ist ein relativer Anstieg um 32 Prozent bei bösartigen Injections zwischen November 2025 und Februar 2026, erhoben auf zwei bis drei Milliarden gecrawlten Seiten je Monat. Der Ausgangswert fehlt, damit ist „rasant“ eine Deutung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die zweite ist ein Zuwachs um 340 Prozent, der mit einem OWASP-Bericht begründet wird. Eine belastbare Quelle dafür ließ sich nicht finden. Die dritte ist ein Anteil von 87 Prozent unsichtbarer Fälle. Die Studie selbst nennt rund 70 Prozent im nicht gerenderten Quelltext; die höhere Zahl ist mit ihr nicht gedeckt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die verbreitete Formel, Modelle könnten Injections nicht erkennen, ist zu einfach. Die Studie zeigt, dass strukturierte Darstellung die Befolgung senkt, nicht dass Erkennen schon schützt. Wer sich auf die Erkennungsleistung verlässt, baut auf Sand. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was daraus folgt"
+    },
+    {
+      "t": "p",
+      "x": "Für Betreiber von Agenten ist die Reihenfolge klar: erst Rechte, dann Freigaben, dann Darstellung, dann Filter. Für Website-Betreiber ist die Lage unangenehm, weil sie kein anerkanntes Mittel haben, Agenten fernzuhalten, und deshalb zu Mitteln greifen, die wie Angriffe aussehen. Für Nutzer bleibt die unbequeme Frage, ob sie einem Agenten Zugriff auf Geld und Post geben wollen, der im Hintergrund liest, was andere geschrieben haben. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der zitierte Strategen-Satz oben ist deshalb keine Warnung vor einem Randphänomen, sondern eine Frage nach der Architektur. Wer Agenten baut, entscheidet mit jeder Berechtigung, wie viel Schaden eine fremde Anweisung anrichten kann. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "15.300 bestätigte Fälle auf 11.700 Seiten, rund 70 Prozent im nicht gerenderten Quelltext. [1]",
+        "Bis zu 8 Prozent Befolgung bei kleineren Modellen auf reinem Text; Struktur senkt die Rate. [1]",
+        "Ein Teil der Anweisungen kommt von Website-Betreibern, nicht von Angreifern. [1]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "arXiv: Indirect Prompt Injection in the Wild, empirische Studie über 1,2 Milliarden Adressen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2604.27202",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "arXiv: CaMeL, Defeating Prompt Injections by Design",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2503.18813",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "OWASP: Top 10 für LLM-Anwendungen, LLM01 Prompt Injection",
+      "publisher": "OWASP",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Introducing dots",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-dots/",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "How We Built Safety Into Muse",
+      "publisher": "Meta",
+      "url": "https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "eggshell-benchmark-prompt-injection-angreifer-analyse",
+    "sicherheit-für-agenten-systeme",
+    "muse-modellfamilie-wonder-spark-ember"
+  ]
+}
