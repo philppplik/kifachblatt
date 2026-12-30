@@ -1,0 +1,209 @@
+{
+  "slug": "worldbind-surfel-gedaechtnis-drift-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "WorldBind: ein Gedächtnis aus Flächenpunkten",
+  "dek": "Tencent und die HUST halten eine erzeugte Szene über mehrere Kamerafahrten zusammen. Das Gedächtnis nimmt Geometrie nur bei passenden Ansichten an.",
+  "published": "2026-12-30T15:28:07+01:00",
+  "modified": "2026-12-30T15:28:07+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldBind",
+    "Tencent",
+    "Weltmodell",
+    "3D-Gedächtnis"
+  ],
+  "key_takeaways": [
+    "Flächenpunkte plus Schlüsselbilder statt metrischer 3D-Nähe. [1] [2]",
+    "Fast bringt die Helios-Bestandteile mit, lädt aber nur über ein Skript. [1]",
+    "Apache 2.0, doch der Encoder-Start steht unter FAIR-Forschungslizenz. [1] [3]"
+  ],
+  "hero": {
+    "alt": "Ein messingenes Theodolit steht auf einem Holzstativ vor violettem Grund, aus dem Objektiv laufen feine konzentrische Ringe.",
+    "caption": "Ausgerichtet auf eine Welt, die nicht verrutschen soll.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "WorldBind ist ein kameragesteuertes Video-Weltmodell, das eine Szene über viele Kamerafahrten zusammenhalten soll. Der Kern ist ein Gedächtnis aus Flächenpunkten, das nur dann neue Geometrie annimmt, wenn mehrere Ansichten zusammenpassen. Die Gewichte stehen unter Apache 2.0, ein Teil der Vortrainingsgewichte aber nicht. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Problem: die Schleife"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine Szene erzeugt und dann zurückfährt, sieht den Fehler: Ecken wandern, Texturen verwischen, und nach der zweiten Runde sieht der Anfang anders aus als beim ersten Besuch. Die Arbeit nennt zwei Ursachen. Explizite 3D-Gedächtnisse ordnen Flächen über räumliche Nähe zu und verwechseln dabei Flächen, die nah beieinander liegen; retrievalbasierte Gedächtnisse finden keine stabile Zuordnung über neue Blickwinkel. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Beides führt zum selben Ergebnis: Die Erinnerung driftet, und die gedriftete Erinnerung verseucht die nächsten Bilder. Wer das nicht in den Griff bekommt, kann keine Welt bauen, in der man länger als eine Minute unterwegs ist. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Antwort: Flächenpunkte mit zwei Bremsen"
+    },
+    {
+      "t": "p",
+      "x": "WorldBind führt ein hybrides Gedächtnis: explizite Flächenpunkte, also Surfels, plus Texturen aus früheren Schlüsselbildern. Zwei Bremsen halten es stabil. Erstens werden Flächenzuordnungen in der Bildebene verfolgt und nicht über metrische 3D-Nähe. Zweitens wird ein Flächenpunkt nur aktualisiert, wenn mehrere Sichtstrahlen zusammenpassen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für das Aussehen kommt eine dritte Regel dazu: Die Erscheinung wird an früheren, als vertrauenswürdig markierten Schlüsselbildern verankert und über die Tiefe der Flächenpunkte rückwärts verzerrt. So entstehen bedingte Ansichten, die geometrisch zur Erinnerung passen, statt sie zu überschreiben. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Fassungen"
+    },
+    {
+      "t": "p",
+      "x": "Es gibt zwei Gewichtssätze. WorldBind-Base rechnet in 50 Schritten und hat 14,29 Milliarden Parameter in 32-Bit-Gleitkomma, zusammen rund 57 Gigabyte. WorldBind-Fast ist auf wenige Schritte destilliert und bringt die Helios-Bestandteile mit, sodass es ohne separaten Download des Grundmodells läuft. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Wer Fast lädt, bekommt einen Stapel, der sich nicht als gewöhnliche Diffusers-Pipeline laden lässt. Das Laden läuft über ein Skript im Repository, und zusätzlich werden zwei weitere Prüfmodelle für Tiefe und Merkmale gebraucht. Das ist der Unterschied zwischen einem Gewichtsdownload und einem lauffähigen Aufbau. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Anbieter als Rang nennt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte führt Platz drei insgesamt mit 76,80 Punkten auf der Rangliste ORBIA v1.1 und Platz eins bei der 3D-Selbstkonsistenz mit 75,75 Punkten unter 35 geprüften Modellen, Stand Dezember 2026. Beides sind Angaben der Autoren; die Rangliste selbst liegt auf einer eigenen Seite und wurde für diesen Text nicht abgerufen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Lizenz hat eine Lücke"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter Apache 2.0. Die eingefrorenen Initialgewichte des Repräsentations-Encoders stammen aber aus DINO und VGGT und bleiben nach Angabe der Karte unter der nichtkommerziellen Forschungsllizenz von FAIR. Wer den Stapel gewerblich einsetzt, muss diesen Teil gesondert prüfen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis heißt das: Der Code und der größte Teil der Gewichte sind frei, ein Bauteil ist es nicht. Diese Unterscheidung fehlt in den meisten Meldungen zu offenen Weltmodellen. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Aufbau verlangt"
+    },
+    {
+      "t": "p",
+      "x": "Das Beispiel im Repository rechnet eine Vorschau von 65 Bildern in zwei Abschnitten; ohne Begrenzung entsteht eine Fahrt über 357 Bilder, aus der die Kennzahlen für die Wiederkehr berechnet werden. Wer die volle Fahrt will, braucht Geduld und Speicher: Die Basisfassung liegt mit 14,29 Milliarden Parametern in 32-Bit bei rund 57 Gigabyte, und das ist nur das Modell. [1] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen zwei Hilfsmodelle für Tiefe und Merkmale sowie eine Umgebung, die das Repository vorgibt. Der Stapel ist damit kein Bauteil, das man schnell in eine bestehende Kette schiebt, sondern ein eigener Aufbau. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Gedächtnis kostet"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit spricht von einem kompakten Speicherbedarf, nennt aber in der Zusammenfassung keine Zahl. Das ist die zweite Lücke neben dem Rang: Ein Gedächtnis, das die Drift bremst, muss selbst wachsen, und ob es langsamer wächst als die Zahl der besuchten Ansichten, entscheidet über den Nutzen bei langen Fahrten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer das prüfen will, muss die Fahrt aus dem Beispiel nachrechnen und den Speicher mitloggen. Die Karte liefert dafür den Aufbau, nicht das Ergebnis. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für Anwender heißt"
+    },
+    {
+      "t": "p",
+      "x": "Für Studios ist WorldBind derzeit ein Forschungsobjekt: frei abrufbar, aber mit einem Aufbau, der Fachwissen verlangt. Der praktische Gewinn liegt woanders. Ein Weltmodell, das eine Szene über mehrere Besuche konsistent hält, ist die Voraussetzung für virtuelle Drehorte, in denen man schneiden kann, statt jede Einstellung neu zu erzeugen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bis dahin bleiben zwei Fragen offen: wie stark die Drift tatsächlich zurückgeht, gemessen außerhalb der eigenen Rangliste, und ob der Speicher bei langen Fahrten beherrschbar bleibt. [1] [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Eintrag",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Gedächtnis",
+          "Flächenpunkte plus Schlüsselbilder"
+        ],
+        [
+          "Zuordnung",
+          "in der Bildebene, nicht über 3D-Nähe"
+        ],
+        [
+          "Update",
+          "nur bei passenden Sichtstrahlen"
+        ],
+        [
+          "WorldBind-Base",
+          "14,29 Mrd. Parameter, rund 57 GB in 32-Bit"
+        ],
+        [
+          "WorldBind-Fast",
+          "wenige Schritte, Helios-Teile enthalten"
+        ],
+        [
+          "Rang",
+          "ORBIA v1.1 Platz 3 gesamt, Platz 1 Selbstkonsistenz"
+        ],
+        [
+          "Lizenz",
+          "Apache 2.0, Encoder-Start unter FAIR-Forschungslizenz"
+        ]
+      ],
+      "caption": "Werte aus Modellkarte und Hub-API, abgerufen am 30. Dezember 2026. [1] [4]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Flächenpunkte plus Schlüsselbilder statt metrischer 3D-Nähe. [1] [2]",
+        "Fast bringt die Helios-Bestandteile mit, lädt aber nur über ein Skript. [1]",
+        "Apache 2.0, doch der Encoder-Start steht unter FAIR-Forschungslizenz. [1] [3]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte WorldBind-Fast mit Rang, Aufbau und Lizenzhinweis",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/TencentARC/WorldBind-Fast",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "arXiv: WorldBind, Surfel-Anchored Memory for Persistent World Generation, 2612.47186",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.47186",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "GitHub: Repository WorldBind unter Apache 2.0",
+      "publisher": "GitHub",
+      "url": "https://github.com/TencentARC/WorldBind",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: WorldBind-Base mit Parameterzahl, Größe und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/TencentARC/WorldBind-Base",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Projektseite WorldBind",
+      "publisher": "Tencent ARC Lab",
+      "url": "https://jarrentwu1031.github.io/WorldBind/",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "worldflow-fehlerkurven-bewertung-analyse",
+    "muse-video-2-schnitt-ton-abnahme-analyse",
+    "streamduo-video-erinnerung-bilddetails-analyse"
+  ]
+}

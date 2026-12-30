@@ -1,0 +1,191 @@
+{
+  "slug": "stem-fission-musdb-werte-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Stem Fission: 14,97 Dezibel, selbst gemessen",
+  "dek": "Meta gibt einen Trenner für Musik unter MIT frei, der Gesang, Schlagzeug, Bass und Rest lokal zerlegt. Die Werte stammen von den Autoren.",
+  "published": "2026-12-30T15:28:07+01:00",
+  "modified": "2026-12-30T15:28:07+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Stem Fission",
+    "Meta",
+    "Quellentrennung",
+    "Musik"
+  ],
+  "key_takeaways": [
+    "14,97 Dezibel mittlerer cSDR auf MUSDB18-HQ. [2]",
+    "Standardmodell: 4,1 GB Platte, 7 GB Grafikkartenspeicher. [1]",
+    "MIT für Code und Gewichte, Bericht unter arXiv-Lizenz. [1] [2]"
+  ],
+  "hero": {
+    "alt": "Vier Glaskuppeln stehen auf einem Holzbrett vor orangefarbenem Grund, in jeder liegt ein anderes Messingteil.",
+    "caption": "Vier Teile, aus einer Mischung gelöst.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Stem Fission trennt Musik in Gesang, Schlagzeug, Bass und Rest. Die Gewichte stehen seit dem 24. Dezember offen unter MIT, das Standardmodell braucht 4,1 Gigabyte Platte und 7 Gigabyte Grafikkartenspeicher. Die Genauigkeitswerte stammen aus der eigenen Auswertung der Autoren, ein Nachtest durch Dritte fehlt bislang. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit nennt für den Standardprüfsatz MUSDB18-HQ einen mittleren cSDR von 14,97 Dezibel: 15,30 für Gesang, 16,84 für Schlagzeug, 15,68 für Bass und 12,05 für den Rest. Unter dem strengeren gemeinsamen museval-Protokoll bleiben 14,48 Dezibel. Die Autoren bezeichnen das als neuen Stand der Technik für jeden einzelnen Stamm. [2]"
+    },
+    {
+      "t": "p",
+      "x": "cSDR ist ein Verhältnismäß: Es vergleicht die Trennung mit der sauberen Referenz und wird in Dezibel angegeben, wobei höher besser ist. Ein mittlerer Wert über vier Stämme verdeckt, dass der Rest-Stamm mit 12,05 Dezibel der schwächste ist. Genau dort hört man in der Praxis die Artefakte, weil in den Rest alles fällt, was kein Gesang, Bass oder Schlagzeug ist. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Trick mit dem Vorwissen"
+    },
+    {
+      "t": "p",
+      "x": "Der übliche Weg ist überwacht: Man trainiert auf Gemischen mit sauberen Einzelspuren. Solche Daten sind knapp. Stem Fission setzt stattdessen auf ein Musik-Grundmodell namens PupuM2D, das auf Millionen von Songs ohne Einzelspuren gelernt hat, und speist dessen Merkmale in den Trenner ein. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit prüft die Bauteile einzeln: Konditionierung, Größe des Encoders, spektrale Eingänge, Bandzahl, Aufbau des Transformers und zeitlicher Kontext. Das ist der belastbarste Teil der Veröffentlichung, weil jede Änderung für sich gemessen wird. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Modelle, drei Zwecke"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte führt drei Gewichtssätze: das Standardmodell mit 1.034 Millionen Parametern, 4,1 Gigabyte Speicher und 7 Gigabyte Grafikkartenspeicher bei 16 Bit; eine kleine Fassung mit 444 Millionen Parametern, 1,8 Gigabyte und 4 Gigabyte Grafikkartenspeicher; und eine Fassung für Nachhall, die aus einer Gesangsspur Gesang und Hall trennt, mit 909 Millionen Parametern. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die kleine Fassung ist für den Redaktionsbetrieb die interessante: 4 Gigabyte Grafikkartenspeicher passen auf eine gewöhnliche Karte, und die Trennung läuft lokal, ohne Upload von Material. Wer Musik in Beiträgen verwendet, kann damit Spuren einzeln prüfen, statt eine ganze Mischung abzuspielen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Karte behauptet"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte sagt, menschliche Hörer bewerteten die Ausgaben im Durchschnitt genauso hoch wie die sauberen Referenzspuren. Das ist die stärkste Aussage der Veröffentlichung und die einzige, die nicht in Dezibel ausgedrückt ist. Eine Zahl von Hörern, ein Testaufbau und eine Streuung fehlen auf der Karte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Belege enden"
+    },
+    {
+      "t": "p",
+      "x": "Alle Werte stammen aus der Auswertung der Autoren. Ein Nachtest durch Dritte liegt nicht vor, und der Prüfsatz MUSDB18-HQ ist ein kleines, häufig verwendetes Set mit 150 Songs. Wer auf Produktionsmaterial mit anderen Instrumenten und anderer Abmischung arbeitet, sollte mit eigenen Aufnahmen nachmessen. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Lizenz ist MIT für Code und Gewichte. Die Encoder-Gewichte stammen aus PupuM2D und stehen ebenfalls unter MIT, eine eigene Lizenzdatei liegt dafür im Repository. Der Bericht selbst steht unter der nicht ausschließlichen arXiv-Lizenz, die Gewichte und der Code sind also freizügiger als das Papier. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Woher die Daten kommen"
+    },
+    {
+      "t": "p",
+      "x": "MUSDB18-HQ ist der Standardprüfsatz der Sparte: 150 Songs mit sauberen Einzelspuren, gemischt aus vielen Stilen. Wer dort vorn liegt, liegt nicht automatisch bei einem Live-Mitschnitt vorn, weil Studioaufnahmen andere Räume, andere Pegel und weniger Übersprechen haben. Die Arbeit nennt das nicht als Grenze, der Prüfsatz bringt sie mit. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Vergleich mit früheren Arbeiten ist das Set trotzdem richtig gewählt, weil fast alle dort messen. Ein Wert von 14,97 Dezibel lässt sich damit einordnen, auch wenn der Vergleich mit kommerziellen Werkzeugen fehlt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was man damit machen kann"
+    },
+    {
+      "t": "p",
+      "x": "Getrennte Spuren sind die Grundlage für Remixe, für Karaoke-Fassungen und für die Vertonung von Beiträgen, in denen nur ein Instrument stören soll. Der Nachhall-Trenner ist der speziellste Teil: Er nimmt eine Gesangsspur und teilt sie in trockenen Gesang und Hall, was beim Nachbau einer Aufnahme hilft. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Weil alles lokal läuft, bleibt das Material auf dem eigenen Rechner. Für Redaktionen, die Musik aus Archiven verwenden, ist das der eigentliche Vorteil gegenüber einem Dienst, der die Datei hochlädt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Karte nicht zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Vergleichstabelle mit anderen offenen Trennnern fehlt auf der Karte. Die Aussage, der Stand der Technik sei erreicht, stützt sich auf die Werte im Bericht, nicht auf eine Gegenüberstellung. Wer die Wahl zwischen Stem Fission und einem älteren Modell treffen will, muss die Zahlen aus beiden Berichten selbst nebeneinanderlegen. [1] [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "Parameter",
+        "Speicher",
+        "Grafikkarte"
+      ],
+      "rows": [
+        [
+          "v1-Large",
+          "1.034 Mio.",
+          "4,1 GB",
+          "7 GB"
+        ],
+        [
+          "v1-Small",
+          "444 Mio.",
+          "1,8 GB",
+          "4 GB"
+        ],
+        [
+          "dereverb-v1-Large",
+          "909 Mio.",
+          "3,6 GB",
+          "7 GB"
+        ]
+      ],
+      "caption": "Angaben der Modellkarte, Speicher bei 16 Bit. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "14,97 Dezibel mittlerer cSDR auf MUSDB18-HQ. [2]",
+        "Standardmodell: 4,1 GB Platte, 7 GB Grafikkartenspeicher. [1]",
+        "MIT für Code und Gewichte, Bericht unter arXiv-Lizenz. [1] [2]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte Stem Fission mit Modellgrößen und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "arXiv: Stem Fission, Source Separation Using Pre-learned Embeddings, 2612.27694",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.27694",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "GitHub: Repository stem-fission",
+      "publisher": "GitHub",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: stem-fission mit Zeitstempeln, Lizenz und Dateiliste",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/facebook/stem-fission",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "lyria-4-song-stem-edits-abnahme-analyse",
+    "happyshrimp-2-0-musikbearbeitung-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
