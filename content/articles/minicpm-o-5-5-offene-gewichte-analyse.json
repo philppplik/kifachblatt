@@ -1,0 +1,189 @@
+{
+  "slug": "minicpm-o-5-5-offene-gewichte-analyse",
+  "lang": "de",
+  "section": "modelle",
+  "type": "analysis",
+  "title": "MiniCPM-o 5.5: offene Gewichte, 72 Gigabyte",
+  "dek": "OpenBMB gibt die Gewichte des 35B-A3B-Modells unter Apache 2.0 frei, in 16 Teilen und mehreren Varianten. Die Prüfwerte bleiben Anbieterangaben.",
+  "published": "2026-12-30T11:25:48+01:00",
+  "modified": "2026-12-30T11:25:48+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MiniCPM-o 5.5",
+    "OpenBMB",
+    "Offene Gewichte",
+    "Apache 2.0"
+  ],
+  "key_takeaways": [
+    "35 Milliarden Parameter, rund drei Milliarden je Token aktiv, Apache 2.0. [1] [2]",
+    "16 Safetensors-Teile mit zusammen rund 72 Gigabyte, dazu GGUF, GPTQ und AWQ. [1] [2]",
+    "Prüfwerte nur vom Anbieter, und zwei Quellen nennen verschiedene Zahlen. [1] [5]"
+  ],
+  "hero": {
+    "alt": "Ein aufgesprungenes Messingschloss steht auf einer Stahlplatte vor korallrotem Grund, der Bügel ist hochgeklappt und wirft einen langen Schatten.",
+    "caption": "Offen und trotzdem schwer: die Gewichte sind frei, der Betrieb bleibt eine Aufgabe.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Seit dem 30. Dezember liegen die Gewichte von MiniCPM-o 5.5 offen auf Hugging Face, ohne Zugangsschranke, unter Apache 2.0. Das Modell hat 35 Milliarden Parameter, davon rund drei Milliarden je Token aktiv, und kommt in 16 Teilen mit zusammen etwa 72 Gigabyte. Werte zu Tempo und Qualität bleiben Anbieterangaben. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was jetzt offen liegt"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository wurde am 28. Dezember um 07:14 UTC angelegt und ist ohne Schranke abrufbar. Die Lizenz ist Apache 2.0, die Hub-Metadaten führen sie im Feld, die Modellkarte nennt sie oben, und eine Lizenzdatei liegt im Repository. Die Gewichte bestehen aus 16 Safetensors-Dateien von je 3,5 bis 5,0 Gigabyte, zusammen rund 72 Gigabyte in BF16. Dazu kommen Beispielmedien, Startskripte und ein Vocoder. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die letzte Änderung stammt vom 30. Dezember, 06:04 UTC, mit dem Vermerk \"add int4\". Neben dem Hauptstapel liegen eigene Repositories für GGUF, GPTQ, AWQ und eine Variante ohne Audio, die nur Bild und Text versteht. Alle sind am 28. und 29. Dezember angelegt worden, also vor der Verkaufsmeldung. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Unterschied zum Start am 23. Dezember"
+    },
+    {
+      "t": "p",
+      "x": "Am 23. Dezember hat OpenBMB das Modell als Echtzeit-API vorgestellt. Unsere beiden Analysen von damals beschreiben genau diesen Zugang: eine Sitzung, in der Audio und Bildströme ankommen und Werkzeugereignisse getrennt laufen ([Was zwischen zwei Bildern fehlt](/minicpm-o-5-5-videoframes-zeitbezug-analyse), [Wann ein Werkzeugaufruf zählt](/minicpm-o-5-5-werkzeuguprufe-abnahme-analyse)). Dass die Gewichte eine Woche später offen liegen, ändert die Einordnung: Das Modell ist nicht mehr nur ein Dienst, sondern lokal betreibbar. [3] [4]"
+    },
+    {
+      "t": "p",
+      "x": "Beide Artikel tragen jetzt einen Nachtrag mit dem Hinweis auf diesen Text. Die technischen Beobachtungen von damals gelten weiter, weil sie das Protokoll beschreiben, nicht den Vertriebsweg."
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell sein soll"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt MiniCPM-o 5.5 das erste native vollduplexfähige omni-modale Agentenmodell. Gemeint ist: Es nimmt Video und Audio laufend an, spricht gleichzeitig, denkt in variabler Länge und führt Werkzeuge aus, ohne die Wahrnehmung zu unterbrechen. Die Karte beschreibt dafür eine Zeitteilung auf einer gemeinsamen Zeitachse, mit der Wahrnehmung, Sprachausgabe, Denken und Werkzeuglauf verschränkt werden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen zwei eigene Rahmen: DuFlex soll festlegen, was das Modell beobachtet, wann es von sich aus spricht und ob eine Ausgabe als Sprache oder als Oberflächenelement erscheint. CPM-o Desktop trennt die schnelle Gesprächsebene von langen Hintergrundaufgaben und bindet dafür fremde Arbeitsagenten an. Beides sind Beschreibungen des Anbieters, keine geprüften Funktionen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Laut IT之家 soll das Modell aus dem laufenden Bild heraus Geräte im Netzwerk und Roboter auslösen. Das ist der Punkt, an dem aus einem Gesprächsmodell ein Steuerungsbaustein wird, und zugleich der Punkt mit dem größten Risiko: Ein Modell, das auf Zuruf Aktoren anspricht, braucht Grenzen, die nicht im Modell liegen. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Anbieter als Werte nennt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte führt drei Prüfungen: 76,6 auf Omni-StreamingEval, 86,4 auf Full-Duplex-Bench v1.5 und 60,0 auf Full-Duplex-Bench v3. Als Vergleichsmodelle stehen dort Doubao-Seed-Realtime-1.0 mit 61,5, GPT-Live-1 mit 80,1 und Gemini 4 Live mit 59,0. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Meldung von IT之家 vom 30. Dezember nennt andere Zahlen für dieselben Prüfungen: 75,1 auf Omni-StreamingEval und 88,3 auf Full-Duplex-Bench v1.5, dazu 37 Punkte auf einem eigenen Werkzeugtest und 87,7 auf τ-Voice. Beide Zahlenreihen stammen aus dem Haus; welche gilt, sagt keine der beiden Quellen. Wer die Werte übernimmt, sollte die Quelle mitnennen. [1] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein dritter Wert betrifft die Größe im Betrieb: Die Karte nennt eine Speicherersparnis von 82 Prozent, von 42,4 auf 7,58 Gibibyte, und eine Entscheidungslatenz im 95. Perzentil von 0,88 statt 2,28 Sekunden. Beides gilt für eine quantisierte Fassung auf einem Gerät, nicht für die 72 Gigabyte in BF16. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was lokal nötig ist"
+    },
+    {
+      "t": "p",
+      "x": "Wer die BF16-Gewichte lädt, braucht Platz für rund 72 Gigabyte plus Zwischenspeicher; das ist nichts für eine einzelne Verbraucherkarte, und der Platz muss schnell angebunden sein, sonst wartet das Modell auf die Daten. Die kleineren Varianten sind der eigentliche Weg für den lokalen Betrieb: GGUF für llama.cpp, GPTQ und AWQ für quantisierte Beschleuniger, dazu die reine Bild-Text-Fassung ohne Audio. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Anleitung zum Start liegt im Repository, geprüft haben wir sie nicht. Für dieses Paket wurde kein Modell ausgeführt; alle Angaben zu Tempo und Speicher stammen aus der Modellkarte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Zeitpunkt des Abrufs nennt die Hub-API 43 gemessene Downloads und 511 Likes. Für einen Stapel dieser Größe ist die Nachfrage noch dünn, was auch heißt: Es gibt wenig Erfahrungsberichte aus dem Betrieb. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Eintrag",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "35 Mrd., rund 3 Mrd. je Token aktiv"
+        ],
+        [
+          "Gewichte",
+          "Apache 2.0, ohne Zugangsschranke"
+        ],
+        [
+          "Teile",
+          "16 Safetensors, rund 72 GB in BF16"
+        ],
+        [
+          "Varianten",
+          "GGUF, GPTQ, AWQ, VL-only-DSpark, int4"
+        ],
+        [
+          "Angelegt",
+          "28. Dezember 2026, 07:14 UTC"
+        ],
+        [
+          "Letzte Änderung",
+          "30. Dezember 2026, 06:04 UTC"
+        ],
+        [
+          "Zugang",
+          "offen, keine Schranke"
+        ]
+      ],
+      "caption": "Werte aus Modellkarte und Hub-API, abgerufen am 30. Dezember 2026. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "35 Milliarden Parameter, rund drei Milliarden je Token aktiv, Apache 2.0. [1] [2]",
+        "16 Safetensors-Teile mit zusammen rund 72 Gigabyte, dazu GGUF, GPTQ und AWQ. [1] [2]",
+        "Prüfwerte nur vom Anbieter, und zwei Quellen nennen verschiedene Zahlen. [1] [5]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte MiniCPM-o 5.5 mit Aufbau, Varianten und Prüfwerten",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: MiniCPM-o 5.5 mit Lizenz, Zeitstempeln und Zugangsstatus",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste MiniCPM-o 5.5",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5/commits/main",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: Varianten von MiniCPM-o 5.5 (GGUF, GPTQ, AWQ, VL-only)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models?author=openbmb&search=MiniCPM-o-5",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "IT之家: Meldung zur offenen Veröffentlichung von MiniCPM-o 5.5",
+      "publisher": "IT之家",
+      "url": "https://www.ithome.com/1/049/823.htm",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "muse-spark-open-offene-gewichte-analyse",
+    "minicpm-o-5-5-werkzeugaufrufe-abnahme-analyse"
+  ]
+}
