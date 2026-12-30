@@ -1,0 +1,187 @@
+{
+  "slug": "llada3-0-air-preview-selbst-entwurf-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "LLaDA3.0-Air-Preview: 125 Milliarden mit eigenem Entwurf",
+  "dek": "Ant veröffentlicht ein Bild-Text-Modell mit 125 Milliarden Parametern, das sich beim Dekodieren selbst entwirft. Die Gewichte stehen unter MIT.",
+  "published": "2026-12-30T16:27:30+01:00",
+  "modified": "2026-12-30T16:27:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0-Air-Preview",
+    "Ant Group",
+    "Bild-Text-Modell",
+    "Block-Diffusion"
+  ],
+  "key_takeaways": [
+    "Blockdiffusion entwirft, autoregressiv prüft, kein zweites Modell nötig. [1]",
+    "233 Gigabyte Download, vier GPUs, ein SGLang-Zweig. [1]",
+    "93,33 auf AIME 2026, 86,11 auf GPQA, alles Anbieterangaben. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Messing-Setzkasten mit Reihen blanker Metallstifte steht vor goldgelbem Grund, die vordere Reihe wirft einen durchgehenden Schatten.",
+    "caption": "Viele Token auf einmal, dann eine Prüfung.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "LLaDA3.0-Air-Preview ist ein Bild-Text-Modell mit 125 Milliarden Parametern, das sich beim Dekodieren selbst entwirft: Ein Blockverfahren schlägt Token parallel vor, ein autoregressiver Durchlauf prüft sie. Das spart einen zweiten Entwurfsmodell. Die Gewichte stehen unter MIT, der Download ist rund 233 Gigabyte groß. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Basis ist Ling-3.2-Air, ein Gemisch aus Experten mit 124 Milliarden Parametern, von denen 5,5 Milliarden je Token aktiv sind. Die Aufmerksamkeit ist hybrid: lineare Aufmerksamkeit und gruppierte Mehrkopf-Aufmerksamkeit im Wechsel. Auf dieser Basis wurde weitertrainiert, und zwar mit zwei Zielen zugleich, dem nächsten Token und der Rekonstruktion maskierter Blöcke. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Drei Bauteile machen das Entwurfsverfahren lauffähig. BiKDA erlaubt einem Token, innerhalb eines Blocks in beide Richtungen zu schauen, ohne die Kausalität über Blockgrenzen zu verletzen. SOLDIFF lernt, welche maskierten Token zuerst aufzudecken sind. Ein Korrekturkopf bewertet spätere Kandidaten anhand früherer Entwürfe neu, ohne einen weiteren Durchlauf durch das Rückgrat. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Dekodieren läuft"
+    },
+    {
+      "t": "p",
+      "x": "Der Ablauf ist in drei Schritte geteilt: paralleles Entwerfen, optionale Korrektur, autoregressive Prüfung. Anders als bei einem separaten Entwurfsmodell braucht es dafür kein zweites Netz; Entwurf und Prüfung teilen sich Rückgrat und Ausgabekopf. Das ist derselbe Gedanke, den Ant schon beim Sprachmodell LLaDA3.0-Live verfolgt hat, hier auf ein Bild-Text-Modell übertragen. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Korrektur greift nur unter Bedingungen: bei einem aktiven Zugriff, einer Temperatur über null und einer Auswahl der 20 besten Kandidaten. Wer gierig dekodiert, überspringt sie. Die Optionen für den Betrieb sind im Stapel dokumentiert: reiner Textbetrieb schaltet den Bildencoder ab, und ein Schalter erlaubt es, statt des Entwurfsverfahrens klassisch autoregressiv oder rein blockbasiert zu rechnen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zum Betrieb nötig ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung ist ungewöhnlich konkret. Gebraucht werden vier GPUs mit BF16 und FlashAttention-3, ein bestimmter Zweig von SGLang und ein Serverstart mit Tensorparallelität über vier Karten und genau einer gleichzeitigen Anfrage. Der Download umfasst rund 233 Gigabyte. Das ist kein Modell für eine einzelne Karte, sondern für einen kleinen Rechnerknoten; der Server läuft mit genau einer gleichzeitigen Anfrage. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Kontext ist mit 262.144 Token angegeben. Standardmäßig liefert der Startbefehl bis zu 73.728 Token. Wer mehr will, schaltet eine vierfache Streckung der Positionseinbettung ein und kommt auf 1.048.576 Token für Eingabe und Ausgabe zusammen. Die Anleitung sagt selbst, dass die Bildgenauigkeit nahe dieser Grenze nicht geprüft ist, und rät, die Speicherkapazität vor langen Prompts zu prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell können soll"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt Werte aus 19 Prüfungen: 93,33 auf AIME 2026, 86,11 auf GPQA Diamond, 79,52 auf LiveCodeBench v6, 73,03 auf Terminal-Bench 2.1, 51,98 auf SWE-bench Pro, 90,82 auf OmniDocBench 1.5 und 75,66 auf MMMU-Pro Vision. Alle Werte sind Angaben des Anbieters, ein Nachtest durch Dritte liegt nicht vor. [1] Die Karte nennt vier Vergleichsmodelle, aber keine Namen in der Textfassung; die Gegenwerte stehen nur im Schaubild. Wer die Zahlen einordnen will, muss das Bild lesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Lizenz und der Name"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter MIT, was Weitergabe und kommerziellen Einsatz erlaubt. Die Karte verweist für das Grundmodell und für den beigelegten Code auf Hinweise zu Rechten Dritter; diese Datei haben wir nicht im Einzelnen geprüft. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Wort Preview im Namen ist ernst zu nehmen. Es gibt keinen technischen Bericht, nur einen Blogbeitrag, und die Karte selbst listet Grenzen: kleine Beschriftungen, Einheiten und Rechnungen in Bildern sind nachzuprüfen, Werkzeugaufrufe brauchen Grenzen und Freigaben, und die Tempoangaben hängen von Arbeitslast, Hardware und Servereinstellungen ab. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo das Modell im Alltag steht"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell dieser Größe lohnt sich nicht für einzelne Anfragen, sondern für Stapel: Dokumente auslesen, Tabellen prüfen, Formulare vergleichen. Genau dafür nennt die Karte einen starken Wert: 90,82 auf OmniDocBench 1.5, einer Prüfung für gescannte Dokumente mit Tabellen und Formeln. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Bildpfad ist im Serverstart eingeschaltet und lässt sich abschalten. Wer nur Text braucht, spart damit den Encoder, nicht die Gewichte. Die 233 Gigabyte bleiben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was an der Veröffentlichung auffällt"
+    },
+    {
+      "t": "p",
+      "x": "Ant veröffentlicht innerhalb von zwei Tagen zwei Modelle mit demselben Namensteil: das Sprachmodell LLaDA3.0-Live von gestern und dieses Bild-Text-Modell. Beide nutzen dasselbe Entwurfsverfahren, beide stehen unter einer freizügigen Lizenz, beide tragen eine Vorschaukennzeichnung im Namen. Das ist eine Linie, kein Zufall. [1] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für Leser ist die Verwechslung naheliegend, deshalb hier die Trennung: Live hört und spricht, Air-Preview liest Bilder und Text und antwortet schriftlich. [3]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Eintrag",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "124,87 Mrd., 5,5 Mrd. je Token aktiv"
+        ],
+        [
+          "Download",
+          "rund 233 GiB in 16 Bit"
+        ],
+        [
+          "Betrieb",
+          "vier GPUs, SGLang-Zweig, eine Anfrage"
+        ],
+        [
+          "Kontext",
+          "262.144 Token, mit Streckung 1.048.576"
+        ],
+        [
+          "Lizenz",
+          "MIT"
+        ],
+        [
+          "Angelegt",
+          "30. Dezember 2026, 08:16 UTC"
+        ]
+      ],
+      "caption": "Werte aus Modellkarte und Hub-API, abgerufen am 30. Dezember 2026. [1] [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Blockdiffusion entwirft, autoregressiv prüft, kein zweites Modell nötig. [1]",
+        "233 Gigabyte Download, vier GPUs, ein SGLang-Zweig. [1]",
+        "93,33 auf AIME 2026, 86,11 auf GPQA, alles Anbieterangaben. [1]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte LLaDA3.0-Air-Preview mit Architektur, Prüfwerten und Betriebsanleitung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: LLaDA3.0-Air-Preview mit Lizenz, Parameterzahl und Zeitstempeln",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/LLaDA3.0-Air-Preview",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste LLaDA3.0-Air-Preview",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/inclusionAI/LLaDA3.0-Air-Preview/commits/main",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face: Modellkarte LLaDA3.0-Live zur Abgrenzung der beiden Modelle",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "llada3-0-live-zwei-modelle-ein-takt-analyse",
+    "ling-3-2-air-analyse",
+    "inferenz-und-kosten-verstehen"
+  ]
+}

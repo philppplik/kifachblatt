@@ -2,6 +2,26 @@
  "schema_version": 1,
  "reviewed": "2026-12-08",
  "sources": {
+   "llada3-0-air-preview-202612-card": {
+    "title": "Hugging Face: Modellkarte LLaDA3.0-Air-Preview mit Architektur, Prüfwerten und Betriebsanleitung",
+    "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+    "accessed": "2026-12-30"
+   },
+   "llada3-0-air-preview-202612-api": {
+    "title": "Hugging Face API: LLaDA3.0-Air-Preview mit Lizenz und Parameterzahl",
+    "url": "https://huggingface.co/api/models/inclusionAI/LLaDA3.0-Air-Preview",
+    "accessed": "2026-12-30"
+   },
+   "llada3-0-air-preview-202612-commits": {
+    "title": "Hugging Face API: Versionsliste LLaDA3.0-Air-Preview",
+    "url": "https://huggingface.co/api/models/inclusionAI/LLaDA3.0-Air-Preview/commits/main",
+    "accessed": "2026-12-30"
+   },
+   "llada3-0-air-preview-202612-live": {
+    "title": "Hugging Face: Modellkarte LLaDA3.0-Live zur Abgrenzung",
+    "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+    "accessed": "2026-12-30"
+   },
    "stem-fission-202612-card": {
     "title": "Hugging Face: Modellkarte Stem Fission mit Modellgrößen und Lizenz",
     "url": "https://huggingface.co/facebook/stem-fission",
@@ -24033,6 +24053,106 @@
      "label": "Werte",
      "value": "14,97 dB cSDR auf MUSDB18-HQ",
      "source": "stem-fission-202612-arxiv"
+    }
+   ]
+  },
+  {
+   "slug": "llada3-0-air-preview",
+   "name": "LLaDA3.0-Air-Preview",
+   "initials": "LA",
+   "seo_title": "LLaDA3.0-Air-Preview: 125 Milliarden mit eigenem Entwurf",
+   "summary": "LLaDA3.0-Air-Preview ist ein Bild-Text-Modell von Ant Groups Inclusion AI mit 125 Milliarden Parametern, von denen 5,5 Milliarden je Token aktiv sind. Es entwirft Token per Blockdiffusion und prüft sie in einem autoregressiven Durchlauf, ohne zweites Entwurfsmodell. Die Gewichte stehen unter MIT, der Download ist rund 233 Gigabyte groß.",
+   "detail": "Basis ist Ling-3.2-Air mit 124 Milliarden Parametern und hybrider Aufmerksamkeit aus linearer Aufmerksamkeit und gruppierter Mehrkopf-Aufmerksamkeit. Weitertrainiert wurde mit zwei Zielen zugleich, dem nächsten Token und der Rekonstruktion maskierter Blöcke. BiKDA erlaubt Sicht in beide Richtungen innerhalb eines Blocks, SOLDIFF lernt die Reihenfolge der Aufdeckung, ein Korrekturkopf bewertet Kandidaten ohne weiteren Durchlauf durch das Rückgrat.",
+   "access": "Der Betrieb braucht vier GPUs mit BF16 und FlashAttention-3, einen eigenen Zweig von SGLang und einen Serverstart mit Tensorparallelität über vier Karten und einer gleichzeitigen Anfrage. Der Download umfasst rund 233 Gigabyte. Der Kontext liegt bei 262.144 Token, mit vierfacher Streckung der Positionseinbettung bei 1.048.576 Token für Eingabe und Ausgabe zusammen. Für dieses Porträt wurde kein Modell ausgeführt.",
+   "license": "Die Gewichte stehen unter MIT. Die Karte verweist für das Grundmodell und den beigelegten Code auf Hinweise zu Rechten Dritter.",
+   "limits": "Alle Prüfwerte sind Anbieterangaben aus 19 Prüfungen, ein Nachtest durch Dritte fehlt. Die Karte sagt selbst, dass die Einstellungen zwischen den Vergleichsmodellen abweichen und dass Tempo und Qualität getrennt gemessen wurden. Bildgenauigkeit nahe einer Million Token ist nicht geprüft.",
+   "rich_model": {
+    "api": "inclusionAI/LLaDA3.0-Air-Preview (Gewichte)",
+    "headline": "Ein großes Modell, das sich selbst entwirft",
+    "answer": "LLaDA3.0-Air-Preview ist ein Bild-Text-Modell von Ant Groups Inclusion AI mit 125 Milliarden Parametern, von denen 5,5 Milliarden je Token aktiv sind. Es entwirft Token per Blockdiffusion und prüft sie in einem autoregressiven Durchlauf, ohne zweites Entwurfsmodell. Die Gewichte stehen unter MIT, der Download ist rund 233 Gigabyte groß.",
+    "technical": "Basis ist Ling-3.2-Air mit 124 Milliarden Parametern und hybrider Aufmerksamkeit aus linearer Aufmerksamkeit und gruppierter Mehrkopf-Aufmerksamkeit. Weitertrainiert wurde mit zwei Zielen zugleich, dem nächsten Token und der Rekonstruktion maskierter Blöcke. BiKDA erlaubt Sicht in beide Richtungen innerhalb eines Blocks, SOLDIFF lernt die Reihenfolge der Aufdeckung, ein Korrekturkopf bewertet Kandidaten ohne weiteren Durchlauf durch das Rückgrat.",
+    "practical": "Der Betrieb braucht vier GPUs mit BF16 und FlashAttention-3, einen eigenen Zweig von SGLang und einen Serverstart mit Tensorparallelität über vier Karten und einer gleichzeitigen Anfrage. Der Download umfasst rund 233 Gigabyte. Der Kontext liegt bei 262.144 Token, mit vierfacher Streckung der Positionseinbettung bei 1.048.576 Token für Eingabe und Ausgabe zusammen. Für dieses Porträt wurde kein Modell ausgeführt.",
+    "input": "Bilder und Text",
+    "output": "Text",
+    "context": "262.144 Token, mit Streckung 1.048.576",
+    "pricing_note": "Kein gehosteter Dienst mit Preis belegt; die Gewichte sind frei abrufbar, der Betrieb braucht vier GPUs.",
+    "sections": [
+     [
+      "Wie ist das Modell aufgebaut?",
+      "Basis ist Ling-3.2-Air mit 124 Milliarden Parametern und hybrider Aufmerksamkeit aus linearer Aufmerksamkeit und gruppierter Mehrkopf-Aufmerksamkeit. Weitertrainiert wurde mit zwei Zielen zugleich, dem nächsten Token und der Rekonstruktion maskierter Blöcke. BiKDA erlaubt Sicht in beide Richtungen innerhalb eines Blocks, SOLDIFF lernt die Reihenfolge der Aufdeckung, ein Korrekturkopf bewertet Kandidaten ohne weiteren Durchlauf durch das Rückgrat."
+     ],
+     [
+      "Wie betreibt man es?",
+      "Der Betrieb braucht vier GPUs mit BF16 und FlashAttention-3, einen eigenen Zweig von SGLang und einen Serverstart mit Tensorparallelität über vier Karten und einer gleichzeitigen Anfrage. Der Download umfasst rund 233 Gigabyte. Der Kontext liegt bei 262.144 Token, mit vierfacher Streckung der Positionseinbettung bei 1.048.576 Token für Eingabe und Ausgabe zusammen. Für dieses Porträt wurde kein Modell ausgeführt."
+     ],
+     [
+      "Welche Lizenz gilt?",
+      "Die Gewichte stehen unter MIT. Die Karte verweist für das Grundmodell und den beigelegten Code auf Hinweise zu Rechten Dritter."
+     ],
+     [
+      "Wie belastbar sind die Prüfwerte?",
+      "Alle Prüfwerte sind Anbieterangaben aus 19 Prüfungen, ein Nachtest durch Dritte fehlt. Die Karte sagt selbst, dass die Einstellungen zwischen den Vergleichsmodellen abweichen und dass Tempo und Qualität getrennt gemessen wurden. Bildgenauigkeit nahe einer Million Token ist nicht geprüft."
+     ]
+    ],
+    "faq": [
+     [
+      "Ist das dasselbe wie LLaDA3.0-Live?",
+      "Nein. Live ist ein Sprachmodell, das hört und spricht. Air-Preview liest Bilder und Text und antwortet schriftlich; gemeinsam ist beiden nur das Entwurfsverfahren."
+     ],
+     [
+      "Welche Lizenz gilt?",
+      "MIT für die Gewichte; für Grundmodell und beigelegten Code verweist die Karte auf Hinweise zu Rechten Dritter."
+     ],
+     [
+      "Was braucht der Betrieb?",
+      "Vier GPUs mit BF16, einen bestimmten SGLang-Zweig und rund 233 Gigabyte Speicher für die Gewichte."
+     ]
+    ],
+    "name": "LLaDA3.0-Air-Preview",
+    "date": "2026-12-30",
+    "checked": "2026-12-30",
+    "source": "llada3-0-air-preview-202612-card",
+    "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+   },
+   "company": "inclusionai",
+   "published": "2026-12-30",
+   "checked": "2026-12-30",
+   "sources": [
+    "llada3-0-air-preview-202612-card",
+    "llada3-0-air-preview-202612-api",
+    "llada3-0-air-preview-202612-commits",
+    "llada3-0-air-preview-202612-live"
+   ],
+   "facts": [
+    {
+     "label": "Parameter",
+     "value": "124,87 Mrd., 5,5 Mrd. je Token aktiv",
+     "source": "llada3-0-air-preview-202612-api"
+    },
+    {
+     "label": "Download",
+     "value": "rund 233 GiB in 16 Bit",
+     "source": "llada3-0-air-preview-202612-api"
+    },
+    {
+     "label": "Betrieb",
+     "value": "vier GPUs, SGLang-Zweig, eine Anfrage",
+     "source": "llada3-0-air-preview-202612-card"
+    },
+    {
+     "label": "Kontext",
+     "value": "262.144 Token, mit Streckung 1.048.576",
+     "source": "llada3-0-air-preview-202612-card"
+    },
+    {
+     "label": "Lizenz",
+     "value": "MIT",
+     "source": "llada3-0-air-preview-202612-api"
+    },
+    {
+     "label": "Angelegt",
+     "value": "30. Dezember 2026, 08:16 UTC",
+     "source": "llada3-0-air-preview-202612-api"
     }
    ]
   }
