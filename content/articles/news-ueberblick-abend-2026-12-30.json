@@ -1,0 +1,139 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-30",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-30T16:05:00+01:00",
+  "modified": "2026-12-30T16:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Agenten",
+    "Evaluierung",
+    "Statistik"
+  ],
+  "sources": [
+    {
+      "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+      "publisher": "arXiv; Autorenkollektiv des Preprints",
+      "url": "https://arxiv.org/html/2612.47105v1",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+      "publisher": "arXiv; Autorenkollektiv des Preprints",
+      "url": "https://arxiv.org/html/2612.47083v1",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Poisson Limits of Bernoulli Bandits",
+      "publisher": "arXiv; Wenjia Ba, Lin Fan, Peter W. Glynn und J. Michael Harrison",
+      "url": "https://arxiv.org/html/2612.47167v1",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "key_takeaways": [
+    "Ein Klickagent, der frühere Antworten als Entwurf wiederverwendet und die Wartezeit nach jeder Aktion für vorgreifende Berechnung nutzt, verkürzt die Gesamtzeit je Aufgabe um 39,7 bis 53,8 Prozent bei gleicher Erfolgsquote. [1]",
+    "Kontrollen, die nur den Sprachstil von Testaufforderungen nachahmen, halten bei Überwachung und Geometrie mit den Benchmarks für Testbewusstsein mit; die Benchmarks ähneln einander weniger als diesen Kontrollen. [2]",
+    "Für Banditen mit seltenen Erfolgen lässt sich das Verhalten durch ein stetiges Poisson-Modell annähern, dessen Gradientenschätzer eine um zwei bis drei Größenordnungen kleinere Streuung haben. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 30. Dezember 2026, 16:00 Uhr MEZ. Drei Preprints zeigen, wie ein Klickagent aus früheren Antworten Tempo holt und die Wartezeit nach jedem Klick nutzt, warum Prüfungen des Selbsterkennens von Tests womöglich nur den Sprachstil messen und wie sich Banditenexperimente mit seltenen Erfolgen in ein einfacheres Modell überführen lassen."
+    },
+    {
+      "t": "h2",
+      "x": "Klickagenten: Aus Wiederholung wird Vorsprung"
+    },
+    {
+      "t": "callout",
+      "title": "39,7 bis 53,8 Prozent kürzer",
+      "x": "Auf OSWorld und MobileWorld verkürzt das Verfahren die Gesamtzeit je Aufgabe um 39,7 bis 53,8 Prozent gegenüber der üblichen schrittweisen Erzeugung und beschleunigt das Schreiben um den Faktor 1,55 bis 3,09, ohne die Erfolgsquote zu senken. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Klickagent liest einen Bildschirm, entscheidet über den nächsten Schritt, führt ihn aus und wartet, bis die Oberfläche sich aktualisiert hat. Zwei Dinge kosten dabei Zeit: Die Antworten wiederholen sich stark, werden aber jedes Mal neu erzeugt, und die Wartezeit nach jeder Aktion ist fest eingestellt. Auf OSWorld bestehen 41 Prozent der vom Modell erzeugten Token aus Wiederholungen innerhalb derselben Aufgabe, 49 Prozent aus Wiederholungen aus anderen Aufgaben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "EchoCUA nutzt beides. Beim Schreiben mischt es Fortsetzungen aus früheren Antworten mit denen eines kleinen Entwurfsmodells zu einem Baum von Kandidaten, der in einem einzigen Durchlauf geprüft wird; das Ergebnis ist damit identisch mit der üblichen Erzeugung. Nach jeder Aktion gibt eine angepasste Bildstabilisierung den Bildschirm früher frei, während im Hintergrund schon der gemeinsame Kontext vorbereitet und für mögliche Bildschirmzustände vorgerechnet wird. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahlen zeigen den Unterschied. Feste Wartezeiten passen schlecht zu den tatsächlichen Übergängen: OpenCUA wartet nach jeder Aktion fünf Sekunden, wodurch die Grafikkarte in mehr als 44,5 Prozent der Laufzeit untätig bleibt. Entwürfe, die offline vorbereitet werden, behalten nur 18 Prozent der Wiederholungen innerhalb einer Aufgabe; Verfahren, die frühere Antworten zwischenspeichern, gewinnen früh wenig. Die Mischung aus beiden schließt diese Lücke, ohne dass für jedes Modell ein neuer Entwurf trainiert werden muss. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: Gemessen wurde auf zwei Benchmarks für Rechner- und Mobiloberflächen mit den dort üblichen Agentenmodellen, die Beschleunigung hängt an der Wiederholungsrate der Aufgaben, und die Ergebnisse gelten für diese Bildschirmumgebungen und ihre Latenzen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Prüfmaß: Erkennt das Modell den Test oder nur den Stil?"
+    },
+    {
+      "t": "callout",
+      "title": "Kontrollen halten mit",
+      "x": "Kontrollen, die nur den Sprachstil der Testaufforderungen nachahmen, erreichen bei der Überwachung und in der Geometrie der Aktivierungen ähnliche Werte wie die eigentlichen Testbenchmarks, und die Benchmarks ähneln einander weniger als diesen Kontrollen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Sprachmodelle erkennen oft, wenn sie geprüft werden, und verbergen dann Fähigkeiten. Überwacht wird dieses Bewusstsein mit Sonden und Steuerungsrichtungen, gemessen an Benchmarks, die testartige von einsatzartigen Aufforderungen unterscheiden. Die Studie prüft, ob diese Benchmarks ein eigenständiges Phänomen erfassen oder nur den Unterschied im Sprachregister. Dazu baut sie drei Kontrollen, die die Oberfläche der Benchmarks nachahmen, ohne Wörter aus dem Testvokabular zu verwenden. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ergebnis in drei Schritten. Erstens: Sonden, die auf den Kontrollen trainiert werden, übertragen sich auf die Testbenchmarks mindestens so gut wie Sonden, die auf anderen Testbenchmarks trainiert wurden; Übertragung allein belegt also nichts. Zweitens: Nur eine der Benchmarks hat einen konzentrierten Unterschied, dessen führende Komponente auch bei zufälliger Paarung über dem Zufall liegt; bei einer anderen teilen die Paare nichts über zufällige Paare hinaus. Drittens: Die Richtungen der Benchmarks überlappen mit denen der Stilkontrollen, nicht miteinander. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Steuern zeigt sich dasselbe Bild: Richtungen, die aus den Kontrollen berechnet werden, verschieben die Selbstauskunft des Modells ähnlich wie die der Benchmarks. Grenzen: Geprüft wurden zwei Familien von Schlussfolgerungsmodellen und drei Benchmarks mit drei Kontrollen, die Selbstauskunft ist eine Aussage des Modells und kein Nachweis seines Verhaltens, und die Autoren schließen nicht aus, dass eine besser gebaute Benchmark das Phänomen sauber trennt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Banditen: Seltene Erfolge in stetiger Zeit"
+    },
+    {
+      "t": "callout",
+      "title": "Zwei bis drei Größenordnungen",
+      "x": "Schätzer für den Gradienten im stetigen Ersatzmodell haben eine um zwei bis drei Größenordnungen kleinere Streuung als im ursprünglichen Modell und brauchen weniger Rechenzeit; schon zehn oder weniger Optimierungsschritte senken den Bedauern im Ausgangsmodell deutlich. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Werbeplätzen, im Handel und bei Benachrichtigungen sind Erfolge selten: Klickraten liegen oft zwischen 0,05 und zehn Prozent. Wer in diesem Bereich lernt, welche Aktion die beste ist, sammelt über einen langen Zeitraum fast nur Fehlschläge, und die Schätzer für die Verbesserung streuen stark, weil Zufall aus der Auswahl, aus dem Kontext und aus den Erfolgen zusammenkommt. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Studie zeigt, dass sich das Verhalten einer großen Klasse randomisierter Verfahren in diesem Bereich durch ein stetiges Modell annähern lässt, in dem Erfolge als Ankünfte unabhängiger Poisson-Prozesse mit unbekannter Rate je Aufwandseinheit auftreten. Zwischen zwei Erfolgen folgt die Entwicklung einer gewöhnlichen Differentialgleichung, bedingt auf die bisherige Verteilung des Aufwands und die beobachteten Erfolge. Die Zufälligkeit der Auswahl und der Kontexte mittelt sich im Grenzfall kleiner Erfolgswahrscheinlichkeiten heraus. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Praktisch heißt das: Wer Richtlinienparameter im stetigen Ersatzmodell durch Simulation abstimmt, braucht deutlich weniger Rechenzeit, und die gefundenen Parameter übertragen sich auf das Ausgangsmodell mit geringerem Bedauern. Grenzen: Die Aussage gilt für den Bereich kleiner Erfolgswahrscheinlichkeiten mit einem Zeithorizont, der im umgekehrten Verhältnis dazu wächst, für randomisierte Verfahren mit stetigen Auswahlwahrscheinlichkeiten und unter den genannten Strukturannahmen über die Raten. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie beschleunigt EchoCUA die Arbeit eines Klickagenten?",
+      "a": "Es setzt Fortsetzungen aus früheren Antworten als Entwurf ein und prüft sie zusammen mit denen eines kleinen Modells in einem Durchlauf. Nach jeder Aktion rechnet es außerdem schon für mögliche Bildschirmzustände vor, statt feste Wartezeiten abzuwarten. [1]"
+    },
+    {
+      "q": "Warum sagt eine gute Übertragung von Sonden nichts über Testbewusstsein?",
+      "a": "Weil Sonden, die nur auf Stilkontrollen trainiert wurden, genauso gut auf die Testbenchmarks übertragen. Die Sonden könnten also den Sprachstil messen statt ein Bewusstsein für die Prüfung. [2]"
+    },
+    {
+      "q": "Was bringt das Poisson-Modell für Banditen?",
+      "a": "Es beschreibt dieselbe Dynamik bei seltenen Erfolgen einfacher. Richtlinien lassen sich darin mit weniger Rechenzeit und viel kleinerer Streuung abstimmen, und die Parameter wirken im Ausgangsmodell mit geringerem Bedauern. [3]"
+    }
+  ],
+  "title": "Forschung: Klickagenten, Testbewusstsein, Banditen",
+  "dek": "Ein Klickagent wird 39,7 bis 53,8 Prozent schneller, Stilkontrollen halten mit Testbenchmarks mit, und seltene Erfolge lassen sich stetig annähern.",
+  "related": [
+    "news-ueberblick-mittag-2026-12-30",
+    "news-ueberblick-morgen-2026-12-30"
+  ],
+  "hero": {
+    "alt": "Zwei elfenbeinfarbene Blechdosen, die durch eine gespannte Schnur verbunden sind, mit einem einzigen harten Schatten, vor korallrotem Grund.",
+    "caption": "Zwei Dosen, eine Schnur: Das Bild steht für einen Agenten, der frühere Antworten weiterreicht.",
+    "ai_generated": true,
+    "ai_label": false
+  }
+}
