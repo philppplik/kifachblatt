@@ -1,0 +1,193 @@
+{
+  "slug": "marlin-zwei-fakten-ein-speicherplatz-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Marlin: zwei Fakten, ein Speicherplatz",
+  "dek": "Eine parameterfreie Speichererweiterung hebt geschleifte Modelle bei ungesehenen Zweischritt-Ketten von null auf mehr als 95 Prozent.",
+  "published": "2026-12-30T07:14:19+01:00",
+  "modified": "2026-12-30T07:14:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Marlin",
+    "Looped Models",
+    "KV-Speicher",
+    "Sprachmodell"
+  ],
+  "key_takeaways": [
+    "Zwei Phasen statt einer Schleife: erst Brücke vorhersagen, dann Platz hinter dem Startzeichen füllen. [5]",
+    "Null auf 95,5 bis 99,6 Prozent bei ungesehenen Zweischritt-Ketten. [4]",
+    "Rohe verborgene Zustände und DiscoLoop bleiben unter vier Prozent. [5]"
+  ],
+  "hero": {
+    "alt": "Ein Messing-Karteikasten steht vor goldgelbem Grund, eine leere Elfenbeinkarte ragt heraus, dahinter reihen sich leere Karten wie eine Spur.",
+    "caption": "Der Zwischenschritt bekommt einen eigenen Platz im Speicher.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Ein offenes Modell kann zwei Fakten einzeln kennen und trotzdem nicht verbinden: Frage nach dem Wohnort des Schwagers, und die Schleifen im Netz laufen ins Leere. Marlin schreibt den Zwischenschritt in eigene Speicherplätze und hebt die Trefferquote auf 95,5 bis 99,6 Prozent, ohne einen einzigen Parameter zu ergänzen. [4] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Problem mit den Schleifen"
+    },
+    {
+      "t": "p",
+      "x": "Ein geschleiftes Sprachmodell führt dieselben Blöcke mehrfach aus und hofft, dass die zusätzlichen Durchläufe zwei Fakten verknüpfen. Der Bericht von Konstantinos und Gregory Sarantinos prüft das an offenen Modellen wie Ouro und Huginn und findet: Die Schleifen helfen beim Erinnern einzelner Fakten, die Verknüpfung bleibt flach. Auf ungesehenen Zweischritt-Ketten fällt die Trefferquote auf null, selbst wenn eine Sonde das Zwischenfaktum im verborgenen Zustand noch findet. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Ursachen nennt die Arbeit. Erstens passt der Zustand, der eine Schleife verlässt, zur Ausgabeebene des Modells und nicht zur Eingabeebene, aus der die frühen Schichten ein Subjekt nachschlagen. Zweitens braucht der zweite Schritt einen Eintrag im Zwischenspeicher, auf den die späteren Prompt-Token achten können; das Überschreiben des letzten Zustands schreibt keinen solchen Eintrag. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Phasen"
+    },
+    {
+      "t": "p",
+      "x": "Marlin teilt die Schleifen in zwei Abschnitte und bleibt dabei im Budget des Modells. In der ersten Phase laufen die ersten Schleifen über den Prompt und sagen das Brückentoken vorher, im Beispiel Bob. Die zweite Phase legt dieses Token als Speicherplatz hinter das Startzeichen, sodass jeder Prompt-Token darauf zugreifen kann. Bei vier Schleifen sind das zwei und zwei, die Antwort Paris entsteht ohne Zwischenschritt im Text. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Technisch sind die Plätze Einträge in dem Zwischenspeicher, den jede Schleife ohnehin führt; Marlin schreibt sie einmal und liest sie in allen späteren Schleifen mit. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Der Speicherplatz ist kein neuer Parameter, sondern eine Mischung aus vorhandenen Einträgen der Eingabetabelle. Die Projektion nimmt die stärksten k Kandidaten, gewichtet sie nach ihrer Wahrscheinlichkeit und skaliert das Ergebnis auf die mittlere Zeilennorm der Tabelle. Damit landet der Vektor dort, wo die frühen Schichten ihn erwarten. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Projektion trägt"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit trennt zwei Fragen, die leicht zusammenfallen. Mit Brückenmarken reicht ein hartes Argmax ohne Gradienten, weil die Präfixplätze und die Ausgabeprojektion das Nachschlagen übernehmen. Ohne Marken braucht es den Gradienten durch die Projektion, sonst findet das Modell die Brücke nicht. Das zeigt die Auswertung auf Ouro-1.4B mit und ohne Prompt-Ausfall. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein einzelner fester Platz reicht für Ketten, die sich wiederholen: Nach dem Überschreiben eines Platzes läuft das Modell 100 exakte Schritte einer gelernten Übergangsfolge, bei konstanter Prompt-Länge. Für unbekannte Beziehungen aus Wikipedia trägt die Mischung mehr als der Grundzustand, bei maskierten Brückentauschen auch gegen die Vergleichsmethode DiscoLoop; bei unmaskierten Tauschaufgaben liegt DiscoLoop vorn. Das räumt der Bericht selbst ein. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das bringt"
+    },
+    {
+      "t": "p",
+      "x": "Auf vier offenen geschleiften Modellen hebt kurzes Nachtrainieren die Trefferquote bei ungesehenen Zweischritt-Ketten von null auf 95,5 bis 99,6 Prozent, mit passenden Tauschaktionen und geringem Durchsickern der Brücke. Rohe verborgene Zustände an derselben Stelle und die Vergleichsmethode DiscoLoop bleiben unter vier Prozent. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Geprüft wurde auf Ouro-1.4B und Ouro-2.6B, auf Huginn-3.5B mit LoRA und voll nachtrainiert sowie auf Dory1.0-4B. Das Nachtrainieren ist kurz, das Grundmodell bleibt sonst unverändert. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Kurze Prompts dekodieren laut Bericht etwa doppelt so schnell wie eine minimale Kette aus Zwischenschritten. Das ist der eigentliche Gewinn: Wer den Zwischenschritt in den Speicher schreibt statt in den Text, spart die Token, die eine Gedankenkette sonst kostet. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo es endet"
+    },
+    {
+      "t": "p",
+      "x": "Die Grenzen stehen im Bericht. Feste Plätze sättigen auf GSM8K und CRUXEval, dort bringt die zweite Phase nichts mehr. Bei 60 griechischen Ketten mit wenig Daten überanpasst die zweite Phase. Und der Vergleich mit der Kette gilt für kurze Prompts, nicht für lange Aufgaben. [4] Für Aufgaben mit langen Ableitungen bleibt offen, ob die Platzierung dort trägt; der Bericht führt das selbst als offenen Punkt. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Download liegt"
+    },
+    {
+      "t": "p",
+      "x": "Der Stapel auf Hugging Face ist nicht das Modell aus der Arbeit, sondern eine Anwendung der Methode: Marlin-4B ist ein Nachtraining von Qwen3.5-4B, einem dichten Modell ohne Schleifen, mit höchstens 512 Plätzen und ohne zusätzliche Parameter. Die Gewichte stehen unter Apache 2.0, das Modell wurde am 29. Dezember angelegt und hat bisher keine gemessenen Downloads. Die Zahlen der Arbeit zu geschleiften Modellen lassen sich damit nicht auf diesen Stapel übertragen. [1] [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Bauteil",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Grundmodelle",
+          "Ouro-1.4B und 2.6B, Huginn-3.5B, Dory1.0-4B"
+        ],
+        [
+          "Zusatzparameter",
+          "keine"
+        ],
+        [
+          "Projektion",
+          "Top-k über die Eingabetabelle, Norm angeglichen"
+        ],
+        [
+          "Platzierung",
+          "hinter dem Startzeichen"
+        ],
+        [
+          "Vorher",
+          "0 Prozent auf ungesehenen Zweischritt-Ketten"
+        ],
+        [
+          "Nachher",
+          "95,5 bis 99,6 Prozent"
+        ],
+        [
+          "Vergleichsmethode",
+          "DiscoLoop unter 4 Prozent"
+        ],
+        [
+          "Grenze",
+          "GSM8K und CRUXEval sättigen"
+        ]
+      ],
+      "caption": "Werte aus Bericht und Abstract, abgerufen am 30. Dezember 2026. [4] [5]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Zwei Phasen statt einer Schleife: erst Brücke vorhersagen, dann Platz hinter dem Startzeichen füllen. [5]",
+        "Null auf 95,5 bis 99,6 Prozent bei ungesehenen Zweischritt-Ketten. [4]",
+        "Rohe verborgene Zustände und DiscoLoop bleiben unter vier Prozent. [5]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte Marlin-4B mit Prüftabelle, Laufzeiten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: Marlin-4B mit Zeitstempeln, Grundmodell und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/SimeronAI/Marlin-4B",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste Marlin-4B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/SimeronAI/Marlin-4B/commits/main",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "arXiv: Marlin, Recurrent KV Memory for Looped Language Models, 2612.39723",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.39723",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "arXiv: Volltext des Berichts 2612.39723v2",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.39723v2",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "neo-omni-encoderfrei-ein-backbone-analyse",
+    "langkontext-kuerzung-beleg-erhalt-analyse",
+    "inferenz-und-kosten-verstehen"
+  ]
+}

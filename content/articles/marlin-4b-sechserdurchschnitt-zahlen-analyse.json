@@ -1,0 +1,196 @@
+{
+  "slug": "marlin-4b-sechserdurchschnitt-zahlen-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Marlin-4B: 66 Prozent auf 2,6 Gigabyte",
+  "dek": "Der Stapel erreicht 66,0 Prozent im Sechserdurchschnitt bei 2,6 Gigabyte, liegt bei der Genauigkeit aber hinter größeren Modellen.",
+  "published": "2026-12-30T07:14:19+01:00",
+  "modified": "2026-12-30T07:14:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Marlin-4B",
+    "Qwen3.5-4B",
+    "Benchmark-Methodik",
+    "Quantisierung"
+  ],
+  "key_takeaways": [
+    "66,0 Prozent im Mittel, bei der Genauigkeit hinter Gemma 4 12B mit 78,0. [1]",
+    "2,6 Gigabyte gegen 7,5 bei Gemma 4 12B, alle Zeilen in vier Bit. [1]",
+    "Tempoangaben teils geschätzt, nicht gemessen. [1]"
+  ],
+  "hero": {
+    "alt": "Ein offenes Taschenuhrwerk aus Messing schwebt zerlegt vor blauem Grund, Zahnräder und Federn in Reihen.",
+    "caption": "Zerlegt hält das Werk besser stand als in einem Stück.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Marlin-4B verspricht 66,0 Prozent im Mittel über sechs Prüfungen bei 2,6 Gigabyte Gewicht der Vier-Bit-Datei. Die Vergleichstabelle stammt vom Anbieter selbst, ein Teil der Geschwindigkeitswerte ist gerechnet statt gemessen. Die Zahlen der zugrunde liegenden Arbeit betreffen andere Modelle als diesen Stapel. [1] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Sechserdurchschnitt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt sechs Prüfungen: 54,0 Prozent auf GPQA Diamond, 71,8 auf MATH-500, 86,6 auf HumanEval, 77,8 auf MBPP, 78,4 auf IFEval und 27,4 auf LiveCodeBench v6. Das Mittel liegt bei 66,0 Prozent. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In derselben Tabelle stehen die Vergleichsmodelle: Gemma 4 12B mit 78,0 Prozent bei 7,5 Gigabyte, Qwen3.5-9B mit 68,8 bei 5,3, Devstral 2 24B mit 65,1 bei 14,3 und das Grundmodell Qwen3.5-4B mit 63,4 Prozent. Marlin liegt damit bei der Größe vorn und bei der Genauigkeit nicht. Der Satz von der Spitze der Klasse bezieht sich auf das Verhältnis von Speicher zu Ergebnis, nicht auf das Ergebnis. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Betriebsarten"
+    },
+    {
+      "t": "p",
+      "x": "Ohne die eigenen Speicherplätze, also mit gewöhnlicher Dekodierung, kommt der Stapel auf 64,8 Prozent im Mittel und 79,7 auf IFEval. Mit acht Kandidaten je Platz steigt das Mittel auf 66,0 Prozent, und HumanEval springt von 84,2 auf 86,6. Der Unterschied zwischen den beiden Zeilen ist der eigentliche Beitrag der Methode, nicht die Platzierung in der Tabelle. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Kurze Antworten als Ziel"
+    },
+    {
+      "t": "p",
+      "x": "Der Name der Bauart ist Programm: Das Modell soll ohne sichtbare Denkspur antworten. Die Karte nennt im Mittel 149,5 sichtbare Token je Frage gegen 770,5 bei Qwen3.5-9B; auf GPQA sind es 5,0 Token und auf MATH-500 8,4, gegen 1.656,5 und 979,9 beim größeren Vergleichsmodell. Der Preis steht in derselben Tabelle: MATH-500 liegt bei 71,8 Prozent gegen 78,4 bei Qwen3.5-9B. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen und was gerechnet ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Spalte mit den Sekunden je Frage ist als Schätzung gekennzeichnet: gerechnet bei 100 Gigabyte je Sekunde Bandbreite, nicht am Gerät gemessen. Echte Messungen stehen daneben: auf einem Apple M4 Max mit llama.cpp und der Vier-Bit-Datei 114,9 Token je Sekunde, mit der kleineren Dreibit-Datei 106,2. Auf einer H100 liegen die Latenzen je Prüfung zwischen 1,30 und 7,39 Sekunden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vergleich mit Qwen3.5-9B stützt sich auf 11,2 gegen 40,8 Sekunden, und beide Werte stammen aus derselben Schätzung. Die Aussage, das Modell sei 3,6-mal schneller, ist damit eine Rechnung über Bandbreite, keine Messung auf gleicher Hardware. Die einzelnen Läufe auf dem M4 Max sind dagegen gemessen, dort steht zum Beispiel 1,02 gegen 7,65 Sekunden für einen Git-Rückzug. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Prüfaufbau"
+    },
+    {
+      "t": "p",
+      "x": "Alle Werte kommen aus einem eigenen Harness: gieriges Dekodieren bei Temperatur null, höchstens 2.048 Token, abgeschaltete Denkspur bei den Vergleichsmodellen, 512 Plätze bei Marlin. Die Stichproben sind 198 Fragen für GPQA, 500 für MATH-500, 164 für HumanEval, 257 für MBPP, 541 für IFEval und 175 für LiveCodeBench v6. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Zeile ist ungleich behandelt, und die Karte sagt es: Beim Grundmodell Qwen3.5-4B wird für GPQA ein Lauf mit 4.096 Token zitiert, der 56,1 Prozent erreicht, während Marlin bei 54,0 bleibt. Bei den Gemma-Modellen wird die Kästchenprüfung nachgerechnet, weil sie das Format überwiegend weglassen. Beides ist transparent ausgewiesen, macht den Vergleich aber nicht symmetrisch. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Stapel ist"
+    },
+    {
+      "t": "p",
+      "x": "Marlin-4B ist ein Nachtraining von Qwen3.5-4B mit 32 Schichten, 248.320 Einträgen im Wortschatz und 262.144 Token Kontext, ohne zusätzliche Parameter. Die Gewichte stehen unter Apache 2.0, was Weitergabe und kommerziellen Einsatz erlaubt, solange die Namensnennung bleibt. Daneben liegen Marlin-9B und Marlin-4B-Dory; die Dory-Variante trägt eine andere Lizenz. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Stapel wurde am 29. Dezember angelegt, die Karte am Abend desselben Tages zweimal überarbeitet. Zum Zeitpunkt des Abrufs nennt die Hub-API keine gemessenen Downloads und elf Likes. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Bericht offen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit hinter dem Modell behandelt geschleifte Modelle wie Ouro, Huginn und Dory. Dort hebt die Methode ungesehene Zweischritt-Ketten von null auf 95,5 bis 99,6 Prozent. Diese Zahl gehört nicht zu Marlin-4B, denn Qwen3.5-4B hat keine Schleifen; die Karte überträgt nur das Verfahren. [4] [5]"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht nennt seine eigenen Grenzen: Feste Plätze sättigen auf GSM8K und CRUXEval, die zweite Phase überanpasst bei 60 griechischen Ketten mit wenig Daten, und bei unmaskierten Brückentauschen liegt die Vergleichsmethode DiscoLoop vorn. Der Beitrag ist zudem unter der nicht ausschließlichen arXiv-Lizenz veröffentlicht, die Gewichte dagegen unter Apache 2.0. Ein Nachtest durch Dritte fehlt für beide. [4] [5]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfung",
+        "Marlin-4B",
+        "Vergleich"
+      ],
+      "rows": [
+        [
+          "GPQA Diamond",
+          "54,0 %",
+          "Gemma 4 12B 63,6 %"
+        ],
+        [
+          "MATH-500",
+          "71,8 %",
+          "Qwen3.5-9B 78,4 %"
+        ],
+        [
+          "HumanEval",
+          "86,6 %",
+          "Gemma 4 12B 98,2 %"
+        ],
+        [
+          "Sechser-Mittel",
+          "66,0 %",
+          "Gemma 4 12B 78,0 %"
+        ],
+        [
+          "Speicher, vier Bit",
+          "2,6 GB",
+          "Gemma 4 12B 7,5 GB"
+        ],
+        [
+          "Tempo M4 Max",
+          "114,9 Token/s",
+          "Qwen3.5-9B 40,8 s geschätzt"
+        ]
+      ],
+      "caption": "Anbieterangaben von der Modellkarte, keine unabhängige Nachprüfung. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "66,0 Prozent im Mittel, bei der Genauigkeit hinter Gemma 4 12B mit 78,0. [1]",
+        "2,6 Gigabyte gegen 7,5 bei Gemma 4 12B, alle Zeilen in vier Bit. [1]",
+        "Tempoangaben teils geschätzt, nicht gemessen. [1]"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte Marlin-4B mit Prüftabelle, Laufzeiten und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: Marlin-4B mit Zeitstempeln, Grundmodell und Lizenz",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/SimeronAI/Marlin-4B",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Hugging Face API: Versionsliste Marlin-4B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/SimeronAI/Marlin-4B/commits/main",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "arXiv: Marlin, Recurrent KV Memory for Looped Language Models, 2612.39723",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.39723",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "arXiv: Volltext des Berichts 2612.39723v2",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.39723v2",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "related": [
+    "hersteller-benchmarks-vergleichbarkeit-analyse",
+    "eval-messlineal-kriterien-artefakte-analyse",
+    "production-engineering-benchmark-replay-bewertung-analyse"
+  ]
+}
