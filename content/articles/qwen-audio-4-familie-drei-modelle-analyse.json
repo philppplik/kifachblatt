@@ -4,9 +4,9 @@
   "section": "architektur",
   "type": "analysis",
   "title": "Qwen-Audio-4: eine Familie, drei Aufgaben",
-  "dek": "Alibaba teilt die neue Sprachreihe in Live, TTS und ASR. Nur der Live-Zugang ist dokumentiert; für Synthese und Erkennung fehlen Preis und Modellkennung.",
+  "dek": "Alibaba führt vier Kennungen für Live, TTS, ASR und ASR-Streaming. Preise stehen nur auf der Abrechnungsseite, offene Gewichte gibt es nicht.",
   "published": "2026-12-30T12:31:00+01:00",
-  "modified": "2026-12-30T12:31:00+01:00",
+  "modified": "2026-12-30T20:27:00+01:00",
   "author": "philipp-paulik",
   "tags": [
     "Qwen-Audio-4",
@@ -28,11 +28,11 @@
     {
       "t": "callout",
       "title": "Kurzantwort",
-      "x": "Qwen-Audio-4 ist keine einzelne Neuheit, sondern eine Familie aus drei Modellen: Live für das Gespräch, TTS für die Stimme, ASR für das Mitschreiben. Belegt ist bislang nur der Live-Zugang über die Cloud; für TTS und ASR fehlen Preiszeile und dokumentierte Modellkennung. Offene Gewichte gibt es nicht. [1] [2]"
+      "x": "Qwen-Audio-4 ist eine Familie mit vier Kennungen: Live für das Gespräch, TTS für die Stimme, ASR und ASR-Streaming fürs Mitschreiben. Alle vier stehen inzwischen im Modellkatalog, Preise nennt nur die Abrechnungsseite. Offene Gewichte gibt es weiterhin nicht, ein lokaler Nachtest bleibt damit ausgeschlossen. [1] [6]"
     },
     {
       "t": "h2",
-      "x": "Drei Modelle, ein Name"
+      "x": "Vier Kennungen, drei Aufgaben"
     },
     {
       "t": "p",
@@ -55,12 +55,20 @@
       "x": "Aufgaben kann das Modell abgeben. Im Client-Modus führt die eigene Anwendung den Auftrag aus und gibt das Ergebnis zurück, im Responses-Modus ruft die Cloud ein hinterlegtes Modell auf. Das Beispiel in der Dokumentation ist eine Bestellabfrage: Der Assistent nimmt die Nummer auf, spricht weiter und meldet das Ergebnis. Der alte WebSocket-Pfad bleibt erreichbar, wird aber nicht mehr gepflegt. [1]"
     },
     {
+      "t": "p",
+      "x": "Für die Aufgabenteilung nennt die Dokumentation vier Werkzeuge, die das Frontend selbst aufruft: Auftrag anlegen, Auftrag ändern, Stand abfragen, Auftrag abbrechen. Das Frontend ist das Sprachmodell, das mit dem Nutzer spricht, das Backend ein zweites Modell für Aufgaben, die Nachdenken, Zeit oder aktuelle Daten brauchen. Für lange Verbindungen gibt es Standby und Wiederaufnahme, Unterbrechungen laufen in beide Richtungen. [1]"
+    },
+    {
       "t": "h2",
       "x": "Was TTS können soll"
     },
     {
       "t": "p",
       "x": "Laut Ankündigung erzeugt das Sprachmodell 138 Sprachen und 24 Dialekte, dazu sieben neue Akzente für Chinesisch und Englisch. Zwei Betriebsarten für die Stimmkopie sind genannt: eine für den Wohlklang, eine für die Ähnlichkeit. Dazu kommen Steuerung der Länge, der Emotion und der Betonung. [2] [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die chinesische Modellseite beschreibt das genauer als die Ankündigung: Stimme und Sprechstil lassen sich getrennt wählen und frei kombinieren, für die Stimmkopie gibt es mehrere Modi, und die Steuerung reicht bis zu Dauer, Betonung und feinen Marken im Text, den FineTags. [7]"
     },
     {
       "t": "p",
@@ -76,6 +84,10 @@
     },
     {
       "t": "p",
+      "x": "Für den laufenden Ton nennt die Dokumentation vier Fähigkeiten: fortlaufende Teiltranskripte, Sprechertrennung schon im Stream, Erkennung überlappender Sprache und Hotwords für Namen und Fachbegriffe. Die Sprechertrennung im Stream ist allerdings als Einladungstest gekennzeichnet, nicht als offene Funktion. [8]"
+    },
+    {
+      "t": "p",
       "x": "Das ist der inhaltlich interessanteste Punkt der Reihe. Er verschiebt die Erkennung von einem Tonproblem zu einem Kontextproblem: Wer mitschreibt, muss wissen, worüber gesprochen wird. Ein Beleg in Form einer Fehlerkurve über mehrere Fachgebiete fehlt allerdings. [2]"
     },
     {
@@ -84,11 +96,11 @@
     },
     {
       "t": "p",
-      "x": "Die Produktübersicht der Cloud führt für Sprache weiterhin die Modelle der Vorgängerversion: TTS, TTS-Flash, ASR und ASR-Flash-Filetrans. Für die neuen TTS- und ASR-Modelle gibt es dort weder eine Preiszeile noch eine Kennung, und die Ankündigung nennt keinen Preis. Der Live-Zugang ist der einzige, der sich aus der Dokumentation nachbauen lässt. [1] [4]"
+      "x": "Die Grenze des Belegten hat sich mit dem Katalog verschoben. Die offizielle Modellübersicht führt inzwischen vier Kennungen: qwen-audio-4-live für die Sprach-zu-Sprach-Unterhaltung, qwen-audio-4-tts für Synthese in Echtzeit und als Datei, qwen-audio-4-asr für Aufnahmen und qwen-audio-4-asr-streaming für laufenden Ton. Preise nennen die Modellseiten nicht, sie verweisen auf die zentrale Abrechnungsseite. [6] [7] [8]"
     },
     {
       "t": "p",
-      "x": "Offene Gewichte gibt es für keines der drei Modelle. Eine Suche über Hugging Face nach dem Familiennamen findet keinen Stapel von Alibaba. Damit ist die Reihe prüfbar nur über Aufrufe, nicht über einen lokalen Betrieb, und ein Vergleich der drei Teile untereinander bleibt Sache des Anbieters. [5]"
+      "x": "Offene Gewichte gibt es für keines der vier Modelle. Eine Suche über Hugging Face nach dem Familiennamen findet keinen Stapel von Alibaba. Damit ist die Reihe prüfbar nur über Aufrufe, nicht über einen lokalen Betrieb, und ein Vergleich der drei Teile untereinander bleibt Sache des Anbieters. [5]"
     },
     {
       "t": "h2",
@@ -115,15 +127,19 @@
       "rows": [
         [
           "Live",
-          "vollduplex, Modell in der Sitzung gesetzt"
+          "vollduplex, Frontend und Backend getrennt"
         ],
         [
           "TTS",
-          "138 Sprachen, 24 Dialekte, 7 Akzente"
+          "138 Sprachen, 24 Dialekte, Stimme und Stil getrennt"
         ],
         [
           "ASR",
-          "153 Sprachen, Sprechtrennung, Bildkontext"
+          "153 Sprachen, Sprechertrennung, Bildkontext"
+        ],
+        [
+          "ASR-Streaming",
+          "Teiltranskripte, Sprechertrennung als Einladungstest"
         ],
         [
           "Zugang",
@@ -131,7 +147,7 @@
         ],
         [
           "Preis",
-          "nur Live dokumentiert"
+          "Abrechnungsseite, nicht in der Ankündigung"
         ],
         [
           "Gewichte",
@@ -144,8 +160,9 @@
       "t": "ul",
       "items": [
         "Live wählt den Dienst in der Adresse, das Modell erst in der Sitzung. [1]",
-        "TTS: 138 Sprachen und 24 Dialekte laut Ankündigung. [2] [3]",
-        "ASR: 153 Sprachen, Sprechtrennung, Blick auf geteilte Folien. [2] [3]"
+        "TTS: 138 Sprachen und 24 Dialekte laut Ankündigung, Stimme und Stil getrennt. [2] [3] [7]",
+        "ASR: 153 Sprachen, Sprechertrennung, Blick auf geteilte Folien. [2] [3]",
+        "Vier Kennungen im Katalog, Preise nur auf der Abrechnungsseite. [6]"
       ]
     }
   ],
@@ -178,6 +195,24 @@
       "title": "Hugging Face API: Suche nach Qwen-Audio-4 ohne Gewichtsstapel",
       "publisher": "Hugging Face",
       "url": "https://huggingface.co/api/models?search=Qwen-Audio-4",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Alibaba Cloud Model Studio: Modellübersicht mit Funktionsumfang und Abrechnung",
+      "publisher": "Alibaba Cloud",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Alibaba Cloud Model Studio: Qwen-Audio-4-TTS, Stimmfarbe und Sprechstil getrennt",
+      "publisher": "Alibaba Cloud",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-4-tts",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Alibaba Cloud Model Studio: Qwen-Audio-4-ASR-Streaming mit Sprechertrennung im Stream",
+      "publisher": "Alibaba Cloud",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-4-asr-streaming",
       "accessed": "2026-12-30"
     }
   ],
