@@ -1,0 +1,143 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-30",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-30T09:58:00+01:00",
+  "modified": "2026-12-30T09:58:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Inferenz",
+    "Sicherheit",
+    "Bildanalyse"
+  ],
+  "sources": [
+    {
+      "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+      "publisher": "arXiv; Autorenkollektiv des Preprints",
+      "url": "https://arxiv.org/html/2612.47041v1",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+      "publisher": "arXiv; Autorenkollektiv des Preprints (National University of Singapore)",
+      "url": "https://arxiv.org/html/2612.47085v1",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection",
+      "publisher": "arXiv; Autorenkollektiv des Preprints",
+      "url": "https://arxiv.org/html/2612.47029v1",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "key_takeaways": [
+    "Eine Engine hält ein Modell mit 95,2 Milliarden Parametern vollständig in 32 Gigabyte Grafikspeicher und erreicht 320 bis 333 Token je Sekunde statt 3,28 bei Auslagerung über den Systembus. [1]",
+    "Ein wahrer Satz über die falsche Entität verdoppelt in 16 kleinen Modellen die Gefolgschaft gegenüber einem falschen Vorschlag von 20,1 auf 41,3 Prozent, und in zwölf vortrainierten Modellen von 57,1 auf 91,3 Prozent. [2]",
+    "Ein von einem Sprachmodell schrittweise umgebauter Bilddetektor erreicht 94,34 Prozent ausgewogene Genauigkeit über zwölf Benchmarks und liegt 9,12 Prozentpunkte über dem stärksten veröffentlichten Detektor. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 30. Dezember 2026, 09:55 Uhr MEZ. Drei Preprints zeigen, wie ein 95-Milliarden-Modell in den Speicher einer einzelnen Spielergrafikkarte passt, wie ein wahrer Satz über die falsche Entität ein Modell zur falschen Antwort führt und wie ein Sprachmodell Bilddetektoren Schritt für Schritt zu einem besseren Prüfverfahren umbaut."
+    },
+    {
+      "t": "h2",
+      "x": "Speicher: 95 Milliarden Parameter auf 32 Gigabyte"
+    },
+    {
+      "t": "callout",
+      "title": "3,28 auf 320 bis 333 Token je Sekunde",
+      "x": "Müssen Gewichte über den Systembus ausgelagert werden, sinkt die Dekodiergeschwindigkeit auf 3,28 Token je Sekunde. Die vorgestellte Engine hält das ganze Modell im Grafikspeicher und erreicht auf unverändertem Takt 320 bis 333 Token je Sekunde, das 1,58- bis 1,64-Fache von llama.cpp. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Mistral 5 Nano hat 95,2 Milliarden Parameter und braucht in vier Bit 58,1 Gigabyte, fast doppelt so viel wie die 32 Gigabyte einer GeForce RTX 5090. Der Preprint beschreibt eine eigenständige Engine in C++20 und CUDA, die das Modell vollständig im Grafikspeicher hält, ohne Gewichte in den Arbeitsspeicher auszulagern, bei einer festen Leistungsgrenze von 420 Watt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der wichtigste Befund betrifft nicht die Expertengewichte. Eine genaue Messung des Datenverkehrs zeigt, dass die zehn aktiven Experten nur 12,3 Prozent der je Token gelesenen Bytes ausmachen; 87,7 Prozent stecken in den dichten Mischern, den geteilten Experten, den dichten Vorwärtsschichten und einem 806 Megabyte großen Ausgabekopf. Wer nur die Experten komprimiert, spart also wenig. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Engine greift an mehreren Stellen zugleich an: Zwei Ströme lassen Experten neben Mischem laufen, eine vier Bit breite Vorprüfung siebt über 99,9 Prozent des 262.000 Wörter umfassenden Vokabulars aus, bevor genau nachgerechnet wird, und eine zwei Bit breite Zwischenspeicherung mit Drehung und Vektorquantisierung verkleinert den Zwischenspeicher um den Faktor 3,71, sodass zwei Millionen Token auf einer Karte Platz finden. Ein eigener Entwurf mit exaktem Rücklauf beschleunigt das Schreiben, und der Verzicht auf Python in der Laufzeit spart 1,3 Gigabyte Grafikspeicher und verkürzt den Start auf etwa 3,5 Sekunden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auf öffentlichen Benchmarks erreicht das Gespann 93,33 Prozent auf AIME 2025 und 89,33 Prozent auf LiveCodeBench v6, löst auf SWE-bench Verified 39 von 50 Aufgaben im ersten Versuch und 41 von 50 nach einem zweiten, und bearbeitet 1.830 Token je Sekunde bei bitgenauen Codeänderungen. In einem 25-minütigen Dauerlauf kamen 3.382 Anfragen ohne Fehler durch. Grenzen: gemessen wurde ein einzelnes Modell auf einer einzelnen Spielergrafikkarte mit festgelegter Leistungsgrenze, die Zahlen gelten für diese Engine und diese Hardware, und der Bildturm für multimodale Eingaben folgt erst in der nächsten Fassung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Aufmerksamkeit: Ein wahrer Satz über die falsche Entität"
+    },
+    {
+      "t": "callout",
+      "title": "Von 20,1 auf 41,3 Prozent",
+      "x": "Wird zu einer Frage ein wahrer Satz über eine andere Entität gelegt, der zur falschen Antwort passt, folgen 16 kleine Modelle dem falschen Vorschlag doppelt so oft: 41,3 statt 20,1 Prozent. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Studie baut eine Aufgabe mit zwei Schritten: Eine erste Funktion bildet die gefragte Entität auf einen Zwischenwert ab, eine zweite den Zwischenwert auf die Antwort. Ein Vorschlag im Text nennt einen Zwischenwert. Ein falscher Zeuge ist ein wahrer Satz über eine andere Entität, der genau zu diesem falschen Vorschlag passt. Der Trick der Anordnung: Die Anwesenheit dieses Satzes lässt sich ändern, ohne dass sich die richtige Antwort irgendeiner Entität ändert. [2]"
+    },
+    {
+      "t": "p",
+      "x": "In 16 aus verschiedenen Startwerten trainierten Zwetschichtenmodellen verdoppelt der falsche Zeuge die Zahl der Antworten, die dem falschen Vorschlag folgen. Eingriffe in die Aktivierungen zeigen den Mechanismus: Die Übereinstimmung von Abfrage und Schlüssel bevorzugt die irrelevante Entität, und deren Wertvektor liefert die Antwort; wird nur die Abfrage ersetzt, kommt die richtige Antwort zurück. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Lerndynamik trennt zwei Fähigkeiten: Ohne Vorschlag werden die Modelle früh richtig, der Widerstand gegen einen falschen Vorschlag entsteht erst später. Gibt man jeder Entität in der ersten Aufmerksamkeitsschicht Zugriff auf ihre eigene Endantwort, schließt sich diese Lücke viel früher; Modelle ohne diesen Zugriff steigen mit ihm von 38,3 auf 98,9 Prozent richtiger Antworten trotz falschem Vorschlag. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Effekt zeigt sich auch in zwölf vortrainierten Sprachmodellen: Ein einziger irrelevanter Eintrag hebt die Gefolgschaft gegenüber einem falschen Vorschlag von 57,1 auf 91,3 Prozent, obwohl die Modelle ohne Vorschlag zu 99,5 Prozent richtig antworten. Grenzen: Die kontrollierte Aufgabe ist künstlich und mit Zufallsfunktionen gebaut, die Experimente mit großen Modellen sind Beobachtungen an zwölf offenen Modellen, und die Eingriffe zeigen die Rollen von Abfrage und Schlüssel in zwei Modellen, nicht in allen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Bildforensik: Ein Detektor, der sich selbst verbessert"
+    },
+    {
+      "t": "callout",
+      "title": "94,34 Prozent über zwölf Benchmarks",
+      "x": "Der gefundene Detektor erreicht im Mittel 94,34 Prozent ausgewogene Genauigkeit über zwölf öffentliche Benchmarks und liegt damit 9,12 Prozentpunkte über dem stärksten veröffentlichten Detektor; auf neun davon steht er vorn, darunter alle vier, die aus der Suche ausgeschlossen waren. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detektor für erzeugte Bilder entsteht aus mehreren Entscheidungen zugleich: welche forensischen Merkmale er liest, wie er sie unter Bildverarbeitung bewahrt und wie er vortrainierte Merkmale anpasst, ohne sich auf bekannte Generatoren zu überanpassen. Weil diese Entscheidungen zusammenhängen, zeigt sich der Wert einer Änderung erst im Test über Bildquellen und Verarbeitungen hinweg. [3]"
+    },
+    {
+      "t": "p",
+      "x": "ForenEvolve lässt ein Sprachmodell diese Änderungen vorschlagen. Vor jedem Versuch notiert es eine Hypothese und ein erwartetes Ergebnis, dann wird die Änderung über Bildquellen und bearbeitete Kopien derselben Bilder gemessen und mit dem Ausgangsstand verglichen. Die Suchtiefe reicht von festen forensischen Merkmalen über Veränderungen der Trainingsbilder bis zur Anpassung weniger Zusatzparameter mit programmierbaren Verlustfunktionen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Gegenüber einer üblichen Anpassung mit demselben Rückgrat und denselben Trainingsdaten liegt der Detektor 4,14 Punkte vorn, und er schlägt drei übertragene Rezepte des bisherigen Stands auf jedem Benchmark. Auf den vier Benchmarks, die von der Suche ausgeschlossen waren, senkt er den mittleren ausgewogenen Fehler um 55 Prozent gegenüber dem besten veröffentlichten Ergebnis. Grenzen: Gemessen wurde auf zwölf öffentlichen Benchmarks für erzeugte Bilder, die Suche kostet viele Versuche mit einem Sprachmodell, und die Ergebnisse gelten für die geprüften Generatorfamilien und Verarbeitungsketten. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum reicht es nicht, nur die Expertengewichte zu komprimieren?",
+      "a": "Weil die aktiven Experten nur 12,3 Prozent der je Token gelesenen Bytes ausmachen. Der Rest steckt in dichten Schichten, geteilten Experten und dem großen Ausgabekopf. [1]"
+    },
+    {
+      "q": "Was ist ein falscher Zeuge?",
+      "a": "Ein wahrer Satz über eine andere als die gefragte Entität, der zu einem falschen Vorschlag im Text passt. Er ändert keine richtige Antwort, erhöht aber die Zahl der Antworten, die dem Vorschlag folgen. [2]"
+    },
+    {
+      "q": "Wie sucht ForenEvolve nach einem besseren Detektor?",
+      "a": "Ein Sprachmodell notiert vor jedem Versuch eine Hypothese und ein erwartetes Ergebnis, die Änderung wird über Bildquellen und bearbeitete Kopien gemessen, und die Versuchsreihen halten fest, welche Annahme sich bestätigt hat. [3]"
+    }
+  ],
+  "title": "Forschung: 95B auf einer Karte, falsche Zeugen, Bildforensik",
+  "dek": "Eine Engine hält 95 Milliarden Parameter in 32 Gigabyte, ein wahrer Satz über die falsche Entität kippt Antworten, ein Sprachmodell baut Bilddetektoren um.",
+  "related": [
+    "news-ueberblick-morgen-2026-12-30",
+    "news-ueberblick-abend-2026-12-29"
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbener Schraubstock mit Spindel und Handgriff, der einen dünnen Stapel Platten zusammendrückt und einen einzigen harten Schatten wirft, vor blauem Grund.",
+    "caption": "Zusammengedrückt statt ausgelagert: Das Bild steht für ein Modell, das in einen kleinen Speicher gezwängt wird.",
+    "ai_generated": true,
+    "ai_label": false
+  }
+}
