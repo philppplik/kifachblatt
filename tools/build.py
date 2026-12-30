@@ -206,8 +206,11 @@ def body_html(a, children=None, chart_ids=None):
         elif t in ('ul', 'ol'): out.append('<%s>%s</%s>' % (t, ''.join('<li>%s</li>' % inline(i) for i in b['items']), t))
         elif t == 'quote':
             c = ''
-            if b.get('cite'): c = '<footer>%s</footer>' % (('<a href="%s" rel="noopener">%s</a>' % (esc(b['url']), esc(b['cite']))) if b.get('url') else esc(b['cite']))
-            out.append('<blockquote><p>%s</p>%s</blockquote>' % (inline(b['x']), c))
+            if b.get('cite'):
+                who = ('<a href="%s" rel="noopener">%s</a>' % (esc(b['url']), esc(b['cite']))) if b.get('url') else esc(b['cite'])
+                av = '<img class="quote-avatar" src="/assets/philipp-paulik-portrait-bibliothek-gruene-lampen-800.jpg" width="36" height="36" alt="Philipp Paulik" loading="lazy" decoding="async">' if 'Philipp Paulik' in b['cite'] else ''
+                c = '<footer class="quote-by">%s<span>%s</span></footer>' % (av, who)
+            out.append('<blockquote class="quote"><p class="quote-text">%s</p>%s</blockquote>' % (inline(b['x']), c))
         elif t == 'table':
             cap = '<caption>%s</caption>' % cites(esc(b['caption'])) if b.get('caption') else ''
             th = ''.join('<th scope="col">%s</th>' % inline(str(c)) for c in b['head'])
