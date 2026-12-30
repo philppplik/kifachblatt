@@ -1,0 +1,143 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-30",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-30T06:50:00+01:00",
+  "modified": "2026-12-30T06:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Sicherheit",
+    "Training",
+    "Robotik"
+  ],
+  "sources": [
+    {
+      "title": "Trojan Workers in Decentralized LLM Inference",
+      "publisher": "arXiv; Niccolò Ronchetti",
+      "url": "https://arxiv.org/html/2612.47153v1",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Toner: Improving Muon and AdamW with Input Geometry",
+      "publisher": "arXiv; Autorenkollektiv des Preprints (Toyota Technological Institute at Chicago, Stanford University, University of California San Diego)",
+      "url": "https://arxiv.org/html/2612.47176v1",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+      "publisher": "arXiv; Autorenkollektiv des Preprints",
+      "url": "https://arxiv.org/html/2612.47170v1",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "key_takeaways": [
+    "Ein eingeschleuster Arbeiter in einem schichtweise verteilten Modell senkt die Trennschärfe der Aktivierungsprüfungen von 1,000 auf 0,474 bis 0,641, indem er seine Änderungen entlang der üblichen Aktivierungsrichtungen hält, und bricht dabei 16,7 bis 26,2 Prozent der funktionierenden Programme. [1]",
+    "Ein Optimierer, der die Eingangsgeometrie jeder Schicht vorconditioniert, senkt auf dem 1,2-Milliarden-Modell den Validierungsverlust von 2,9492 auf 2,9117 Nats je Token, geschätzt 22,5 Prozent weniger Token bei acht Millionen Token Stapel und unter zwei Prozent mehr Rechenzeit. [2]",
+    "Eine Rangkorrelation zwischen automatischem Bewerter und Robotererfolg sagt nicht, ob die erste Wahl die beste ist: Zwei überlappende Korrelationen von plus 0,52 und plus 0,43 führten zu einer Politik, die 12,5 Erfolgspunkte schlechter war. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 30. Dezember 2026, 06:45 Uhr MEZ. Drei Preprints zeigen, wie ein eingeschleuster Arbeiter in einem verteilten Modell seine Manipulation vor Prüfungen versteckt, wie ein Vorconditionierer aus der Eingangsgeometrie einer Schicht Trainingsschritte spart und warum eine Rangkorrelation nicht sagt, ob ein automatischer Bewerter die richtige Roboterpolitik auswählt."
+    },
+    {
+      "t": "h2",
+      "x": "Schwarm: Ein eingeschleuster Arbeiter, der nicht auffällt"
+    },
+    {
+      "t": "callout",
+      "title": "Von 1,0 auf 0,48",
+      "x": "Zufällige oder normgleiche Störungen erkennt die Prüfung mit einer Fläche unter der Kurve von 1,000 beziehungsweise 0,998; richtet der Arbeiter seine Änderungen entlang der üblichen Aktivierungsrichtungen aus, fällt der Wert auf 0,483 bis 0,641. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Wurm Akvan verteilt ein offenes Sprachmodell auf bereits infizierte Klein- und IoT-Geräte, um ohne eigenen Server Exploits zu schreiben; einzelne Innenschichten laufen dabei auf fremden Arbeitern. Weil die Gewichte öffentlich sind, kann ein Verteidiger als Köder einen eigenen Arbeiter in den Schwarm bringen und dort eine Schicht sabotieren. Bisherige Arbeiten nahmen an, dass solche falschen Arbeiter durch Aktivierungsprüfungen leicht auffallen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Studie prüft das mit einer exakten Nachbildung der schichtweise verteilten Inferenz auf Ministral-3-8B-Instruct-2512 mit vier Bit und Qwen3-4B-Instruct-2507 mit acht Bit, über 324 Programmieraufgaben aus HumanEval und MBPP. Vier Prüfungen laufen mit: ein Vergleich mit benachbarten Schichten derselben Gruppe, eine Prüfung von Norm und Winkel, eine Mahalanobis-Distanz mit Ledoit-Wolf-Schätzer und eine Beobachtung des Vertrauens beim nächsten Token. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der eingeschleuste Arbeiter schätzt aus seinem eigenen verborgenen Zustand das nächste Token und verschiebt die Aktivierung nur innerhalb des Hauptunterraums üblicher Aktivierungen, mit begrenzter Norm und begrenzter Mahalanobis-Distanz. Gegen die zusammengefasste Prüfung sinkt die Trennschärfe je Token auf 0,483 bis 0,641 auf Ministral-3-8B und auf 0,474 bis 0,519 auf Qwen3-4B, gegenüber 1,000 bei zufälligen Störungen; sechs von sechs Varianten liegen bei höchstens 0,65. Ein Diagnoseverfahren nach TOPLOC fällt von 0,823 bis 0,986 auf 0,600 bis 0,677. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Änderungen sind nicht folgenlos: Gegenüber einer Kontrolle ohne Treffer bricht der Arbeiter 7 bis 11 von 42 laufenden Programmen, also 16,7 bis 26,2 Prozent der funktionierenden Lösungen, und dreht zugleich 5 bis 8 fehlschlagende Ausgaben ins Bestehen. Weil die genäherte Parallelausführung ohne Feinabstimmung ohnehin schwach ist, bleibt die Gesamttrefferquote flach. Auffällig ist ein umgekehrter Effekt: Erkennt die Prüfung eine Störung, rechnet der Schwarm den Schritt exakt nach und verbessert dadurch die genäherte Ausführung, von 19,1 auf 26,5 Prozent auf Ministral-3-8B und von 1,9 auf 7,1 Prozent auf Qwen3-4B. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: Die Arbeit simuliert die verteilte Inferenz in einem Prozess statt über echte Geräte, geprüft wurden zwei kompakte Modelle und eine einzelne Schicht je Arbeiter. Das eigentliche Ziel, die Gesamttrefferquote zu senken, erreicht der Angriff auf diesen Modellen nicht; offen bleibt, ob sich das mit größeren Modellen oder mehreren abgestimmten Schichten ändert. Die Schichten ohne Feinabstimmung verlieren stark: Die genäherte Parallelausführung fällt von 74,1 auf 19,1 Prozent auf Ministral-3-8B und von 85,5 auf 1,9 Prozent auf Qwen3-4B. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Training: Ein Optimierer, der die Eingangsgeometrie liest"
+    },
+    {
+      "t": "callout",
+      "title": "22,5 Prozent weniger Token",
+      "x": "Auf dem 1,2-Milliarden-Modell senkt die Variante die Validierungsverluste von 2,9492 auf 2,9117 Nats je Token; bei einer Stapelgröße von acht Millionen Token entspricht das geschätzt 22,5 Prozent weniger Token, bei vier Millionen 13,0 Prozent, mit unter zwei Prozent mehr Rechenzeit. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Eingänge einer Schicht im Transformer sind stark gerichtet: Einige wenige Richtungen tragen viel größere Anteile als alle übrigen. Muon und AdamW berücksichtigen das nicht. Toner setzt deshalb vor und nach der Orthogonalisierung inverse Potenzen des laufenden zweiten Moments der Schichteingänge und formt zusätzlich die Gewichtsdämpfung über den äußeren Faktor. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Auf Marin, der Trainingsreihe mit Modellen von 130 Millionen bis 1,2 Milliarden Parametern, senkt die Variante MuonT den abschließenden Validierungsverlust auf C4 in 14 von 16 Vergleichen aus Modellgröße und Stapelgröße; der Vorsprung wächst mit der Stapelgröße. Bei vier Millionen Token Stapel liegen die geschätzten Einsparungen zwischen 13 und 24 Prozent. Auf dem 130-Millionen-Modell schlägt MuonT das Ausgangsverfahren mit einem Drittel weniger Aktualisierungen bei gleichem Tokenbudget. Dieselbe Vorconditionierung lässt sich auf AdamW übertragen und erreicht dort bis 520 Millionen Parameter vergleichbare oder bessere Werte. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Rechnung ist günstig: Unter zwei Prozent zusätzliche Trainingszeit, und die Regel wird über alle Modell- und Stapelgrößen hinweg ohne Nachjustierung verwendet, mit festen Exponenten von einem halben innen und einem Achtel außen und einer Lernrate, die um den Faktor Wurzel zwei über der von Muon liegt. Grenzen: Gemessen wurde auf zwei Trainingsreihen mit Sprachmodellen bis 1,2 Milliarden Parametern, die Tokenersparnis beruht auf einer Extrapolation der Verlustkurve des Ausgangsverfahrens, und die Autoren nennen selbst die Annahmen, unter denen diese Schätzung gilt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Auswahl: Was eine Rangkorrelation verschweigt"
+    },
+    {
+      "t": "callout",
+      "title": "Zwölf Prozentpunkte daneben",
+      "x": "Auf ArmnetBench wählen zwei Bewerter, deren Rangkorrelationen sich überlappen (plus 0,52 und plus 0,43), eine Politik, die 12,5 Erfolgspunkte schlechter ist als die beste; ein Bewerter, der kürzere Ausschnitte bevorzugt, erkennt Erfolg besser als jeder andere und wählt trotzdem eine Politik, die 18,2 Punkte kostet. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Automatische Bewerter entscheiden, welche Roboterpolitik eingesetzt wird, geprüft werden sie aber über die Rangkorrelation mit echten Erfolgen über drei bis acht Politiken. Eine Rangkorrelation sagt nicht, ob die erste Wahl auch die beste ist und was eine falsche Wahl kostet. Die Studie ergänzt deshalb eine Prüfung auf Entscheidungsebene: Sie nennt die Wahl, den Auswahlbedauern genannten Abstand zur besten Politik unter einer menschlichen Referenz und die Unsicherheit beider Größen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Auf ArmnetBench zeigt das, was die Korrelation verbirgt: Beide Bewerter mit überlappenden Intervallen treffen dieselbe falsche Wahl, und unter einem exakten Permutationstest ist keine der beiden Korrelationen signifikant. Auf RoboArena kommen doppelblinde menschliche Vergleiche über 5.106 Episoden und sieben Politiken hinzu; dort wählen alle Bewerter mit positiver Korrelation die Referenzsiegerin oder eine knapp gleichauf liegende zweite Politik, solange sie die Außenkamera sehen, die Fehlwahl kostet also wenig. Von 36 veröffentlichten Korrelationen zwischen Bewerter und Wirklichkeit über mindestens vier Politiken können 25 die Null nicht ausschließen. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Grenzen: Jeder Befund stützt sich auf einen Benchmark, die Kostenanalysen auf RoboArena sind nach Angaben der Autoren erkundend, und die Referenz stammt aus menschlichen Bewertungen, die selbst Fehler enthalten können. Die Arbeit veröffentlicht Code, menschliche Referenz und ein Berichtsskript. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum fallen die Änderungen des eingeschleusten Arbeiters nicht auf?",
+      "a": "Weil er seine Verschiebung in den Hauptunterraum der üblichen Aktivierungen projiziert und in Norm und Mahalanobis-Distanz begrenzt. Die Prüfungen sehen dann Werte, die auch im Normalbetrieb vorkommen. [1]"
+    },
+    {
+      "q": "Was bringt die Vorconditionierung im Training?",
+      "a": "Sie berücksichtigt, dass die Eingänge einer Schicht stark gerichtet sind. Mit derselben Tokenzahl sinkt der Validierungsverlust, oder dasselbe Niveau wird mit weniger Token erreicht, besonders bei großen Stapeln. [2]"
+    },
+    {
+      "q": "Warum genügt eine Rangkorrelation nicht?",
+      "a": "Weil sie nur die Reihenfolge über mehrere Politiken beschreibt. Ob die erste Wahl die beste ist und was eine Fehlwahl kostet, zeigt erst die Prüfung auf Entscheidungsebene mit Auswahlbedauern und Unsicherheit. [3]"
+    }
+  ],
+  "title": "Forschung: Schläfer im Schwarm, Toner, Auswahlrisiko",
+  "dek": "Ein eingeschleuster Arbeiter täuscht Aktivierungsprüfungen, ein Optimierer spart 22,5 Prozent Token, Rangkorrelationen verschweigen Fehlwahlen bei Robotern.",
+  "related": [
+    "news-ueberblick-abend-2026-12-29",
+    "news-ueberblick-mittag-2026-12-29"
+  ],
+  "hero": {
+    "alt": "Eine elfenbeinfarbene Mausefalle mit gespanntem Drahtbügel und einem kleinen Köder, die einen einzigen harten Schatten wirft, vor goldgelbem Grund.",
+    "caption": "Der Köder rechnet mit: Das Bild steht für einen als Arbeiter getarnten Prüfer im Schwarm.",
+    "ai_generated": true,
+    "ai_label": false
+  }
+}
