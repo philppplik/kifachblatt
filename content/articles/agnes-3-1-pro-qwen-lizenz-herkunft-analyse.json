@@ -1,0 +1,180 @@
+{
+  "slug": "agnes-3-1-pro-qwen-lizenz-herkunft-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Agnes 3.1: Qwen steckt im Kleingedruckten",
+  "dek": "Pro und Flash erscheinen am selben Tag unter zwei Lizenzen: Qwen Community License beim einen, Apache 2.0 beim anderen. Dazu 396 Gigabyte Gewichte.",
+  "published": "2026-12-31T13:50:58+01:00",
+  "modified": "2026-12-31T13:50:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agnes 3.1",
+    "Qwen",
+    "Lizenz",
+    "MoE",
+    "Offene Gewichte"
+  ],
+  "key_takeaways": [
+    "Pro hat 147 Milliarden Parameter im Sprachmodell und 8,3 Milliarden je Token aktiv, dazu eine Tabelle mit 51 Milliarden für Tokenfolgen im Hauptspeicher. [1]",
+    "Die Lizenz von Pro ist die Qwen Community License 1.0 mit Copyright bei Qwen: eine Ableitung, keine Eigenentwicklung. Flash steht unter Apache 2.0. [5]",
+    "396,3 Gigabyte Gewichte auf 139 Teilen, rund 345 Gigabyte Grafikkartenspeicher: Selbstbetrieb braucht vier Karten mit 180 Gigabyte. [1] [3]"
+  ],
+  "hero": {
+    "alt": "Auf violettem Grund ein großes und ein kleineres elfenbeinfarbenes Quadrat, das kleinere stanzt die Ecke des großen aus; rechts eine schmale schwarze senkrechte Linie.",
+    "caption": "Zwei Größen, eine Herkunft.",
+    "ai_generated": false,
+    "ai_label": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Agnes AI veröffentlicht zwei Modelle am selben Tag: Pro mit rund 198 Milliarden Parametern unter der Qwen Community License 1.0, Flash mit rund 42 Milliarden unter Apache 2.0. Die Lizenzdatei von Pro trägt das Copyright von Qwen, das Modell ist also eine Ableitung. Die Gewichte umfassen 396 Gigabyte. [1] [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Modelle, ein Tag"
+    },
+    {
+      "t": "p",
+      "x": "Beide Repos sind am 31. Dezember kurz vor zehn Uhr UTC angelegt worden, beide ohne Zugangshürde. Pro ist ein multimodales Modell mit Fachwerk-Aufbau, Flash die kleinere Variante mit derselben Ausrichtung. Beide nennen eine Million Token Kontext, Bild- und Videoeingabe, Werkzeugaufrufe und eine wählbare Denkstufe. Der Unterschied, der bleibt, steht nicht in der Größentabelle, sondern in der Lizenz. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeitsteilung ist klar: Flash ist mit 42 Milliarden Parametern für eine einzelne Karte gedacht, Pro für einen Verbund. Ein Preis steht in keiner der beiden Karten. Wer die Modelle nutzen will, betreibt sie selbst oder sucht einen Anbieter, der sie hostet; die Karten beschreiben nur den Betrieb auf eigener Hardware. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Herkunft steht in der Lizenzdatei"
+    },
+    {
+      "t": "p",
+      "x": "Die LICENSE von Pro ist die Qwen Community License 1.0, und die erste Zeile darunter lautet \"Copyright (c) 2026 Qwen\". Damit ist klar, worauf das Modell aufbaut. Die Lizenz verlangt drei Dinge: den Copyright-Hinweis in allen Kopien, die sichtbare Nennung des Modellnamens ab 100 Millionen monatlich aktiven Nutzern oder 20 Millionen Dollar Monatsumsatz, und eine gesonderte Lizenz von Qwen, wer das Modell als Dienst oder als KI-Arbeitsassistenten kommerziell anbietet. Für den Betrieb im eigenen Haus gilt die dritte Regel nicht. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist der Unterschied zwischen offenen Gewichten und einer offenen Lizenz. Apache 2.0 erlaubt Weitergabe und Veränderung ohne weitere Bedingung; die Qwen-Lizenz erlaubt beides auch, knüpft aber an Größe und Geschäftsmodell Bedingungen. Wer die Gewichte herunterlädt und selbst betreibt, merkt davon nichts. Wer sie als Dienst anbietet, verhandelt. [5]"
+    },
+    {
+      "t": "p",
+      "x": "Flash steht unter Apache 2.0, ohne solche Zusätze. Wer also ein Modell hosten und weiterverkaufen will, hat mit Flash keine zusätzliche Hürde und mit Pro eine Verhandlung. Das ist der praktisch wichtigste Unterschied zwischen den beiden Veröffentlichungen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Aufbau von Pro"
+    },
+    {
+      "t": "p",
+      "x": "Pro hat 147 Milliarden Parameter im Sprachmodell, von denen 8,3 Milliarden je Token aktiv werden. Dazu kommen eine Tabelle mit 51 Milliarden Parametern für Zweier- und Dreierfolgen von Token, die im Hauptspeicher liegt, und ein Bildencoder mit 0,45 Milliarden. Die Karte zählt 56 Schichten, 512 Experten je Block mit den zehn besten je Token und einen geteilten Experten. Die Aufmerksamkeit wechselt im Viererschritt: drei lineare Schichten mit konstantem Zustand, dann eine sparse Schicht, deren Indexer je Anfrage 2048 Token auswählt. Der Reststrom ist vierfach geführt, und die mittleren Schichten werden mehrfach durchlaufen, mit Dämpfung, ohne zusätzliche Parameter. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Kontext von einer Million entsteht nicht von selbst: Die Karte nennt eine Basisfensterlänge von 262.144 Token und eine Streckung um Faktor vier. Sie sagt auch, dass der Wert eine Konfigurationsgrenze ist und nicht die Behauptung, jede Länge sei geprüft. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Aufbau von Flash"
+    },
+    {
+      "t": "p",
+      "x": "Flash hat 42 Milliarden Parameter, 4,4 Milliarden je Token aktiv, 48 Schichten und 256 Experten mit den acht besten plus einem geteilten. Dazu kommen eine Tabelle mit 20 Milliarden Parametern für Tokenfolgen, ein Modul für Mehrfachvorhersage mit 0,9 Milliarden und derselbe Bildencoder. Der Trick mit dem geteilten Gewicht sitzt in den Schichten 16 bis 27: Ein Block aus vier Schichten läuft dreimal hintereinander, jeder Durchlauf mit einem Drittel gewichtet. Das vertieft die Rechnung, ohne Parameter zu vervielfachen. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Bauteil",
+        "Pro",
+        "Flash"
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "147 Mrd. im Sprachmodell, 8,3 Mrd. je Token aktiv, dazu 51 Mrd. für Tokenfolgen und 0,45 Mrd. Bildencoder",
+          "42 Mrd., 4,4 Mrd. aktiv, dazu 20 Mrd. für Tokenfolgen, 0,9 Mrd. Mehrfachvorhersage und 0,45 Mrd. Bildencoder"
+        ],
+        [
+          "Schichten",
+          "56, mittlere Schichten laufen mehrfach",
+          "48, ein Block aus vier Schichten laeuft dreimal"
+        ],
+        [
+          "Experten",
+          "512 je Block, die zehn besten plus ein geteilter",
+          "256 je Block, die acht besten plus ein geteilter"
+        ],
+        [
+          "Kontext",
+          "1.048.576 Token, Basisfenster 262.144, Streckung Faktor 4",
+          "1.048.576 Token"
+        ],
+        [
+          "Gewichte",
+          "139 Teile, 396,3 Gigabyte in BF16",
+          "37 Teile, 127,2 Gigabyte in BF16"
+        ],
+        [
+          "Grafikkartenspeicher",
+          "rund 345 Gigabyte, dazu rund 100 Gigabyte Hauptspeicher",
+          "rund 84 Gigabyte, dazu rund 41 Gigabyte Hauptspeicher"
+        ],
+        [
+          "Lizenz",
+          "Qwen Community License 1.0",
+          "Apache 2.0"
+        ]
+      ],
+      "caption": "Angaben beider Modellkarten und der Dateilisten. Der Speicherbedarf ist der Wert vor dem Zwischenspeicher, nichts davon nachgemessen."
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Betrieb heißt"
+    },
+    {
+      "t": "p",
+      "x": "Bei Pro nennt die Karte rund 345 Gigabyte Grafikkartenspeicher vor dem Zwischenspeicher, dazu etwa 100 Gigabyte Hauptspeicher für die Tabelle. Acht Karten zu 80 Gigabyte oder vier zu 180 Gigabyte sind die Referenz, das Laden dauert zehn bis fünfzehn Minuten. Bei Flash sind es rund 84 Gigabyte auf der Karte und 41 Gigabyte im Hauptspeicher; eine Karte mit 180 Gigabyte oder zwei mit 80 reichen. Beide Karten verlangen eigenen Code beim Laden und ein mitgeliefertes Plugin für vLLM. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Sätze aus den Karten gehören zur Ehrlichkeit dazu. Pro erklärt eine Schicht für Mehrfachvorhersage in der Konfiguration, liefert aber keine Gewichte dafür; vLLM dient das Modell also ohne spekulative Dekodierung. Und beide Karten sagen, dass die Vergleichswerte fremder Modelle aus deren Veröffentlichungen stammen, nicht aus eigenen Läufen. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte Agnes-3.1-Pro",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Hugging Face: Modellkarte Agnes-3.1-Flash",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste und Größen des Repos Agnes-3.1-Pro",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Agnes-AI/Agnes-3.1-Pro?blobs=true",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste und Größen des Repos Agnes-3.1-Flash",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/Agnes-AI/Agnes-3.1-Flash?blobs=true",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Lizenzdatei Agnes-3.1-Pro: Qwen Community License 1.0",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro/raw/main/LICENSE",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "related": [
+    "xing-4-1-flash-architektur-ascend-analyse",
+    "offene-gewichte-vs-open-source",
+    "agenten-fundamente"
+  ]
+}
