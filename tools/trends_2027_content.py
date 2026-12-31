@@ -359,3 +359,326 @@ PAGES.append({
  'card_title': 'KI-Budget 2027',
  'card_text': 'Fünf Kostenblöcke, echte Preise, eine Beispielrechnung.',
 })
+
+PAGES.append({
+ 'slug': 'ki-richtlinie-vorlage',
+ 'title': 'KI-Richtlinie im Unternehmen: Aufbau und Prüfpunkte',
+ 'kicker': 'Praxis · KI 2027',
+ 'section': 'Praxis',
+ 'dek': 'Was eine KI-Richtlinie regeln muss, welche Abschnitte wirklich gebraucht werden und wo die Pflicht zur KI-Kompetenz ansetzt. Mit Gliederung zum Übernehmen.',
+ 'keywords': 'KI-Richtlinie Vorlage, KI-Richtlinie Unternehmen, KI-Nutzungsrichtlinie, KI-Kompetenz Pflicht, KI-Richtlinie Aufbau',
+ 'minutes': 8,
+ 'hero_alt': 'Symbolbild: ein aufgeschlagenes Regelwerk mit Lesezeichen, daneben ein Stift.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Eine Richtlinie ist dann nützlich, wenn sie Entscheidungen vorwegnimmt.',
+ 'answer': '<p>Eine KI-Richtlinie regelt fünf Dinge: welches System wofür benutzt werden darf, wer neue Systeme freigibt, welche Daten hinein dürfen, wer verantwortlich ist und wie Beschäftigte qualifiziert werden. Die Pflicht zur KI-Kompetenz gilt seit Februar 2025, unabhängig von der Größe des Betriebs ' + c(1) + '. Eine Richtlinie, die nur Verbote auflistet, erfüllt weder diese Pflicht noch den Zweck.</p>',
+ 'tldr': [
+  'Fünf Abschnitte reichen: Geltungsbereich, erlaubte Systeme, Datenregeln, Rollen, Qualifizierung.',
+  'Die KI-Kompetenzpflicht gilt seit Februar 2025 und betrifft Betreiber wie Anbieter ' + c(1) + '.',
+  'Daten- und KI-Governance steht bei BARC auf Platz 3 der wichtigsten Trends, hinter Datenqualität und Datensicherheit ' + c(3) + '.',
+  'Eine Richtlinie ohne Verzeichnis der genutzten Systeme ist nicht prüfbar. Das Verzeichnis ist der erste Schritt, nicht der letzte.',
+ ],
+ 'sections': [
+  {'id': 'wofuer', 'h2': 'Wofür eine Richtlinie da ist', 'html':
+   '<p>Eine KI-Richtlinie beantwortet Fragen, die sonst jeden einzeln beschäftigen: Darf ich Kundendaten in ein Chatfenster kopieren? Wer entscheidet, ob ein Werkzeug eingeführt wird? Was passiert, wenn ein Modell etwas Falsches behauptet? Je klarer diese Fragen vorab beantwortet sind, desto weniger Zeit geht im Alltag verloren.</p>'
+   '<p>Sie ist kein Rechtsdokument und ersetzt keine Vertragsprüfung. Sie ist eine Betriebsanweisung mit rechtlichem Rahmen. Wer sie mit Paragrafen überfrachtet, bekommt ein Papier, das niemand liest.</p>'},
+  {'id': 'aufbau', 'h2': 'Der Aufbau, der sich bewährt hat', 'html':
+   '<div class="table-scroll"><table class="data"><caption>Abschnitte einer KI-Richtlinie und was hineingehört</caption>'
+   '<thead><tr><th scope="col">Abschnitt</th><th scope="col">Inhalt</th><th scope="col">Länge</th></tr></thead><tbody>'
+   '<tr><td class="nw">Zweck und Geltungsbereich</td><td>Für wen, für welche Systeme, ab wann</td><td>halbe Seite</td></tr>'
+   '<tr><td class="nw">Erlaubte Systeme</td><td>Liste mit Freigabestatus, Zweck und Ansprechpartner</td><td>eine Seite, gepflegt</td></tr>'
+   '<tr><td class="nw">Datenregeln</td><td>Welche Daten in welche Klasse dürfen, was nie hinein gehört</td><td>eine Seite</td></tr>'
+   '<tr><td class="nw">Rollen und Freigaben</td><td>Wer beantragt, wer prüft, wer darf abschalten</td><td>halbe Seite</td></tr>'
+   '<tr><td class="nw">Qualifizierung</td><td>Wer geschult wird, wie oft, mit welchem Nachweis</td><td>halbe Seite</td></tr>'
+   '<tr><td class="nw">Kontrolle</td><td>Stichproben, Fehlermeldungen, Umgang mit Vorfällen</td><td>halbe Seite</td></tr>'
+   '</tbody></table></div>'
+   '<p>Der zweite Abschnitt ist der wichtigste und der einzige, der laufend Arbeit macht. Eine Liste erlaubter Systeme ohne Pflege ist nach drei Monaten falsch. Deshalb gehört in die Richtlinie ein Verfahren: Wer ein neues Werkzeug will, stellt einen Antrag, und die Liste wird an einer Stelle geführt.</p>'},
+  {'id': 'daten', 'h2': 'Datenregeln: der Teil, der wirklich schützt', 'html':
+   '<p>Drei Datenklassen genügen für den Anfang: öffentlich, intern, personenbezogen oder vertraulich. Für jede Klasse steht in der Richtlinie, ob sie in ein externes Modell darf. Personenbezogene Daten gehören nur in Systeme mit Auftragsverarbeitungsvertrag und geklärter Datenresidenz.</p>'
+   '<p>Zusätzlich braucht es eine Regel für das, was nie hineingehört: Zugangsdaten, Vertragsentwürfe mit Kunden ohne Freigabe, Gesundheitsdaten. Diese Liste ist kürzer als jede Datenschutzrichtlinie und wird trotzdem am häufigsten gebraucht.</p>'},
+  {'id': 'kompetenz', 'h2': 'KI-Kompetenz ist Pflicht, nicht Kür', 'html':
+   '<p>Seit Februar 2025 verlangt die KI-Verordnung, dass Beschäftigte, die mit KI-Systemen arbeiten, über ausreichende KI-Kompetenz verfügen ' + c(1) + '. Was "ausreichend" heißt, hängt von Aufgabe und System ab. Eine Richtlinie sollte deshalb festhalten, welche Rollen welche Schulung brauchen und wie der Nachweis aussieht.</p>'
+   '<p>Praktisch reicht selten ein Video. Bewährt hat sich eine Kombination aus einer Stunde Grundlagen, einer Stunde zu den freigegebenen Werkzeugen und einer Stunde zu typischen Fehlern des Modells. Entscheidend ist der Bezug zum eigenen Arbeitsplatz, nicht die Vollständigkeit.</p>'},
+  {'id': 'fehler', 'h2': 'Fünf Fehler, die fast jede erste Fassung hat', 'html':
+   '<ul>'
+   '<li><b>Reine Verbotsliste.</b> Die Richtlinie sagt, was nicht erlaubt ist, aber nicht, was erlaubt ist. Ergebnis: Die Leute nutzen weiter, was sie kennen, nur heimlich.</li>'
+   '<li><b>Kein Verzeichnis.</b> Niemand weiß, wie viele Systeme im Haus laufen. Damit ist jede weitere Aussage unprüfbar.</li>'
+   '<li><b>Keine Freigabefrist.</b> Anträge verschwinden, weil niemand entscheiden muss.</li>'
+   '<li><b>Keine Rollen.</b> Alle sind zuständig, niemand haftet.</li>'
+   '<li><b>Kein Bezug zum Betrieb.</b> Die Richtlinie passt auf ein Softwareunternehmen, nicht auf eine Werkstatt oder eine Kanzlei.</li>'
+   '</ul>'},
+  {'id': 'gliederung', 'h2': 'Gliederung zum Übernehmen', 'html':
+   '<ol class="steps">'
+   '<li><b>Zweck.</b> Ein Absatz: wofür KI im Haus genutzt wird und was diese Richtlinie regelt.</li>'
+   '<li><b>Geltungsbereich.</b> Alle Beschäftigten, alle Systeme, auch kostenlose im Browser.</li>'
+   '<li><b>Freigegebene Systeme.</b> Tabelle mit Werkzeug, Zweck, Datenklasse, Ansprechpartner, Stand.</li>'
+   '<li><b>Datenregeln.</b> Drei Klassen, klare Verbote, Verweis auf die Datenschutzorganisation.</li>'
+   '<li><b>Antragsverfahren.</b> Formular, Prüfschritte, Frist, Entscheidungsbefugnis.</li>'
+   '<li><b>Rollen.</b> Verantwortliche Person, Prüfgruppe, Abschaltbefugnis.</li>'
+   '<li><b>Qualifizierung.</b> Schulung je Rolle, Nachweis, Wiederholung.</li>'
+   '<li><b>Kontrolle und Vorfälle.</b> Stichproben, Meldeweg, Umgang mit Fehlern.</li>'
+   '<li><b>Inkrafttreten und Überprüfung.</b> Datum, nächste Prüfung, Änderungsweg.</li>'
+   '</ol>'
+   '<p>Wer diese neun Punkte hat, kann die Richtlinie in einer Woche schreiben. Wer mit einer Vorlage aus dem Netz startet und nur den Firmennamen einsetzt, merkt spätestens beim ersten Antrag, dass die wichtigen Teile fehlen.</p>'},
+ ],
+ 'faq': [
+  {'q': 'Ist eine KI-Richtlinie Pflicht?', 'a': 'Eine ausdrückliche Pflicht zu einer Richtlinie gibt es nicht. Pflicht ist die KI-Kompetenz der Beschäftigten seit Februar 2025, und für Betreiber bestimmter Systeme kommen Transparenz- und Aufsichtspflichten hinzu. In der Praxis ist eine Richtlinie der praktikabelste Weg, beides nachzuweisen.'},
+  {'q': 'Wie lang sollte eine KI-Richtlinie sein?', 'a': 'Vier bis sechs Seiten reichen. Entscheidend ist der gepflegte Abschnitt mit den freigegebenen Systemen und die klaren Datenregeln, nicht der Umfang.'},
+  {'q': 'Wer muss die Richtlinie unterschreiben?', 'a': 'Die Geschäftsführung oder die Bereichsleitung, die die Befugnisse tatsächlich hat. Eine Richtlinie ohne benannte verantwortliche Person bleibt wirkungslos.'},
+  {'q': 'Reicht eine Datenschutzrichtlinie nicht aus?', 'a': 'Nein. Sie regelt personenbezogene Daten, nicht die Frage, welches System für welche Aufgabe zugelassen ist und wer Änderungen freigibt. Beides greift ineinander, ersetzt sich aber nicht.'},
+ ],
+ 'sources': [
+  {'title': 'Zeitplan für die Umsetzung des EU-KI-Gesetzes', 'publisher': 'Europäische Kommission, AI Act Service Desk', 'date': 'abgerufen 31.12.2026', 'url': 'https://ai-act-service-desk.ec.europa.eu/de/ai-act/timeline/zeitplan-fuer-die-umsetzung-des-eu-ki-gesetzes'},
+  {'title': 'Top Strategic Technology Trends for 2027', 'publisher': 'Gartner', 'date': '20.10.2026', 'url': 'https://www.gartner.com/en/articles/top-technology-trends-2027'},
+  {'title': 'KI-Agenten auf dem Vormarsch, aber Datengrundlagen bleiben 2027 oberste Priorität', 'publisher': 'BARC', 'date': '30.11.2026', 'url': 'https://barc.com/de/news/ki-agenten-auf-dem-vormarsch-aber-datengrundlagen-bleiben-2027-oberste-prioritaet-neue-barc-studie/'},
+  {'title': 'ISO/IEC 42001:2023 – Information technology, Artificial intelligence, Management system', 'publisher': 'ISO', 'date': '2023', 'url': 'https://www.iso.org/standard/42001'},
+ ],
+ 'related': ['ki-governance-2027', 'ki-kleinunternehmen-2027', 'ki-budget-2027', 'ki-trends-2027'],
+ 'card_kind': 'Praxis',
+ 'card_title': 'KI-Richtlinie',
+ 'card_text': 'Neun Abschnitte, die eine Richtlinie wirklich braucht.',
+})
+
+PAGES.append({
+ 'slug': 'small-language-models-2027',
+ 'title': 'Small Language Models 2027: Wann kleine Modelle reichen',
+ 'kicker': 'Modelle · KI 2027',
+ 'section': 'Modelle',
+ 'dek': 'Gartner erwartet 2027 dreimal so viel Nutzung kleiner, aufgabenbezogener Modelle wie großer LLMs. Wann das aufgeht, was es kostet und wo die Grenzen liegen.',
+ 'keywords': 'Small Language Models 2027, SLM Unternehmen, kleine Sprachmodelle, On-Device KI, Modellgröße Kosten',
+ 'minutes': 9,
+ 'hero_alt': 'Symbolbild: viele kleine Bausteine neben einem großen, der größere ist eingerahmt.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Kleine Modelle gewinnen dort, wo die Aufgabe eng ist.',
+ 'answer': '<p>Gartner erwartet, dass Unternehmen bis 2027 kleine, aufgabenspezifische Modelle dreimal so häufig einsetzen wie allgemeine große Sprachmodelle ' + c(1) + '. Der Grund ist nicht Romantik, sondern Rechnung: Diese Modelle antworten schneller, brauchen weniger Rechenleistung und senken die Betriebskosten ' + c(1) + '. Voraussetzung sind eigene Testfälle und gepflegte Daten, sonst tauscht man ein bekanntes Problem gegen ein unbekanntes.</p>',
+ 'tldr': [
+  'Prognose: 2027 nutzen Unternehmen kleine, aufgabenspezifische Modelle dreimal so stark wie große LLMs ' + c(1) + '.',
+  'Der Vorteil liegt bei Latenz, Rechenleistung und Betriebskosten, nicht bei Allgemeinwissen ' + c(1) + '.',
+  'Auf Hugging Face setzen rund 44 Prozent der veröffentlichten Spaces Modelle mit weniger als einer Milliarde Parameter ein ' + c(2) + '.',
+  'Preislich liegen kleine Modelle je Million Token bei einem Bruchteil der Flaggschiffe, im Beispiel 0,15 gegen 8 Dollar Eingabe ' + c(3, 4) + '.',
+ ],
+ 'sections': [
+  {'id': 'prognose', 'h2': 'Was die Prognose sagt und was sie nicht sagt', 'html':
+   '<p>Die Gartner-Prognose ist eine Nutzungsaussage, keine Qualitätsaussage. Sie besagt, dass kleine Modelle häufiger aufgerufen werden, nicht dass sie die großen ersetzen. In der Praxis heißt das: Ein Haus betreibt weiter ein großes Modell für schwierige Fälle und viele kleine für die tägliche Arbeit.</p>'
+   '<p>Gartner nennt als Grund ausdrücklich die abnehmende Antwortgenauigkeit großer Modelle bei Aufgaben mit spezifischem Fachkontext. Ein Modell, das alles ein bisschen weiß, ist bei einer engen Fachaufgabe oft schlechter als ein kleines, das genau diese Aufgabe trainiert hat ' + c(1) + '. Der Hebel ist also nicht die Größe, sondern die Passung.</p>'},
+  {'id': 'warum', 'h2': 'Drei Gründe, die für klein sprechen', 'html':
+   '<div class="table-scroll"><table class="data"><caption>Wann kleine Modelle gewinnen (eigene Zusammenstellung)</caption>'
+   '<thead><tr><th scope="col">Grund</th><th scope="col">Wirkung</th><th scope="col">Voraussetzung</th></tr></thead><tbody>'
+   '<tr><td class="nw">Latenz</td><td>Antwort in Bruchteilen der Zeit, wichtig in Formularen und Telefonie</td><td>Aufgabe klar umrissen</td></tr>'
+   '<tr><td class="nw">Kosten</td><td>Weniger Token, weniger Rechenzeit, oft lokal betreibbar</td><td>Testfälle, die Qualität belegen</td></tr>'
+   '<tr><td class="nw">Kontrolle</td><td>Daten bleiben im Haus oder auf dem Gerät</td><td>Betrieb und Updates geregelt</td></tr>'
+   '</tbody></table></div>'
+   '<p>Der dritte Punkt wird 2027 unterschätzt. Wo Daten das Haus nicht verlassen dürfen, ist ein kleines Modell auf eigener Hardware oft die einzige Option, die ohne langwierige Freigabe funktioniert.</p>'},
+  {'id': 'wann-klein-reicht', 'h2': 'Wann klein reicht und wann nicht', 'html':
+   '<p>Kleine Modelle tragen Aufgaben mit klarer Form: klassifizieren, extrahieren, zusammenfassen, umformulieren, prüfen. Sie tragen selten Aufgaben, die Weltwissen über viele Bereiche brauchen, mehrsprachig sauber sein müssen oder sehr lange Unterlagen in einem Durchgang verarbeiten sollen.</p>'
+   '<ul>'
+   '<li><b>Reicht:</b> Rechnungen in Felder überführen, Tickets vorsortieren, Antworten in einem festen Ton umschreiben, Standardfragen aus freigegebenen Unterlagen beantworten.</li>'
+   '<li><b>Reicht nicht:</b> Beratung in Randfällen, Texte mit vielen Quellen und Widersprüchen, Aufgaben, bei denen ein Fehler teuer ist und niemand gegenprüft.</li>'
+   '</ul>'
+   '<p>Der praktische Test ist immer derselbe: 200 echte Fälle aus dem eigenen Betrieb, beide Modelle blind bewerten, Fehlerquote je Aufgabe vergleichen. Wer diesen Test nicht macht, entscheidet über Modellgröße nach Gefühl.</p>'},
+  {'id': 'kosten', 'h2': 'Was der Unterschied kostet', 'html':
+   '<div class="table-scroll"><table class="data"><caption>Preise je Million Token, Standardstufe, Stand 28.12.2026 (USD)</caption>'
+   '<thead><tr><th scope="col">Modell</th><th scope="col">Eingabe</th><th scope="col">Ausgabe</th></tr></thead><tbody>'
+   '<tr><td class="nw">Mistral Small 4 ' + c(3) + '</td><td>0,15</td><td>0,60</td></tr>'
+   '<tr><td class="nw">Ministral 3 (8B) ' + c(3) + '</td><td>0,15</td><td>0,15</td></tr>'
+   '<tr><td class="nw">GPT-6 Luna ' + c(4) + '</td><td>0,10</td><td>0,50</td></tr>'
+   '<tr><td class="nw">GPT-6.3 Astra ' + c(4) + '</td><td>8,00</td><td>40,00</td></tr>'
+   '</tbody></table></div>'
+   '<p>Der Preisunterschied ist Faktor 50 und mehr. Er wird aber erst dann zum Vorteil, wenn die Qualität hält. Deshalb gehört zur Modellwahl ein Testset, das aus dem eigenen Betrieb stammt und mindestens die Fälle enthält, die 2026 schiefgegangen sind.</p>'},
+  {'id': 'weg', 'h2': 'Der Weg dorthin in fünf Schritten', 'html':
+   '<ol class="steps">'
+   '<li><b>Aufgabe zerlegen.</b> Große Aufgabe in kleine Schritte, die je eine klare Ausgabe haben.</li>'
+   '<li><b>Testset bauen.</b> 200 echte Fälle mit erwartetem Ergebnis, aus dem eigenen Alltag.</li>'
+   '<li><b>Klein starten.</b> Das kleinste Modell testen, das die Aufgabe besteht.</li>'
+   '<li><b>Nachhelfen.</b> Erst mit Beispielen im Prompt, dann mit Suche über eigene Unterlagen, zuletzt mit Fine-Tuning.</li>'
+   '<li><b>Betrieb klären.</b> Wer aktualisiert das Modell, wer prüft nach einem Update, wer darf zurückrollen?</li>'
+   '</ol>'
+   '<p>Schritt fünf ist der, an dem kleine Modelle scheitern. Ein lokal betriebenes Modell ohne Updateweg ist ein Sicherheitsrisiko mit guter Latenz.</p>'},
+ ],
+ 'faq': [
+  {'q': 'Was ist ein Small Language Model?', 'a': 'Eine Abgrenzung über die Größe: meist Modelle mit wenigen Milliarden Parametern, oft für eine Aufgabe oder eine Domäne trainiert. Die Grenze ist nicht genormt, in der Praxis liegt sie grob unter zehn Milliarden Parametern.'},
+  {'q': 'Ersetzen kleine Modelle große 2027?', 'a': 'Nein. Gartner erwartet nur, dass sie dreimal so häufig genutzt werden. Große Modelle bleiben für schwierige, offene Aufgaben im Einsatz.'},
+  {'q': 'Wann lohnt sich ein lokales Modell?', 'a': 'Wenn Daten das Haus nicht verlassen dürfen, die Latenz zählt und die Aufgabe eng genug ist, dass ein kleines Modell sie sicher besteht. Der Betrieb muss dabei mitgeplant werden.'},
+ ],
+ 'sources': [
+  {'title': 'Gartner Predicts by 2027, Organizations Will Use Small, Task-Specific AI Models Three Times More Than General-Purpose Large Language Models', 'publisher': 'Gartner', 'date': '09.04.2025', 'url': 'https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models'},
+  {'title': 'State of Open Source on Hugging Face: Fall 2026', 'publisher': 'Hugging Face', 'date': '30.11.2026', 'url': 'https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026'},
+  {'title': 'Mistral AI – Inference Pricing', 'publisher': 'Mistral AI', 'date': 'Stand 28.12.2026', 'url': 'https://docs.mistral.ai/inference/pricing'},
+  {'title': 'API-Preise (Pricing)', 'publisher': 'OpenAI', 'date': 'Stand 28.12.2026', 'url': 'https://developers.openai.com/api/docs/pricing'},
+ ],
+ 'related': ['ki-budget-2027', 'open-weight-modelle-2027', 'ki-trends-2027', 'ki-kleinunternehmen-2027'],
+ 'card_kind': 'Modelle',
+ 'card_title': 'Small Language Models 2027',
+ 'card_text': 'Wann klein reicht, was es kostet, wo die Grenze liegt.',
+})
+
+PAGES.append({
+ 'slug': 'open-weight-modelle-2027',
+ 'title': 'Open-Weight-Modelle 2027: Lücke klein, Fragen offen',
+ 'kicker': 'Modelle · KI 2027',
+ 'section': 'Modelle',
+ 'dek': 'Offene Modelle liegen laut Hugging Face nur noch wenige Monate zurück, bei rund einem Zehntel der Kosten. Was das für Beschaffung, Lizenzen und Betrieb heißt.',
+ 'keywords': 'Open-Weight-Modelle 2027, offene KI-Modelle, Open Source LLM, Modelllizenzen, chinesische KI-Modelle',
+ 'minutes': 9,
+ 'hero_alt': 'Symbolbild: zwei gleich hohe Türme, einer aus offenen Ringen, einer massiv.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Offene Gewichte sind keine Nische mehr, sondern eine Beschaffungsfrage.',
+ 'answer': '<p>Offene Modelle haben 2026 den Anschluss gefunden: Laut Hugging Face liegen die besten offenen Veröffentlichungen nur noch zwei bis fünf Monate hinter geschlossenen Modellen, bei deutlich niedrigeren Tokenpreisen ' + c(1) + '. Der Hub hostet über drei Millionen öffentliche Modelle, und die meisten der beliebtesten offenen Modelle stammen inzwischen aus China, von Qwen, Kimi und DeepSeek ' + c(1) + '. Für Unternehmen verschiebt sich damit die Frage von "offen oder geschlossen" zu "welche Lizenz, welcher Betrieb, welche Prüfung".</p>',
+ 'tldr': [
+  'Offene Modelle liegen laut Hugging Face zwei bis fünf Monate hinter der geschlossenen Spitze, je nach Benchmark ' + c(1) + '.',
+  'Beim Preis ist der Abstand größer als bei der Qualität: GLM-5.2 kostete 4,40 Dollar Ausgabe je Million Token gegen 50 Dollar bei Claude Fable 5 ' + c(1) + '.',
+  'Die Mehrheit der beliebtesten offenen Modelle kommt aus China, vor allem Qwen, Kimi und DeepSeek ' + c(1) + '.',
+  'In der Wissenschaft bleibt die Lücke größer: Auf Terminal-Bench-Science lagen offene Modelle bei 13 Prozent, das beste geschlossene bei 63 Prozent ' + c(1) + '.',
+ ],
+ 'sections': [
+  {'id': 'lage', 'h2': 'Die Lage: schnell, billig, mehrheitlich chinesisch', 'html':
+   '<p>Hugging Face beschreibt den Wandel in seinem Halbjahresbericht zum offenen Ökosystem. Qwen3.8-27B erreichte mehr als 13.000 Likes im ersten Monat, die schnellste Aufnahme eines Modells überhaupt, und überschritt 18.000 innerhalb von drei Monaten ' + c(1) + '. Insgesamt wächst der Hub auf über drei Millionen öffentliche Modelle, eine Million Datensätze und anderthalb Millionen Spaces.</p>'
+   '<p>Wichtiger als die Popularität ist die Herkunft: Die meisten der beliebtesten offenen Modelle stammen von Laboren aus China ' + c(1) + '. Wer offene Gewichte einsetzt, arbeitet 2027 mit hoher Wahrscheinlichkeit mit einem Modell, dessen Entwicklung und Dokumentation überwiegend außerhalb Europas entstanden ist. Das ist keine Wertung, aber ein Punkt für die Beschaffung.</p>'},
+  {'id': 'kosten', 'h2': 'Der Preisabstand ist größer als der Qualitätsabstand', 'html':
+   '<p>Die Composite-Auswertung von AI World ordnet die führenden offenen Veröffentlichungen je nach Benchmark zwei bis fünf Monate hinter vergleichbaren geschlossenen Modellen ein ' + c(1) + '. Beim Preis liegen die Dinge anders: GLM-5.2 übertraf Claude Fable 5 in einer Design-Auswertung, bei 4,40 Dollar Ausgabepreis je Million Token gegen 50 Dollar ' + c(1) + '. Das ist rund ein Zehntel.</p>'
+   '<p>Für Einkäufer heißt das: Der Preisvorteil ist real, aber er verschiebt sich. Wenn ein geschlossenes Modell die Aufgabe in einem Durchgang löst und ein offenes drei Anläufe braucht, ist der Preisvorteil weg. Deshalb zählt wie immer der Preis je abgeschlossenem Vorgang.</p>'},
+  {'id': 'grenzen', 'h2': 'Wo offene Modelle weiter hinterherhängen', 'html':
+   '<p>Die Lücke ist nicht gleichmäßig. In der Wissenschaft und bei langen Agentenaufgaben bleibt sie deutlich. Im Artificial-Analysis-Index v5 erreichten die stärksten Modelle mit offenen Gewichten 32 Punkte gegen 58 beim besten geschlossenen Modell. Auf Terminal-Bench-Science, der wissenschaftliche Arbeitsabläufe testet, lag das beste offene Modell bei 13 Prozent, das beste geschlossene bei 63 Prozent ' + c(1) + '. Die meisten getesteten offenen Modelle blieben unter zehn Prozent.</p>'
+   '<p>Für die Praxis bedeutet das eine klare Arbeitsteilung: offene Modelle für Aufgaben mit klarer Form und vielen Aufrufen, geschlossene Modelle für die Fälle, in denen ein Fehler teuer ist und die Aufgabe offen formuliert ist.</p>'},
+  {'id': 'lizenzen', 'h2': 'Lizenzen: der Teil, der im Einkauf landet', 'html':
+   '<p>Offene Gewichte sind nicht automatisch frei nutzbar. Drei Klassen sind üblich: permissive Lizenzen wie Apache 2.0, Nutzungsbedingungen mit Einschränkungen und reine Forschungs- oder Testlizenzen. Wer ein Modell produktiv einsetzt, muss die Lizenz lesen, nicht die Modellkarte überfliegen.</p>'
+   '<p>Drei Fragen entscheiden die meisten Fälle: Darf das Modell kommerziell genutzt werden? Gibt es eine Grenze bei der Nutzerzahl oder beim Umsatz? Und dürfen abgeleitete Modelle weitergegeben werden? Wer diese drei Fragen nicht beantworten kann, hat die Lizenz nicht geprüft.</p>'},
+  {'id': 'beschaffung', 'h2': 'Fünf Prüfpunkte vor dem Einsatz', 'html':
+   '<ul class="check">'
+   '<li>Lizenz lesen und die drei Kernfragen beantworten: kommerziell, Grenzen, Weitergabe.</li>'
+   '<li>Herkunft und Pflege prüfen: Wer veröffentlicht, wie oft gibt es Updates, gibt es Sicherheitsmeldungen?</li>'
+   '<li>Betrieb klären: eigene Hardware oder Anbieter, wer aktualisiert, wer rollt zurück?</li>'
+   '<li>Testset aus dem eigenen Betrieb, mindestens 200 Fälle, blind bewertet.</li>'
+   '<li>Ausstiegsszenario: Wie wird auf ein anderes Modell gewechselt, ohne die Anwendung neu zu bauen?</li>'
+   '</ul>'
+   '<p>Der letzte Punkt trennt Experimente von Systemen. Wer die Prompts, Werkzeuge und Auswertungen vom Modell entkoppelt, kann wechseln. Wer alles auf ein Modell zuschneidet, zahlt den Wechsel später doppelt.</p>'},
+ ],
+ 'faq': [
+  {'q': 'Sind offene Modelle 2027 so gut wie geschlossene?', 'a': 'Bei vielen Aufgaben annähernd, in der Wissenschaft und bei langen Agentenaufgaben deutlich schlechter. Hugging Face beziffert den Rückstand auf zwei bis fünf Monate bei vergleichbaren Benchmarks, mit großen Unterschieden je Aufgabe.'},
+  {'q': 'Darf ich ein offenes Modell kommerziell nutzen?', 'a': 'Das hängt von der Lizenz ab. Permissive Lizenzen wie Apache 2.0 erlauben das in der Regel, andere Modelle haben Grenzen bei Umsatz, Nutzerzahl oder Verwendung. Prüfen muss das der Betreiber, nicht der Anbieter.'},
+  {'q': 'Warum kommen so viele offene Modelle aus China?', 'a': 'Weil große chinesische Labore ihre Gewichte veröffentlichen und die Community sie schnell aufnimmt. Hugging Face stellt fest, dass die Mehrheit der beliebtesten offenen Modelle 2026 aus China kam.'},
+ ],
+ 'sources': [
+  {'title': 'State of Open Source on Hugging Face: Fall 2026', 'publisher': 'Hugging Face', 'date': '30.11.2026', 'url': 'https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026'},
+  {'title': 'Top Strategic Technology Trends for 2027', 'publisher': 'Gartner', 'date': '20.10.2026', 'url': 'https://www.gartner.com/en/articles/top-technology-trends-2027'},
+  {'title': 'KI-Boom treibt Rechenzentren in Deutschland – dennoch bauen USA und China Vorsprung aus', 'publisher': 'Bitkom e. V.', 'date': '03.11.2026', 'url': 'https://www.bitkom.org/Presse/Presseinformation/KI-Boom-treibt-Rechenzentren-in-Deutschland'},
+ ],
+ 'related': ['small-language-models-2027', 'ki-budget-2027', 'ki-souveraenitaet-2027', 'ki-trends-2027'],
+ 'card_kind': 'Modelle',
+ 'card_title': 'Open-Weight-Modelle 2027',
+ 'card_text': 'Zwei bis fünf Monate Rückstand, ein Zehntel der Kosten.',
+})
+
+PAGES.append({
+ 'slug': 'ki-rechenzentren-2027',
+ 'title': 'KI-Rechenzentren 2027: Strom, Standorte, Genehmigungen',
+ 'kicker': 'Infrastruktur · KI 2027',
+ 'section': 'Infrastruktur',
+ 'dek': '23,5 Milliarden Euro Investitionen, 23 Milliarden Kilowattstunden, 5.500 Megawatt Prognose: was der KI-Boom in Deutschland baut und wo es klemmt.',
+ 'keywords': 'KI Rechenzentren 2027, Rechenzentren Deutschland, Stromverbrauch KI, Rechenzentrumsstandorte, Megawatt KI',
+ 'minutes': 9,
+ 'hero_alt': 'Symbolbild: Reihen von Serverschränken, davor eine Stromleitung mit Messanzeige.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Kapazität wird in Megawatt verhandelt, nicht in Servern.',
+ 'answer': '<p>Die Investitionen in deutsche Rechenzentren erreichen 2026 mit 23,5 Milliarden Euro einen Rekord, ein Plus von 57 Prozent ' + c(1) + '. Der Strombedarf liegt bei rund 23 Milliarden Kilowattstunden und soll bis 2030 auf 35 bis 38 Milliarden steigen ' + c(1, 2) + '. Der Ausbau bleibt trotzdem hinter dem politischen Ziel zurück: Die Trendprognose für 2030 liegt bei 5.500 Megawatt, das Ziel bei rund 6.000 ' + c(1) + '.</p>',
+ 'tldr': [
+  'Investitionen 2026: 23,5 Milliarden Euro, plus 57 Prozent gegenüber 15 Milliarden im Vorjahr ' + c(1) + '.',
+  'KI- und HPC-Anteil an der IT-Leistung: 20 Prozent 2026, erwartete 36 Prozent 2030 und 55 Prozent 2035 ' + c(1) + '.',
+  'Strombedarf: 23 Milliarden Kilowattstunden 2026, 35 bis 38 Milliarden 2030, 56 bis 70 Milliarden 2035 ' + c(1) + '.',
+  'Hessen bleibt mit rund 1.200 Megawatt der größte Standort, Brandenburg baut 1.301 Megawatt zusätzlich ' + c(1) + '.',
+ ],
+ 'sections': [
+  {'id': 'zahlen', 'h2': 'Die Zahlen hinter dem Ausbau', 'html':
+   '<p>In Deutschland stehen gut 2.000 Rechenzentren mit mehr als 100 Kilowatt Anschlussleistung, darunter rund 100 große mit mehr als fünf Megawatt. Die gesamte IT-Anschlussleistung wächst 2026 auf 3.300 Megawatt und soll sich bis 2035 auf rund 9.700 Megawatt fast verdreifachen ' + c(1) + '. Allein die KI-Kapazität steigt von 670 Megawatt auf über 2.100 Megawatt 2030 und 5.300 Megawatt 2035.</p>'
+   '<p>Zum Vergleich: Für die USA werden 2035 rund 160 Gigawatt erwartet, für China 90 Gigawatt, für Europa insgesamt 37 Gigawatt ' + c(1) + '. Deutschland ist damit Europas größter Standort und global ein mittlerer.</p>'},
+  {'id': 'standorte', 'h2': 'Wo gebaut wird', 'html':
+   '<div class="table-scroll"><table class="data"><caption>Rechenzentrumskapazität nach Bundesland (Bitkom-Studie 2026)</caption>'
+   '<thead><tr><th scope="col">Region</th><th scope="col">Leistung</th><th scope="col">Besonderheit</th></tr></thead><tbody>'
+   '<tr><td class="nw">Hessen</td><td>rund 1.200 MW</td><td>2.000 MW zusätzlich im Bau, Raum Frankfurt-Rhein-Main</td></tr>'
+   '<tr><td class="nw">Bayern</td><td>rund 440 MW</td><td>zweitgrößter Standort</td></tr>'
+   '<tr><td class="nw">Nordrhein-Westfalen</td><td>rund 390 MW</td><td>450 MW im Bau</td></tr>'
+   '<tr><td class="nw">Brandenburg</td><td>rund 104 MW</td><td>1.301 MW im Bau, stärkster Zuwachs</td></tr>'
+   '</tbody></table></div>'
+   '<p>Für Unternehmen außerhalb dieser Regionen wird Latenz damit zum Auswahlkriterium. Wer Anwendungen mit harten Antwortzeiten betreibt, findet Kapazität zunehmend dort, wo Strom und Fläche verfügbar sind, nicht dort, wo die Belegschaft sitzt.</p>'},
+  {'id': 'strom', 'h2': 'Strom, Effizienz und die Grenzen des Netzes', 'html':
+   '<p>Der Energiebedarf wächst langsamer als die Rechenleistung, weil die Effizienz steigt. Der durchschnittliche PUE-Wert deutscher Rechenzentren sank von 1,63 im Jahr 2020 auf 1,42 im Jahr 2026. Moderne Server arbeiten bis zu dreimal so energieeffizient wie Systeme aus 2021 ' + c(1) + '. Beim Wasser zeigt der WUE-Wert einen Rückgang von 0,55 im Jahr 2023 auf 0,4 im Jahr 2025.</p>'
+   '<p>Trotzdem bleiben Netzanschluss, Flächen und Genehmigungen die Engpässe. Bitkom fordert wettbewerbsfähige Strompreise, einen schnelleren Netzausbau, effizientere Vergabe von Anschlusskapazität und vereinfachte Verfahren ' + c(1) + '. Von den befragten Branchenvertretern halten nur 33 Prozent die Ausbauziele für ausreichend ambitioniert, und nur 20 Prozent erwarten eine rasche Umsetzung ' + c(1) + '.</p>'},
+  {'id': 'was-das-fuer-unternehmen-heisst', 'h2': 'Was das für Unternehmen bedeutet', 'html':
+   '<ul>'
+   '<li><b>Rechenzeit bleibt knapp.</b> Wer 2027 Kapazität braucht, verhandelt über Laufzeiten und Reservierungen, nicht nur über Preise.</li>'
+   '<li><b>Region wird Teil der Architektur.</b> Datenresidenz und Latenz zusammenzudenken spart später Umbauten.</li>'
+   '<li><b>Strompreis ist ein IT-Thema.</b> Der Anteil der Energiekosten an der Rechnung steigt, während die Tokenpreise fallen.</li>'
+   '<li><b>Kleine Modelle passen zur Infrastruktur.</b> 68 Prozent der Befragten erwarten, dass in Deutschland vor allem kleinere KI-Modelle trainiert werden ' + c(1) + '. Für Anwender heißt das: Der Wettbewerb um die größten Modelle findet woanders statt.</li>'
+   '</ul>'},
+ ],
+ 'faq': [
+  {'q': 'Wie viel Strom verbrauchen Rechenzentren in Deutschland?', 'a': 'Rund 23 Milliarden Kilowattstunden im Jahr 2026. Bitkom erwartet 35 bis 38 Milliarden bis 2030 und 56 bis 70 Milliarden bis 2035.'},
+  {'q': 'Wie viel Rechenzentrumskapazität hat Deutschland?', 'a': '2026 rund 3.300 Megawatt IT-Anschlussleistung. Für 2030 erwartet die Trendprognose 5.500 Megawatt, das politische Ziel liegt bei rund 6.000.'},
+  {'q': 'Wird der Ausbau langsamer?', 'a': 'Er wächst, bleibt aber hinter dem Ziel zurück. Als Engpässe gelten Netzanschluss, Flächen, Strompreise und Genehmigungsverfahren.'},
+ ],
+ 'sources': [
+  {'title': 'KI-Boom treibt Rechenzentren in Deutschland – dennoch bauen USA und China Vorsprung aus', 'publisher': 'Bitkom e. V.', 'date': '03.11.2026', 'url': 'https://www.bitkom.org/Presse/Presseinformation/KI-Boom-treibt-Rechenzentren-in-Deutschland'},
+  {'title': 'Bitkom erwartet 2027 sprunghaften Anstieg der KI-Investitionen in Deutschland', 'publisher': 'Reuters über onvista', 'date': '30.12.2026', 'url': 'https://www.onvista.de/news/2026/12-30-bitkom-erwartet-2027-sprunghaften-anstieg-der-ki-investitionen-in-deutschland-0-20-26598233'},
+  {'title': '28,7 Milliarden Euro für KI: Deutscher Markt wächst um 48 Prozent', 'publisher': 'Bitkom e. V.', 'date': '22.09.2026', 'url': 'https://www.bitkom.org/Presse/Presseinformation/Deutscher-KI-Markt-waechst-um-48-Prozent'},
+ ],
+ 'related': ['ki-investitionen-2027', 'ki-souveraenitaet-2027', 'ki-trends-2027', 'open-weight-modelle-2027'],
+ 'card_kind': 'Infrastruktur',
+ 'card_title': 'KI-Rechenzentren 2027',
+ 'card_text': '23,5 Milliarden Euro, 23 Milliarden Kilowattstunden, 5.500 Megawatt.',
+})
+
+PAGES.append({
+ 'slug': 'ki-arbeitsmarkt-2027',
+ 'title': 'KI und Arbeitsmarkt 2027: Was Studien wirklich zeigen',
+ 'kicker': 'Arbeit · KI 2027',
+ 'section': 'Arbeit',
+ 'dek': 'Das IAB findet keinen Beschäftigungseinbruch durch KI, aber ein Warnsignal bei Berufseinsteigern. Was die Zahlen tragen und welche Schlüsse zu weit gehen.',
+ 'keywords': 'KI Arbeitsmarkt 2027, KI Jobs Deutschland, IAB Studie KI, KI Berufseinsteiger, KI Beschäftigung',
+ 'minutes': 8,
+ 'hero_alt': 'Symbolbild: zwei Kurven, die sich kreuzen, daneben eine dritte, die flach bleibt.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Die Kurven laufen je nach Altersgruppe auseinander.',
+ 'answer': '<p>Das Institut für Arbeitsmarkt- und Berufsforschung findet für Deutschland bisher keinen Beschäftigungseinbruch durch KI. In Berufen mit hoher KI-Betroffenheit wuchs die Vollzeitbeschäftigung seit 2022 sogar stärker als in weniger betroffenen Berufen. Ein Warnsignal zeigt sich bei den 20- bis 29-Jährigen: Dort ging die Beschäftigung in stark betroffenen Berufen um 1,2 Prozentpunkte stärker zurück, statistisch allerdings nicht signifikant ' + c(1) + '.</p>',
+ 'tldr': [
+  'Kein flächendeckender Abbau: In KI-Berufen wuchs die Vollzeitbeschäftigung bei den 30- bis 39-Jährigen um fast 6 Prozentpunkte stärker als in weniger betroffenen Berufen ' + c(1) + '.',
+  'Bei den 20- bis 29-Jährigen zeigt sich ein negativer Zusammenhang von 1,2 Prozentpunkten, der über die Zeit stärker wird, aber nicht signifikant ist ' + c(1) + '.',
+  'Die Konjunktur erklärt mehr als die Technik: In schwächelnden Sektoren ging die Beschäftigung junger Menschen zwischen 2022 und 2025 um 4,2 Prozent zurück ' + c(1) + '.',
+  'Das IW Köln findet bisher keinen Nachteil auf dem Arbeitsmarkt durch hohe KI-Nähe des Berufs ' + c(3) + '.',
+ ],
+ 'sections': [
+  {'id': 'befund', 'h2': 'Der Befund in einem Absatz', 'html':
+   '<p>Das IAB hat die Entwicklung der Vollzeitbeschäftigung in Berufen mit hoher und niedriger KI-Betroffenheit seit 2022 verglichen. Ergebnis: In stark betroffenen Berufen war das Wachstum bei den 30- bis 39-Jährigen um fast sechs Prozentpunkte und bei den 40- bis 64-Jährigen um rund fünf Prozentpunkte höher als in weniger betroffenen Berufen ' + c(1) + '. Ein allgemeiner Einbruch lässt sich daraus nicht ableiten.</p>'
+   '<p>Das IW Köln kommt in einem eigenen Kurzbericht zum selben Schluss: Eine hohe KI-Nähe des Berufs war bisher kein Nachteil auf dem Arbeitsmarkt ' + c(3) + '. Zwei unabhängige Institute, zwei ähnliche Befunde.</p>'},
+  {'id': 'altersgruppen', 'h2': 'Wo es doch weh tut', 'html':
+   '<div class="table-scroll"><table class="data"><caption>Vollzeitbeschäftigung in KI-Berufen gegenüber weniger betroffenen Berufen (IAB, 2022 bis 2025)</caption>'
+   '<thead><tr><th scope="col">Altersgruppe</th><th scope="col">Unterschied</th><th scope="col">Einordnung</th></tr></thead><tbody>'
+   '<tr><td class="nw">30 bis 39 Jahre</td><td>fast +6 Prozentpunkte</td><td>KI-Berufe wachsen deutlich stärker</td></tr>'
+   '<tr><td class="nw">40 bis 64 Jahre</td><td>rund +5 Prozentpunkte</td><td>ebenfalls stärkeres Wachstum</td></tr>'
+   '<tr><td class="nw">20 bis 29 Jahre</td><td>−1,2 Prozentpunkte</td><td>negativ, aber nicht signifikant, über die Zeit stärker werdend</td></tr>'
+   '</tbody></table></div>'
+   '<p>Die Autoren betonen, dass eine höhere KI-Betroffenheit nicht zwingend eine schwächere Beschäftigungsentwicklung bedeutet. Der Zusammenhang bei jungen Beschäftigten sei statistisch nicht signifikant, verstärke sich aber über die Zeit ' + c(1) + '. Ein Warnsignal sehen sie im Verarbeitenden Gewerbe und in nicht akademisch geprägten Berufen.</p>'},
+  {'id': 'konjunktur', 'h2': 'Die Konjunktur erklärt mehr als die Technik', 'html':
+   '<p>Die wichtigste Zahl der Studie ist keine KI-Zahl: In wirtschaftlich schwächelnden Sektoren ging die Beschäftigung junger Menschen zwischen 2022 und 2025 um 4,2 Prozent zurück ' + c(1) + '. Die Wirtschaftsschwäche hat laut IAB deutlich mehr zum Rückgang beigetragen als die Technik. Wer aus der Beschäftigungsstatistik eine KI-Folge macht, übersieht diesen Teil.</p>'
+   '<p>Für 2027 heißt das: Die Arbeitsmarktfrage wird weniger davon abhängen, wie gut Modelle werden, als davon, wie sich Auftragslage und Zinsen entwickeln. KI verschiebt die Aufgaben, nicht die Zahl der Aufträge.</p>'},
+  {'id': 'was-feht', 'h2': 'Was die Studien nicht zeigen', 'html':
+   '<p>Drei Dinge lassen sich aus den Zahlen nicht ableiten. Erstens keine Prognose: Beide Institute beschreiben die Vergangenheit bis 2025, nicht die Zukunft. Zweitens keine Kausalität: Dass ein Beruf KI-nah ist, heißt nicht, dass KI die Beschäftigung verändert hat. Drittens keine Aussage über Aufgaben: Die Statistik zählt Stellen, nicht Tätigkeiten.</p>'
+   '<p>Wer 2027 Personal plant, sollte deshalb auf Aufgaben schauen. Wo ein Modell einen Teilschritt übernimmt, entsteht selten eine ganze Stelle weniger, sondern eine andere Stelle: weniger Erfassung, mehr Prüfung, mehr Kommunikation.</p>'},
+  {'id': 'unternehmen', 'h2': 'Was Unternehmen 2027 tun können', 'html':
+   '<ul class="check">'
+   '<li>Berufseinsteiger nicht allein lassen: Die Fälle, in denen KI-Nähe negativ wirkt, betreffen junge Beschäftigte in Routinetätigkeiten.</li>'
+   '<li>Aufgaben statt Stellen beschreiben: Welche Schritte übernimmt das Modell, welche bleiben, welche kommen hinzu?</li>'
+   '<li>Weiterbildung mit Bezug zum Arbeitsplatz, nicht als allgemeiner Kurs.</li>'
+   '<li>Fehlerkultur: Wer einen Modellfehler meldet, sollte nicht der Leidtragende sein.</li>'
+   '</ul>'},
+ ],
+ 'faq': [
+  {'q': 'Vernichtet KI 2027 Arbeitsplätze in Deutschland?', 'a': 'Die vorliegenden Studien zeigen für die Jahre bis 2025 keinen allgemeinen Abbau. Das IAB findet bei Berufseinsteigern ein negatives, aber statistisch nicht signifikantes Signal. Prognosen für 2027 lassen sich daraus nicht ableiten.'},
+  {'q': 'Welche Berufe sind besonders betroffen?', 'a': 'Berufe mit vielen Routineaufgaben und hohem Textanteil. Das IAB sieht Warnsignale im Verarbeitenden Gewerbe und in nicht akademisch geprägten Berufen, nicht nur bei Akademikern.'},
+  {'q': 'Was bedeutet KI-Nähe eines Berufs?', 'a': 'Der Anteil der Tätigkeiten, die ein Sprachmodell theoretisch unterstützen könnte. Hohe KI-Nähe heißt nicht automatisch weniger Beschäftigung, wie das IW Köln zeigt.'},
+ ],
+ 'sources': [
+  {'title': 'KI bisher kein Jobkiller, aber Berufseinsteiger zunehmend betroffen (Presseinformation)', 'publisher': 'IAB', 'date': '13.10.2026', 'url': 'https://iab.de/presseinfo/ki-bisher-kein-jobkiller-aber-berufseinsteiger-zunehmend-betroffen/'},
+  {'title': 'KI als Jobkiller für Berufseinsteiger? Entwarnung mit Vorbehalt', 'publisher': 'IAB-Forum', 'date': 'Oktober 2026', 'url': 'https://iab-forum.de/ki-als-jobkiller-fuer-berufseinsteiger-entwarnung-mit-vorbehalt/'},
+  {'title': 'KI-Nähe des Berufs bisher kein Nachteil auf dem Arbeitsmarkt (IW-Kurzbericht)', 'publisher': 'Institut der deutschen Wirtschaft', 'date': '2026', 'url': 'https://www.iwkoeln.de/fileadmin/user_upload/Studien/Kurzberichte/PDF/2026/IW-Kurzbericht_2026-KI-N%C3%A4he-und-Arbeitslosigkeit.pdf'},
+  {'title': 'Bitkom erwartet 2027 sprunghaften Anstieg der KI-Investitionen in Deutschland', 'publisher': 'Reuters über onvista', 'date': '30.12.2026', 'url': 'https://www.onvista.de/news/2026/12-30-bitkom-erwartet-2027-sprunghaften-anstieg-der-ki-investitionen-in-deutschland-0-20-26598233'},
+ ],
+ 'related': ['ki-im-handwerk-2027', 'ki-kleinunternehmen-2027', 'ki-trends-2027', 'ki-governance-2027'],
+ 'card_kind': 'Arbeit',
+ 'card_title': 'KI und Arbeitsmarkt 2027',
+ 'card_text': 'Kein Jobkiller, aber ein Warnsignal bei Berufseinsteigern.',
+})

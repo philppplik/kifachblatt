@@ -28,6 +28,11 @@ COVERS = [
     ('ki-agenten-2027', 'KI-Agenten 2027: was produktiv wird', VIOLET),
     ('ki-governance-2027', 'KI-Governance 2027: Regeln für Agenten', BLUE),
     ('ki-budget-2027', 'KI-Budget 2027: die fünf Kostenblöcke', GOLD),
+    ('ki-richtlinie-vorlage', 'KI-Richtlinie: was wirklich hineingehört', VIOLET),
+    ('small-language-models-2027', 'Kleine Modelle: wann sie reichen', CORAL),
+    ('open-weight-modelle-2027', 'Offene Modelle: Lücke klein, Fragen offen', BLUE),
+    ('ki-rechenzentren-2027', 'KI-Rechenzentren: Strom, Flächen, Grenzen', GOLD),
+    ('ki-arbeitsmarkt-2027', 'KI und Arbeitsmarkt: was Studien zeigen', CORAL),
 ]
 
 
