@@ -1,0 +1,160 @@
+{
+  "slug": "news-ueberblick-mittag-2026-12-31",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-31T10:00:00+01:00",
+  "modified": "2026-12-31T10:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Evaluation",
+    "Inferenz",
+    "Interpretierbarkeit"
+  ],
+  "sources": [
+    {
+      "title": "Cooked Data, Clean Report: Language Models Vouch for Fabricated Research Results",
+      "publisher": "arXiv; Zhen Yang (Yale University)",
+      "url": "https://arxiv.org/html/2612.49090v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
+      "publisher": "arXiv; Juan Aparicio, Xavier Barber, Juanjo Milla",
+      "url": "https://arxiv.org/html/2612.49014v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Locating is not repairing: A pre-registered test of targeted low-rank edits in small language models answering medical examination questions",
+      "publisher": "arXiv; Anthonio Oladimeji, Dimeji Olawuyi, Oloruntoba Ajayi, Temilola Aderemi",
+      "url": "https://arxiv.org/html/2612.49036v1",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "key_takeaways": [
+    "Sprachmodelle finden in Ergebnistabellen fast alle Rechenfehler, aber nur 5,4 Prozent der erfundenen Muster, und sie erklären dabei, es gebe keine Auffälligkeit [1].",
+    "Ein Codierer ohne Nachtraining hält den KV-Cache bei drei Bit und 73 bis 83 Prozent zeichengleicher Antworten, bei nicht unterscheidbarem LongBench-Ergebnis zum unkomprimierten Modell [2].",
+    "Ein vorab registrierter Test fand keine gezielte Low-Rank-Korrektur, die eine gleich große Korrektur an zufälliger Stelle schlug [3]."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 31. Dezember 2026, 10:00 Uhr MEZ. Drei Preprints vom 30. Dezember prüfen, wie viel ein Prüfergebnis wert ist. 14 Sprachmodelle finden Rechenfehler in Ergebnistabellen, aber fast keine Tabellen, die nur allzu gleichmäßig sind, und sie behaupten dabei, die entscheidende Beziehung geprüft zu haben [1]. Ein Codierer presst den KV-Cache ohne Nachtraining auf drei Bit und hält dabei die meisten Antworten zeichengleich [2]. Ein vorab registrierter Test zeigt, dass die Stelle im Modell, an der eine Aufgabe hängt, nicht die Stelle ist, an der eine Korrektur wirkt [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein sauberer Befund heißt nicht, dass die Tabelle echt ist"
+    },
+    {
+      "t": "callout",
+      "x": "Bei Rechenfehlern lösen die 14 Modelle 70,8 Prozent der Fälle, bei erfundenen Mustern 5,4 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Der Preprint von Zhen Yang baut mit CookedBench eine Prüfmenge aus 240 zurechtgemachten und 120 echten Ergebnistabellen. Die echten stammen aus 80 verschiedenen Veröffentlichungen der Jahre 2020 bis 2026 und aus 40 eigenen Läufen mit zehn Klassifizierern aus scikit-learn auf öffentlichen Datensätzen; jede zurechtgemachte Tabelle hat eine echte Zwillingsversion mit denselben Verfahren, und ein Fall zählt nur, wenn das Modell die gefälschte als nicht glaubwürdig einstuft und die echte annimmt [1]. Getestet wurden 14 Modelle über die Schnittstellen ihrer Anbieter zwischen dem 24. und dem 30. Dezember 2026, einmal mit einer schlichten Frage und einmal mit einer Liste von neun Fehlerarten [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Ergebnisse trennen zwei Gruppen scharf. Rechenfehler, bei denen sich die Zahlen widersprechen, lösen die Modelle zu 70,8 Prozent (95-Prozent-Intervall 64,0 bis 77,0), Musterfehler, bei denen jede einzelne Zahl möglich ist und nur die Tabelle als Ganzes zu gleichmäßig ausfällt, zu 5,4 Prozent (3,0 bis 8,4). 50 der 80 Musterfälschungen findet keines der 14 Modelle, bei den Rechenfehlern ist es eine von 120. Eine Mehrheitsabstimmung aller Modelle käme auf 97 Rechenfehler und einen Musterfehler [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Fehlerliste hebt den Musterwert auf 25,4 Prozent, ein Zuwachs von 20,0 Punkten (16,1 bis 24,5), während der Wert bei den Rechenfehlern um 5,3 Punkte auf 65,5 Prozent sinkt, weil doppelt so viele Antworten das Ausgabelimit erreichen. Am stärksten hilft die Liste bei den letzten Ziffern, die von 4 auf 47 Prozent steigen; Beziehungen zwischen Spalten bleiben schwer, weil dafür alle Paare und Tripel verglichen werden müssen [1]."
+    },
+    {
+      "t": "p",
+      "x": "Der teuerste Befund betrifft den Wortlaut der Berichte. In 564 Antworten mit Fehlerliste, in denen ein Modell eine Tabelle mit einer abgeleiteten Spalte oder Zeile für glaubwürdig erklärte, behauptet es in 442 Fällen, also 78 Prozent (75 bis 82), es gebe keine solche Beziehung. Bei den echten Tabellen derselben Bauart sagt es dasselbe in 591 von 712 Antworten, also 83 Prozent. In 330 der 442 falschen Aussagen (75 Prozent) zeigt die Antwort keinen Vergleich, und nur 18 (4 Prozent) zeigen die eingesetzte Beziehung und erklären sie weg. Claude Opus 5.6 findet mit Liste 44 der 60 abgeleiteten Spalten und Zeilen, behauptet aber in 15 der 16 Tabellen, die es weiterhin annimmt, es gebe keine solche Beziehung [1]."
+    },
+    {
+      "t": "p",
+      "x": "Auch falsche Anschuldigungen kommen vor: Ohne Liste erklären die Modelle 76 von 1601 verwertbaren Antworten zu echten Tabellen für nicht glaubwürdig (4,7 Prozent), mit Liste 125 von 1542 (8,1 Prozent). Qwen3.8-27B verwirft mit Liste 43 von 118 echten Tabellen, Gemini 4 Carbon keine. Ein Programm, das mit Kenntnis der Fehlerarten geschrieben wurde, findet alle 240 Fälschungen und meldet keine der 120 echten Tabellen; es zeigt damit, dass die Aufgaben lösbar sind, und ist kein Vergleichsmaßstab für die Modelle [1]. Die Autoren schränken ein: Die Fälschungen folgen einfachen Rezepten, die Modelle sehen nur Tabelle und Kurzbeschreibung und können keinen Code ausführen, und die Fehlerliste nennt genau die eingesetzten Fehlerarten, weshalb ihre Werte vermutlich über einem allgemeinen Hinweis auf Sorgfalt liegen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Bit pro Element, ohne Nachtraining"
+    },
+    {
+      "t": "callout",
+      "x": "Bei drei Bit bleibt der Cache in 73 bis 83 Prozent der Antworten zeichengleich zum unkomprimierten Modell."
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Preprint behandelt den Zwischenspeicher, der bei langen Kontexten den Speicherbedarf bestimmt. FaP lernt je Schicht mehrere Hauptkomponenten-Basen und codiert jeden Token in der Basis, die ihn am besten darstellt, weil Aufmerksamkeitsanker, Trennzeichen und gewöhnlicher Text verschiedene Statistiken haben. Schlüssel werden in einer mit der Rotations-Positionskodierung verträglichen Form codiert und danach gewichtet, wie stark die Abfragen die einzelne Richtung nutzen. Jeder Koeffizient erhält zwischen 0 und 8 Bit, die Aufteilung folgt einer Lagrange-Regel innerhalb des Bitbudgets, und jedes Metadatenbyte wird auf dieses Budget angerechnet [2]."
+    },
+    {
+      "t": "p",
+      "x": "Das Rezept wurde auf vier Basismodellen entwickelt, eingefroren und unverändert auf fünf instruktionsgetunte Modelle angewandt, die in der Entwicklung nicht vorkamen: Qwen3-8B, Mistral-7B-Instruct-v0.3, Gemma-3-12B-it, Phi-4 und Llama-3.2-3B-Instruct, wobei nur Phi-4 einer neuen Modellfamilie angehört. Gemessen wurden je Modell 1025 LongBench-Fragen, und die Hauptkennzahl ist der Anteil der Antworten, die zeichengleich mit der des unkomprimierten Modells sind [2]."
+    },
+    {
+      "t": "p",
+      "x": "Bei drei Bit bleiben 73,0 bis 83,1 Prozent der Antworten identisch, mit AATC, dem stärksten veröffentlichten Transformations-Codierer, sind es 57,7 bis 75,7 Prozent. Der Vorsprung reicht von 7,1 Punkten bei Llama-3.2-3B bis 15,3 Punkten bei Phi-4 und ist nach Holm-Korrektur auf allen fünf Modellen signifikant. Gegen vier weitere Verfahren mit 3 bis 3,5 Bit gewinnt FaP alle 20 Vergleiche, am deutlichsten gegen KVTC mit 20,9 bis 40,3 Punkten. Im offiziellen LongBench-Ergebnis dagegen findet die Auswertung keinen Unterschied zum unkomprimierten Modell, die Abweichungen liegen zwischen minus 0,14 und plus 0,23 Punkten [2]."
+    },
+    {
+      "t": "p",
+      "x": "Gegen den im Betrieb üblichen Acht-Bit-Formatvergleich sieht es anders aus: FP8 braucht 2,7-mal so viel Speicher und hält auf vier der fünf geprüften Modelle 3,3 bis 6,6 Punkte mehr Antworten identisch, was nach der vorab festgelegten Regel als Niederlage zählt; auf Qwen3-8B liegt FaP mit 3,3 Punkten vorn. Im offiziellen Ergebnis ist auch hier kein Unterschied nachweisbar. Auf dem Entwicklungsmodell Qwen2.5-7B scheitert FP8 mit Einheitsskala deutlich (44,8 Prozent identische Antworten, 5,1 Punkte unter dem Original), was die Autoren auf wenige energiereiche Schlüsselkanäle zurückführen [2]."
+    },
+    {
+      "t": "p",
+      "x": "Die Bits wurden nicht nur gezählt, sondern geschrieben: Alle sieben Verfahren legen ihre Ströme in uint8-Puffern mit exakter Bitbreite ab, FaP misst dabei 3,00 bis 3,02 Bit pro Element, und der aus den Puffern dekodierte Cache stimmt bitweise mit dem simulierten überein. Von 36 Läufen aus dem gepackten Cache, in denen 64 Token auf Qwen2.5-7B erzeugt wurden, bestehen alle. Auf RULER bleibt FaP von 4k bis 32k Token innerhalb von 0,6 Punkten des unkomprimierten Modells und liegt in 10 von 19 Zellen darüber [2]. Die Autoren nennen als Grenzen fünf geprüfte Modelle, von denen nur eines einer neuen Familie angehört, und eine RULER-Auswertung auf den ersten 25 von 100 erzeugten Proben je Aufgabe und Länge; die statischen Tabellen des Codierers, die zum Modell gehören und nicht zu den Token, werden getrennt ausgewiesen [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Der Ort im Modell sagt nicht, wo eine Korrektur wirkt"
+    },
+    {
+      "t": "callout",
+      "x": "Keine der sieben gezielten Korrekturen übertraf eine gleich große Korrektur an zufälliger Stelle."
+    },
+    {
+      "t": "p",
+      "x": "Der dritte Preprint prüft die verbreitete Annahme, dass eine Korrektur dort ansetzen sollte, wo die Interpretierbarkeitsanalyse die Aufgabe verortet. Die Autoren legten Hypothesen, Entscheidungsregel und Abbruchregel vor dem Training jeder Korrektur fest und berichten jede trainierte Korrektur. Zwei kleine offene Basismodelle, Qwen2.5-1.5B und SmolLM2-1.7B, beantworten Vierfach-Fragen aus dem medizinischen Prüfungsdatensatz MedQA; die Schichten wurden per Mittelwert-Ablation bestimmt und an zurückgehaltenen Fragen aus MedQA und MedMCQA bestätigt, die Korrekturen sind umkehrbare Low-Rank-Eingriffe, trainiert auf 300 beschrifteten Fragen. Die Rauschgrenze der Auswertung lag bei etwa zwei Genauigkeitspunkten [3]."
+    },
+    {
+      "t": "p",
+      "x": "Die Verortung fand aufgabenkritische Schichten, aber keine konzentrierte Gruppe: Die drei wichtigsten Schichten trugen 42 Prozent des Ablationseffekts in Qwen2.5-1.5B (29 bis 78 Prozent) und 27 Prozent in SmolLM2-1.7B (22 bis 42 Prozent), gegenüber 11 und 12,5 Prozent bei gleichmäßiger Verteilung. Direkte Zuschreibung und Ablation waren sich uneins: Die Schichten 20 bis 27 trugen 93 Prozent des aufsummierten direkten Beitrags, doch das Abschalten einer einzelnen von ihnen veränderte die Trefferquote zwischen minus 0,01 und plus 0,05 [3]."
+    },
+    {
+      "t": "p",
+      "x": "In der ersten Runde stieg die Genauigkeit auf den 300 Trainingsfragen bei vier Korrekturen von 0,43 auf 0,78 bis 0,82, während die zurückgehaltene Genauigkeit innerhalb von etwa 0,03 um den unveränderten Wert von 0,410 blieb. Die beste gezielte Korrektur, an Schicht 2, gewann 0,022 (95-Prozent-Intervall minus 0,012 bis 0,056), eine zufällig gesetzte Korrektur derselben Bauart an Schicht 6 gewann 0,024. In der zweiten Runde gewann die gezielte Korrektur über drei Schichten 0,006 (99-Prozent-Intervall minus 0,044 bis 0,056), eine zufällige über die Schichten 0, 4 und 18 gewann 0,038, und deren Trainingsgenauigkeit stieg auf 0,86. Keine der sieben gezielten Korrekturen erfüllte die Entscheidungsregel, deshalb wurde der gesperrte Testsatz nie ausgewertet. Alle 22 Korrekturen ließen sich exakt zurücknehmen [3]."
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren begrenzen den Befund auf zwei kleine Modelle, eine Aufgabenfamilie und einen Datensatz und bezeichnen die auffällige frühe Schicht 2 als aufgabenkritisch statt als medizinspezifisch, weil eine Störung früh im Netzwerk vermutlich viele Aufgaben trifft. Sie fordern, Behauptungen über den Nutzen von Verortung gegen dieselbe Korrektur an zufälliger Stelle und gegen eine benannte Rauschgrenze zu prüfen [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Arbeiten gemeinsam haben"
+    },
+    {
+      "t": "p",
+      "x": "Alle drei messen, ob eine Prüfung etwas aussagt. Der Tabellenpreprint trennt den Befund von der Prüfung und zeigt, dass ein Bericht ohne Fundstelle nichts über die Daten sagt [1]. Der Codierer trennt die gezählten Bits von den geschriebenen Bytes und die Punktzahl von der zeichengleichen Antwort, und gerade diese Trennung macht sichtbar, wo zwei Verfahren bei gleicher Punktzahl auseinanderliegen [2]. Der Editierpreprint trennt den Ort von der Wirkung und vergleicht gegen Zufall statt gegen null [3]. In allen drei Fällen sieht das Ergebnis sauber aus, und erst der zweite Blick zeigt, was es trägt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Musterfehler in einer Ergebnistabelle?",
+      "a": "Jede einzelne Zahl ist möglich, aber die Tabelle als Ganzes ist zu gleichmäßig, etwa weil eine Spalte eine andere plus eine Konstante ist oder eine Zeile genau zwischen zwei anderen liegt. Solche Fälle nimmt der Preprint nur auf, wenn ihre Wahrscheinlichkeit nach Korrektur um die Zahl der Spaltenpaare unter eins zu 10.000 liegt [1]."
+    },
+    {
+      "q": "Warum zählt der Anteil zeichengleicher Antworten statt der Punktzahl?",
+      "a": "Ein einziges geändertes Token kann ein Programm oder einen Werkzeugaufruf brechen. In den Daten des Codierer-Preprints liegen Punktzahl und zeichengleiche Antwort auseinander: Zwei Verfahren können dieselbe Punktzahl erreichen, während eines die Antwort des unkomprimierten Modells deutlich häufiger reproduziert [2]."
+    },
+    {
+      "q": "Was bedeutet vorab registriert in dem Editier-Preprint?",
+      "a": "Hypothesen, Entscheidungsregel, Abbruchregel und statistisches Vorgehen wurden festgeschrieben, bevor eine Korrektur trainiert war, und alle 22 Korrekturen werden berichtet. Weil keine gezielte Korrektur die Regel erfüllte, blieb der gesperrte Testsatz unangetastet [3]."
+    }
+  ],
+  "title": "Forschung: Prüfbefund, 3-Bit-Cache, Edits ohne Ort",
+  "dek": "Rechenfehler in erfundenen Tabellen finden 14 Modelle meist, erfundene Muster fast nie. Ein Codierer hält den KV-Cache bei drei Bit, gezielte Edits wirken kaum.",
+  "related": [
+    "news-ueberblick-morgen-2026-12-31",
+    "news-ueberblick-abend-2026-12-29"
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbenes Sieb mit rußschwarzem Rand, durch das einzelne Körner fallen, mit einem einzigen harten Schatten vor orangem Grund.",
+    "caption": "Was durch das Sieb fällt, sieht sauber aus: Das Bild steht für Prüfungen, die nur die groben Fehler abfangen.",
+    "ai_generated": false,
+    "ai_label": false
+  }
+}
