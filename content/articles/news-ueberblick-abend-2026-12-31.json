@@ -1,0 +1,152 @@
+{
+  "slug": "news-ueberblick-abend-2026-12-31",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-31T15:45:00+01:00",
+  "modified": "2026-12-31T15:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Evaluation",
+    "Agenten",
+    "Langkontext"
+  ],
+  "sources": [
+    {
+      "title": "Learning When to Forget at Long Contexts",
+      "publisher": "arXiv; Jatin Prakash, Aviv Bick, Luke McDermott, Rajesh Ranganath, Albert Gu, Nimit Sohoni",
+      "url": "https://arxiv.org/html/2612.49109v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Doubt Where Doubt Is Due: Metacognitive AI and the Use of Peer Information in Collective Decisions",
+      "publisher": "arXiv; Xiang (Charlie) Cheng, Eaman Jahani, Siva Viswanathan (University of Maryland)",
+      "url": "https://arxiv.org/html/2612.49032v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
+      "publisher": "arXiv; Chuyu Ma, Shangzhe Ning, Weiyu Ma, Zikang Li, Xinyu Cui, Jian Zhao",
+      "url": "https://arxiv.org/html/2612.49047v1",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "key_takeaways": [
+    "Ein gelerntes Maß an Vergessen hält die Trefferquote eines 800-Millionen-Modells bei 32K und 64K Token mindestens 17 Punkte über jedem anderen geprüften Verfahren, bei unter 0,1 Prozent zusätzlichen Parametern [1].",
+    "Ein KI-System, das nur nachfragt statt zu empfehlen, senkt die Sicherheit falsch liegender Teilnehmer um 8,5 Punkte stärker als ein festes Fragenformular und erhöht unter widersprüchlichen Peer-Signalen die Trefferquote um 12,7 Punkte [2].",
+    "Coding-Agenten schreiben eigenständige Regelwerke, die ohne Modellaufruf spielen; in einem Wettbewerb über sieben Spiele mit 124.568 Partien führt ein System in allen sieben Spielen, und die Prüfung von Code und Aktionsprotokoll legt stille Fehler offen [3]."
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 31. Dezember 2026, 15:45 Uhr MEZ. Drei Preprints vom 30. Dezember behandeln, wie weit eine Fähigkeit trägt. Ein gelerntes Maß an Vergessen hält ein Sprachmodell über seine Trainingslänge hinaus zusammen, während alle geprüften Alternativen bei 32K und 64K Token einbrechen [1]. Ein vorab registriertes Experiment zeigt, dass ein KI-System, das nur nachfragt, die Sicherheit dort senkt, wo sie falsch ist, und sie dort lässt, wo sie stimmt [2]. Coding-Agenten schreiben eigenständige Regelwerke, die eingefroren ohne jeden Modellaufruf spielen, und die Prüfung von Code und Aktionsprotokoll macht sichtbar, woran sie scheitern [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein gelerntes Maß an Vergessen für lange Kontexte"
+    },
+    {
+      "t": "callout",
+      "x": "Bei 32K und 64K Token liegt die Trefferquote mindestens 17 Punkte über jedem anderen geprüften Verfahren."
+    },
+    {
+      "t": "p",
+      "x": "Die Positionskodierung entscheidet, wie weit ein Modell zurückgreifen kann. Die übliche Rotationskodierung arbeitet gut innerhalb der Trainingslänge und scheitert darüber, Kodierungen mit Abklingen wie ALiBi und FoX extrapolieren besser, gewichten aber ferne Token ab und lassen das Modell entfernte Information vergessen; ganz ohne Positionskodierung wiederum leidet die Sprachmodellierung. QDecay setzt die Stärke des Abklingens für jede Abfrage einzeln: bleibt sie erhalten, wirkt der Vorteil naher Token, wird sie ganz abgeschaltet, verhält sich die Abfrage wie ohne Positionskodierung und erreicht weit zurückliegende Stellen. Der Zusatz kostet unter 0,1 Prozent zusätzliche Parameter und ist mit schnellen Aufmerksamkeitskernen im Stil von FlashAttention verträglich [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren trainieren Transformer mit 250 Millionen Parametern auf 10 Milliarden Token und mit 800 Millionen Parametern auf 30 Milliarden Token, beide auf FineWeb-Edu mit 4K Kontext, und vergleichen gegen RoPE, ALiBi, FoX, Wall, PaTH und den Verzicht auf Positionskodierung. In der synthetischen Rückrufaufgabe MQAR bleibt QDecay bis zur 100-fachen Trainingslänge nahezu perfekt, während die anderen Kodierungen schon kurz hinter der Trainingslänge einbrechen [1]."
+    },
+    {
+      "t": "p",
+      "x": "Beim kurzen Kontext liegt QDecay gleichauf oder vorn: Das 250-Millionen-Modell erreicht eine Perplexität von 29,1 gegen 36,7 bei RoPE und eine Rückrufquote von 42,8 gegen 32,8, das 800-Millionen-Modell 16,2 gegen 18,0 und 56,6 gegen 54,1. Über die Trainingslänge hinaus bleibt die Perplexität bis 64K Token, dem 16-Fachen, stabil, während jede andere geprüfte Kodierung nachlässt. Auf RULER liegt QDecay bei 32K und 64K mindestens 17 Punkte vor jedem anderen Verfahren, das dort nahe null fällt, und auf LongBench ist es jenseits von 4K in 8 von 9 Einstellungen das beste Verfahren, innerhalb von 4K das beste oder höchstens 0,8 Punkte dahinter [1]."
+    },
+    {
+      "t": "p",
+      "x": "Auch die übliche kurze Verlängerung trägt: Nach 100 Schritten Feintraining auf 128K langen Sequenzen aus pg19, rund 105 Millionen Token, mehr als verdoppelt QDecay die durchschnittliche RULER-Trefferquote gegenüber der besten RoPE-Konfiguration, deren Basisfrequenz zuvor über ein Raster gesucht wurde. QDecay lernt dabei sein eigenes Mischungsverhältnis und bevorzugt den Verzicht auf Positionskodierung in der ersten Schicht, anders als gängige Entwürfe, die das Verhältnis von Hand festlegen [1]. Die Autoren prüfen Modelle bis 800 Millionen Parameter mit 4K Vortraining; die Übertragung auf größere Modelle und auf mehrere Trainingsläufe steht aus, und die datenabhängigen Kodierungen Wall und PaTH liegen im Bereich 8K bis 16K bei 800 Millionen Parametern im Durchschnitt teils vorn, kosten aber deutlich mehr Trainingszeit [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein KI-System, das nur fragt, statt zu empfehlen"
+    },
+    {
+      "t": "callout",
+      "x": "Wer falsch lag, senkt seine Sicherheit mit dem fragenden System um 8,5 Punkte stärker; wer richtig lag, ändert sich nicht messbar."
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Preprint untersucht Entscheidungen im Team. In einem vorab registrierten Experiment auf Prolific lösen Teilnehmer eine Beurteilungsaufgabe mit bekannter richtiger Antwort, werden zufällig einem Gespräch mit einem nachfragenden KI-System oder einem festen Fragenformular zugeteilt und sehen danach die Antworten zweier anderer Teilnehmer, bevor sie ihre endgültige Antwort abgeben. Von 2769 abgegebenen Erstantworten gehen 2318 in die Auswertung ein, 1171 in der Kontrollgruppe und 1147 in der Behandlungsgruppe. Nur 13,7 Prozent antworten anfangs richtig. Die Teilnehmer erhalten 1,50 Dollar Grundvergütung und 1,50 Dollar Bonus für eine richtige Endantwort; die Nutzung externer KI-Werkzeuge war verboten und wurde über drei Prüfungen erkannt [2]."
+    },
+    {
+      "t": "p",
+      "x": "Das nachfragende System wirkt dort, wo Zweifel angebracht ist. Bei anfangs falscher Antwort sinkt die Sicherheit in die eigene Antwort mit dem Fragenformular um 8,0 Punkte, mit dem KI-System um 16,6 Punkte, ein Unterschied von 8,5 Punkten. Der Anteil der Teilnehmer, die ihre Sicherheit senken, steigt von 30,7 auf 51,7 Prozent. Bei anfangs richtiger Antwort ändert sich in beiden Gruppen kaum etwas, ein Unterschied ist nicht nachweisbar (p gleich 0,87), und die Ungleichheit zwischen beiden Gruppen ist signifikant. Der Anteil derer, die ihre Antwort während der Vorbereitung wechseln, steigt bei anfangs falscher Antwort von 28,8 auf 47,6 Prozent [2]."
+    },
+    {
+      "t": "p",
+      "x": "Auch die Auswertung der Peer-Antworten verschiebt sich. Unter widersprüchlichen Signalen, wenn ein Peer richtig und einer falsch liegt, übernehmen anfangs falsch liegende Teilnehmer die richtige Antwort mit dem KI-System zu 33,3 statt 20,7 Prozent, während die Übernahme der falschen Antwort nicht messbar zunimmt; die Begründung des falschen Peers wird mit 2,67 statt 2,88 auf einer Fünferskala für weniger überzeugend gehalten, der Abstand zwischen beiden Bewertungen wächst um 0,33 Punkte. Unter gleichlautend falschen Signalen behalten 24,4 statt 35,0 Prozent ihre Erstantwort, ohne dass sie dafür häufiger die Peer-Antwort übernehmen; stattdessen geben 49,1 statt 37,3 Prozent eine dritte Antwort [2]."
+    },
+    {
+      "t": "p",
+      "x": "In der Endgenauigkeit schlägt sich das nur unter widersprüchlichen Signalen nieder: Dort steigt die Trefferquote um 12,7 Punkte, über alle Teilnehmer von 33,2 auf 37,0 Prozent, ein Unterschied von 3,2 Punkten, dessen p-Wert 0,055 beträgt. Unter gleichlautend richtigen oder gleichlautend falschen Signalen ist kein Effekt nachweisbar, und Teilnehmer mit richtiger Erstantwort werden nicht messbar dazu gebracht, sie aufzugeben. Die Autoren schränken ein: eine Beurteilungsaufgabe mit bekannter Antwort, eine Stichprobe von Prolific, eine kurze Interaktion, und die Behandlungsgruppe startete mit 3,0 Punkten höherer Anfangssicherheit, wofür die Auswertung kontrolliert [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Regelwerke, die ein Coding-Agent schreibt und einfriert"
+    },
+    {
+      "t": "callout",
+      "x": "Fast jede eingesandte Regeldatei läuft fehlerfrei; was trennt, ist die Übersetzung von Absicht in ein geschlossenes Programm."
+    },
+    {
+      "t": "p",
+      "x": "Der dritte Preprint baut mit AI-Esport Bench einen Wettbewerb in sieben Spielen aus vier Genres mit 124.568 Partien. Ein Teilnehmer ist ein Modell zusammen mit seinem Coding-Werkzeug, etwa Codex oder Claude Code; er erhält die Spielregeln, ein SDK, lokale Übungsgegner und ein festes Zeitbudget von 60 bis 150 Minuten und arbeitet allein, ohne taktischen Rat von Menschen. Danach wird die Datei über ihre SHA-256-Prüfsumme versiegelt, und die Partien laufen ohne Modellaufrufe, ohne neuronale Netze und ohne Netzzugang; jede Paarung wird mit getauschten Seiten, Sitzen oder Helden wiederholt. Vier Spiele laufen auf der Originalssoftware, drei auf Simulatoren oder Regelmaschinen, die 97,9 Prozent aller Partien stellen [3]."
+    },
+    {
+      "t": "p",
+      "x": "GPT-6.3 Astra führt laut Preprint in allen sieben Spielen, in denen es antrat, und gewinnt jede Partie in Dota 2 (18 von 18), StarCraft II (54 von 54) und dem noch laufenden Warcraft III (16 von 16). Dahinter verschieben sich die Ränge von Spiel zu Spiel: Gemini 4 Carbon liegt zwischen dem zweiten und dem siebten Platz, Claude Opus 5.5 zwischen dem zweiten und dem sechsten. In Honor of Kings enden 10 von 21 Paarungen 100 zu 0, und die beiden Führenden trennen bei direkten Duellen 66 zu 34, obwohl beide gegen die übrigen fünf Teilnehmer etwa 99 Prozent gewinnen. In Hearthstone, wo Glück mehr zählt, gewinnt Astra gegen Carbon nur 57,5 Prozent der Partien [3]."
+    },
+    {
+      "t": "p",
+      "x": "Der aufschlussreichste Teil ist die Prüfung von Code und Aktionsprotokoll. Die schädlichsten Fehler lösten keine Ausnahme aus: GPT-5.6 Luna kaufte Diener, stellte sie aber nie auf und beendete alle 80.640 Battlegrounds-Partien mit leerem Brett, MiniMax M3.1 Flash ließ 2886 von 5040 Partien mit leerem Brett, obwohl regelkonforme Züge möglich waren. Gute Statistiken können einen schlechten Plan verdecken: Doubao 2.2 Turbo teilt den höchsten Heldenschaden aus (34.696), gewinnt aber nur 26,2 Prozent seiner Partien, während DeepSeek V4.1 Flash mehr Tode als Kills hat und 54,2 Prozent gewinnt und gegen Doubao 97 von 100 Partien holt, 69 davon mit weniger Kills. Die Autoren nennen vier Bruchstellen: semantische Verankerung, Prioritätsreihenfolge, Kopplung über mehrere Regeln und Evidenz-getriebene Iteration [3]."
+    },
+    {
+      "t": "p",
+      "x": "Zur Verlässlichkeit gehört der Tisch, an dem gespielt wird. Acht Battlegrounds-Teilnehmer teilen sich 36 Punkte, ein kaputtes Regelwerk hebt deshalb die Punktzahl der übrigen. Mit einer gemeinsamen Referenztabelle aus sieben gleichen Bots und 64 Startwerten bleiben 55 von 56 Vergleichen innerhalb einer Gruppe erhalten, bei fast 90 Prozent weniger Partien, während 12 von 64 Vergleichen zwischen Gruppen kippen, beide Gruppensieger eingeschlossen. In der engsten Honor-of-Kings-Paarung (52 zu 48) würde ein Spielplan über 10 Runden den Führenden der 50 Runden in 32,5 Prozent der Fälle kippen, und in Dota 2 enden 36 von 90 Partien unentschieden. Die Autoren schränken ein: je Teilnehmer und Bedingung wird eine Entwicklungsspur bewertet, ein Rang beschreibt also die eingereichte Datei und nicht den Durchschnitt eines Modells, die Bedingungen unterscheiden sich zwischen den Spielen, und ein Teil der Partien stammt aus einem nicht versiegelten Versuch [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Arbeiten verbinden"
+    },
+    {
+      "t": "p",
+      "x": "Alle drei messen, wie weit etwas trägt, und jede verschiebt dafür den Rahmen. Der Kodierungs-Preprint prüft, ob ein Modell über seine Trainingslänge hinaus zurückgreifen kann, und trennt dafür das Abklingen je Abfrage vom festen Abklingen [1]. Das Entscheidungsexperiment prüft, ob ein fragendes System Sicherheit dorthin verschiebt, wo sie hingehört, und trennt dafür die Wirkung bei falscher von der bei richtiger Erstantwort [2]. Der Spiele-Preprint prüft, ob ein Regelwerk unter echter Gegenwehr besteht, und trennt dafür den lauffähigen Code vom gewinnenden Plan [3]. In allen drei Fällen sieht das Ergebnis ordentlich aus, und der Unterschied zeigt sich erst in der Bedingung, unter der es zustande kam."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist der Unterschied zwischen QDecay und dem Verzicht auf Positionskodierung?",
+      "a": "Ohne Positionskodierung erreicht jede Abfrage alle Token gleich, was den Rückruf über lange Distanzen erhält, aber die Sprachmodellierung verschlechtert. QDecay behält ein Abklingen als Grundzustand und kann es für einzelne Abfragen ganz abschalten, sodass beide Verhaltensweisen in einem Modell möglich sind [1]."
+    },
+    {
+      "q": "Warum ändert das nachfragende KI-System die Sicherheit nur bei falschen Antworten?",
+      "a": "Das System stellt Rückfragen zu den Gründen, die ein Teilnehmer für seine Antwort nennt. Die Gründe hinter einer falschen Antwort halten diesen Rückfragen seltener stand als die hinter einer richtigen, deshalb sinkt die Sicherheit dort stärker, während sie bei richtiger Antwort nahezu unverändert bleibt [2]."
+    },
+    {
+      "q": "Was bedeutet es, dass die Regelwerke eingefroren werden?",
+      "a": "Nach Ablauf des Zeitbudgets wird die Datei über ihre Prüfsumme versiegelt und danach nicht mehr verändert. Die Partien laufen ohne Modellaufruf, ohne neuronale Netze und ohne Netzzugang, sodass die gemessene Leistung aus dem eingereichten Programm stammt und nicht aus einem Modell, das während des Spiels nachfragt [3]."
+    }
+  ],
+  "title": "Forschung: Kontext-Vergessen, Zweifel im Team, Regelspiel",
+  "dek": "Vergessen hält Langkontext-Modelle stabil, ein fragendes KI-System senkt falsche Sicherheit, Coding-Agenten schreiben Regelwerke, die ohne Modell spielen.",
+  "related": [
+    "news-ueberblick-mittag-2026-12-31",
+    "news-ueberblick-morgen-2026-12-31"
+  ],
+  "hero": {
+    "alt": "Eine elfenbeinfarbene Kompassrose mit rußschwarzer Nadel und Teilstrichen, mit einem einzigen harten Schatten vor blauem Grund.",
+    "caption": "Die Nadel zeigt, wohin es geht, nicht ob es stimmt: Das Bild steht für Entscheidungen, deren Sicherheit erst die Rückfrage sortiert.",
+    "ai_generated": false,
+    "ai_label": false
+  }
+}
