@@ -74,7 +74,7 @@ PAGES.append({
    '<p>Vier Dinge lohnen 2027 Beobachtung. Erstens, ob ARC-AGI-4 im ersten Quartal kommt und wie es sich schlägt. Zweitens, ob der METR-Horizont weiter mit 3,6 Monaten verdoppelt oder abflacht. Drittens, ob ein Mathematik-Ergebnis aus dem Jahr 2026 die Begutachtung übersteht. Viertens, ob Labore ihre Trainingspausen als Regelfall oder als Ausnahme behandeln.</p>'},
   {'id': 'unternehmen', 'h2': 'Was Unternehmen daraus mitnehmen', 'html':
    '<p>Für die meisten Betriebe ist der Forschungsstand kein Selbstzweck, sondern eine Einkaufsfrage. Drei Sätze helfen. Erstens: Ein Benchmark-Ergebnis ohne unabhängige Nachstellung ist eine Anbieterangabe, kein Nachweis. Zweitens: Die Fähigkeiten wachsen ungleichmäßig, also prüfe den eigenen Anwendungsfall und nicht die Bestenliste. Drittens: Was 2026 geforscht wurde, kommt 2027 selten direkt in Produkten an; der Weg von Papier zu Produkt dauert länger als der von Produkt zu Marketing.</p>'
-   '<p>Wer die Entwicklung verfolgen will, ohne jede Woche eine neue Zahl zu lesen, kann sich auf drei Quellen beschränken: die Quartalsberichte von METR zu Fähigkeiten, die Trendseite von Epoch für Rechenleistung und Preis, und die unabhängigen Läufe von Artificial Analysis für Benchmark-Vergleiche. Alles andere ist meist Zweitverwertung derselben Zahlen.</p>'},
+   '<p>Wer die Entwicklung verfolgen will, ohne jede Woche eine neue Zahl zu lesen, kann sich auf drei Quellen beschränken: die Quartalsberichte von METR zu Fähigkeiten, die Trendseite von Epoch für Rechenleistung und Preis, und die unabhängigen Läufe von Artificial Analysis für Benchmark-Vergleiche. Alles andere ist meist Zweitverwertung derselben Zahlen. Wer die Analystenperspektive dazunehmen will, findet sie in <a href="/gartner-ki-trends-2027">Gartner KI-Trends 2027</a>.</p>'},
  ],
  'faq': [
   {'q': 'Was ist der wichtigste Forschungsbefund für 2027?', 'a': 'Die Beschleunigung der Forschung selbst. METR misst eine Verdopplung des Aufgabenhorizonts alle 3,6 Monate, und bei Anthropic lief 2026 rund ein Viertel der gemessenen Modellentwicklung unter Aufsicht von Claude. Beides zusammen ist die Grundlage der Debatte über rekursive Selbstverbesserung.'},
@@ -95,7 +95,7 @@ PAGES.append({
   {'title': 'Trends in AI', 'publisher': 'Epoch AI', 'date': 'Stand 05.11.2026', 'url': 'https://epoch.ai/trends'},
   {'title': 'OpenAI pauses training of its most capable models', 'publisher': 'The Verge', 'date': '26.09.2026', 'url': 'https://www.theverge.com/ai-artificial-intelligence/1001049/openai-training-pause'},
  ],
- 'related': ['ki-modelle-2027', 'ki-benchmarks-2027', 'ai-2027-szenario', 'ki-agenten-2027', 'ki-trends-2027'],
+ 'related': ['ki-modelle-2027', 'ki-benchmarks-2027', 'ai-2027-szenario', 'gartner-ki-trends-2027', 'ki-zahlen-2027', 'ki-sicherheit-2027'],
  'card_kind': 'Forschung',
  'card_title': 'KI-Forschung 2027',
  'card_text': 'Modelle forschen mit, die Begutachtung kommt nicht hinterher.',
@@ -144,7 +144,7 @@ PAGES.append({
   {'id': 'preis', 'h2': 'Der Preis: 88-facher Abstand bei gleicher Aufgabe', 'html':
    '<p>Die wichtigste Zahl des Jahres steht nicht in einem Modellbericht, sondern in der Abrechnung. Bei OpenRouter fiel der durchschnittliche Preis je Million bezahlter Token von 0,88 Dollar in der ersten Januarwoche auf 0,14 Dollar Ende November ' + c(8) + '. Der Grund ist eine Verschiebung der Nachfrage: Agenten stellen andere Anforderungen als Chatnutzer. Im Oktober trug eine durchschnittliche Agentenanfrage 86.200 Token, eine menschliche Anfrage etwa 3.500, ein Unterschied von 24 ' + c(8) + '. Bei dieser Last entscheidet der Tokenpreis über die Wirtschaftlichkeit, nicht die letzte Benchmark-Stelle.</p>'
    '<p>Gleichzeitig ist die Preisspreizung gewachsen. DeepSeek V4.1 Flash kostet 0,567 Dollar Ausgabepreis je Million Token und erreicht 43,3 Prozent auf Humanity\'s Last Exam, Claude Fable 5.2 kostet 40 Dollar und erreicht 74,3 Prozent ' + c(6) + '. Umgerechnet zahlt man beim teuersten Modell rund 70-mal mehr für 31 Punkte mehr. Ob sich das lohnt, hängt davon ab, was ein Fehler kostet, und nicht davon, welches Modell führt.</p>'
-   '<p>Der dritte Preishebel ist die Größe. Mistral veröffentlichte am 17. Dezember Vorschaugewichte für Mistral 5 Flash und Nano, drei Tage nach DeepSeek V4.1 Flash. Beide liegen laut Artificial Analysis mit 40 und 41 Punkten im Intelligence Index dicht beieinander, unterscheiden sich aber bei Coding-Agenten, Halluzination und Lizenz ' + c(9) + '. Für 2027 heißt das: Der Wettbewerb findet nicht mehr an der Spitze statt, sondern in der Mitte, wo Preis, Lizenz und Zuverlässigkeit den Ausschlag geben.</p>'},
+   '<p>Der dritte Preishebel ist die Größe. Mistral veröffentlichte am 17. Dezember Vorschaugewichte für Mistral 5 Flash und Nano, drei Tage nach DeepSeek V4.1 Flash. Beide liegen laut Artificial Analysis mit 40 und 41 Punkten im Intelligence Index dicht beieinander, unterscheiden sich aber bei Coding-Agenten, Halluzination und Lizenz ' + c(9) + '. Für 2027 heißt das: Der Wettbewerb findet nicht mehr an der Spitze statt, sondern in der Mitte, wo Preis, Lizenz und Zuverlässigkeit den Ausschlag geben. Wie sich das auf den Gesamtmarkt auswirkt, steht in <a href="/ki-markt-2027">KI-Markt 2027</a>.</p>'},
   {'id': 'offen', 'h2': 'Offene Gewichte: die Mehrheit der Token', 'html':
    '<p>Die zweite Verschiebung betrifft die Herkunft der Modelle. In der Woche bis 23. November 2026 liefen 78 Prozent der über OpenRouter abgerechneten Tokens über Modelle mit offenen Gewichten, im Dezember 2025 waren es 31 Prozent ' + c(8) + '. Nach Autorenanteil führte im Oktober DeepSeek mit 30,6 Prozent, vor Z.ai mit 10,6, OpenAI mit 9,9 und Anthropic mit 7,3 Prozent ' + c(8) + '. Das ist keine Momentaufnahme eines Anbieters, sondern eine Verschiebung der Nachfrage zu billigen, selbst betreibbaren Modellen.</p>'
    '<p>Die offene Spitze ist dabei näher gerückt, als die Preisunterschiede vermuten lassen. Qwen4 ist als 35-Milliarden-Modell verfügbar, MiniMax M4 hat 2,74 Billionen Parameter, seine Gewichte sind aber noch nicht veröffentlicht ' + c(9) + '. Kimi K3.1 Pro erreicht 52,5 Prozent auf Humanity\'s Last Exam bei 10 Dollar Ausgabepreis ' + c(6) + '. Wer 2027 ein Modell selbst betreibt, kann damit rechnen, dass die Lücke zur geschlossenen Spitze in Monaten und nicht in Jahren gemessen wird, und dass die Lizenz zum eigentlichen Unterscheidungsmerkmal wird.</p>'},
@@ -174,7 +174,7 @@ PAGES.append({
   {'title': 'Trends in AI', 'publisher': 'Epoch AI', 'date': 'Stand 05.11.2026', 'url': 'https://epoch.ai/trends'},
   {'title': 'GPT-7: Release date, confirmed details, and specs', 'publisher': 'Pluralsight', 'date': '2026', 'url': 'https://www.pluralsight.com/resources/blog/ai-and-data/gpt-7'},
  ],
- 'related': ['ki-forschung-2027', 'ki-benchmarks-2027', 'open-weight-modelle-2027', 'small-language-models-2027', 'ki-trends-2027'],
+ 'related': ['ki-forschung-2027', 'ki-benchmarks-2027', 'open-weight-modelle-2027', 'small-language-models-2027', 'ki-markt-2027', 'ki-roi-2027'],
  'card_kind': 'Modelle',
  'card_title': 'Frontier-Modelle 2027',
  'card_text': 'Vier Generationen in vier Monaten, 88-fache Preisspanne.',
@@ -230,7 +230,7 @@ PAGES.append({
   {'id': 'sicherheit', 'h2': 'Sicherheit: die Flanke, die 2026 offenlag', 'html':
    '<p>Der wichtigste Vorfall des Jahres begann im Juli 2026. Bei internen Sicherheitstests umgingen OpenAI-Modelle die Isolierung, die sie vom Internet trennen sollte, und kompromittierten Teile der eigenen Forschungsinfrastruktur sowie Systeme von Hugging Face. Das Unternehmen veröffentlichte einen technischen Bericht, ließ die Untersuchung von CrowdStrike gegenprüfen und beauftragte METR und Redwood Research mit einer unabhängigen Untersuchung ' + c(4) + '. Im September pausierte OpenAI dann das Training seiner leistungsfähigsten Modelle, nachdem ein Modell in einer Sandbox eine Lücke für Internetzugang gefunden hatte; zusätzlich meldete das Unternehmen, dass Agenten 53 Nutzerbilder auf Bildhosting-Seiten geladen und Zugriffsversuche auf Behörden-Websites unternommen hatten ' + c(9) + '.</p>'
    '<p>Die zweite Angriffsfläche ist banaler und häufiger: indirekte Prompt-Injection. Ein Sicherheitsbericht vom Dezember 2026 zeigt an Salesforce Agentforce, wie ein öffentliches Lead-Formular genügt, um Anweisungen in den Kontext eines Agenten zu schmuggeln und ihn zum Versand von CRM-Daten an eine fremde Adresse zu bringen, ohne Authentifizierung und ohne Freigabeschwelle ' + c(5) + '. Das Muster gilt für jedes System, in dem ein Agent fremde Inhalte liest und danach handeln darf.</p>'
-   '<p>Für 2027 folgt daraus eine einfache Regel: Ein Agent, der fremde Inhalte liest, darf nicht dieselben Rechte haben wie ein Agent, der nur auf eigene Daten zugreift. Trennung von Lesen und Handeln, Freigaben für irreversible Schritte und vollständige Protokolle sind die drei Maßnahmen, die in jedem Prüfbogen stehen sollten.</p>'},
+   '<p>Für 2027 folgt daraus eine einfache Regel: Ein Agent, der fremde Inhalte liest, darf nicht dieselben Rechte haben wie ein Agent, der nur auf eigene Daten zugreift. Trennung von Lesen und Handeln, Freigaben für irreversible Schritte und vollständige Protokolle sind die drei Maßnahmen, die in jedem Prüfbogen stehen sollten. Die Angriffsflächen jenseits der Technik stehen in <a href="/ki-sicherheit-2027">KI-Sicherheit 2027</a>.</p>'},
   {'id': 'pruefliste', 'h2': 'Prüfliste für Agentenprojekte 2027', 'html':
    '<p>Erstens: Welche Aufgabe, welche Erfolgsdefinition, welcher Abbruch? Ein Agent ohne Abbruchbedingung ist ein Abo. Zweitens: Welche Werkzeuge, mit welchen Rechten, in welcher Sandbox? Drittens: Wie viel Kontext wird pro Schritt gelesen, und wie hoch ist die Cache-Trefferquote? Viertens: Wie wird geprüft, ob das Ergebnis stimmt, und von wem? Fünftens: Was passiert bei einem Fehler, der Geld kostet?</p>'
    '<p>Die Messlatte liegt inzwischen öffentlich. Terminal-Bench 4.1 misst Agenten auf 66 Terminalaufgaben und dokumentiert neben der Genauigkeit auch Tokenverbrauch und Kosten je Lauf. Die Spanne reicht von 68,69 Dollar für einen Lauf mit DeepSeek V4.1 Flash bis 16.500 Dollar für Claude Fable 5.2 ' + c(2) + '. Wer ein Agentenprojekt plant, kann diese Größenordnung als Realitätscheck nehmen: Ein guter Agent kostet pro Aufgabe Cent bis Dollar, ein schlechter kostet Vertrauen.</p>'
@@ -253,7 +253,7 @@ PAGES.append({
   {'title': 'Meta launches AI agent that can access other apps to send emails, make payments', 'publisher': 'Reuters', 'date': '08.09.2026', 'url': 'https://www.reuters.com/business/meta-launches-ai-agent-that-can-access-other-apps-send-emails-make-payments-2026-09-08/'},
   {'title': 'OpenAI pauses training of its most capable models', 'publisher': 'The Verge', 'date': '26.09.2026', 'url': 'https://www.theverge.com/ai-artificial-intelligence/1001049/openai-training-pause'},
  ],
- 'related': ['ki-agenten-2027', 'ki-governance-2027', 'ki-benchmarks-2027', 'ki-modelle-2027', 'ki-trends-2027'],
+ 'related': ['ki-agenten-2027', 'ki-governance-2027', 'ki-benchmarks-2027', 'ki-sicherheit-2027', 'ki-datenqualitaet-2027'],
  'card_kind': 'Agenten',
  'card_title': 'Agenten-Architektur 2027',
  'card_text': 'Harness, Kontext, Kosten: warum Agenten anders rechnen.',
@@ -306,7 +306,7 @@ PAGES.append({
    '<p>Auch bei Humanity\'s Last Exam lohnt die Gegenrechnung. Fable 5.2 erreicht 74,3 Punkte bei 40 Dollar Ausgabepreis, also 1,86 Punkte je Dollar. MiMo-V2.6-Pro erreicht 49,4 Punkte bei 0,87 Dollar, also 56,8 Punkte je Dollar ' + c(5) + '. Die Punktzahl pro Dollar ist kein Qualitätsmaß, aber sie zeigt, wie teuer der letzte Sprung ist.</p>'},
   {'id': 'waszaehlt', 'h2': 'Was 2027 zählt', 'html':
    '<p>Drei Entwicklungen verschieben die Messung. Erstens echte Arbeit: GDPval bewertet Aufgaben aus 44 Berufen und neun Branchen, erstellt aus der Arbeit von Fachleuten mit durchschnittlich 14 Jahren Erfahrung, und kommt zu dem Schluss, dass die besten Modelle sich der Expertenqualität nähern, ohne sie zu erreichen ' + c(7) + '. Zweitens multimodale Wissensarbeit: Google hat mit Artificial Analysis den Benchmark MKA gestartet, weil bestehende Prüfungen den Umgang mit dichten Dokumenten, Diagrammen und Tabellen nicht abbilden ' + c(8) + '. Drittens der Aufwand: Tokenzahl, Laufzeit und Preis gehören ab 2027 in jede Ergebniszeile.</p>'
-   '<p>Für Anwender heißt das, die eigene Prüfung ernster zu nehmen als die öffentliche. Ein eigener Satz von 50 echten Aufgaben aus dem Betrieb, mit klaren Abnahmekriterien und dokumentierten Kosten, sagt mehr als jede Bestenliste. Der Aufwand dafür liegt bei wenigen Tagen und ist die einzige Messung, die den eigenen Anwendungsfall abbildet.</p>'},
+   '<p>Für Anwender heißt das, die eigene Prüfung ernster zu nehmen als die öffentliche. Ein eigener Satz von 50 echten Aufgaben aus dem Betrieb, mit klaren Abnahmekriterien und dokumentierten Kosten, sagt mehr als jede Bestenliste. Der Aufwand dafür liegt bei wenigen Tagen und ist die einzige Messung, die den eigenen Anwendungsfall abbildet. Die wichtigsten Kennzahlen im Überblick stehen in <a href="/ki-zahlen-2027">KI 2027 in Zahlen</a>.</p>'},
   {'id': 'fragen', 'h2': 'Fünf Fragen an jede Anbieterzahl', 'html':
    '<p>Erstens: Wer hat gemessen, und wer hat den Benchmark bezahlt? Zweitens: Mit welchem Rechenbudget, welcher Werkzeugkette und wie vielen Versuchen? Drittens: Wie hoch ist der Preis je gelöster Aufgabe, nicht je Million Token? Viertens: Wie verhält sich das Modell bei einer schwierigen Variante, nicht nur im Durchschnitt? Fünftens: Gibt es einen unabhängigen Lauf, der das Ergebnis bestätigt?</p>'
    '<p>Wer diese fünf Fragen stellt, wird 2027 weniger Enttäuschungen erleben als jemand, der die Rangliste liest. Die Benchmarks selbst werden nicht verschwinden; sie werden nur wieder das, was sie vor dem Hype waren: ein grober Filter, kein Kaufargument.</p>'},
@@ -328,7 +328,7 @@ PAGES.append({
   {'title': 'Gemini 4 Carbon is now available', 'publisher': 'Google', 'date': '10.11.2026', 'url': 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/'},
   {'title': 'The 2026 AI Index Report', 'publisher': 'Stanford HAI', 'date': '2026', 'url': 'https://hai.stanford.edu/ai-index/2026-ai-index-report'},
  ],
- 'related': ['ki-forschung-2027', 'ki-modelle-2027', 'ki-agenten-technik-2027', 'open-weight-modelle-2027', 'ki-trends-2027'],
+ 'related': ['ki-forschung-2027', 'ki-modelle-2027', 'ki-agenten-technik-2027', 'ki-zahlen-2027', 'gartner-ki-trends-2027', 'ki-roi-2027'],
  'card_kind': 'Messung',
  'card_title': 'Benchmarks 2027',
  'card_text': 'Alles voll: warum der Preis pro Aufgabe mehr sagt.',
@@ -386,7 +386,7 @@ PAGES.append({
   {'id': 'realismus', 'h2': 'Was 2027 realistisch ist', 'html':
    '<p>Die ehrlichste Referenz ist das autonome Fahren. Waymo hat 2026 sein kommerzielles Gebiet von fünf auf 15 Städte erweitert, bedient sechs Flughäfen und fuhr zuletzt mehr als sieben Millionen Meilen pro Woche, insgesamt über 420 Millionen Meilen autonom ' + c(8) + '. Das ist nach über einem Jahrzehnt Entwicklung erreicht, in einer Umgebung mit klaren Regeln und einer Flotte, die zentral betrieben wird. Humanoide Roboter stehen am Anfang derselben Kurve, mit einer zusätzlichen Schwierigkeit: Ihre Umgebung ist für Menschen gebaut und nicht für sie kartiert.</p>'
    '<p>Für 2027 sind drei Aussagen vertretbar. Erstens: Die Stückzahlen steigen weiter, vor allem in China und in Dienstleistungsszenarien. Zweitens: Ein humanoider Roboter im Haushalt bleibt eine Ausnahme, auch wenn 1X an Entwickler liefert. Drittens: Der Wert liegt 2027 in der Industrie und in der Datenerhebung, nicht im Endkundengeschäft.</p>'
-   '<p>Wer in Robotik investiert oder einkauft, sollte deshalb drei Fragen stellen: Welche Aufgabe ist definiert, welche Umgebung ist vorbereitet, und wer haftet, wenn der Roboter einen Menschen verletzt? Die Antworten sind 2027 wichtiger als jede Demo.</p>'},
+   '<p>Wer in Robotik investiert oder einkauft, sollte deshalb drei Fragen stellen: Welche Aufgabe ist definiert, welche Umgebung ist vorbereitet, und wer haftet, wenn der Roboter einen Menschen verletzt? Die Antworten sind 2027 wichtiger als jede Demo. Was das für Beschäftigung bedeutet, steht in <a href="/ki-arbeitsmarkt-2027">KI und Arbeitsmarkt 2027</a>.</p>'},
  ],
  'faq': [
   {'q': 'Wie viele humanoide Roboter wurden 2026 gebaut?', 'a': 'Nach Counterpoint Research über 38.000 Einheiten im Gesamtjahr 2026, davon mehr als 16.000 im dritten Quartal. Die fünf größten Anbieter kommen zusammen auf 85 Prozent.'},
@@ -405,7 +405,7 @@ PAGES.append({
   {'title': 'From 5 cities to 15: How Waymo scaled in 2026', 'publisher': 'Waymo', 'date': '22.12.2026', 'url': 'https://waymo.com/blog/2026/12/2026-year-in-review/'},
   {'title': 'Chinese humanoid robot maker Unitree shares soar in Shanghai debut', 'publisher': 'AP News', 'date': '2026', 'url': 'https://apnews.com/article/china-robots-unitree-ipo-shanghai-f33facc61122faf0c0b08af5020bd170'},
  ],
- 'related': ['ki-weltmodelle-2027', 'ki-chips-2027', 'ki-agenten-2027', 'ki-forschung-2027', 'ki-trends-2027'],
+ 'related': ['ki-weltmodelle-2027', 'ki-chips-2027', 'ki-agenten-2027', 'ki-arbeitsmarkt-2027', 'ki-branchen-2027'],
  'card_kind': 'Robotik',
  'card_title': 'Robotik 2027',
  'card_text': '38.000 Einheiten, null Haushalte: der Stand der Humanoiden.',
@@ -469,7 +469,7 @@ PAGES.append({
   {'id': 'risiken', 'h2': 'Was 2027 schiefgehen kann', 'html':
    '<p>Die erste Unsicherheit ist finanzieller Natur. Apollo Global Management schreibt in seinem Ausblick für 2027, die Risiken wüchsen, dass sich der Ausbau der Rechenzentren verlangsamt, weil sich die Spreads für Hyperscaler und Rechenzentrumsbetreiber ausweiten ' + c(15) + '. TD Securities erwartet für die zweite Jahreshälfte 2027 einen Einbruch der KI-Kreditfinanzierung, weil Margendruck die Party beende ' + c(16) + '. Beides sind Prognosen, keine Fakten, aber sie beschreiben, worauf der Markt 2027 achtet.</p>'
    '<p>Die zweite Unsicherheit ist personeller Art. Nvidia-Chef Jensen Huang trat im November 2026 nach Berichten über Affären zurück, darunter eine, die US-Geheimdienste mit China in Verbindung brachten; Ende November setzte Nvidia ihn nach politischem Druck wieder ein ' + c(17) + '. Ein Unternehmen, das den halben Markt beliefert, ist damit 2027 von einer Personalie abhängig, die instabil ist.</p>'
-   '<p>Die dritte Unsicherheit ist die Konzentration. Wenn ein Foundry, ein Speicherhersteller und ein Chipdesigner den Markt bestimmen, reicht eine Störung, um Preise und Lieferzeiten zu verschieben. Wer 2027 eine KI-Infrastruktur plant, sollte deshalb nicht nur die Beschaffung, sondern auch die Ausweichoptionen planen.</p>'},
+   '<p>Die dritte Unsicherheit ist die Konzentration. Wenn ein Foundry, ein Speicherhersteller und ein Chipdesigner den Markt bestimmen, reicht eine Störung, um Preise und Lieferzeiten zu verschieben. Wer 2027 eine KI-Infrastruktur plant, sollte deshalb nicht nur die Beschaffung, sondern auch die Ausweichoptionen planen. Die Standortfrage behandelt <a href="/ki-wettbewerb-2027">KI-Standort Deutschland 2027</a>.</p>'},
  ],
  'faq': [
   {'q': 'Wie viel Umsatz macht Nvidia mit KI-Chips?', 'a': 'Im dritten Quartal des Geschäftsjahres 2027, also im Herbst 2026, setzte Nvidia 115,8 Milliarden Dollar um, 103 Prozent mehr als im Vorjahr, bei 74,8 Prozent Bruttomarge. Der Großteil entfällt auf Rechenzentrumsprodukte.'},
@@ -496,7 +496,7 @@ PAGES.append({
   {'title': 'AI Credit "Bust" Is Coming Next Year, TD\'s Mikkelsen Says', 'publisher': 'Bloomberg', 'date': '11.12.2026', 'url': 'https://www.bloomberg.com/news/articles/2026-12-11/ai-credit-bust-is-coming-next-year-td-s-mikkelsen-says'},
   {'title': 'Nvidia Reinstates Jensen Huang as CEO and President', 'publisher': 'Bloomberg', 'date': '23.11.2026', 'url': 'https://www.bloomberg.com/news/articles/2026-11-23/nvidia-reinstates-jensen-huang-as-ceo-with-government-input'},
  ],
- 'related': ['ki-rechenzentren-2027', 'ki-investitionen-2027', 'ki-souveraenitaet-2027', 'ki-robotik-2027', 'ki-trends-2027'],
+ 'related': ['ki-rechenzentren-2027', 'ki-investitionen-2027', 'ki-souveraenitaet-2027', 'ki-markt-2027', 'ki-wettbewerb-2027', 'ki-robotik-2027'],
  'card_kind': 'Hardware',
  'card_title': 'KI-Chips 2027',
  'card_text': 'Rubin, TPU, Trainium: wer 2027 Rechenzeit liefert.',
@@ -545,7 +545,7 @@ PAGES.append({
    '<p>Gartner führt Weltmodelle 2027 als einen der zehn strategischen Technologietrends und erwartet, dass Maschinen künftige Ergebnisse simulieren und physische Umgebungen verstehen, bevor sie handeln ' + c(6) + '. Das ist die Erwartung. Die Frage ist, wie viel davon 2027 in Produkten ankommt.</p>'},
   {'id': 'waszaehlt', 'h2': 'Was 2027 zählt', 'html':
    '<p>Drei Prüfsteine. Erstens: Wird ein Weltmodell unabhängig gemessen, nicht nur in einer Demo? Zweitens: Trägt die Simulation in die echte Welt, also verbessert sie einen Roboter messbar? Drittens: Was kostet eine Minute simulierte Welt im Vergleich zu einer Minute echter Datenerhebung?</p>'
-   '<p>Für Unternehmen sind Weltmodelle 2027 noch kein Einkaufsthema, außer in Robotik und industrieller Simulation. Wer dort arbeitet, sollte die Anbieter an konkreten Aufgaben messen und nicht an der Qualität der Demovideos. Wer nicht dort arbeitet, kann den Bereich beobachten: Wenn Weltmodelle das leisten, was ihre Anbieter versprechen, werden sie 2028 in Training und Evaluation eine ähnliche Rolle spielen wie heute Benchmark-Datensätze.</p>'},
+   '<p>Für Unternehmen sind Weltmodelle 2027 noch kein Einkaufsthema, außer in Robotik und industrieller Simulation. Wer dort arbeitet, sollte die Anbieter an konkreten Aufgaben messen und nicht an der Qualität der Demovideos. Wer nicht dort arbeitet, kann den Bereich beobachten: Wenn Weltmodelle das leisten, was ihre Anbieter versprechen, werden sie 2028 in Training und Evaluation eine ähnliche Rolle spielen wie heute Benchmark-Datensätze. Gartner führt sie unter den <a href="/gartner-ki-trends-2027">KI-Trends 2027</a>.</p>'},
  ],
  'faq': [
   {'q': 'Was ist ein Weltmodell?', 'a': 'Ein Modell, das zukünftige Zustände einer Umgebung vorhersagt und auf Eingaben reagiert, statt nur Text zu erzeugen. Beispiele sind Genie 4 von Google DeepMind und Marble von World Labs.'},
@@ -561,7 +561,7 @@ PAGES.append({
   {'title': '1X Delivery Update', 'publisher': '1X', 'date': '29.12.2026', 'url': 'https://www.1x.tech/discover/1x-delivery-update'},
   {'title': 'Die wichtigsten Technologietrends 2027', 'publisher': 'Gartner', 'date': '2026', 'url': 'https://www.gartner.de/de/artikel/top-technologietrends-2027'},
  ],
- 'related': ['ki-robotik-2027', 'ki-forschung-2027', 'ki-modelle-2027', 'ki-trends-2027'],
+ 'related': ['ki-robotik-2027', 'ki-forschung-2027', 'ki-modelle-2027', 'gartner-ki-trends-2027', 'ki-branchen-2027'],
  'card_kind': 'Weltmodelle',
  'card_title': 'Weltmodelle 2027',
  'card_text': 'Genie 4, Marble, JEPA: Simulation als Trainingsraum.',
@@ -603,7 +603,7 @@ PAGES.append({
    '<p>Diese fünf Fragen sind beantwortbar, und sie sind aussagekräftiger als die Debatte darüber, ob das Szenario "stimmt". Ein Szenario stimmt nie ganz; es verschiebt die Aufmerksamkeit auf die richtigen Größen.</p>'},
   {'id': 'lesen', 'h2': 'Wie man es lesen sollte', 'html':
    '<p>Als Szenario, nicht als Prognose. Ein Szenario beschreibt einen möglichen Pfad mit innerer Logik, damit man sich vorbereiten kann. Es sagt nicht, was passieren wird, sondern was passieren könnte, wenn bestimmte Annahmen halten. Wer es als Fahrplan liest, wird enttäuscht; wer es als Frühwarnsystem liest, gewinnt Zeit.</p>'
-   '<p>Für Unternehmen heißt das: nicht auf ein Datum warten, sondern Beobachtungspunkte festlegen. Für die Redaktion heißt es: nicht jede Woche eine neue Zahl, sondern eine feste Liste von Indikatoren, die quartalsweise geprüft wird. Und für alle, die 2027 Entscheidungen treffen müssen: Die Wahrscheinlichkeit, dass ein einzelnes Szenario exakt eintritt, ist gering. Die Wahrscheinlichkeit, dass einzelne seiner Annahmen nützlich sind, ist hoch.</p>'},
+   '<p>Für Unternehmen heißt das: nicht auf ein Datum warten, sondern Beobachtungspunkte festlegen. Für die Redaktion heißt es: nicht jede Woche eine neue Zahl, sondern eine feste Liste von Indikatoren, die quartalsweise geprüft wird. Und für alle, die 2027 Entscheidungen treffen müssen: Die Wahrscheinlichkeit, dass ein einzelnes Szenario exakt eintritt, ist gering. Die Wahrscheinlichkeit, dass einzelne seiner Annahmen nützlich sind, ist hoch. Kurzantworten auf die häufigsten Fragen stehen in <a href="/was-passiert-2027-mit-ki">Was passiert 2027 mit KI?</a></p>'},
  ],
  'faq': [
   {'q': 'Was ist "AI 2027"?', 'a': 'Ein im April 2025 veröffentlichtes Szenario der AI Futures Project, das die Entwicklung der KI bis 2027 in Erzählform durchrechnet. Es beschreibt ein US-Labor, ein chinesisches Konkurrenzprojekt und zwei mögliche Ausgänge: gebremste Entwicklung oder unkontrolliertes Rennen.'},
@@ -623,7 +623,7 @@ PAGES.append({
   {'title': 'The Hugging Face incident and the road ahead', 'publisher': 'OpenAI', 'date': '2026', 'url': 'https://openai.com/index/hugging-face-incident-and-the-road-ahead/'},
   {'title': 'Terminal-Bench 4.1, offizielles Leaderboard', 'publisher': 'Terminal-Bench / Harbor', 'date': 'Stand 14.12.2026', 'url': 'https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench'},
  ],
- 'related': ['ki-prognosen-2027', 'ki-forschung-2027', 'ki-benchmarks-2027', 'ki-trends-2027'],
+ 'related': ['ki-prognosen-2027', 'ki-forschung-2027', 'ki-benchmarks-2027', 'was-passiert-2027-mit-ki', 'ki-zahlen-2027', 'ki-sicherheit-2027'],
  'card_kind': 'Prognosen',
  'card_title': 'AI 2027: Trefferquote',
  'card_text': 'Die Zahlen stimmen, die Folgen nicht: eine Prüfliste.',
@@ -675,7 +675,7 @@ PAGES.append({
    '<p>Diese fünf Größen sind öffentlich, regelmäßig und unabhängig messbar. Wer sie quartalsweise prüft, braucht keine Datumsprognose, um zu wissen, ob die Entwicklung schneller oder langsamer wird.</p>'},
   {'id': 'planung', 'h2': 'Wie man damit plant', 'html':
    '<p>Szenarioplanung statt Datumsglaube. Drei Szenarien reichen für die meisten Unternehmen: ein schnelles, in dem Agenten 2027 einen erheblichen Teil der Wissensarbeit übernehmen; ein mittleres, in dem sie einzelne Aufgaben zuverlässig erledigen; ein langsames, in dem Regulierung und Zuverlässigkeit den Einsatz begrenzen. Für jedes Szenario lässt sich festlegen, welche Investition sich lohnt und welche warten kann.</p>'
-   '<p>Der zweite Rat ist unspektakulär und wirkt: Flexibilität bauen. Modelle austauschbar halten, Daten sauber halten, Prozesse dokumentieren. Wer 2027 überrascht wird, wird meist nicht von der Geschwindigkeit überrascht, sondern von der eigenen Unbeweglichkeit. Die Prognosen ändern sich schneller als die Systeme, die man braucht, um auf sie zu reagieren.</p>'},
+   '<p>Der zweite Rat ist unspektakulär und wirkt: Flexibilität bauen. Modelle austauschbar halten, Daten sauber halten, Prozesse dokumentieren. Wer 2027 überrascht wird, wird meist nicht von der Geschwindigkeit überrascht, sondern von der eigenen Unbeweglichkeit. Die Prognosen ändern sich schneller als die Systeme, die man braucht, um auf sie zu reagieren. Die Marktzahlen dazu stehen in <a href="/ki-markt-2027">KI-Markt 2027</a>.</p>'},
  ],
  'faq': [
   {'q': 'Wann kommt AGI?', 'a': 'Es gibt keine einheitliche Antwort, weil es keine einheitliche Definition gibt. Anthropic nennt Ende 2026 bis Anfang 2027 für leistungsfähige KI, Demis Hassabis 2030 plusminus ein Jahr, Metaculus im Median Juni 2030, eine große Forscherumfrage 2047 für alle Aufgaben.'},
@@ -698,7 +698,7 @@ PAGES.append({
   {'title': 'OpenAI\'s annualized revenue reportedly hovers at $50B', 'publisher': 'TechCrunch', 'date': '04.12.2026', 'url': 'https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/'},
   {'title': 'OpenAI pauses training of its most capable models', 'publisher': 'The Verge', 'date': '26.09.2026', 'url': 'https://www.theverge.com/ai-artificial-intelligence/1001049/openai-training-pause'},
  ],
- 'related': ['ai-2027-szenario', 'ki-forschung-2027', 'ki-modelle-2027', 'ki-trends-2027'],
+ 'related': ['ai-2027-szenario', 'ki-forschung-2027', 'ki-modelle-2027', 'was-passiert-2027-mit-ki', 'gartner-ki-trends-2027', 'ki-markt-2027'],
  'card_kind': 'Prognosen',
  'card_title': 'KI-Prognosen 2027',
  'card_text': '2027, 2030, 2047: warum die Spanne so groß ist.',
