@@ -2,6 +2,26 @@
  "schema_version": 1,
  "reviewed": "2026-12-08",
  "sources": {
+   "xing-4-1-flash-202612-card": {
+    "title": "Hugging Face: Modellkarte Xing4.1-Flash",
+    "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    "accessed": "2026-12-31"
+   },
+   "xing-4-1-flash-202612-api": {
+    "title": "Hugging Face API: Xing4.1-Flash mit Lizenz, Groesse und Dateiliste",
+    "url": "https://huggingface.co/api/models/XingChen-AGI/Xing4.1-Flash?blobs=true",
+    "accessed": "2026-12-31"
+   },
+   "xing-4-1-flash-202612-indexshare": {
+    "title": "arXiv 2603.12201: IndexShare, geteilte Indizes ueber Schichtgruppen",
+    "url": "https://arxiv.org/abs/2603.12201",
+    "accessed": "2026-12-31"
+   },
+   "xing-4-1-flash-202612-prev": {
+    "title": "arXiv 2611.22115: technischer Bericht zur Vorschau Xing4.1",
+    "url": "https://arxiv.org/abs/2611.22115",
+    "accessed": "2026-12-31"
+   },
    "llada3-0-air-preview-202612-card": {
     "title": "Hugging Face: Modellkarte LLaDA3.0-Air-Preview mit Architektur, Prüfwerten und Betriebsanleitung",
     "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
@@ -24153,6 +24173,111 @@
      "label": "Angelegt",
      "value": "30. Dezember 2026, 08:16 UTC",
      "source": "llada3-0-air-preview-202612-api"
+    }
+   ]
+  },
+  {
+   "slug": "xing-4-1-flash",
+   "name": "Xing4.1-Flash",
+   "initials": "X4",
+   "seo_title": "Xing4.1-Flash: 285 Milliarden Parameter auf Ascend trainiert",
+   "summary": "Xing4.1-Flash ist ein Sprachmodell mit 285 Milliarden Parametern, von denen 17 Milliarden je Token aktiv werden. Es nutzt MLA, DeepSeek Sparse Attention und IndexShare, unterstuetzt nativ eine Million Token Kontext und ist auf Agenten- und Coding-Aufgaben ausgerichtet. Die Gewichte stehen unter Apache 2.0.",
+   "detail": "Die Karte nennt 45 Schichten, eine Breite von 4096 und ein dichtes Feedforward-Netz mit 18.432 Einheiten, also bewusst breit und flach, weil der Ascend 910C stark in Matrixrechnung und schwaecher in Vektoroperationen ist. IndexShare teilt die Auswahl der Indexeintraege ueber je vier Schichten und senkt die Zahl der Indexer-Laeufe um 75 Prozent. Das Vokabular wurde auf Agentenspuren, Werkzeugaufrufe und Code zugeschnitten und verbessert die Kompression um 16 Prozent in Agenten- und 23 Prozent in Coding-Aufgaben.",
+   "access": "Gewichte als PyTorch-Format in safetensors, 46 Teile mit zusammen 572,3 Gigabyte in BF16. Der native Zustand war MindSpore; das Repository liefert die umgewandelte Fassung. Fuer den Betrieb nennt die Karte ein eigenes vLLM-Plugin, einen offenen Pull Request fuer SGLang und die MindSpore-Werkzeuge. Ein Verbund ist Pflicht, eine einzelne Karte reicht nicht.",
+   "license": "Apache 2.0 fuer die Gewichte, ohne Zustimmungsformular.",
+   "limits": "Die Benchmark-Tabelle mischt Werte der Rangliste von Artificial Analysis, mit einem Kreuz markiert, und eigene Laeufe ohne Markierung. Bei AutomationBench-AA liegt das Modell mit 70 hinter 73,5, bei DeepSWE v1.1 mit 73,5 hinter 74,3. Der Programmierteil wurde mit einem Fenster von 200.000 Token gemessen, obwohl die Karte eine Million bewirbt. Eine unabhaengige Nachpruefung, Latenz und Kosten fehlen.",
+   "rich_model": {
+    "api": "XingChen-AGI/Xing4.1-Flash (Gewichte)",
+    "headline": "Ein Modell um die Hardware herum",
+    "answer": "Xing4.1-Flash ist ein Sprachmodell mit 285 Milliarden Parametern, von denen 17 Milliarden je Token aktiv werden. Es nutzt MLA, DeepSeek Sparse Attention und IndexShare, unterstuetzt nativ eine Million Token Kontext und ist auf Agenten- und Coding-Aufgaben ausgerichtet. Die Gewichte stehen unter Apache 2.0.",
+    "technical": "Die Karte nennt 45 Schichten, eine Breite von 4096 und ein dichtes Feedforward-Netz mit 18.432 Einheiten, also bewusst breit und flach, weil der Ascend 910C stark in Matrixrechnung und schwaecher in Vektoroperationen ist. IndexShare teilt die Auswahl der Indexeintraege ueber je vier Schichten und senkt die Zahl der Indexer-Laeufe um 75 Prozent. Das Vokabular wurde auf Agentenspuren, Werkzeugaufrufe und Code zugeschnitten und verbessert die Kompression um 16 Prozent in Agenten- und 23 Prozent in Coding-Aufgaben.",
+    "practical": "Gewichte als PyTorch-Format in safetensors, 46 Teile mit zusammen 572,3 Gigabyte in BF16. Der native Zustand war MindSpore; das Repository liefert die umgewandelte Fassung. Fuer den Betrieb nennt die Karte ein eigenes vLLM-Plugin, einen offenen Pull Request fuer SGLang und die MindSpore-Werkzeuge. Ein Verbund ist Pflicht, eine einzelne Karte reicht nicht.",
+    "input": "Text und Werkzeugausgaben, bis eine Million Token Kontext",
+    "output": "Text und Werkzeugaufrufe",
+    "context": "1.000.000 Token nativ",
+    "pricing_note": "Kein Preis. Ein gehostetes Angebot mit Tarif ist in den geoeffneten Quellen nicht belegt.",
+    "sections": [
+     [
+      "Wie ist das Modell gebaut?",
+      "Die Karte nennt 45 Schichten, eine Breite von 4096 und ein dichtes Feedforward-Netz mit 18.432 Einheiten, also bewusst breit und flach, weil der Ascend 910C stark in Matrixrechnung und schwaecher in Vektoroperationen ist. IndexShare teilt die Auswahl der Indexeintraege ueber je vier Schichten und senkt die Zahl der Indexer-Laeufe um 75 Prozent. Das Vokabular wurde auf Agentenspuren, Werkzeugaufrufe und Code zugeschnitten und verbessert die Kompression um 16 Prozent in Agenten- und 23 Prozent in Coding-Aufgaben."
+     ],
+     [
+      "Wie laesst es sich betreiben?",
+      "Gewichte als PyTorch-Format in safetensors, 46 Teile mit zusammen 572,3 Gigabyte in BF16. Der native Zustand war MindSpore; das Repository liefert die umgewandelte Fassung. Fuer den Betrieb nennt die Karte ein eigenes vLLM-Plugin, einen offenen Pull Request fuer SGLang und die MindSpore-Werkzeuge. Ein Verbund ist Pflicht, eine einzelne Karte reicht nicht."
+     ],
+     [
+      "Was sagen die Messwerte?",
+      "Terminal-Bench 4.1: 50, aus der Rangliste von Artificial Analysis. SWE-Bench ProMax: 65,6 im eigenen Lauf mit mini-swe-agent 2.4.6, 300 Umlaeufen und 200.000 Token Fenster. CyberGym: 89,8. DeepSWE v1.1: 73,5."
+     ],
+     [
+      "Was erlaubt die Lizenz?",
+      "Apache 2.0 fuer die Gewichte, ohne Zustimmungsformular."
+     ]
+    ],
+    "faq": [
+     [
+      "Sind die Gewichte offen?",
+      "Ja, unter Apache 2.0 und ohne Zustimmungsformular, als PyTorch-Format in 46 Teilen mit 572,3 Gigabyte."
+     ],
+     [
+      "Braucht man Ascend-Hardware?",
+      "Zum Betrieb nicht zwingend. Der native Trainingszustand ist MindSpore fuer Ascend, die veroeffentlichten Gewichte sind konvertiert und fuer Transformers, SGLang und vLLM gedacht."
+     ],
+     [
+      "Ist das Modell unabhaengig geprueft?",
+      "Nein. Die Kennzahlen stammen aus der Modellkarte, ein Teil davon aus der Rangliste von Artificial Analysis, der Rest aus eigenen Laeufen des Anbieters."
+     ]
+    ],
+    "name": "Xing4.1-Flash",
+    "date": "2026-12-30",
+    "checked": "2026-12-31",
+    "source": "xing-4-1-flash-202612-card",
+    "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
+   },
+   "company": "xingchen-agi",
+   "published": "2026-12-30",
+   "checked": "2026-12-31",
+   "sources": [
+    "xing-4-1-flash-202612-card",
+    "xing-4-1-flash-202612-api",
+    "xing-4-1-flash-202612-indexshare",
+    "xing-4-1-flash-202612-prev"
+   ],
+   "facts": [
+    {
+     "label": "Modell-ID",
+     "value": "XingChen-AGI/Xing4.1-Flash",
+     "source": "xing-4-1-flash-202612-api"
+    },
+    {
+     "label": "Parameter",
+     "value": "285 Milliarden gesamt, 17 Milliarden aktiv",
+     "source": "xing-4-1-flash-202612-card"
+    },
+    {
+     "label": "Kontext",
+     "value": "1 Million Token nativ",
+     "source": "xing-4-1-flash-202612-card"
+    },
+    {
+     "label": "Training",
+     "value": "8.192 Ascend 910C, MindSpore",
+     "source": "xing-4-1-flash-202612-card"
+    },
+    {
+     "label": "Gewichte",
+     "value": "46 Teile, 572,3 Gigabyte in BF16",
+     "source": "xing-4-1-flash-202612-api"
+    },
+    {
+     "label": "Lizenz",
+     "value": "Apache 2.0, ungated",
+     "source": "xing-4-1-flash-202612-api"
+    },
+    {
+     "label": "Release",
+     "value": "30. Dezember 2026",
+     "source": "xing-4-1-flash-202612-api"
     }
    ]
   }

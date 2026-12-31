@@ -1,0 +1,175 @@
+{
+  "slug": "xing-4-1-flash-architektur-ascend-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "Xing4.1-Flash: gebaut für einen Beschleuniger",
+  "dek": "285 Milliarden Parameter, 17 Milliarden aktiv, 8.192 Ascend-Chips: TeleAI entwirft sein Modell um die Hardware herum, nicht nur darauf portiert.",
+  "published": "2026-12-31T05:29:27+01:00",
+  "modified": "2026-12-31T05:29:27+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1-Flash",
+    "TeleAI",
+    "Ascend",
+    "MoE",
+    "Offene Gewichte"
+  ],
+  "key_takeaways": [
+    "285 Milliarden Parameter, 17 Milliarden je Token aktiv, nativ eine Million Token Kontext. [1]",
+    "IndexShare teilt die Auswahl der Indexeinträge über vier Schichten und spart damit 75 Prozent der Indexer-Läufe. [1] [3]",
+    "46 Teile mit 572,3 Gigabyte in BF16: Der Selbstbetrieb braucht einen Verbund, nicht eine Karte. [2]"
+  ],
+  "hero": {
+    "alt": "Ein Stapel dünner Metallplatten liegt wie ein geschichteter Chip auf tiefblauem Grund, eine Kante im Licht.",
+    "caption": "Schicht für Schicht auf einen Beschleuniger gerechnet.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Xing4.1-Flash hat 285 Milliarden Parameter, von denen 17 Milliarden je Token aktiv werden, und einen nativen Kontext von einer Million Token. Trainiert wurde es auf 8.192 Ascend-910C-Chips mit MindSpore. Die Gewichte stehen unter Apache 2.0, verteilt auf 46 Teile mit 572 Gigabyte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was aus der Vorschau geworden ist"
+    },
+    {
+      "t": "p",
+      "x": "Im November hat TeleAI Xing4.1 als Vorschau gezeigt, in einer Fassung mit vier Bit Genauigkeit und einer Speicherangabe von acht Karten zu 80 Gigabyte. Die jetzt veröffentlichte Fassung heißt Flash und kommt in halber Genauigkeit als PyTorch-Format in safetensors-Teilen. Der native Zustand der Gewichte war MindSpore, das Repository liefert die umgewandelte Fassung, die sich mit Transformers, SGLang und vLLM laden lässt. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Neu ist vor allem eine Aufmerksamkeitsvariante: neben MLA und DeepSeek Sparse Attention kommt IndexShare dazu. Alle vier Schichten teilen sich einen Satz der besten Indexeinträge, wodurch der Indexer in einer Gruppe viermal seltener läuft, laut Karte 75 Prozent weniger Ausführungen. Bei langen Sequenzen ist genau das der Posten, der sonst davonsieht. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Aufmerksamkeit spart"
+    },
+    {
+      "t": "p",
+      "x": "MLA komprimiert den Zwischenspeicher der Schlüssel und Werte auf einen kleinen Rang, DSA wählt je Token nur einen kleinen Teil der Positionen aus, die überhaupt bewertet werden, und IndexShare teilt diese Auswahl über je vier Schichten. Zusammen senkt das drei Posten zugleich: den Speicher für den Zwischenspeicher, die Rechenzeit der Aufmerksamkeit und den Aufwand für die Auswahl. Bei einer Million Token ist der Zwischenspeicher der erste, der den Speicher sprengt, deshalb ist die Reihenfolge der drei Kniffe kein Zufall. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Breit statt tief"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt die Form: 45 Schichten, versteckte Breite 4096, dichtes Feedforward-Netz mit 18.432 Einheiten. Das ist bewusst breiter und flacher als üblich, weil der Ascend 910C stark in Matrixrechnung und schwächer in Vektoroperationen ist. Mehr Breite erhöht die Rechenintensität der großen Matrixmultiplikationen, weniger Tiefe spart die seriellen Schritte dazwischen: Normalisierung, Aktivierung, Operatorschaltung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt ein Vokabular, das auf Agentenspuren, Werkzeugaufrufe und Coderepositorys zugeschnitten wurde. Bei gleicher Größe des Vokabulars verbessert sich die Kompression um 16 Prozent in Agentenaufgaben und um 23 Prozent im Programmieren. Weniger Token je Aufgabe heißt weniger Kontext, den ein Modell mit einer Million Fenster ohnehin teuer bezahlt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür eine Million Token gut sein soll"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt als Ziel ausdrücklich Agenten- und Coding-Aufgaben mit langem Verlauf. Ein Agent, der eine Codebasis durchsucht, Werkzeuge aufruft und Fehler korrigiert, trägt genau dort seinen Zustand: im Verlauf. Ein Fenster von einer Million Token ist deshalb weniger eine Angabe für Dokumente als eine für Arbeitsgedächtnis. Ob die Aufmerksamkeit bei dieser Länge noch trägt, steht in keiner Zeile der Karte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Training lief"
+    },
+    {
+      "t": "p",
+      "x": "TeleAI beschreibt vier Eingriffe in den Trainingslauf. Der Optimierer Muon arbeitet besitzerbasiert: Die Orthogonalisierung jeder Matrix rechnet ein bestimmtes Gerät einmal und verteilt das Ergebnis, statt sie auf allen Geräten zu wiederholen. Die Rekomputation wählt Operatoren nach Laufzeit und Speicherbedarf aus, statt ganze Schichten neu zu rechnen. Die Parallelisierung teilt innerhalb eines Superpods und repliziert zwischen Superpods, was die Pipeline-Stufe und ihre Leerläufe ersetzt. Und die Threads auf dem Wirtsrechner bekommen feste Kerne, damit die Synchronisation im großen Verbund nicht wartet. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Nachschulung läuft über eine eigene Plattform namens TeleGym, die Aufgabenausführung, Bewertung, Spurkonstruktion und Optimierung in eine Kette legt. Sie erlaubt, dass laufende Agentenaufgaben zu Ende laufen, während das Modell schon aktualisiert wird. Das ist der Teil, der bei Agentenmodellen über den Nutzen entscheidet, weil die Aufgaben dort lang sind und die Belohnung spät kommt. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Bauteil",
+        "Wert",
+        "Quelle"
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "285 Milliarden gesamt, 17 Milliarden je Token aktiv",
+          "Karte [1]"
+        ],
+        [
+          "Aufmerksamkeit",
+          "MLA, DeepSeek Sparse Attention, IndexShare über je vier Schichten",
+          "Karte, Paper [1] [3]"
+        ],
+        [
+          "Form",
+          "45 Schichten, Breite 4096, dichtes Feedforward 18.432",
+          "Karte [1]"
+        ],
+        [
+          "Kontext",
+          "1 Million Token nativ",
+          "Karte [1]"
+        ],
+        [
+          "Training",
+          "8.192 Ascend 910C, MindSpore, Muon-Optimierer",
+          "Karte [1]"
+        ],
+        [
+          "Gewichte",
+          "Apache 2.0, 46 Teile, 572,3 Gigabyte in BF16",
+          "API [2]"
+        ]
+      ],
+      "caption": "Angaben der Modellkarte und der Dateiliste; nichts davon nachgemessen."
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Betrieb bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Die 572 Gigabyte sind der harte Punkt. Wer das Modell selbst betreibt, braucht einen Verbund, nicht eine Karte. Die Karte nennt für den Anschluss an die übliche Werkzeugkette drei Wege: das vLLM-Plugin des Projekts, einen offenen Pull Request für SGLang und die MindSpore-Werkzeuge für den Ursprungszustand. Dass die Gewichte konvertiert sind, heißt nicht, dass jede Werkzeugkette sie schon kennt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Vergleich mit anderen offenen Modellen zählt außerdem, was die Karte nicht sagt: keine Angabe zu Durchsatz, Latenz oder Speicherbedarf im Betrieb, keine Angabe zu Kosten des Trainings. Wer plant, rechnet mit Schätzungen, nicht mit Zahlen des Anbieters."
+    },
+    {
+      "t": "p",
+      "x": "Alle Kennzahlen in der Benchmark-Tabelle sind Anbieterangaben; die mit einem Kreuz markierten stammen aus der Rangliste von Artificial Analysis, alle anderen aus eigenen Läufen. Wie belastbar die einzelnen Zeilen sind, steht in der zweiten Analyse zu diesem Modell. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xing4.1-Flash: Modellkarte mit Architektur, Training und Auswertung",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Hugging Face API: Dateiliste und Groessen des Repos Xing4.1-Flash",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing4.1-Flash?blobs=true",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "arXiv 2603.12201: IndexShare, geteilte Indizes über Schichtgruppen",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2603.12201",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "arXiv 2611.22115: technischer Bericht zur Vorschau Xing4.1",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "related": [
+    "xing-4-1-preview-analyse",
+    "offene-gewichte-vs-open-source",
+    "agenten-fundamente"
+  ]
+}
