@@ -103,6 +103,9 @@ def render(site,out):
   checks=sorted({(x.get('rich_model') or {}).get('checked') or x.get('checked') or d['reviewed'] for x in d[g]})
   stand='Quellenstand: %s.'%fmt_de(checks[0]) if len(checks)==1 else 'Prüfstand je Portrait unterschiedlich: ältester %s, neuester %s; das jeweilige Datum steht auf der Porträtseite.'%(fmt_de(checks[0]),fmt_de(checks[-1]))
   inner=('<div class="p-topline">Das KI-Verzeichnis · Quellen statt Hype</div><h1>%s</h1><p class="p-lead">%s</p>%s<p class="p-note">'+stand+' Anbieterangaben sind keine unabhängigen Messergebnisse.</p><div class="p-filter"><label>Portraits durchsuchen<input id="pq" type="search" placeholder="Name, Aufgabe oder Begriff …"></label>%s</div><p id="pcount" class="p-count" role="status">%d Portraits</p><div class="p-grid">%s</div><p id="pempty" class="p-empty" hidden>Keine passenden Portraits. Versuche einen anderen Begriff.</p><script src="/assets/portraits.js" defer></script>')%(label,intro,tabs(g),selection,len(d[g]),''.join(card(g,x) for x in d[g]))
+  if g=='benchmarks':
+   _more=[('ki-benchmarks-uebersicht','KI-Benchmarks in der Übersicht: 14 Tests und was sie messen'),('swe-bench-verified','SWE-bench Verified: Was der Coding-Benchmark misst'),('ki-benchmark-verstehen','KI-Benchmarks lesen: Was die Zahlen wirklich zeigen')]
+   inner+='<section class="p-panel"><h2>Weiterlesen</h2><ul>'+''.join('<li><a href="/%s.html">%s</a></li>'%(s,E(n)) for s,n in _more)+'</ul></section>'
   page(p,label+' im Portrait',intro,inner,{'@context':'https://schema.org','@type':'CollectionPage','name':label,'url':base+p,'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':base+path(g,x['slug']),'name':x['name']} for i,x in enumerate(d[g])]}});urls.append(base+p)
   docs.append({'t':label+' im Portrait','u':p,'k':'Verzeichnis','d':intro,'g':label,'x':intro,'ts':0,'dt':fmt_dot(d['reviewed'])})
   for x in d[g]:
