@@ -36,6 +36,7 @@ Neue Assets, alle von der Eigentümerseite geladen und unverändert eingebettet.
 
 | Asset | Quelle (Eigentümerseite) | Status / Bedingungen |
 |---|---|---|
+| alibaba-cloud | https://www.alibabacloud.com/en/brand | Inline-SVG aus dem Seitenkopf der Brand-Seite, unverändert; keine ausdrücklichen Logo-Bedingungen gefunden |
 | inclusionai | https://inclusionai.org/ | keine ausdrücklichen Logo-Bedingungen gefunden; unverändert |
 | horizon-robotics | https://www.horizon.cc/ | keine ausdrücklichen Logo-Bedingungen gefunden; unverändert |
 | pixverse | https://pixverse.ai/en/brand | Brand Guidelines: Logodateien für Partner, Presse und Creator; Variante für dunklen Hintergrund |
@@ -53,11 +54,10 @@ Neue Assets, alle von der Eigentümerseite geladen und unverändert eingebettet.
 | runninghub | https://www.runninghub.ai/ | keine ausdrücklichen Logo-Bedingungen gefunden; unverändert |
 | neuphonic | https://neuphonic.com/ | keine ausdrücklichen Logo-Bedingungen gefunden; unverändert |
 
-Zuordnung: alle sechzehn Assets sind Anbieterlogos, nicht modellspezifisch; die Beschriftung auf der Seite sagt das jeweils ausdrücklich ("kein eigenes Modelllogo"). Für Modelle mit vorhandenem Anbieter-Asset wurden bestehende Assets wiederverwendet (Meta, Tencent, Mistral AI, ByteDance), ebenfalls mit Anbieter-Beschriftung.
+Zuordnung: alle siebzehn Assets sind Anbieterlogos, nicht modellspezifisch; die Beschriftung auf der Seite sagt das jeweils ausdrücklich ("kein eigenes Modelllogo"). Für Modelle mit vorhandenem Anbieter-Asset wurden bestehende Assets wiederverwendet (Meta, Tencent, Mistral AI, ByteDance), ebenfalls mit Anbieter-Beschriftung.
 
 Geprüft und bewusst nicht übernommen (Stand 31.12.2026):
 
-- Alibaba Cloud / Qwen (5 Porträts): auf alibabacloud.com (Brand-Seite) und qwen.ai keine herunterladbare Logodatei gefunden, die ohne JavaScript erreichbar ist.
 - Cohere (2): auf cohere.com nur die dunkle Wortmarke (/logo.svg); auf dem dunklen Seitenhintergrund unlesbar, eine invertierte Fassung ist auf der Eigentümerseite nicht verfügbar, Umfärbung wird nicht vorgenommen.
 - Allen Institute for AI (2): nur schwarze Wortmarke im Seitenkopf; kein invertiertes Asset auf der Eigentümerseite.
 - Amazon Web Services (1): AWS-Trademark-Guidelines verlangen eine Lizenzierung; keine redaktionelle Freigabe ersichtlich, daher weggelassen.
