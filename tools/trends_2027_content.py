@@ -682,3 +682,315 @@ PAGES.append({
  'card_title': 'KI und Arbeitsmarkt 2027',
  'card_text': 'Kein Jobkiller, aber ein Warnsignal bei Berufseinsteigern.',
 })
+
+PAGES.append({
+ 'slug': 'ki-im-handwerk-2027',
+ 'title': 'KI im Handwerk 2027: Vier Prozent sind erst der Anfang',
+ 'kicker': 'Branche · KI 2027',
+ 'section': 'Branche',
+ 'dek': 'Nur vier Prozent der Handwerksbetriebe nutzen KI, 84 Prozent sehen darin kein Thema. Was die Bitkom-Studie zeigt und wo der Einstieg 2027 realistisch ist.',
+ 'keywords': 'KI im Handwerk 2027, Handwerk künstliche Intelligenz, KI Handwerksbetrieb, Bitkom Handwerk Studie',
+ 'minutes': 8,
+ 'hero_alt': 'Symbolbild: Werkzeuge auf einer Werkbank, eines davon mit leuchtendem Display.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Im Handwerk entscheidet die Werkbank, nicht das Modell.',
+ 'answer': '<p>Nach der Bitkom-Studie zum Handwerk setzen vier Prozent der Betriebe KI ein, neun Prozent planen es, und 84 Prozent sagen, es sei kein Thema ' + c(1) + '. Gleichzeitig erwarten 33 Prozent, dass KI die Geschäftsmodelle im Handwerk komplett verändern wird, und 35 Prozent sehen einen Wettbewerbsvorteil für Betriebe, die früh einsteigen ' + c(1) + '. Die Lücke zwischen Erwartung und Nutzung ist damit größer als in fast jeder anderen Branche.</p>',
+ 'tldr': [
+  '4 Prozent nutzen KI, 9 Prozent planen sie, 84 Prozent halten sie für kein Thema ' + c(1) + '.',
+  '29 Prozent sagen, sie haben Mitarbeitende, die mit KI umgehen können ' + c(1) + '.',
+  '41 Prozent erwarten, dass KI zu Stellenabbau im eigenen Betrieb führt ' + c(1) + '.',
+  'Grundlage ist eine telefonische Befragung von 504 Handwerksunternehmen ' + c(1) + '.',
+ ],
+ 'sections': [
+  {'id': 'befund', 'h2': 'Was die Studie zeigt', 'html':
+   '<div class="table-scroll"><table class="data"><caption>KI im Handwerk: Einstellung und Nutzung (Bitkom, 504 Betriebe)</caption>'
+   '<thead><tr><th scope="col">Aussage</th><th scope="col">Zustimmung</th></tr></thead><tbody>'
+   '<tr><td class="nw">KI im Einsatz</td><td>4 %</td></tr>'
+   '<tr><td class="nw">KI geplant</td><td>9 %</td></tr>'
+   '<tr><td class="nw">KI ist kein Thema</td><td>84 %</td></tr>'
+   '<tr><td class="nw">KI verändert Geschäftsmodelle komplett</td><td>33 %</td></tr>'
+   '<tr><td class="nw">Frühe Einsteiger haben Wettbewerbsvorteil</td><td>35 %</td></tr>'
+   '<tr><td class="nw">Mitarbeitende können mit KI umgehen</td><td>29 %</td></tr>'
+   '<tr><td class="nw">KI führt zu Stellenabbau im eigenen Betrieb</td><td>41 %</td></tr>'
+   '</tbody></table></div>'
+   '<p>Die Zahlen passen nicht recht zusammen, und genau das ist der Befund: Eine Branche erwartet Veränderung, sieht Vorteile, hat aber weder Werkzeuge noch Personal dafür. Wer 2027 im Handwerk etwas einführt, hat weniger Konkurrenz als in jedem Büroberuf.</p>'},
+  {'id': 'wo-es-passt', 'h2': 'Wo KI im Betrieb wirklich hilft', 'html':
+   '<p>Handwerksbetriebe haben drei Arten von Textarbeit, die sich lohnt: Angebote schreiben, Anfragen beantworten, Unterlagen sortieren. Dazu kommen Planung und Nachkalkulation. Alles andere ist Spielerei.</p>'
+   '<ul>'
+   '<li><b>Angebot aus dem Aufmaß:</b> Aus Stichpunkten und Fotos ein Angebot mit Positionen und Preisen vorbereiten. Der Meister prüft und gibt frei.</li>'
+   '<li><b>Anfragen:</b> Standardfragen zu Terminen, Preisen und Leistungen beantworten, mit Übergabe an einen Menschen bei Unklarheit.</li>'
+   '<li><b>Unterlagen:</b> Lieferscheine, Rechnungen und Prüfprotokolle in die richtigen Ordner und Felder bringen.</li>'
+   '<li><b>Nachkalkulation:</b> Ist-Zeiten mit Angebotswerten vergleichen und Abweichungen benennen.</li>'
+   '</ul>'
+   '<p>In allen vier Fällen bleibt die Entscheidung beim Betrieb. Das ist keine Einschränkung, sondern der Grund, warum es im Handwerk überhaupt funktioniert.</p>'},
+  {'id': 'einstieg', 'h2': 'Der realistische Einstieg', 'html':
+   '<ol class="steps">'
+   '<li><b>Eine Aufgabe wählen.</b> Nicht drei. Die, die am häufigsten vorkommt und am meisten Zeit kostet.</li>'
+   '<li><b>Zwei Wochen mitschreiben.</b> Wie oft, wie lange, mit welchem Ergebnis. Ohne diese Zahlen ist der Nutzen nicht belegbar.</li>'
+   '<li><b>Kleines Modell, feste Regeln.</b> Für Angebotstexte und Antworten reichen kleine Modelle, oft in einem Standardwerkzeug.</li>'
+   '<li><b>Freigabe einbauen.</b> Jedes Ergebnis geht an einen Menschen, bevor es das Haus verlässt.</li>'
+   '<li><b>Nach vier Wochen messen.</b> Zeit je Vorgang, Nacharbeit, Beschwerden. Dann entscheiden, ob es bleibt.</li>'
+   '</ol>'
+   '<p>Wichtig ist Punkt zwei. Handwerksbetriebe kennen ihre Zeitverluste, aber selten in Zahlen. Wer sie einmal erfasst, kann später auch mit der Bank, dem Steuerberater oder der Kammer über Investitionen reden.</p>'},
+  {'id': 'huerden', 'h2': 'Was im Weg steht', 'html':
+   '<p>Die Bitkom-Studie nennt Zeitmangel, Kosten und Unsicherheit im Umgang mit neuen Technologien als Hürden ' + c(1) + '. Dazu kommt ein Punkt, der selten offen angesprochen wird: 41 Prozent erwarten, dass KI zu Stellenabbau führt ' + c(1) + '. Wer diese Sorge ignoriert, bekommt keine Mitwirkung.</p>'
+   '<p>Der Zentralverband des Deutschen Handwerks bündelt seine Hinweise zum Einsatz unter dem Stichwort Unternehmensführung, von der Betriebsorganisation bis zur Kundenkommunikation ' + c(3) + '. Der praktikable Umgang ist, den Nutzen zuerst bei der Verwaltung zu suchen, nicht bei der Montage. Wer die Angebotserstellung beschleunigt, gewinnt Zeit für die Baustelle. Das ist für die Belegschaft nachvollziehbarer als jede Grundsatzrede über Produktivität.</p>'},
+ ],
+ 'faq': [
+  {'q': 'Wie viele Handwerksbetriebe nutzen KI?', 'a': 'Laut Bitkom-Studie 2026 vier Prozent. Neun Prozent planen den Einsatz, 84 Prozent sagen, KI sei kein Thema.'},
+  {'q': 'Was kostet KI im Handwerk?', 'a': 'Für Standardwerkzeuge meist ein Abo im zweistelligen Eurobereich pro Monat und Nutzer. Teuer wird die Anbindung an vorhandene Software und die Zeit für die Einführung.'},
+  {'q': 'Braucht ein kleiner Betrieb dafür eine Agentur?', 'a': 'Für die ersten Schritte nicht. Sinnvoll wird externe Hilfe, wenn Daten aus mehreren Systemen zusammenkommen oder eine eigene Anwendung entstehen soll.'},
+ ],
+ 'sources': [
+  {'title': 'Digitalisierung des Handwerks: Studienbericht 2026', 'publisher': 'Bitkom e. V.', 'date': '2026', 'url': 'https://www.bitkom.org/sites/main/files/2026-01/bitkom-studienbericht-handwerk.pdf'},
+  {'title': 'KI-Boom treibt Rechenzentren in Deutschland – dennoch bauen USA und China Vorsprung aus', 'publisher': 'Bitkom e. V.', 'date': '03.11.2026', 'url': 'https://www.bitkom.org/Presse/Presseinformation/KI-Boom-treibt-Rechenzentren-in-Deutschland'},
+  {'title': 'KI im Handwerk – Unternehmensführung im Handwerk', 'publisher': 'Zentralverband des Deutschen Handwerks', 'date': 'abgerufen 31.12.2026', 'url': 'https://uih.zdh.de/modernes-handwerk/ki-im-handwerk/'},
+ ],
+ 'related': ['ki-kleinunternehmen-2027', 'ki-foerderung-2027', 'small-language-models-2027', 'ki-richtlinie-vorlage'],
+ 'card_kind': 'Branche',
+ 'card_title': 'KI im Handwerk 2027',
+ 'card_text': 'Vier Prozent nutzen KI, 84 Prozent sehen kein Thema.',
+})
+
+PAGES.append({
+ 'slug': 'ki-kleinunternehmen-2027',
+ 'title': 'KI für kleine Betriebe 2027: Was unter 20 Mitarbeitenden geht',
+ 'kicker': 'Praxis · KI 2027',
+ 'section': 'Praxis',
+ 'dek': 'Kleine Betriebe brauchen keine KI-Strategie, sondern eine Aufgabe. Was 2027 mit wenig Budget funktioniert, was nicht und wo Förderung wirklich hilft.',
+ 'keywords': 'KI für kleine Unternehmen 2027, KI Kleinbetrieb, KI KMU Einstieg, KI Kosten kleine Firma',
+ 'minutes': 8,
+ 'hero_alt': 'Symbolbild: ein kleiner Tresen mit Kasse, daneben ein Laptop mit offenem Dokument.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Kleine Betriebe gewinnen dort, wo Textarbeit anfällt.',
+ 'answer': '<p>Für Betriebe unter 20 Mitarbeitenden ist KI 2027 kein Strategieprojekt, sondern eine Aufgabe: Angebote, Antworten, Unterlagen. Ein Standardwerkzeug mit Abo, eine feste Freigabe durch einen Menschen und eine gemessene Zeitersparnis reichen als Einstieg. Was nicht funktioniert, ist ein großes Projekt mit vielen Schnittstellen, bevor die erste Aufgabe belegt ist.</p>',
+ 'tldr': [
+  'Erste Aufgabe wählen, Zeit zwei Wochen mitschreiben, dann erst Werkzeug aussuchen.',
+  'Kleine Modelle und Standardwerkzeuge decken die meisten Fälle ab und kosten im Monat weniger als eine Stunde Handwerkerlohn.',
+  'Förderung ist 2027 vor allem Beratung: BAFA-Beratung, Forschungszulage, KfW-Kredit ' + c(2) + '.',
+  '84 Prozent der Handwerksbetriebe halten KI für kein Thema – der Wettbewerbsvorteil liegt deshalb bei denen, die anfangen ' + c(3) + '.',
+ ],
+ 'sections': [
+  {'id': 'drei-faelle', 'h2': 'Drei Fälle, die fast immer passen', 'html':
+   '<p>In kleinen Betrieben lohnt sich KI dort, wo regelmäßig Text entsteht und niemand dafür Zeit hat. Drei Beispiele, die ohne eigene Entwicklung funktionieren:</p>'
+   '<ul>'
+   '<li><b>Angebot und Kostenschätzung:</b> aus Notizen ein Angebot formulieren, Positionen aus einer Preisliste ziehen, der Inhaber prüft.</li>'
+   '<li><b>Kundenkommunikation:</b> Standardantworten zu Terminen, Preisen, Öffnungszeiten, mit Übergabe bei Sonderfällen.</li>'
+   '<li><b>Belege und Post:</b> Rechnungen und Lieferscheine in Felder überführen, damit die Buchhaltung sie nur noch bestätigt.</li>'
+   '</ul>'
+   '<p>Alle drei haben gemeinsam: Es gibt ein sichtbares Ergebnis, eine Person, die freigibt, und eine messbare Zeit vorher und nachher.</p>'},
+  {'id': 'kosten', 'h2': 'Was das kostet', 'html':
+   '<p>Ein Standardwerkzeug kostet je Nutzer meist zwischen 20 und 40 Euro im Monat. Ein kleiner API-Zugang für eigene Automatisierungen liegt bei einigen Euro pro Monat, solange das Aufkommen klein bleibt. Selbst ein Flaggschiff-Modell bleibt bei 20.000 Anfragen im Monat im unteren dreistelligen Eurobereich ' + c(1) + '. Der eigentliche Aufwand ist nicht der Tokenpreis, sondern die Zeit für Einrichtung und Prüfung.</p>'
+   '<div class="table-scroll"><table class="data"><caption>Kostenrahmen für einen Betrieb mit fünf Mitarbeitenden (eigene Schätzung, ohne Förderung)</caption>'
+   '<thead><tr><th scope="col">Posten</th><th scope="col">monatlich</th></tr></thead><tbody>'
+   '<tr><td class="nw">Werkzeug für zwei Nutzer</td><td>40 bis 80 €</td></tr>'
+   '<tr><td class="nw">API für eine Automatisierung</td><td>5 bis 60 €</td></tr>'
+   '<tr><td class="nw">Zeit für Einrichtung und Prüfung</td><td>4 bis 8 Stunden im ersten Monat</td></tr>'
+   '</tbody></table></div>'},
+  {'id': 'foerderung', 'h2': 'Wo Förderung wirklich hilft', 'html':
+   '<p>Für den Kauf einer Lizenz gibt es 2027 kaum Zuschüsse. Gefördert werden Beratung und Entwicklung: die BAFA-Beratung mit 50 Prozent, höchstens 1.750 Euro, die Forschungszulage für echte Entwicklung und der KfW-Kredit 511/512 mit Zuschussanteil ' + c(2) + '. Wichtig ist die Reihenfolge: erst Antrag, dann Auftrag. Wer vorher unterschreibt, verliert den Zuschuss.</p>'
+   '<p>Für einen kleinen Betrieb ist die BAFA-Beratung der praktikabelste Weg, weil sie auch die Frage bezahlt, welche Aufgabe sich lohnt. Details stehen im Schwerpunkt zur Förderung.</p>'},
+  {'id': 'fehler', 'h2': 'Vier Fehler, die kleine Betriebe teuer bezahlen', 'html':
+   '<ul>'
+   '<li><b>Zu groß anfangen.</b> Ein Projekt mit drei Schnittstellen scheitert, bevor der erste Nutzen sichtbar ist.</li>'
+   '<li><b>Keine Freigabe.</b> Alles, was das Haus verlässt, muss ein Mensch gesehen haben.</li>'
+   '<li><b>Keine Messung.</b> Ohne Vorher-Nachher-Zahlen lässt sich weder der Nutzen noch die nächste Investition begründen.</li>'
+   '<li><b>Keine Regeln.</b> Wer Kundendaten in ein privates Konto kopiert, haftet im Zweifel selbst. Eine halbe Seite Richtlinie reicht als Anfang.</li>'
+   '</ul>'},
+ ],
+ 'faq': [
+  {'q': 'Brauche ich als kleiner Betrieb eine KI-Strategie?', 'a': 'Nein. Eine Aufgabe, ein Werkzeug, eine Freigabe und eine Messung reichen für den Anfang. Eine Strategie ist sinnvoll, wenn mehrere Aufgaben laufen.'},
+  {'q': 'Welche Förderung passt zu einem kleinen Betrieb?', 'a': 'Meist die BAFA-Beratung, weil sie die Auswahl der Aufgabe mitfinanziert. Für Entwicklung kommt die Forschungszulage in Frage, für größere Vorhaben der KfW-Kredit 511/512.'},
+  {'q': 'Was kostet der Einstieg im Monat?', 'a': 'Für zwei Nutzer und eine kleine Automatisierung realistisch 50 bis 150 Euro monatlich, plus Zeit für Einrichtung und Prüfung im ersten Monat.'},
+ ],
+ 'sources': [
+  {'title': 'API-Preise (Pricing)', 'publisher': 'OpenAI', 'date': 'Stand 28.12.2026', 'url': 'https://developers.openai.com/api/docs/pricing'},
+  {'title': 'Unternehmensberatung – Förderung von Unternehmensberatungen für KMU', 'publisher': 'BAFA', 'date': 'abgerufen 31.12.2026', 'url': 'https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html'},
+  {'title': 'Digitalisierung des Handwerks: Studienbericht 2026', 'publisher': 'Bitkom e. V.', 'date': '2026', 'url': 'https://www.bitkom.org/sites/main/files/2026-01/bitkom-studienbericht-handwerk.pdf'},
+ ],
+ 'related': ['ki-foerderung-2027', 'ki-im-handwerk-2027', 'ki-richtlinie-vorlage', 'small-language-models-2027'],
+ 'card_kind': 'Praxis',
+ 'card_title': 'KI für kleine Betriebe',
+ 'card_text': 'Was unter 20 Mitarbeitenden wirklich funktioniert.',
+})
+
+PAGES.append({
+ 'slug': 'ki-foerderung-2027',
+ 'title': 'KI-Förderung 2027: Was offen ist und was beendet wurde',
+ 'kicker': 'Geld · KI 2027',
+ 'section': 'Förderung',
+ 'dek': 'BAFA-Beratung, Forschungszulage, KfW-Kredit: was 2027 für KI noch gefördert wird, welche Programme beendet sind und welche Reihenfolge den Zuschuss rettet.',
+ 'keywords': 'KI-Förderung 2027, KI Zuschuss Unternehmen, BAFA Beratung, Forschungszulage KI, KfW 511 Digitalisierung',
+ 'minutes': 9,
+ 'hero_alt': 'Symbolbild: ein Formular mit Stempel, daneben ein Stapel Anträge.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Erst der Antrag, dann der Auftrag.',
+ 'answer': '<p>Für den normalen Kauf von KI-Software gibt es 2027 in Deutschland kaum noch Zuschüsse. Gefördert werden Beratung, Entwicklung und Digitalisierung: BAFA-Beratung mit 50 Prozent, höchstens 1.750 Euro, die Forschungszulage für echte Entwicklung und der KfW-Kredit 511/512 mit Zuschussanteil ' + c(1, 2, 4) + '. Mehrere bekannte Programme sind beendet oder ausgesetzt. Die wichtigste Regel bleibt: erst der Antrag, dann der Auftrag.</p>',
+ 'tldr': [
+  'BAFA-Beratung: 50 Prozent, höchstens 1.750 Euro; in strukturschwachen Regionen 80 Prozent, höchstens 2.800 Euro ' + c(4) + '.',
+  'Die BAFA-Richtlinie gilt mit geänderten Bedingungen bis 31. Dezember 2028, ab 2027 mit ELSTER oder BundID ' + c(1, 4) + '.',
+  'Forschungszulage: 25 Prozent, für KMU auf Antrag 35 Prozent – aber nur für Entwicklung, nicht für den Kauf ' + c(4) + '.',
+  'Beendet oder ausgesetzt: go-digital, Digital Jetzt, ZIM (seit 7. Juli 2026 ausgesetzt), Digitalisierungsprämie Plus in Baden-Württemberg ' + c(4) + '.',
+ ],
+ 'sections': [
+  {'id': 'offen', 'h2': 'Diese Programme sind 2027 offen', 'html':
+   '<div class="table-scroll"><table class="data"><caption>KI-nahe Förderung in Deutschland, Stand 13. Dezember 2026</caption>'
+   '<thead><tr><th scope="col">Programm</th><th scope="col">Was es gibt</th><th scope="col">Wofür</th></tr></thead><tbody>'
+   '<tr><td class="nw">BAFA-Beratung ' + c(1) + '</td><td>50 %, max. 1.750 €; 80 %, max. 2.800 € in strukturschwachen Regionen</td><td>Beratung, keine Umsetzung</td></tr>'
+   '<tr><td class="nw">Forschungszulage</td><td>25 %, für KMU auf Antrag 35 %</td><td>echte Entwicklung</td></tr>'
+   '<tr><td class="nw">KfW-Kredit 511/512 ' + c(2) + '</td><td>Kredit plus 3 oder 5 % Zuschuss, max. 200.000 €</td><td>Digitalisierung und KI</td></tr>'
+   '<tr><td class="nw">INQA-Coaching</td><td>80 % für bis zu 12 Tage</td><td>Begleitung von Veränderung</td></tr>'
+   '</tbody></table></div>'
+   '<p>Wichtig beim KfW-Kredit: Die höchste Stufe für KI setzt voraus, dass die KI in die Wertschöpfung eingebunden ist und mit eigenen Daten arbeitet. Standardsoftware mit eingebauter KI zählt nicht ' + c(4) + '. Der Antrag läuft über die Hausbank.</p>'},
+  {'id': 'beendet', 'h2': 'Diese Programme sind beendet oder ausgesetzt', 'html':
+   '<p>Viele Förderseiten im Netz werben noch mit Programmen, die es nicht mehr gibt. Nach einer Übersicht mit Stand 13. Dezember 2026 betrifft das unter anderem: go-digital (Ende 2024 ausgelaufen), Digital Jetzt (Anträge nur bis Ende 2023), ZIM (seit 7. Juli 2026 ausgesetzt, Ausnahme internationale Projekte), die Digitalisierungsprämie Plus in Baden-Württemberg (am 30. November 2026 beendet) und MID-Digitale Prozesse in Nordrhein-Westfalen (Aufruf 2026 geschlossen) ' + c(4) + '. Bei ZIM wird eine Wiederaufnahme Anfang 2027 angestrebt, ein Termin steht nicht fest.</p>'
+   '<p>Wer mit einem dieser Programme plant, plant mit Geld, das nicht kommt. Vor jedem Antrag lohnt ein Blick auf die Seite des Programms selbst, nicht auf die Zusammenfassung eines Beraters.</p>'},
+  {'id': 'laender', 'h2': 'Länderprogramme, die 2027 noch laufen', 'html':
+   '<p>Bayern hat mit dem Digitalbonus einen direkten Zuschuss: bis zu 50 Prozent, im Standard höchstens 7.500 Euro, in der Plus-Variante höchstens 30.000 Euro. Das Programm läuft bis 31. Dezember 2027 und richtet sich an gewerbliche Unternehmen mit weniger als 50 Beschäftigten; freie Berufe sind ausgeschlossen. Anträge sind monatlich nur in einem Kontingent möglich ' + c(3, 4) + '.</p>'
+   '<p>Nordrhein-Westfalen fördert über MID-Digitalisierung mit 50 Prozent und höchstens 15.000 Euro, seit 2026 nur noch für neue digitale Produkte, nicht für interne Abläufe ' + c(4) + '. In Baden-Württemberg bleibt nach dem Ende der Digitalisierungsprämie vor allem die Digitalisierungsfinanzierung der L-Bank mit Tilgungszuschuss ' + c(4) + '.</p>'},
+  {'id': 'reihenfolge', 'h2': 'Die Reihenfolge, die den Zuschuss rettet', 'html':
+   '<ol class="steps">'
+   '<li><b>Vorhaben beschreiben.</b> Eine Seite: Ausgangslage, Maßnahme, erwartetes Ergebnis, Kosten.</li>'
+   '<li><b>Programm prüfen.</b> Ob es das Programm noch gibt, ob das Vorhaben passt, ob die Frist reicht.</li>'
+   '<li><b>Antrag stellen.</b> Vor jedem Vertrag, vor jeder Bestellung, vor jedem Beginn.</li>'
+   '<li><b>Bewilligung abwarten.</b> Wer vorher unterschreibt, verliert den Zuschuss in der Regel.</li>'
+   '<li><b>Nachweis führen.</b> Rechnungen, Berichte, Stunden. Die Prüfung kommt später.</li>'
+   '</ol>'
+   '<p>Der vierte Punkt ist der, an dem die meisten Vorhaben scheitern. Gerade bei Beratungsförderung gilt: Der Berater darf erst nach Bewilligung beauftragt werden, und er muss beim BAFA freigeschaltet sein.</p>'},
+  {'id': 'oesterreich', 'h2': 'Österreich und Schweiz in Kürze', 'html':
+   '<p>In Österreich startet mit aws TRANSFAIR Start ein neuer Aufruf vom 4. Januar bis 26. Februar 2027. Er fördert KI-Projekte mit bis zu 80 Prozent und höchstens 140.000 Euro; für Beratung und Softwareentwicklung durch Dritte dürfen höchstens 49 Prozent der Kosten anfallen. Die Bedingungen waren im Dezember noch Entwürfe ' + c(4) + '. KMU.DIGITAL ist beendet, das Budget ausgeschöpft.</p>'
+   '<p>In der Schweiz gibt es für die reine Einführung von KI-Werkzeugen kein Bundesprogramm. Innosuisse bezahlt über den Innovationsscheck bis zu 15.000 Franken für eine Vorstudie, das Geld geht an einen Forschungspartner ' + c(4) + '. Für einen Betrieb ohne Forschungspartner ist das kein direkter Zuschuss.</p>'},
+ ],
+ 'faq': [
+  {'q': 'Gibt es 2027 noch Zuschüsse für KI-Software?', 'a': 'Für den normalen Kauf kaum. Gefördert werden Beratung, Entwicklung und Digitalisierungsvorhaben, etwa über BAFA, Forschungszulage und KfW-Kredit 511/512.'},
+  {'q': 'Was fördert das BAFA?', 'a': 'Individuelle Unternehmensberatung für kleine und mittlere Unternehmen, 50 Prozent bis 1.750 Euro, in strukturschwachen Regionen 80 Prozent bis 2.800 Euro. Umsetzung und Softwarekauf sind nicht förderfähig.'},
+  {'q': 'Wann darf ich den Auftrag vergeben?', 'a': 'Erst nach der Bewilligung. Wer vor dem Antrag oder vor der Bewilligung beauftragt, verliert in der Regel den Zuschuss.'},
+  {'q': 'Lohnt sich die Forschungszulage für KI?', 'a': 'Nur bei echter Entwicklung mit offenem Ausgang. Die Einführung eines fertigen Werkzeugs ist nicht förderfähig. Dafür gibt es einen Rechtsanspruch, unabhängig von der Unternehmensgröße.'},
+ ],
+ 'sources': [
+  {'title': 'Unternehmensberatung – Förderung von Unternehmensberatungen für KMU', 'publisher': 'BAFA', 'date': 'abgerufen 31.12.2026', 'url': 'https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html'},
+  {'title': 'ERP-Förderkredit für Digitalisierung (511, 512)', 'publisher': 'KfW', 'date': 'abgerufen 31.12.2026', 'url': 'https://www.kfw.de/inlandsfoerderung/Unternehmen/Innovation-und-Digitalisierung/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-Digitalisierung-(511-512)/'},
+  {'title': 'Digitalbonus Bayern – Förderprogramm', 'publisher': 'Bayerisches Staatsministerium für Wirtschaft', 'date': 'abgerufen 31.12.2026', 'url': 'https://www.digitalbonus.bayern/foerderprogramm/'},
+  {'title': 'Welche Förderung gibt es 2027 für KI im Unternehmen? (Übersicht, Stand 13.12.2026)', 'publisher': 'AIWARE', 'date': '13.12.2026', 'url': 'https://www.aiware.de/blog/ki-foerderung.html'},
+ ],
+ 'related': ['ki-kleinunternehmen-2027', 'ki-im-handwerk-2027', 'ki-budget-2027', 'ki-trends-2027'],
+ 'card_kind': 'Förderung',
+ 'card_title': 'KI-Förderung 2027',
+ 'card_text': 'Was offen ist, was beendet wurde, welche Reihenfolge zählt.',
+})
+
+PAGES.append({
+ 'slug': 'ki-datenqualitaet-2027',
+ 'title': 'Datenqualität für KI 2027: Die Engstelle vor dem Agenten',
+ 'kicker': 'Grundlagen · KI 2027',
+ 'section': 'Grundlagen',
+ 'dek': 'Datenqualität steht bei Data- und KI-Fachleuten auf Platz 1, vor jeder KI-Technologie. Warum Agenten daran scheitern und was 2027 zu tun ist.',
+ 'keywords': 'Datenqualität KI 2027, KI-Datenqualität, Datenqualitätsmanagement, Agenten Daten, KI-Kontextplattform',
+ 'minutes': 8,
+ 'hero_alt': 'Symbolbild: ein Trichter, durch den Datenpunkte fallen, einige bleiben hängen.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Vor dem Modell steht die Frage, welche Daten verlässlich sind.',
+ 'answer': '<p>In der BARC-Befragung von 1.019 Fachleuten aus Data und KI steht Datenqualitätsmanagement 2027 auf Platz 1 der wichtigsten Trends, vor Datensicherheit, Governance und allen KI-Technologien ' + c(1) + '. Gartner beziffert den Hebel: Wer semantische Schichten in KI-fähigen Daten priorisiert, verbessert die Genauigkeit von Agenten um bis zu 80 Prozent und senkt die Kosten um bis zu 60 Prozent ' + c(2) + '. Datenqualität ist damit keine Vorarbeit, sondern der eigentliche Engpass.</p>',
+ 'tldr': [
+  'Platz 1 bei BARC: Datenqualitätsmanagement, dahinter Datensicherheit und Daten- sowie KI-Governance ' + c(1) + '.',
+  'Agentic AI springt um neun Plätze nach oben – die Praxis will Agenten, traut den Daten aber noch nicht ' + c(1) + '.',
+  'Gartner: Semantik in KI-fähigen Daten verbessert die Agentengenauigkeit um bis zu 80 Prozent und senkt Kosten um bis zu 60 Prozent ' + c(2) + '.',
+  'Auf Hugging Face stammen 81 Prozent der Datensätze von Einzelpersonen, Organisationen verantworten die Hälfte aller Downloads ' + c(3) + '.',
+ ],
+ 'sections': [
+  {'id': 'befund', 'h2': 'Warum Daten vor Modellen kommen', 'html':
+   '<p>Ein Modell kann nur so gut arbeiten wie die Unterlagen, die es bekommt. Bei einem Chatbot fällt ein Fehler auf, weil jemand die Antwort liest. Bei einem Agenten fällt er erst auf, wenn er gebucht, bestellt oder verschickt hat. Deshalb verschiebt sich die Priorität: Wer 2027 Agenten einführen will, muss zuerst wissen, welche Daten verlässlich, aktuell und eindeutig sind.</p>'
+   '<p>BARC beschreibt den Sprung von Agentic AI um neun Plätze als Signal für zunehmend autonome Geschäftsprozesse. Gleichzeitig bleibt Datenqualität auf Platz 1 ' + c(1) + '. Die Reihenfolge ist die eigentliche Nachricht.</p>'},
+  {'id': 'was-zählt', 'h2': 'Was Datenqualität für KI konkret heißt', 'html':
+   '<div class="table-scroll"><table class="data"><caption>Vier Prüfungen, die vor jedem Agenten stehen (eigene Zusammenstellung)</caption>'
+   '<thead><tr><th scope="col">Prüfung</th><th scope="col">Frage</th><th scope="col">Typischer Befund</th></tr></thead><tbody>'
+   '<tr><td class="nw">Herkunft</td><td>Woher kommt der Wert, wer hat ihn geändert?</td><td>Drei Systeme, drei Stände</td></tr>'
+   '<tr><td class="nw">Eindeutigkeit</td><td>Heißt derselbe Begriff überall dasselbe?</td><td>Kunde, Kontakt, Account gemischt</td></tr>'
+   '<tr><td class="nw">Aktualität</td><td>Wie alt ist der Datensatz im Schnitt?</td><td>Preislisten von 2024</td></tr>'
+   '<tr><td class="nw">Vollständigkeit</td><td>Welche Felder fehlen systematisch?</td><td>Leere Pflichtfelder, Platzhalter</td></tr>'
+   '</tbody></table></div>'
+   '<p>Wer diese vier Fragen für einen Datenbereich beantworten kann, ist bereit für einen Piloten. Wer sie nicht beantworten kann, baut einen Agenten auf Annahmen.</p>'},
+  {'id': 'semantik', 'h2': 'Semantik ist der Hebel', 'html':
+   '<p>Gartner nennt KI-Kontextplattformen als eigenen Trend für 2027. Gemeint ist eine Schicht, die Begriffe, Beziehungen und Regeln so beschreibt, dass ein Modell sie zuverlässig nutzen kann. Der erwartete Effekt ist groß: bis zu 80 Prozent bessere Genauigkeit bei Agenten und bis zu 60 Prozent geringere Kosten ' + c(2) + '. Der zweite Teil ist der interessantere, weil er sich direkt rechnet: Weniger Fehlversuche bedeuten weniger Token und weniger Nacharbeit.</p>'
+   '<p>Praktisch beginnt das mit einem Glossar der eigenen Begriffe und einer Regel, wer einen Begriff ändern darf. Das klingt nach Verwaltung, ist aber der Unterschied zwischen einem Agenten, der Kunden und Kontakte unterscheidet, und einem, der beides verwechselt.</p>'},
+  {'id': 'plan', 'h2': 'Ein Plan für die ersten neunzig Tage', 'html':
+   '<ol class="steps">'
+   '<li><b>Datenbereich wählen.</b> Ein Bereich, der für die erste Aufgabe gebraucht wird, nicht das ganze Unternehmen.</li>'
+   '<li><b>Vier Prüfungen durchführen.</b> Herkunft, Eindeutigkeit, Aktualität, Vollständigkeit – mit Zahlen.</li>'
+   '<li><b>Glossar anlegen.</b> Zwanzig Begriffe, die im Alltag wirklich gebraucht werden.</li>'
+   '<li><b>Eigentümer benennen.</b> Jede Datenquelle braucht eine Person, die für ihren Zustand geradesteht.</li>'
+   '<li><b>Messung einbauen.</b> Anteil fehlender Felder, Alter der Daten, Zahl der Konflikte – monatlich.</li>'
+   '</ol>'
+   '<p>Nach neunzig Tagen gibt es dann eine belastbare Antwort auf die Frage, ob der Agent auf dieser Grundlage arbeiten kann oder ob zuerst die Quelle saniert werden muss.</p>'},
+ ],
+ 'faq': [
+  {'q': 'Warum ist Datenqualität 2027 wichtiger als Modelle?', 'a': 'Weil Agenten handeln. Ein Fehler in den Daten fällt bei einem Chatbot beim Lesen auf, bei einem Agenten erst nach der Buchung. In der BARC-Befragung steht Datenqualitätsmanagement deshalb auf Platz 1.'},
+  {'q': 'Was ist eine KI-Kontextplattform?', 'a': 'Eine Schicht, die Begriffe, Beziehungen und Regeln für Modelle eindeutig beschreibt. Gartner erwartet davon bis zu 80 Prozent bessere Agentengenauigkeit und bis zu 60 Prozent geringere Kosten.'},
+  {'q': 'Wie fange ich an?', 'a': 'Mit einem Datenbereich, vier Prüfungen zu Herkunft, Eindeutigkeit, Aktualität und Vollständigkeit, einem Glossar der wichtigsten Begriffe und einer benannten verantwortlichen Person je Quelle.'},
+ ],
+ 'sources': [
+  {'title': 'KI-Agenten auf dem Vormarsch, aber Datengrundlagen bleiben 2027 oberste Priorität', 'publisher': 'BARC', 'date': '30.11.2026', 'url': 'https://barc.com/de/news/ki-agenten-auf-dem-vormarsch-aber-datengrundlagen-bleiben-2027-oberste-prioritaet-neue-barc-studie/'},
+  {'title': 'Top Strategic Technology Trends for 2027', 'publisher': 'Gartner', 'date': '20.10.2026', 'url': 'https://www.gartner.com/en/articles/top-technology-trends-2027'},
+  {'title': 'State of Open Source on Hugging Face: Fall 2026', 'publisher': 'Hugging Face', 'date': '30.11.2026', 'url': 'https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026'},
+ ],
+ 'related': ['ki-agenten-2027', 'ki-governance-2027', 'ki-trends-2027', 'ki-richtlinie-vorlage'],
+ 'card_kind': 'Grundlagen',
+ 'card_title': 'Datenqualität 2027',
+ 'card_text': 'Platz 1 vor jeder KI-Technologie, und warum Agenten daran scheitern.',
+})
+
+PAGES.append({
+ 'slug': 'ki-souveraenitaet-2027',
+ 'title': 'Souveräne KI 2027: Abhängigkeit, Datenresidenz, Ausstieg',
+ 'kicker': 'Beschaffung · KI 2027',
+ 'section': 'Beschaffung',
+ 'dek': '85 Prozent der Unternehmen halten Deutschland für zu stark abhängig von US-Clouds. Was Souveränität 2027 praktisch bedeutet und welche Fragen im Einkauf zählen.',
+ 'keywords': 'souveräne KI 2027, digitale Souveränität KI, Datenresidenz, US-Cloud Abhängigkeit, SovereignTech',
+ 'minutes': 8,
+ 'hero_alt': 'Symbolbild: ein Serverraum, dessen eine Wand aus Glas ist, dahinter eine zweite Wand.',
+ 'hero_caption': 'Eigene Grafik (Redaktion). Souveränität ist eine Beschaffungsfrage, keine Gesinnungsfrage.',
+ 'answer': '<p>85 Prozent der Unternehmen in Deutschland halten das Land für zu stark abhängig von US-Cloud-Anbietern, ein Jahr zuvor waren es 78 Prozent. 71 Prozent nutzen solche Angebote, aber nur acht Prozent bevorzugen sie ' + c(1) + '. In der BARC-Befragung steigt Datensouveränität neu auf Platz 8 der wichtigsten Trends, in Frankreich sogar auf Platz 2 ' + c(2) + '. Gartner führt SovereignTech als eigenen Technologietrend für 2027 ' + c(3) + '. Souveränität wird damit zur Beschaffungsfrage.</p>',
+ 'tldr': [
+  '85 Prozent sehen eine zu große Abhängigkeit von US-Clouds, 71 Prozent nutzen sie, 8 Prozent bevorzugen sie ' + c(1) + '.',
+  'Datensouveränität steigt bei BARC neu auf Platz 8, in Frankreich auf Platz 2 ' + c(2) + '.',
+  'Gartner listet SovereignTech unter den zehn strategischen Technologietrends 2027 ' + c(3) + '.',
+  'Bitkom-Präsident Wintergerst hält eine Abkopplung von den USA für nicht realistisch, fordert aber leistungsfähige europäische Anbieter für kritische Daten ' + c(1) + '.',
+ ],
+ 'sections': [
+  {'id': 'lage', 'h2': 'Die Lage: genutzt, nicht gewollt', 'html':
+   '<p>Die Zahlen beschreiben einen Widerspruch, der 2027 teuer wird. Fast alle Unternehmen nutzen US-Cloud-Dienste, nur wenige halten das für die beste Wahl, und eine klare Mehrheit sieht darin ein Risiko ' + c(1) + '. Solange nichts passiert, kostet der Widerspruch nichts. Sobald ein Anbieter Preise ändert, einen Dienst einstellt oder ein Gericht eine Datenübermittlung untersagt, wird er zum Projekt.</p>'
+   '<p>Bitkom formuliert die Linie so: Eine Abkopplung von den USA sei weder realistisch noch sinnvoll, es brauche aber leistungsfähige europäische Anbieter für kritische Daten, KI und Cloud-Anwendungen ' + c(1) + '. Das ist der pragmatische Kern der Debatte.</p>'},
+  {'id': 'stufen', 'h2': 'Souveränität hat Stufen', 'html':
+   '<div class="table-scroll"><table class="data"><caption>Vier Stufen der Souveränität und was sie praktisch bedeuten (eigene Zusammenstellung)</caption>'
+   '<thead><tr><th scope="col">Stufe</th><th scope="col">Bedeutung</th><th scope="col">Prüffrage</th></tr></thead><tbody>'
+   '<tr><td class="nw">Datenresidenz</td><td>Daten liegen in der EU</td><td>Wo genau, in welcher Region, mit welchem Backup?</td></tr>'
+   '<tr><td class="nw">Rechtlicher Zugriff</td><td>Wer kann Behörden Zugriff geben?</td><td>Welche Rechtsordnung gilt für den Anbieter?</td></tr>'
+   '<tr><td class="nw">Betriebliche Kontrolle</td><td>Wer betreibt, wer patcht, wer kann abschalten?</td><td>Gibt es einen Ausstiegsplan mit Fristen?</td></tr>'
+   '<tr><td class="nw">Technologische Kontrolle</td><td>Offene Gewichte, eigene Hardware, eigene Modelle</td><td>Kann ich ohne den Anbieter weiterarbeiten?</td></tr>'
+   '</tbody></table></div>'
+   '<p>Die meisten Unternehmen brauchen 2027 nicht die vierte Stufe, sondern Klarheit über die erste bis dritte. Wer Datenresidenz, Rechtsordnung und Ausstiegsszenario schriftlich hat, ist handlungsfähig. Wer nur eine europäische Region im Vertrag hat, aber keine Ahnung, wie er wechseln würde, hat ein Etikett.</p>'},
+  {'id': 'trend', 'h2': 'Warum das 2027 auf die Technologieagenda kommt', 'html':
+   '<p>Gartner führt SovereignTech in den Top-Trends 2027 und beschreibt den Wechsel von der Einführung zur Kontrolle: Unternehmen entscheiden nicht mehr, ob KI funktioniert, sondern wie sie autonome Systeme sicher skalieren ' + c(3) + '. Souveränität ist in dieser Logik kein politisches Thema, sondern Teil der Kontrollebene.</p>'
+   '<p>BARC zeigt die Nachfrageseite: Datensouveränität steigt neu auf Platz 8, vor mehreren etablierten KI-Trends. In Frankreich landet sie auf Platz 2, direkt hinter Datenqualität ' + c(2) + '. Die Unterschiede zwischen Ländern sind groß, was für Anbieter bedeutet, dass Souveränität regional unterschiedlich verkauft werden muss.</p>'},
+  {'id': 'einkauf', 'h2': 'Fünf Fragen für den Einkauf', 'html':
+   '<ul class="check">'
+   '<li>Wo liegen die Daten, und gilt das auch für Backups, Logs und Zwischenspeicher?</li>'
+   '<li>Welcher Rechtsordnung unterliegt der Anbieter, und wer haftet bei Zugriffsersuchen?</li>'
+   '<li>Welche Teile der Verarbeitung laufen auf welchen Modellen, und dürfen eigene Daten zum Training verwendet werden?</li>'
+   '<li>Wie sieht der Ausstieg aus: Datenexport in welchem Format, in welcher Frist, zu welchem Preis?</li>'
+   '<li>Was kostet der Betrieb, wenn der Anbieter den Dienst ändert oder einstellt?</li>'
+   '</ul>'
+   '<p>Diese fünf Antworten gehören in die Ausschreibung, nicht in ein Nachgespräch. Wer sie später stellt, verhandelt ohne Alternative.</p>'},
+ ],
+ 'faq': [
+  {'q': 'Was bedeutet souveräne KI?', 'a': 'Vier Stufen: Datenresidenz in der EU, geklärter rechtlicher Zugriff, betriebliche Kontrolle über den Dienst und technologische Kontrolle über Modelle und Hardware. Die meisten Unternehmen brauchen 2027 die ersten drei Stufen, nicht die vierte.'},
+  {'q': 'Wie abhängig sind deutsche Unternehmen von US-Clouds?', 'a': '71 Prozent nutzen Cloud-Angebote aus den USA, aber nur 8 Prozent bevorzugen sie. 85 Prozent halten die Abhängigkeit für zu groß, ein Jahr zuvor waren es 78 Prozent.'},
+  {'q': 'Ist eine Abkopplung realistisch?', 'a': 'Bitkom hält sie weder für realistisch noch für sinnvoll, fordert aber leistungsfähige europäische Anbieter für kritische Daten, KI und Cloud-Anwendungen.'},
+ ],
+ 'sources': [
+  {'title': 'Bitkom erwartet 2027 sprunghaften Anstieg der KI-Investitionen in Deutschland', 'publisher': 'Reuters über onvista', 'date': '30.12.2026', 'url': 'https://www.onvista.de/news/2026/12-30-bitkom-erwartet-2027-sprunghaften-anstieg-der-ki-investitionen-in-deutschland-0-20-26598233'},
+  {'title': 'KI-Agenten auf dem Vormarsch, aber Datengrundlagen bleiben 2027 oberste Priorität', 'publisher': 'BARC', 'date': '30.11.2026', 'url': 'https://barc.com/de/news/ki-agenten-auf-dem-vormarsch-aber-datengrundlagen-bleiben-2027-oberste-prioritaet-neue-barc-studie/'},
+  {'title': 'Top Strategic Technology Trends for 2027', 'publisher': 'Gartner', 'date': '20.10.2026', 'url': 'https://www.gartner.com/en/articles/top-technology-trends-2027'},
+  {'title': 'Gaia-X Summit 2026: Europas Übergang zu souveränen Datenräumen und vertrauenswürdiger KI', 'publisher': 'Gaia-X', 'date': '2026', 'url': 'https://gaia-x.eu/gaia-x-summit-2026-accelerates-europes-transition-to-smart-data-ecosystems-and-trusted-ai-on-a-sovereign-basis/'},
+ ],
+ 'related': ['ki-rechenzentren-2027', 'open-weight-modelle-2027', 'ki-governance-2027', 'ki-trends-2027'],
+ 'card_kind': 'Beschaffung',
+ 'card_title': 'Souveräne KI 2027',
+ 'card_text': '85 Prozent sehen zu große Abhängigkeit, 8 Prozent bevorzugen US-Cloud.',
+})

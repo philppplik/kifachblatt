@@ -33,6 +33,11 @@ COVERS = [
     ('open-weight-modelle-2027', 'Offene Modelle: Lücke klein, Fragen offen', BLUE),
     ('ki-rechenzentren-2027', 'KI-Rechenzentren: Strom, Flächen, Grenzen', GOLD),
     ('ki-arbeitsmarkt-2027', 'KI und Arbeitsmarkt: was Studien zeigen', CORAL),
+    ('ki-im-handwerk-2027', 'KI im Handwerk: vier Prozent sind der Anfang', GOLD),
+    ('ki-kleinunternehmen-2027', 'KI für kleine Betriebe: was wirklich geht', VIOLET),
+    ('ki-foerderung-2027', 'KI-Förderung: was offen ist und was endet', BLUE),
+    ('ki-datenqualitaet-2027', 'Datenqualität: die Engstelle vor dem Agenten', CORAL),
+    ('ki-souveraenitaet-2027', 'Souveräne KI: Abhängigkeit und Ausstieg', GOLD),
 ]
 
 
