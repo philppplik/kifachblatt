@@ -699,3 +699,20 @@ if __name__ == '__main__':
 if __name__ == '__main__':
     from magazin import install
     install()
+
+# hreflang for the German pages (de, de-DE, de-AT, de-CH, x-default).
+if __name__ == '__main__':
+    try:
+        import hreflang
+        hreflang.main('.')
+    except Exception as _e:
+        print('hreflang skipped:', _e)
+
+# Localized versions (/en/, /es/, /nl/) and the complete hreflang group.
+# Runs inside the normal build, so a nightly rebuild never drops the switcher.
+if __name__ == '__main__':
+    try:
+        import i18n
+        i18n.main()
+    except Exception as _e:
+        print('i18n skipped:', _e)
