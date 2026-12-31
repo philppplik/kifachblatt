@@ -1,0 +1,174 @@
+{
+  "slug": "river-1-base-2660-milliarden-architektur-analyse",
+  "lang": "de",
+  "section": "architektur",
+  "type": "analysis",
+  "title": "River-1-Base: 2,66 Billionen aus vier Händen",
+  "dek": "River-1-Base hat 2,66 Billionen Parameter, 52,8 Milliarden je Token aktiv und 5,32 Terabyte Gewichte. Der Betrieb braucht 16 Wege Expertenparallelität.",
+  "published": "2026-12-31T20:32:58+01:00",
+  "modified": "2026-12-31T20:32:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "River-1-Base",
+    "River AI",
+    "MoE",
+    "Engram",
+    "Offene Gewichte"
+  ],
+  "key_takeaways": [
+    "2,66 Billionen Parameter, 52,8 Milliarden je Token aktiv: die höchste Sparsity, die eine offene Ankündigung derzeit nennt. [1] [2]",
+    "Der Checkpoint umfasst 254 Teile mit 5,32 Terabyte; 469,3 Gigabyte davon liegen als Engram-Tabellen im Hauptspeicher. [1]",
+    "Trainiert auf 2.304 GB300-Karten mit 57,3 Prozent Auslastung, nach eigener Rechnung rund 7,5 Millionen Dollar für den Lauf. [2]"
+  ],
+  "hero": {
+    "alt": "Auf blauem Grund fünf elfenbeinfarbene Balken, von oben nach unten kürzer werdend, links eine schmale schwarze senkrechte Linie.",
+    "caption": "Viel Kapazität, wenig Rechnung je Token.",
+    "ai_generated": false,
+    "ai_label": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "River AI veröffentlicht River-1-Base, ein Basismodell mit 2,66 Billionen Parametern und 52,8 Milliarden je Token aktiv. Der Checkpoint umfasst 5,32 Terabyte in 254 Teilen. Trainiert wurde auf 2.304 GB300-Karten mit 57,3 Prozent Auslastung, nach eigener Angabe in rund 60 Tagen von vier Personen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Basismodell, kein Chatmodell"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beginnt mit einem Hinweis, der für die Einordnung zählt: River-1-Base ist ein vortrainierter Checkpoint, kein auf Anweisungen abgestimmtes Modell. Wer es prüft, soll rohe Fortsetzungen von Dokumenten und Code vorgeben und den Anfangstoken 128000 ausdrücklich setzen. Ein Assistententest misst an diesem Modell also etwas anderes als seine Fähigkeit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Aufbau"
+    },
+    {
+      "t": "p",
+      "x": "62 Schichten, jede ein Latent-MoE-Block mit 1.536 Experten, von denen 16 je Token aktiv werden, dazu zwei geteilte Experten. Die Experten rechnen in einem 4.096-dimensionalen Latentraum, was den Austausch über NVLink halbiert. Ein Engram genanntes Gedächtnis sitzt in den Schichten 1 und 30: zwei Tabellen mit je 733,3 Millionen Zeilen zu 160 Dimensionen, gefüllt aus gehashten Zwei-, Drei- und Vierfolgen von Token, zusammen 234,98 Milliarden Parameter. Der Reststrom läuft viergleisig und wird über 20 Sinkhorn-Schritte doppelt stochastisch gehalten. Die Aufmerksamkeit wechselt im Verhältnis drei zu eins: 46 lokale Schichten mit Gleitfenster 2.048 und halbem Rotary, 16 globale Schichten mit projektierter latenter Aufmerksamkeit ohne Rotary, dafür mit einer gedämpften Softmax. Eine Million Token Kontext entsteht so ohne Streckung der Frequenzen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Gewicht kostet"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint umfasst 254 Teile mit 5,32 Terabyte in BF16. Für den Betrieb ist er zweigeteilt: Die beiden Engram-Tabellen mit 469,3 Gigabyte liegen im Hauptspeicher und werden über die Kopplung zur Karte gestreamt, der Rest von rund 1,88 Terabyte passt in NVFP4 und MXFP8 gepackt über 16 Expertenparallelitäten. Jeder Experten-Shard hat rund 25,8 Gigabyte. Die Referenzimplementierung liegt als PyTorch-Code im Repo und braucht eigenen Code beim Laden. Wer dekodiert, muss neben den Zwischenspeichern den Zustand der Kurzfaltungen und die letzten drei Tokenkennungen für das Engram-Hashing mithalten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der Engram-Teil ist die eigentliche Besonderheit: Statt Wissen nur in Gewichten zu halten, schlägt das Modell für jede Tokenfolge Zeilen in zwei großen Tabellen nach und mischt sie über ein Tor in den Reststrom. Das kostet 0,31 Milliarden aktive Parameter je Token und verschiebt den Speicher vom Kartenverbund in den Hauptspeicher. Für den Betrieb heißt das: Der Rechner braucht schnelle Kopplung und viel Arbeitsspeicher, die Karten allein reichen nicht. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie trainiert wurde"
+    },
+    {
+      "t": "p",
+      "x": "15,42 Billionen Token, 4,88 mal 10 hoch 24 Flops, 2.304 GB300-Karten, 57,3 Prozent Auslastung im BF16-Äquivalent und 97,7 Prozent Nutzzeit im gleitenden Tagesmittel. Die Anbieterin rechnet 1,38 Millionen Kartenstunden und bei einem Beispielpreis von 5,45 Dollar je Stunde rund 7,5 Millionen Dollar für den Lauf. Bemerkenswert ist der Verzicht auf Hilfsverluste bei der Expertenauswahl: Statt eines Balance-Terms im Verlust werden die Auswahlschwellen nach jedem Schritt aus einem globalen Lastprofil nachgezogen. Vier Eingriffe während des Laufs teilten schlecht genutzte Neuronen auf und holten 269,6 Milliarden Parameter zurück; die Dormanz fiel von 18,0 auf 8,8 Prozent. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum das in 60 Tagen ging"
+    },
+    {
+      "t": "p",
+      "x": "Der Lauf hing an Systemteilen, die das Team selbst geschrieben hat. Cork übersetzt Vorwärts-, Rückwärts- und Optimiererschritt in ein statisches Diagramm mit einem vorab belegten Speicherbereich, ohne Python in der Schleife. RuCCL begrenzt die Kommunikation auf wenige Thread-Blöcke und meldet ein 1,30-fach schnelleres AllReduce über Racks als NCCL 2.29. Ein persistenter Expertenkern verleiht stark belastete Experten zur Laufzeit an schwächere Karten und drückt die Lastschiefe von 1,38 auf 1,08. Dazu kommen Speicherabbilder auf einem Partnerrack: 22,3 Terabyte laden in rund 500 Millisekunden zurück. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Kontext wuchs in Stufen"
+    },
+    {
+      "t": "p",
+      "x": "Vierzehn Billionen Token liefen bei 16.000 Token Fenster, wobei wiederholter Text aus der Git-Historie maskiert wurde, aber im Kontext blieb. Danach folgten 1,19 Billionen Token bei 262.144 und ein Nachlauf von 178 Milliarden Token bei der vollen Million. Die Karte nennt das native Länge, nicht gestreckt. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Bauteil",
+        "Wert",
+        "Quelle"
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "2.661,50 Milliarden gesamt, 52,80 Milliarden je Token aktiv, Sparsity 50,4 zu eins",
+          "Karte [1]"
+        ],
+        [
+          "Experten",
+          "1.536 je Schicht, die 16 besten, dazu 2 geteilte; Latentraum 4.096",
+          "Karte [1]"
+        ],
+        [
+          "Engram",
+          "234,98 Milliarden in den Schichten 1 und 30, 2 mal 733,3 Millionen Zeilen zu 160 Dimensionen",
+          "Blog [2]"
+        ],
+        [
+          "Aufmerksamkeit",
+          "46 lokale Schichten mit Gleitfenster 2.048, 16 globale mit projektierter latenter Aufmerksamkeit",
+          "Karte [1]"
+        ],
+        [
+          "Kontext",
+          "1.048.576 Token nativ, ohne Streckung der Frequenzen",
+          "Karte [1]"
+        ],
+        [
+          "Gewichte",
+          "254 Teile, 5,32 Terabyte in BF16",
+          "Karte [1]"
+        ],
+        [
+          "Betrieb",
+          "469,3 Gigabyte Engram im Hauptspeicher, rund 1,88 Terabyte gepackt über 16 Wege",
+          "Karte [1]"
+        ]
+      ],
+      "caption": "Angaben der Modellkarte und der Ankündigung. Der Speicherbedarf ist der Wert für den gepackten Betrieb, nichts davon nachgemessen."
+    },
+    {
+      "t": "h2",
+      "x": "Was daraus folgt"
+    },
+    {
+      "t": "p",
+      "x": "Die Kostenrechnung ist Anbietermeinung mit einem Beispielpreis, und der Auslastungswert vergleicht sich mit veröffentlichten Läufen, nicht mit einer unabhängigen Messung. Die Sparsity von 50,4 zu eins ist nach der eigenen Tabelle die höchste unter öffentlichen autoregressiven Modellen dieser Bauart, und diese Tabelle zitiert Konfigurationsdateien. Wer das Modell selbst betreiben will, braucht 16 Wege Expertenparallelität und einen Rechner mit 469 Gigabyte Hauptspeicher; für die meisten Häuser ist das keine Option, und die Anbieterin bietet dafür ihre Schnittstelle an. Ein auf Anweisungen abgestimmtes Geschwistermodell gibt es nicht, nur den Basischeckpoint. [1] [2] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte River-1-Base",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/riverai-org/River-1-Base",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "River AI: Introducing River-1-Base, Ankündigung mit Architektur und Messwerten",
+      "publisher": "River AI",
+      "url": "https://river.ai/river-1-base",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Lizenzdatei River-1-Base: River-1 Open Model License Agreement",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/riverai-org/River-1-Base/raw/main/LICENSE",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Hugging Face API: River-1-Base mit Lizenz, Datum und Dateiliste",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/riverai-org/River-1-Base",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "related": [
+    "offene-gewichte-vs-open-source",
+    "agenten-architekturen",
+    "xing-4-1-flash-architektur-ascend-analyse"
+  ]
+}

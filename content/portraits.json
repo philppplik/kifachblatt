@@ -2,6 +2,26 @@
  "schema_version": 1,
  "reviewed": "2026-12-08",
  "sources": {
+   "river-1-base-202612-card": {
+    "title": "Hugging Face: Modellkarte River-1-Base",
+    "url": "https://huggingface.co/riverai-org/River-1-Base",
+    "accessed": "2026-12-31"
+   },
+   "river-1-base-202612-blog": {
+    "title": "River AI: Introducing River-1-Base",
+    "url": "https://river.ai/river-1-base",
+    "accessed": "2026-12-31"
+   },
+   "river-1-base-202612-api": {
+    "title": "Hugging Face API: River-1-Base mit Lizenz, Datum und Dateiliste",
+    "url": "https://huggingface.co/api/models/riverai-org/River-1-Base",
+    "accessed": "2026-12-31"
+   },
+   "river-1-base-202612-lic": {
+    "title": "Lizenzdatei River-1-Base: River-1 Open Model License Agreement",
+    "url": "https://huggingface.co/riverai-org/River-1-Base/raw/main/LICENSE",
+    "accessed": "2026-12-31"
+   },
   "agnes-3-1-pro-202612-card": {
    "title": "Hugging Face: Modellkarte Agnes-3.1-Pro",
    "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
@@ -9447,7 +9467,32 @@
     "asset": "agnes-ai",
     "label": "Agnes AI-Logo (offizielles Brand-Asset)"
    }
-  }
+  },
+ {
+  "slug": "river-ai",
+  "name": "River AI",
+  "initials": "RA",
+  "summary": "Anbieterin des Basismodells River-1-Base, am 31. Dezember 2026 veröffentlicht. Nach eigener Angabe ein Team von vier Personen, das den Lauf in rund 60 Tagen auf 2.304 GB300-Karten gebaut hat.",
+  "detail": "Anbieterin des Basismodells River-1-Base, am 31. Dezember 2026 veröffentlicht. Nach eigener Angabe ein Team von vier Personen, das den Lauf in rund 60 Tagen auf 2.304 GB300-Karten gebaut hat.",
+  "limits": "Die Zuordnung folgt der Modellkarte und der Ankündigung. Sitz, Träger und Finanzierung sind in den geöffneten Quellen nicht belegt; die Angaben zu Team und Dauer sind Eigenangaben.",
+  "published": "2026-12-31",
+  "checked": "2026-12-31",
+  "sources": [
+   "river-1-base-202612-card"
+  ],
+  "facts": [
+   {
+    "label": "Modell",
+    "value": "River-1-Base, 2,66 Billionen Parameter",
+    "source": "river-1-base-202612-card"
+   },
+   {
+    "label": "Lizenz",
+    "value": "River-1 Open Model License",
+    "source": "river-1-base-202612-card"
+   }
+  ]
+ }
  ],
  "models": [
   {
@@ -25717,6 +25762,111 @@
      "label": "Release",
      "value": "31. Dezember 2026",
      "source": "agnes-3-1-pro-202612-api"
+    }
+   ]
+  },
+  {
+   "slug": "river-1-base",
+   "name": "River-1-Base",
+   "initials": "R1",
+   "seo_title": "River-1-Base: 2,66 Billionen Parameter als Basismodell",
+   "summary": "River-1-Base ist ein vortrainiertes Basismodell mit 2,66 Billionen Parametern, von denen 52,8 Milliarden je Token aktiv werden. Es hält nativ eine Million Token Kontext, hat 1.536 Experten je Schicht und ein Engram genanntes Gedächtnis mit 235 Milliarden Parametern. Der Checkpoint umfasst 5,32 Terabyte und steht unter der River-1 Open Model License.",
+   "detail": "Die Karte nennt 62 Schichten ohne dichte Ebene, je 1.536 Experten mit den 16 besten und zwei geteilten, gerechnet in einem 4.096-dimensionalen Latentraum. Die Aufmerksamkeit wechselt drei zu eins: 46 lokale Schichten mit Gleitfenster 2.048 und halbem Rotary, 16 globale Schichten mit projektierter latenter Aufmerksamkeit ohne Rotary und gedämpfter Softmax. Engram-Tabellen in den Schichten 1 und 30 schlagen gehashte Zwei- bis Vierfolgen von Token nach und mischen sie über ein Tor in den Reststrom. Der Reststrom läuft viergleisig mit 20 Sinkhorn-Schritten. Die Million Kontext entsteht ohne Streckung der Frequenzen.",
+   "access": "254 Teile mit 5,32 Terabyte in BF16. Für den Betrieb liegen die Engram-Tabellen mit 469,3 Gigabyte im Hauptspeicher und werden über die Kopplung gestreamt, der Rest von rund 1,88 Terabyte läuft in NVFP4 und MXFP8 gepackt über 16 Expertenparallelitäten. Jeder Shard hat rund 25,8 Gigabyte. Die Referenzimplementierung ist PyTorch-Code im Repo, laden erfordert eigenen Code, und die Dekodierung braucht neben den Zwischenspeichern den Zustand der Kurzfaltungen und die letzten drei Tokenkennungen.",
+   "license": "River-1 Open Model License Agreement vom 31. Dezember 2026. Kommerzielle Nutzung, Weitergabe, Veränderung und Nachtraining sind erlaubt. Wer aus dem Material ein Modell trainiert oder verbessert, muss \"River-1\" an den Anfang des Modellnamens setzen, den Hinweis \"River-1 is licensed under the River-1 Open Model License Agreement, Copyright © River AI Inc.\" in einer Notizdatei mitliefern und die Richtlinie zur zulässigen Nutzung einhalten.",
+   "limits": "Alle Messwerte sind eigene Läufe der Anbieterin. Die Vergleichsmodelle Kimi K3.1 Pro und Inkling-2-Small sind nachtrainiert und wurden mit einem Rang-16-Adapter auf 56 Megabyte Text angepasst, ihre Basiswerte sind unbekannt. Bei Modellen ohne veröffentlichte Tokenzahl zeigt die Grafik gerechnete Budgets. Die Anbieterin räumt selbst ein, dass in den ersten zwanzig Schichten 25,5 Prozent der Einheiten ungenutzt blieben und dass das Modell bei Kurzwissen und Mehrsprachigkeit hinter DeepSeek-V4-Pro-Base liegt.",
+   "rich_model": {
+    "api": "riverai-org/River-1-Base (Gewichte)",
+    "headline": "Viel Kapazität, wenig Rechnung je Token",
+    "answer": "River-1-Base ist ein vortrainiertes Basismodell mit 2,66 Billionen Parametern, von denen 52,8 Milliarden je Token aktiv werden. Es hält nativ eine Million Token Kontext, hat 1.536 Experten je Schicht und ein Engram genanntes Gedächtnis mit 235 Milliarden Parametern. Der Checkpoint umfasst 5,32 Terabyte und steht unter der River-1 Open Model License.",
+    "technical": "Die Karte nennt 62 Schichten ohne dichte Ebene, je 1.536 Experten mit den 16 besten und zwei geteilten, gerechnet in einem 4.096-dimensionalen Latentraum. Die Aufmerksamkeit wechselt drei zu eins: 46 lokale Schichten mit Gleitfenster 2.048 und halbem Rotary, 16 globale Schichten mit projektierter latenter Aufmerksamkeit ohne Rotary und gedämpfter Softmax. Engram-Tabellen in den Schichten 1 und 30 schlagen gehashte Zwei- bis Vierfolgen von Token nach und mischen sie über ein Tor in den Reststrom. Der Reststrom läuft viergleisig mit 20 Sinkhorn-Schritten. Die Million Kontext entsteht ohne Streckung der Frequenzen.",
+    "practical": "254 Teile mit 5,32 Terabyte in BF16. Für den Betrieb liegen die Engram-Tabellen mit 469,3 Gigabyte im Hauptspeicher und werden über die Kopplung gestreamt, der Rest von rund 1,88 Terabyte läuft in NVFP4 und MXFP8 gepackt über 16 Expertenparallelitäten. Jeder Shard hat rund 25,8 Gigabyte. Die Referenzimplementierung ist PyTorch-Code im Repo, laden erfordert eigenen Code, und die Dekodierung braucht neben den Zwischenspeichern den Zustand der Kurzfaltungen und die letzten drei Tokenkennungen.",
+    "input": "Text, bis eine Million Token Kontext",
+    "output": "Textfortsetzungen, kein Chatverhalten",
+    "context": "1.048.576 Token nativ",
+    "pricing_note": "Kein Preis für die Gewichte. Nachtraining läuft über die Schnittstelle der Anbieterin, ein Tarif ist in den geöffneten Quellen nicht belegt.",
+    "sections": [
+     [
+      "Wie ist das Modell gebaut?",
+      "Die Karte nennt 62 Schichten ohne dichte Ebene, je 1.536 Experten mit den 16 besten und zwei geteilten, gerechnet in einem 4.096-dimensionalen Latentraum. Die Aufmerksamkeit wechselt drei zu eins: 46 lokale Schichten mit Gleitfenster 2.048 und halbem Rotary, 16 globale Schichten mit projektierter latenter Aufmerksamkeit ohne Rotary und gedämpfter Softmax. Engram-Tabellen in den Schichten 1 und 30 schlagen gehashte Zwei- bis Vierfolgen von Token nach und mischen sie über ein Tor in den Reststrom. Der Reststrom läuft viergleisig mit 20 Sinkhorn-Schritten. Die Million Kontext entsteht ohne Streckung der Frequenzen."
+     ],
+     [
+      "Wie lässt es sich betreiben?",
+      "254 Teile mit 5,32 Terabyte in BF16. Für den Betrieb liegen die Engram-Tabellen mit 469,3 Gigabyte im Hauptspeicher und werden über die Kopplung gestreamt, der Rest von rund 1,88 Terabyte läuft in NVFP4 und MXFP8 gepackt über 16 Expertenparallelitäten. Jeder Shard hat rund 25,8 Gigabyte. Die Referenzimplementierung ist PyTorch-Code im Repo, laden erfordert eigenen Code, und die Dekodierung braucht neben den Zwischenspeichern den Zustand der Kurzfaltungen und die letzten drei Tokenkennungen."
+     ],
+     [
+      "Was sagen die Messwerte?",
+      "SWE-bench Verified Func: 59,91 Prozent gegen 44,40 bei DeepSeek-V4-Pro-Base. Aider Polyglot: 50,22 gegen 48,44. MATH: 82,18 gegen 71,24. GPQA Diamond: 57,07 gegen 51,52. MMLU-Pro: 74,34 gegen 71,98. LongBench-v2 bei 256K: 50,50 gegen 47,71. Paloma100 Micro in Bits je Byte: 0,2256 gegen 0,2070 bei Kimi."
+     ],
+     [
+      "Was erlaubt die Lizenz?",
+      "River-1 Open Model License Agreement vom 31. Dezember 2026. Kommerzielle Nutzung, Weitergabe, Veränderung und Nachtraining sind erlaubt. Wer aus dem Material ein Modell trainiert oder verbessert, muss \"River-1\" an den Anfang des Modellnamens setzen, den Hinweis \"River-1 is licensed under the River-1 Open Model License Agreement, Copyright © River AI Inc.\" in einer Notizdatei mitliefern und die Richtlinie zur zulässigen Nutzung einhalten."
+     ]
+    ],
+    "faq": [
+     [
+      "Ist River-1-Base ein Chatmodell?",
+      "Nein. Es ist ein vortrainierter Basischeckpoint ohne Abstimmung auf Anweisungen; die Karte verlangt rohe Fortsetzungen mit ausdrücklichem Anfangstoken 128000."
+     ],
+     [
+      "Kann man das Modell selbst betreiben?",
+      "Nur mit großem Aufwand. Der Checkpoint hat 5,32 Terabyte, die Engram-Tabellen mit 469,3 Gigabyte liegen im Hauptspeicher, der Rest läuft über 16 Expertenparallelitäten."
+     ],
+     [
+      "Sind die Messwerte unabhängig?",
+      "Nein. Es sind eigene Läufe der Anbieterin; die Vergleichsmodelle sind teils nachtrainiert und mit einem Adapter angepasst."
+     ]
+    ],
+    "name": "River-1-Base",
+    "date": "2026-12-31",
+    "checked": "2026-12-31",
+    "source": "river-1-base-202612-card",
+    "url": "https://huggingface.co/riverai-org/River-1-Base"
+   },
+   "company": "river-ai",
+   "published": "2026-12-31",
+   "checked": "2026-12-31",
+   "sources": [
+    "river-1-base-202612-card",
+    "river-1-base-202612-blog",
+    "river-1-base-202612-api",
+    "river-1-base-202612-lic"
+   ],
+   "facts": [
+    {
+     "label": "Modell-ID",
+     "value": "riverai-org/River-1-Base",
+     "source": "river-1-base-202612-api"
+    },
+    {
+     "label": "Parameter",
+     "value": "2,66 Billionen gesamt, 52,8 Milliarden aktiv",
+     "source": "river-1-base-202612-card"
+    },
+    {
+     "label": "Kontext",
+     "value": "1.048.576 Token nativ",
+     "source": "river-1-base-202612-card"
+    },
+    {
+     "label": "Gewichte",
+     "value": "254 Teile, 5,32 Terabyte in BF16",
+     "source": "river-1-base-202612-card"
+    },
+    {
+     "label": "Training",
+     "value": "15,42 Billionen Token, 2.304 GB300",
+     "source": "river-1-base-202612-blog"
+    },
+    {
+     "label": "Lizenz",
+     "value": "River-1 Open Model License",
+     "source": "river-1-base-202612-lic"
+    },
+    {
+     "label": "Release",
+     "value": "31. Dezember 2026",
+     "source": "river-1-base-202612-api"
     }
    ]
   }

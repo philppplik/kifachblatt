@@ -1,0 +1,190 @@
+{
+  "slug": "river-1-base-benchmarks-lizenz-einordnung",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "River-1-Base: die eigene Messlatte",
+  "dek": "Die eigenen Messungen zeigen River-1-Base vor DeepSeek-V4-Pro-Base. Die Vergleichsmodelle sind nachtrainiert, die Lizenz verlangt River im Namen.",
+  "published": "2026-12-31T20:32:58+01:00",
+  "modified": "2026-12-31T20:32:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "River-1-Base",
+    "Benchmarks",
+    "Lizenz",
+    "Basismodell",
+    "Einordnung"
+  ],
+  "key_takeaways": [
+    "Gegen DeepSeek-V4-Pro-Base steht River-1-Base bei jeder der sieben Prüfungen vorn, bei MATH mit 82,18 gegen 71,24. [2]",
+    "Kimi und Inkling sind nachtrainierte Modelle, die mit einem Rang-16-Adapter vergleichbar gemacht wurden; ihre Basiswerte sind unbekannt. [2]",
+    "Die Lizenz erlaubt kommerzielle Nutzung, verlangt aber \"River-1\" am Anfang abgeleiteter Modellnamen und eine Notizdatei mit Hinweis. [3]"
+  ],
+  "hero": {
+    "alt": "Auf goldgelbem Grund ein Raster aus vier Reihen zu sechs elfenbeinfarbenen Quadraten, das letzte unten rechts ist schwarz.",
+    "caption": "Ein Feld, in dem ein Wert aus der Reihe fällt.",
+    "ai_generated": false,
+    "ai_label": false,
+    "credit": "Eigene Grafik (Redaktion)"
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "River-1-Base wird vor allem gegen sich selbst und gegen DeepSeek-V4-Pro-Base gemessen: 59,91 gegen 44,40 Prozent auf SWE-bench Verified Func, 82,18 gegen 71,24 auf MATH. Die Vergleichsmodelle Kimi und Inkling sind nachtrainiert und mit einem Adapter angepasst. Die Lizenz verlangt \"River\" im Namen abgeleiteter Modelle. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Basismodell misst man nicht wie einen Assistenten"
+    },
+    {
+      "t": "p",
+      "x": "Die Auswertung setzt an der Verlustrate an: Bits je Byte auf einem eigenen Prüfsatz aus Quellen, die nach dem Stichtag der Vergleichsmodelle entstanden sind. Dazu kommen Aufgaben, die ein Basismodell ohne Anweisung löst, mit gieriger Dekodierung und gleichen Werkzeugen. Das ist handwerklich sauber, sagt aber nur, wie viel Sprache und Code das Modell aufgenommen hat, nicht wie gut es Anweisungen befolgt. Ein Vergleich mit einem Chatmodell wäre ein Vergleich zweier verschiedener Dinge. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Vergleichsmodelle sind keine Basismodelle"
+    },
+    {
+      "t": "p",
+      "x": "Kimi K3.1 Pro und Inkling-2-Small sind nachtrainierte Veröffentlichungen, öffentliche Basischeckpoints gibt es nicht. River passt sie mit einem Rang-16-Adapter auf denselben 56 Megabyte Webtext, Code und LaTeX an und nennt sie dann \"recovered\". Die ursprünglichen Basiswerte sind unbekannt. Bei Modellen ohne veröffentlichte Tokenzahl zeigt die Grafik hypothetische Budgets von 500 Token je Parameter, für Amazon Ergo rund 27,5 Billionen und für Kimi rund 52 Billionen. Diese Punkte sind gerechnet, nicht gemessen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo es führt"
+    },
+    {
+      "t": "p",
+      "x": "Auf SWE-bench Verified Func stehen 59,91 gegen 44,40 Prozent, auf der nicht memorierten Teilmenge 57,14 gegen 42,86. Aider Polyglot 50,22 gegen 48,44, LiveCodeBench 43,17 gegen 39,43, MATH 82,18 gegen 71,24, GPQA Diamond 57,07 gegen 51,52, MMLU-Pro 74,34 gegen 71,98. Auf LongBench-v2 bei 256.000 Token Kontext stehen 50,50 gegen 47,71 Prozent, auf den sehr langen Dokumenten 58,33 gegen 45,83. Das ist durchweg ein Vorsprung vor einem Basismodell mit doppelt so vielen Trainingsmarken. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo es nicht führt"
+    },
+    {
+      "t": "p",
+      "x": "Auf der Sprachvielfalt liegt River mit 0,2256 Bits je Byte hinter Kimi mit 0,2070, und der Abstand schrumpft mit der Dateigröße: von plus 0,0833 unter einem Kilobyte bis minus 0,0003 über 64 Kilobyte. Auf Kurzwissen und Mehrsprachigkeit im Web liegt es nach eigener Angabe hinter DeepSeek-V4-Pro-Base zurück, bei einfachen Wissensfragen und im Breitenwissen. Die Anbieterin schreibt das selbst hin, und das ist mehr, als viele Karten tun. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Prüfsatz besteht aus 2.000 neu geschriebenen Quelltextdateien und Aufsätzen, die nach dem Stichtag jedes geprüften Modells erschienen sind, gefiltert gegen ältere Git-Historie und Überschneidungen von Wortfolgen. Bewertet wird in Bits je Byte, also wie gut das Modell den nächsten Text vorhersagt. Das schließt aus, dass eine Aufgabe schon im Training stand, und es ist für Basismodelle die passende Größe. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Basiswerte sind trotzdem nützlich: Sie zeigen, was ein Modell aus einem Tokenbudget herausholt, bevor Nachtraining alles überlagert. Wer die Zahlen liest, sollte nur nicht den Fehler machen, sie als Fähigkeiten eines Assistenten zu lesen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Firma selbst einräumt"
+    },
+    {
+      "t": "p",
+      "x": "In den ersten zwanzig Schichten blieben 25,5 Prozent der Einheiten ohne Nutzen, obwohl die Dormanz insgesamt von 18,0 auf 8,8 Prozent sank. Der Prüfsatz ist ein eigener, die Fenster reichen bis 64.000 Token, obwohl der Kontext eine Million trägt. Und die vier Wellen der Neuronenrettung sind ein Eingriff in den Lauf, der in keiner fremden Messung auftaucht. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfung",
+        "River-1-Base",
+        "DeepSeek-V4-Pro-Base",
+        "River-0-Base"
+      ],
+      "rows": [
+        [
+          "SWE-bench Verified Func",
+          "59,91",
+          "44,40",
+          "43,97"
+        ],
+        [
+          "Aider Polyglot",
+          "50,22",
+          "48,44",
+          "29,78"
+        ],
+        [
+          "LiveCodeBench Base",
+          "43,17",
+          "39,43",
+          "37,44"
+        ],
+        [
+          "MATH 4-shot",
+          "82,18",
+          "71,24",
+          "75,58"
+        ],
+        [
+          "GPQA Diamond Base",
+          "57,07",
+          "51,52",
+          "48,48"
+        ],
+        [
+          "MMLU-Pro 5-shot",
+          "74,34",
+          "71,98",
+          "73,19"
+        ],
+        [
+          "LongBench-v2 bei 256K",
+          "50,50",
+          "47,71",
+          "kein Wert"
+        ]
+      ],
+      "caption": "Eigene Läufe der Anbieterin, gierige Dekodierung, gleiche Werkzeuge. Vergleichswerte stammen aus den Veröffentlichungen der anderen Anbieter, nichts davon ist unabhängig nachgemessen."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Lizenz erlaubt"
+    },
+    {
+      "t": "p",
+      "x": "Der Blog nennt die Lizenz freizügig und sagt, sie verlange nur \"River\" im Namen weitergegebener Modelle. Die Lizenzdatei ist genauer: Wer aus dem Material ein Modell trainiert oder verbessert, muss \"River-1\" an den Anfang des Modellnamens setzen, muss den Hinweis \"River-1 is licensed under the River-1 Open Model License Agreement, Copyright © River AI Inc.\" in einer Notizdatei mitliefern und muss eine Richtlinie zur zulässigen Nutzung einhalten. Kommerzielle Nutzung, Weitergabe und Veränderung sind erlaubt, eine offene Lizenz im Sinne freier Software ist es nicht, und der Name bleibt Teil der Bedingung. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt ein Angebot, das die Absicht erklärt: Auf der eigenen Schnittstelle können Teams den Basischeckpoint mit eigenen Daten, Werkzeugen und Belohnungen überwachen und nachtrainieren, mit Rang-32-Adaptern und asynchroner Verstärkung. Die Gewichte bleiben dabei offen, das Nachtraining läuft auf gemieteter Rechnung. Das ist ein Geschäftsmodell, das zur Lizenz passt. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Unabhängige Läufe fehlen, ebenso Latenz und Kosten je Token. Ein auf Anweisungen abgestimmtes Modell gibt es nicht. Und 5,32 Terabyte Gewichte bedeuten, dass nur wenige Häuser die Zahlen selbst nachmessen können. Bis dahin gilt: Die Messlatte ist selbst gebaut, die Herkunft jeder Zahl ist aber offengelegt. [1] [3] [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte River-1-Base",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/riverai-org/River-1-Base",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "River AI: Introducing River-1-Base, Ankündigung mit Architektur und Messwerten",
+      "publisher": "River AI",
+      "url": "https://river.ai/river-1-base",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Lizenzdatei River-1-Base: River-1 Open Model License Agreement",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/riverai-org/River-1-Base/raw/main/LICENSE",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Hugging Face API: River-1-Base mit Lizenz, Datum und Dateiliste",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/riverai-org/River-1-Base",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "xing-4-1-flash-benchmarks-anbieterangaben-analyse",
+    "offene-gewichte-vs-open-source"
+  ]
+}
