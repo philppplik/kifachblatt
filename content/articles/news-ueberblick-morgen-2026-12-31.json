@@ -1,0 +1,135 @@
+{
+  "slug": "news-ueberblick-morgen-2026-12-31",
+  "lang": "de",
+  "section": "ueberblick",
+  "type": "news",
+  "published": "2026-12-31T06:35:00+01:00",
+  "modified": "2026-12-31T06:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Forschung",
+    "Sicherheit",
+    "Wetter",
+    "Training"
+  ],
+  "sources": [
+    {
+      "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
+      "publisher": "arXiv; Autorenkollektiv des Preprints",
+      "url": "https://arxiv.org/html/2612.49125v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Loocas: a skillful small looped neural network for global weather forecasting",
+      "publisher": "arXiv; Autorenkollektiv des Preprints",
+      "url": "https://arxiv.org/html/2612.49145v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing",
+      "publisher": "arXiv; Autorenkollektiv des Preprints (National University of Singapore)",
+      "url": "https://arxiv.org/html/2612.49105v1",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "key_takeaways": [
+    "Eine neu gebaute Prüfung für Angriffe mit wenigen Pixeln beweist auf demselben Benchmark 8,2-mal schneller als die frühere Fassung und klärt 218 der 389 zuvor offenen Fälle. [1]",
+    "Ein geschleiftes Wettermodell mit 9,9 Millionen Parametern hat auf WeatherBench 2 für 2020 bei 96 Prozent der geprüften Variablen und Vorlaufzeiten einen niedrigeren CRPS als das operationelle Ensemble, im Mittel etwa 5 Prozent niedriger. [2]",
+    "Die übliche Ausgleichsstrafe im Expertenrouting hat nicht 1 als Minimum, sondern bei acht Experten 0,4, erreicht mit unbenutzten Experten; veröffentlichte Modelle zeigen entsprechend Werte unter 1. [3]"
+  ],
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenstand: 31. Dezember 2026, 06:35 Uhr MEZ. Drei Preprints zeigen, wie sich der Beweis führen lässt, dass kein Angriff mit wenigen Pixeln einen Bildklassifizierer kippt, wie ein Wettermodell mit 9,9 Millionen Parametern die operative Vorhersage schlägt und warum eine viel verwendete Ausgleichsstrafe im Expertenrouting das Gegenteil dessen belohnt, was ihr Name verspricht."
+    },
+    {
+      "t": "h2",
+      "x": "Beweis: Kein Angriff mit fünf Pixeln"
+    },
+    {
+      "t": "callout",
+      "title": "8,2-mal schneller, 218 Fälle geklärt",
+      "x": "Auf demselben Benchmark und derselben Grafikkarte prüft die neue Fassung alle Fälle, die auch die alte prüfte, in 8,2-facher Gesamtlaufzeit. Von den 389 Fällen, die die alte Fassung offen ließ, beweist sie 218 und widerlegt 29. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Angriff mit wenigen Pixeln verändert nur eine Handvoll Bildpunkte, jeden davon beliebig stark, wie ein Aufkleber auf einem Verkehrsschild. Dass kein solcher Angriff existiert, lässt sich nur durch einen Beweis zeigen: Für ein Bild mit fünf Pixeln sind 2,4 Billionen Pixelmengen auszuschließen, und die Menge ist nicht konvex. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Verfahren arbeitet mit Zweigen und Schranken über Knoten. Ein Knoten steht für alle Bilder, die innerhalb einer Fokusmenge höchstens eine bestimmte Zahl weiterer Pixel ändern; lässt er sich nicht beweisen, wird er verfeinert oder auf die nächsthöhere Ebene gehoben, bis zuletzt ein Löser für gemischt-ganzzahlige Programme übrig bleibt. Die neue Fassung beschleunigt jeden Schritt: Die Erzeugung der überdeckenden Blöcke läuft vektorisiert auf der Grafikkarte, ein Verbundschritt baut die nächste Ebene fast linear statt quadratisch auf, zwei verschmolzene Kernel lesen die Koeffizienten der Schranken nur einmal, und harte Knoten werden durch Teilen ihrer Eingabequadrate zerlegt, sodass der Löser seltener gebraucht wird. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die frühere Fassung hatte für ihren Lauf hunderte Grafikkartenstunden gebraucht und 12 Prozent der Fälle offen gelassen. Grenzen: Geprüft wurde auf einem Benchmark für wenige Pixel mit den dortigen Bildklassifizierern, die Beweise gelten für diese Netze und Pixelbudgets, und ein Teil der harten Fälle braucht weiterhin einen Löser für gemischt-ganzzahlige Programme. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wetter: Tiefe aus Wiederholung"
+    },
+    {
+      "t": "callout",
+      "title": "9,9 Millionen Parameter",
+      "x": "Das Modell sagt 69 Variablen auf einem globalen Gitter von 1,4 Grad mit 9,9 Millionen Parametern voraus. Auf WeatherBench 2 für 2020 hat sein 50-köpfiges Ensemble bei 96 Prozent der geprüften Variablen und Vorlaufzeiten von Tag 1 bis 10 einen niedrigeren CRPS als das operationelle IFS-ENS, im Mittel etwa 5 Prozent niedriger. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Numerische Wettermodelle wenden dieselben Gleichungen immer wieder an, gelernte Wettermodelle stapeln stattdessen Schichten mit eigenen Gewichten und sind von Hunderten Millionen auf Milliarden Parameter gewachsen. Die Studie fragt, ob ein gelerntes Modell Tiefe auch durch Wiederverwendung gewinnen kann: In jedem Vorhersageschritt schickt Loocas den Zustand der Atmosphäre viermal durch dieselben wenigen Blöcke, zwei Transformer-Blöcke für alle Orte der Erde und zwei Faltungsblöcke für das Feine. [2]"
+    },
+    {
+      "t": "p",
+      "x": "In kontrollierten Versuchen bringt eine feste Zahl von Durchläufen 3 bis 5 Prozent niedrigere Fehler als eine zufällig gezogene, wie sie manche Sprachmodelle nutzen; bei gleicher Größe ist das geschleifte Modell rund 2 Prozent genauer als eines ohne geteilte Gewichte, und ein Durchlauf auf voller Gitterauflösung senkt den Fehler um weitere 6 Prozent ohne zusätzliche Parameter. Die Schleife bietet zudem einen natürlichen Ort für Unsicherheit: Eine kleine Rauschschicht mit 0,7 Prozent der Parameter wirkt in jedem Durchlauf und macht aus der deterministischen Vorhersage ein Ensemble. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Bei den atlantischen Hurrikanen von 2020 sind die Bahnfehler des Ensembles in den ersten drei Tagen 16 bis 32 Prozent kleiner als die von IFS-ENS. Fünfzig Zehn-Tage-Vorhersagen rechnet das Modell in 23 Sekunden auf einer A100, mit einer eigenen Ausführungsengine in 12 Sekunden. Grenzen: Die Bewertung bezieht sich auf WeatherBench 2 für das Jahr 2020 und auf die dort verglichenen Modelle, das Modell läuft auf einem Gitter von 1,4 Grad, und die Aussage zur Rechenzeit gilt für die genannte Hardware. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Routing: Eine Strafe, die tote Experten belohnt"
+    },
+    {
+      "t": "callout",
+      "title": "Untergrenze 0,4 statt 1",
+      "x": "Die verbreitete Ausgleichsstrafe im Expertenrouting soll bei gleichmäßiger Verteilung ihr Minimum von 1 erreichen. Die Arbeit zeigt, dass die Untergrenze bei acht Experten 0,4 beträgt und erreicht wird, indem die Token gleichmäßig auf etwa die Hälfte der Experten verteilt werden und der Rest unbenutzt bleibt. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Mixture-of-Experts-Schichten schicken jedes Token an wenige Experten, damit die Rechenkosten je Token gleich bleiben, während die Kapazität wächst. Damit kein Experte überlastet wird und keiner ungenutzt bleibt, bestrafen viele Modelle ungleiche Auslastung mit einer Zusatzstrafe, die harte Auslastung und weiche Routing-Wahrscheinlichkeiten koppelt. Ein Wert nahe 1 gilt in der Praxis als Beleg für ausgewogene Auslastung. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit beweist, dass das nicht stimmt: Die scharfe Untergrenze liegt bei acht Experten bei 0,4, allgemein bei N geteilt durch die abgerundete Zahl (N+1) zum Quadrat durch vier. Erreicht wird sie, indem alle Token gleichmäßig auf rund die Hälfte der Experten verteilt werden und die übrigen unbenutzt bleiben; die weichen Wahrscheinlichkeiten jedes Tokens verteilen sich dann gleichmäßig auf seinen zugewiesenen und die unbenutzten Experten, während der zugewiesene die einzige erste Wahl bleibt. Alle Sätze sind in Lean 4 formal geprüft. [3]"
+    },
+    {
+      "t": "p",
+      "x": "In veröffentlichten Modellen finden die Autoren normierte Werte unter 1, unter anderem in Schichten von Switch Transformer, Qwen, DeepSeek, LLM-jp, Trinity und Marco; in Switch Transformer, Qwen und Marco treten sie zusammen mit unbenutzten Experten auf, die weiter weiche Masse über dem Gleichverteilungswert halten. Kontrollierte Trainingsläufe erzeugen ebenfalls Werte unter 1 neben unbenutzten Experten. Grenzen: Die Aussage betrifft die übliche Form dieser Strafe beim Routing mit erster Wahl, die Beobachtungen stammen aus veröffentlichten Gewichten und aus kontrollierten Läufen, und ob ein anderes Regularisierungsziel das Problem vermeidet, ist nicht Gegenstand der Arbeit. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum braucht es einen Beweis statt eines Angriffs?",
+      "a": "Ein erfolgreicher Angriff zeigt eine Lücke, sein Ausbleiben beweist nichts. Für wenige Pixel sind Billionen Pixelmengen zu prüfen, deshalb braucht es ein Verfahren, das alle Fälle einschließt. [1]"
+    },
+    {
+      "q": "Wie gewinnt das Wettermodell Tiefe ohne mehr Parameter?",
+      "a": "Es schickt den Zustand der Atmosphäre in jedem Schritt viermal durch dieselben wenigen Blöcke. Die Tiefe kommt aus der Wiederholung, nicht aus zusätzlichen Gewichten. [2]"
+    },
+    {
+      "q": "Was bedeutet ein Wert unter 1 bei der Ausgleichsstrafe?",
+      "a": "Dass die Auslastung nicht gleichmäßig ist. Die Strafe kann sinken, weil ein Teil der Experten gar nicht mehr benutzt wird, obwohl ein Wert nahe 1 als Beleg für Ausgleich gilt. [3]"
+    }
+  ],
+  "title": "Forschung: Pixelbeweis, Loop-Wetter, Routing-Strafe",
+  "dek": "Ein Beweis gegen fünf Pixel wird 8,2-mal schneller, ein geschleiftes Wettermodell schlägt das operative Ensemble, eine Routing-Strafe belohnt tote Experten.",
+  "related": [
+    "news-ueberblick-abend-2026-12-30",
+    "news-ueberblick-mittag-2026-12-30"
+  ],
+  "hero": {
+    "alt": "Ein elfenbeinfarbener Schild mit einem Raster kleiner Quadrate, von denen eines rußschwarz gefüllt ist, mit einem einzigen harten Schatten, vor violettem Grund.",
+    "caption": "Ein Feld im Raster, alles andere gedeckt: Das Bild steht für den Beweis über alle Pixelmengen.",
+    "ai_generated": true,
+    "ai_label": false
+  }
+}
