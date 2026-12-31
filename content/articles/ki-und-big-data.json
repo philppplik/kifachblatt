@@ -1,0 +1,214 @@
+{
+ "slug": "ki-und-big-data",
+ "lang": "de",
+ "section": "grundlagen",
+ "type": "explainer",
+ "title": "KI und Big Data: Warum Datenmengen allein nichts lösen",
+ "dek": "Große Datenmengen machen KI nicht automatisch gut. Was Big Data heute bedeutet, welche Architektur Unternehmen brauchen und wo die Kosten wirklich entstehen.",
+ "published": "2026-12-31T16:44:00+01:00",
+ "modified": "2026-12-31T16:44:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Big Data",
+  "Datenarchitektur",
+  "Grundlagen",
+  "Data Act",
+  "Embeddings"
+ ],
+ "key_takeaways": [
+  "Big Data heißt heute weniger viele Zeilen als viele Formen: Text, Bild, Ton, Protokolle und Sensordaten.",
+  "Sprachmodelle machen unstrukturierte Daten direkt nutzbar, verschieben den Engpass aber zu Qualität, Rechten und Pflege.",
+  "Für den Anfang reichen drei Bausteine: ein Speicher für Rohdaten, eine Pipeline und ein Index für Suche und Ähnlichkeit.",
+  "Der EU Data Act gilt seit dem 12. September 2025 und regelt den Zugang zu Daten vernetzter Produkte, nicht den Zugriff auf beliebige Webdaten.",
+  "Die laufenden Kosten stecken im Betrieb: Speicher, Abfragen, Neuberechnung von Embeddings und Datenpflege."
+ ],
+ "hero": {
+  "alt": "Schemazeichnung: viele kleine Punkte, die sich zu drei größeren Blöcken bündeln, darüber ein einzelner hervorgehobener Punkt.",
+  "caption": "Aus vielen Daten werden wenige brauchbare Sätze: Der Wert entsteht beim Aufbereiten, nicht beim Sammeln. Redaktionelle Grafik.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Big Data war lange ein Versprechen über Mengen: mehr Zeilen, mehr Sensoren, mehr Umsatz. Mit Sprachmodellen hat sich die Frage verschoben. Nicht die Menge entscheidet, sondern ob die Daten in einer Form vorliegen, die ein Modell nutzen kann, und ob ihre Herkunft und Rechte geklärt sind. Dieser Text ordnet die Begriffe und beschreibt eine Architektur, die für den Anfang reicht."
+  },
+  {
+   "t": "callout",
+   "title": "In einem Satz",
+   "x": "Daten sind kein Rohstoff, der von allein wertvoll wird. Sie werden erst durch Aufbereitung, Kontext und Rechte nutzbar, und genau dort entsteht der Aufwand."
+  },
+  {
+   "t": "h2",
+   "x": "Was Big Data heute heißt"
+  },
+  {
+   "t": "p",
+   "x": "Die alten drei Merkmale waren Menge, Geschwindigkeit und Vielfalt. Menge und Geschwindigkeit sind heute billiger geworden; die Vielfalt ist das eigentliche Thema. In den meisten Unternehmen liegen die interessanten Daten als Text: Angebote, Verträge, E-Mails, Tickets, Protokolle, Produktbeschreibungen. Dazu kommen Bilder, Tonaufnahmen und Protokolldateien."
+  },
+  {
+   "t": "p",
+   "x": "Klassische Data-Warehouse-Projekte sind an dieser Vielfalt oft gescheitert, weil sie zuerst ein Schema verlangten. Moderne Ansätze drehen die Reihenfolge um: erst Rohdaten billig ablegen, dann schrittweise strukturieren. Das ist der eigentliche Fortschritt hinter dem Schlagwort Lakehouse, nicht eine bestimmte Produktkategorie."
+  },
+  {
+   "t": "h2",
+   "x": "Warum Sprachmodelle die Lage ändern"
+  },
+  {
+   "t": "p",
+   "x": "Ein Sprachmodell kann Text ohne festes Schema verarbeiten. Damit werden Daten nutzbar, für die früher jemand ein Klassifikationsmodell trainieren musste: Beschwerden sortieren, Vertragsklauseln finden, Angebote vergleichen. Zwei Dinge ändern sich dadurch."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Der Einstieg wird leichter: Ein Prototyp mit echten Dokumenten ist in Stunden gebaut, nicht in Monaten.",
+    "Der Betrieb wird anspruchsvoller: Modelle ändern sich, Antworten müssen belegt werden, und personenbezogene Daten dürfen nicht in fremde Systeme wandern."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Für Suche und Ähnlichkeit kommen Embeddings dazu: Zahlenvektoren, die den Inhalt eines Textes abbilden. Damit findet ein System „ähnliche“ Dokumente, ohne dass jemand alle Stichwörter vorher kennt. Wie das mit Quellenbindung zusammenspielt, steht im Beitrag zu [RAG selbst bauen](/rag-selbst-bauen)."
+  },
+  {
+   "t": "h2",
+   "x": "Eine Architektur, die für den Anfang reicht"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Schicht",
+    "Aufgabe",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Rohspeicher",
+     "Daten unverändert ablegen, versioniert",
+     "Dateien in einem Bucket, Tabellen als Parquet"
+    ],
+    [
+     "Pipeline",
+     "Auslesen, bereinigen, anreichern, prüfen",
+     "Skripte, die täglich neue Dokumente einlesen"
+    ],
+    [
+     "Index",
+     "Suche und Ähnlichkeit für den Zugriff",
+     "Volltextindex plus Vektorsuche"
+    ],
+    [
+     "Anwendung",
+     "Fragen beantworten, Berichte bauen",
+     "Assistent mit Quellenangabe, Dashboard"
+    ],
+    [
+     "Aufsicht",
+     "Zugriffe, Löschfristen, Qualität",
+     "Rollen, Protokolle, Stichproben"
+    ]
+   ],
+   "caption": "Fünf Schichten, die auch in kleinen Projekten getrennt bleiben sollten."
+  },
+  {
+   "t": "p",
+   "x": "Wichtig ist die Reihenfolge: Rohdaten bleiben erhalten, auch wenn die Aufbereitung sich ändert. Wer nur die aufbereitete Fassung speichert, kann später keine neue Auswertung bauen, ohne die Quelle erneut zu lesen."
+  },
+  {
+   "t": "h2",
+   "x": "Der teuerste Teil: Qualität"
+  },
+  {
+   "t": "p",
+   "x": "In der Praxis scheitern Datenprojekte selten an der Technik, sondern an der Qualität. Doppelte Dokumente, veraltete Versionen, widersprüchliche Angaben in zwei Systemen, Felder ohne Bedeutung. Ein Sprachmodell macht diese Probleme sichtbarer, nicht kleiner: Es antwortet auf schlechte Daten mit plausiblen falschen Sätzen."
+  },
+  {
+   "t": "p",
+   "x": "Drei Maßnahmen helfen mehr als jede Plattformentscheidung. Erstens eine Herkunftsangabe an jedem Datensatz: Woher, wann, welche Version. Zweitens eine feste Prüfmenge aus echten Fragen, an der jede Änderung gemessen wird. Drittens eine Regel, wer welche Daten sehen darf, bevor der erste Assistent live geht."
+  },
+  {
+   "t": "h2",
+   "x": "Recht und Governance"
+  },
+  {
+   "t": "p",
+   "x": "Der EU Data Act, Verordnung (EU) 2023/2854, ist seit dem 12. September 2025 anwendbar [1][2]. Er schafft Regeln für den Zugang zu Daten vernetzter Produkte und verbundener Dienste und für den Wechsel zwischen Anbietern von Datenverarbeitungsdiensten [3]. Für Unternehmen bedeutet das neue Pflichten, wenn sie vernetzte Produkte verkaufen, und neue Rechte, wenn sie Daten aus solchen Produkten nutzen wollen."
+  },
+  {
+   "t": "p",
+   "x": "Der Data Act ist keine allgemeine Erlaubnis, beliebige Daten zu sammeln. Wer Webdaten auswertet, bleibt bei den Bedingungen der Quelle, dem Urheberrecht und der DSGVO. Wer personenbezogene Daten verarbeitet, braucht Zweck und Rechtsgrundlage, und bei Modellen, die aus diesen Daten lernen, kommt die Frage nach Löschung und Herkunft hinzu."
+  },
+  {
+   "t": "h2",
+   "x": "Wann du klein anfangen solltest"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Eine Frage, ein Datenbestand: Wähle eine Aufgabe mit klarem Nutzen, etwa Angebote schneller finden.",
+    "Hundert Dokumente statt einer Million: Prüfe daran, ob die Antworten tragen, bevor du Infrastruktur baust.",
+    "Ein Speicher, keine Plattform: Dateien und eine Datenbank reichen für den Anfang meist aus.",
+    "Messen statt hoffen: Lege vorher fest, woran du Erfolg erkennst, etwa Bearbeitungszeit oder Trefferquote."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Fazit"
+  },
+  {
+   "t": "p",
+   "x": "Big Data ist kein Einkauf, sondern eine Gewohnheit: Daten aufbewahren, Herkunft notieren, Qualität prüfen, Rechte klären. Sprachmodelle senken die Einstiegshürde, weil sie unstrukturierte Daten verarbeiten können. Sie heben die alten Probleme nicht auf. Wer mit hundert Dokumenten und einer klaren Frage beginnt, lernt in einer Woche mehr als mit einer Plattform und ohne Ziel."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Brauche ich für KI wirklich Big Data?",
+   "a": "Nein. Für die meisten Unternehmensaufgaben reichen einige tausend Dokumente, wenn sie sauber sind und zur Frage passen. Große Mengen helfen erst, wenn das Modell selbst trainiert oder feinabgestimmt wird."
+  },
+  {
+   "q": "Was ist ein Embedding?",
+   "a": "Ein Embedding ist eine Zahlenfolge, die den Inhalt eines Textes abbildet. Texte mit ähnlicher Bedeutung liegen im Vektorraum nah beieinander. So lassen sich Dokumente finden, ohne alle Stichwörter zu kennen."
+  },
+  {
+   "q": "Gilt der EU Data Act für meine Website-Daten?",
+   "a": "Der Data Act regelt den Zugang zu Daten vernetzter Produkte und verbundener Dienste sowie den Anbieterwechsel bei Datenverarbeitungsdiensten. Für das Auslesen von Webseiten gilt er nicht als Erlaubnis; dort bleiben die Bedingungen der Quelle, Urheberrecht und Datenschutz maßgeblich."
+  },
+  {
+   "q": "Wie fange ich mit unstrukturierten Daten an?",
+   "a": "Mit einer konkreten Frage und einem begrenzten Bestand. Lege die Dokumente unverändert ab, baue einen Index und beantworte die Frage mit Quellenangabe. Erst wenn das trägt, lohnt der nächste Schritt."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Der Data Act – neue Regeln für vernetzte Produkte",
+   "publisher": "Bundesbeauftragter für den Datenschutz und die Informationsfreiheit",
+   "url": "https://www.bfdi.bund.de/DE/Fachthemen/Inhalte/Data_Act/Data_Act.html",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Verordnung (EU) 2023/2854 (Datenverordnung)",
+   "publisher": "EUR-Lex",
+   "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj?locale=de",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Data Act explained",
+   "publisher": "Europäische Kommission",
+   "url": "https://digital-strategy.ec.europa.eu/de/factpages/data-act-explained",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "RAG selbst bauen: Antworten mit Quellenbindung",
+   "publisher": "KI Fachblatt",
+   "url": "https://kifachblatt.de/rag-selbst-bauen",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "method": "Gelesen wurden am 31. Dezember 2026 die Seiten des BfDI und der Europäischen Kommission zum Data Act sowie der EUR-Lex-Eintrag zur Verordnung (EU) 2023/2854. Die Architekturbeschreibung und die Qualitätshinweise sind redaktionell und fassen gängige Praxis zusammen, ohne ein Produkt zu empfehlen.",
+ "limitations": "Der Text nennt bewusst keine Marktzahlen zu Datenmengen, weil die verfügbaren Schätzungen methodisch weit auseinanderliegen. Die Architekturskizze ist eine Minimalvariante; für regulierte Branchen kommen Aufbewahrungs- und Dokumentationspflichten hinzu.",
+ "related": [
+  "rag-selbst-bauen",
+  "preisueberwachung-api",
+  "build-vs-buy",
+  "ki-grundlagen"
+ ]
+}

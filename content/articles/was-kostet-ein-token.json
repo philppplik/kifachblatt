@@ -1,0 +1,309 @@
+{
+ "slug": "was-kostet-ein-token",
+ "lang": "de",
+ "section": "grundlagen",
+ "type": "explainer",
+ "title": "Was kostet ein Token? KI-Preise rechnen und senken",
+ "dek": "Ein Token kostet Bruchteile eines Cents, die Monatsrechnung ist trotzdem hoch. Wie du Preise liest, Kosten pro Aufgabe rechnest und mit Cache und Batch sparst.",
+ "published": "2026-12-31T16:44:00+01:00",
+ "modified": "2026-12-31T16:44:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Token",
+  "API-Kosten",
+  "Preise",
+  "Prompt-Caching",
+  "Grundlagen"
+ ],
+ "key_takeaways": [
+  "Abgerechnet wird in Tokens, getrennt nach Eingabe und Ausgabe. Die Ausgabe kostet je Token etwa vier- bis fünfmal so viel wie die Eingabe.",
+  "Die Preisspanne ist enorm: von 0,10 bis 8 Dollar je Million Eingabetokens und von 0,50 bis 40 Dollar je Million Ausgabetokens, Stand 28. Dezember 2026.",
+  "Eine Support-Antwort mit 1.500 Eingabe- und 300 Ausgabetokens kostet je nach Modell 0,3 bis 2,2 Cent.",
+  "Teuer wird nicht das einzelne Token, sondern die Menge: 1.000 Zusammenfassungen mit je 8.000 Eingabetokens kosten mit dem großen Modell rund 79 Euro.",
+  "Die vier wirksamsten Hebel sind Prompt-Caching, Batch-Verarbeitung, das kleinere passende Modell und ein Schrittlimit für Agenten."
+ ],
+ "hero": {
+  "alt": "Schemazeichnung: eine Reihe kleiner Kreise, die von links nach rechts kleiner werden, darüber ein einzelner großer Kreis.",
+  "caption": "Ein Token ist winzig, die Menge macht die Rechnung: Tausend Anfragen mit langem Kontext summieren sich schnell. Redaktionelle Grafik.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Sprachmodelle rechnen in Tokens, und Anbieter berechnen diese Tokens zu sehr unterschiedlichen Preisen. Der Unterschied zwischen dem billigsten und dem teuersten Modell in dieser Übersicht liegt beim Faktor 80. Wer die Rechnung versteht, kann sie beeinflussen. Dieser Text zeigt, wie Preise aufgebaut sind, rechnet drei typische Fälle durch und nennt die vier Hebel, die am meisten sparen."
+  },
+  {
+   "t": "callout",
+   "title": "In einem Satz",
+   "x": "Kosten pro Aufgabe, nicht Preis pro Token: Erst die Menge und die Mischung aus Eingabe und Ausgabe entscheiden, was eine Anwendung im Monat kostet."
+  },
+  {
+   "t": "h2",
+   "x": "Was ein Token ist"
+  },
+  {
+   "t": "p",
+   "x": "Ein Token ist ein Textstück, im Deutschen oft ein halbes bis ganzes Wort. Deutsche Wörter zerfallen wegen ihrer Länge häufiger in mehrere Tokens als englische. Als grobe Orientierung gilt: ein Token entspricht im Englischen etwa vier Zeichen, im Deutschen etwas weniger."
+  },
+  {
+   "t": "p",
+   "x": "Abgerechnet wird getrennt. Zur Eingabe zählt alles, was bei einer Anfrage mitgeht: die Anweisung, der Verlauf des Gesprächs und mitgegebene Dokumente. Zur Ausgabe zählt, was das Modell erzeugt. Bei jeder weiteren Runde eines Gesprächs wird der bisherige Verlauf erneut mitgeschickt und damit erneut berechnet."
+  },
+  {
+   "t": "h2",
+   "x": "Die Preise, Stand 28. Dezember 2026"
+  },
+  {
+   "t": "p",
+   "x": "Die folgende Übersicht stammt aus der Preisdatenbank des KI Fachblatts, die die Preislisten der Anbieter zusammenführt. Alle Werte sind US-Dollar je eine Million Tokens, umgerechnet wird mit dem Euro-Referenzkurs der EZB vom 24. Dezember 2026 (1 Euro = 1,0695 Dollar) [1][2][3][4][5]."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Modell",
+    "Eingabe",
+    "Ausgabe",
+    "Cache-Treffer"
+   ],
+   "rows": [
+    [
+     "GPT-6 Luna",
+     "0,10 $",
+     "0,50 $",
+     "0,01 $"
+    ],
+    [
+     "GPT-6.1 Terra",
+     "1,00 $",
+     "5,00 $",
+     "0,05 $"
+    ],
+    [
+     "GPT-6.2 Sol",
+     "2,00 $",
+     "10,00 $",
+     "0,10 $"
+    ],
+    [
+     "GPT-6.3 Astra",
+     "8,00 $",
+     "40,00 $",
+     "0,40 $"
+    ],
+    [
+     "Claude Sonnet 5.5",
+     "2,00 $",
+     "10,00 $",
+     "0,10 $"
+    ],
+    [
+     "Claude Opus 5.5",
+     "4,00 $",
+     "20,00 $",
+     "0,20 $"
+    ],
+    [
+     "Gemini 3.8 Flash",
+     "0,75 $",
+     "3,75 $",
+     "0,075 $"
+    ],
+    [
+     "Mistral Large 4",
+     "0,70 $",
+     "2,10 $",
+     "0,07 $"
+    ],
+    [
+     "DeepSeek-V4.1-Flash",
+     "0,30 $",
+     "1,20 $",
+     "0,006 $"
+    ],
+    [
+     "Grok 4.7",
+     "2,00 $",
+     "6,00 $",
+     "0,50 $"
+    ]
+   ],
+   "caption": "Preise je eine Million Tokens in US-Dollar. Cache-Treffer sind wiederkehrende Eingabeteile, die günstiger abgerechnet werden. Stand 28. Dezember 2026, Angaben ohne Gewähr."
+  },
+  {
+   "t": "h2",
+   "x": "Drei Rechnungen aus der Praxis"
+  },
+  {
+   "t": "p",
+   "x": "Einzelne Tokens kosten so wenig, dass die Zahl nichts sagt. Aussagekräftig ist die Rechnung pro Aufgabe."
+  },
+  {
+   "t": "h3",
+   "x": "Eine Support-Antwort"
+  },
+  {
+   "t": "p",
+   "x": "Angenommen, eine Anfrage besteht aus 1.500 Eingabetokens, etwa einer Kundenmail plus Anweisung und Firmenwissen, und 300 Ausgabetokens für die Antwort. Mit GPT-6.1 Terra kostet das 0,28 Cent, mit GPT-6.3 Astra 2,24 Cent. Bei 5.000 Anfragen im Monat sind das 14,03 Euro gegenüber 112,20 Euro."
+  },
+  {
+   "t": "h3",
+   "x": "Tausend Zusammenfassungen"
+  },
+  {
+   "t": "p",
+   "x": "Ein Dokument mit 8.000 Eingabetokens, dazu 500 Tokens Zusammenfassung. Tausend Stück ergeben acht Millionen Eingabetokens und eine halbe Million Ausgabetokens. Mit GPT-6.1 Terra kostet das 9,82 Euro, mit GPT-6.2 Sol 19,64 Euro und mit GPT-6.3 Astra 78,54 Euro. Derselbe Auftrag, ein Unterschied von mehr als dem Siebenfachen."
+  },
+  {
+   "t": "h3",
+   "x": "Ein Agentenlauf"
+  },
+  {
+   "t": "p",
+   "x": "Ein Agent, der eine Aufgabe in 30 Runden bearbeitet, schickt bei jeder Runde den bisherigen Verlauf erneut mit. Im Schnitt seien das 12.000 Eingabetokens pro Runde und 400 Ausgabetokens. Zusammen sind das 360 Tausend Eingabe- und 12 Tausend Ausgabetokens. Mit GPT-6.3 Astra kostet ein solcher Lauf 3,14 Euro, mit GPT-6.1 Terra 0,39 Euro."
+  },
+  {
+   "t": "p",
+   "x": "Mit Prompt-Caching für 80 Prozent der wiederkehrenden Eingabe sinkt derselbe Astra-Lauf auf 1,10 Euro, mit Terra auf 0,14 Euro. Das ist der stärkste einzelne Hebel bei Agenten, weil dort derselbe Text immer wieder mitgeschickt wird."
+  },
+  {
+   "t": "chart",
+   "kind": "bar",
+   "title": "Was 1.000 Zusammenfassungen kosten",
+   "labels": [
+    "GPT-6 Luna",
+    "DeepSeek-V4.1-Flash",
+    "Gemini 3.8 Flash",
+    "GPT-6.1 Terra",
+    "GPT-6.2 Sol",
+    "GPT-6.3 Astra"
+   ],
+   "series": [
+    {
+     "name": "Kosten in Euro",
+     "values": [
+      0.98,
+      2.81,
+      7.36,
+      9.82,
+      19.64,
+      78.54
+     ]
+    }
+   ],
+   "unit": "€",
+   "alt": "Balkendiagramm mit sechs Kostenwerten für 1.000 Zusammenfassungen: GPT-6 Luna 0,98 Euro, DeepSeek-V4.1-Flash 2,81 Euro, Gemini 3.8 Flash 7,36 Euro, GPT-6.1 Terra 9,82 Euro, GPT-6.2 Sol 19,63 Euro und GPT-6.3 Astra 78,54 Euro.",
+   "caption": "Gleicher Auftrag, sechs Modelle: 1.000 Dokumente mit je 8.000 Eingabe- und 500 Ausgabetokens. Preise vom 28. Dezember 2026, Kurs vom 24. Dezember 2026.",
+   "source": "Eigene Rechnung"
+  },
+  {
+   "t": "h2",
+   "x": "Warum die Ausgabe teurer ist"
+  },
+  {
+   "t": "p",
+   "x": "In allen Beispielen oben kostet die Ausgabe je Token etwa vier- bis fünfmal so viel wie die Eingabe. Der Grund ist technisch: Eingabetokens lassen sich parallel verarbeiten, Ausgabetokens entstehen nacheinander, Token für Token. Wer lange Antworten erzwingt, zahlt diesen Unterschied mit."
+  },
+  {
+   "t": "h2",
+   "x": "Vier Hebel, die wirklich sparen"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Prompt-Caching: Wiederkehrende Textteile, etwa Anweisungen oder Firmenwissen, werden beim zweiten Mal günstiger abgerechnet. Bei Agenten und Chatbots mit langem Systemprompt ist das der größte Einzelposten.",
+    "Batch-Verarbeitung: Viele Anbieter berechnen asynchrone Sammelaufträge mit 50 Prozent Rabatt. Für alles, was nicht sofort beantwortet werden muss, ist das der einfachste Weg zu halben Kosten.",
+    "Das kleinere passende Modell: Sortieren, Extrahieren, Umformulieren und kurze Antworten schaffen kleine Modelle oft vergleichbar gut. Das große Modell gehört an die schwierigen Fälle, nicht an alle.",
+    "Schrittlimit und Budget pro Aufgabe: Jede Agentenrunde schickt den Verlauf erneut mit. Ein Limit für Runden und ein Kostenbudget pro Aufgabe verhindern, dass ein einzelner Lauf die Rechnung bestimmt."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Was Preise nicht verraten"
+  },
+  {
+   "t": "p",
+   "x": "Ein Preis pro Token sagt nichts über Laufzeit, Rate Limits, Ausfallzeiten oder Qualität. Ein Modell, das die Aufgabe in einem Versuch löst, kann teurer pro Token und trotzdem billiger pro Ergebnis sein. Rechne deshalb immer Kosten pro gelöster Aufgabe, nicht pro Token."
+  },
+  {
+   "t": "h2",
+   "x": "Messen statt schätzen"
+  },
+  {
+   "t": "p",
+   "x": "Protokolliere von Anfang an Tokens und Kosten pro Anfrage. Erst dann siehst du, welche Funktion den Großteil der Rechnung erzeugt. Für eine erste Schätzung reicht der [LLM-Kostenrechner](/llm-kostenrechner), für die Grundlagen der [Beitrag zu Tokens und Kosten](/tokens-und-kosten)."
+  },
+  {
+   "t": "h2",
+   "x": "Fazit"
+  },
+  {
+   "t": "p",
+   "x": "Ein Token kostet Bruchteile eines Cents. Die Rechnung entsteht aus Menge, Mischung und Modellwahl. Wer die drei Beispielrechnungen auf die eigene Anwendung überträgt, sieht innerhalb einer Stunde, wo das Geld hingeht, und kann mit Caching, Batch und Modellwahl meist mehr als die Hälfte sparen."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie viel kostet ein Token in Euro?",
+   "a": "Bei einem Preis von 1 Dollar je Million Tokens kostet ein Token rund 0,00000093 Euro, also weniger als ein Zehntausendstel Cent. Erst die Menge macht die Rechnung: Eine Million Tokens kosten je nach Modell zwischen 10 Cent und 7,50 Euro."
+  },
+  {
+   "q": "Was ist ein Token in Wörtern?",
+   "a": "Im Deutschen entspricht ein Token grob einem halben bis dreiviertel Wort. Ein Text mit 1.000 Wörtern hat je nach Wortlänge etwa 1.300 bis 1.800 Tokens."
+  },
+  {
+   "q": "Warum ist meine Rechnung höher als geschätzt?",
+   "a": "Meist aus drei Gründen: Der Gesprächsverlauf wird bei jeder Runde erneut mitgeschickt, Agenten machen mehr Runden als geplant, oder mitgegebene Dokumente sind größer als angenommen. Prüfe zuerst die Eingabetokens, nicht die Ausgabe."
+  },
+  {
+   "q": "Lohnt sich Prompt-Caching?",
+   "a": "Bei Anwendungen mit langem, gleichbleibendem Anfangstext fast immer. Der Cache-Treffer kostet je nach Anbieter ein Zehntel bis ein Zwanzigstel des normalen Eingabepreises. Bei kurzen, immer neuen Prompts bringt es nichts."
+  }
+ ],
+ "sources": [
+  {
+   "title": "API-Preise",
+   "publisher": "OpenAI",
+   "url": "https://developers.openai.com/api/docs/pricing",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Pricing",
+   "publisher": "Anthropic, Claude-Dokumentation",
+   "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Gemini API: Preise",
+   "publisher": "Google",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Pricing",
+   "publisher": "DeepSeek API Docs",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Pricing",
+   "publisher": "Mistral AI",
+   "url": "https://docs.mistral.ai/inference/pricing",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Euro-Referenzkurse",
+   "publisher": "Europäische Zentralbank",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "method": "Grundlage sind die Preislisten der Anbieter, wie sie in der Preisdatenbank des KI Fachblatts mit Stand 28. Dezember 2026 geführt werden, sowie der Euro-Referenzkurs der EZB vom 24. Dezember 2026. Die drei Beispielrechnungen sind eigene Rechnungen mit diesen Werten: eine Support-Antwort mit 1.500 und 300 Tokens, 1.000 Zusammenfassungen mit 8.000 und 500 Tokens sowie ein Agentenlauf mit 30 Runden à 12.000 und 400 Tokens.",
+ "limitations": "Preise ändern sich, und viele Anbieter staffeln sie nach Kontextlänge, Region oder Vertragsart. Die Beispiele rechnen mit der einfachen Stufe ohne Rabatte. Wechselkurse schwanken; die Umrechnung in Euro dient der Anschauung. Werkzeugkosten, etwa für Suche oder Ausführung von Code, sind nicht enthalten.",
+ "related": [
+  "tokens-und-kosten",
+  "llm-kostenrechner",
+  "api-preise-vergleichen",
+  "ki-kosten-roi"
+ ]
+}

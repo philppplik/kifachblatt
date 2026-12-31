@@ -1,0 +1,240 @@
+{
+ "slug": "preisueberwachung-api",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "title": "Preisüberwachung per API: Wettbewerbspreise automatisch verfolgen",
+ "dek": "Fertige Preisdaten-API oder eigener Scraper? Wie Preisüberwachung technisch läuft, was sie kostet, wo KI hilft und welche rechtlichen Grenzen gelten.",
+ "published": "2026-12-31T16:44:00+01:00",
+ "modified": "2026-12-31T16:44:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Preisüberwachung",
+  "API",
+  "E-Commerce",
+  "Scraping",
+  "Praxis"
+ ],
+ "key_takeaways": [
+  "Preisüberwachung besteht aus vier Schritten: Quellenliste, Abruf, Aufbereitung und Zuordnung zum eigenen Produkt. Der letzte Schritt ist der schwierigste.",
+  "Es gibt zwei Wege: fertige Preisdaten-APIs, die Preise bereits zugeordnet liefern, oder Scraping-APIs, bei denen das Parsen und Matchen bei dir bleibt.",
+  "Scraping-Anbieter rechnen pro erfolgreicher Antwort oder geliefertem Datensatz ab, mit Volumenrabatten und monatlichen Limits.",
+  "KI hilft beim Auslesen unstrukturierter Seiten und beim Zusammenführen von Produktvarianten, nicht beim Abruf selbst.",
+  "Rechtlich musst du die Bedingungen der Quelle, das Urheberrecht an Inhalten und den Datenschutz prüfen. Der EU Data Act regelt etwas anderes, nämlich den Zugang zu Daten vernetzter Produkte."
+ ],
+ "hero": {
+  "alt": "Schemazeichnung: drei Preisschilder in einer Reihe, das mittlere hervorgehoben, darüber ein Pfeil nach unten.",
+  "caption": "Drei Quellen, ein Preisvergleich: Preisüberwachung ist zuerst ein Zuordnungsproblem, dann ein Technikproblem. Redaktionelle Grafik.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Wer im Onlinehandel Preise setzt, braucht die Preise der anderen. Von Hand geht das bei ein paar Dutzend Produkten, bei einem Katalog mit tausenden Varianten nicht mehr. Preisüberwachung per API automatisiert diesen Abgleich. Dieser Text erklärt, wie die Systeme aufgebaut sind, was sie kosten und an welchen Stellen sie in der Praxis scheitern."
+  },
+  {
+   "t": "callout",
+   "title": "In einem Satz",
+   "x": "Preisüberwachung ist zu zehn Prozent Abruf und zu neunzig Prozent Zuordnung: Welcher Preis auf einer fremden Seite gehört zu welchem Produkt im eigenen Katalog?"
+  },
+  {
+   "t": "h2",
+   "x": "Die vier Schritte"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Quellenliste: Welche Shops, Marktplätze und Preisvergleiche sind relevant? Je Quelle braucht es URL-Muster, Frequenz und Zuständigkeit.",
+    "Abruf: Seiten oder Schnittstellen regelmäßig abfragen. Hier kommen Scraping-APIs oder offizielle Schnittstellen ins Spiel.",
+    "Aufbereitung: Preis, Währung, Grundpreis, Variante und Zeitstempel aus dem Rohmaterial extrahieren und vereinheitlichen.",
+    "Zuordnung: Den fremden Preis dem eigenen Produkt zuordnen, über Artikelnummern, GTIN oder Ähnlichkeitsmaße. Dieser Schritt entscheidet über die Qualität des ganzen Systems."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Zwei Wege zur API"
+  },
+  {
+   "t": "p",
+   "x": "Der Markt teilt sich in zwei Sorten von Anbietern. Die eine Sorte liefert fertige Preisdaten, also bereits zugeordnete Produkte mit Preisverlauf. Die andere liefert den Rohabruf und überlässt Parsen und Zuordnung dem Kunden."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Weg",
+    "Was du bekommst",
+    "Was du selbst machst",
+    "Für wen"
+   ],
+   "rows": [
+    [
+     "Fertige Preisdaten-API",
+     "Preise je Produkt und Händler, oft mit Historie und Zuordnung",
+     "Quellen auswählen, Produkte pflegen, Abweichungen prüfen",
+     "Händler ohne eigene Datentechnik"
+    ],
+    [
+     "Scraping-API",
+     "Abgerufene Seiten als HTML, JSON oder extrahierte Felder",
+     "Parsen, Normalisieren, Zuordnen, Qualität sichern",
+     "Teams mit eigener Datenpipeline"
+    ],
+    [
+     "Offizielle Schnittstellen",
+     "Freigegebene Daten von Marktplätzen oder Partnern",
+     "Integration und Pflege der Zugangsdaten",
+     "Wer stabile, erlaubte Quellen bevorzugt"
+    ]
+   ],
+   "caption": "Die drei Wege unterscheiden sich weniger im Abruf als im Aufwand danach."
+  },
+  {
+   "t": "h2",
+   "x": "Was es kostet"
+  },
+  {
+   "t": "p",
+   "x": "Bei Scraping-Anbietern hängt der Preis an der Zielseite und an den Funktionen, die du brauchst. Zyte rechnet je Anfrage ab, berechnet nur erfolgreiche Antworten und gibt Volumenrabatte zwischen 25 und 52 Prozent auf Vertragsvolumen [1]. Bright Data wirbt ebenfalls damit, nur erfolgreich gelieferte Datensätze zu berechnen [2]. Fertige Preisdaten-Anbieter verkaufen meist Pakete nach überwachten Produkten und Aktualisierungsfrequenz; die Preise stehen selten öffentlich, weil sie mit Kataloggröße und Ländern skalieren [3]."
+  },
+  {
+   "t": "p",
+   "x": "Für eine eigene Kalkulation zählt nicht der Preis pro Abruf, sondern der Preis pro brauchbarem Preis. Wenn ein Scraper 90 Prozent der Seiten erfolgreich liest, du aber die Hälfte davon wegen falscher Zuordnung wegwerfen musst, ist der günstige Anbieter der teure."
+  },
+  {
+   "t": "h2",
+   "x": "Wo KI wirklich hilft"
+  },
+  {
+   "t": "p",
+   "x": "Der Abruf ist ein gelöstes Problem. Die Fehler entstehen danach, und dort helfen Sprachmodelle tatsächlich:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Unstrukturierte Seiten: Ein Modell liest aus einem unübersichtlichen HTML-Fragment Preis, Grundpreis und Variante heraus, ohne dass du für jeden Shop einen eigenen Parser schreibst.",
+    "Varianten zusammenführen: Größen, Farben und Bundles heißen bei jedem Händler anders. Ein Modell schlägt Zuordnungen vor, geprüft wird stichprobenartig von Menschen.",
+    "Ausreißer erkennen: Ein Preis, der um 80 Prozent fällt, ist meist ein Datenfehler oder ein Ausverkauf, kein Marktsignal.",
+    "Frage-Antwort auf dem Datenbestand: Statt Berichte zu bauen, kann ein Assistent Fragen wie „welche Produkte haben den Preis diese Woche dreimal geändert“ beantworten."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Was KI nicht leistet: Sie ersetzt keine erlaubte Quelle. Ein Modell kann keine Seite abrufen, die dich blockt, und es macht eine rechtlich problematische Erhebung nicht zulässig."
+  },
+  {
+   "t": "h2",
+   "x": "Wo es schiefgeht"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Falsche Zuordnung: Zwei ähnliche Produkte, ein Preis. Der Fehler fällt erst auf, wenn die Preisempfehlung Unsinn ergibt.",
+    "Dynamische Preise: Wenn der Wettbewerber seine Preise je Nutzer oder je Tageszeit ändert, misst du eine Stichprobe, nicht den Preis.",
+    "Standort und Währung: Preise unterscheiden sich nach Land, Kanal und Anmeldestatus. Ohne feste Messbedingungen sind Verläufe nicht vergleichbar.",
+    "Fehlende Historie: Wer erst seit gestern misst, kann Trends nicht von Ausreißern unterscheiden.",
+    "Rechtliche Grauzone: Wer die Bedingungen der Quelle übergeht, riskiert Sperren und Ärger, unabhängig von der Technik."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Rechtlicher Rahmen"
+  },
+  {
+   "t": "p",
+   "x": "Drei Punkte solltest du vor dem Aufbau klären, am besten mit juristischer Beratung."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Bedingungen der Quelle: Viele Shops untersagen automatisiertes Auslesen in ihren AGB. Wer sich nicht daran hält, riskiert Sperren und zivilrechtliche Schritte.",
+    "Urheberrecht: Einzelne Preise sind Tatsachen, aber Produkttexte, Bilder und Seitenaufbau sind geschützt. Wer nur Preise speichert und keine Inhalte weitergibt, ist besser dran.",
+    "Datenschutz: Preisüberwachung braucht keine personenbezogenen Daten. Sobald du Nutzerprofile oder Standortdaten verarbeitest, gilt die DSGVO."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Ein häufiges Missverständnis betrifft den EU Data Act. Die Verordnung (EU) 2023/2854 ist seit dem 12. September 2025 anwendbar und regelt den Zugang zu Daten vernetzter Produkte und verbundener Dienste, nicht den Abgriff von Wettbewerberpreisen im Web [4]. Wer den Data Act als Erlaubnis für Scraping liest, liegt falsch."
+  },
+  {
+   "t": "h2",
+   "x": "Ein Bauplan in fünf Schritten"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Starte mit 50 Produkten und drei Quellen. Prüfe an dieser kleinen Menge, wie gut die Zuordnung funktioniert, bevor du skalierst.",
+    "Messe die Trefferquote je Quelle: Wie viele Abrufe liefern einen brauchbaren Preis, wie viele davon sind korrekt zugeordnet?",
+    "Lege die Messbedingungen fest: Land, Währung, Anmeldestatus, Uhrzeit. Ohne diese Angaben sind Verläufe wertlos.",
+    "Baue eine Prüfliste für Ausreißer und lass Zuordnungen stichprobenartig von Menschen kontrollieren.",
+    "Erst danach automatisieren: Preisregeln, Warnungen und Reports auf dem geprüften Datenbestand."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Fazit"
+  },
+  {
+   "t": "p",
+   "x": "Preisüberwachung per API ist technisch kein Hexenwerk, aber ein Datenqualitätsprojekt. Der Abruf ist der billigste Teil. Wer Zuordnung, Messbedingungen und rechtliche Grenzen ernst nimmt, bekommt ein brauchbares Frühwarnsystem. Wer nur einen Scraper kauft, bekommt Zahlen, denen niemand traut."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was kostet eine Preisüberwachung-API?",
+   "a": "Scraping-Anbieter rechnen pro Anfrage oder Datensatz ab, oft mit monatlichen Mindest- und Höchstgrenzen. Fertige Preisdaten-Anbieter verkaufen Pakete nach überwachten Produkten und Frequenz. Eine belastbare Zahl bekommst du nur mit deinem eigenen Katalog, weil der Aufwand mit der Zahl der Varianten und Länder steigt."
+  },
+  {
+   "q": "Ist Preisüberwachung legal?",
+   "a": "Das hängt an der Quelle und der Methode. Öffentlich sichtbare Preise zu beobachten ist verbreitete Praxis, aber die Bedingungen der Websites, das Urheberrecht an Inhalten und der Datenschutz setzen Grenzen. Vor dem Aufbau gehört eine rechtliche Prüfung dazu, keine Vermutung."
+  },
+  {
+   "q": "Brauche ich KI für die Preisüberwachung?",
+   "a": "Nicht für den Abruf, aber oft für das Auslesen unübersichtlicher Seiten und für die Zuordnung von Varianten. Bei einer Handvoll Shops mit klarer Struktur reichen feste Parser und Artikelnummern."
+  },
+  {
+   "q": "Wie oft sollte ich Preise abfragen?",
+   "a": "So oft, wie du reagieren kannst. Wer Preise täglich ändert, braucht stündliche Daten. Wer wöchentlich kalkuliert, kommt mit einem täglichen Lauf aus. Häufigere Abrufe kosten mehr und erhöhen das Risiko, gesperrt zu werden."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Zyte API pricing",
+   "publisher": "Zyte, Dokumentation",
+   "url": "https://docs.zyte.com/zyte-api/pricing.html",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Web Scraper API Pricing Plans",
+   "publisher": "Bright Data",
+   "url": "https://brightdata.com/pricing/web-scraper",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Price Monitoring API",
+   "publisher": "Omnia Retail",
+   "url": "https://www.omniaretail.com/de/price-monitoring-api",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Der Data Act – neue Regeln für vernetzte Produkte",
+   "publisher": "Bundesbeauftragter für den Datenschutz und die Informationsfreiheit",
+   "url": "https://www.bfdi.bund.de/DE/Fachthemen/Inhalte/Data_Act/Data_Act.html",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Verordnung (EU) 2023/2854 (Datenverordnung)",
+   "publisher": "EUR-Lex",
+   "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj?locale=de",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "method": "Gelesen wurden am 31. Dezember 2026 die Preisdokumentation von Zyte, die Preispläne von Bright Data, die API-Seite eines Anbieters für fertige Preisdaten sowie die Seiten des BfDI und der EUR-Lex-Eintrag zum Data Act. Der Bauplan und die Fehlerliste sind redaktionell und fassen typische Probleme aus dem Betrieb zusammen.",
+ "limitations": "Die Preise der Anbieter sind Beispiele und ändern sich. Fertige Preisdaten-Anbieter nennen ihre Preise selten öffentlich, deshalb steht hier keine Zahl. Die rechtlichen Hinweise sind eine Orientierung und keine Rechtsberatung.",
+ "related": [
+  "build-vs-buy",
+  "ki-und-big-data",
+  "api-preise-vergleichen",
+  "ki-kosten-roi"
+ ]
+}

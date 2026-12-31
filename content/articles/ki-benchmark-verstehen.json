@@ -1,0 +1,230 @@
+{
+ "slug": "ki-benchmark-verstehen",
+ "lang": "de",
+ "section": "evals",
+ "type": "explainer",
+ "title": "KI-Benchmarks lesen: Was die Zahlen wirklich zeigen",
+ "dek": "MMLU, Arena, SWE-bench: Jeder Benchmark misst einen Ausschnitt. Wie du erkennst, was eine Punktzahl bedeutet, wann sie täuscht und wann du selbst prüfen musst.",
+ "published": "2026-12-31T16:44:00+01:00",
+ "modified": "2026-12-31T16:44:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Benchmark",
+  "Evaluierung",
+  "MMLU",
+  "Chatbot Arena",
+  "SWE-bench",
+  "Grundlagen"
+ ],
+ "key_takeaways": [
+  "Ein Benchmark besteht aus drei Teilen: Datensatz, Aufgabenstellung und Auswertung. Die Punktzahl gilt nur für genau diese Kombination.",
+  "Verschiedene Benchmark-Arten messen Verschiedenes: Wissen, Präferenz, Coding, Fachwissen oder Agentenverhalten. Keine davon misst Alltagstauglichkeit.",
+  "Die häufigsten Fallen sind Kontamination, fehlerhafte Testfälle, Sättigung, unterschiedliche Agentengerüste und einseitige Richter.",
+  "MMLU ist ein Beispiel für beides: 57 Fächer, breit genutzt, aber mit geschätzt 6,49 Prozent fehlerhaften Fragen.",
+  "Für Entscheidungen über den eigenen Einsatz zählt nur eine eigene Testmenge aus echten Fällen, nicht die Rangliste."
+ ],
+ "hero": {
+  "alt": "Schemazeichnung: fünf unterschiedlich hohe Säulen auf einer Grundlinie, darunter eine gestrichelte Linie, die eine Säule unterschreitet.",
+  "caption": "Eine Punktzahl ist ein Ausschnitt, keine Gesamtnote: Fünf Benchmarks, fünf Ausschnitte, eine gestrichelte Linie für das, was keine davon misst. Redaktionelle Grafik.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Wer Modelle vergleicht, liest fast immer dieselbe Art Tabelle: Modellname, Benchmark, Prozentwert. Diese Tabelle beantwortet eine sehr enge Frage. Was sie für den eigenen Einsatz bedeutet, steht nicht darin. Dieser Text erklärt, wie eine Benchmark-Zahl entsteht, welche Arten es gibt und an welchen fünf Stellen sie täuscht."
+  },
+  {
+   "t": "callout",
+   "title": "In einem Satz",
+   "x": "Ein Benchmark ist ein Test mit festen Aufgaben und fester Auswertung. Er misst, wie gut ein System genau diesen Test besteht, und nichts darüber hinaus."
+  },
+  {
+   "t": "h2",
+   "x": "Was ein Benchmark ist"
+  },
+  {
+   "t": "p",
+   "x": "Drei Bestandteile machen einen Benchmark aus. Erstens der Datensatz: eine feste Sammlung von Aufgaben mit erwarteten Antworten. Zweitens die Aufgabenstellung: wie die Aufgaben dem Modell vorgelegt werden, ob mit Beispielen, mit Werkzeugen, mit Zeitlimit. Drittens die Auswertung: wie aus den Antworten eine Zahl wird, durch exakten Vergleich, durch Tests oder durch ein bewertendes Modell."
+  },
+  {
+   "t": "p",
+   "x": "Ändert sich einer dieser drei Teile, ändert sich die Zahl. Deshalb sind Werte aus verschiedenen Versionen desselben Benchmarks oft nicht vergleichbar, und Werte aus verschiedenen Benchmarks fast nie."
+  },
+  {
+   "t": "h2",
+   "x": "Fünf Arten von Benchmarks"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Art",
+    "Beispiel",
+    "Was sie zeigt",
+    "Was sie nicht zeigt"
+   ],
+   "rows": [
+    [
+     "Wissen",
+     "MMLU mit 57 Fächern von Mathematik bis Recht [1]",
+     "Wie gut ein Modell Multiple-Choice-Fragen aus Studienfächern beantwortet",
+     "Ob es in einem Gespräch brauchbar antwortet"
+    ],
+    [
+     "Präferenz",
+     "Chatbot Arena mit Paarvergleichen von Nutzern [3]",
+     "Welche Antwort Menschen lieber mögen",
+     "Ob die beliebtere Antwort auch richtig ist"
+    ],
+    [
+     "Coding",
+     "SWE-bench Verified und SWE-bench Pro [4][6]",
+     "Wie oft ein Agent ein echtes Issue so löst, dass Tests durchlaufen",
+     "Ob der Code wartbar ist oder im eigenen Projekt funktioniert"
+    ],
+    [
+     "Agenten",
+     "Langzeitaufgaben mit vielen Schritten [6]",
+     "Ob ein System eine längere Aufgabe bis zum Ende durchhält",
+     "Ob es die richtige Aufgabe löst"
+    ],
+    [
+     "Fachwissen",
+     "Rechts- und Medizinaufgaben",
+     "Fachliche Trefferquote im geprüften Ausschnitt",
+     "Haftung, Aktualität und Randfälle der Praxis"
+    ]
+   ],
+   "caption": "Jede Zeile misst einen Ausschnitt. Keine Zeile ersetzt einen Test mit eigenen Fällen."
+  },
+  {
+   "t": "h2",
+   "x": "Wie eine Punktzahl entsteht"
+  },
+  {
+   "t": "p",
+   "x": "Bei einem einfachen Benchmark ist die Rechnung kurz: Anzahl richtiger Antworten geteilt durch Anzahl Aufgaben. Bei Coding-Benchmarks tritt an die Stelle der Antwort ein Patch, der gegen Tests läuft. Bei Präferenz-Benchmarks entsteht die Zahl aus sehr vielen Paarvergleichen, die zu einer Rangfolge verrechnet werden [3]."
+  },
+  {
+   "t": "p",
+   "x": "Bei Agentenaufgaben kommt ein vierter Faktor hinzu: das Gerüst um das Modell. Werkzeuge, Schleifen, Abbruchbedingungen und Kontextverwaltung entscheiden mit, ob eine Aufgabe gelöst wird. Die Rangliste von SWE-bench trennt deshalb Systeme von Modellen und bietet zusätzlich einen Vergleich mit einheitlichem Minimalagenten an [4]."
+  },
+  {
+   "t": "h2",
+   "x": "Fünf Fallen"
+  },
+  {
+   "t": "p",
+   "x": "Diese fünf Punkte erklären die meisten Fehlinterpretationen."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Kontamination: Aufgaben und Lösungen landen im Training der Modelle. OpenAI fand 2026, dass getestete Frontier-Modelle die Referenzlösungen von SWE-bench-Aufgaben reproduzieren konnten [4]. Eine Forschungsgruppe zeigte außerdem, dass Modelle die betroffene Datei allein aus der Issue-Beschreibung zu 76 Prozent erraten, außerhalb der Benchmark-Repositories aber nur zu 53 Prozent [5].",
+    "Fehlerhafte Testfälle: Der Benchmark selbst kann falsch sein. In der Prüfung von OpenAI lehnten 59,4 Prozent der untersuchten Problemaufgaben korrekte Lösungen ab [4].",
+    "Sättigung und Datenfehler: Wird ein Benchmark zu leicht, sagen Unterschiede nichts mehr. Bei MMLU haben Forscher 5.700 Fragen neu geprüft und schätzen, dass 6,49 Prozent aller Fragen Fehler enthalten [2].",
+    "Unterschiedliche Gerüste: Ein Agent mit eigenem Testlauf, Wiederholungen und Werkzeugen schneidet besser ab als ein einfacher Schleifenagent. Wer Zahlen vergleicht, muss denselben Aufbau prüfen [4].",
+    "Einseitige Richter: Wo ein Modell die Antworten eines anderen bewertet oder Menschen in einer Rangliste abstimmen, fließen Vorlieben für Stil und Länge ein. Die Arena-Macher prüfen solche Effekte mit Expertenvergleichen, ganz verschwinden sie nicht [3]."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Wie du eine Benchmark-Tabelle liest"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Welcher Datensatz, welche Version, welches Datum? Ohne Version ist die Zahl nicht einzuordnen.",
+    "Welche Aufgabenstellung? Zero-Shot, mit Beispielen, mit Werkzeugen, mit mehreren Versuchen.",
+    "Welche Auswertung? Exakter Vergleich, Tests, ein Richtermodell oder menschliche Bewertung.",
+    "Welche Kosten? Token, Versuche und Laufzeit pro Aufgabe gehören neben jede Resolve-Rate.",
+    "Wie alt ist der Benchmark? Bei älteren Benchmarks ist Kontamination wahrscheinlich, bei neuen ist die Streuung größer.",
+    "Was sagen die Autoren selbst? Wer einen Benchmark veröffentlicht, kennt seine Grenzen meist besser als die Tabelle zeigt."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Wann du selbst messen musst"
+  },
+  {
+   "t": "p",
+   "x": "Immer dann, wenn eine Entscheidung davon abhängt. Ein Benchmark sagt, wie gut ein Modell einen fremden Test besteht. Er sagt nicht, wie gut es deine Kundenmails zusammenfasst, deine Rechnungen prüft oder deine Tickets sortiert. Dafür brauchst du eine eigene Testmenge aus echten Fällen, mit einem Maßstab, den du vorher festlegst."
+  },
+  {
+   "t": "p",
+   "x": "Wie das mit überschaubarem Aufwand geht, steht in [Evals: Testen statt Bauchgefühl](/evals-statt-bauchgefuehl). Wie viel eine Fehlerquote in der Praxis bedeutet, zeigt der Text zur [Fehlerquote von KI](/ki-fehlerquote)."
+  },
+  {
+   "t": "h2",
+   "x": "Fazit"
+  },
+  {
+   "t": "p",
+   "x": "Benchmarks sind nützlich, solange man sie als das liest, was sie sind: ein Test mit festen Aufgaben, dessen Ergebnis von Datensatz, Aufbau und Auswertung abhängt. Wer eine Zahl zitiert, sollte Datensatz, Version und Datum nennen können. Wer eine Entscheidung trifft, sollte zusätzlich eine eigene Testmenge haben."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist ein guter Wert auf einem KI-Benchmark?",
+   "a": "Das hängt vom Benchmark und vom Einsatz ab. Bei Multiple-Choice-Wissen sind Werte über 80 Prozent heute üblich, bei Coding-Agenten liegen auch starke Systeme deutlich niedriger. Wichtiger als der absolute Wert ist der Abstand zum nächstbesten System und die Frage, ob der Benchmark überhaupt zu deiner Aufgabe passt."
+  },
+  {
+   "q": "Warum steht in jeder Modellvorstellung SWE-bench?",
+   "a": "Weil sich Coding-Aufgaben automatisch auswerten lassen und weil echte GitHub-Issues praxisnäher wirken als Multiple Choice. Seit 2026 ist der bekannteste Vertreter, SWE-bench Verified, wegen fehlerhafter Tests und Kontamination als Maßstab für Frontier-Modelle umstritten."
+  },
+  {
+   "q": "Sind Benchmark-Zahlen von Herstellern unabhängig?",
+   "a": "Nicht immer. Viele Werte stammen aus eigenen Läufen mit eigenen Einstellungen. Unabhängige Auswertungen wie die Rangliste von swebench.com oder Chatbot Arena sind deshalb eine wichtige Gegenprobe."
+  },
+  {
+   "q": "Wie erkenne ich, ob ein Benchmark kontaminiert ist?",
+   "a": "Sicher erkennen lässt es sich von außen kaum. Hinweise sind ein sehr hoher Wert bei gleichzeitig schwacher Leistung in verwandten Aufgaben, Tests mit leicht veränderten Aufgaben und Angaben der Anbieter dazu, welche Daten sie ausgeschlossen haben."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Measuring Massive Multitask Language Understanding",
+   "publisher": "Hendrycks et al., arXiv:2009.03300",
+   "url": "https://arxiv.org/abs/2009.03300",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Are We Done with MMLU?",
+   "publisher": "Gema et al., arXiv:2406.04127",
+   "url": "https://arxiv.org/abs/2406.04127",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+   "publisher": "Chiang et al., arXiv:2403.04132",
+   "url": "https://arxiv.org/abs/2403.04132",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Why we no longer evaluate SWE-bench Verified",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason",
+   "publisher": "Liang, Garg, Zilouchian Moghaddam, arXiv:2506.12286",
+   "url": "https://arxiv.org/abs/2506.12286",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "SWE-Bench Pro: Raising the Bar for Agentic Coding",
+   "publisher": "Scale AI",
+   "url": "https://scale.com/blog/swe-bench-pro",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "method": "Gelesen wurden am 31. Dezember 2026 die Preprints zu MMLU (arXiv:2009.03300), MMLU-Redux (arXiv:2406.04127), Chatbot Arena (arXiv:2403.04132) und zur SWE-Bench Illusion (arXiv:2506.12286), außerdem der OpenAI-Beitrag zum Ende von SWE-bench Verified und der Scale-AI-Beitrag zu SWE-bench Pro. Die Einordnung der fünf Fallen ist redaktionell und fasst die in diesen Quellen beschriebenen Effekte zusammen.",
+ "limitations": "Die genannten Fehleranteile beziehen sich auf die jeweils geprüften Teilmengen, nicht auf die vollständigen Datensätze. Die Beschreibung der Agenten-Benchmarks bleibt knapp, weil sich dieses Feld schnell ändert. Für konkrete Ranglisten gilt immer der Stand am Tag der Veröffentlichung.",
+ "related": [
+  "swe-bench-verified",
+  "ki-fehlerquote",
+  "evals-statt-bauchgefuehl",
+  "hersteller-benchmarks-vergleichbarkeit-analyse"
+ ]
+}

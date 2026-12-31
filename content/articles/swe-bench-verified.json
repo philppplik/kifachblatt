@@ -1,0 +1,273 @@
+{
+ "slug": "swe-bench-verified",
+ "lang": "de",
+ "section": "evals",
+ "type": "explainer",
+ "title": "SWE-bench Verified: Was der Coding-Benchmark misst",
+ "dek": "500 Aufgaben aus echten GitHub-Issues prägten die Coding-Forschung. Warum OpenAI den Benchmark 2026 aufgibt, was die Zahlen zeigen, was folgt.",
+ "published": "2026-12-31T16:44:00+01:00",
+ "modified": "2026-12-31T16:44:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "SWE-bench",
+  "Benchmark",
+  "Coding-Agenten",
+  "Evaluierung",
+  "OpenAI"
+ ],
+ "key_takeaways": [
+  "SWE-bench Verified ist eine von Menschen geprüfte Teilmenge von 500 Aufgaben aus echten GitHub-Issues in zwölf Python-Repositories, entstanden im August 2024 mit OpenAI.",
+  "Gemessen wird die Resolve-Rate: Das System muss einen Patch schreiben, der die hinterlegten Tests besteht. Aufbau und Werkzeuge des Agenten verändern das Ergebnis mit.",
+  "OpenAI wertet den Benchmark seit Februar 2026 nicht mehr aus. In einer Prüfung hatten 59,4 Prozent der untersuchten Problemaufgaben fehlerhafte Tests, die korrekte Lösungen ablehnen.",
+  "Modelle erraten den fehlerhaften Dateipfad allein aus der Issue-Beschreibung zu bis zu 76 Prozent, außerhalb der Benchmark-Repositories nur zu 53 Prozent.",
+  "Als Nachfolger empfiehlt OpenAI SWE-bench Pro mit 1.865 Aufgaben aus 41 Repositories, von denen ein Teil nicht öffentlich ist."
+ ],
+ "hero": {
+  "alt": "Schemazeichnung: eine Reihe absteigender Balken, deren letzter durchgestrichen ist, daneben ein einzelnes Kästchen mit Häkchen.",
+  "caption": "Ein Benchmark, dessen Testfälle selbst Fehler enthalten: Die Resolve-Rate misst dann auch den Test, nicht nur das Modell. Redaktionelle Grafik.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Kaum eine Zahl wurde in den letzten Jahren so oft zitiert wie die Resolve-Rate auf SWE-bench Verified. Sie stand in fast jeder Modellvorstellung, sie galt als Beleg für autonomes Programmieren. Im Februar 2026 hat OpenAI den Benchmark für die eigene Frontier-Bewertung aufgegeben und die Gründe veröffentlicht. Dieser Text erklärt, was der Benchmark misst, was er nicht misst und wie du seine Zahlen heute lesen solltest."
+  },
+  {
+   "t": "callout",
+   "title": "In einem Satz",
+   "x": "SWE-bench Verified misst, wie oft ein Coding-Agent ein echtes GitHub-Issue so löst, dass die Tests des ursprünglichen Pull Requests durchlaufen. Ob diese Tests fair sind und ob das Modell die Lösung nicht schon aus dem Training kennt, ist eine zweite Frage."
+  },
+  {
+   "t": "h2",
+   "x": "Was SWE-bench ist"
+  },
+  {
+   "t": "p",
+   "x": "SWE-bench wurde 2023 als Benchmark für Software-Aufgaben aus der Praxis vorgestellt. Jede Aufgabe stammt aus einem geschlossenen GitHub-Issue eines Open-Source-Projekts. Zum Issue gehört ein Pull Request, der das Problem löst, und zu diesem Pull Request gehören Tests. Diese Tests schlagen vor der Lösung fehl und laufen nach der Lösung durch. Sie heißen deshalb FAIL_TO_PASS [2]."
+  },
+  {
+   "t": "p",
+   "x": "Das Original umfasst Aufgaben aus zwölf Python-Repositories. Das Modell bekommt das Repository und die Issue-Beschreibung und soll einen Patch schreiben, der das Problem behebt. Nichts an dieser Aufgabe ist Multiple Choice. Deshalb galt SWE-bench lange als einer der praxisnächsten Benchmarks überhaupt."
+  },
+  {
+   "t": "h2",
+   "x": "Warum es Verified gibt"
+  },
+  {
+   "t": "p",
+   "x": "Schon kurz nach dem Start zeigte sich ein Problem: Ein Teil der Aufgaben war schlecht gestellt oder kaum lösbar. Die Beschreibung ließ Spielraum, die Tests prüften mehr, als das Issue verlangte, oder die nötige Information fehlte im Repository. Ein Modell konnte dann alles richtig machen und trotzdem durchfallen [2]."
+  },
+  {
+   "t": "p",
+   "x": "OpenAI hat deshalb gemeinsam mit den SWE-bench-Autoren eine geprüfte Teilmenge erstellt: 500 Aufgaben, bei denen menschliche Prüfer kontrolliert haben, dass die Beschreibung klar ist, die Tests zum Issue passen und die Aufgabe mit den vorhandenen Informationen lösbar ist. Diese Teilmenge heißt SWE-bench Verified und erschien im August 2024 [1][2]."
+  },
+  {
+   "t": "h2",
+   "x": "Wie eine Aufgabe bewertet wird"
+  },
+  {
+   "t": "p",
+   "x": "Die Bewertung ist mechanisch, aber sie hat mehr Bestandteile, als die kurze Zahl vermuten lässt."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bestandteil",
+    "Was er bedeutet"
+   ],
+   "rows": [
+    [
+     "Resolve-Rate",
+     "Anteil der Aufgaben, bei denen der eingereichte Patch alle geforderten Tests besteht"
+    ],
+    [
+     "FAIL_TO_PASS",
+     "Tests, die vor der Lösung fehlschlagen und danach durchlaufen müssen"
+    ],
+    [
+     "PASS_TO_PASS",
+     "Tests, die vorher und nachher durchlaufen müssen, damit nichts anderes kaputtgeht"
+    ],
+    [
+     "Scaffold",
+     "Das Agentengerüst um das Modell: Werkzeuge, Schleife, Abbruchkriterien, Kontextverwaltung"
+    ],
+    [
+     "Bash-only-Variante",
+     "Vergleich nur der Modelle in einer minimalen Umgebung mit Shell, ohne Spezialwerkzeuge"
+    ]
+   ],
+   "caption": "Die Resolve-Rate ist ein Ergebnis aus Modell und Aufbau. Der Aufbau steht in der Rangliste oft nur in einer Spalte."
+  },
+  {
+   "t": "p",
+   "x": "Die Rangliste auf swebench.com trennt aus diesem Grund zwei Dinge: das volle Feld der Systeme, in dem beliebige Agenten mit eigenen Werkzeugen antreten, und eine Bash-only-Variante, in der alle Modelle denselben minimalen Agenten bekommen. Nur die zweite Variante vergleicht Modelle einigermaßen fair [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Der Bruch im Februar 2026"
+  },
+  {
+   "t": "p",
+   "x": "Nach den ersten großen Sprüngen wurde der Fortschritt langsamer: von 74,9 auf 80,9 Prozent in sechs Monaten. OpenAI untersuchte daraufhin, ob die verbleibenden Fehlschläge an den Modellen liegen oder am Datensatz. Das Ergebnis fiel deutlich aus [3]."
+  },
+  {
+   "t": "metric",
+   "value": "59,4 %",
+   "label": "der geprüften Problemaufgaben haben fehlerhafte Tests",
+   "source": "OpenAI, Februar 2026"
+  },
+  {
+   "t": "metric",
+   "value": "27,6 %",
+   "label": "des Datensatzes wurden dafür geprüft",
+   "source": "OpenAI, Februar 2026"
+  },
+  {
+   "t": "chart",
+   "kind": "column",
+   "title": "Testfälle unter der Lupe",
+   "labels": [
+    "fehlerhafte Tests",
+    "korrekte Tests"
+   ],
+   "series": [
+    {
+     "name": "Anteil der geprüften Aufgaben",
+     "values": [
+      59.4,
+      40.6
+     ]
+    }
+   ],
+   "unit": "%",
+   "alt": "Säulendiagramm: 59,4 Prozent der geprüften Problemaufgaben hatten fehlerhafte Tests, 40,6 Prozent korrekte.",
+   "caption": "Anteil unter den 27,6 Prozent der Aufgaben, die Modelle oft nicht lösen. Grundlage: Prüfung durch OpenAI, Februar 2026.",
+   "source": "OpenAI"
+  },
+  {
+   "t": "p",
+   "x": "Der zweite Befund betrifft das Training. Die Aufgaben stammen aus populären Open-Source-Repositories, die viele Anbieter auch zum Trainieren nutzen. OpenAI fand, dass alle getesteten Frontier-Modelle den ursprünglichen, von Menschen geschriebenen Lösungspatch oder wörtliche Passagen der Aufgabenstellung reproduzieren konnten. Das ist kein Beweis für Auswendiglernen im Einzelfall, aber ein starkes Signal, dass Teile des Benchmarks im Training gelandet sind [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Der Memorierungs-Einwand"
+  },
+  {
+   "t": "p",
+   "x": "Unabhängig davon hatte eine Forschungsgruppe der Microsoft-Abteilung für Entwicklerwerkzeuge schon 2025 gezeigt, wie stark die Vertrautheit mit den Repositories die Ergebnisse prägt. Sie ließen Modelle nur anhand der Issue-Beschreibung erraten, in welcher Datei der Fehler steckt, ohne Zugriff auf das Repository [4]."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Bis zu 76 Prozent Trefferquote beim Dateipfad innerhalb der SWE-bench-Repositories.",
+    "Nur bis zu 53 Prozent Trefferquote bei Aufgaben aus Repositories, die nicht im Benchmark vorkommen.",
+    "Bis zu 35 Prozent wörtliche Übereinstimmung bei der Reproduktion der Zielfunktion innerhalb von SWE-bench, aber nur bis zu 18 Prozent bei anderen Coding-Benchmarks."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren nennen das SWE-Bench Illusion: Der Benchmark misst zu einem Teil Wiedererkennen und zu einem Teil Problemlösen. Der Aufsatz wurde auf der ICSE 2026 im Track Software Engineering in Practice angenommen [4]."
+  },
+  {
+   "t": "h2",
+   "x": "Was SWE-bench Pro anders macht"
+  },
+  {
+   "t": "p",
+   "x": "Scale AI hat im September 2025 einen Nachfolger veröffentlicht, der genau an diesen Stellen ansetzt: mehr Repositories, längere Änderungen, ein Teil der Aufgaben nicht öffentlich. SWE-bench Pro enthält 1.865 Aufgaben aus 41 Repositories, davon 731 öffentlich, 858 zurückgehalten und 276 aus kommerziellen Projekten. Die Änderungen umfassen im Schnitt mehr als 105 Zeilen und mehrere Dateien [5][6]."
+  },
+  {
+   "t": "p",
+   "x": "OpenAI empfiehlt den Benchmark seit Februar 2026 als Ersatz für die eigene Frontier-Bewertung. Die Punktzahlen sind deutlich niedriger als auf Verified. Das ist kein Rückschritt der Modelle, sondern der Preis dafür, dass die Aufgaben schwerer und weniger vertraut sind [3][5]."
+  },
+  {
+   "t": "h2",
+   "x": "Wie du SWE-bench-Zahlen liest"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Prüfe, welche Variante gemeint ist: volles Agentenfeld oder Bash-only mit einheitlichem Agenten.",
+    "Suche den Scaffold: Ein Agent mit eigenem Testlauf und Wiederholungen schneidet anders ab als ein einfacher Schleifenagent.",
+    "Achte auf das Datum: Verified ist seit 2026 als kontaminiert eingestuft, ältere Werte sind nicht mit neuen vergleichbar.",
+    "Frage nach den Kosten: Resolve-Rate ohne Angabe von Token und Versuchen pro Aufgabe sagt nichts über den Aufwand.",
+    "Lies die Einschränkungen mit: Bei SWE-bench Pro sind Teile des Datensatzes bewusst nicht öffentlich, damit sie nicht ins Training geraten.",
+    "Vergleiche nie über Benchmarks hinweg: 60 Prozent auf Verified und 60 Prozent auf Pro bedeuten nicht dasselbe."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Fazit"
+  },
+  {
+   "t": "p",
+   "x": "SWE-bench Verified war ein Fortschritt, weil es echte Issues statt Rätselaufgaben prüfte. Er ist kein Maßstab für Frontier-Fähigkeiten mehr, weil die Testfälle teilweise fehlerhaft sind und die Aufgaben im Training der Modelle auftauchen. Wer heute Coding-Agenten vergleicht, sollte SWE-bench Pro, eigene Aufgaben aus dem eigenen Repository und die Kosten pro gelöster Aufgabe zusammen anschauen. Die eigene Testmenge bleibt die einzige Zahl, die etwas über deinen Code sagt."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was heißt Resolve-Rate?",
+   "a": "Die Resolve-Rate ist der Anteil der Aufgaben, bei denen der eingereichte Patch alle hinterlegten Tests besteht. Bei SWE-bench Verified sind das 500 Aufgaben, bei SWE-bench Pro 1.865."
+  },
+  {
+   "q": "Ist SWE-bench Verified noch nutzbar?",
+   "a": "Als grober Vergleich ja, als Maßstab für Frontier-Fähigkeiten nein. OpenAI hat im Februar 2026 begründet, warum der Benchmark für neue Modelle nicht mehr aussagekräftig ist: fehlerhafte Tests und Aufgaben, die im Training der Modelle vorkommen."
+  },
+  {
+   "q": "Warum ist die Punktzahl auf SWE-bench Pro niedriger?",
+   "a": "Weil die Aufgaben schwerer sind, mehr Dateien betreffen und zu einem großen Teil nicht öffentlich sind. Ein Teil der Aufgaben ist damit auch nicht im Training der Modelle enthalten. Niedrigere Werte bedeuten deshalb nicht, dass die Modelle schlechter geworden sind."
+  },
+  {
+   "q": "Kann ich SWE-bench selbst ausführen?",
+   "a": "Ja. Die Aufgaben, das Auswertungsskript und die Umgebung sind offen dokumentiert. Für eigene Aussagen über deinen Code ist eine eigene Testmenge aus echten Issues deines Repositories aber aussagekräftiger als jeder öffentliche Benchmark."
+  }
+ ],
+ "sources": [
+  {
+   "title": "SWE-bench Verified",
+   "publisher": "swebench.com",
+   "url": "https://www.swebench.com/verified",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Introducing SWE-bench Verified",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/introducing-swe-bench-verified/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Why we no longer evaluate SWE-bench Verified",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason",
+   "publisher": "Liang, Garg, Zilouchian Moghaddam, arXiv:2506.12286",
+   "url": "https://arxiv.org/abs/2506.12286",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "SWE-Bench Pro: Raising the Bar for Agentic Coding",
+   "publisher": "Scale AI",
+   "url": "https://scale.com/blog/swe-bench-pro",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?",
+   "publisher": "arXiv:2509.16941",
+   "url": "https://arxiv.org/abs/2509.16941",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "method": "Gelesen wurden am 31. Dezember 2026 die Projektseite zu SWE-bench Verified, die beiden OpenAI-Beiträge vom August 2024 und vom 23. Februar 2026, das Preprint zur SWE-Bench Illusion (arXiv:2506.12286) sowie der Scale-AI-Beitrag und das Preprint zu SWE-bench Pro. Die Bewertung, welche Zahlen heute noch aussagekräftig sind, ist redaktionell.",
+ "limitations": "Die Zahlen von OpenAI beziehen sich auf eine Prüfung von 27,6 Prozent des Datensatzes, nicht auf alle 500 Aufgaben. Die Trefferquoten aus der Illusion-Studie sind Diagnosewerte, keine Resolve-Raten. Aktuelle Spitzenwerte auf den Ranglisten ändern sich laufend und sind hier bewusst nicht als Momentaufnahme genannt.",
+ "related": [
+  "ki-benchmark-verstehen",
+  "ki-fehlerquote",
+  "hersteller-benchmarks-vergleichbarkeit-analyse",
+  "evals-statt-bauchgefuehl"
+ ]
+}

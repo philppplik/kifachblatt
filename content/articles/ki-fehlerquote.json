@@ -1,0 +1,311 @@
+{
+ "slug": "ki-fehlerquote",
+ "lang": "de",
+ "section": "verlaesslichkeit",
+ "type": "explainer",
+ "title": "Fehlerquote von KI: Was Studien wirklich messen",
+ "dek": "Zwischen zwei und 45 Prozent: Warum die Fehlerquoten von KI so weit auseinanderliegen, was die Studien wirklich messen und wie du deine eigene Quote bestimmst.",
+ "published": "2026-12-31T16:44:00+01:00",
+ "modified": "2026-12-31T16:44:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Fehlerquote",
+  "Halluzinationen",
+  "Evaluierung",
+  "Grundlagen",
+  "Statistik"
+ ],
+ "key_takeaways": [
+  "Eine allgemeine Fehlerquote für KI gibt es nicht. Sie hängt an Aufgabe, Quelle und Maßstab, und ohne diese drei Angaben ist jede Prozentzahl wertlos.",
+  "Beim Zusammenfassen eines vorgegebenen Textes liegen die besten Modelle laut Vectara bei 1,8 Prozent erfundener Aussagen, das obere Ende der dort gelisteten Top 25 bei 7,3 Prozent (Stand 30. November 2026).",
+  "Bei Fragen zu Nachrichten fanden BBC und EBU in 45 Prozent der mehr als 3.000 geprüften Antworten mindestens ein erhebliches Problem, in 31 Prozent ein Quellenproblem.",
+  "Rechtsrecherche mit Quellenbindung halluzinierte je nach Anbieter in 17 bis 33 Prozent der Anfragen.",
+  "Die eigene Quote bekommst du nur über eine feste Testmenge aus echten Fällen, getrennt nach Fehlerart und vor jeder Änderung erneut gemessen."
+ ],
+ "hero": {
+  "alt": "Schemazeichnung: Ein Raster aus hundert Feldern, von denen 45 mit Farbe gefüllt sind, daneben ein zweites Raster mit sieben gefüllten Feldern.",
+  "caption": "45 von 100 Antworten mit erheblichem Problem, sieben von 100 erfundene Aussagen beim Zusammenfassen: Dieselbe Frage, zwei Aufgaben, zwei Quoten. Redaktionelle Grafik.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Wer nach der Fehlerquote von KI fragt, bekommt je nach Quelle Zahlen zwischen zwei und 45 Prozent. Beide Extreme sind richtig, solange dazusteht, was gemessen wurde. Dieser Text stellt vier viel zitierte Messungen gegenüber, erklärt, warum sie nicht vergleichbar sind, und zeigt, wie du die Quote für deinen eigenen Fall bestimmst."
+  },
+  {
+   "t": "callout",
+   "title": "Die kurze Antwort",
+   "x": "Eine Fehlerquote ist keine Eigenschaft des Modells, sondern eine Eigenschaft von Aufgabe, Quelle und Maßstab. Ein Modell, das einen vorliegenden Text zusammenfasst, irrt seltener als eines, das aus dem Gedächtnis über Nachrichten Auskunft gibt."
+  },
+  {
+   "t": "h2",
+   "x": "Warum es die eine Fehlerquote nicht gibt"
+  },
+  {
+   "t": "p",
+   "x": "Ein Sprachmodell erfindet dann wenig, wenn der Text, aus dem es antworten soll, direkt vor ihm liegt. Es erfindet häufiger, wenn es aus dem Gedächtnis antworten muss, wenn die Frage eine falsche Annahme enthält oder wenn der Prompt eine Antwort erzwingt [1][2]. Dazu kommt der Maßstab: Zählt jeder unbelegte Satz als Fehler, oder nur der nachweislich falsche? Zählt eine unvollständige Antwort? Genau an diesen drei Stellen entstehen die Unterschiede zwischen den Studien."
+  },
+  {
+   "t": "p",
+   "x": "Ein zweiter Effekt kommt aus der Prüfung selbst. Wer die Fehler von Modellen an einem Testdatensatz misst, muss sicher sein, dass der Testdatensatz stimmt. Ist er fehlerhaft, sieht es aus wie ein Modellfehler, ist aber ein Messfehler. Genau das ist 2026 bei einem der bekanntesten Coding-Benchmarks passiert [4]."
+  },
+  {
+   "t": "h2",
+   "x": "Vier Messungen, vier Aufgaben"
+  },
+  {
+   "t": "p",
+   "x": "Die folgende Tabelle stellt vier Ergebnisse gegenüber, die in Debatten oft als Beleg für die eine oder andere Fehlerquote dienen. Sie unterscheiden sich in Aufgabe, Stichprobe und Maßstab, und genau das macht sie lehrreich."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Quelle",
+    "Aufgabe",
+    "Gemessene Quote"
+   ],
+   "rows": [
+    [
+     "Vectara, Halluzinations-Leaderboard, Stand 30. November 2026 [1]",
+     "Zusammenfassung eines vorgegebenen Dokuments, geprüft mit dem Erkennungsmodell HHEM",
+     "1,8 % beim besten Modell, 7,3 % am oberen Ende der Top 25"
+    ],
+    [
+     "BBC und EBU, Oktober 2025 [2]",
+     "Mehr als 3.000 Antworten von ChatGPT, Copilot, Gemini und Perplexity auf Nachrichtenfragen, von Journalisten bewertet",
+     "45 % mit mindestens einem erheblichen Problem, 31 % mit Quellenproblemen, 20 % mit groben Genauigkeitsfehlern"
+    ],
+    [
+     "Stanford RegLab, 2024 [3]",
+     "Rechtsrecherche mit Quellenbindung, Anfragen aus der Praxis",
+     "17 % bei Lexis+ AI, 17 % bei Ask Practical Law AI, 33 % bei Westlaw"
+    ],
+    [
+     "OpenAI, Februar 2026 [4]",
+     "Prüfung von 27,6 Prozent der SWE-bench-Verified-Aufgaben, die Modelle oft nicht lösen",
+     "59,4 % der geprüften Aufgaben hatten fehlerhafte Tests"
+    ]
+   ],
+   "caption": "Vier Quoten, vier Maßstäbe. Die letzte Zeile ist kein Modellfehler, sondern ein Fehler im Test."
+  },
+  {
+   "t": "chart",
+   "kind": "bar",
+   "title": "Fehleranteile aus vier Studien",
+   "labels": [
+    "Vectara: bestes Modell",
+    "Vectara: oberes Ende",
+    "Stanford: Lexis+ AI",
+    "Stanford: Westlaw",
+    "BBC/EBU: News",
+    "OpenAI: Testfälle"
+   ],
+   "series": [
+    {
+     "name": "Fehleranteil",
+     "values": [
+      1.8,
+      7.3,
+      17,
+      33,
+      45,
+      59.4
+     ]
+    }
+   ],
+   "unit": "%",
+   "alt": "Balkendiagramm mit sechs Werten: 1,8 Prozent beim besten Modell im Zusammenfassungs-Test von Vectara, 7,3 Prozent am oberen Ende der dortigen Top 25, 17 Prozent bei Lexis+ AI, 33 Prozent bei Westlaw, 45 Prozent bei den Nachrichtenfragen von BBC und EBU und 59,4 Prozent fehlerhafte Testfälle in der SWE-bench-Prüfung von OpenAI.",
+   "caption": "Sechs Quoten aus vier Studien. Jede misst etwas anderes: erfundene Aussagen beim Zusammenfassen, falsche Rechtsauskünfte, problematische Nachrichtenantworten und fehlerhafte Testfälle.",
+   "source": "Vectara, BBC/EBU, Stanford RegLab, OpenAI"
+  },
+  {
+   "t": "h2",
+   "x": "Was die vier Zahlen bedeuten"
+  },
+  {
+   "t": "p",
+   "x": "Vectara lässt Modelle einen vorgegebenen Text zusammenfassen und prüft mit einem eigenen Erkennungsmodell, ob der Text Aussagen enthält, die nicht in der Quelle stehen. Das ist der einfachste Fall: Das Wissen liegt vor, das Modell muss es nur wiedergeben. Entsprechend niedrig sind die Werte, und entsprechend wenig sagen sie über Aufgaben ohne Quelle [1]."
+  },
+  {
+   "t": "p",
+   "x": "BBC und EBU haben den schwierigeren Fall getestet. Journalisten aus 22 öffentlich-rechtlichen Sendern in 18 Ländern stellten KI-Assistenten dieselben Fragen zu Nachrichten und bewerteten Genauigkeit, Quellen, Trennung von Meinung und Fakt sowie Kontext. 45 Prozent der Antworten hatten mindestens ein erhebliches Problem, also eines, das Nutzer in die Irre führen kann. Gemini schnitt mit 76 Prozent am schlechtesten ab [2]."
+  },
+  {
+   "t": "p",
+   "x": "Die Stanford-Studie prüft den Fall dazwischen: Rechtsrecherche mit Quellenbindung, also ein Werkzeug, das eigentlich belegen soll, was es sagt. Auch dort blieben Fehler, bei Westlaw in einem Drittel der Antworten. Der Befund ist wichtig, weil er die verbreitete Annahme widerlegt, ein Retrieval-System mit Quellen sei automatisch verlässlich [3]."
+  },
+  {
+   "t": "p",
+   "x": "Die vierte Zeile ist anders gelagert. OpenAI hat im Februar 2026 einen Teil der SWE-bench-Verified-Aufgaben geprüft und festgestellt, dass ein großer Teil der Tests korrekte Lösungen ablehnt. Das ist keine Fehlerquote des Modells, sondern eine des Benchmarks. Der Fall zeigt, wie leicht ein Messfehler als Modellfehler gelesen wird [4]."
+  },
+  {
+   "t": "h2",
+   "x": "Fehler ist nicht gleich Fehler"
+  },
+  {
+   "t": "p",
+   "x": "Für die Praxis hilft es, drei Fehlerarten zu trennen. Sie haben unterschiedliche Ursachen und unterschiedliche Gegenmittel."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Fehlerart",
+    "Woran du ihn erkennst",
+    "Typisches Gegenmittel"
+   ],
+   "rows": [
+    [
+     "Erfunden",
+     "Eine Aussage ist sachlich falsch und in keiner Quelle belegt",
+     "Quellen vorgeben, Raten verbieten, Zahlen und Links maschinell prüfen"
+    ],
+    [
+     "Unbelegt",
+     "Die Aussage stimmt, aber die Fundstelle fehlt oder ist falsch zugeordnet",
+     "Zitierpflicht im Prompt, Belegprüfung gegen die Quelle"
+    ],
+    [
+     "Unvollständig",
+     "Die Antwort ist richtig, lässt aber den entscheidenden Teil weg",
+     "Aufgabe präzisieren, Vollständigkeitskriterien nennen, Beispiele geben"
+    ],
+    [
+     "Veraltet",
+     "Die Antwort war richtig, ist es aber nicht mehr",
+     "Aktuelle Quelle mitgeben, Wissensstand im Prompt nennen"
+    ]
+   ],
+   "caption": "Fehlerarten getrennt zu zählen ist der erste Schritt zu einer brauchbaren Quote."
+  },
+  {
+   "t": "h2",
+   "x": "Woher die Fehler kommen"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Wissenslücke: Seltene Fakten, kleine Organisationen, genaue Zahlen und Zitate stehen dünn in den Trainingsdaten.",
+    "Falsche Prämisse: Die Frage enthält eine Annahme, die nicht stimmt. Das Modell korrigiert sie nicht immer, sondern antwortet im Rahmen der Annahme.",
+    "Erzwungene Antwort: Der Prompt verlangt eine Antwort. Wo das Modell nichts weiß, füllt es die Lücke.",
+    "Langer Kontext: Bei sehr langen Eingaben übersehen Modelle Inhalte aus der Mitte häufiger als vom Anfang oder Ende.",
+    "Werkzeugfehler: Suche, Rechner oder API liefern falsche Daten, und das Modell gibt sie ungeprüft weiter."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "So bestimmst du die Quote für deinen Fall"
+  },
+  {
+   "t": "p",
+   "x": "Herstellerangaben helfen wenig, weil deine Aufgabe, deine Quellen und dein Maßstab andere sind. Eine eigene Messung ist mit überschaubarem Aufwand möglich."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Aufgabe festlegen: eine Aufgabe, nicht das ganze Produkt. Also etwa Zusammenfassungen von Kundenmails, nicht alle KI-Funktionen.",
+    "Echte Fälle sammeln: 50 Fälle aus dem Betrieb, darunter bewusst schwierige, mehrdeutige und solche ohne Antwort in der Quelle.",
+    "Maßstab definieren: Für jeden Fall vorab festhalten, was als richtig, als falsch und als unbelegt gilt.",
+    "Doppelt bewerten: 20 Fälle von zwei Personen unabhängig bewerten lassen und die Abweichungen besprechen. Erst danach die restlichen Fälle verteilen.",
+    "Getrennt ausweisen: Fehlerarten einzeln zählen, nicht zu einer Gesamtquote verrechnen. Sonst verschwindet der Fehler, an dem du arbeiten musst.",
+    "Wiederholen: Dieselbe Testmenge vor und nach jeder Änderung an Prompt, Modell oder Aufbau laufen lassen."
+   ]
+  },
+  {
+   "t": "metric",
+   "value": "50 Fälle",
+   "label": "reichen für eine erste belastbare Quote",
+   "source": "Redaktion, angelehnt an die Eval-Praxis"
+  },
+  {
+   "t": "p",
+   "x": "Wer mehr über den Aufbau solcher Testmengen lesen will, findet die Grundlagen in [Evals: Testen statt Bauchgefühl](/evals-statt-bauchgefuehl). Dort steht auch, wie ein zweites Modell als Prüfer eingesetzt wird und wo diese Methode selbst Fehler macht."
+  },
+  {
+   "t": "h2",
+   "x": "Was die Quote senkt"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Quellen binden: Den Text, aus dem geantwortet werden soll, mitgeben und Belege mit Fundstelle verlangen.",
+    "Raten verbieten: Eine klare Anweisung, bei fehlender Grundlage die Antwort zu verweigern, senkt die Erfindungsquote deutlich.",
+    "Werkzeuge nutzen: Zahlen rechnen lassen, Links aufrufen, Zitate gegen die Quelle prüfen.",
+    "Aufgabe verkleinern: Kleine, klar umrissene Aufgaben sind messbar besser als offene Sammelaufträge.",
+    "Menschen prüfen lassen: Wo ein Fehler teuer wird, entscheidet ein Mensch, nicht das Modell."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Was die Quote nicht senkt"
+  },
+  {
+   "t": "p",
+   "x": "Die Nachfrage „Bist du sicher?“ hilft wenig. Die Selbsteinschätzung ist selbst ein generierter Text, und manche Modelle ändern auf diese Frage hin sogar richtige Antworten. Auch ein strengerer Ton im Prompt ersetzt keine Quelle. Und ein größeres Modell senkt die Quote nicht automatisch: In Vectaras Rangliste liegen kleine Modelle vor großen, weil die Aufgabe eng ist [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Fazit"
+  },
+  {
+   "t": "p",
+   "x": "Wer eine Fehlerquote nennt, sollte drei Dinge mitsagen: welche Aufgabe, welche Quelle, welcher Maßstab. Fehlen sie, ist die Zahl ein Stimmungsbild. Für die eigene Anwendung führt der Weg über eine feste Testmenge aus echten Fällen, getrennt gezählte Fehlerarten und Wiederholung nach jeder Änderung. Alles andere ist Hörensagen."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie hoch ist die Fehlerquote von ChatGPT?",
+   "a": "Das hängt von der Aufgabe ab. Beim Zusammenfassen eines vorgegebenen Textes liegt das Modell gpt-5.4-nano in Vectaras Rangliste bei 3,1 Prozent erfundener Aussagen [1]. In der Nachrichtenstudie von BBC und EBU, die Antworten auf Fragen ohne vorgegebene Quelle prüfte, hatten 45 Prozent der Antworten aller getesteten Assistenten mindestens ein erhebliches Problem [2]. Eine einzelne Zahl für ChatGPT gibt es nicht."
+  },
+  {
+   "q": "Ist eine Fehlerquote von fünf Prozent gut?",
+   "a": "Das entscheidet der Folgekosten des Fehlers, nicht die Quote. Fünf Prozent falsche Produktbeschreibungen sind ein Ärgernis, fünf Prozent falsche Medikamentendosierungen sind inakzeptabel. Lege zuerst fest, welche Fehler nicht vorkommen dürfen, und messe diese getrennt."
+  },
+  {
+   "q": "Warum weichen die Studien so stark voneinander ab?",
+   "a": "Weil sie unterschiedliche Aufgaben stellen, unterschiedliche Quellen vorgeben und unterschiedlich streng bewerten. Ein Teil der Differenz ist echt, ein Teil ist Methodik. Vergleiche deshalb nur Zahlen mit derselben Aufgabe und demselben Maßstab."
+  },
+  {
+   "q": "Kann ich die Fehlerquote auf null bringen?",
+   "a": "Nein, nicht mit einem Sprachmodell allein. Du kannst sie senken, indem du Quellen vorgibst, Raten verbietest und Ergebnisse maschinell oder menschlich prüfst. Für Entscheidungen mit hohem Risiko bleibt eine menschliche Freigabe nötig."
+  },
+  {
+   "q": "Wie viele Testfälle brauche ich für eine eigene Quote?",
+   "a": "Für einen ersten belastbaren Wert reichen 50 gut gewählte Fälle aus dem Betrieb, darunter bewusst schwierige. Wichtiger als die Zahl ist, dass dieselbe Testmenge bei jeder Änderung erneut läuft."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hallucination Leaderboard",
+   "publisher": "Vectara, GitHub",
+   "url": "https://github.com/vectara/hallucination-leaderboard",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Largest study of its kind shows AI assistants misrepresent news content 45% of the time",
+   "publisher": "BBC Media Centre, mit der European Broadcasting Union",
+   "url": "https://www.bbc.com/mediacentre/2025/new-ebu-research-ai-assistants-news-content",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+   "publisher": "Stanford RegLab, arXiv:2405.20362",
+   "url": "https://arxiv.org/abs/2405.20362",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Why we no longer evaluate SWE-bench Verified",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "method": "Gelesen wurden am 31. Dezember 2026 das Halluzinations-Leaderboard von Vectara (Stand 30. November 2026), die Pressemitteilung von BBC und EBU zur Studie vom Oktober 2025, das Preprint von Stanford RegLab zu Rechtsrecherche-Werkzeugen sowie Openais Analyse vom 23. Februar 2026. Die Zusammenführung der vier Messungen und die Einordnung der Fehlerarten sind redaktionell; die Beispielrechnung für die Testmenge ist eine Empfehlung, keine Messung.",
+ "limitations": "Die vier Studien messen unterschiedliche Aufgaben und sind nicht direkt vergleichbar. Vectaras Leaderboard nutzt ein eigenes Erkennungsmodell und nur eine Aufgabe, das Zusammenfassen. Die BBC/EBU-Studie bewertet mit Journalisten und ist damit subjektiv, aber praxisnah. Die Stanford-Zahlen stammen aus 2024 und beziehen sich auf den damaligen Stand der Werkzeuge. Für eigene Anwendungen ersetzen alle vier Zahlen keine eigene Messung.",
+ "related": [
+  "halluzinationen",
+  "evals-statt-bauchgefuehl",
+  "swe-bench-verified",
+  "ki-benchmark-verstehen"
+ ]
+}
