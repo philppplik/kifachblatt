@@ -45,7 +45,7 @@ def portrait_mark(x,detail=False):
  if not logo or logo['asset'] not in manifest:
   return '<span class="p-avatar" aria-hidden="true">'+E(x['initials'])+'</span>'
  key=logo['asset'];asset=manifest[key]
- cls=' p-logo-dark' if key=='nvidia' else ' p-logo-icon' if key=='openai-blossom' else ''
+ cls=' p-logo-dark' if (logo.get('dark') or key=='nvidia') else ' p-logo-icon' if key=='openai-blossom' else ''
  return '<span class="p-logo%s"><img src="/assets/portrait-logos/%s" alt="%s" width="160" height="64" decoding="async"></span>'%(cls,E(asset['file']),E(logo['label']))
 def logo_note(x):
  logo=x.get('logo')
