@@ -1,6 +1,6 @@
 # Portrait-Logos: Quellen und Rechtehinweise
 
-Stand: 19.10.2026. Keine Rechtsberatung oder abschließende Freigabe. Lokal gehostete, unveränderte Assets. Markenrechte bleiben bei den Inhabern. Quellenangaben auf Detailseiten. Keine Partnerschaft suggerieren.
+Stand: 31.12.2026. Keine Rechtsberatung oder abschließende Freigabe. Lokal gehostete, unveränderte Assets. Markenrechte bleiben bei den Inhabern. Quellenangaben auf Detailseiten. Keine Partnerschaft suggerieren.
 
 | Asset | Quelle | Status / Bedingungen | Restliches Risiko |
 |---|---|---|---|
@@ -66,3 +66,7 @@ Geprüft und bewusst nicht übernommen (Stand 31.12.2026):
 - Institute of Science Tokyo (1): nur dunkelblaue Wortmarke auf der Universitätsseite.
 - Google (1), AMD (1), Telegram (1), NUS (1), Sakana AI (1), KlingAI Research (1): auf der jeweiligen Eigentümerseite keine nutzbare Logodatei in ausreichender Auflösung oder keine Angabe zur redaktionellen Nutzung gefunden.
 - Ohne eigene Markenseite (kein Logo auf einer Eigentümerseite vorhanden, Monogramm bleibt): Third Intelligence, XingChen-AGI, BeierLab, Dots Studio, Tazo Labs, EverWorld, MindLab, Valendra, Dexmal, Sand AI, OpenMOSS, TensorPlay, Glint Lab, NTU S-Lab, WorldVerse-Team, RoboForcing Team, zcheng256, ITP CAS, Pulse Labs, Voyager, vLLM Semantic Router.
+
+## Firmenporträt-Nachtrag vom 31.12.2026
+
+Der vorige Abschnitt hält den damaligen Stand des Modellporträt-Sweeps fest. Für die Firmenporträts wird er durch den aktuellen Prüflauf mit 25 Ergänzungen und 12 begründeten Auslassungen aktualisiert: [PORTRAIT-COMPANY-LOGO-SWEEP.md](PORTRAIT-COMPANY-LOGO-SWEEP.md).
