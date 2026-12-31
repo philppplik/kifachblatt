@@ -1,0 +1,289 @@
+{
+ "title": "Measuring AI visibility: checking citations in ChatGPT and AI Mode",
+ "dek": "Citation share instead of gut feeling: a method with fixed questions, crawler logs and robots.txt. What can be measured reliably, and where the numbers mislead.",
+ "kicker": "Practice",
+ "published": "2026-12-31T15:25:00+01:00",
+ "hero": {
+  "alt": "Dark graphic titled Measuring AI visibility with a grid of 24 boxes, seven of them filled violet, and the line 7 of 24 answers cite the domain.",
+  "caption": "24 questions, seven citations: the citation share is a proportion with uncertainty, not a grade. Own graphic."
+ },
+ "key_takeaways": [
+  "AI visibility is only comparable with a frozen question set: same questions, same location, same week.",
+  "Four metrics are enough: citation share, share of answers with a source block, position in the source block, brand mention in the text.",
+  "Crawler logs show whether a service fetches the page at all. Without a fetch there is no citation.",
+  "Small samples mislead: with 24 questions, seven citations mean a confidence interval from 15 to 49 percent."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Anyone who wants to know whether their site shows up in AI answers is usually handed a percentage by a vendor. Without a method that number is worthless, because nobody knows which questions were asked or how often. The approach below takes half a day to set up and an hour a week to repeat."
+  },
+  {
+   "t": "h2",
+   "x": "What can be measured, and what cannot"
+  },
+  {
+   "t": "p",
+   "x": "Four things are reliably measurable: whether a domain is cited in an answer, how many of the questions asked produce a source block at all, where the own domain sits in that block, and whether the brand name appears in the text. A rank inside the model is not measurable. There is no fixed result list, only a sample of answers that shifts with model version, location and the day."
+  },
+  {
+   "t": "p",
+   "x": "Traffic is a separate matter. A citation is not a click: in Pew Research Center's data, users clicked a source link in an AI summary in 1 percent of visits, while a classic result list was clicked in 15 percent of visits [4]. Anyone who books citations as reach is flattering the numbers."
+  },
+  {
+   "t": "h2",
+   "x": "Step 1: freeze the questions"
+  },
+  {
+   "t": "p",
+   "x": "20 to 30 questions a customer would actually ask, in the language of the target market. Plus three to five control questions where your own domain is guaranteed not to appear – they show whether the evaluation distinguishes at all. Fix location and language in the tool, switch personalisation off, and always ask in the same order on the same weekday."
+  },
+  {
+   "t": "h2",
+   "x": "Step 2: record the citations"
+  },
+  {
+   "t": "p",
+   "x": "Where sources appear differs by service. Only what appears as a link counts – not a passing mention in the running text."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Service",
+    "Where the sources appear",
+    "What is counted"
+   ],
+   "rows": [
+    [
+     "ChatGPT (search mode)",
+     "Source chips below the answer",
+     "Domain in the chip list and its position"
+    ],
+    [
+     "Perplexity",
+     "Numbered source list",
+     "Domain in the list and its position"
+    ],
+    [
+     "Google AI Overviews, AI Mode",
+     "Link list below the summary",
+     "Domain among the linked sources"
+    ],
+    [
+     "Gemini",
+     "Links in the running text",
+     "Domain as a link, not a bare mention"
+    ]
+   ],
+   "caption": "Four services, four formats: the evaluation has to grip differently in each one."
+  },
+  {
+   "t": "h2",
+   "x": "Step 3: check the crawlers"
+  },
+  {
+   "t": "p",
+   "x": "No fetch, no citation. The server log shows which services retrieve the page at all. The main identifiers and what they control:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "User agent",
+    "Purpose",
+    "robots.txt token"
+   ],
+   "rows": [
+    [
+     "OAI-SearchBot",
+     "Listing in ChatGPT search results",
+     "OAI-SearchBot"
+    ],
+    [
+     "GPTBot",
+     "Retrieval for model training",
+     "GPTBot"
+    ],
+    [
+     "ChatGPT-User",
+     "Retrieval triggered by a user",
+     "ChatGPT-User"
+    ],
+    [
+     "PerplexityBot",
+     "Index for Perplexity",
+     "PerplexityBot"
+    ],
+    [
+     "Googlebot",
+     "Google Search including AI Overviews",
+     "Googlebot"
+    ],
+    [
+     "Google-Extended",
+     "Control over use for Gemini training",
+     "Google-Extended"
+    ]
+   ],
+   "caption": "Crawler identifiers as of December 2026, per the providers' documentation [1]."
+  },
+  {
+   "t": "p",
+   "x": "OpenAI's settings are independent: allowing OAI-SearchBot while blocking GPTBot keeps a site in search without supplying training data. OpenAI says it takes about 24 hours for a robots.txt change to take effect [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Step 4: robots.txt and llms.txt"
+  },
+  {
+   "t": "p",
+   "x": "robots.txt decides visibility; llms.txt decides convenience at most. Google states plainly that its own search ignores llms.txt; for agents and documentation services the file is a signpost, and Chrome checks for it in its Lighthouse audits [2][3]. If you publish one, feed it from the same content as the pages themselves – a stale file is worse than none."
+  },
+  {
+   "t": "h2",
+   "x": "Step 5: evaluate without fooling yourself"
+  },
+  {
+   "t": "p",
+   "x": "The citation share is the number of answers linking to your domain divided by all questions asked. With 24 questions and seven hits it sits at 29 percent, but the 95 percent interval runs from about 15 to 49 percent. Comparing two weeks therefore needs more questions or several runs per question. A difference of two hits is noise."
+  },
+  {
+   "t": "p",
+   "x": "A fixed rhythm helps: weekly with the same question set, monthly a comparison against two competitors, quarterly a new baseline when the model changes. Model version and date belong in every row of the table."
+  },
+  {
+   "t": "callout",
+   "title": "Minimum standard for a report",
+   "x": "Question set, date, model version, location, number of answers, number of citations, position in the source block – plus the raw evidence as a screenshot. Without those seven items a citation share cannot be checked."
+  },
+  {
+   "t": "h2",
+   "x": "A measurement log you can file"
+  },
+  {
+   "t": "p",
+   "x": "For the evaluation to be checkable four weeks later, every row needs the same columns. One screenshot per answer costs two seconds and later decides whether a change is credible."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Column",
+    "Content",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Question ID",
+     "running number from the question set",
+     "F07"
+    ],
+    [
+     "Date, service, version",
+     "timestamp and model state",
+     "2027-01-08, ChatGPT, search mode"
+    ],
+    [
+     "Citation",
+     "domain in the sources, with position",
+     "yes, position 2"
+    ],
+    [
+     "Mention in text",
+     "brand name without a link",
+     "no"
+    ],
+    [
+     "Evidence",
+     "file name of the screenshot",
+     "chatgpt-f07-20270108.png"
+    ]
+   ],
+   "caption": "Five columns that turn a snapshot into a time series."
+  },
+  {
+   "t": "h2",
+   "x": "How often to measure, and what it costs"
+  },
+  {
+   "t": "p",
+   "x": "The rhythm follows the effort: weekly with the same question set, about 30 minutes for 24 questions in two services. Monthly a comparison against two competitors, about two hours. Quarterly a new baseline once a model has changed. The effort lies not in counting but in disciplining the question set. Anyone who edits questions afterwards loses comparability and with it the only number that says anything."
+  },
+  {
+   "t": "h2",
+   "x": "Where the method hits its limits"
+  },
+  {
+   "t": "p",
+   "x": "A rise in citation share after a change is a correlation, not proof. Proof would need a control group of questions unaffected by the change – with 24 questions that group is too small. On top of that, models are updated without notice, answers differ by country and account, and a German question set surfaces different sources than an English one. Anyone who names these limits in the report will be asked to recalculate less often."
+  },
+  {
+   "t": "h2",
+   "x": "What the numbers do not say"
+  },
+  {
+   "t": "p",
+   "x": "A high citation share does not mean more visitors. It means a model accepts the page as evidence. Whether clicks follow depends on whether the answer feels complete without one – and on whether the page in the source block looks trustworthy enough to be clicked."
+  },
+  {
+   "t": "h2",
+   "x": "Conclusion"
+  },
+  {
+   "t": "p",
+   "x": "AI visibility is measurable, but only with a method that repeats. Anyone who freezes the question set, counts the source blocks and reads the crawler logs knows more after four weeks than after any vendor presentation. How evidence gets into the answers is described in the piece on [trade media and AI visibility](/en/ki-sichtbarkeit-fachmedien/)."
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I check whether ChatGPT uses my site as a source?",
+   "a": "With a fixed question set in search mode: 20 to 30 questions, same location, personalisation off, repeated weekly. Note whether the domain appears in the source chips and at which position."
+  },
+  {
+   "q": "Does Google Search Console show AI visibility?",
+   "a": "Search Console shows how people find content through AI experiences such as AI Overviews and AI Mode. Which sources were cited in an answer cannot be read from it completely – that needs the manual evaluation."
+  },
+  {
+   "q": "How many questions do I need for a reliable share?",
+   "a": "20 to 30 questions with weekly repetition give a rough direction. Once two weeks are compared, more questions or several runs per question are needed, otherwise noise dominates."
+  },
+  {
+   "q": "Why do the results fluctuate so much?",
+   "a": "Because models are updated, answers depend on location and wording, and every answer is a sample. Part of the fluctuation is real change, the rest is chance."
+  },
+  {
+   "q": "What is a good citation share?",
+   "a": "There is no general benchmark. Only the comparison with your own baseline and with competitors in the same question set says anything."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Overview of OpenAI crawlers",
+   "publisher": "OpenAI (documentation)",
+   "url": "https://platform.openai.com/docs/bots",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Optimizing your website for generative AI features on Google Search",
+   "publisher": "Google Search Central (documentation)",
+   "url": "https://developers.google.com/search/docs/appearance/ai-features",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "The /llms.txt file, v2.1",
+   "publisher": "llmstxt.org (Jeremy Howard)",
+   "url": "https://llmstxt.org/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Chapekis, Lieb: Google users are less likely to click on links when an AI summary appears in the results",
+   "publisher": "Pew Research Center, 22 July 2025",
+   "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Revealed: ChatGPT draws more on GB News, Al Jazeera, and Marie Claire than the BBC",
+   "publisher": "Institute for Public Policy Research (IPPR), January 2026",
+   "url": "https://www.ippr.org/media-office/revealed-chatgpt-draws-more-on-gb-news-al-jazeera-and-marie-claire-than-the-bbc-ippr-analysis-shows",
+   "accessed": "2026-12-31"
+  }
+ ]
+}

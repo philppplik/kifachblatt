@@ -1,0 +1,307 @@
+{
+ "slug": "ki-sichtbarkeit-messen",
+ "title": "KI-Sichtbarkeit messen: Zitate in ChatGPT und AI Mode prüfen",
+ "dek": "Zitierquote statt Bauchgefühl: ein Prüfverfahren mit festen Fragen, Crawler-Logs und robots.txt. Was sich belastbar messen lässt und wo die Zahlen täuschen.",
+ "type": "explainer",
+ "section": "praxis",
+ "published": "2026-12-31T15:25:00+01:00",
+ "modified": "2026-12-31T15:25:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "AEO",
+  "KI-Sichtbarkeit",
+  "Messung",
+  "Crawler",
+  "robots.txt"
+ ],
+ "key_takeaways": [
+  "KI-Sichtbarkeit ist nur mit einem eingefrorenen Fragensatz vergleichbar: gleiche Fragen, gleicher Standort, gleiche Woche.",
+  "Vier Kennzahlen reichen: Zitierquote, Anteil der Antworten mit Quellenblock, Position im Quellenblock, Markennennung im Text.",
+  "Crawler-Logs zeigen, ob ein Dienst die Seite überhaupt abruft. Ohne Abruf gibt es kein Zitat.",
+  "Kleine Stichproben täuschen: Bei 24 Fragen reicht das Konfidenzintervall von 15 bis 49 Prozent, wenn sieben Antworten zitieren."
+ ],
+ "hero": {
+  "alt": "Dunkle Grafik mit der Überschrift KI-Sichtbarkeit messen, einem Raster aus 24 Kästchen, von denen sieben violett gefüllt sind, und der Zeile 7 von 24 Antworten zitieren die Domain.",
+  "caption": "24 Fragen, sieben Zitate: Die Zitierquote ist ein Anteil mit Unsicherheit, keine Note. Eigene Grafik.",
+  "ai_generated": false,
+  "credit": "Eigene Grafik (Redaktion)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Wer wissen will, ob die eigene Website in KI-Antworten vorkommt, bekommt von Anbietern meist eine Prozentzahl. Ohne Verfahren ist diese Zahl wertlos, weil niemand weiß, welche Fragen gestellt wurden und wie oft. Das folgende Vorgehen lässt sich an einem halben Tag aufsetzen und danach in einer Stunde pro Woche wiederholen."
+  },
+  {
+   "t": "h2",
+   "x": "Was sich messen lässt – und was nicht"
+  },
+  {
+   "t": "p",
+   "x": "Vier Dinge sind belastbar messbar: ob eine Domain in einer Antwort zitiert wird, wie viele der gestellten Fragen überhaupt einen Quellenblock haben, an welcher Position die eigene Domain steht und ob der Markenname im Text genannt wird. Nicht messbar ist ein Rang im Modell. Es gibt keine feste Trefferliste, sondern eine Stichprobe von Antworten, die sich mit Modellversion, Standort und Tagesform ändert."
+  },
+  {
+   "t": "p",
+   "x": "Dazu kommt die Traffic-Seite. Ein Zitat ist kein Klick: In den Daten des Pew Research Center klickten Nutzer einen Quellenlink in der KI-Zusammenfassung in 1 Prozent der Besuche an, während eine klassische Trefferliste in 15 Prozent der Besuche angeklickt wurde [4]. Wer Zitate als Reichweite verbucht, rechnet sich die Wirkung schön."
+  },
+  {
+   "t": "h2",
+   "x": "Schritt 1: Fragen einfrieren"
+  },
+  {
+   "t": "p",
+   "x": "20 bis 30 Fragen, die ein Kunde wirklich stellen würde, in der Sprache des Zielmarkts. Dazu drei bis fünf Kontrollfragen, bei denen die eigene Domain garantiert nicht auftaucht – sie zeigen, ob die Auswertung überhaupt unterscheidet. Standort und Sprache im Werkzeug fixieren, Personalisierung abschalten, Fragen immer in derselben Reihenfolge und am selben Wochentag stellen."
+  },
+  {
+   "t": "h2",
+   "x": "Schritt 2: Zitate erfassen"
+  },
+  {
+   "t": "p",
+   "x": "Wo die Quellen stehen, unterscheidet sich je Dienst. Gezählt wird nur, was als Link erscheint – nicht, was im Fließtext beiläufig genannt wird."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Dienst",
+    "Wo die Quellen stehen",
+    "Was gezählt wird"
+   ],
+   "rows": [
+    [
+     "ChatGPT (Suchmodus)",
+     "Quellen-Chips unter der Antwort",
+     "Domain in der Chip-Liste und ihre Position"
+    ],
+    [
+     "Perplexity",
+     "Nummerierte Quellenliste",
+     "Domain in der Liste und ihre Position"
+    ],
+    [
+     "Google AI Overviews, AI Mode",
+     "Linkliste unter der Zusammenfassung",
+     "Domain unter den verlinkten Quellen"
+    ],
+    [
+     "Gemini",
+     "Links im Fließtext",
+     "Domain als Link, nicht als bloße Nennung"
+    ]
+   ],
+   "caption": "Vier Dienste, vier Formate: Die Auswertung muss je Dienst anders greifen."
+  },
+  {
+   "t": "h2",
+   "x": "Schritt 3: Crawler prüfen"
+  },
+  {
+   "t": "p",
+   "x": "Ohne Abruf kein Zitat. Im Server-Log zeigt sich, welche Dienste die Seite überhaupt holen. Die wichtigsten Kennungen und was sie steuern:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "User-Agent",
+    "Zweck",
+    "robots.txt-Token"
+   ],
+   "rows": [
+    [
+     "OAI-SearchBot",
+     "Auflistung in den Suchergebnissen von ChatGPT",
+     "OAI-SearchBot"
+    ],
+    [
+     "GPTBot",
+     "Abruf für das Training der Modelle",
+     "GPTBot"
+    ],
+    [
+     "ChatGPT-User",
+     "Abruf, den ein Nutzer auslöst",
+     "ChatGPT-User"
+    ],
+    [
+     "PerplexityBot",
+     "Index für Perplexity",
+     "PerplexityBot"
+    ],
+    [
+     "Googlebot",
+     "Google-Suche einschließlich AI Overviews",
+     "Googlebot"
+    ],
+    [
+     "Google-Extended",
+     "Steuerung der Nutzung für das Gemini-Training",
+     "Google-Extended"
+    ]
+   ],
+   "caption": "Crawler-Kennungen, Stand Dezember 2026, nach Angaben der Anbieter [1]."
+  },
+  {
+   "t": "p",
+   "x": "Die OpenAI-Einstellungen sind unabhängig: Wer OAI-SearchBot erlaubt und GPTBot sperrt, erscheint in der Suche, ohne Trainingsdaten zu liefern. OpenAI nennt rund 24 Stunden, bis eine Änderung an der robots.txt greift [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Schritt 4: robots.txt und llms.txt"
+  },
+  {
+   "t": "p",
+   "x": "Die robots.txt entscheidet über Sichtbarkeit, die llms.txt höchstens über Bequemlichkeit. Google schreibt ausdrücklich, dass die eigene Suche llms.txt ignoriert; für Agenten und Dokumentationsdienste ist die Datei dagegen ein Wegweiser, und Chrome prüft sie in den Lighthouse-Audits [2][3]. Wer sie anlegt, speist sie aus demselben Inhalt wie die Seiten selbst – eine veraltete Datei ist schlechter als keine."
+  },
+  {
+   "t": "h2",
+   "x": "Schritt 5: Auswerten ohne Selbstbetrug"
+  },
+  {
+   "t": "p",
+   "x": "Die Zitierquote ist der Anteil der Antworten mit Link auf die eigene Domain an allen gestellten Fragen. Bei 24 Fragen und sieben Treffern liegt sie bei 29 Prozent, das 95-Prozent-Intervall reicht aber von etwa 15 bis 49 Prozent. Für Vergleiche zwischen zwei Wochen braucht es deshalb mehr Fragen oder mehrere Durchläufe pro Frage. Ein Unterschied von zwei Treffern ist Rauschen."
+  },
+  {
+   "t": "p",
+   "x": "Sinnvoll ist ein fester Rhythmus: wöchentlich derselbe Fragensatz, monatlich ein Vergleich gegen zwei Wettbewerber, quartalsweise eine neue Baseline, wenn sich das Modell ändert. Modellversion und Datum gehören in jede Zeile der Tabelle."
+  },
+  {
+   "t": "callout",
+   "title": "Mindeststandard für ein Reporting",
+   "x": "Fragensatz, Datum, Modellversion, Standort, Anzahl der Antworten, Anzahl der Zitate, Position im Quellenblock – und die Rohbelege als Screenshot. Ohne diese sieben Angaben ist eine Zitierquote nicht überprüfbar."
+  },
+  {
+   "t": "h2",
+   "x": "Ein Messprotokoll, das man ablegen kann"
+  },
+  {
+   "t": "p",
+   "x": "Damit die Auswertung nach vier Wochen noch überprüfbar ist, braucht jede Zeile dieselben Spalten. Ein Screenshot pro Antwort kostet zwei Sekunden und entscheidet später darüber, ob eine Veränderung glaubwürdig ist."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Spalte",
+    "Inhalt",
+    "Beispiel"
+   ],
+   "rows": [
+    [
+     "Frage-ID",
+     "fortlaufende Nummer aus dem Fragensatz",
+     "F07"
+    ],
+    [
+     "Datum, Dienst, Version",
+     "Zeitpunkt und Modellstand",
+     "2027-01-08, ChatGPT, Suchmodus"
+    ],
+    [
+     "Zitat",
+     "Domain in den Quellen, mit Position",
+     "ja, Position 2"
+    ],
+    [
+     "Nennung im Text",
+     "Markenname ohne Link",
+     "nein"
+    ],
+    [
+     "Beleg",
+     "Dateiname des Screenshots",
+     "chatgpt-f07-20270108.png"
+    ]
+   ],
+   "caption": "Fünf Spalten, die aus einer Momentaufnahme eine Zeitreihe machen."
+  },
+  {
+   "t": "h2",
+   "x": "Wie oft messen, was es kostet"
+  },
+  {
+   "t": "p",
+   "x": "Der Rhythmus folgt dem Aufwand: wöchentlich derselbe Fragensatz, rund 30 Minuten für 24 Fragen in zwei Diensten. Monatlich ein Vergleich gegen zwei Wettbewerber, rund zwei Stunden. Quartalsweise eine neue Baseline, wenn ein Modell gewechselt hat. Der Aufwand liegt nicht im Zählen, sondern im Disziplinieren des Fragensatzes. Wer Fragen nachträglich ändert, verliert die Vergleichbarkeit und damit die einzige Zahl, die etwas aussagt."
+  },
+  {
+   "t": "h2",
+   "x": "Wo das Verfahren an Grenzen stößt"
+  },
+  {
+   "t": "p",
+   "x": "Ein Anstieg der Zitierquote nach einer Maßnahme ist ein Zusammenhang, kein Beweis. Für einen Beweis bräuchte es eine Kontrollgruppe aus Fragen, die von der Maßnahme nicht betroffen sind – bei 24 Fragen ist das zu klein. Dazu kommt, dass Modelle ohne Ankündigung aktualisiert werden, dass Antworten je nach Land und Konto abweichen und dass ein deutschsprachiger Fragensatz andere Quellen zutage fördert als ein englischer. Wer diese Grenzen im Bericht nennt, wird seltener nachrechnen müssen."
+  },
+  {
+   "t": "h2",
+   "x": "Was die Zahlen nicht sagen"
+  },
+  {
+   "t": "p",
+   "x": "Eine hohe Zitierquote bedeutet nicht mehr Besucher. Sie bedeutet, dass ein Modell die Seite als Beleg akzeptiert. Ob daraus Klicks werden, hängt daran, ob die Antwort ohne Klick vollständig wirkt – und ob die Seite im Quellenblock vertrauenswürdig genug erscheint, um angeklickt zu werden."
+  },
+  {
+   "t": "h2",
+   "x": "Fazit"
+  },
+  {
+   "t": "p",
+   "x": "KI-Sichtbarkeit ist messbar, aber nur mit einem Verfahren, das sich wiederholen lässt. Wer den Fragensatz einfriert, die Quellenblöcke zählt und die Crawler-Logs liest, weiß nach vier Wochen mehr als nach jeder Anbieter-Präsentation. Wie Belege in die Antworten kommen, steht im Beitrag zu [Fachmedien und KI-Sichtbarkeit](/ki-sichtbarkeit-fachmedien)."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie prüfe ich, ob ChatGPT meine Website als Quelle nutzt?",
+   "a": "Mit einem festen Fragensatz im Suchmodus: 20 bis 30 Fragen, gleicher Standort, Personalisierung aus, wöchentlich wiederholt. Notiert wird, ob die Domain in den Quellen-Chips erscheint und an welcher Position."
+  },
+  {
+   "q": "Zeigt die Google Search Console die KI-Sichtbarkeit?",
+   "a": "Die Search Console zeigt, wie Nutzer Inhalte über KI-Erfahrungen wie AI Overviews und AI Mode finden. Welche Quellen in einer Antwort zitiert wurden, lässt sich daraus nicht vollständig ablesen – dafür braucht es die manuelle Auswertung."
+  },
+  {
+   "q": "Wie viele Fragen brauche ich für eine belastbare Quote?",
+   "a": "Für eine grobe Richtung reichen 20 bis 30 Fragen mit wöchentlicher Wiederholung. Sobald zwei Wochen verglichen werden sollen, braucht es mehr Fragen oder mehrere Durchläufe pro Frage, sonst überwiegt das Rauschen."
+  },
+  {
+   "q": "Warum schwanken die Ergebnisse so stark?",
+   "a": "Weil Modelle aktualisiert werden, Antworten vom Standort und von der Formulierung abhängen und jede Antwort eine Stichprobe ist. Ein Teil der Schwankung ist echte Veränderung, der Rest ist Zufall."
+  },
+  {
+   "q": "Was ist eine gute Zitierquote?",
+   "a": "Es gibt keinen allgemeinen Benchmark. Aussagekräftig ist nur der Vergleich mit der eigenen Baseline und mit Wettbewerbern im selben Fragensatz."
+  }
+ ],
+ "related": [
+  "ki-sichtbarkeit-fachmedien",
+  "seo-aeo-ki-zeitalter",
+  "quellen-pruefen-zitieren"
+ ],
+ "sources": [
+  {
+   "title": "Overview of OpenAI crawlers",
+   "publisher": "OpenAI (Dokumentation)",
+   "url": "https://platform.openai.com/docs/bots",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Optimizing your website for generative AI features on Google Search",
+   "publisher": "Google Search Central (Dokumentation)",
+   "url": "https://developers.google.com/search/docs/appearance/ai-features",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "The /llms.txt file, v2.1",
+   "publisher": "llmstxt.org (Jeremy Howard)",
+   "url": "https://llmstxt.org/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Chapekis, Lieb: Google users are less likely to click on links when an AI summary appears in the results",
+   "publisher": "Pew Research Center, 22. Juli 2025",
+   "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Revealed: ChatGPT draws more on GB News, Al Jazeera, and Marie Claire than the BBC",
+   "publisher": "Institute for Public Policy Research (IPPR), Januar 2026",
+   "url": "https://www.ippr.org/media-office/revealed-chatgpt-draws-more-on-gb-news-al-jazeera-and-marie-claire-than-the-bbc-ippr-analysis-shows",
+   "accessed": "2026-12-31"
+  }
+ ]
+}

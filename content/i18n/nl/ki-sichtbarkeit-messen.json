@@ -1,0 +1,289 @@
+{
+ "title": "AI-zichtbaarheid meten: citaties in ChatGPT en AI Mode",
+ "dek": "Citeerquote in plaats van onderbuikgevoel: een methode met vaste vragen, crawlerlogs en robots.txt. Wat betrouwbaar meetbaar is en waar cijfers misleiden.",
+ "kicker": "Praktijk",
+ "published": "2026-12-31T15:25:00+01:00",
+ "hero": {
+  "alt": "Donkere grafiek met de titel AI-zichtbaarheid meten, een raster van 24 vakjes waarvan zeven violet zijn gevuld en de regel 7 van 24 antwoorden noemen het domein.",
+  "caption": "24 vragen, zeven citaties: de citeerquote is een aandeel met onzekerheid, geen cijfer. Eigen grafiek."
+ },
+ "key_takeaways": [
+  "AI-zichtbaarheid is alleen vergelijkbaar met een bevroren vragenset: dezelfde vragen, dezelfde locatie, dezelfde week.",
+  "Vier kengetallen volstaan: citeerquote, aandeel antwoorden met bronblok, positie in het bronblok en merkvermelding in de tekst.",
+  "Crawlerlogs laten zien of een dienst de pagina überhaupt ophaalt. Zonder ophaalactie geen citaat.",
+  "Kleine steekproeven misleiden: bij 24 vragen betekenen zeven citaties een betrouwbaarheidsinterval van 15 tot 49 procent."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Wie wil weten of de eigen site in AI-antwoorden voorkomt, krijgt van aanbieders meestal een percentage. Zonder methode is dat cijfer waardeloos, want niemand weet welke vragen zijn gesteld en hoe vaak. De onderstaande aanpak is in een halve dag op te zetten en daarna in een uur per week te herhalen."
+  },
+  {
+   "t": "h2",
+   "x": "Wat meetbaar is en wat niet"
+  },
+  {
+   "t": "p",
+   "x": "Vier dingen zijn betrouwbaar meetbaar: of een domein in een antwoord wordt geciteerd, hoeveel van de gestelde vragen überhaupt een bronblok opleveren, op welke positie het eigen domein staat en of de merknaam in de tekst voorkomt. Een rang binnen het model is niet meetbaar. Er is geen vaste resultatenlijst, maar een steekproef van antwoorden die met modelversie, locatie en dag verschuift."
+  },
+  {
+   "t": "p",
+   "x": "Verkeer is een apart verhaal. Een citaat is geen klik: in de gegevens van Pew Research Center klikten gebruikers in 1 procent van de bezoeken een bronlink in de AI-samenvatting aan, terwijl een klassieke resultatenlijst in 15 procent van de bezoeken werd aangeklikt [4]. Wie citaten als bereik boekt, maakt de cijfers mooier dan ze zijn."
+  },
+  {
+   "t": "h2",
+   "x": "Stap 1: vragen bevriezen"
+  },
+  {
+   "t": "p",
+   "x": "20 tot 30 vragen die een klant echt zou stellen, in de taal van de doelmarkt. Plus drie tot vijf controlevragen waarbij het eigen domein gegarandeerd niet voorkomt – ze laten zien of de meting überhaupt onderscheidt. Locatie en taal in de tool vastzetten, personalisatie uitzetten en altijd in dezelfde volgorde op dezelfde weekdag vragen."
+  },
+  {
+   "t": "h2",
+   "x": "Stap 2: citaties vastleggen"
+  },
+  {
+   "t": "p",
+   "x": "Waar de bronnen staan, verschilt per dienst. Alleen wat als link verschijnt telt – niet een terloopse vermelding in de lopende tekst."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Dienst",
+    "Waar de bronnen staan",
+    "Wat wordt geteld"
+   ],
+   "rows": [
+    [
+     "ChatGPT (zoekmodus)",
+     "Bronchips onder het antwoord",
+     "Domein in de chiplijst en de positie"
+    ],
+    [
+     "Perplexity",
+     "Genummerde bronnenlijst",
+     "Domein in de lijst en de positie"
+    ],
+    [
+     "Google AI Overviews, AI Mode",
+     "Linklijst onder de samenvatting",
+     "Domein bij de gelinkte bronnen"
+    ],
+    [
+     "Gemini",
+     "Links in de lopende tekst",
+     "Domein als link, niet als kale vermelding"
+    ]
+   ],
+   "caption": "Vier diensten, vier formaten: de meting moet per dienst anders aangrijpen."
+  },
+  {
+   "t": "h2",
+   "x": "Stap 3: crawlers controleren"
+  },
+  {
+   "t": "p",
+   "x": "Zonder ophaalactie geen citaat. Het serverlog laat zien welke diensten de pagina überhaupt ophalen. De belangrijkste identificaties en wat ze sturen:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "User agent",
+    "Doel",
+    "robots.txt-token"
+   ],
+   "rows": [
+    [
+     "OAI-SearchBot",
+     "Vermelding in de zoekresultaten van ChatGPT",
+     "OAI-SearchBot"
+    ],
+    [
+     "GPTBot",
+     "Ophalen voor training van de modellen",
+     "GPTBot"
+    ],
+    [
+     "ChatGPT-User",
+     "Ophalen dat een gebruiker activeert",
+     "ChatGPT-User"
+    ],
+    [
+     "PerplexityBot",
+     "Index voor Perplexity",
+     "PerplexityBot"
+    ],
+    [
+     "Googlebot",
+     "Google Zoeken inclusief AI Overviews",
+     "Googlebot"
+    ],
+    [
+     "Google-Extended",
+     "Sturing van gebruik voor Gemini-training",
+     "Google-Extended"
+    ]
+   ],
+   "caption": "Crawler-identificaties per december 2026, volgens de documentatie van de aanbieders [1]."
+  },
+  {
+   "t": "p",
+   "x": "De instellingen van OpenAI zijn onafhankelijk: OAI-SearchBot toestaan en GPTBot blokkeren houdt de site in de zoekfunctie zonder trainingsdata te leveren. OpenAI noemt ongeveer 24 uur voordat een wijziging in robots.txt werkt [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Stap 4: robots.txt en llms.txt"
+  },
+  {
+   "t": "p",
+   "x": "robots.txt bepaalt de zichtbaarheid, llms.txt hooguit het gemak. Google stelt uitdrukkelijk dat de eigen zoekfunctie llms.txt negeert; voor agenten en documentatiediensten is het bestand een wegwijzer, en Chrome controleert het in de Lighthouse-audits [2][3]. Wie het aanmaakt, put het uit dezelfde inhoud als de pagina's zelf – een verouderd bestand is slechter dan geen."
+  },
+  {
+   "t": "h2",
+   "x": "Stap 5: evalueren zonder jezelf voor de gek te houden"
+  },
+  {
+   "t": "p",
+   "x": "De citeerquote is het aantal antwoorden met een link naar het eigen domein gedeeld door alle gestelde vragen. Bij 24 vragen en zeven treffers is dat 29 procent, maar het 95-procent-interval loopt van ongeveer 15 tot 49 procent. Voor een vergelijking tussen twee weken zijn dus meer vragen of meerdere rondes per vraag nodig. Een verschil van twee treffers is ruis."
+  },
+  {
+   "t": "p",
+   "x": "Een vast ritme helpt: wekelijks dezelfde vragenset, maandelijks een vergelijking met twee concurrenten, per kwartaal een nieuwe nulmeting wanneer het model verandert. Modelversie en datum horen in elke rij van de tabel."
+  },
+  {
+   "t": "callout",
+   "title": "Minimale standaard voor een rapport",
+   "x": "Vragenset, datum, modelversie, locatie, aantal antwoorden, aantal citaties, positie in het bronblok – en het ruwe bewijs als screenshot. Zonder die zeven gegevens is een citeerquote niet controleerbaar."
+  },
+  {
+   "t": "h2",
+   "x": "Een meetlog dat je kunt archiveren"
+  },
+  {
+   "t": "p",
+   "x": "Wil de meting vier weken later nog controleerbaar zijn, dan heeft elke rij dezelfde kolommen nodig. Een screenshot per antwoord kost twee seconden en beslist later of een verandering geloofwaardig is."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Kolom",
+    "Inhoud",
+    "Voorbeeld"
+   ],
+   "rows": [
+    [
+     "Vraag-ID",
+     "doorlopend nummer uit de vragenset",
+     "F07"
+    ],
+    [
+     "Datum, dienst, versie",
+     "moment en modelstand",
+     "2027-01-08, ChatGPT, zoekmodus"
+    ],
+    [
+     "Citaat",
+     "domein in de bronnen, met positie",
+     "ja, positie 2"
+    ],
+    [
+     "Vermelding in tekst",
+     "merknaam zonder link",
+     "nee"
+    ],
+    [
+     "Bewijs",
+     "bestandsnaam van de screenshot",
+     "chatgpt-f07-20270108.png"
+    ]
+   ],
+   "caption": "Vijf kolommen die van een momentopname een tijdreeks maken."
+  },
+  {
+   "t": "h2",
+   "x": "Hoe vaak meten en wat het kost"
+  },
+  {
+   "t": "p",
+   "x": "Het ritme volgt de inspanning: wekelijks dezelfde vragenset, ongeveer 30 minuten voor 24 vragen in twee diensten. Maandelijks een vergelijking met twee concurrenten, ongeveer twee uur. Per kwartaal een nieuwe nulmeting als een model is gewisseld. De inspanning zit niet in het tellen maar in het disciplineren van de vragenset. Wie vragen achteraf aanpast, verliest de vergelijkbaarheid en daarmee het enige cijfer dat iets zegt."
+  },
+  {
+   "t": "h2",
+   "x": "Waar de methode tegen grenzen loopt"
+  },
+  {
+   "t": "p",
+   "x": "Een stijging van de citeerquote na een maatregel is een samenhang, geen bewijs. Voor bewijs zou een controlegroep van vragen nodig zijn die de maatregel niet raakt – bij 24 vragen is die te klein. Daar komt bij dat modellen zonder aankondiging worden bijgewerkt, dat antwoorden per land en account verschillen en dat een Duitse vragenset andere bronnen oplevert dan een Engelse. Wie deze grenzen in het rapport noemt, hoeft minder vaak na te rekenen."
+  },
+  {
+   "t": "h2",
+   "x": "Wat de cijfers niet zeggen"
+  },
+  {
+   "t": "p",
+   "x": "Een hoge citeerquote betekent niet meer bezoekers. Ze betekent dat een model de pagina als bewijs accepteert. Of er klikken volgen, hangt ervan af of het antwoord zonder klik volledig lijkt en of de pagina in het bronblok betrouwbaar genoeg oogt om aan te klikken."
+  },
+  {
+   "t": "h2",
+   "x": "Conclusie"
+  },
+  {
+   "t": "p",
+   "x": "AI-zichtbaarheid is meetbaar, maar alleen met een methode die zich laat herhalen. Wie de vragenset bevriest, de bronblokken telt en de crawlerlogs leest, weet na vier weken meer dan na elke presentatie van een aanbieder. Hoe bewijs in de antwoorden komt, staat in het artikel over [vakmedia en AI-zichtbaarheid](/nl/ki-sichtbarkeit-fachmedien/)."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hoe controleer ik of ChatGPT mijn site als bron gebruikt?",
+   "a": "Met een vaste vragenset in de zoekmodus: 20 tot 30 vragen, dezelfde locatie, personalisatie uit, wekelijks herhaald. Noteer of het domein in de bronchips verschijnt en op welke positie."
+  },
+  {
+   "q": "Toont Google Search Console de AI-zichtbaarheid?",
+   "a": "Search Console toont hoe mensen inhoud vinden via AI-ervaringen zoals AI Overviews en AI Mode. Welke bronnen in een antwoord zijn geciteerd, is daar niet volledig uit af te lezen – daarvoor is de handmatige meting nodig."
+  },
+  {
+   "q": "Hoeveel vragen heb ik nodig voor een betrouwbare quote?",
+   "a": "20 tot 30 vragen met wekelijkse herhaling geven een ruwe richting. Zodra twee weken worden vergeleken, zijn meer vragen of meerdere rondes per vraag nodig, anders overheerst ruis."
+  },
+  {
+   "q": "Waarom schommelen de resultaten zo sterk?",
+   "a": "Omdat modellen worden bijgewerkt, antwoorden van locatie en formulering afhangen en elk antwoord een steekproef is. Een deel van de schommeling is echte verandering, de rest is toeval."
+  },
+  {
+   "q": "Wat is een goede citeerquote?",
+   "a": "Er is geen algemene benchmark. Alleen de vergelijking met de eigen nulmeting en met concurrenten in dezelfde vragenset zegt iets."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Overview of OpenAI crawlers",
+   "publisher": "OpenAI (documentatie)",
+   "url": "https://platform.openai.com/docs/bots",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Optimizing your website for generative AI features on Google Search",
+   "publisher": "Google Search Central (documentatie)",
+   "url": "https://developers.google.com/search/docs/appearance/ai-features",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "The /llms.txt file, v2.1",
+   "publisher": "llmstxt.org (Jeremy Howard)",
+   "url": "https://llmstxt.org/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Chapekis, Lieb: Google users are less likely to click on links when an AI summary appears in the results",
+   "publisher": "Pew Research Center, 22 juli 2025",
+   "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Revealed: ChatGPT draws more on GB News, Al Jazeera, and Marie Claire than the BBC",
+   "publisher": "Institute for Public Policy Research (IPPR), januari 2026",
+   "url": "https://www.ippr.org/media-office/revealed-chatgpt-draws-more-on-gb-news-al-jazeera-and-marie-claire-than-the-bbc-ippr-analysis-shows",
+   "accessed": "2026-12-31"
+  }
+ ]
+}
