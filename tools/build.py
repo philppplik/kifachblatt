@@ -716,3 +716,13 @@ if __name__ == '__main__':
         i18n.main()
     except Exception as _e:
         print('i18n skipped:', _e)
+
+# Uebersichten fuer Modell-Suchanfragen (/neue-ki-modelle, /lokale-ki-modelle).
+# Zuletzt, damit Sitemap, Suchindex und llms.txt nicht von spaeteren Passes ueberschrieben werden.
+# Fail-soft: ein Problem hier darf den Tagesbuild nicht anhalten.
+if __name__ == '__main__':
+    try:
+        import model_hubs
+        model_hubs.main()
+    except Exception as _e:
+        print('model hubs skipped:', _e)
