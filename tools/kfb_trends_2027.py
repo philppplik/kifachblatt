@@ -18,8 +18,52 @@ HUB = 'ki-trends-2027'
 SHELL = 'was-macht-eine-ki-agentur.html'      # Spender fuer Kopf, Navigation und Fuss
 HUBREF = 'ki-agenturen.html'                  # Spender fuer das Karten-CSS
 
+# Cluster-Navigation fuer den Ueberblick: (Titel, Kurzbeschreibung, Slugs in Reihenfolge).
+# Seiten, die hier nicht auftauchen, landen automatisch unter "Weitere Seiten in diesem Schwerpunkt".
+CLUSTERS = [
+    ('Einordnung und Prognosen', 'Die Kurzfassung in Fragen, der Blick auf das AI-2027-Szenario und die Prognosen im Vergleich.',
+     ['was-passiert-2027-mit-ki', 'ai-2027-szenario', 'ki-prognosen-2027']),
+    ('Markt und Zahlen', 'Was 2027 ausgegeben wird, woher die Zahlen kommen und wie sie sich prüfen lassen.',
+     ['ki-markt-2027', 'gartner-ki-trends-2027', 'ki-zahlen-2027', 'ki-investitionen-2027',
+      'ki-adoption-2027', 'ki-branchen-2027', 'ki-wettbewerb-2027']),
+    ('Kosten und Nutzen', 'Was KI im Betrieb kostet und was sie einbringt.',
+     ['ki-roi-2027', 'ki-budget-2027']),
+    ('Technik und Modelle', 'Modelle, Agenten, offene Gewichte und die Daten darunter.',
+     ['ki-modelle-2027', 'ki-agenten-2027', 'ki-agenten-technik-2027', 'small-language-models-2027',
+      'open-weight-modelle-2027', 'ki-weltmodelle-2027', 'ki-datenqualitaet-2027']),
+    ('Forschung, Robotik und Hardware', 'Was die Labore bauen, was davon messbar ist und wo die Rechenleistung herkommt.',
+     ['ki-forschung-2027', 'ki-benchmarks-2027', 'ki-robotik-2027', 'ki-chips-2027', 'ki-rechenzentren-2027']),
+    ('Steuerung, Recht und Sicherheit', 'Regeln, Fristen, Richtlinien und der Umgang mit Angriffen.',
+     ['ki-governance-2027', 'ki-richtlinie-vorlage', 'eu-ai-act-2027-fahrplan', 'ki-datenschutz-2027',
+      'deepfakes-2027', 'ki-urheberrecht-2027', 'ki-sicherheit-2027', 'ki-betriebsrat-2027',
+      'ki-souveraenitaet-2027']),
+    ('Arbeit, Bildung und Branchen', 'Was auf Beschäftigte, Auszubildende und kleine Betriebe zukommt.',
+     ['ki-arbeitsmarkt-2027', 'ki-ausbildung-2027', 'ki-kompetenz-2027', 'ki-schule-pruefungen-2027',
+      'ki-im-handwerk-2027', 'ki-kleinunternehmen-2027', 'ki-foerderung-2027']),
+]
+
+CLUSTER_CSS = ('<style>.cluster{margin:30px 0 0}'
+               '.cluster>h3{font:650 20px/1.3 var(--serif);letter-spacing:-.01em;margin:28px 0 6px}'
+               '.cluster>p.cluster-dek{color:var(--mute);font-size:14px;margin:0;max-width:62ch}'
+               '.cluster .pillar-grid{margin-top:14px}.cluster-intro{max-width:70ch}</style>')
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from trends_2027_content import PAGES  # noqa: E402
+
+# Erweiterungsmodule trends_2027_content_*.py einsammeln (Parallel-Pakete, je ein Modul pro Strang).
+# Jedes Modul exportiert PAGES; doppelte Slugs werden ignoriert.
+import importlib as _importlib  # noqa: E402
+_seen = {_p['slug'] for _p in PAGES}
+for _f in sorted(pathlib.Path(__file__).resolve().parent.glob('trends_2027_content_*.py')):
+    try:
+        _m = _importlib.import_module(_f.stem)
+    except Exception as _e:  # noqa: BLE001
+        print('WARNUNG: %s nicht ladbar: %s' % (_f.name, _e))
+        continue
+    for _p in getattr(_m, 'PAGES', []):
+        if _p['slug'] not in _seen:
+            _seen.add(_p['slug'])
+            PAGES.append(_p)
 
 
 def _read(name):
@@ -79,6 +123,12 @@ def head(page):
                              'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}} for f in page['faq']]},
         ],
     }
+    if page.get('hub_grid'):
+        ld['@graph'].append({'@type': 'ItemList', '@id': url + '#schwerpunkt',
+                             'name': 'Schwerpunkt KI 2027',
+                             'itemListElement': [{'@type': 'ListItem', 'position': i + 1,
+                                                  'url': '%s/%s' % (BASE, x['slug']), 'name': x['title']}
+                                                 for i, x in enumerate([y for y in PAGES if y['slug'] != HUB])]})
     ldjson = json.dumps(ld, ensure_ascii=False, separators=(', ', ': '))
     return (
         '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -130,10 +180,37 @@ def grid(slugs, pages_by_slug):
     return '<ul class="pillar-grid">%s</ul>' % ''.join(items)
 
 
+def cluster_grid(pages_by_slug):
+    """Karten-Grid des Ueberblicks, nach Clustern gruppiert. Unbekannte Slugs werden uebersprungen."""
+    out, seen = [], set()
+    for label, dek, slugs in CLUSTERS:
+        present = [x for x in slugs if x in pages_by_slug]
+        if not present:
+            continue
+        seen.update(present)
+        out.append('<div class="cluster"><h3>%s</h3><p class="cluster-dek">%s</p>%s</div>'
+                   % (esc(label), esc(dek), grid(present, pages_by_slug)))
+    rest = [x['slug'] for x in PAGES if x['slug'] not in seen and x['slug'] != HUB]
+    if rest:
+        out.append('<div class="cluster"><h3>Weitere Seiten in diesem Schwerpunkt</h3>%s</div>'
+                   % grid(rest, pages_by_slug))
+    return ''.join(out)
+
+
+def resolve_links(html, slugs):
+    """[[slug|Text]] wird zum Link, wenn die Seite existiert, sonst nur zum Text. Keine toten Links."""
+    def rep(m):
+        slug, text = m.group(1), m.group(2)
+        return ('<a href="/%s">%s</a>' % (slug, text)) if slug in slugs else text
+    return re.sub(r'\[\[([a-z0-9\-]+)\|([^\]]+)\]\]', rep, html)
+
+
 def page_html(page, pages_by_slug, sh):
     header, footer, breaker_css, breaker, pillar_css = sh
     page = dict(page)
     page['_pillar_css'] = pillar_css
+    if page.get('hub_grid'):
+        page['_pillar_css'] = pillar_css + CLUSTER_CSS
     page['_breaker_css'] = breaker_css
     slug = page['slug']
     body = []
@@ -144,7 +221,11 @@ def page_html(page, pages_by_slug, sh):
                 % ''.join('<li>%s</li>' % x for x in page['tldr']))
     if page.get('hub_grid'):
         body.append('<h2 id="schwerpunkt">Alle Seiten in diesem Schwerpunkt</h2>')
-        body.append(grid([p['slug'] for p in PAGES], pages_by_slug))
+        body.append('<p class="cluster-intro">Die %d Seiten dieses Schwerpunkts sind nach Thema sortiert. '
+                    'Wer wenig Zeit hat, liest zuerst diesen Überblick und danach die Frage-Antwort-Seite '
+                    '<a href="/was-passiert-2027-mit-ki">Was passiert 2027 mit KI?</a>.</p>'
+                    % max(len(PAGES) - 1, 0))
+        body.append(cluster_grid(pages_by_slug))
     for s in page['sections']:
         body.append('<h2 id="%s">%s</h2>%s' % (s['id'], s['h2'], s['html']))
     body.append('<h2 id="faq">Häufige Fragen</h2>')
@@ -171,7 +252,7 @@ def page_html(page, pages_by_slug, sh):
         '<div class="art"><aside class="toc" aria-label="Inhalt"><b>Inhalt</b>%s<div data-ad-slot="skyscraper"></div></aside>'
         '<div class="body" itemprop="articleBody">\n%s\n</div></div></article><div data-ad-slot="bottom"></div></div></main>'
     ) % (crumbs, page['kicker'], page['title'], page['dek'], BASE, ISO, DT, page['minutes'], slug,
-         esc(page['hero_alt']), page['hero_caption'], toc(page), '\n'.join(body))
+         esc(page['hero_alt']), page['hero_caption'], toc(page), resolve_links('\n'.join(body), set(pages_by_slug)))
     return head(page) + '<body>' + header + main + footer
 
 

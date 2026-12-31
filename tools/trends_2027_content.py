@@ -12,74 +12,6 @@ def c(*n):
 PAGES = []
 
 PAGES.append({
- 'slug': 'ki-trends-2027',
- 'title': 'KI-Trends 2027: Was sich für Unternehmen wirklich ändert',
- 'kicker': 'Überblick · KI 2027',
- 'section': 'Überblick',
- 'dek': 'Was 2027 tatsächlich anders wird: 40,3 Milliarden Euro KI-Ausgaben, Agenten unter Aufsicht, neue Hochrisiko-Fristen und Datenqualität als Engstelle.',
- 'keywords': 'KI-Trends 2027, KI 2027, künstliche Intelligenz 2027, KI-Prognose 2027, KI-Ausgaben 2027, KI Unternehmen 2027',
- 'minutes': 9,
- 'hero_alt': 'Symbolbild: fünf Pfeile laufen auf ein Jahresziel zu, einer davon ist unterbrochen.',
- 'hero_caption': 'Eigene Grafik (Redaktion). Fünf Verschiebungen tragen die KI-Agenda 2027, eine davon bricht ab.',
- 'answer': '<p>2027 soll das Jahr werden, in dem aus Pilotprojekten Betrieb wird. Bitkom und IDC erwarten 40,3 Milliarden Euro KI-Ausgaben in Deutschland, 40 Prozent mehr als 2026 ' + c(1) + '. Gleichzeitig sagen 57 Prozent der Unternehmen, sie setzten KI ein, aber nur drei Prozent schöpfen das Potenzial nach eigener Einschätzung stark aus ' + c(2) + '. Die technische Agenda bestimmen 2027 deshalb weniger neue Modelle als Kontrolle: Agenten-Identitäten, Kontextplattformen, Datenqualität und Souveränität ' + c(3, 4) + '.</p>',
- 'tldr': [
-  'Geld ist vorhanden: 40,3 Milliarden Euro KI-Ausgaben 2027 nach 28,7 Milliarden 2026. Generative KI macht 2026 bereits 40 Prozent der Ausgaben aus ' + c(1) + '.',
-  'Die Agenda verschiebt sich von der Einführung zur Kontrolle. Gartner setzt für 2027 Agenten-Identität, Kontextplattformen und SovereignTech auf die Liste ' + c(3) + '.',
-  'Agenten bleiben das riskanteste Feld: Über 40 Prozent der Projekte werden laut Gartner bis Ende 2027 abgebrochen ' + c(5) + '.',
-  'Datenqualität steht bei 1.019 befragten Data- und KI-Fachleuten auf Platz 1, vor jeder KI-Technologie ' + c(4) + '.',
- ],
- 'sections': [
-  {'id': 'lage', 'h2': 'Die Lage zum Jahreswechsel: viel Geld, wenig Wirkung', 'html':
-   '<p>Die deutschen KI-Ausgaben wachsen schneller als der Markt für Bürosoftware je gewachsen ist. 2026 erreichten sie nach Bitkom-Berechnung 28,7 Milliarden Euro, ein Plus von 48 Prozent gegenüber 19,4 Milliarden im Vorjahr. Für 2027 nennt der Verband 40,3 Milliarden Euro, wieder rund 40 Prozent mehr ' + c(1, 2) + '. Das ist die eine Hälfte der Wahrheit.</p>'
-   '<p>Die andere Hälfte steht in derselben Erhebung: 57 Prozent der Unternehmen nutzen inzwischen KI, aber nur drei Prozent sagen, sie schöpfen das Potenzial eher stark aus. Kein einziges Unternehmen gibt an, es vollständig zu tun ' + c(2) + '. Ausgaben sind kein Nutzen. Wer 2027 Budget verteidigen muss, wird genau an dieser Stelle gefragt.</p>'
-   '<p>Für die Planung heißt das: Die Investitionsbereitschaft ist da, die Geduld nicht mehr unbegrenzt. Wo 2025 noch ein Pilotprojekt als Erfolg galt, zählt 2027 die Zahl der Vorgänge, die ohne Eingriff eines Menschen durchlaufen, und der Anteil, der nachgearbeitet werden muss.</p>'},
-  {'id': 'fuenf', 'h2': 'Fünf Verschiebungen, die 2027 tragen', 'html':
-   '<div class="table-scroll"><table class="data"><caption>Was sich 2027 verschiebt und woran man es erkennt (eigene Zusammenstellung nach Gartner und BARC)</caption>'
-   '<thead><tr><th scope="col">Verschiebung</th><th scope="col">Woran du sie erkennst</th><th scope="col">Was sie für dich bedeutet</th></tr></thead><tbody>'
-   '<tr><td class="nw">Von Modellen zu Kontext</td><td>Kontextplattformen, semantische Schichten, Data Contracts</td><td>Der Hebel liegt in deinen Daten, nicht im nächsten Modell ' + c(3) + '</td></tr>'
-   '<tr><td class="nw">Von Agenten zu Agenten-Identität</td><td>Eigene Konten, Rechte und Protokolle für Agenten</td><td>Ohne Identität kein Zugriff auf produktive Systeme ' + c(3) + '</td></tr>'
-   '<tr><td class="nw">Von Werkzeugen zu Souveränität</td><td>Datenresidenz, europäische Anbieter, Ausstiegsszenarien</td><td>Beschaffung wird politischer, nicht nur technischer ' + c(3, 4) + '</td></tr>'
-   '<tr><td class="nw">Von Text zu Zahlen und Sprache</td><td>Quantitative Modelle, Sprachmodelle mit Reasoning</td><td>Prognose und Telefonie werden die nächsten Felder ' + c(3) + '</td></tr>'
-   '<tr><td class="nw">Von Grundlagen zu Grundlagen</td><td>Datenqualität bleibt Priorität Nummer eins</td><td>Wer 2026 Daten aufgeräumt hat, ist 2027 schneller ' + c(4) + '</td></tr>'
-   '</tbody></table></div>'
-   '<p>Gartner sortiert seine zehn strategischen Technologietrends für 2027 in drei Themen: die nicht-textuelle KI-Front, die Kontrollebene für autonome Agenten und dauerhafte Anpassungsfähigkeit. Aus der Einführungsphase wird eine Steuerungsphase: Chief Information Officers entscheiden nicht mehr, ob KI funktioniert, sondern wie sie autonome Systeme sicher skalieren ' + c(3) + '.</p>'
-   '<p>Die BARC-Befragung von 1.019 Fachleuten aus Data und KI stützt das aus der Praxisseite. Datenqualitätsmanagement bleibt auf Platz 1, dahinter Datensicherheit und Daten- sowie KI-Governance. Agentic AI und Workflow-Automatisierung springen um neun Plätze nach oben, Datensouveränität steigt neu auf Platz 8 ein ' + c(4) + '.</p>'},
-  {'id': 'agenten', 'h2': 'Agenten: von der Demo zur Aufsicht', 'html':
-   '<p>Agenten sind 2027 kein Zukunftsthema mehr, sondern ein Kontrollthema. Gartner erwartet, dass mehr als 40 Prozent der Agentic-AI-Projekte bis Ende 2027 abgebrochen werden, wegen steigender Kosten, unklaren Geschäftswerts oder unzureichender Risikokontrolle ' + c(5) + '. Ein großer Teil der Anbieter trägt dazu bei: Von den Tausenden Firmen, die Agenten versprechen, schätzt Gartner nur rund 130 als echt ein. Der Rest betreibt nach Einschätzung der Analysten "Agent Washing", also das Umbenennen von Assistenten, Chatbots und Regelautomatisierung ' + c(5) + '.</p>'
-   '<p>Gleichzeitig hält Gartner an der Richtung fest: Bis 2028 sollen 15 Prozent der alltäglichen Arbeitsentscheidungen autonom fallen, 2024 waren es null. Ein Drittel der Unternehmenssoftware soll Agenten enthalten, 2024 war es weniger als ein Prozent ' + c(5) + '. Beides zusammen beschreibt den Widerspruch, in dem viele Häuser 2027 stecken: Die Technik trägt weiter, aber der Ausschuss ist teuer.</p>'
-   '<p>Die praktische Konsequenz ist unspektakulär. Agenten gehören dorthin, wo eine Entscheidung ansteht, Automatisierung dorthin, wo ein Ablauf immer gleich ist, und Assistenten dorthin, wo nur nachgeschlagen wird. Wer diese drei Fälle in einem Projekt vermischt, bekommt einen Agenten, der im Zweifel alles ein bisschen macht ' + c(5) + '.</p>'},
-  {'id': 'kosten', 'h2': 'Billiger wird das Modell, teurer der Betrieb', 'html':
-   '<p>Die Modellpreise fallen weiter, die Infrastruktur zieht an. Offene Modelle liegen laut Hugging Face inzwischen nur noch wenige Monate hinter der geschlossenen Spitze und kosten etwa ein Zehntel. Das Beispiel GLM-5.2 gegen Claude Fable 5: 4,40 Dollar Ausgabepreis je Million Token gegen 50 Dollar, bei einem Sieg auf einer Design-Benchmark ' + c(8) + '. Wer 2027 ein Modell einkauft, zahlt für dieselbe Qualität deutlich weniger als 2026.</p>'
-   '<p>Auf der anderen Seite steht der Betrieb. Die Investitionen in deutsche Rechenzentren steigen 2026 auf 23,5 Milliarden Euro, ein Plus von 57 Prozent. Der Strombedarf liegt 2026 bei rund 23 Milliarden Kilowattstunden und soll bis 2030 auf 35 bis 38 Milliarden steigen ' + c(7) + '. Für Anwender heißt das: Rechenzeit in Europa wird knapper und teurer, während die Tokenpreise sinken. Budgets, die nur die API-Zeile enthalten, gehen deshalb regelmäßig schief.</p>'},
-  {'id': 'recht', 'h2': 'Was 2027 rechtlich fällig wird', 'html':
-   '<p>Der Zeitplan der KI-Verordnung ist seit dem Digital-Omnibus-Paket in Bewegung, aber die Eckpunkte stehen: Die Pflichten für Hochrisiko-KI, die in regulierte Produkte eingebettet ist, gelten ab 2. August 2027. Die Regeln für Hochrisiko-Systeme nach Anhang III folgen am 2. Dezember 2027, die Systeme nach Anhang I am 2. August 2028 ' + c(6) + '. Die Kommission hat vorgeschlagen, die Anwendung an die Verfügbarkeit von Unterstützungswerkzeugen und harmonisierten Normen zu koppeln ' + c(6) + '. Das verschiebt Details, nicht die Richtung.</p>'
-   '<p>Für die meisten Betriebe ist 2027 ohnehin kein Hochrisiko-Jahr, sondern ein Nachweisjahr. Die Pflicht zur KI-Kompetenz gilt seit Februar 2025. Wer sie 2027 nicht belegen kann, hat nicht primär ein Rechtsproblem, sondern ein Personalproblem: 29 Prozent der Handwerksbetriebe sagen, sie hätten überhaupt Mitarbeitende, die mit KI umgehen können ' + c(9) + '.</p>'},
- ],
- 'faq': [
-  {'q': 'Was ist 2027 der wichtigste KI-Trend?', 'a': 'Aus Sicht der Praxis die Kontrolle: Agenten-Identitäten, Freigaben, Protokolle und Datenqualität. Gartner setzt Agenten-Identität und Kontextplattformen auf die Liste der strategischen Technologien für 2027, BARC sieht Datenqualität weiter auf Platz 1 der Prioritäten.'},
-  {'q': 'Wie viel geben deutsche Unternehmen 2027 für KI aus?', 'a': 'Bitkom und IDC erwarten 40,3 Milliarden Euro für Software, Dienstleistungen und Hardware, 40 Prozent mehr als 2026. Die Zahl beschreibt Ausgaben, nicht den erzielten Nutzen.'},
-  {'q': 'Werden 2027 wirklich so viele Agenten-Projekte scheitern?', 'a': 'Gartner erwartet, dass über 40 Prozent der Agentic-AI-Projekte bis Ende 2027 abgebrochen werden. Die genannten Gründe sind Kosten, unklarer Geschäftswert und fehlende Risikokontrolle. Das ist eine Prognose, keine Messung.'},
-  {'q': 'Muss ich 2027 wegen der KI-Verordnung etwas tun?', 'a': 'Das hängt von Rolle und System ab. Hochrisiko-Pflichten für eingebettete Systeme gelten ab 2. August 2027, für Anhang III ab 2. Dezember 2027. Die Pflicht zur KI-Kompetenz gilt bereits seit Februar 2025.'},
- ],
- 'sources': [
-  {'title': '28,7 Milliarden Euro für KI: Deutscher Markt wächst um 48 Prozent', 'publisher': 'Bitkom e. V.', 'date': '22.09.2026', 'url': 'https://www.bitkom.org/Presse/Presseinformation/Deutscher-KI-Markt-waechst-um-48-Prozent'},
-  {'title': 'Bitkom erwartet 2027 sprunghaften Anstieg der KI-Investitionen in Deutschland', 'publisher': 'Reuters über onvista', 'date': '30.12.2026', 'url': 'https://www.onvista.de/news/2026/12-30-bitkom-erwartet-2027-sprunghaften-anstieg-der-ki-investitionen-in-deutschland-0-20-26598233'},
-  {'title': 'Top Strategic Technology Trends for 2027', 'publisher': 'Gartner', 'date': '20.10.2026', 'url': 'https://www.gartner.com/en/articles/top-technology-trends-2027'},
-  {'title': 'KI-Agenten auf dem Vormarsch, aber Datengrundlagen bleiben 2027 oberste Priorität (Data & AI Trend Monitor 2027)', 'publisher': 'BARC', 'date': '30.11.2026', 'url': 'https://barc.com/de/news/ki-agenten-auf-dem-vormarsch-aber-datengrundlagen-bleiben-2027-oberste-prioritaet-neue-barc-studie/'},
-  {'title': 'Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027', 'publisher': 'Gartner', 'date': '25.06.2025', 'url': 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027'},
-  {'title': 'Zeitplan für die Umsetzung des EU-KI-Gesetzes', 'publisher': 'Europäische Kommission, AI Act Service Desk', 'date': 'abgerufen 31.12.2026', 'url': 'https://ai-act-service-desk.ec.europa.eu/de/ai-act/timeline/zeitplan-fuer-die-umsetzung-des-eu-ki-gesetzes'},
-  {'title': 'KI-Boom treibt Rechenzentren in Deutschland – dennoch bauen USA und China Vorsprung aus', 'publisher': 'Bitkom e. V.', 'date': '03.11.2026', 'url': 'https://www.bitkom.org/Presse/Presseinformation/KI-Boom-treibt-Rechenzentren-in-Deutschland'},
-  {'title': 'State of Open Source on Hugging Face: Fall 2026', 'publisher': 'Hugging Face', 'date': '30.11.2026', 'url': 'https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026'},
-  {'title': 'Digitalisierung des Handwerks: Studienbericht 2026', 'publisher': 'Bitkom e. V.', 'date': '2026', 'url': 'https://www.bitkom.org/sites/main/files/2026-01/bitkom-studienbericht-handwerk.pdf'},
- ],
- 'related': ['ki-investitionen-2027', 'ki-agenten-2027', 'ki-governance-2027', 'ki-budget-2027', 'ki-datenqualitaet-2027'],
- 'hub_grid': True,
- 'card_kind': 'Überblick',
- 'card_title': 'KI-Trends 2027',
- 'card_text': 'Die fünf Verschiebungen des Jahres, mit Zahlen statt Bauchgefühl.',
-})
-
-PAGES.append({
  'slug': 'ki-investitionen-2027',
  'title': 'KI-Investitionen 2027: 40,3 Milliarden und was die Zahl misst',
  'kicker': 'Markt · KI 2027',
@@ -994,3 +926,641 @@ PAGES.append({
  'card_title': 'Souveräne KI 2027',
  'card_text': '85 Prozent sehen zu große Abhängigkeit, 8 Prozent bevorzugen US-Cloud.',
 })
+
+
+# ===== Neuer Ueberblick und Fragenseite (Stand 31.12.2026) =====
+# -*- coding: utf-8 -*-
+"""Neuer Ueberblick (ersetzt die alte Hub-Seite) und Fragenseite fuer KI 2027.
+Wird an tools/trends_2027_content.py angehaengt; nutzt C, c() und PAGES von dort.
+Stand: 31.12.2026.
+"""
+
+CS = '<sup class="cr"><a href="#q%d">[%d]</a></sup>'
+
+
+class Cite(object):
+    def __init__(self, keys):
+        self.idx = {k: i + 1 for i, k in enumerate(keys)}
+
+    def __call__(self, *keys):
+        return ''.join(CS % (self.idx[k], self.idx[k]) for k in keys)
+
+
+SRC = {
+    'bitkom_markt': {'title': '28,7 Milliarden Euro für KI: Deutscher Markt wächst um 48 Prozent',
+                     'publisher': 'Bitkom e. V.', 'date': '22.09.2026',
+                     'url': 'https://www.bitkom.org/Presse/Presseinformation/Deutscher-KI-Markt-waechst-um-48-Prozent'},
+    'gartner_spend': {'title': 'Gartner Forecasts AI Infrastructure Spending to Represent 59% of Total Global AI Spending in 2027',
+                      'publisher': 'Gartner', 'date': '12.11.2026',
+                      'url': 'https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027'},
+    'gartner_trends': {'title': 'Top Strategic Technology Trends for 2027',
+                       'publisher': 'Gartner', 'date': '20.10.2026',
+                       'url': 'https://www.gartner.com/en/articles/top-technology-trends-2027'},
+    'gartner_cancel': {'title': 'Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027',
+                       'publisher': 'Gartner', 'date': '25.06.2025',
+                       'url': 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027'},
+    'forrester_report': {'title': 'Predictions 2027: Artificial Intelligence',
+                         'publisher': 'Forrester', 'date': '14.10.2026',
+                         'url': 'https://www.forrester.com/report/predictions-2027-artificial-intelligence/RES202186'},
+    'forrester_blog': {'title': 'Predictions 2027: Disruption Unleashed',
+                       'publisher': 'Forrester', 'date': '21.10.2026',
+                       'url': 'https://www.forrester.com/blogs/predictions-2027-disruption-unleashed/'},
+    'barc': {'title': 'KI-Agenten auf dem Vormarsch, aber Datengrundlagen bleiben 2027 oberste Priorität',
+             'publisher': 'BARC', 'date': '30.11.2026',
+             'url': 'https://barc.com/de/news/ki-agenten-auf-dem-vormarsch-aber-datengrundlagen-bleiben-2027-oberste-prioritaet-neue-barc-studie/'},
+    'mitr_charts': {'title': 'These 10 charts show what changed in AI in 2026',
+                    'publisher': 'MIT Technology Review', 'date': '17.12.2026',
+                    'url': 'https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/'},
+    'mitr_ai2027': {'title': 'A landmark report forecast AI doom by 2030. We checked if it is on track',
+                    'publisher': 'MIT Technology Review', 'date': '09.12.2026',
+                    'url': 'https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/'},
+    'stanford': {'title': 'What Will Happen in AI in 2027? Eight Predictions from Stanford HAI Experts',
+                 'publisher': 'Stanford HAI', 'date': '18.12.2026',
+                 'url': 'https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts'},
+    'ibm': {'title': '23 predictions for AI in 2027 and what they mean for you',
+            'publisher': 'IBM Think', 'date': '21.12.2026',
+            'url': 'https://www.ibm.com/think/news/ai-tech-trends-predictions-2027'},
+    'capgemini': {'title': 'Top Tech Trends 2027: Das Zeitalter der Vernetzung',
+                  'publisher': 'Capgemini', 'date': '2026',
+                  'url': 'https://www.capgemini.com/de-de/insights/research/top-tech-trends-of-2027/'},
+    'suleyman': {'title': 'Suleymans 15 Prognosen für KI in 2027 (Bericht über seinen X-Beitrag vom 29.12.2026)',
+                 'publisher': 'Business Insider', 'date': '30.12.2026',
+                 'url': 'https://www.businessinsider.com/microsoft-ai-chief-mustafa-suleyman-ai-predictions-2027-2026-12'},
+    'eu_aiact': {'title': 'Zeitplan für die Umsetzung des EU-KI-Gesetzes',
+                 'publisher': 'Europäische Kommission, AI Act Service Desk', 'date': 'abgerufen 31.12.2026',
+                 'url': 'https://ai-act-service-desk.ec.europa.eu/de/ai-act/timeline/zeitplan-fuer-die-umsetzung-des-eu-ki-gesetzes'},
+    'iab': {'title': 'KI bisher kein Jobkiller, aber Berufseinsteiger zunehmend betroffen',
+            'publisher': 'IAB', 'date': '13.10.2026',
+            'url': 'https://iab.de/presseinfo/ki-bisher-kein-jobkiller-aber-berufseinsteiger-zunehmend-betroffen/'},
+    'iw': {'title': 'KI-Nähe des Berufs bisher kein Nachteil auf dem Arbeitsmarkt (IW-Kurzbericht)',
+           'publisher': 'Institut der deutschen Wirtschaft', 'date': '2026',
+           'url': 'https://www.iwkoeln.de/fileadmin/user_upload/Studien/Kurzberichte/PDF/2026/IW-Kurzbericht_2026-KI-N%C3%A4he-und-Arbeitslosigkeit.pdf'},
+    'bitkom_handwerk': {'title': 'Digitalisierung des Handwerks: Studienbericht 2026',
+                        'publisher': 'Bitkom e. V.', 'date': '2026',
+                        'url': 'https://www.bitkom.org/sites/main/files/2026-01/bitkom-studienbericht-handwerk.pdf'},
+    'hf_open': {'title': 'State of Open Source on Hugging Face: Fall 2026',
+                'publisher': 'Hugging Face', 'date': '30.11.2026',
+                'url': 'https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026'},
+    'bitkom_rz': {'title': 'KI-Boom treibt Rechenzentren in Deutschland',
+                  'publisher': 'Bitkom e. V.', 'date': '03.11.2026',
+                  'url': 'https://www.bitkom.org/Presse/Presseinformation/KI-Boom-treibt-Rechenzentren-in-Deutschland'},
+    'onvista': {'title': 'Bitkom erwartet 2027 sprunghaften Anstieg der KI-Investitionen in Deutschland',
+                'publisher': 'Reuters über onvista', 'date': '30.12.2026',
+                'url': 'https://www.onvista.de/news/2026/12-30-bitkom-erwartet-2027-sprunghaften-anstieg-der-ki-investitionen-in-deutschland-0-20-26598233'},
+}
+
+
+def _bars(rows, leg_a, leg_b, vmax, fmt, aria, caption, table_head):
+    """rows: (label, wert_a, wert_b). Baut die Chart-Auszeichnung der Redaktion."""
+    out = []
+    for lab, a, b in rows:
+        out.append(
+            '<div class="ch-row"><span class="ch-lab">%s</span><span class="ch-trk">'
+            '<span class="ch-bar" style="width:%.1f%%;margin-left:0;background:#9a948c" title="%s: %s"></span>'
+            '<span class="ch-val">%s</span>'
+            '<span class="ch-bar" style="width:%.1f%%;margin-left:0;background:#fabf49" title="%s: %s"></span>'
+            '<span class="ch-val">%s</span></span></div>'
+            % (lab, 100.0 * a / vmax, leg_a, fmt % a, fmt % a,
+               100.0 * b / vmax, leg_b, fmt % b, fmt % b))
+    trs = ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (l, fmt % a, fmt % b) for l, a, b in rows)
+    return ('<figure class="chart"><figcaption class="ch-title">%s</figcaption>'
+            '<ul class="ch-leg"><li><i style="background:#9a948c"></i>%s</li>'
+            '<li><i style="background:#fabf49"></i>%s</li></ul>'
+            '<div class="ch-bars" role="img" aria-label="%s">%s</div>'
+            '<details class="ch-data"><summary>Daten als Tabelle</summary><div class="table-scroll">'
+            '<table class="data"><thead><tr><th scope="col"></th><th scope="col">%s</th>'
+            '<th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div></details>%s</figure>'
+            % (table_head[0], leg_a, leg_b, aria, ''.join(out), leg_a, leg_b, trs, caption))
+
+HUB_KEYS = ['bitkom_markt', 'gartner_spend', 'gartner_trends', 'gartner_cancel', 'forrester_report',
+            'forrester_blog', 'barc', 'mitr_charts', 'mitr_ai2027', 'stanford', 'ibm', 'capgemini',
+            'suleyman', 'eu_aiact', 'iab', 'iw', 'bitkom_handwerk', 'hf_open', 'bitkom_rz', 'onvista']
+
+
+def build_hub():
+    c = Cite(HUB_KEYS)
+    chart_global = _bars(
+        [('KI-Infrastruktur', 1563, 2397), ('KI-Services', 576, 746), ('KI-Software', 458, 649),
+         ('KI-Cybersicherheit', 51, 86), ('KI-Agenten und Assistenten', 30, 67),
+         ('Generative KI (Modelle)', 28, 51), ('KI-Plattformen Data/ML', 26, 35),
+         ('KI-Anwendungsplattformen', 10, 12), ('KI-Daten', 3, 6)],
+        '2026', '2027', 2397.0, '%.0f', 
+        'Weltweite KI-Ausgaben 2026 und 2027 in Milliarden Dollar, nach Segment. Infrastruktur 1.563 auf 2.397, Software 458 auf 649, Agenten 30 auf 67.',
+        '<p class="ch-cap">Weltweite KI-Ausgaben in Milliarden Dollar, nach Markt. 2027 sind 59 Prozent davon Infrastruktur. Quelle: Gartner, November 2026 ' + c('gartner_spend') + '.</p>',
+        ('Weltweite KI-Ausgaben 2026 und 2027 nach Markt (Milliarden Dollar)', '2026', '2027'))
+    de_rows = [('2025', 19.4, '#9a948c'), ('2026', 28.7, '#fabf49'), ('2027 (Prognose)', 40.3, '#97c4d0')]
+    chart_de = ('<figure class="chart"><figcaption class="ch-title">KI-Ausgaben in Deutschland 2025 bis 2027</figcaption>'
+                '<div class="ch-bars" role="img" aria-label="KI-Ausgaben in Deutschland: 19,4 Milliarden Euro 2025, 28,7 Milliarden 2026, 40,3 Milliarden 2027 als Prognose.">'
+                + ''.join('<div class="ch-row"><span class="ch-lab">%s</span><span class="ch-trk">'
+                          '<span class="ch-bar" style="width:%.1f%%;margin-left:0;background:%s" title="%s: %.1f Mrd. Euro"></span>'
+                          '<span class="ch-val">%.1f Mrd. Euro</span></span></div>'
+                          % (lab, 100.0 * v / 40.3, col, lab, v, v) for lab, v, col in de_rows)
+                + '</div><details class="ch-data"><summary>Daten als Tabelle</summary><div class="table-scroll">'
+                  '<table class="data"><thead><tr><th scope="col">Jahr</th><th scope="col">KI-Ausgaben</th></tr></thead><tbody>'
+                + ''.join('<tr><th scope="row">%s</th><td>%.1f Mrd. Euro</td></tr>' % (lab, v) for lab, v, _ in de_rows)
+                + '</tbody></table></div></details>'
+                  '<p class="ch-cap">KI-Ausgaben in Deutschland in Milliarden Euro. 2027 ist eine Prognose von IDC im Auftrag des Bitkom. Quelle: Bitkom, September 2026 ' + c('bitkom_markt') + '.</p></figure>')
+    lage = (
+        '<p>Zwei Zahlen stehen am Anfang jedes Gesprächs über 2027, und sie passen nicht zusammen. Gartner '
+        'beziffert die weltweiten KI-Ausgaben auf 4,05 Billionen Dollar, ein Plus von 47,5 Prozent gegenüber '
+        '2,75 Billionen im Jahr 2026 ' + c('gartner_spend') + '. Forrester rechnet damit, dass ein Dollar von fünf '
+        'in den Technologiebudgets der Unternehmen an KI geht, bei weltweit gut sechs Billionen Dollar '
+        'Technologieausgaben also rund 1,2 Billionen ' + c('forrester_blog') + '. Beide Zahlen sind richtig. '
+        'Sie zählen nur nicht dasselbe.</p>'
+        '<p>Bei Gartner steckt der größte Posten in der Infrastruktur: 2,4 Billionen Dollar für Server, '
+        'Rechenzentren und Netze, 59 Prozent der Gesamtausgaben, ein Plus von 53 Prozent ' + c('gartner_spend') + '. '
+        'Diese Rechnung bezahlen überwiegend Cloud-Anbieter, nicht die Betriebe, die KI einsetzen. Forrester '
+        'beschreibt den Teil, der in Unternehmensbudgets ankommt, und dort ist die Lage enger: Nur 53 Prozent '
+        'der Technologiechefs erwarten 2027 ein Budget, das die Inflation schlägt ' + c('forrester_blog') + '. '
+        'Fast die Hälfte verliert also real an Kaufkraft, während die Ansprüche an KI steigen.</p>'
+        '<p>In Deutschland sieht die Kurve ähnlich steil aus, nur auf kleinerem Niveau. 19,4 Milliarden Euro '
+        'KI-Ausgaben 2025, 28,7 Milliarden 2026 und 40,3 Milliarden als Prognose für 2027, jeweils Software, '
+        'Services und Hardware zusammen ' + c('bitkom_markt') + '. Generative KI macht 2026 mit 11,5 Milliarden '
+        'Euro bereits 40 Prozent davon aus, nach 5,7 Milliarden im Vorjahr ' + c('bitkom_markt') + '. '
+        'Das Wachstum ist also nicht mehr nur ein Infrastrukturthema.</p>'
+        + chart_de +
+        '<p>Die dritte Zahl, die 2027 prägt, ist keine Ausgabenzahl. Gartner erwartet, dass mehr als 40 Prozent '
+        'der Agentic-AI-Projekte bis Ende 2027 abgebrochen werden, wegen steigender Kosten, unklaren '
+        'Geschäftswerts oder fehlender Risikokontrolle ' + c('gartner_cancel') + '. Bei den 1.019 befragten '
+        'Data- und KI-Fachleuten der BARC-Studie steht Datenqualitätsmanagement weiter auf Platz 1, vor '
+        'Datensicherheit und Governance, und Agentic AI springt um neun Plätze nach oben ' + c('barc') + '. '
+        'Geld ist da, Geduld nicht mehr.</p>'
+        '<p>Wer 2027 Budget verteidigen muss, wird nicht gefragt, welches Modell im Einsatz ist, sondern wie '
+        'viele Vorgänge ohne Eingriff durchlaufen und wie viele nachgearbeitet werden müssen. Genau das ist '
+        'der Unterschied zwischen dem Jahr der Einführung und dem Jahr der Steuerung.</p>')
+
+    zahlen = (
+        '<p>Die Gartner-Tabelle für 2027 ist ungewöhnlich detailliert und deshalb die beste Grundlage für '
+        'die Frage, wohin das Geld tatsächlich fließt. Neun Segmente, jeweils mit Wert für 2026 und Prognose '
+        'für 2027 ' + c('gartner_spend') + ':</p>'
+        + chart_global +
+        '<div class="table-scroll"><table class="data"><caption>Weltweite KI-Ausgaben nach Markt und was '
+        'dahintersteckt (Gartner, November 2026; eigene Einordnung)</caption><thead><tr>'
+        '<th scope="col">Markt</th><th scope="col">2027</th><th scope="col">Wachstum</th>'
+        '<th scope="col">Was das ist</th></tr></thead><tbody>'
+        '<tr><td class="nw">KI-Infrastruktur</td><td>2.397 Mrd. USD</td><td>+53 %</td><td>Server, '
+        'Rechenzentren, Netze, vor allem von Hyperscalern bezahlt</td></tr>'
+        '<tr><td class="nw">KI-Services</td><td>746 Mrd. USD</td><td>+29,5 %</td><td>Beratung, '
+        'Datenvorbereitung, Integration, Betrieb</td></tr>'
+        '<tr><td class="nw">KI-Software</td><td>649 Mrd. USD</td><td>+42 %</td><td>KI in bestehenden '
+        'Produkten plus neue Plattformen für Steuerung</td></tr>'
+        '<tr><td class="nw">KI-Cybersicherheit</td><td>86 Mrd. USD</td><td>+69 %</td><td>Abwehr, '
+        'Erkennung, Absicherung von Agenten</td></tr>'
+        '<tr><td class="nw">KI-Agenten und Assistenten</td><td>67 Mrd. USD</td><td>+123 %</td><td>die '
+        'kleinste Kategorie und die am schnellsten wachsende</td></tr>'
+        '<tr><td class="nw">Generative KI (Modelle)</td><td>51 Mrd. USD</td><td>+82 %</td><td>API-Zugang '
+        'und Lizenzen der Modellanbieter</td></tr>'
+        '<tr><td class="nw">KI-Plattformen für Data und ML</td><td>35 Mrd. USD</td><td>+35 %</td><td>'
+        'Werkzeuge für Daten und Modelle</td></tr>'
+        '<tr><td class="nw">KI-Anwendungsplattformen</td><td>12 Mrd. USD</td><td>+20 %</td><td>Baukästen '
+        'für eigene KI-Anwendungen</td></tr>'
+        '<tr><td class="nw">KI-Daten</td><td>6 Mrd. USD</td><td>+100 %</td><td>Lizenzierte Trainings- und '
+        'Bewertungsdaten</td></tr>'
+        '<tr><td class="nw"><b>Gesamt</b></td><td><b>4.050 Mrd. USD</b></td><td><b>+47,5 %</b></td>'
+        '<td>Summe aller Segmente</td></tr>'
+        '</tbody></table></div>'
+        '<p>Zwei Verhältnisse daraus sind für die Planung wichtiger als die Gesamtsumme. Erstens: Von jedem '
+        'Dollar, der 2027 in KI fließt, gehen 59 Cent in Infrastruktur und 1,7 Cent in Agenten und Assistenten. '
+        'Die Agentenwelle ist real, aber sie ist gemessen am Kapital ein kleiner Posten. Zweitens: Die '
+        'Modellanbieter bekommen 51 Milliarden Dollar, die Anwender zahlen aber das Vierfache davon für '
+        'Software und das Achtfache für Services. Der Aufwand liegt nicht im Tokenpreis, sondern in der Arbeit '
+        'drumherum.</p>'
+        '<p>Die deutschen Zahlen bestätigen das auf ihre Weise. Vom Marktvolumen 2026 entfallen 16,0 Milliarden '
+        'Euro auf Software (plus 65 Prozent), 6,8 Milliarden auf Dienstleistungen (plus 30 Prozent) und 5,8 '
+        'Milliarden auf Hardware (plus 32 Prozent) ' + c('bitkom_markt') + '. Software wächst also am '
+        'schnellsten, nicht die Hardware. Wer nur Grafikkarten und Rechenzentren im Blick hat, schaut am '
+        'deutschen Markt vorbei.</p>'
+        '<p>Was die Zahlen nicht sagen: ob die Ausgaben etwas bewirken. Bitkom und IDC zählen Software, '
+        'Services und Hardware, nicht Ergebnisse. Die Erhebung, in der 57 Prozent der Unternehmen angeben, KI '
+        'zu nutzen, bei nur drei Prozent mit stark ausgeschöpftem Potenzial, stammt aus demselben Haus '
+        + c('onvista') + '. Beide Zahlen stehen nebeneinander, ohne sich zu widersprechen.</p>')
+
+    prognosen = (
+        '<p>Für 2027 gibt es mehr Prognosen als in jedem Jahr davor, und sie widersprechen sich seltener, als '
+        'man erwarten würde. Die folgende Übersicht ordnet die wichtigsten Häuser und nennt zu jeder Aussage, '
+        'woran man sie Ende 2027 prüfen kann.</p>'
+        '<div class="table-scroll"><table class="data"><caption>Was die großen Häuser für 2027 erwarten '
+        '(eigene Zusammenstellung, Stand 31.12.2026)</caption><thead><tr><th scope="col">Haus</th>'
+        '<th scope="col">Kernaussage für 2027</th><th scope="col">Woran man sie prüfen kann</th>'
+        '</tr></thead><tbody>'
+        '<tr><td class="nw">Gartner (Okt. 2026)</td><td>Der Fokus verschiebt sich von der Einführung zur '
+        'Steuerung: Agenten-Identität, Kontextplattformen, souveräne Technik ' + c('gartner_trends') + '</td>'
+        '<td>Anteil der Agenten mit eigener Identität und Registrierung in Unternehmen</td></tr>'
+        '<tr><td class="nw">Gartner (Nov. 2026)</td><td>4,05 Billionen Dollar Ausgaben, 59 Prozent davon '
+        'Infrastruktur, Agenten wachsen um 123 Prozent ' + c('gartner_spend') + '</td>'
+        '<td>Quartalszahlen der Hyperscaler und der großen Cloud-Anbieter</td></tr>'
+        '<tr><td class="nw">Forrester (Okt. 2026)</td><td>Ein Fünftel der Technologiebudgets geht an KI, '
+        'Governance-Lücken kippen Leuchtturmprojekte bei drei großen Konzernen ' + c('forrester_blog') + '</td>'
+        '<td>Budgetrunden im ersten Quartal, sichtbare Projektrückbauten</td></tr>'
+        '<tr><td class="nw">IDC über Bitkom (Sept. 2026)</td><td>40,3 Milliarden Euro KI-Ausgaben in '
+        'Deutschland, plus 40 Prozent ' + c('bitkom_markt') + '</td><td>Bitkom-Jahresbilanz im Herbst 2027</td></tr>'
+        '<tr><td class="nw">BARC (Nov. 2026)</td><td>Datenqualität bleibt Priorität 1, Agentic AI steigt um '
+        'neun Plätze ' + c('barc') + '</td><td>Folgeerhebung mit derselben Skala</td></tr>'
+        '<tr><td class="nw">Capgemini (2026)</td><td>Agenten interagieren in großem Maßstab miteinander; '
+        'Sicherheit verschiebt sich von Erklärbarkeit zu Eindämmung ' + c('capgemini') + '</td>'
+        '<td>Angebote und Vorfälle rund um Agenten-zu-Agenten-Kommunikation</td></tr>'
+        '<tr><td class="nw">Stanford HAI (Dez. 2026)</td><td>Die zentrale Frage wird, wer hinter einem Agenten '
+        'steht; die Folgen für Berufseinsteiger werden anerkannt ' + c('stanford') + '</td>'
+        '<td>Produkte für Agenten-Identität, Arbeitsmarktzahlen für 22- bis 25-Jährige</td></tr>'
+        '<tr><td class="nw">IBM (Dez. 2026)</td><td>23 Einzelprognosen, darunter: Agenten bewerben sich um '
+        'Stellen, Shops richten sich an KI-Käufer, billigere KI führt zu höheren Rechnungen ' + c('ibm') + '</td>'
+        '<td>Einzelbeobachtung im Markt, keine Gesamtzahl</td></tr>'
+        '<tr><td class="nw">Suleyman (Dez. 2026)</td><td>KI überholt bis Ende 2027 jeden Menschen, 100.000 '
+        'Humanoide werden ausgeliefert, ein Vorfall mit Kontrollverlust ' + c('suleyman') + '</td>'
+        '<td>Benchmarks, Auslieferungszahlen, dokumentierte Vorfälle</td></tr>'
+        '</tbody></table></div>'
+        '<p>Der Konsens ist bemerkenswert eng: 2027 entscheidet nicht die Modellqualität, sondern die '
+        'Fähigkeit, Systeme zu steuern. Gartner nennt es Governance, Forrester nennt es Betriebsmodelle, '
+        'Capgemini nennt es Eindämmung, Stanford nennt es Identität. Vier Häuser, vier Wörter, ein Thema.</p>'
+        '<p>Die Ausreißer sind die großen Einzelprognosen. Suleymans Zeitplan für eine Superintelligenz bis '
+        'Ende 2027 steht gegen die Planungsannahmen der anderen Häuser, die für dasselbe Jahr Identitäten, '
+        'Nachweise und Aufsicht beschreiben ' + c('suleyman', 'stanford') + '. Beides kann gleichzeitig '
+        'richtig sein, verlangt aber unterschiedliche Vorbereitung. Eine Firma, die 2027 mit Superintelligenz '
+        'rechnet, plant anders als eine, die Agenten registriert.</p>')
+    realitaetscheck = (
+        '<p>Die meisten Prognosen für 2027 sind keine Vorhersagen, sondern Fortschreibungen von 2026. Das '
+        'erklärt, warum sie sich so ähnlich sind. Wer wissen will, welche 2027-Zahlen tragen, schaut deshalb '
+        'am besten auf das Jahr, das gerade zu Ende geht.</p>'
+        '<p>Drei Beobachtungen aus 2026 stützen die Prognosen. Erstens die Rechenleistung: Das Training der '
+        'besten Modelle hat seit 2020 jedes Jahr etwa fünfmal mehr Rechenleistung gebraucht; um mitzuhalten, '
+        'wären bis 2030 zusätzlich 6,7 Billionen Dollar Ausgaben für Rechenzentren nötig ' + c('mitr_charts') +
+        '. Genau darauf ruht die 2,4-Billionen-Prognose für KI-Infrastruktur ' + c('gartner_spend') + '. '
+        'Zweitens die Daten: Die Modelle sind auf dem größten Teil der guten Textdaten trainiert, neues '
+        'Material ist knapp, synthetische Daten füllen die Lücke ' + c('mitr_charts') + ' — der Grund, warum '
+        'Datenqualität bei BARC vorn bleibt ' + c('barc') + '. Drittens die Machtverschiebung: China holt bei '
+        'den Modellen auf, während die öffentliche Kritik an KI zunimmt ' + c('mitr_charts') + '.</p>'
+        '<p>Der härteste Realitätscheck betrifft den Umgang mit Prognosen selbst. Der Bericht "AI 2027" von '
+        'Daniel Kokotajlo und dem AI Futures Project hat im April 2025 in extremer Detailtiefe beschrieben, '
+        'wie sich KI bis 2027 entwickelt. MIT Technology Review hat im Dezember 2026 nachgerechnet: Bei den '
+        'technischen Zahlen — Umsatz der führenden Labore, Stromverbrauch weltweit, Ausgaben für Rechenzentren, '
+        'Fähigkeiten bei Coding und Hacking — lag der Bericht weitgehend richtig; bei den gesellschaftlichen '
+        'Folgen deutlich daneben ' + c('mitr_ai2027') + '. Kokotajlo selbst sagt, es laufe in etwa nach Plan, '
+        'teils schneller, teils langsamer.</p>'
+        '<p>Die Lehre ist unbequem und für die Planung nützlich: Die technische Kurve lässt sich besser '
+        'vorhersagen als ihre Folgen. Wer 2027 plant, sollte die Fähigkeiten fortschreiben und die eigene '
+        'Organisation nicht.</p>')
+
+    hype = (
+        '<p>Vier Dinge, die 2027 nach allem, was heute belegbar ist, nicht passieren.</p>'
+        '<p><b>Kein Termin für eine Superintelligenz.</b> Microsofts KI-Chef Mustafa Suleyman hält es für '
+        'möglich, dass KI bis Ende 2027 jeden Menschen übertrifft, und rechnet mit einem Vorfall, in dem die '
+        'Kontrolle über ein System zeitweise verloren geht ' + c('suleyman') + '. Für die eigene Planung ist '
+        'das ein Risiko, keine Annahme: Kein anderes der hier versammelten Häuser legt einen solchen Termin '
+        'zugrunde, und die Stanford-Experten beschreiben für dasselbe Jahr Identitäten, Nachweise und Aufsicht '
+        + c('stanford') + '.</p>'
+        '<p><b>Kein Massenabbau von Arbeitsplätzen.</b> Das IAB kommt für 2026 zu dem Ergebnis, dass KI bisher '
+        'kein Jobkiller ist, aber Berufseinsteiger zunehmend trifft ' + c('iab') + '. Das IW findet, die '
+        'KI-Nähe eines Berufs war bisher kein Nachteil auf dem Arbeitsmarkt ' + c('iw') + '. Was sich '
+        'verschiebt, ist die Verteilung: 22- bis 25-Jährige in stark betroffenen Berufen finden schlechter '
+        'eine Stelle, erfahrene Kräfte bisher nicht ' + c('stanford') + '.</p>'
+        '<p><b>Keine Vollautonomie im Betrieb.</b> Über 40 Prozent der Agenten-Projekte werden bis Ende 2027 '
+        'abgebrochen ' + c('gartner_cancel') + ', und Capgemini beschreibt die Sicherheitsdebatte als '
+        'Verschiebung von Erklärbarkeit zu Eindämmung ' + c('capgemini') + '. Agenten werden 2027 enger '
+        'geführt, nicht freier.</p>'
+        '<p><b>Keine sinkenden Rechnungen.</b> Der Preis pro Token fällt weiter: Offene Modelle liegen laut '
+        'Hugging Face nur wenige Monate hinter der geschlossenen Spitze und kosten etwa ein Zehntel '
+        + c('hf_open') + '. Die Rechnung steigt trotzdem, weil ein Agent ein Vielfaches eines Chats '
+        'verbraucht. Gartner erwartet für Agenten und Assistenten ein Plus von 123 Prozent auf 67 Milliarden '
+        'Dollar ' + c('gartner_spend') + ', für KI-Software plus 42 Prozent. Wer 2027 nur die Tokenpreise '
+        'senkt, senkt die Kosten nicht.</p>'
+        '<p>Dazu kommt ein Missverständnis, das 2027 oft zu hören sein wird: Das KI-Gesetz gilt nicht ab 2027. '
+        'Die meisten Vorschriften gelten seit dem 2. August 2026, und die Durchsetzung hat begonnen '
+        + c('eu_aiact') + '. 2027 kommt die zweite Welle, nicht die erste.</p>')
+
+    termine = (
+        '<p>Der Zeitplan der KI-Verordnung ist durch das Digital-Omnibus-Paket in Bewegung. Die Kommission hat '
+        'vorgeschlagen, die Anwendung der Hochrisiko-Regeln an die Verfügbarkeit von Unterstützungswerkzeugen '
+        'und harmonisierten Normen zu knüpfen ' + c('eu_aiact') + '. Was der AI Act Service Desk derzeit '
+        'führt, sind diese Termine:</p>'
+        '<div class="table-scroll"><table class="data"><caption>Fristen der KI-Verordnung, die 2027 und 2028 '
+        'greifen (AI Act Service Desk, Stand 31.12.2026)</caption><thead><tr><th scope="col">Datum</th>'
+        '<th scope="col">Was gilt</th><th scope="col">Wen es trifft</th></tr></thead><tbody>'
+        '<tr><td class="nw">2. August 2026</td><td>Die meisten Vorschriften gelten, die Durchsetzung beginnt; '
+        'Transparenzpflichten nach Artikel 50 ' + c('eu_aiact') + '</td><td>Anbieter und Betreiber, '
+        'insbesondere bei Chatbots und synthetischen Inhalten</td></tr>'
+        '<tr><td class="nw">2. Dezember 2026</td><td>Zusätzliche Verbote für nicht-einvernehmliche '
+        'sexualisierte Deepfakes und Missbrauchsdarstellungen; Übergangsfrist für ältere Systeme nach '
+        'Artikel 50 Absatz 2 ' + c('eu_aiact') + '</td><td>Anbieter generativer Systeme</td></tr>'
+        '<tr><td class="nw">2. August 2027</td><td>Pflichten für Hochrisiko-KI, die in regulierte Produkte '
+        'eingebettet ist ' + c('eu_aiact') + '</td><td>Hersteller von Produkten mit KI-Anteil, etwa '
+        'Medizingeräte, Maschinen, Fahrzeuge</td></tr>'
+        '<tr><td class="nw">2. Dezember 2027</td><td>Regeln für Hochrisiko-KI-Systeme nach Anhang III '
+        + c('eu_aiact') + '</td><td>Betreiber und Anbieter in Personal, Bildung, Kredit, Justiz, Migration</td>'
+        '</tr>'
+        '<tr><td class="nw">2. August 2028</td><td>Regeln für die zweite Gruppe eingebetteter Systeme nach '
+        'Anhang I ' + c('eu_aiact') + '</td><td>Hersteller regulierter Produkte mit KI in '
+        'Sicherheitsfunktionen</td></tr>'
+        '</tbody></table></div>'
+        '<p>Für die meisten Betriebe ist 2027 kein Hochrisiko-Jahr, sondern ein Nachweisjahr. Die Pflicht zur '
+        'KI-Kompetenz gilt seit Februar 2025 ' + c('eu_aiact') + '. Wer sie 2027 nicht belegen kann, hat '
+        'nicht zuerst ein Rechtsproblem: 29 Prozent der Handwerksbetriebe sagen, sie hätten überhaupt '
+        'Mitarbeitende, die mit KI umgehen können ' + c('bitkom_handwerk') + '.</p>')
+
+    lesen = (
+        '<p>Wer Prognosen für 2027 liest, kann sie in fünf Schritten prüfen. Alle Beispiele stammen aus '
+        'diesem Text.</p>'
+        '<ol class="steps">'
+        '<li><b>Prüfe, was gezählt wird.</b> 4,05 Billionen Dollar bei Gartner und rund 1,2 Billionen bei '
+        'Forrester beschreiben nicht dasselbe: Das eine ist der gesamte KI-Markt inklusive der Infrastruktur, '
+        'die Cloud-Anbieter kaufen, das andere der Anteil an Unternehmensbudgets ' + c('gartner_spend', 'forrester_blog') +
+        '. Vergleiche deshalb Wachstumsraten, nicht Summen aus verschiedenen Häusern.</li>'
+        '<li><b>Prüfe, wer die Zahl bezahlt.</b> Ein großer Teil der deutschsprachigen Texte zu KI-Trends '
+        '2027 stammt von Anbietern, die genau diese Technik verkaufen. Das macht die Zahlen nicht falsch, aber '
+        'es bestimmt die Auswahl. Studien von Verbänden wie Bitkom oder BARC haben ein anderes Interesse als '
+        'ein Softwarehaus, das Agentenplattformen anbietet.</li>'
+        '<li><b>Prüfe die Grundrate.</b> Die Abbruchquote von über 40 Prozent klingt dramatisch, ist aber '
+        'eine Prognose aus dem Juni 2025, die 2027 eingelöst werden soll ' + c('gartner_cancel') + '. Sie '
+        'beschreibt Erwartungen an Projekte, nicht das Scheitern von Technik.</li>'
+        '<li><b>Trenne Fähigkeit von Einführung.</b> Der Bericht "AI 2027" hatte bei Fähigkeiten und Zahlen '
+        'weitgehend recht und bei den gesellschaftlichen Folgen nicht ' + c('mitr_ai2027') + '. Diese Lücke '
+        'ist die Regel, nicht die Ausnahme.</li>'
+        '<li><b>Schreib das Datum dazu.</b> Jede Zahl in diesem Text hat eines. Prognosen verfallen, und '
+        'viele Seiten, die 2027 oben stehen, werden ihre Zahlen nicht nachtragen.</li>'
+        '</ol>')
+
+    faq = [
+        {'q': 'Was ist 2027 der wichtigste KI-Trend?',
+         'a': 'Die Steuerung. Gartner, Forrester, Capgemini und Stanford beschreiben für 2027 dasselbe Thema '
+              'mit verschiedenen Wörtern: Agenten-Identitäten, Betriebsmodelle, Eindämmung, Nachweise. Der '
+              'Unterschied zu 2026 liegt nicht in neuen Fähigkeiten, sondern darin, dass autonome Systeme '
+              'kontrollierbar werden müssen.'},
+        {'q': 'Wie viel geben deutsche Unternehmen 2027 für KI aus?',
+         'a': 'Nach Bitkom und IDC 40,3 Milliarden Euro für Software, Dienstleistungen und Hardware, 40 Prozent '
+              'mehr als 2026. Generative KI macht 2026 bereits 11,5 Milliarden Euro oder 40 Prozent der '
+              'Ausgaben aus. Die Zahl beschreibt Ausgaben, nicht erzielten Nutzen.'},
+        {'q': 'Was passiert 2027 mit KI-Agenten?',
+         'a': 'Sie werden teurer und enger geführt. Gartner erwartet 67 Milliarden Dollar Ausgaben für Agenten '
+              'und Assistenten, ein Plus von 123 Prozent, und gleichzeitig den Abbruch von über 40 Prozent der '
+              'Agenten-Projekte bis Ende 2027. Beides zusammen heißt: mehr Geld, weniger Experimente.'},
+        {'q': 'Wird KI 2027 billiger?',
+         'a': 'Der Preis pro Token sinkt weiter, die Rechnung steigt. Offene Modelle kosten etwa ein Zehntel '
+              'der geschlossenen Spitze. Weil Agenten und längere Kontexte aber ein Vielfaches verbrauchen, '
+              'wächst die Ausgabensumme schneller als der Preis fällt.'},
+        {'q': 'Was ändert sich 2027 rechtlich?',
+         'a': 'Die zweite Welle der KI-Verordnung: Ab 2. August 2027 gelten die Pflichten für Hochrisiko-KI in '
+              'regulierten Produkten, ab 2. Dezember 2027 die Regeln für Hochrisiko-Systeme nach Anhang III. '
+              'Die meisten Vorschriften gelten aber schon seit dem 2. August 2026.'},
+        {'q': 'Kostet KI 2027 Arbeitsplätze?',
+         'a': 'Nicht in der Breite. IAB und IW finden für 2026 keinen allgemeinen Abbau, aber eine wachsende '
+              'Belastung für Berufseinsteiger in stark betroffenen Berufen. Für 2027 rechnen die '
+              'Stanford-Experten damit, dass diese Verschiebung öffentlich anerkannt wird.'},
+        {'q': 'Welche KI-Trends sind 2027 Hype?',
+         'a': 'Ein Termin für Superintelligenz, ein Massenabbau von Arbeitsplätzen, vollautonome Betriebe und '
+              'sinkende Kosten. Jede dieser Erwartungen hat eine Quelle, aber keine trägt als Planungsannahme: '
+              'Die eine ist eine Einzelprognose, die anderen widersprechen den vorliegenden Studien.'},
+        {'q': 'Was sollten Unternehmen 2027 zuerst tun?',
+         'a': 'Drei Dinge, in dieser Reihenfolge: Datenqualität dort reparieren, wo Agenten zugreifen sollen; '
+              'Identitäten und Freigaben für Agenten einrichten; und das Budget auf Verbrauch statt auf '
+              'Lizenzen umstellen. Datenqualität steht bei den befragten Fachleuten seit Jahren auf Platz 1.'},
+        {'q': 'Welche Modelle prägen 2027?',
+         'a': 'Nicht ein einzelnes. Gartner nennt große quantitative Modelle, Sprachmodelle mit Reasoning, '
+              'Weltmodelle und offene Gewichte als eigene Kategorien. Für die Praxis heißt das: mehrere '
+              'Modelltypen nebeneinander, ausgewählt nach Aufgabe statt nach Anbieter.'},
+        {'q': 'Wie belastbar sind die Prognosen für 2027?',
+         'a': 'Bei technischen Zahlen besser als bei gesellschaftlichen Folgen. Der Vergleich des Berichts '
+              '"AI 2027" mit der Realität zeigt genau dieses Muster. Wer plant, sollte die Fähigkeiten '
+              'fortschreiben und die Organisation nicht.'},
+    ]
+
+    return {
+        'slug': 'ki-trends-2027',
+        'title': 'KI-Trends 2027: Was wirklich kommt und was Hype bleibt',
+        'kicker': 'Überblick · KI 2027',
+        'section': 'Überblick',
+        'dek': '4,05 Billionen Dollar weltweit, 40,3 Milliarden Euro in Deutschland: Was die Zahlen für 2027 '
+               'tragen, worin sich die Prognosen einig sind und was Hype bleibt.',
+        'keywords': 'KI-Trends 2027, KI 2027, künstliche Intelligenz 2027, KI Prognose 2027, KI-Ausgaben 2027, '
+                    'KI-Trends Unternehmen 2027, was passiert 2027 mit KI, KI-Trends 2027 Unternehmen',
+        'minutes': 14,
+        'hero_alt': 'Eigene Grafik der Redaktion: Titelbild mit der Überschrift „Was sich 2027 wirklich ändert“ '
+                    'und drei Farbbalken.',
+        'hero_caption': 'Eigene Grafik (Redaktion). Der Überblick ordnet die Zahlen und die Prognosen für 2027 '
+                        'ein, ohne Anspruch auf eine Punktlandung.',
+        'answer': '<p>2027 ist kein Jahr der neuen Fähigkeiten, sondern der Abrechnung. Weltweit werden 4,05 '
+                  'Billionen Dollar für KI ausgegeben, 59 Prozent davon für Infrastruktur ' + c('gartner_spend') +
+                  '. In Deutschland sind es 40,3 Milliarden Euro, 40 Prozent mehr als 2026 ' + c('bitkom_markt') +
+                  '. Gleichzeitig erwartet Gartner, dass mehr als 40 Prozent der Agenten-Projekte bis Ende 2027 '
+                  'abgebrochen werden ' + c('gartner_cancel') + ', und bei BARC steht Datenqualität weiter vor '
+                  'jeder KI-Technologie ' + c('barc') + '. Die Agenda verschiebt sich von der Einführung zur '
+                  'Steuerung: Identitäten für Agenten, Kontextplattformen, Nachweise, Souveränität '
+                  + c('gartner_trends') + '.</p>',
+        'tldr': [
+            'Geld ist da: 4,05 Billionen Dollar weltweit, 40,3 Milliarden Euro in Deutschland. Aber 59 Prozent '
+            'der Weltausgaben sind Infrastruktur, also Server, Rechenzentren und Netze ' + c('gartner_spend') + '.',
+            'Agenten sind die kleinste und schnellste Kategorie: 30 auf 67 Milliarden Dollar, plus 123 Prozent. '
+            'Gleichzeitig erwartet Gartner über 40 Prozent Abbruchquote ' + c('gartner_cancel') + '.',
+            'Der Konsens der Häuser ist eng: 2027 entscheidet Governance, nicht Modellqualität '
+            + c('forrester_report', 'gartner_trends') + '.',
+            'Preise pro Token fallen, Rechnungen steigen. Ein Agent verbraucht ein Vielfaches eines Chats '
+            + c('hf_open', 'gartner_spend') + '.',
+            'Deutschland wächst von 28,7 auf 40,3 Milliarden Euro, Software plus 65 Prozent, generative KI '
+            'macht 40 Prozent der Ausgaben aus ' + c('bitkom_markt') + '.',
+        ],
+        'sections': [
+            {'id': 'lage', 'h2': 'Die Lage zum Jahreswechsel: 4,05 Billionen Dollar und 40,3 Milliarden Euro',
+             'html': lage},
+            {'id': 'zahlen', 'h2': 'Was die Zahlen messen und was nicht', 'html': zahlen},
+            {'id': 'prognosen', 'h2': 'Prognosen im Vergleich: Worin sich Gartner, Forrester und Bitkom einig sind',
+             'html': prognosen},
+            {'id': 'realitaetscheck', 'h2': 'Realitätscheck: Was 2026 schon sichtbar war', 'html': realitaetscheck},
+            {'id': 'hype', 'h2': 'Was 2027 nicht passiert', 'html': hype},
+            {'id': 'termine', 'h2': 'Fristen 2027: Was wirklich neu gilt', 'html': termine},
+            {'id': 'lesen', 'h2': 'Wie man Prognosen für 2027 liest', 'html': lesen},
+        ],
+        'faq': faq,
+        'sources': [SRC[k] for k in HUB_KEYS],
+        'related': ['was-passiert-2027-mit-ki', 'ki-investitionen-2027', 'ki-agenten-2027',
+                    'ki-governance-2027', 'ki-budget-2027', 'ki-datenqualitaet-2027'],
+        'hub_grid': True,
+        'card_kind': 'Überblick',
+        'card_title': 'KI-Trends 2027',
+        'card_text': 'Die fünf Verschiebungen, die Zahlen und was Hype bleibt.',
+    }
+
+
+Q_KEYS = ['bitkom_markt', 'gartner_spend', 'gartner_cancel', 'gartner_trends', 'forrester_blog', 'barc',
+          'mitr_charts', 'mitr_ai2027', 'stanford', 'suleyman', 'eu_aiact', 'iab', 'iw', 'bitkom_handwerk',
+          'hf_open', 'bitkom_rz', 'capgemini']
+
+
+def _qa(q, a, link=None):
+    return '<h3>%s</h3><p>%s</p>%s' % (q, a, link or '')
+
+
+def build_fragen():
+    c = Cite(Q_KEYS)
+
+    geld = (
+        _qa('Wird 2027 mehr Geld in KI gesteckt?',
+            'Ja, und zwar deutlich. Gartner rechnet weltweit mit 4,05 Billionen Dollar, 47,5 Prozent mehr als '
+            '2026 ' + c('gartner_spend') + '. In Deutschland sind es nach Bitkom und IDC 40,3 Milliarden Euro, '
+            '40 Prozent mehr als die 28,7 Milliarden von 2026 ' + c('bitkom_markt') + '. Der größte Posten ist '
+            'Rechenzentrums-Infrastruktur, nicht das, was Beschäftigte als KI-Anwendung sehen: 59 Prozent der '
+            'Weltausgaben entfallen darauf ' + c('gartner_spend') + '.',
+            ' Mehr dazu im Schwerpunkt unter <a href="/ki-trends-2027#schwerpunkt">Markt und Zahlen</a>.') +
+        _qa('Platzt die KI-Blase 2027?',
+            'Das kann niemand seriös vorhersagen, und wer es tut, verkauft etwas. Belegbar ist etwas anderes: '
+            'Ein großer Teil der Ausgaben ist Infrastruktur, die überwiegend von Cloud-Anbietern bezahlt wird, '
+            'und ein wachsender Teil davon ist fremdfinanziert, während der Ertrag zusätzlicher Rechenleistung '
+            'sinkt ' + c('mitr_charts') + '. Auf der Anwendungsseite ist das Budget enger als die Erwartungen: '
+            'Nur 53 Prozent der Technologiechefs rechnen 2027 mit einem Budget über der Inflationsrate '
+            + c('forrester_blog') + '. Die Frage ist deshalb weniger, ob die Blase platzt, als wer die Last '
+            'trägt, wenn die Bewertungen sich ändern.') +
+        _qa('Wird KI 2027 billiger?',
+            'Pro Token ja, in der Summe nein. Offene Modelle liegen laut Hugging Face nur wenige Monate hinter '
+            'der geschlossenen Spitze und kosten rund ein Zehntel ' + c('hf_open') + '. Gleichzeitig steigen '
+            'die Ausgaben für Agenten und Assistenten um 123 Prozent auf 67 Milliarden Dollar und für '
+            'KI-Software um 42 Prozent ' + c('gartner_spend') + '. Der Grund ist der Verbrauch: Ein Agent ruft '
+            'Werkzeuge auf, prüft seine Arbeit und braucht dafür ein Vielfaches der Token eines Chats.'))
+    technik = (
+        _qa('Kommen 2027 die Agenten?',
+            'Sie kommen, aber nicht als Fläche. Gartner erwartet 67 Milliarden Dollar Ausgaben für Agenten und '
+            'Assistenten, plus 123 Prozent, und das ist gemessen an den Gesamtausgaben die kleinste Kategorie '
+            + c('gartner_spend') + '. Gleichzeitig sagt dasselbe Haus, dass über 40 Prozent der '
+            'Agenten-Projekte bis Ende 2027 abgebrochen werden ' + c('gartner_cancel') + '. In der Praxis '
+            'setzen sich Agenten dort durch, wo ein Ablauf klar begrenzt ist und ein Mensch die Freigabe '
+            'behält. Bei den befragten Data- und KI-Fachleuten ist Agentic AI um neun Plätze nach oben '
+            'gesprungen ' + c('barc') + '.') +
+        _qa('Welche Modelle prägen 2027?',
+            'Mehrere nebeneinander. Gartner führt für 2027 große quantitative Modelle, Sprachmodelle mit '
+            'Reasoning, Weltmodelle und offene Gewichte als eigene Kategorien ' + c('gartner_trends') + '. '
+            'Für die Praxis heißt das: Die Modellwahl wird zur Aufgabe pro Anwendungsfall, nicht zur '
+            'Grundsatzentscheidung. Offene Gewichte sind dabei kein Notbehelf mehr, sondern eine '
+            'Kostenoption ' + c('hf_open') + '.') +
+        _qa('Wird KI 2027 schlauer als der Mensch?',
+            'Möglicherweise, aber das ist keine Planungsgrundlage. Microsofts KI-Chef Mustafa Suleyman hält '
+            'einen solchen Sprung bis Ende 2027 für möglich und erwartet einen Vorfall mit zeitweisem '
+            'Kontrollverlust ' + c('suleyman') + '. Die Stanford-Experten beschreiben für dasselbe Jahr '
+            'dagegen Identitäten für Agenten, Nachweise und Aufsicht ' + c('stanford') + '. Beide Annahmen '
+            'schließen sich nicht aus, verlangen aber unterschiedliche Vorbereitung. Ein Unternehmen sollte '
+            'für den langsameren Fall planen und den schnelleren als Risiko führen.') +
+        _qa('Was passiert 2027 mit Rechenzentren und Strom?',
+            'Sie werden zum Engpass. Die Investitionen in deutsche Rechenzentren steigen 2026 auf 23,5 '
+            'Milliarden Euro, ein Plus von 57 Prozent; der Strombedarf liegt 2026 bei rund 23 '
+            'Milliarden Kilowattstunden und soll bis 2030 auf 35 bis 38 Milliarden steigen ' + c('bitkom_rz') +
+            '. Weltweit sind 2,4 Billionen Dollar der KI-Ausgaben für Infrastruktur veranschlagt '
+            + c('gartner_spend') + '. Wer 2027 Kapazität braucht, verhandelt über Jahre, nicht über Monate.'))
+    recht = (
+        _qa('Was ändert sich 2027 rechtlich?',
+            'Die zweite Welle der KI-Verordnung. Ab 2. August 2027 gelten die Pflichten für Hochrisiko-KI, '
+            'die in regulierte Produkte eingebettet ist, ab 2. Dezember 2027 die Regeln für '
+            'Hochrisiko-Systeme nach Anhang III, ab 2. August 2028 die zweite Gruppe eingebetteter Systeme '
+            + c('eu_aiact') + '. Wichtiger als diese drei Daten ist ein anderes: Die meisten Vorschriften '
+            'gelten bereits seit dem 2. August 2026, und die Durchsetzung hat begonnen ' + c('eu_aiact') + '.') +
+        _qa('Braucht mein Betrieb 2027 eine KI-Richtlinie?',
+            'Wenn Agenten auf eigene Systeme zugreifen, ja. Der Kern ist nicht das Papier, sondern die Frage, '
+            'wer handeln darf: Gartner setzt Agenten-Identität 2027 auf die Liste der strategischen Trends, '
+            'also eigene Konten, Rechte und Protokolle für Agenten ' + c('gartner_trends') + '. Capgemini '
+            'beschreibt die Sicherheitsdebatte als Verschiebung von Erklärbarkeit zu Eindämmung: Es geht '
+            'weniger darum, warum ein Modell etwas sagt, als darum, was ein System überhaupt tun darf '
+            + c('capgemini') + '. Eine Richtlinie ohne Freigabestufen und Protokolle ist 2027 ein Dokument '
+            'ohne Wirkung.') +
+        _qa('Gilt das KI-Gesetz 2027 für mein Unternehmen?',
+            'Es gilt schon, jedenfalls in Teilen. Seit dem 2. August 2026 gelten die allgemeinen Pflichten, '
+            'die Transparenzregeln und die Verbote, und die Aufsicht kann durchsetzen ' + c('eu_aiact') + '. '
+            'Was 2027 dazukommt, sind die Hochrisiko-Pflichten, und die treffen nur bestimmte Branchen: '
+            'Personal, Bildung, Kreditvergabe, Justiz, Migration sowie Hersteller regulierter Produkte mit '
+            'KI-Anteil ' + c('eu_aiact') + '. Für die meisten Betriebe ist 2027 deshalb kein '
+            'Hochrisiko-Jahr, sondern ein Nachweisjahr.'))
+    arbeit = (
+        _qa('Kostet KI 2027 Arbeitsplätze?',
+            'Nicht in der Breite. Das IAB kommt für 2026 zu dem Ergebnis, dass KI bisher kein Jobkiller ist, '
+            'aber Berufseinsteiger zunehmend trifft ' + c('iab') + '. Das IW findet, die KI-Nähe eines Berufs '
+            'war bisher kein Nachteil auf dem Arbeitsmarkt ' + c('iw') + '. Die Stanford-Experten erwarten, '
+            'dass 2027 öffentlich anerkannt wird, was die Daten zeigen: 22- bis 25-Jährige in stark '
+            'betroffenen Berufen werden seltener eingestellt, erfahrene Kräfte bisher nicht ' + c('stanford') +
+            '. Die Belastung ist also ungleich verteilt, nicht allgemein.') +
+        _qa('Was heißt das für Handwerk und kleine Betriebe?',
+            'Weniger Werkzeugmangel als Wissenslücke. 29 Prozent der Handwerksbetriebe sagen, sie hätten '
+            'überhaupt Mitarbeitende, die mit KI umgehen können ' + c('bitkom_handwerk') + '. Gleichzeitig '
+            'sind die Einstiegskosten gesunken: Offene Modelle und lokale Installationen brauchen keine '
+            'Cloud-Rechnung ' + c('hf_open') + '. Der sinnvolle Einstieg 2027 ist ein einzelner Ablauf mit '
+            'klarem Ergebnis, etwa Angebote, Aufmaße oder Telefonannahme, nicht eine Plattform.'))
+    praxis = (
+        _qa('Was sollte ich 2027 als Erstes tun?',
+            'Drei Dinge, in dieser Reihenfolge. Erstens Datenqualität dort reparieren, wo Agenten zugreifen '
+            'sollen: Sie steht bei den befragten Fachleuten seit Jahren auf Platz 1, vor jeder '
+            'KI-Technologie ' + c('barc') + '. Zweitens Identitäten und Freigaben für Agenten einrichten, '
+            'bevor der erste Agent produktiv läuft ' + c('gartner_trends') + '. Drittens das Budget auf '
+            'Verbrauch statt auf Lizenzen umstellen, weil Agenten die Rechnung über die Nutzung treiben '
+            + c('gartner_spend') + '.') +
+        _qa('Woran erkennt man echte KI-Fähigkeiten statt Demo?',
+            'An drei Fragen, die jede Demo überlebt oder nicht. Erstens: Welche Aufgabe läuft ohne Eingriff '
+            'durch, und wie viele davon werden nachgearbeitet? Zweitens: Was kostet eine einzelne Aktion, '
+            'nicht ein Token? Drittens: Wer haftet, wenn der Agent etwas Falsches tut, und wie wird es '
+            'protokolliert? Gartner schätzt, dass von den vielen Anbietern, die Agenten versprechen, nur rund '
+            '130 als echt anzusehen sind ' + c('gartner_cancel') + '. Wer diese drei Fragen nicht beantworten '
+            'kann, hat eine Präsentation gesehen, kein Produkt.'))
+
+    intro = ('<p>Die folgenden vierzehn Fragen sind die, die 2027 am häufigsten gestellt werden: nach Geld, '
+             'nach Agenten, nach Recht, nach Arbeitsplätzen und nach dem, was jetzt zu tun ist. Jede Antwort '
+             'steht in zwei bis drei Absätzen und nennt ihre Quelle. Wer die Zahlen in voller Länge und mit '
+             'allen Tabellen will, liest den <a href="/ki-trends-2027">Überblick zu den KI-Trends 2027</a>. '
+             'Die vertiefenden Analysen stehen im Schwerpunkt unter <a href="/ki-trends-2027#schwerpunkt">'
+             'allen Seiten dieses Schwerpunkts</a>.</p>')
+    schluss = ('<p>Eine Gemeinsamkeit fällt auf, wenn man die vierzehn Antworten nebeneinanderlegt: Fast alle '
+               'Fragen laufen auf dieselbe Knappheit hinaus. Nicht Rechenleistung, nicht Modelle, sondern '
+               'Kontrolle: Wer darf was tun, wer merkt es, wer haftet. Deshalb steht in fast jeder Antwort '
+               'dieses Textes dieselbe Reihenfolge: erst Daten, dann Rechte, dann Geld.</p>')
+
+    return {
+        'slug': 'was-passiert-2027-mit-ki',
+        'title': 'Was passiert 2027 mit KI? 14 Fragen, klare Antworten',
+        'kicker': 'Fragen · KI 2027',
+        'section': 'Einordnung',
+        'dek': 'Geld, Agenten, Recht, Arbeitsplätze, Preise: die vierzehn Fragen, die 2027 am häufigsten '
+               'gestellt werden, jede mit Quelle und kurzer Antwort.',
+        'keywords': 'was passiert 2027 mit KI, KI 2027 Fragen, KI Prognose 2027, KI 2027 Unternehmen, '
+                    'KI Agenten 2027, KI Gesetz 2027, KI Arbeitsplätze 2027',
+        'minutes': 11,
+        'hero_alt': 'Eigene Grafik der Redaktion: Titelbild mit der Überschrift „14 Fragen zu KI 2027“ und '
+                    'drei Farbbalken.',
+        'hero_caption': 'Eigene Grafik (Redaktion). Vierzehn Fragen, die 2027 regelmäßig gestellt werden, '
+                        'jede mit Quelle und kurzer Antwort.',
+        'answer': '<p>Kurz gesagt: 2027 kommen keine neuen Fähigkeiten, sondern Rechnungen, Regeln und '
+                  'Nachweise. Weltweit fließen 4,05 Billionen Dollar in KI ' + c('gartner_spend') + ', in '
+                  'Deutschland 40,3 Milliarden Euro ' + c('bitkom_markt') + '. Über 40 Prozent der '
+                  'Agenten-Projekte werden bis Ende 2027 abgebrochen ' + c('gartner_cancel') + '. Die '
+                  'rechtlich zweite Welle kommt im August und Dezember 2027 ' + c('eu_aiact') + '. Und der '
+                  'Preis pro Token sinkt, während die Rechnungen steigen ' + c('hf_open', 'gartner_spend') + '.</p>',
+        'tldr': [
+            'Mehr Geld, engere Budgets: 4,05 Billionen Dollar weltweit, aber nur 53 Prozent der '
+            'Technologiechefs erwarten ein Budget über der Inflation ' + c('forrester_blog') + '.',
+            'Agenten wachsen am schnellsten (plus 123 Prozent) und fallen am häufigsten aus (über 40 Prozent '
+            'Abbruchquote) ' + c('gartner_cancel', 'gartner_spend') + '.',
+            'Rechtlich ist 2027 die zweite Welle, nicht die erste: Die meisten Pflichten gelten seit August '
+            '2026 ' + c('eu_aiact') + '.',
+            'Kein Massenabbau von Arbeitsplätzen, aber wachsender Druck auf Berufseinsteiger '
+            + c('iab', 'stanford') + '.',
+        ],
+        'sections': [
+            {'id': 'geld', 'h2': 'Geld und Markt', 'html': intro + geld},
+            {'id': 'technik', 'h2': 'Technik und Modelle', 'html': technik},
+            {'id': 'recht', 'h2': 'Recht und Regeln', 'html': recht},
+            {'id': 'arbeit', 'h2': 'Arbeit und Betriebe', 'html': arbeit},
+            {'id': 'praxis', 'h2': 'Was jetzt zu tun ist', 'html': praxis + schluss},
+        ],
+        'faq': [
+            {'q': 'Welche KI-Trends gelten 2027 als gesichert?',
+             'a': 'Gesichert ist die Ausgabenentwicklung, weil sie sich aus laufenden Verträgen und '
+                  'Infrastrukturprojekten ergibt. Unsicher ist, wie viel davon in Ergebnisse umschlägt. '
+                  'Deshalb sind Ausgabenzahlen die belastbarste und Nutzenzahlen die schwächste Kategorie.'},
+            {'q': 'Was ist 2027 in Deutschland anders als im Rest der Welt?',
+             'a': 'Der Anteil generativer KI an den Ausgaben ist mit 40 Prozent höher als in der '
+                  'Weltbetrachtung, und Software wächst mit 65 Prozent deutlich schneller als Hardware mit '
+                  '32 Prozent. Deutschland kauft also eher Anwendungen als Rechenzentren.'},
+            {'q': 'Wo finde ich die Zahlen zu KI 2027 mit Quelle?',
+             'a': 'In dieser Antwort steht jede Zahl mit Quelle und Abrufdatum, und im Überblick zu den '
+                  'KI-Trends 2027 stehen zusätzlich Tabellen mit den Werten für 2026 und 2027 je Segment.'},
+        ],
+        'sources': [SRC[k] for k in Q_KEYS],
+        'related': ['ki-trends-2027', 'ki-agenten-2027', 'ki-governance-2027', 'ki-arbeitsmarkt-2027',
+                    'ki-budget-2027'],
+        'card_kind': 'Fragen',
+        'card_title': 'Was passiert 2027 mit KI?',
+        'card_text': 'Die vierzehn häufigsten Fragen, jede in zwei Absätzen beantwortet.',
+    }
+
+
+PAGES.insert(0, build_hub())
+PAGES.append(build_fragen())
