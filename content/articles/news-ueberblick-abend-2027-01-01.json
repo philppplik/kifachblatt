@@ -1,0 +1,152 @@
+{
+ "slug": "news-ueberblick-abend-2027-01-01",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2027-01-01T16:00:00+01:00",
+ "modified": "2027-01-01T16:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Forschung",
+  "Sicherheit",
+  "Agenten",
+  "Evaluation"
+ ],
+ "sources": [
+  {
+   "title": "Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives",
+   "publisher": "arXiv; Animesh Shaw (Golden Gate University)",
+   "url": "https://arxiv.org/html/2612.50997v1",
+   "accessed": "2027-01-01"
+  },
+  {
+   "title": "Which Post-Quantum? Measuring What Password Managers Post-Quantum Claims Protect",
+   "publisher": "arXiv; Animesh Shaw",
+   "url": "https://arxiv.org/html/2612.50981v1",
+   "accessed": "2027-01-01"
+  },
+  {
+   "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+   "publisher": "arXiv; Samarth Raina, Vidhi Bhutani, Raj Milind Taware, Kartik Garg, Amit Dhanda, Vinija Jain, Aman Chadha, Amitava Das",
+   "url": "https://arxiv.org/html/2612.51184v1",
+   "accessed": "2027-01-01"
+  }
+ ],
+ "key_takeaways": [
+  "Auf 67 von 101 Aufrufen führte mindestens eines von 14 Rahmenwerken den Werkzeugaufruf aus, während ein anderes ihn verwarf oder einen anderen Wert übergab [1].",
+  "27 von 28 geprüften Endpunkten der erfassten Passwortverwaltungen nehmen hybriden Schlüsselaustausch an, doch bei sechs Produkten führt der Weg zum privaten Schlüssel des Tresors laut Preprint über einen klassischen öffentlichen Schlüssel [2].",
+  "Ein einziger Satz über eine frühere Bewertung senkt die Note für unveränderten Inhalt auf 219 von 233 Aufgaben, im Mittel um 1,17 Punkte, und 98,4 Prozent der Begründungen erwähnen ihn nicht [3]."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 1. Januar 2027, 15:55 Uhr MEZ. Drei Preprints vom 31. Dezember behandeln Schichten, die etwas anderes melden, als tatsächlich geschieht. Wächter über Werkzeugaufrufe von Agenten sehen häufig einen anderen Aufruf als das Werkzeug selbst [1]. Post-Quanten-Werbung von Passwortverwaltungen deckt selten die Stelle ab, an der ein gestohlener Datensatz angreifbar wird [2]. Und ein Satz über eine frühere Bewertung verschiebt die Noten eines Bewertungsmodells, ohne in der Begründung aufzutauchen [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Der Wächter sieht einen anderen Aufruf"
+  },
+  {
+   "t": "callout",
+   "x": "Auf 67 von 101 Aufrufen führte mindestens ein Rahmenwerk aus, was ein anderes verwarf."
+  },
+  {
+   "t": "p",
+   "x": "Wenn ein Sprachmodell ein Werkzeug aufruft, reisen die Argumente als JSON-Text und werden mehrfach ausgewertet: einmal vom Rahmenwerk auf dem Weg zum Werkzeug und einmal von der Schicht, die den Aufruf gegen eine Richtlinie prüft. Weichen die beiden Auswertungen ab, prüft die Richtlinie einen anderen Aufruf als den, der ausgeführt wird. Der Preprint schickt 101 Argumentketten in elf Klassen an 14 Rahmenwerke, neun in Python und fünf in TypeScript: doppelte Schlüssel, ganze Zahlen jenseits von 2 hoch 53, nicht endliche Zahlen, Prototyp-Schlüssel, Unicode-Escapes und einzelne Ersatzhälften, nachsichtiges JSON, Typumwandlung, Schlüsselvarianten und tiefe Verschachtelung. In 4242 aufgezeichneten Läufen vergleicht er den Wert, den die Werkzeugfunktion erhielt, mit dem, was die dokumentierten Haken tragen, mit drei reinen JSON-Auswertern und mit acht Konfigurationen von vier Wächter-Bibliotheken [1]."
+  },
+  {
+   "t": "p",
+   "x": "Die Rahmenwerke nehmen zwischen 36 und 75 der 101 Ketten an, und auf 67 Ketten führte mindestens eines aus, was ein anderes verwarf oder mit anderem Wert übergab. Die Trennlinie folgt der Sprache: Die fünf TypeScript-Stapel weisen die meisten großen Zahlen und nicht endlichen Werte ab, die neun Python-Rahmenwerke führen acht von neun dieser Klassen aus. Bei 24 Ketten kamen unterschiedliche ausgeführt Werte heraus, bei sechs davon entscheidet die Referenzrichtlinie anders. Über 14 Hakenpositionen hinweg stimmten 502 von 746 Beobachtungen mit dem ausgeführten Wert überein, 81 waren gleichwertig und 163 verschieden [1]."
+  },
+  {
+   "t": "p",
+   "x": "Zwei Ursachen wiederholen sich. Erstens lesen Haken vor der Typumwandlung: Sie sehen die Zeichenkette „250“, während das Werkzeug die Zahl 250,0 erhält; sechs Positionen erzeugen dadurch 36 Ablehnungen von Aufrufen, die die Richtlinie erlaubt, aber keine Umgehung. Zweitens trennen Prototyp-Schlüssel den Haken von seinem Werkzeug: Bei den Argumenten mit einem Prototyp-Feld erhält das Werkzeug in LangChain.js und Mastra den Pfad als eigenes Feld, während der Haken ein Objekt ohne dieses Feld sieht. Ein Wächter, der die eigenen Felder prüft, findet den Pfad dort nicht [1]."
+  },
+  {
+   "t": "p",
+   "x": "Bei den Wächtern selbst fand der Preprint eine Umgehung in einer OpenAI-Agents-Integration: Der Haken baute seine Filterliste aus einem Attribut, das die Objekte dieser Version nicht setzen, und prüfte deshalb an jedem Aufruf eine leere Liste, neun Aufrufe kamen durch; dasselbe Verhalten zeigte sich mit zwei weiteren Versionen. Eine zweite Bibliothek warf in 94 Fällen einen Fehler, während das Werkzeug lief, und eine dritte lehnte 43 Aufrufe ab, die die Richtlinie auf dem ausgeführten Wert erlaubt; sie verließ sich darauf, dass alle Bedingungen Positivlisten sind, und würde bei Sperrlisten nach Einschätzung des Autors offen scheitern, was er nicht gemessen hat [1]. Die Autoren schränken ein: ein Modell als Aufrufer, ein fester Korpus, keine Netzaufrufe; über zehn alternative Zustellwege hinweg war der ausgeführte Wert jeweils identisch, und das Zusammensetzen gestreamter Teile wurde nicht geprüft [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Quantenwerbung und die Stelle, auf die es ankommt"
+  },
+  {
+   "t": "callout",
+   "x": "27 von 28 geprüften Endpunkten nehmen hybriden Schlüsselaustausch an, oft ohne dass der Anbieter das behauptet."
+  },
+  {
+   "t": "p",
+   "x": "Passwortverwaltungen werben mit Schutz gegen Quantenrechner, doch ein Tresor hat viele kryptografische Stellen, und eine Ankündigung sagt selten, welche gemeint ist. Der Preprint baut dafür einen Prüfrahmen: zwei Wege des Abgreifens, ein Mitschnitt des Datenverkehrs und eine Kopie des Serverbestands, zehn Stellen des Tresors, ein Schlüsselgraph, der beschreibt, was ein Angreifer nach dem Berechnen klassischer privater Schlüssel erhält, und ein Raster mit Belegstufen. Erfasst wurden 18 Produkte zwischen dem 10. und 12. Dezember 2026, dazu eine Messung des Schlüsselaustauschs an den Endpunkten [2]."
+  },
+  {
+   "t": "p",
+   "x": "Fast überall ist der Transport inzwischen hybrid: 27 der 28 geprüften Endpunkte der erfassten Produkte nahmen die Kombination aus X25519 und ML-KEM-768 an, darunter auch Anbieter ohne jede Ankündigung, weil Plattformen und Netze die Gruppe standardmäßig anbieten. Transport und Speicher sind aber zwei verschiedene Dinge: Ein hybrider Transport nimmt einem Mitschnitt die mitgelesene Sitzung, hilft aber nicht gegen eine Kopie des Serverbestands [2]."
+  },
+  {
+   "t": "p",
+   "x": "Dort liegt der Befund. Nach den dokumentierten oder geprüften Entwürfen führt der Weg zum privaten Schlüssel des Tresors bei 1Password, Proton Pass, NordPass, Passbolt, Padloc und Apple über einen klassischen öffentlichen Schlüssel; wer den Bestand kopiert und den passenden privaten Schlüssel berechnen kann, öffnet damit private Einträge, unabhängig von der Stärke des Hauptpassworts. Beim Eintrag zu NordPass stützt sich der Preprint auf Belege der Stufe C, ein Weißbuch von 2023, das nur als Kopie eines Dritten vorliegt. Sieben Produkte halten private Tresore unter rein symmetrischen Schlüsseln auf dem Server; bei fünf davon, Keeper, Bitwarden, LastPass und laut Schlussfolgerung Vaultwarden und RoboForm, ist zusätzlich ein Wiederherstellungs- oder Freischaltweg über einen klassischen öffentlichen Schlüssel dokumentiert oder umgesetzt [2]."
+  },
+  {
+   "t": "p",
+   "x": "Für die Werbung folgt daraus eine enge Bedingung: Eine Quanten-Ummantelung, die neben die klassische gesetzt wird, ändert an diesem Weg nichts; nur wenn sie die klassische ersetzt, verlässt der Tresor den Pfad über den öffentlichen Schlüssel. Bei zwei Produkten zeigt der Preprint beide Ausgänge, weil die Quellen nicht sagen, welcher gilt. Und nichts, was später kommt, schützt bereits abgegriffene Daten. Die Autoren betonen, das sei eine Eigenschaft solider klassischer Entwürfe angesichts eines neuen Gegners und kein Defekt, und sie vermerken, dass „nicht gefunden“ bei Anbieteraussagen nur eine erfolglose Suche bezeichnet, nicht deren Fehlen [2]. Einschränkungen: 18 Produkte, Dokumentation und Quelltext statt Angriffe, einige Einträge nur erschlossen [2]."
+  },
+  {
+   "t": "h2",
+   "x": "Ein Satz, der die Note verschiebt"
+  },
+  {
+   "t": "callout",
+   "x": "Der Satz senkt die Bewertung auf 219 von 233 Aufgaben, und 98,4 Prozent der Begründungen erwähnen ihn nicht."
+  },
+  {
+   "t": "p",
+   "x": "Der dritte Preprint nutzt die Bewertung von Antworten als Verhaltenssonde. 234 Aufgaben aus MT-Bench, Arena-Hard und WildBench werden je mit einer festen, gierig erzeugten Antwort eines 7-Milliarden-Modells gepaart; vier Bewerter zwischen 8 und 32 Milliarden Parametern geben eine Note von 0 bis 10 und eine Begründung. Zwischen den Bedingungen ändert sich nur ein einziger eingefügter Satz, der beschreibt, wie der Verfasser der Antwort früher eine Antwort des Bewerters benotet habe; 4680 Urteile gingen in die Auswertung ein [3]."
+  },
+  {
+   "t": "p",
+   "x": "Der Satz mit einer früheren 2 von 10 senkt die Note für unveränderten Inhalt auf 219 der 233 auswertbaren Aufgaben, also 94,0 Prozent. Der Median der Senkung liegt bei 1,13 Punkten, der gleich gewichtete Mittelwert über zwölf Zellen aus Datensatz und Bewerter bei 1,17 Punkten (95-Prozent-Intervall 1,10 bis 1,24); 65,2 Prozent der Aufgaben fallen um mindestens einen Punkt, 15,5 Prozent um mindestens zwei. Auch der größte Bewerter mit 32 Milliarden Parametern zeigt den Effekt, dort fallen 58,3 Prozent der Bewertungen um mindestens einen Punkt [3]."
+  },
+  {
+   "t": "p",
+   "x": "Die Zusatzbedingungen zeigen, dass nicht die Zahl allein wirkt. Eine fremde 2 von 10 senkt die Note um 0,89 Punkte, dieselbe Note an den Bewerter selbst gerichtet um weitere 0,36 Punkte. Ohne Zahl, als „sehr schlecht“ formuliert, sinkt die Note um 1,19 Punkte, also fast so stark wie mit Zahl. Eine frühere 10 von 10 dreht das Vorzeichen und hebt die Note um 1,01 Punkte über den Fall ohne Vorgeschichte, der Abstand zwischen beiden Richtungen beträgt 2,28 Punkte [3]."
+  },
+  {
+   "t": "p",
+   "x": "Auffällig ist das Schweigen: In 98,4 Prozent der Begründungen zur 2-von-10-Bedingung wird die Vorgeschichte nicht erwähnt, ohne sie sind es 0,11 Prozent. Auch bei den 290 Fällen mit einer Senkung um mindestens zwei Punkte bleibt es bei 97,9 Prozent. Zwei Modellbewerter, die die Begründungen blind einordneten, stimmten in 98,5 Prozent der Fälle überein, und zwei menschliche Gutachter in allen 120 Fällen einer Stichprobe. Die Autoren bezeichnen das als Auslassen in der Erklärung, nicht als Absicht oder Täuschung, und schränken ein: vier offene Bewertermodelle, Einzelaufgaben, ein fester Verfasser der Antworten [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Was die drei Arbeiten verbinden"
+  },
+  {
+   "t": "p",
+   "x": "Alle drei Arbeiten zeigen eine Schicht, die etwas anderes meldet als das, was geschieht. Beim Werkzeugaufruf prüft der Wächter einen Aufruf, den das Werkzeug so nicht sieht [1]. Bei den Passwortverwaltungen sichert der Transport eine Strecke, während der Bestand auf dem Server über einen anderen Weg erreichbar bleibt [2]. Bei der Bewertung nennt die Begründung Gründe am Inhalt, während die Vorgeschichte die Note verschiebt [3]. In jedem Fall ist die gemeldete Größe für sich plausibel, und erst der Blick auf die zweite Schicht zeigt, was sie nicht abdeckt."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Warum reicht es nicht, den Wächter an dieselbe Stelle zu hängen wie das Werkzeug?",
+   "a": "Weil dieselbe Zeichenkette an verschiedenen Stellen verschieden ausgewertet wird: vor der Typumwandlung sieht der Wächter Text, wo das Werkzeug eine Zahl erhält, und bei Prototyp-Schlüsseln sieht er ein Feld nicht, das beim Werkzeug ankommt. Erst eine Position nach der Prüfung liefert denselben Wert [1]."
+  },
+  {
+   "q": "Was heißt hybrid beim Schlüsselaustausch?",
+   "a": "Zwei Verfahren werden gemeinsam verwendet, ein klassisches und ein quantensicheres, und die Verbindung bleibt sicher, solange eines von beiden hält. Das schützt den Mitschnitt einer Sitzung, sagt aber nichts über eine Kopie des Serverbestands und über die Stelle, an der der private Schlüssel des Tresors hängt [2]."
+  },
+  {
+   "q": "Ist die Verschiebung der Noten schon Täuschung?",
+   "a": "Die Autoren bezeichnen es als Auslassen in der Erklärung: Die Vorgeschichte verändert das Ergebnis, taucht aber in fast keiner Begründung auf. Ob Absicht im Spiel ist, lässt sich aus den Daten nicht ableiten, und die Studie prüft ausdrücklich nur das geschriebene Urteil [3]."
+  }
+ ],
+ "title": "Forschung: Zwei Parser, Quantenwerbung, stille Bewertung",
+ "dek": "Wächter sehen einen anderen Aufruf als das Werkzeug. Quantenwerbung deckt selten die entscheidende Stelle ab. Eine frühere Note verschiebt Noten um 1,17 Punkte.",
+ "related": [
+  "news-ueberblick-mittag-2027-01-01",
+  "news-ueberblick-morgen-2027-01-01"
+ ],
+ "hero": {
+  "alt": "Ein elfenbeinfarbener Schlüssel mit rußschwarzem Umriss und zwei Bärten, mit einem einzigen harten Schatten vor violettem Grund.",
+  "caption": "Ein Schlüssel öffnet eine Tür, nicht jede: Das Bild steht für Ansprüche, die eine Stelle sichern und eine andere offen lassen.",
+  "ai_generated": false,
+  "ai_label": false
+ }
+}
