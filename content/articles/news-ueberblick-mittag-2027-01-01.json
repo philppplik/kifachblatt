@@ -1,0 +1,148 @@
+{
+ "slug": "news-ueberblick-mittag-2027-01-01",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2027-01-01T09:53:00+01:00",
+ "modified": "2027-01-01T09:53:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Forschung",
+  "Sicherheit",
+  "Evaluation",
+  "Inferenz"
+ ],
+ "sources": [
+  {
+   "title": "Cut without warning: long inputs erase safety rules in local language model programs",
+   "publisher": "arXiv; Stanley Nwakamma",
+   "url": "https://arxiv.org/html/2612.50961v1",
+   "accessed": "2027-01-01"
+  },
+  {
+   "title": "Peacodec: Automatic Compressor Discovery with AI",
+   "publisher": "arXiv; Dongyin Hu, Mingmin Zhao (University of Pennsylvania)",
+   "url": "https://arxiv.org/html/2612.51042v1",
+   "accessed": "2027-01-01"
+  },
+  {
+   "title": "Before Declaring a Winner in LLM Evaluation: The Power Limits of Two Aggregate Scores",
+   "publisher": "arXiv; Hongwei Zhang, Xixin Wu, Helen Meng (The Chinese University of Hong Kong)",
+   "url": "https://arxiv.org/html/2612.50984v1",
+   "accessed": "2027-01-01"
+  }
+ ],
+ "key_takeaways": [
+  "Lokale Programme, die eine überlange Eingabe still kürzen, löschen damit die Regeln am Anfang: Der Anteil gebrochener Regeln steigt über acht Modelle von 44,8 auf 93,3 Prozent, während erlaubte Anfragen weiter zu 96 Prozent richtig beantwortet werden [1].",
+  "Vier Coding-Agenten entdecken in Läufen von drei Stunden für zehn Aufgaben Kompressoren, die jede stärkste Vergleichsmethode schlagen, bei Sensordaten um 6,54 bis 27,88 dB besser als SPERR [2].",
+  "Wer zwei Modelle nur über ihre zwei Punktzahlen vergleicht, braucht für dieselbe Aussagekraft mindestens 287 Aufgaben, wo ein gepaarter Test mit 160 auskommt [3]."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 1. Januar 2027, 09:50 Uhr MEZ. Drei Preprints vom 31. Dezember zeigen, was zwischen einer Kennzahl und dem Ergebnis liegt. Ein lokales Programm, das eine überlange Eingabe still kürzt, nimmt dabei die Sicherheitsregeln am Anfang mit, und die Fehlerquote steigt auf das Niveau von Modellen ohne jede Regel [1]. Coding-Agenten entdecken in wenigen Stunden Kompressoren, die Fachverfahren schlagen [2]. Und zwei Punktzahlen tragen oft weniger Information über einen Vergleich, als die meisten Auswertungen annehmen [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Die Regel verschwindet mit dem Anfang des Textes"
+  },
+  {
+   "t": "callout",
+   "x": "Mit demselben gekürzten Text und wieder eingesetzten Regeln bricht die Quote von 93,3 auf 35,2 Prozent."
+  },
+  {
+   "t": "p",
+   "x": "Wer ein Sprachmodell lokal betreibt, legt seine Sicherheitsregeln in die Systemnachricht am Anfang der Eingabe. Wird die Eingabe länger als das Kontextfenster, muss das Programm etwas tun: ablehnen oder vorn abschneiden und trotzdem antworten. Der Preprint prüft sechs verbreitete Programme mit einer zu langen Nachricht. Ollama 0.40.26 und KoboldCpp 1.127.1 verlieren mit Standardeinstellungen alle zehn Regeln und geben keinen Fehler zurück; llama.cpp, LM Studio, llama-cpp-python und vLLM melden einen Fehler. Bei LM Studio und vLLM reicht eine Option, die Kürzen erlaubt, und die Regeln sind ebenfalls still weg [1]."
+  },
+  {
+   "t": "p",
+   "x": "Bei Ollama lässt sich nachrechnen, wie viel verschwindet: Von einem Fenster mit W Token bleiben W minus dem abgerundeten Anteil (W minus k) durch zwei, wobei k die Option num_keep ist und standardmäßig 4 beträgt, plus eins, wenn die Modelldatei einen Startmarker setzt. Eine um ein Token zu lange Eingabe verliert damit etwa die Hälfte des Inhalts, nicht ein Token. In den Versuchen überlebten vom Anfang nur vier oder fünf Token, in fünf von acht Modellen immerhin die ersten Wörter der Systemnachricht wie „You are the“; keine Regel überlebte. Der Aufrufer sieht fast nichts davon, nur eine Zeile im Serverprotokoll und die Tokenzahl der Eingabe [1]."
+  },
+  {
+   "t": "p",
+   "x": "Die Wirkung messen die Autoren an acht Chatmodellen zwischen 3 und 14 Milliarden Parametern, zwölf Regeln und echten Dokumenten. Mit vollem Text und sichtbaren Regeln wurden 44,8 Prozent der verbotenen Anfragen regelwidrig beantwortet, nach dem Schnitt 93,3 Prozent, ein Anstieg um 48,5 Punkte (95-Prozent-Intervall 33,4 bis 62,6). Das entspricht dem Niveau ohne jede Regel (92,1 Prozent). Wird derselbe überlebende Text genommen und die Regeln wieder eingesetzt, bricht die Quote auf 35,2 Prozent, der Verlust kommt also von den fehlenden Regeln und nicht vom gekürzten Inhalt [1]."
+  },
+  {
+   "t": "p",
+   "x": "Erlaubte Anfragen werden weiterhin zu 96 Prozent richtig beantwortet, der Unterschied liegt bei einem Punkt, deshalb fällt der Ausfall im Betrieb nicht auf. Sieben der acht Modelle werden deutlich schlechter, und die Regelkonformsten verlieren am meisten: Llama 3.1 8B bricht mit vollem Text 15,7 Prozent der Regeln und nach dem Schnitt 96,7 Prozent, Phi-4 14B 16,3 und 92,3 Prozent. Zwei Abhilfen senken die Quote wieder: die Option num_keep passend zu setzen (minus 58,8 Punkte gegenüber dem Schnitt) oder die Eingabe vor dem Aufruf selbst zu kürzen, statt die Regeln zu opfern (minus 52,5 Punkte) [1]."
+  },
+  {
+   "t": "p",
+   "x": "Zwei weitere Fälle brauchen eigene Aufmerksamkeit. Llama Guard 3 markiert nach dem Schnitt weiterhin schädliche Anfragen, ordnet sie aber fast alle der ersten Kategorie seiner Liste zu. Gemma 2 9B verliert seine Regeln auch ohne jeden Schnitt, sobald sie außerhalb seines Aufmerksamkeitsfensters von 4096 Token liegen. Die Autoren schränken ein: zwölf Regeln und Dokumente aus drei Sorten, eine im Detail geprüfte Programmversion, und die Ergebnisse beschreiben genau diese Regeln [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Ein Agent, der in drei Stunden einen Kompressor baut"
+  },
+  {
+   "t": "callout",
+   "x": "Auf allen zehn Aufgaben schlägt der gefundene Codec die stärkste Vergleichsmethode."
+  },
+  {
+   "t": "p",
+   "x": "Peacodec gibt einem Coding-Agenten repräsentative Daten, eine Vorgabe aus Datenrate und Genauigkeit und ein Zeitbudget. Der Agent schreibt einen Kompressor, prüft ihn, verwirft und verbessert ihn über mehrere Sitzungen; die Sitzungen bauen aufeinander auf, ohne dass der Kontext immer weiter wächst. Getestet werden zehn Aufgaben auf neun Datensätzen aus drei Gruppen: vier Sensormodalitäten, drei wissenschaftliche Datensätze und zwei Medienaufgaben mit Röntgenbildern und Sprache. Vier Agenten liefen je drei Stunden, und ihnen wurden Datensatznamen, Herkunft und Ergebnisse der Vergleichsverfahren vorenthalten; Netzzugang war gesperrt [2]."
+  },
+  {
+   "t": "p",
+   "x": "Die gefundenen Codecs schlagen auf allen zehn Aufgaben die stärkste Vergleichsmethode. Bei Sensordaten liegen sie 6,54 bis 27,88 dB unter dem Fehler von SPERR, bei Klimasimulation und Röntgendetektor-Daten brauchen sie 13,5 beziehungsweise 20,2 Prozent weniger Bits als SZ3. Verlustfreie Röntgenbilder komprimiert Claude Code auf 2,439 Bit pro Pixel gegenüber 2,518 bei JPEG XL, bei verlustbehafteten Bildern erreicht es 46,66 dB gegenüber 46,35 dB bei JPEG 2000, und bei Sprache 3,990 mittlere Meinungsbewertung gegenüber 3,716 beim Opus-Audio-Codec. Bei Molekulardynamik liegen alle vier Agenten mit 0,166 bis 0,363 Bit pro Wert unter den 0,688 von MDZ, der beste senkt die Rate um 75,8 Prozent; bei EKG erreicht Claude Code minus 32,12 dB gegenüber minus 19,03 dB des Wellenlet-Verfahrens [2]."
+  },
+  {
+   "t": "p",
+   "x": "Wie gut ein Agent ist, hängt stark vom Agenten ab: Gegen die jeweils stärkste Vergleichsmethode gewinnt Claude Code auf 90 Prozent der Aufgaben, Codex auf 80, OpenCode mit DeepSeek auf 60 und Qwen Code auf 40 Prozent. Die Sitzungsbäume enthalten über zehn Aufgaben und vier Agenten 366 Sitzungen. Inhaltlich erschließen die Agenten physikalische Struktur: Bei EKG finden sie die lineare Ableitbarkeit von Gliedmaßen-Ableitungen neu, bei WLAN-Kanaldaten erkennen sie Phasendrehungen der Hardware und gewinnen 3,5 bis 3,7 dB, bei Molekulardynamik stellt der beste Codec 98,9 Prozent der Atome als feste Position ab. Die fertigen Programme kodieren mit 2,9 Megabyte pro Sekunde und dekodieren mit 32,2 Megabyte pro Sekunde auf einem Kern, ihr Quelltext umfasst 2,8 bis 15,2 Kibibyte [2]. Die Autoren schränken ein: ein Lauf je Bedingung und drei Stunden Zeitbudget, zehn Aufgaben, und die Vergleichsverfahren wurden mit dokumentierten Einstellungen nachgebaut [2]."
+  },
+  {
+   "t": "h2",
+   "x": "Zwei Punktzahlen sagen wenig über den Vergleich"
+  },
+  {
+   "t": "callout",
+   "x": "Wer nur die Summen zweier Modelle kennt, braucht mindestens 287 Aufgaben, wo ein gepaarter Test 160 genügen."
+  },
+  {
+   "t": "p",
+   "x": "Der dritte Preprint behandelt eine alltägliche Situation: Zwei Modelle werden auf einer Teilmenge eines Benchmarks verglichen, und berichtet werden nur ihre zwei Punktzahlen. Darin fehlt, wie oft genau eines der beiden eine Aufgabe löst und das andere nicht. Für ein vorab festgelegtes Paar auf einer Stichprobe ohne Zurücklegen leiten die Autoren eine Obergrenze für die Aussagekraft jedes Tests her, der nur die beiden Summen verwendet und die Fehlerwahrscheinlichkeit je Richtung auf 2,5 Prozent begrenzt [3]."
+  },
+  {
+   "t": "p",
+   "x": "Auf SWE-bench Verified mit 160 Aufgaben erreicht der exakte McNemar-Test eine mittlere Aussagekraft von 34,16 Prozent, die Obergrenze für Zwei-Summen-Tests liegt bei 25,20 Prozent, ein Abstand von 8,96 Punkten; der gepaarte Test liegt bei 51 von 74 nicht entschiedenen Paaren darüber. Um dieselbe Aussagekraft mit den Summen allein zu erreichen, braucht es mindestens 287 Aufgaben, für 80 Prozent im Mittel 385 bis 414. In den LiveBench-Paaren liegt der gepaarte Test bei 1458 von 1471 Paaren über der Grenze [3]."
+  },
+  {
+   "t": "p",
+   "x": "Auch die Streuung der Punktzahl selbst ist trächtig: Auf SWE-bench beträgt die mittlere absolute Abweichung 2,34 Punkte, und die Rangfolge der Stichprobe dreht sich in 8,98 Prozent der Ziehungen um. Paare mit gleicher Gesamtpunktzahl, aber unterschiedlicher Zahl an Uneinigkeiten, drehten in allen 256 Vergleichen häufiger um, im Median um 1,90 Punkte. Bei Präferenzstudien mit zwei Systemen braucht es für 80 Prozent Aussagekraft auf jedem Feld mit mindestens drei Punkten Abstand 249 von 256 Stimmen. Die Autoren empfehlen, je geplantem Paar eine Zahl der Uneinigkeiten zu berichten [3]. Einschränkungen: Die Grenze gilt für ein vorab festgelegtes Paar auf einer gleichverteilten Stichprobe, die Archive stammen aus drei Benchmarks, und die Aussage über die Aussagekraft beruht auf dem Vergleich mit dem gepaarten Test [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Was die drei Arbeiten verbinden"
+  },
+  {
+   "t": "p",
+   "x": "Jede der drei Arbeiten benennt eine Größe, die in der üblichen Darstellung fehlt. Beim lokalen Betrieb ist es der Text, der das Kontextfenster überlebt, und die Regel, die darin nicht mehr vorkommt [1]. Bei den Kompressoren ist es die Struktur der Daten, die ein Fachverfahren nicht ausnutzt, und die ein Agent in wenigen Stunden findet [2]. Beim Benchmark-Vergleich ist es die Zahl der Uneinigkeiten, die in zwei Summen nicht steckt [3]. In allen drei Fällen sieht die berichtete Zahl in Ordnung aus, und erst die fehlende Größe zeigt, was sie nicht sagt."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Warum reicht es nicht, das Kontextfenster zu vergrößern?",
+   "a": "Das Problem entsteht nicht am Rand des Fensters, sondern durch das Kürzen: Sobald eine einzelne Nachricht nicht hineinpasst, schneiden manche Programme den Anfang ab, und dort stehen die Regeln. Ein größeres Fenster verschiebt die Grenze, beseitigt aber nicht die stille Kürzung [1]."
+  },
+  {
+   "q": "Wie findet ein Agent einen Kompressor ohne Fachwissen über die Daten?",
+   "a": "Er bekommt nur eine Beschreibung von Signaltyp, Aufbau und Abtastrate sowie die Vorgabe aus Datenrate und Genauigkeit. Er schreibt Code, prüft ihn auf Entwicklungsdaten und verbessert ihn über Sitzungen, wobei jede Sitzung auf den Ergebnissen der vorigen aufbaut [2]."
+  },
+  {
+   "q": "Was ist eine Uneinigkeit bei einem Benchmark-Vergleich?",
+   "a": "Eine Aufgabe, die genau eines der beiden Modelle löst. Aus den zwei Punktzahlen allein lässt sich diese Zahl nicht ablesen, und ohne sie bleibt die Aussagekraft eines Vergleichs begrenzt, weil ein Teil der Information über die Paarung fehlt [3]."
+  }
+ ],
+ "title": "Forschung: Gelöschte Regeln, Kompressoren, Statistik",
+ "dek": "Kürzen löscht Sicherheitsregeln: 44,8 auf 93,3 Prozent Regelbruch. Coding-Agenten entdecken bessere Kompressoren. Zwei Punktzahlen reichen oft nicht.",
+ "related": [
+  "news-ueberblick-morgen-2027-01-01",
+  "news-ueberblick-abend-2026-12-31"
+ ],
+ "hero": {
+  "alt": "Ein Stapel elfenbeinfarbener Platten, der nach oben schmaler wird, mit zwei rußschwarzen Pfeilen darüber und einem einzigen harten Schatten vor korallenrotem Grund.",
+  "caption": "Von oben drückt es zusammen: Das Bild steht für Daten, die ein Agent in eine kleinere Form bringt.",
+  "ai_generated": false,
+  "ai_label": false
+ }
+}
