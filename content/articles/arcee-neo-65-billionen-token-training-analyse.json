@@ -1,0 +1,193 @@
+{
+  "slug": "arcee-neo-65-billionen-token-training-analyse",
+  "lang": "de",
+  "section": "evals",
+  "type": "analysis",
+  "title": "Arcee Neo: 65 Billionen Token und eine Schleife",
+  "dek": "Neo-Lite-Base wurde auf 65 Billionen Token trainiert, Neo-Flash auf 18 Billionen in 19 Tagen auf 2.016 GB300-Karten. Die Schleife lief erst spät mit.",
+  "published": "2027-01-02T07:18:25+01:00",
+  "modified": "2027-01-02T07:18:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Arcee",
+    "Neo-Lite",
+    "Neo-Flash",
+    "Training",
+    "Recheneffizienz"
+  ],
+  "key_takeaways": [
+    "Neo-Lite-Base wurde auf 65 Billionen Token trainiert, Neo-Flash-Base auf 18 Billionen in unter 19 Tagen auf 2.016 GB300. [1]",
+    "Die Schleife wurde erst bei 10,5 Billionen Token eingeschaltet; der Durchsatz blieb bei 94 Prozent. [1]",
+    "Für dieselbe Code-Verlustrate wie Trinity Large braucht das Rezept nach eigener Kurve 156-mal weniger Rechnung. [1]"
+  ],
+  "hero": {
+    "alt": "Eine antike Sanduhr mit Messingkappen, im Siebdruck in Elfenbein und Rußschwarz auf Violett.",
+    "caption": "Zeit und Token: was ein Trainingslauf kostet.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "callout",
+      "title": "Kurzantwort",
+      "x": "Arcee hat Neo-Lite-Base auf 65 Billionen Token trainiert und Neo-Flash-Base auf 18 Billionen in unter 19 Tagen auf 2.016 GB300-Karten. Für die Schleife ab 10,5 Billionen Token behielt der Lauf 94 Prozent des Durchsatzes. Nach eigener Rechnung braucht das neue Rezept 156-mal weniger Rechenzeit für dasselbe Ergebnis wie Trinity Large. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Läufe, zwei Fragen"
+    },
+    {
+      "t": "p",
+      "x": "Neo-Lite-Base hat 206 Milliarden Parameter, 4,07 Milliarden je Token aktiv und 40 Schichten; trainiert wurde es auf 65 Billionen Token. Neo-Flash-Base hat 426 Milliarden Parameter und wurde auf 18 Billionen Token trainiert, davon 15 Billionen bei 64.000 und drei Billionen bei 512.000 Token Kontext. Der kleine Lauf beantwortet die Frage, wie weit sich ein Tokenbudget dehnen lässt; der große, was die Schleife bringt. Beide sind Basismodelle, keine Chatmodelle. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Schleife als Schalter"
+    },
+    {
+      "t": "p",
+      "x": "Arcee hat die Schleife nicht von Anfang an eingeschaltet, sondern 70 Prozent des Trainings abgewartet und erst dann die mittleren Schichten dreimal laufen lassen. Der Verlust stieg kurz an und fiel dann unter das Niveau des Laufs ohne Schleife. Bei Neo-Flash geschah das ab 10,5 Billionen Token; der Durchsatz fiel auf 94 Prozent des mittleren Werts. Die Ausdehnung des Kontexts auf 512.000 Token bei 15 Billionen kostete weitere zehn Prozent. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Rezept spart"
+    },
+    {
+      "t": "p",
+      "x": "Für dieselbe Code-Verlustrate auf dem Oktober-Satz von Uncheatable Eval braucht das neue Rezept nach eigener Kurvenanpassung 156-mal weniger Trainingsrechnung als Trinity Large. Neo-Flash-Base liegt auf der Pareto-Grenze dieses Verlusts und schlägt Trinity Large um 5,16 Punkte auf der eigenen Code-Suite bei rund 24 Prozent weniger Rechnung. Die Rechnung schätzt Arcee mit sechs mal aktiven Parametern mal Token, bei Schleifen zählen die Gewichte je Durchlauf. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Lastverteilung und Experten"
+    },
+    {
+      "t": "p",
+      "x": "Bei Neo-Lite hat Arcee die Zahl der gerouteten Experten je Schicht von 256 auf 512 verdoppelt und wählt weiter nur vier je Token. Die Lastverteilung übernimmt SMEBU: Jede Schicht passt die Auswahlneigung je Experte anhand der Tokenzahl an, mit einem Momentterm, der die Änderungen über die Schritte glättet. Bei Neo-Flash kommen 576 Experten zum Einsatz, dort nutzt Arcee Exact Quantile Balancing. [2] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Daten und Mischung"
+    },
+    {
+      "t": "p",
+      "x": "Neo-Lite sah am Ende 65 Billionen Token, fast viermal so viele wie Trinity Large. Für synthetische Daten baut das Modell zuerst ein Verzeichnis der Aussagen eines Textes und ihrer Abhängigkeiten und erzeugt daraus Umformulierungen, die es selbst gegen das Original prüft. Code wurde in mehreren Paketen mit unterschiedlicher Reihenfolge gepackt und mit Dokumentation, Fragen und Tests angereichert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Durchsatz und Speicher"
+    },
+    {
+      "t": "p",
+      "x": "Die Ankündigung zeigt den Durchsatz je Karte über die kumulierten Token. Nach dem Einschalten der Schleife bei 10,5 Billionen Token fiel er auf 94 Prozent, nach der Kontexterweiterung bei 15 Billionen auf 89 Prozent des Werts bei 64.000 Token. Möglich wurde das durch eigene Kerne für MXFP8 und NVFP4, geplant über 72 Wege Expertenparallelität auf GB300-Racks, dazu Speicherverwaltung mit vorausgeplanter Lebensdauer, selektiver Neuberechnung und Auslagerung auf die Grace-CPU. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Betrieb und Ausfälle"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde auf 28 Racks mit 2.016 GB300-Karten. Im Mittel gab es sieben Ausfälle pro Tag, meist durch Wärme, Speicherfehler und beschädigte Netzwerktechnik; ein Werkzeug namens Astromech verkürzte die Wiederherstellungszeit von 15 auf 2 Minuten, und 92 Prozent der 274 Fälle reparierten sich selbst. Die Gewichte stehen unter OpenMDW 1.1, ohne Zustimmungshürde und ohne Nutzerzahlgrenze; die Karte nennt 852 Gigabyte in BF16 und 340 Gigabyte vorgepackt. [1] [3] [5]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Kennzahl",
+        "Neo-Flash-Base",
+        "Neo-Lite-Base"
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "426 Milliarden",
+          "206 Milliarden"
+        ],
+        [
+          "Aktiv je Token",
+          "7,04 Milliarden, mit Schleife 13,19 Milliarden",
+          "4,07 Milliarden"
+        ],
+        [
+          "Trainings-Token",
+          "18 Billionen, davon 3 bei 512K Kontext",
+          "65 Billionen"
+        ],
+        [
+          "Dauer und Gerät",
+          "unter 19 Tage auf 2.016 GB300",
+          "keine Angabe"
+        ],
+        [
+          "Rechnung",
+          "rund 1,04 mal 10 hoch 24 FLOPs",
+          "keine Angabe"
+        ],
+        [
+          "Durchsatz",
+          "94 Prozent nach Schleife, 89 Prozent nach Kontext",
+          "keine Angabe"
+        ]
+      ],
+      "caption": "Angaben der Ankündigung und beider Modellkarten. Eigenangaben des Anbieters."
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Ein technischer Bericht ist angekündigt. Die 156-fache Ersparnis stammt aus einer angepassten Kurve, nicht aus einem Vergleichslauf mit identischen Bedingungen. Latenz und Kosten je Token nennt die Ankündigung nicht. Und die 65 Billionen Token von Neo-Lite sind ein Anbieterwert ohne unabhängige Zählung. [1] [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der eigentliche Beitrag liegt nicht in einem einzelnen Wert, sondern in der Kombination: Schleife spät einschalten, Kontext danach verdoppeln, Datenmischung mit synthetischen Umformulierungen anreichern. Wer eines davon übernimmt, kann die anderen Schritte getrennt prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was daraus folgt"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahlen sind Eigenangaben des Anbieters, die Rechnung ist seine Schätzung, und ein technischer Bericht steht aus. Der Vergleich mit Trinity Large ist ein Vergleich mit dem eigenen Vorgänger, und die Vergleichsmodelle in den Kurven stammen aus fremden Angaben mit geschätzten Tokenzahlen. Interessant bleibt die Frage, ob andere die Schleife ebenso gewinnbringend einsetzen; Arcee hat die Gewichte offen gelegt, damit lässt sich nachmessen. Bis dahin bleibt es ein Rezept mit überzeugenden Kurven und ohne fremde Prüfung. [1] [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arcee AI: Introducing Neo-Flash-Base und Neo-Lite-Base",
+      "publisher": "Arcee AI",
+      "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+      "accessed": "2027-01-02"
+    },
+    {
+      "title": "Hugging Face: Modellkarte Neo-Flash-Base",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+      "accessed": "2027-01-02"
+    },
+    {
+      "title": "Hugging Face: Modellkarte Neo-Lite-Base",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+      "accessed": "2027-01-02"
+    },
+    {
+      "title": "Hugging Face API: Neo-Flash-Base mit Lizenz, Datum und Dateiliste",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/arcee-ai/Neo-Flash-Base",
+      "accessed": "2027-01-02"
+    },
+    {
+      "title": "Lizenzdatei Neo-Flash-Base: OpenMDW 1.1",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base/raw/main/LICENSE",
+      "accessed": "2027-01-02"
+    }
+  ],
+  "related": [
+    "modelle-und-agenten-evaluieren",
+    "xing-4-1-flash-benchmarks-anbieterangaben-analyse",
+    "hersteller-benchmarks-vergleichbarkeit-analyse"
+  ]
+}
