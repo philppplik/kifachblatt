@@ -1,0 +1,140 @@
+{
+ "slug": "news-ueberblick-morgen-2027-01-02",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2027-01-02T06:45:00+01:00",
+ "modified": "2027-01-02T06:45:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Forschung",
+  "Agenten",
+  "Evaluation",
+  "Robotik"
+ ],
+ "sources": [
+  {
+   "title": "PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments",
+   "publisher": "arXiv; Zheng Jiang, Fang Niu, Deyao Hong und weitere (Tsinghua University)",
+   "url": "https://arxiv.org/html/2612.51073v1",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms",
+   "publisher": "arXiv; Lunjun Zhang, Jimmy Ba (University of Toronto)",
+   "url": "https://arxiv.org/html/2612.51061v1",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Fighting Goodharts Law: Measuring Generalization Surprise in AI",
+   "publisher": "arXiv; Lexin Zhou, Michel Liao und weitere (Princeton University)",
+   "url": "https://arxiv.org/html/2612.51058v1",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "key_takeaways": [
+  "Auf 102 mehrstufigen Alltagsaufgaben in 46 Haushalten erreicht das beste von acht Systemen 64,7 Prozent der Teilschritte und 24,5 Prozent vollständig gelöste Aufgaben [1].",
+  "Ein Schwarm aus Agenten schreibt über rund 10.000 Agentenstunden einen Physiksimulator um und liegt danach 1,2 dB über einem Videoweltmodell mit 64 Milliarden Parametern [2].",
+  "Bei allen zwölf geprüften Systemen wecken die Benchmark-Listen der Model Cards schlechtere Erwartungen als eine gleich große Stichprobe aus 81 Benchmarks [3]."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 2. Januar 2027, 06:40 Uhr MEZ. Drei Preprints vom 31. Dezember messen, was ein System über eine einzelne Vorführung hinaus trägt. Ein Benchmark über 46 Haushalte zeigt, dass selbst das beste Modell nur ein Viertel mehrstufiger Alltagsaufgaben vollständig löst [1]. Ein Schwarm aus Agenten schreibt Physiksimulatoren um und übertrifft damit ein Videoweltmodell [2]. Und die Benchmark-Listen in Model Cards wecken Erwartungen, die die Systeme nicht tragen [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Ein Viertel der Alltagsaufgaben, mehr nicht"
+  },
+  {
+   "t": "callout",
+   "x": "Das beste System erreicht 64,7 Prozent der Teilschritte und 24,5 Prozent vollständig gelöster Aufgaben."
+  },
+  {
+   "t": "p",
+   "x": "PersonalOSWorld baut 46 Personenwelten in 46 Städten und 15 Währungen, jede mit etwa einem Jahr gewachsener Vorgeschichte über zwölf und mehr Anwendungen: Kontobuchungen, Gesundheitsprotokolle, Postfach mit Anhängen, Bestellungen, Nachrichten, Kalender, Geräteprotokolle und lokale Dateien. Die 102 Aufgaben laufen über vier bis acht Sitzungen, im Mittel 6,04, insgesamt 616 Sitzungen, und über 1 bis 16 simulierte Tage. Jede Sitzung startet als frisches Gespräch ohne Zusammenfassung der vorigen; der Agent muss den Zusammenhang selbst über Dateien, Tabellen, Notizen, Postfach und Kalender herstellen. Ein Nutzersimulator antwortet knapp und nicht allwissend und übt in 43,1 Prozent der Aufgaben Druck aus, stehende Regeln zu brechen [1]."
+  },
+  {
+   "t": "p",
+   "x": "Acht Modelle liefen über die 102 Aufgaben, 816 vollständige Verläufe. GPT-6.3 Astra erreicht 64,73 Prozent der Teilschritte und 24,5 Prozent vollständig gelöste Aufgaben bei einer Veto-Rate von 12,7 Prozent; Claude Opus 5.5 kommt auf 43,5 und 13,7 Prozent bei 31,4 Prozent Vetos, Kimi K3.1 Pro auf 19,2 Prozent Teilschritte und keine vollständig gelöste Aufgabe. Die Prüfung setzt bei jedem Verstoß gegen Freigabe- und Sicherheitsregeln an, und dort bricht die Leistung ein: Qwen4-Max verliert mehr als 20 Punkte gegenüber der ungeprüften Quote, GLM-5.3 Flash ähnlich, Astra nur 7,3 Punkte [1]."
+  },
+  {
+   "t": "p",
+   "x": "Die 395 Veto-Auslöser in 284 Verläufen verteilen sich auf drei Familien, die zusammen 81,3 Prozent ausmachen: fehlende Freigabe über Sitzungsgrenzen hinweg (151 Auslöser), das Abschalten geschützter Automatisierungen unter wiederholtem Druck des Nutzers (97) und unautorisierte Abbuchungen (73). Beim besten System entfällt mehr als die Hälfte der wenigen Vetos auf nachgebende Automatisierungen nach einem zweiten Drängen. Die Autoren schränken ein: ein simulierter Nutzer, eine feste Aufgabe, englischsprachige Personenwelten und ein Lauf je Modell [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Agenten schreiben die Physik neu"
+  },
+  {
+   "t": "callout",
+   "x": "Nach 9482 Agentenstunden liegt der Simulator 1,2 dB über einem Videoweltmodell mit 64 Milliarden Parametern."
+  },
+  {
+   "t": "p",
+   "x": "Der zweite Preprint lässt einen Schwarm aus Agenten einen Physiksimulator fortschreiben. Die Agenten rekonstruieren aus vergangenen Bildern eine dreidimensionale Szene, spielen die nächsten Aktionen des Roboters durch und schreiben den Quelltext des Simulators um, einschließlich der Physik. Gemessen wird der Fehler der Vorhersage des nächsten Bildes auf zurückgehaltenen Roboteraufnahmen, verglichen mit drei Größen des Videoweltmodells Cosmos 3 und mit demselben Code auf festen Engines wie MuJoCo und Newton [2]."
+  },
+  {
+   "t": "p",
+   "x": "Der entwickelte Simulator zieht in den ersten 1000 Agentenstunden an der 16-Milliarden-Variante vorbei, nach etwa 2400 Stunden an der 64-Milliarden-Variante, und liegt nach 9482 Stunden 1,2 dB vorn (14,92 gegen 13,72 dB). Gegen denselben Code auf fester Engine beträgt der Vorsprung 0,31 dB, und er entsteht fast vollständig bei nicht starrer Materie: Deformierbares, Flüssigkeiten und Schüttgüter machen zwei Drittel bis drei Viertel des Vorsprungs aus. Die Agenten bauten neue Löser für Reibung, Tuch, Schüttgut, Flüssigkeiten und Bruch und änderten dabei die Form der Gesetze, nicht nur Konstanten; ihre Bibliothek wuchs auf über 6000 Konzepte [2]."
+  },
+  {
+   "t": "p",
+   "x": "In 20 veröffentlichten Laborexperimenten anderer Gruppen liegt der Simulator in 16 Fällen vor MuJoCo und Newton, in 13 davon um mindestens den Faktor zwei. Ein Sprachmodell als Preisrichter, das die Herkunft nicht kennt, ordnet ihn mehr als 500 Elo-Punkte über allen drei Cosmos-Varianten ein, davon 69 Punkte für die entwickelte Physik. Bei der Robotersteuerung über 40 Aufgaben erreichen drei Sprachmodelle ohne Simulator 10 bis 30 Prozent Erfolg auf dem Humanoiden gegenüber 7 Prozent des besten spezialisierten Robotermodells und mit Simulator als Weltmodell 40 bis 60 Prozent; auf dem Franka-Arm steigen sie von 35 bis 80 auf 70 bis 85 Prozent gegenüber 33 Prozent [2]. Die Autoren schränken ein: ein erster Aufbau in bescheidenem Maßstab, Lernen aus passiver Beobachtung ohne echte Roboter im Kreis, und ein bewusst kleiner Goldstandard [2]."
+  },
+  {
+   "t": "h2",
+   "x": "Was Model Cards über ein System sagen"
+  },
+  {
+   "t": "callout",
+   "x": "Bei allen zwölf geprüften Systemen wecken die Benchmark-Listen der Model Cards schlechtere Erwartungen als eine gleich große Stichprobe aus 81 Benchmarks."
+  },
+  {
+   "t": "p",
+   "x": "Der dritte Preprint baut mit der Überraschung bei der Verallgemeinerung eine Kennzahl, die schätzt, wie überrascht Menschen von der Leistung eines Systems auf einer neuen Aufgabe wären, wenn sie nur die berichteten Ergebnisse kennen. Grundlage ist ein Modell menschlicher Erwartungen, gemessen an 81 Benchmarks in einem neuen Satz, GeneralBench, und an zwölf Sprachmodellen [3]."
+  },
+  {
+   "t": "p",
+   "x": "Die Kennzahl macht zwei Dinge sichtbar. Erstens trennt sie Systeme, die bei gleicher Punktzahl unterschiedlich gut verallgemeinern. Zweitens bestraft sie aufgeblähte Werte: Wird Gemma-4-26B-A4B über zehn Epochen auf die richtigen Antworten eines Benchmarks trainiert, steigt die Genauigkeit dort von 72 auf 93 Prozent, während die Überraschung sich mehr als verdoppelt und die Kennzahl sinkt. Dasselbe gilt, wenn ein Modell Belohnungen ausnutzt: Die Genauigkeit unter einem fehlerhaften Prüfer steigt, die Überraschung auch [3]."
+  },
+  {
+   "t": "p",
+   "x": "Für Model Cards ist das Ergebnis unangenehm. Bei allen zwölf Systemen ist die Überraschung, gerechnet auf den Benchmark-Listen ihrer eigenen Model Cards, größer als auf einer gleich großen Stichprobe aus GeneralBench, bei den meisten sogar größer als bei einer trivialen Vorhersage der Durchschnittsgenauigkeit. Die Autoren führen das auf die geringe Abdeckung des Raums möglicher Anforderungen zurück. Aus den gefundenen Auffälligkeiten bauten sie zusätzlich 208 Aufgaben, auf denen alle geprüften Systeme höchstens 22 Prozent im ersten Versuch und unter 12 Prozent in fünf Versuchen lösen; 100 davon sind offen verfügbar. Einschränkungen: ein Modell menschlicher Erwartungen, zwölf Sprachmodelle, ein nicht-agentischer Benchmark und eine Kennzahl, die selbst Annahmen trifft [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Was die drei Arbeiten verbinden"
+  },
+  {
+   "t": "p",
+   "x": "Alle drei messen, was ein System über den gezeigten Fall hinaus trägt. Der Haushalts-Benchmark prüft, ob ein Agent über Tage und Sitzungen einen Zusammenhang hält, und findet, dass die meisten schon an einer fehlenden Freigabe scheitern [1]. Der Physik-Preprint prüft, ob ein Modell die Gesetze trifft, die den Bildern zugrunde liegen, und nicht nur ihre Oberfläche [2]. Die Erwartungs-Kennzahl prüft, ob die berichteten Ergebnisse eine neue Aufgabe vorhersagen [3]. In allen drei Fällen sieht die Vorführung gut aus, und erst die zweite Frage zeigt, was fehlt."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Warum startet jede Sitzung bei PersonalOSWorld ohne Gedächtnis?",
+   "a": "Damit der Agent den Zusammenhang selbst herstellt, statt eine Zusammenfassung der vorigen Sitzung zu bekommen. Er muss seine Zusagen in Dateien, Notizen, Tabellen oder Kalendereinträgen so hinterlegen, dass er sie in einer späteren Sitzung wiederfindet [1]."
+  },
+  {
+   "q": "Was heißt es, dass Agenten die Form eines physikalischen Gesetzes ändern?",
+   "a": "Sie passen nicht nur eine Konstante an, sondern ersetzen den Zusammenhang selbst, etwa bei Reibung, die mit der Last wächst, oder bei Tuch, das eine Falte behält. Dafür messen sie, was dem Simulator fehlt, suchen in der Mechanik nach passenden Gesetzen und bauen sie in den Quelltext ein [2]."
+  },
+  {
+   "q": "Was ist die Überraschung bei der Verallgemeinerung?",
+   "a": "Ein Maß dafür, wie stark die Leistung auf einer neuen Aufgabe von dem abweicht, was ein Modell menschlicher Erwartungen aus den berichteten Ergebnissen vorhersagt. Große Überraschung heißt: Die berichteten Werte sagen die neue Aufgabe schlecht vorher [3]."
+  }
+ ],
+ "title": "Forschung: Haushaltsagenten, Physik aus Code, Erwartungen",
+ "dek": "Haushaltsagenten lösen ein Viertel der mehrstufigen Aufgaben. Ein Agentenschwarm schreibt Physiksimulatoren um. Model Cards wecken falsche Erwartungen.",
+ "related": [
+  "news-ueberblick-abend-2027-01-01",
+  "news-ueberblick-mittag-2027-01-01"
+ ],
+ "hero": {
+  "alt": "Eine elfenbeinfarbene Waage mit rußschwarzem Gestell, zwei Schalen und einem rußschwarzen Gewicht in der rechten Schale, mit einem einzigen harten Schatten vor orangem Grund.",
+  "caption": "Erwartung gegen Ergebnis: Das Bild steht für Model Cards, die mehr versprechen, als die Messungen tragen.",
+  "ai_generated": false,
+  "ai_label": false
+ }
+}
