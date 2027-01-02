@@ -1,0 +1,140 @@
+{
+ "slug": "news-ueberblick-mittag-2027-01-02",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2027-01-02T10:14:00+01:00",
+ "modified": "2027-01-02T10:14:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Forschung",
+  "Evaluation",
+  "Robotik",
+  "Training"
+ ],
+ "sources": [
+  {
+   "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+   "publisher": "arXiv; Zixiang Xu, Yuyang Peng, Chenxiao Yu, Jiate Li, Yue Zhao (University of Southern California)",
+   "url": "https://arxiv.org/html/2612.51117v1",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+   "publisher": "arXiv; Sapience Labs (Preprint des Unternehmens)",
+   "url": "https://arxiv.org/html/2612.51103v1",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "An Empirical Study of LLM-Based Robot Coding Agents",
+   "publisher": "arXiv; Qingxiang Zhu, Junjie Lu, Chuheng Zhang, Yaowei Zheng und weitere",
+   "url": "https://arxiv.org/html/2612.51095v1",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "key_takeaways": [
+  "Sieben multimodale Modelle antworten auf dieselbe Frage richtig und gewichten die richtige Antwort trotzdem unterschiedlich, je nachdem in welcher Reihenfolge die Updates eintrafen [1].",
+  "Auffrischung aus einem versionierten Faktenspeicher senkt das Vergessen von 50 bis 94 Prozent auf 4 bis 18 Prozent, auf Modellen von 7 bis 397 Milliarden Parametern; das Lernen einer Änderung braucht dagegen eine ausdrückliche Korrektur [2].",
+  "Roboter-Agenten mit Codeschnittstelle halten eine systematisch verschobene Kamera erstaunlich gut aus: Bei zehnfacher Verschiebung löst das beste Modell 33 von 36 Versuchen, das schwächste 18 [3]."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 2. Januar 2027, 09:55 Uhr MEZ. Drei Preprints vom 31. Dezember prüfen, was hinter einer richtigen Antwort steckt. Multimodale Modelle treffen die richtige Wahl und hängen doch von der Reihenfolge der Zwischenschritte ab [1]. Ein Unternehmen zeigt, welche Art von Auffrischung ein Modell aktuell hält und wo sie endet [2]. Und Roboter-Agenten, die ihren Code selbst schreiben, verkraften erstaunlich fehlerhafte Ortsangaben [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Richtig geantwortet, aber von der Reihenfolge abhängig"
+  },
+  {
+   "t": "callout",
+   "x": "Alle sieben Modelle gewichten die richtige Antwort je nach Reihenfolge der Updates unterschiedlich, obwohl sie meist dasselbe antworten."
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren prüfen eine Bedingung, die sie Endzustands-Hinlänglichkeit nennen: Sobald der Endzustand erreicht ist, soll die Verteilung über die Antworten nur von diesem Zustand abhängen. Der Test fügt dieselben zwei Kanten in einen Graphen in umgekehrter Reihenfolge ein und hält Endgraph, Frage, Antwortmöglichkeiten und Eingabeform fest. Gemessen wird der Vorsprung der richtigen Antwort im Logarithmus der Wahrscheinlichkeit gegenüber der stärksten Alternative, bereinigt um eine Kontrollfrage, deren Antwort sich durch die Updates nicht ändert. Geprüft wurden 24 Graphen als Text und als Bild, je Modell 384 Aufgaben und 192 Paare [1]."
+  },
+  {
+   "t": "p",
+   "x": "Bei allen sieben Modellen hängt dieser Vorsprung von der Reihenfolge ab, der größte bereinigte p-Wert liegt bei 0,027. Am deutlichsten wird es bei einem Modell, das 361 von 384 Aufgaben richtig löst und in nur einem von 192 Paaren die Antwort wechselt: Bei Fragen nach dem kürzesten Weg im Text sind alle Antworten in beiden Reihenfolgen richtig, und trotzdem beträgt der bereinigte Unterschied minus 0,547 (Intervall minus 0,766 bis minus 0,328). In vier von acht Bedingungen der beiden Hauptmodelle ist die Trefferquote in beiden Reihenfolgen perfekt, in drei davon bleibt der Vorsprung trotzdem reihenfolgeabhängig [1]."
+  },
+  {
+   "t": "p",
+   "x": "Auf größeren Graphen mit sechs und acht Knoten bestand Gemma-4-12B die Vorprüfung in sieben Konfigurationen, und in allen sieben wurde die Nullhypothese verworfen (größter bereinigter p-Wert 0,00089); die beiden Qwen-Modelle fielen in mindestens einer Bedingung durch die Vorprüfung, sodass das vorab festgelegte Breitenkriterium nicht erfüllt wurde. Bei Fragen nach dem kürzesten Weg auf Bildern liegt der Unterschied in 18 von 21 bestandenen Bedingungen unter null. Eine korrekte Beschreibung des Endzustands verringert den Effekt in drei von vier Vergleichen, eine veraltete Beschreibung vergrößert ihn dagegen deutlich. Im Inneren der Modelle lässt sich der Effekt an der Position vor der Antwort durch Aktivierungs-Patching verändern, an der Stelle des zweiten Updates dagegen nicht [1]. Die Autoren schränken ein: ein kontrollierter Graph-Test, sieben Modelle, und die innere Analyse an einer festen Schicht je Modell [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Vergessen ist der leichte Teil"
+  },
+  {
+   "t": "callout",
+   "x": "Mit Auffrischung fällt das Vergessen von 50 bis 94 Prozent auf 4 bis 18 Prozent."
+  },
+  {
+   "t": "p",
+   "x": "Der zweite Preprint stammt von Sapience Labs und fragt, was fortgesetztes Training aus einem Speicher versionierter Fakten leisten muss: Bekanntes behalten, eine Änderung lernen und die Änderung anwenden. Die Autoren messen auf Modellen von 7 bis 397 Milliarden Parametern. Wird der Speicher beim Nachtraining mitgespielt, sinkt das Vergessen von 50 bis 94 Prozent ohne Auffrischung auf 4 bis 18 Prozent mit ihr [2]."
+  },
+  {
+   "t": "p",
+   "x": "Das Lernen einer Änderung ist schwerer. Wird nur der neue Wert wiederholt, bleibt die alte Bezeichnung oft stehen: Auf Llama-3.1-8B beantworteten die Modelle 58,0 beziehungsweise 39,9 Prozent der geänderten Fakten mit dem aktuellen Wert, mit sechs zusätzlichen Wiederholungen, die alten und neuen Wert nebeneinander nennen, waren es 95,1 und 81,5 Prozent; auf dem zweiten Datensatz sind das 41,7 Punkte mehr (Intervall 32,7 bis 50,6). Der Lerner übernimmt dabei jede genannte Paarung, auch absichtlich falsche: Mit vertauschten Paaren fiel die Quote auf 23,8 Prozent. Sechs schlichte Zeilen der Form alt nach neu genügten für 86,9 Prozent auf Llama und 95,5 Prozent auf Qwen [2]."
+  },
+  {
+   "t": "p",
+   "x": "Über 31 Nächte mit sechs Monaten Wikidata-Änderungen nach dem Trainingsstand erreichte ein Modell 97,3 Prozent der 417 aktuellen Faktenfragen, gegenüber 3,6 Prozent des untrainierten Modells, und gab bei keiner der 238 geänderten Tatsachen den alten Wert. Gewöhnliches Weitertraining kam auf 4,2 Prozent, ein reiner Abruf aus demselben Speicher auf 99,5 Prozent. Die Anwendung der Änderung bleibt die schwächste Stelle: Beim Schreiben eines Aufrufs an einer Codestelle erreichten die trainierten Modelle 15 bis 30 Prozent, bei ausführbaren Syntheseaufgaben 7 bis 17 Prozent. Die Autoren schränken ein: ein Preprint des Unternehmens, teils selbst gesetzte Prüfmaßstäbe, und bei den allgemeinen Fähigkeiten verfehlte der vorab festgelegte Test die Marge, auch wenn die Punktschätzungen innerhalb von drei Punkten blieben [2]."
+  },
+  {
+   "t": "h2",
+   "x": "Roboter, die ohne genaue Koordinaten arbeiten"
+  },
+  {
+   "t": "callout",
+   "x": "Bei zehnfacher Verschiebung der Kamera löst das beste Modell 33 von 36 Versuchen, das schwächste 18."
+  },
+  {
+   "t": "p",
+   "x": "Der dritte Preprint untersucht Agenten, die einen Roboter über Code steuern. Statt Greifpunkte aus Tiefenmessungen und Kalibrierung zu übernehmen, arbeiten sie mit Bildern und kurzen Bewegungsschritten. Getestet wurden 604 Aufgaben auf drei Benchmarks, einmal mit vollständiger Kamerageometrie und einmal nur mit Bildern, dazu gezielte Verschiebungen und Drehungen der Kamera sowie zwei Bildauflösungen [3]."
+  },
+  {
+   "t": "p",
+   "x": "Ohne ausdrückliche Geometrie sinkt die Erfolgsquote des stärksten Modells auf LIBERO-PRO von 92,0 auf 87,5 Prozent und auf RoboCasa von 35,4 auf 29,1 Prozent, auf dem dritten Benchmark bleibt sie gleich; der Tokenverbrauch steigt in allen drei Fällen. Mit einer zehnfachen Verschiebung der Kamera, etwa 70 bis 80 Millimetern, löst das beste Modell 33 von 36 Versuchen, das zweite 31, das dritte 18. Bei fünf Grad Verdrehung kommt das beste Modell auf 11 von 12 Aufgaben, die beiden anderen auf je 7 von 12. Höhere Auflösung hilft: Bei 224 auf 512 Pixel steigt Astra 6.2 auf RoboCasa von 32,6 auf 37,8 Prozent, also 33 gelöste Episoden mehr von 632, bei 49,9 Prozent mehr Token und praktisch gleicher Schrittzahl je Episode [3]."
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren führen die Robustheit auf kürzere, häufigere Bewegungen zurück, bei denen der Agent die Greifhand öfter sieht und nachkorrigieren kann; unter Rauschen steigen die Schritte je Episode deutlich. Sie schränken ein: Simulation, drei Modelle, ein Anbieter, und die Erklärung ist eine Hypothese, kein bewiesener Mechanismus [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Was die drei Arbeiten verbinden"
+  },
+  {
+   "t": "p",
+   "x": "Alle drei Arbeiten prüfen, ob eine Kennzahl das trägt, was sie verspricht. Die Trefferquote sagt nichts über die Reihenfolgeabhängigkeit im Inneren des Modells [1]. Die Zahl der richtigen Antworten sagt nichts darüber, ob ein Modell eine Änderung anwenden kann, wenn der Speicher daneben liegt [2]. Und eine gute Erfolgsquote in sauberer Simulation sagt nichts über den Umgang mit verschobenen Koordinaten [3]. In jedem Fall bleibt die Antwort richtig, und erst die zweite Messung zeigt, wie belastbar sie ist."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was bedeutet Endzustands-Hinlänglichkeit?",
+   "a": "Die Forderung, dass die Verteilung über die Antworten nur vom erreichten Endzustand abhängt. Zwei Reihenfolgen von Updates, die denselben Endzustand ergeben, dürfen die Wahrscheinlichkeit der richtigen Antwort nicht unterschiedlich gewichten [1]."
+  },
+  {
+   "q": "Warum reicht es nicht, beim Nachtraining nur den neuen Wert zu wiederholen?",
+   "a": "Bei einer Umbenennung fragt die Prüfung nach dem alten Namen. Wird nur der neue Wert wiederholt, entsteht keine Verbindung zwischen alter und neuer Bezeichnung, deshalb braucht es eine ausdrückliche Korrektur, die beide nennt [2]."
+  },
+  {
+   "q": "Wie robust sind Roboter-Agenten gegen falsche Ortsangaben?",
+   "a": "In den Tests recht robust, solange sie in kurzen Schritten arbeiten und die Greifhand dabei oft sehen. Sie brauchen dann mehr Schritte und Token, kommen aber auch bei deutlich verschobener Kamera noch zum Ziel; das ist eine Erklärung der Autoren, kein bewiesener Mechanismus [3]."
+  }
+ ],
+ "title": "Forschung: Reihenfolge, Faktenpflege, blinde Roboter",
+ "dek": "Modelle antworten richtig, hängen aber von der Reihenfolge ab. Auffrischung senkt Vergessen auf 4 bis 18 Prozent. Roboter verkraften verschobene Koordinaten.",
+ "related": [
+  "news-ueberblick-morgen-2027-01-02",
+  "news-ueberblick-abend-2027-01-01"
+ ],
+ "hero": {
+  "alt": "Ein elfenbeinfarbener Aktenschrank mit drei Schubladen und rußschwarzen Griffen, mit einem einzigen harten Schatten vor blauem Grund.",
+  "caption": "Nachziehen, Schublade für Schublade: Das Bild steht für einen Speicher, der Fakten versioniert hält.",
+  "ai_generated": false,
+  "ai_label": false
+ }
+}
