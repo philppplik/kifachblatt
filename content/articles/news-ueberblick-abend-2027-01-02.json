@@ -1,0 +1,144 @@
+{
+ "slug": "news-ueberblick-abend-2027-01-02",
+ "lang": "de",
+ "section": "ueberblick",
+ "type": "news",
+ "published": "2027-01-02T16:11:00+01:00",
+ "modified": "2027-01-02T16:11:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Forschung",
+  "Training",
+  "Weltmodelle",
+  "Systeme"
+ ],
+ "sources": [
+  {
+   "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+   "publisher": "arXiv; Ciem Cornelissen, Sam Leroux, Pieter Simoens (IDLab, Ghent University – imec)",
+   "url": "https://arxiv.org/html/2612.51122v1",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
+   "publisher": "arXiv; Ziyang Xu, Haitian Zhong und weitere",
+   "url": "https://arxiv.org/html/2612.51113v1",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "When Does Scheduling Help? Rules, Fixed Periods and a Learning Agent for Delta-CRDT Synchronization on Battery-Constrained Replicas",
+   "publisher": "arXiv; Y. Santhosh Ashish, Ireddi Rakshitha, Yashwanth Devavarapu",
+   "url": "https://arxiv.org/html/2612.51079v1",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "key_takeaways": [
+  "Ein Weltmodell braucht nur für 1 Prozent der Episoden Handlungsmarken und löst im Mittel 75,3 Prozent der Planungsaufgaben, ein Vergleichsmodell mit allen Marken 64,4 Prozent [1].",
+  "Beim Training mit bestätigbaren Belohnungen hebt eine symmetrische Gewichtung die Trefferquote auf umstrittenen Logikaufgaben um 6,4 Punkte, und eine inhaltlich gleiche Textänderung bringt den größten Teil davon schon allein [2].",
+  "Für das Abgleichen auf Akku-Geräten spart eine Regel bis zu 13 Prozent Energie je geliefertem Megabyte, doch ein fester Abstand von fünf Kontakten liefert mehr und günstiger; die Regel schlägt ihn nicht [3]."
+ ],
+ "body": [
+  {
+   "t": "p",
+   "x": "Quellenstand: 2. Januar 2027, 16:00 Uhr MEZ. Drei Preprints vom 31. Dezember, die alle an derselben Frage hängen: Wie viel Beschriftung, wie viel Rückmeldung und wie viel Takt braucht ein lernendes System wirklich? Ein Weltmodell lernt aus unbeschriftetem Video und sieht Handlungen erst am Ende [1]. Eine Trainingsmethode verteilt die Rückmeldung nur dorthin, wo sie hingehört [2]. Und eine Studie misst, wann ein Gerät mit wenig Akku seine Daten überhaupt senden soll [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Weltmodell aus Video, Handlungen zum Schluss"
+  },
+  {
+   "t": "callout",
+   "x": "Mit Handlungsmarken für 1 Prozent der Episoden löst LaFreeWM im Mittel 75,3 Prozent der Planungsaufgaben, LeWM mit allen Marken 64,4 Prozent."
+  },
+  {
+   "t": "p",
+   "x": "Ein Weltmodell, das aus Bildern plant, braucht üblicherweise für jeden Schritt jeder Episode eine Handlungsmarke. LaFreeWM von Cornelissen, Leroux und Simoens (Ghent University und imec) trainiert einen kompakten Encoder und ein latentes Dynamikmodell zuerst auf unbeschriftetem Video. Ein inverses Modell benennt die Veränderung zwischen zwei Bildern mit einem diskreten Code und ersetzt damit die echte Handlung. Gelernt wird an 500 Aufgaben je Umgebung, die Bewertung läuft auf vier Umgebungen mit je 500 Aufgaben, die kein Training gesehen hat [1]."
+  },
+  {
+   "t": "p",
+   "x": "Mit Marken für 1 Prozent der Episoden kommt LaFreeWM auf 75,3 Prozent im Mittel über die vier Umgebungen, LeWM mit Marken für alle Episoden auf 64,4 Prozent und mit 1 Prozent auf 66,0 Prozent. DINO-WM erreicht 80,5 Prozent, braucht dafür aber alle Marken und einen großen eingefrorenen Encoder und 20 bis 43 Sekunden je Plan, während LaFreeWM 0,3 Sekunden braucht. Der Vorsprung liegt fast ganz auf PushT, wo der Agent klein ist: 53,4 gegen 16,6 Prozent bei gleichen Marken. Auf Reacher ist LeWM um 4 bis 8 Punkte besser, auf TwoRoom liegen beide gleich [1]."
+  },
+  {
+   "t": "p",
+   "x": "Ein zweiter Befund betrifft die Umgebung. Bekommt jede Episode ein eigenes Hintergrundfoto, lösen die Modelle nur noch 5 bis 8 Prozent der Aufgaben, und Marken für alle Episoden helfen nicht. Der Encoder folgt dem Foto statt dem Agenten, die Position ist aus der Einbettung nicht ablesbar (Bestimmtheitsmaß etwa null). Ein zweites markenfreies Ziel, die sichtbare Veränderung zwischen zwei Bildern, dreht das um: Die Position ist wieder lesbar (Bestimmtheitsmaß mindestens 0,96), und über drei Umgebungen steigt die Quote auf 68 Prozent mit 1 Prozent und 75 Prozent mit 10 Prozent Marken. Umsonst ist das nicht: Auf Cube fällt die Quote um 7 bis 8 Punkte, weil der Arm mehr Bildfläche bewegt als der Würfel. Die Autoren schränken ein: alles in Simulation, Ziele 15 Schritte entfernt, die Hintergrundfotos blass und stehend, die meisten Ergebnisse aus ein oder zwei Vortrainingsläufen [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Rückmeldung nur dorthin, wo sie hingehört"
+  },
+  {
+   "t": "callout",
+   "x": "Eine symmetrische Gewichtung hält das Rauschen im Training flach: 3,6 mal zehntausendstel gegen 150-fach höhere Werte bei der asymmetrischen Variante."
+  },
+  {
+   "t": "p",
+   "x": "Beim Bestärkungslernen mit bestätigbaren Belohnungen bekommt jede Zeichenfolge einer Antwort dasselbe Gewicht. Bei umgedrehten Regeln rächt sich das: Im Logikspiel Knights and Knaves beantwortet Qwen3-8B 81,5 Prozent der Aufgaben richtig, mit der vertauschten Regel nur 31,8 Prozent, obwohl es die Umkehrung in 98,8 Prozent der Fälle ausspricht. Die Autoren zeigen, dass negative Gewichte auf boilerplate-artige Textteile das Modell in beiden Richtungen verzerren und das Rauschen im Training um das 150- bis 158-Fache anschwellen lassen [2]."
+  },
+  {
+   "t": "p",
+   "x": "Ihre Abhilfe heißt Premise-Lift: Ein eingefrorener Durchlauf auf einer kleinen, ungelabelten Textänderung gibt jedem Zeichengewicht ein Vorzeichen und einen Betrag, symmetrisch verteilt und im Mittel eins. Über 44 Läufe mit vier Modellen von 4 bis 8 Milliarden Parametern verbessert das Verfahren Qwen3-8B auf umstrittenen Logikaufgaben um 6,4 Punkte und im zusammengesetzten Maß um 3,2 Punkte gegenüber der stärksten Vergleichsmethode, in allen drei Zufallsstarter-Wiederholungen; Qwen3-4B gewinnt 13,4 Punkte. Bei Llama-3.1-8B bleibt der Gewinn bescheiden, dafür sinkt die Streuung [2]."
+  },
+  {
+   "t": "p",
+   "x": "Bemerkenswert ist die Zerlegung: Eine inhaltlich gleiche, nur die Form ändernde Textänderung bringt auf Qwen3-8B schon 7,4 Punkte, also den größten Teil des Effekts. Die eigentliche Regelumkehr und der eingefrorene Referenzlauf legen zusammen nur 1,5 Punkte darauf. Die Autoren schränken ein: vier Modelle bis 8 Milliarden Parameter, ein Teil der Verbesserungen nur auf einem Modellpaar, und die Theorie setzt voraus, dass die Belohnung nicht von der Reihenfolge der Gewichte abhängt [2]."
+  },
+  {
+   "t": "h2",
+   "x": "Wann lohnt sich Senden überhaupt?"
+  },
+  {
+   "t": "callout",
+   "x": "Eine Regel spart Energie gegenüber sofortigem Senden, aber ein fester Abstand von fünf Kontakten liefert 6,8 bis 10 Punkte mehr und kostet dabei 6 bis 7 Prozent weniger."
+  },
+  {
+   "t": "p",
+   "x": "Delta-CRDTs verkleinern, was Geräte austauschen, lassen aber offen, wann sie senden. Die Autoren vergleichen in einem Simulator mit fünf Geräten, 250 Takten und 200 Zufallsstarter-Wiederholungen je Szenario vier Wege: sofort senden, einen festen Abstand in Kontakten, eine Regel, die Bandbreite, Verbindung, Akku, Rückstand und Dringlichkeit liest, und einen lernenden Agenten je Gerät. Sender erfahren den Stand des Empfängers nur aus Bestätigungen [3]."
+  },
+  {
+   "t": "p",
+   "x": "Gegen sofortiges Senden verbraucht die Regel in vier von fünf Szenarien 9 bis 13 Prozent weniger modellierte Energie je geliefertem Megabyte und mit der Energieregel 15 bis 23 Prozent weniger; im fünften, unterbrochenen Szenario sind beide gleich. Bytes spart sie nirgends. Der Gewinn kommt fast ganz daher, dass seltener gesendet wird: etwa halb so viele Übertragungen je Megabyte, und die feste Startkosten machen 74 bis 80 Prozent des Unterschieds aus. Gegen einen festen Abstand verliert die Regel: In drei Szenarien liefert ein Abstand von fünf Kontakten 6,8 bis 10 Punkte mehr innerhalb von 30 Takten und kostet 6 bis 7 Prozent weniger Energie, im unterbrochenen Szenario kostet die Regel 31 Prozent mehr. In jedem Szenario gibt es mindestens einen festen Abstand, der sie schlägt [3]."
+  },
+  {
+   "t": "p",
+   "x": "Ein nachträglich ergänzter Lernagent, der die eigenen Protokolle nachspielt, verbessert die Regel um 9,5 Punkte und senkt die Energiekosten auf 0,93-fache, gegen den besten festen Abstand des jeweiligen Szenarios gewinnt er aber nicht. Die Autoren schränken ein: reine Simulation, fünf Geräte, unkalibrierte Energiewerte, Empfangen kostet nichts, und der Lernagent entstand erst nach Kenntnis der Hauptresultate [3]."
+  },
+  {
+   "t": "h2",
+   "x": "Was die drei Arbeiten verbinden"
+  },
+  {
+   "t": "p",
+   "x": "Alle drei fragen, wie viel Rückmeldung nötig ist und wo sie ansetzen muss. Ein Weltmodell kommt mit einem Prozent der Handlungsmarken aus, wenn es die Veränderung zwischen Bildern selbst benennt [1]. Ein Trainingsverfahren verteilt Gewichte symmetrisch und nur dorthin, wo die Änderung sitzt [2]. Und ein Gerät soll gar nicht klüger entscheiden, sondern nur seltener senden [3]. In jedem Fall zeigt sich: Weniger Rückmeldung reicht, wenn sie an der richtigen Stelle sitzt; und eine kluge Regel ist nicht automatisch besser als ein fester Takt."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie lernt ein Weltmodell ohne Handlungsmarken?",
+   "a": "Ein inverses Modell benennt die Veränderung zwischen zwei aufeinanderfolgenden Bildern mit einem diskreten Code, der die Handlung ersetzt. Dadurch lernt der Encoder, dem Agenten zu folgen, auch wenn dieser nur wenige Pixel einnimmt [1]."
+  },
+  {
+   "q": "Warum schadet ein eigenes Hintergrundfoto je Episode so stark?",
+   "a": "Die üblichen Verlustfunktionen belohnen, was sich zwischen zwei Bildern am stärksten ändert. Ein Foto, das die ganze Szene füllt, dominiert dann gegenüber einem kleinen Agenten, und der Encoder bildet das Foto statt der Position ab. Ein Ziel auf die sichtbare Veränderung dreht das um [1]."
+  },
+  {
+   "q": "Was bedeutet symmetrische Gewichtung beim Training?",
+   "a": "Jedes Zeichengewicht tritt mit gleicher Stärke in beiden Vorzeichen auf und ist im Mittel eins. Damit erzeugt Rauschen in der Belohnung im Erwartungswert keinen gerichteten Drift, und boilerplate-artige Textteile werden nicht systematisch nach unten gezogen [2]."
+  },
+  {
+   "q": "Reicht also ein fester Sendeabstand?",
+   "a": "In dieser Simulation ja, in jedem Szenario schlägt mindestens ein fester Abstand die adaptive Regel. Welcher Abstand passt, hängt aber vom Szenario ab, und ein Gerät kennt das Szenario nicht; der Lernagent, der den Abstand selbst sucht, erreicht den besten festen Abstand, schlägt ihn aber nicht [3]."
+  }
+ ],
+ "title": "Forschung: Weltmodell ohne Etiketten, Kredit, Takt",
+ "dek": "Ein Weltmodell braucht Marken nur für 1 Prozent der Episoden. Symmetrische Gewichte heben Logikaufgaben um 6,4 Punkte. Beim Abgleich siegt ein fester Takt.",
+ "related": [
+  "news-ueberblick-mittag-2027-01-02",
+  "news-ueberblick-morgen-2027-01-02"
+ ],
+ "hero": {
+  "alt": "Ein elfenbeinfarbener Trichter mit rußschwarzer Kante und einem Tropfenpaar darunter, mit einem einzigen weichen Schatten vor violettem Grund.",
+  "caption": "Viele Bilder oben, wenige Etiketten unten: Der Trichter steht für ein Weltmodell, das fast ohne Handlungsmarken lernt.",
+  "ai_generated": false,
+  "ai_label": false
+ }
+}
