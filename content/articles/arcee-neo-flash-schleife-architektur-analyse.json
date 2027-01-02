@@ -1,190 +1,190 @@
 {
-  "slug": "arcee-neo-flash-schleife-architektur-analyse",
-  "lang": "de",
-  "section": "architektur",
-  "type": "analysis",
-  "title": "Arcee Neo-Flash: 48 Schichten, dreimal gelesen",
-  "dek": "Neo-Flash-Base hat 426 Milliarden Parameter, 7,04 Milliarden je Durchlauf aktiv und 13,19 mit Schleife. Die mittleren 24 Schichten laufen dreimal.",
-  "published": "2027-01-02T07:18:25+01:00",
-  "modified": "2027-01-02T07:18:25+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "Arcee",
-    "Neo-Flash",
-    "Looped Transformer",
-    "MoE",
-    "Offene Gewichte"
-  ],
-  "key_takeaways": [
-    "426 Milliarden Parameter, aktiv 7,04 Milliarden je Durchlauf und 13,19 Milliarden mit den zwei Zusatzdurchläufen. [2]",
-    "Die mittleren 24 Schichten laufen dreimal mit denselben Gewichten, die effektive Tiefe steigt von 48 auf 96. [2]",
-    "Sparsity 144 zu eins: vier von 576 gerouteten Experten je Token, dazu ein geteilter. [2]"
-  ],
-  "hero": {
-    "alt": "Drei identische Messinggewichte in einer Reihe, im Siebdruck in Elfenbein und Rußschwarz auf Gold.",
-    "caption": "Dreimal dasselbe Gewicht: die Schleife in der Mitte.",
-    "ai_generated": true
+ "slug": "arcee-neo-flash-schleife-architektur-analyse",
+ "lang": "de",
+ "section": "architektur",
+ "type": "analysis",
+ "title": "Arcee Neo-Flash: 48 Schichten, dreimal gelesen",
+ "dek": "Neo-Flash-Base hat 426 Milliarden Parameter, 7,04 Milliarden je Durchlauf aktiv und 13,19 mit Schleife. Die mittleren 24 Schichten laufen dreimal.",
+ "published": "2027-01-02T07:23:00+01:00",
+ "modified": "2027-01-02T07:23:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Arcee",
+  "Neo-Flash",
+  "Looped Transformer",
+  "MoE",
+  "Offene Gewichte"
+ ],
+ "key_takeaways": [
+  "426 Milliarden Parameter, aktiv 7,04 Milliarden je Durchlauf und 13,19 Milliarden mit den zwei Zusatzdurchläufen. [2]",
+  "Die mittleren 24 Schichten laufen dreimal mit denselben Gewichten, die effektive Tiefe steigt von 48 auf 96. [2]",
+  "Sparsity 144 zu eins: vier von 576 gerouteten Experten je Token, dazu ein geteilter. [2]"
+ ],
+ "hero": {
+  "alt": "Drei identische Messinggewichte in einer Reihe, im Siebdruck in Elfenbein und Rußschwarz auf Gold.",
+  "caption": "Dreimal dasselbe Gewicht: die Schleife in der Mitte.",
+  "ai_generated": true
+ },
+ "body": [
+  {
+   "t": "callout",
+   "title": "Kurzantwort",
+   "x": "Arcee veröffentlicht mit Neo-Flash-Base ein Basismodell mit 426 Milliarden Parametern. Die mittleren 24 Schichten laufen dreimal durch, die effektive Tiefe steigt von 48 auf 96. Je Token werden 7,04 Milliarden Parameter aktiv, mit den zwei Zusatzdurchläufen 13,19 Milliarden. Der Kontext reicht bis 512.000 Token. [1] [2]"
   },
-  "body": [
-    {
-      "t": "callout",
-      "title": "Kurzantwort",
-      "x": "Arcee veröffentlicht mit Neo-Flash-Base ein Basismodell mit 426 Milliarden Parametern. Die mittleren 24 Schichten laufen dreimal durch, die effektive Tiefe steigt von 48 auf 96. Je Token werden 7,04 Milliarden Parameter aktiv, mit den zwei Zusatzdurchläufen 13,19 Milliarden. Der Kontext reicht bis 512.000 Token. [1] [2]"
-    },
-    {
-      "t": "h2",
-      "x": "Ein Modell, das seine Mitte dreimal liest"
-    },
-    {
-      "t": "p",
-      "x": "Neo-Flash-Base ist ein Basismodell für Textvervollständigung und Nachtraining, kein Chatmodell. Aufbauend auf der Trinity-Reihe hat Arcee einen Transformer gebaut, der je Token zuerst die ersten zwölf Schichten einmal durchläuft, dann die mittleren 24 Schichten dreimal mit denselben Gewichten, dann die letzten zwölf Schichten einmal. Ein gelerntes Tor mischt Eingang und Ausgang jedes Durchlaufs je Token getrennt; die Parameter des Tors starten bei null, damit jeder Token anfangs einen Wert von 0,5 sieht. [2]"
-    },
-    {
-      "t": "h2",
-      "x": "Die Kennzahlen"
-    },
-    {
-      "t": "p",
-      "x": "Die Karte nennt 48 Schichten, davon zwei dicht und 46 als MoE, eine versteckte Größe von 2.304 und 576 geroutete Experten je MoE-Schicht plus einen geteilten. Aktiv werden je Token vier geroutete und der geteilte Experte, was einer Sparsity von 144 zu eins entspricht. Die Aufmerksamkeit ist gruppiert mit 48 Abfrage- und 8 Schlüsselwertköpfen; auf sieben Schichten mit einem Gleitfenster von 512 Token folgt eine volle Schicht. Das Vokabular umfasst 200.004 Token. Im Vergleich zu Neo-Lite-Base, das mit 40 Schichten, 1.920 versteckter Größe und 512 Experten auskommt, ist Neo-Flash die breitere Variante. [2] [3]"
-    },
-    {
-      "t": "h2",
-      "x": "Gating und Sparsity"
-    },
-    {
-      "t": "p",
-      "x": "Die Sparsity steigt gegenüber Trinity Large: Dort wurden vier von 256 gerouteten Experten aktiv, bei Neo-Flash sind es vier von 576. Zur Lastverteilung nutzt Arcee bei Neo-Flash die Exact Quantile Balancing von Aleph Alpha, bei Neo-Lite die eigene SMEBU-Technik. Das Tor der Schleife berechnet je Token ein Gewicht aus dem Zustand vor dem Durchlauf und mischt damit Eingang und Ausgang. Wer die Formel in der Ankündigung liest, sieht eine gewöhnliche Sigmoid-Gate mit einer Normalisierung über den vorherigen Zustand. [1] [2]"
-    },
-    {
-      "t": "h2",
-      "x": "Was die Schleife bringt"
-    },
-    {
-      "t": "p",
-      "x": "Drei Durchläufe durch die Mitte verdoppeln die effektive Tiefe, ohne neue Parameter. Arcee hat das an fünf Modellgrößen getestet und berichtet einen Gewinn von 2,0 bis 4,7 Punkten auf einer eigenen Suite aus 69 Aufgaben; jede Kategorie verbessere sich, am stärksten Mathematik und Schlussfolgern bei den größeren Modellen. Bis zu neun Durchläufe brachten weitere Verbesserungen, ohne Instabilität. [1]"
-    },
-    {
-      "t": "h2",
-      "x": "Variable Durchläufe"
-    },
-    {
-      "t": "p",
-      "x": "Arcee hat auch Modelle trainiert, die mit einer zufällig gewählten Zahl von Durchläufen umgehen können. Solche Modelle lassen sich bei verschiedenen Durchlaufzahlen auswerten und gehen sogar über das Training hinaus. In den Auswertungen blieben die festen Schleifenmodelle aber vorn. Die Ergebnisse stehen nur in der Ankündigung, nicht in einem Bericht mit Tabellen. [1]"
-    },
-    {
-      "t": "h2",
-      "x": "Lange Kontext ohne neue Positionen"
-    },
-    {
-      "t": "p",
-      "x": "Die globalen Schichten verzichten auf Positionskodierung und nutzen eine gedämpfte Softmax mit einem gelernten Gewicht je Kopf, eine Technik, die Arcee auch bei Mistral Large 4 einsetzt. Trainiert wurde mit 64.000 Token Fenster, danach folgten drei Billionen Token bei 512.000 Token Kontext. Rund 40 Prozent der Trainingsdaten waren Code, darunter Repositories mit Pull Requests und synthetischen Aufgaben. [1] [2]"
-    },
-    {
-      "t": "h2",
-      "x": "Was die Karte nicht sagt"
-    },
-    {
-      "t": "p",
-      "x": "Ein technischer Bericht ist angekündigt, aber noch nicht erschienen. Die Karte nennt keine Messwerte außer dem Code-Verlust auf Uncheatable Eval, und die eigene Suite aus 69 Aufgaben ist nicht öffentlich. Wer das Modell einordnen will, hat also Architektur und Gewichte, aber keine nachprüfbaren Zahlen. [2]"
-    },
-    {
-      "t": "h2",
-      "x": "Gewichte und Betrieb"
-    },
-    {
-      "t": "p",
-      "x": "Die Gewichte stehen in zwei Formaten bereit: BF16 mit rund 852 Gigabyte Download für Textvervollständigung und Nachtraining, oder vorgepackt für vier Wege Expertenparallelität mit rund 340 Gigabyte. Die Lizenz ist OpenMDW 1.1: Nutzung, Weitergabe und Änderung sind frei, wer weitergibt, muss die Lizenz und die Herkunftshinweise beilegen, und Patentklagen beenden die Rechte. [2] [5]"
-    },
-    {
-      "t": "table",
-      "head": [
-        "Bauteil",
-        "Wert"
-      ],
-      "rows": [
-        [
-          "Parameter",
-          "426 Milliarden gesamt, 7,04 Milliarden je Durchlauf aktiv, 13,19 Milliarden mit Schleife"
-        ],
-        [
-          "Schichten",
-          "48, davon 2 dicht und 46 MoE; effektive Tiefe 96 durch drei Durchläufe der mittleren 24"
-        ],
-        [
-          "Experten",
-          "576 geroutet und 1 geteilt je MoE-Schicht, die vier besten gerouteten je Token"
-        ],
-        [
-          "Aufmerksamkeit",
-          "GQA mit 48 Abfrage- und 8 Schlüsselwertköpfen, 7 Schichten mit Fenster 512, dann eine volle"
-        ],
-        [
-          "Kontext",
-          "524.288 Token"
-        ],
-        [
-          "Gewichte",
-          "852 Gigabyte in BF16 oder 340 Gigabyte vorgepackt für vier Wege Expertenparallelität"
-        ],
-        [
-          "Lizenz",
-          "OpenMDW 1.1"
-        ]
-      ],
-      "caption": "Angaben der Modellkarte und der Ankündigung; nichts davon nachgemessen."
-    },
-    {
-      "t": "h2",
-      "x": "Einordnung"
-    },
-    {
-      "t": "p",
-      "x": "Die Karte lässt sich als Bauanleitung lesen: Schleife in der Mitte, geteilte Gewichte, Sparsity über die Zahl der Experten statt über die Zahl der aktiven. Wer nachbaut, muss die Schleife in die Rechnung aufnehmen, sonst unterschätzt er die Rechenkosten um fast das Doppelte. [1] [2]"
-    },
-    {
-      "t": "h2",
-      "x": "Was daraus folgt"
-    },
-    {
-      "t": "p",
-      "x": "Der Schleifenansatz ist keine Neuheit, aber eine der saubersten Umsetzungen mit offenen Gewichten: Tiefe gegen Rechenzeit tauschen, ohne Parameter zu vermehren. Wer das Modell betreibt, muss die zwei Zusatzdurchläufe mitrechnen, denn sie kosten Rechenzeit und machen aus 7,04 Milliarden aktiven Parametern 13,19 Milliarden. Für die Praxis heißt das: Durchsatz je Karte prüfen, nicht nur die Parameterzahl lesen. Ein technischer Bericht ist angekündigt, einen Termin nennt die Ankündigung nicht. [1] [2]"
-    }
-  ],
-  "sources": [
-    {
-      "title": "Arcee AI: Introducing Neo-Flash-Base und Neo-Lite-Base",
-      "publisher": "Arcee AI",
-      "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
-      "accessed": "2027-01-02"
-    },
-    {
-      "title": "Hugging Face: Modellkarte Neo-Flash-Base",
-      "publisher": "Hugging Face",
-      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
-      "accessed": "2027-01-02"
-    },
-    {
-      "title": "Hugging Face: Modellkarte Neo-Lite-Base",
-      "publisher": "Hugging Face",
-      "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
-      "accessed": "2027-01-02"
-    },
-    {
-      "title": "Hugging Face API: Neo-Flash-Base mit Lizenz, Datum und Dateiliste",
-      "publisher": "Hugging Face",
-      "url": "https://huggingface.co/api/models/arcee-ai/Neo-Flash-Base",
-      "accessed": "2027-01-02"
-    },
-    {
-      "title": "Lizenzdatei Neo-Flash-Base: OpenMDW 1.1",
-      "publisher": "Hugging Face",
-      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base/raw/main/LICENSE",
-      "accessed": "2027-01-02"
-    }
-  ],
-  "related": [
-    "xing-4-1-flash-architektur-ascend-analyse",
-    "offene-gewichte-vs-open-source",
-    "agenten-architekturen"
-  ]
+  {
+   "t": "h2",
+   "x": "Ein Modell, das seine Mitte dreimal liest"
+  },
+  {
+   "t": "p",
+   "x": "Neo-Flash-Base ist ein Basismodell für Textvervollständigung und Nachtraining, kein Chatmodell. Aufbauend auf der Trinity-Reihe hat Arcee einen Transformer gebaut, der je Token zuerst die ersten zwölf Schichten einmal durchläuft, dann die mittleren 24 Schichten dreimal mit denselben Gewichten, dann die letzten zwölf Schichten einmal. Ein gelerntes Tor mischt Eingang und Ausgang jedes Durchlaufs je Token getrennt; die Parameter des Tors starten bei null, damit jeder Token anfangs einen Wert von 0,5 sieht. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Die Kennzahlen"
+  },
+  {
+   "t": "p",
+   "x": "Die Karte nennt 48 Schichten, davon zwei dicht und 46 als MoE, eine versteckte Größe von 2.304 und 576 geroutete Experten je MoE-Schicht plus einen geteilten. Aktiv werden je Token vier geroutete und der geteilte Experte, was einer Sparsity von 144 zu eins entspricht. Die Aufmerksamkeit ist gruppiert mit 48 Abfrage- und 8 Schlüsselwertköpfen; auf sieben Schichten mit einem Gleitfenster von 512 Token folgt eine volle Schicht. Das Vokabular umfasst 200.004 Token. Im Vergleich zu Neo-Lite-Base, das mit 40 Schichten, 1.920 versteckter Größe und 512 Experten auskommt, ist Neo-Flash die breitere Variante. [2] [3]"
+  },
+  {
+   "t": "h2",
+   "x": "Gating und Sparsity"
+  },
+  {
+   "t": "p",
+   "x": "Die Sparsity steigt gegenüber Trinity Large: Dort wurden vier von 256 gerouteten Experten aktiv, bei Neo-Flash sind es vier von 576. Zur Lastverteilung nutzt Arcee bei Neo-Flash die Exact Quantile Balancing von Aleph Alpha, bei Neo-Lite die eigene SMEBU-Technik. Das Tor der Schleife berechnet je Token ein Gewicht aus dem Zustand vor dem Durchlauf und mischt damit Eingang und Ausgang. Wer die Formel in der Ankündigung liest, sieht eine gewöhnliche Sigmoid-Gate mit einer Normalisierung über den vorherigen Zustand. [1] [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was die Schleife bringt"
+  },
+  {
+   "t": "p",
+   "x": "Drei Durchläufe durch die Mitte verdoppeln die effektive Tiefe, ohne neue Parameter. Arcee hat das an fünf Modellgrößen getestet und berichtet einen Gewinn von 2,0 bis 4,7 Punkten auf einer eigenen Suite aus 69 Aufgaben; jede Kategorie verbessere sich, am stärksten Mathematik und Schlussfolgern bei den größeren Modellen. Bis zu neun Durchläufe brachten weitere Verbesserungen, ohne Instabilität. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Variable Durchläufe"
+  },
+  {
+   "t": "p",
+   "x": "Arcee hat auch Modelle trainiert, die mit einer zufällig gewählten Zahl von Durchläufen umgehen können. Solche Modelle lassen sich bei verschiedenen Durchlaufzahlen auswerten und gehen sogar über das Training hinaus. In den Auswertungen blieben die festen Schleifenmodelle aber vorn. Die Ergebnisse stehen nur in der Ankündigung, nicht in einem Bericht mit Tabellen. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Lange Kontext ohne neue Positionen"
+  },
+  {
+   "t": "p",
+   "x": "Die globalen Schichten verzichten auf Positionskodierung und nutzen eine gedämpfte Softmax mit einem gelernten Gewicht je Kopf, eine Technik, die Arcee auch bei Mistral Large 4 einsetzt. Trainiert wurde mit 64.000 Token Fenster, danach folgten drei Billionen Token bei 512.000 Token Kontext. Rund 40 Prozent der Trainingsdaten waren Code, darunter Repositories mit Pull Requests und synthetischen Aufgaben. [1] [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was die Karte nicht sagt"
+  },
+  {
+   "t": "p",
+   "x": "Ein technischer Bericht ist angekündigt, aber noch nicht erschienen. Die Karte nennt keine Messwerte außer dem Code-Verlust auf Uncheatable Eval, und die eigene Suite aus 69 Aufgaben ist nicht öffentlich. Wer das Modell einordnen will, hat also Architektur und Gewichte, aber keine nachprüfbaren Zahlen. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Gewichte und Betrieb"
+  },
+  {
+   "t": "p",
+   "x": "Die Gewichte stehen in zwei Formaten bereit: BF16 mit rund 852 Gigabyte Download für Textvervollständigung und Nachtraining, oder vorgepackt für vier Wege Expertenparallelität mit rund 340 Gigabyte. Die Lizenz ist OpenMDW 1.1: Nutzung, Weitergabe und Änderung sind frei, wer weitergibt, muss die Lizenz und die Herkunftshinweise beilegen, und Patentklagen beenden die Rechte. [2] [5]"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bauteil",
+    "Wert"
+   ],
+   "rows": [
+    [
+     "Parameter",
+     "426 Milliarden gesamt, 7,04 Milliarden je Durchlauf aktiv, 13,19 Milliarden mit Schleife"
+    ],
+    [
+     "Schichten",
+     "48, davon 2 dicht und 46 MoE; effektive Tiefe 96 durch drei Durchläufe der mittleren 24"
+    ],
+    [
+     "Experten",
+     "576 geroutet und 1 geteilt je MoE-Schicht, die vier besten gerouteten je Token"
+    ],
+    [
+     "Aufmerksamkeit",
+     "GQA mit 48 Abfrage- und 8 Schlüsselwertköpfen, 7 Schichten mit Fenster 512, dann eine volle"
+    ],
+    [
+     "Kontext",
+     "524.288 Token"
+    ],
+    [
+     "Gewichte",
+     "852 Gigabyte in BF16 oder 340 Gigabyte vorgepackt für vier Wege Expertenparallelität"
+    ],
+    [
+     "Lizenz",
+     "OpenMDW 1.1"
+    ]
+   ],
+   "caption": "Angaben der Modellkarte und der Ankündigung; nichts davon nachgemessen."
+  },
+  {
+   "t": "h2",
+   "x": "Einordnung"
+  },
+  {
+   "t": "p",
+   "x": "Die Karte lässt sich als Bauanleitung lesen: Schleife in der Mitte, geteilte Gewichte, Sparsity über die Zahl der Experten statt über die Zahl der aktiven. Wer nachbaut, muss die Schleife in die Rechnung aufnehmen, sonst unterschätzt er die Rechenkosten um fast das Doppelte. [1] [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was daraus folgt"
+  },
+  {
+   "t": "p",
+   "x": "Der Schleifenansatz ist keine Neuheit, aber eine der saubersten Umsetzungen mit offenen Gewichten: Tiefe gegen Rechenzeit tauschen, ohne Parameter zu vermehren. Wer das Modell betreibt, muss die zwei Zusatzdurchläufe mitrechnen, denn sie kosten Rechenzeit und machen aus 7,04 Milliarden aktiven Parametern 13,19 Milliarden. Für die Praxis heißt das: Durchsatz je Karte prüfen, nicht nur die Parameterzahl lesen. Ein technischer Bericht ist angekündigt, einen Termin nennt die Ankündigung nicht. [1] [2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Arcee AI: Introducing Neo-Flash-Base und Neo-Lite-Base",
+   "publisher": "Arcee AI",
+   "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Hugging Face: Modellkarte Neo-Flash-Base",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Hugging Face: Modellkarte Neo-Lite-Base",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Hugging Face API: Neo-Flash-Base mit Lizenz, Datum und Dateiliste",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/api/models/arcee-ai/Neo-Flash-Base",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Lizenzdatei Neo-Flash-Base: OpenMDW 1.1",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base/raw/main/LICENSE",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "related": [
+  "xing-4-1-flash-architektur-ascend-analyse",
+  "offene-gewichte-vs-open-source",
+  "agenten-architekturen"
+ ]
 }
